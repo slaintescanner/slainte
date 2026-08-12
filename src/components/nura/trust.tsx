@@ -1,0 +1,38 @@
+import { Reveal, Section, SectionHeading } from "./section";
+
+const points = [
+  {
+    title: "No paid scores",
+    copy: "Brands cannot pay for a better Nura Score.",
+  },
+  {
+    title: "No sponsored rankings",
+    copy: "Recommendations are based on product information, not advertising.",
+  },
+  {
+    title: "Clear methodology",
+    copy: "Nura's scoring system is built to be transparent and understandable.",
+  },
+];
+
+export function Trust() {
+  return (
+    <Section tone="card">
+      <SectionHeading
+        title="A score you can trust."
+        copy="Nura is built to give you clear, independent information without sponsored scores."
+      />
+      <div className="mt-14 grid gap-4 sm:grid-cols-3">
+        {points.map((point, index) => (
+          <Reveal key={point.title} delay={index * 90}>
+            <div className="h-full rounded-3xl bg-surface p-7">
+              <span className="block h-2 w-8 rounded-full bg-accent" />
+              <h3 className="mt-5 text-xl font-extrabold text-primary">{point.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{point.copy}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
