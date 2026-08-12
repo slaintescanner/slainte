@@ -7,33 +7,36 @@ export function Hero() {
   const { openWaitlist } = useWaitlist();
 
   return (
-    <section className="relative overflow-hidden bg-background px-5 pb-20 pt-14 sm:px-8 sm:pb-28 sm:pt-20">
-      <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-surface" />
-      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
-        <Reveal>
-          <p className="text-xs font-extrabold uppercase tracking-[0.32em] text-accent-foreground/70">
+    <section className="relative overflow-hidden bg-background px-5 pb-24 pt-16 text-center sm:px-8 sm:pb-32 sm:pt-24">
+      <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-surface" />
+      <div className="pointer-events-none absolute -left-32 top-1/2 h-96 w-96 rounded-full bg-surface" />
+      <div className="relative mx-auto flex w-full max-w-5xl flex-col items-center">
+        <Reveal className="w-full">
+          <p className="text-base font-extrabold uppercase tracking-[0.4em] text-accent-foreground/70 sm:text-xl">
             Nura
           </p>
-          <h1 className="mt-5 text-[3.25rem] font-extrabold leading-[0.95] text-primary sm:text-7xl">
+          <h1 className="mx-auto mt-6 max-w-4xl text-[4.25rem] font-extrabold leading-[0.92] text-primary sm:text-[8rem]">
             Know what's inside.
           </h1>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
+          <p className="mx-auto mt-8 max-w-3xl text-2xl leading-snug text-muted-foreground sm:text-4xl">
             Scan food and supplements. Get a simple 0 to 100 Nura Score. Understand why.
           </p>
-          <div className="mt-8 flex flex-col items-start gap-3">
+          <div className="mt-10 flex flex-col items-center gap-4">
             <Button
               onClick={openWaitlist}
               size="lg"
-              className="h-14 rounded-full px-8 text-base font-bold shadow-soft"
+              className="h-16 rounded-full px-10 text-xl font-bold shadow-soft sm:h-20 sm:px-14 sm:text-2xl"
             >
               Join the waitlist
             </Button>
-            <span className="text-sm font-semibold text-muted-foreground">Coming soon</span>
+            <span className="text-lg font-semibold text-muted-foreground sm:text-xl">
+              Coming soon
+            </span>
           </div>
         </Reveal>
 
-        <Reveal delay={120}>
-          <PhoneMockup>
+        <Reveal delay={120} className="mt-16 w-full sm:mt-20">
+          <PhoneMockup className="max-w-[380px]">
             <ScoreScreen
               score={92}
               verdict="Excellent"
