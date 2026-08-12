@@ -1,24 +1,52 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { WaitlistProvider } from "@/components/nura/waitlist-context";
+import { WaitlistDialog } from "@/components/nura/waitlist-dialog";
+import { Header } from "@/components/nura/header";
+import { Hero } from "@/components/nura/hero";
+import { Steps } from "@/components/nura/steps";
+import { ScoreDemo } from "@/components/nura/score-demo";
+import { ScoreScale } from "@/components/nura/score-scale";
+import { Categories } from "@/components/nura/categories";
+import { AiSection } from "@/components/nura/ai-section";
+import { Comparison } from "@/components/nura/comparison";
+import { Trust } from "@/components/nura/trust";
+import { FinalCta } from "@/components/nura/final-cta";
+import { Footer } from "@/components/nura/footer";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const title = "Nura: Know what's inside";
+const description =
+  "Scan food and supplements. Get a simple 0 to 100 Nura Score and understand why. Join the waitlist for early access.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <WaitlistProvider>
+      <Header />
+      <main>
+        <h1 className="sr-only">Nura: know what's inside your food and supplements</h1>
+        <Hero />
+        <Steps />
+        <ScoreDemo />
+        <ScoreScale />
+        <Categories />
+        <AiSection />
+        <Comparison />
+        <Trust />
+        <FinalCta />
+      </main>
+      <Footer />
+      <WaitlistDialog />
+    </WaitlistProvider>
   );
 }
