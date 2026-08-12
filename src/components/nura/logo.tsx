@@ -1,7 +1,7 @@
 import appleAsset from "@/assets/nura-apple.png.asset.json";
 import { cn } from "@/lib/utils";
 
-export function AppleMark({ className }: { className?: string }) {
+export function AppleMark({ className }: { className?: string | undefined }) {
   return (
     <img
       src={appleAsset.url}
@@ -17,9 +17,9 @@ export function NuraLogo({
   markClassName,
   wordClassName,
 }: {
-  className?: string;
-  markClassName?: string;
-  wordClassName?: string;
+  className?: string | undefined;
+  markClassName?: string | undefined;
+  wordClassName?: string | undefined;
 }) {
   return (
     <span className={cn("inline-flex items-center gap-2", className)}>
