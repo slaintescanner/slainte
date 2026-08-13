@@ -3,7 +3,7 @@ import { useCountUp } from "@/hooks/use-reveal";
 
 export function ScoreBadge({ label }: { label: string }) {
   return (
-    <span className="rounded-full bg-accent px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-accent-foreground">
+    <span className="rounded-full bg-accent px-5 py-2 text-lg font-extrabold uppercase tracking-[0.16em] text-accent-foreground sm:text-xl">
       {label}
     </span>
   );
@@ -28,42 +28,42 @@ export function ScoreScreen({
   const { ref, value } = useCountUp(score);
 
   return (
-    <div className={cn("flex h-full flex-col gap-4 bg-background p-5", className)}>
-      <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+    <div className={cn("flex h-full flex-col gap-4 bg-background p-5 text-center", className)}>
+      <div className="flex items-center justify-between text-sm font-bold uppercase tracking-[0.2em] text-muted-foreground">
         <span>Nura score</span>
         <span>Scanned</span>
       </div>
 
-      <div className="rounded-3xl bg-surface p-5 text-center">
+      <div className="rounded-3xl bg-surface p-5">
         <span
           ref={ref}
-          className="block text-6xl font-extrabold leading-none text-primary tabular-nums"
+          className="block text-[5.5rem] font-extrabold leading-none text-primary tabular-nums"
         >
           {value}
         </span>
-        <div className="mt-3 flex justify-center">
-          <ScoreBadge label={verdict} />
+        <div className="mt-4 flex justify-center">
+          <span className="rounded-full bg-accent px-4 py-1.5 text-base font-extrabold uppercase tracking-[0.14em] text-accent-foreground">
+            {verdict}
+          </span>
         </div>
-        <p className="mt-3 text-sm font-bold text-foreground">{product}</p>
+        <p className="mt-4 text-2xl font-bold text-primary">{product}</p>
       </div>
 
-      <ul className="space-y-2">
+      <ul className="space-y-2.5">
         {highlights.map((item) => (
           <li
             key={item}
-            className="flex items-center gap-2 rounded-2xl bg-card px-3 py-2.5 text-sm font-semibold text-primary shadow-soft"
+            className="flex items-center justify-center gap-2.5 rounded-2xl bg-card px-4 py-3.5 text-lg font-semibold text-primary shadow-soft"
           >
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+            <span className="h-2 w-2 shrink-0 rounded-full bg-accent" />
             {item}
           </li>
         ))}
       </ul>
 
-      <div className="mt-auto rounded-2xl border border-border p-3">
-        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
-          Why?
-        </p>
-        <p className="mt-1 text-xs leading-relaxed text-foreground">{why}</p>
+      <div className="mt-auto rounded-2xl border border-border p-4">
+        <p className="text-sm font-bold uppercase tracking-[0.18em] text-muted-foreground">Why?</p>
+        <p className="mt-2 text-base leading-snug text-primary">{why}</p>
       </div>
     </div>
   );
@@ -79,7 +79,7 @@ export function PhoneMockup({
   return (
     <div
       className={cn(
-        "relative mx-auto w-full max-w-[320px] rounded-[3rem] border border-border bg-card p-3 shadow-lift",
+        "relative mx-auto w-full max-w-[340px] rounded-[3rem] border border-border bg-card p-3 shadow-lift",
         className,
       )}
     >
