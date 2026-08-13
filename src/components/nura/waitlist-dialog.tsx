@@ -43,59 +43,52 @@ export function WaitlistDialog() {
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="rounded-3xl border-border bg-card p-8 sm:max-w-md">
+      <DialogContent className="rounded-[2rem] border-border bg-card p-8 text-center sm:max-w-lg sm:p-10">
+        <AppleMark className="mx-auto h-20 w-20" />
+        <DialogHeader>
+          <DialogTitle className="text-center text-4xl font-extrabold text-primary sm:text-5xl">
+            {status === "done" ? "You're on the list." : "Be first to know."}
+          </DialogTitle>
+        </DialogHeader>
+
         {status === "done" ? (
-          <div className="py-4 text-center">
-            <AppleMark className="mx-auto h-14 w-14" />
-            <DialogHeader className="mt-4">
-              <DialogTitle className="text-center text-3xl font-extrabold text-primary">
-                You're on the list.
-              </DialogTitle>
-            </DialogHeader>
-            <p className="mt-3 text-sm text-muted-foreground">
+          <>
+            <p className="text-xl leading-snug text-muted-foreground sm:text-2xl">
               We will be in touch when Nura is ready.
             </p>
             <Button
               onClick={() => handleOpenChange(false)}
-              className="mt-6 w-full rounded-full font-bold"
+              className="mt-4 h-16 w-full rounded-full text-xl font-bold"
             >
               Close
             </Button>
-          </div>
+          </>
         ) : (
           <>
-            <AppleMark className="h-12 w-12" />
-            <DialogHeader>
-              <DialogTitle className="text-3xl font-extrabold text-primary">
-                Be first to know.
-              </DialogTitle>
-            </DialogHeader>
-            <p className="text-sm leading-relaxed text-muted-foreground">
+            <p className="text-xl leading-snug text-muted-foreground sm:text-2xl">
               Nura is coming soon. Join the waitlist for early access.
             </p>
-            <form onSubmit={handleSubmit} className="mt-2 space-y-3">
-              <div>
-                <label htmlFor="waitlist-email" className="sr-only">
-                  Email address
-                </label>
-                <Input
-                  id="waitlist-email"
-                  type="email"
-                  autoComplete="email"
-                  placeholder="Email address"
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  className="h-12 rounded-2xl bg-background text-base"
-                  required
-                />
-              </div>
+            <form onSubmit={handleSubmit} className="mt-2 space-y-4">
+              <label htmlFor="waitlist-email" className="sr-only">
+                Email address
+              </label>
+              <Input
+                id="waitlist-email"
+                type="email"
+                autoComplete="email"
+                placeholder="Email address"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                className="h-16 rounded-full bg-background text-center text-xl"
+                required
+              />
               {status === "error" ? (
-                <p className="text-sm font-semibold text-destructive">{message}</p>
+                <p className="text-lg font-semibold text-destructive">{message}</p>
               ) : null}
               <Button
                 type="submit"
                 disabled={status === "loading"}
-                className="h-12 w-full rounded-full text-base font-bold"
+                className="h-16 w-full rounded-full text-xl font-bold"
               >
                 {status === "loading" ? "Joining..." : "Join the waitlist"}
               </Button>
