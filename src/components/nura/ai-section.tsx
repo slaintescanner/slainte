@@ -42,17 +42,16 @@ export function AiSection() {
                 {line.text}
               </div>
             ))}
-            <div className="flex items-center justify-center gap-5 rounded-[2rem] border border-border bg-background p-7">
-              <span className="text-6xl font-extrabold text-primary tabular-nums sm:text-7xl">
+            <div className="flex flex-col items-center gap-2 rounded-[2rem] border border-border bg-background p-8 text-center">
+              <span className="text-6xl font-extrabold leading-none text-primary tabular-nums sm:text-7xl">
                 91
               </span>
-              <div className="text-left">
-                <p className="text-lg font-bold text-muted-foreground sm:text-xl">/ 100</p>
-                <p className="text-lg font-extrabold uppercase tracking-[0.16em] text-accent-foreground sm:text-xl">
-                  Nura recommendation
-                </p>
-              </div>
+              <p className="text-lg font-bold text-muted-foreground sm:text-xl">/ 100</p>
+              <p className="text-lg font-extrabold uppercase tracking-[0.16em] text-accent-foreground sm:text-xl">
+                Nura recommendation
+              </p>
             </div>
+
           </div>
         </Reveal>
       </div>
