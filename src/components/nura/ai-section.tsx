@@ -15,9 +15,9 @@ export function AiSection() {
   return (
     <Section tone="card">
       <SectionHeading title="More than a score." copy="Nura explains why." />
-      <div className="mt-14 grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+      <div className="mt-16 grid items-center gap-12 lg:grid-cols-2">
         <Reveal>
-          <PhoneMockup className="max-w-[290px]">
+          <PhoneMockup className="max-w-[340px]">
             <ScoreScreen
               score={86}
               verdict="Good"
@@ -29,24 +29,26 @@ export function AiSection() {
         </Reveal>
 
         <Reveal delay={120}>
-          <div className="space-y-3">
+          <div className="space-y-4">
             {conversation.map((line, index) => (
               <div
                 key={index}
                 className={
                   line.from === "user"
-                    ? "ml-auto max-w-[85%] rounded-3xl rounded-br-lg bg-primary px-5 py-4 text-sm font-semibold text-primary-foreground sm:text-base"
-                    : "max-w-[90%] rounded-3xl rounded-bl-lg bg-surface px-5 py-4 text-sm leading-relaxed text-primary sm:text-base"
+                    ? "ml-auto max-w-[88%] rounded-[2rem] rounded-br-xl bg-primary px-7 py-5 text-xl font-semibold leading-snug text-primary-foreground sm:text-2xl"
+                    : "max-w-[92%] rounded-[2rem] rounded-bl-xl bg-surface px-7 py-5 text-xl leading-snug text-primary sm:text-2xl"
                 }
               >
                 {line.text}
               </div>
             ))}
-            <div className="flex items-center gap-4 rounded-3xl border border-border bg-background p-5">
-              <span className="text-4xl font-extrabold text-primary tabular-nums">91</span>
-              <div>
-                <p className="text-sm font-bold text-muted-foreground">/ 100</p>
-                <p className="text-sm font-extrabold uppercase tracking-[0.14em] text-accent-foreground">
+            <div className="flex items-center justify-center gap-5 rounded-[2rem] border border-border bg-background p-7">
+              <span className="text-6xl font-extrabold text-primary tabular-nums sm:text-7xl">
+                91
+              </span>
+              <div className="text-left">
+                <p className="text-lg font-bold text-muted-foreground sm:text-xl">/ 100</p>
+                <p className="text-lg font-extrabold uppercase tracking-[0.16em] text-accent-foreground sm:text-xl">
                   Nura recommendation
                 </p>
               </div>
