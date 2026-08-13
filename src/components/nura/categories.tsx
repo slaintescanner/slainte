@@ -20,21 +20,21 @@ export function Categories() {
         title="Food and supplements."
         copy="From the food you eat to the supplements you take, Nura helps you understand what's inside."
       />
-      <div className="mt-14 grid gap-5 lg:grid-cols-2">
+      <div className="mt-16 grid gap-5 lg:grid-cols-2">
         {groups.map((group, index) => (
-          <Reveal key={group.title} delay={index * 100}>
-            <div className="h-full rounded-[2.5rem] bg-card p-8 shadow-soft sm:p-10">
-              <p className="text-xs font-extrabold uppercase tracking-[0.24em] text-accent-foreground/70">
+          <Reveal key={group.title} delay={index * 100} className="h-full">
+            <div className="flex h-full flex-col items-center rounded-[2.5rem] bg-card p-9 text-center shadow-soft sm:p-12">
+              <p className="text-xl font-extrabold uppercase tracking-[0.3em] text-accent-foreground/70 sm:text-2xl">
                 {group.title}
               </p>
-              <p className="mt-4 text-lg font-semibold leading-relaxed text-primary">
+              <p className="mt-5 text-2xl font-semibold leading-snug text-primary sm:text-3xl">
                 {group.copy}
               </p>
-              <ul className="mt-7 flex flex-wrap gap-2.5">
+              <ul className="mt-8 flex flex-wrap justify-center gap-3">
                 {group.items.map((item) => (
                   <li
                     key={item}
-                    className="rounded-full bg-surface px-4 py-2 text-sm font-bold text-primary"
+                    className="rounded-full bg-surface px-6 py-3 text-lg font-bold text-primary sm:text-xl"
                   >
                     {item}
                   </li>
