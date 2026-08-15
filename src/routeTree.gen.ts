@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as HowNuraWorksRouteImport } from './routes/how-nura-works'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RecommendationsRouteImport } from './routes/recommendations'
 import { Route as ScanRouteImport } from './routes/scan'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as CompareIndexRouteImport } from './routes/compare.index'
@@ -30,6 +31,11 @@ const HowNuraWorksRoute = HowNuraWorksRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecommendationsRoute = RecommendationsRouteImport.update({
+  id: '/recommendations',
+  path: '/recommendations',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ScanRoute = ScanRouteImport.update({
@@ -57,6 +63,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/how-nura-works': typeof HowNuraWorksRoute
   '/privacy': typeof PrivacyRoute
+  '/recommendations': typeof RecommendationsRoute
   '/scan': typeof ScanRoute
   '/terms': typeof TermsRoute
   '/compare/': typeof CompareIndexRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/how-nura-works': typeof HowNuraWorksRoute
   '/privacy': typeof PrivacyRoute
+  '/recommendations': typeof RecommendationsRoute
   '/scan': typeof ScanRoute
   '/terms': typeof TermsRoute
   '/compare': typeof CompareIndexRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/how-nura-works': typeof HowNuraWorksRoute
   '/privacy': typeof PrivacyRoute
+  '/recommendations': typeof RecommendationsRoute
   '/scan': typeof ScanRoute
   '/terms': typeof TermsRoute
   '/compare/': typeof CompareIndexRoute
@@ -87,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/how-nura-works'
     | '/privacy'
+    | '/recommendations'
     | '/scan'
     | '/terms'
     | '/compare/'
@@ -96,6 +106,7 @@ export interface FileRouteTypes {
     | '/'
     | '/how-nura-works'
     | '/privacy'
+    | '/recommendations'
     | '/scan'
     | '/terms'
     | '/compare'
@@ -105,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/how-nura-works'
     | '/privacy'
+    | '/recommendations'
     | '/scan'
     | '/terms'
     | '/compare/'
@@ -115,6 +127,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   HowNuraWorksRoute: typeof HowNuraWorksRoute
   PrivacyRoute: typeof PrivacyRoute
+  RecommendationsRoute: typeof RecommendationsRoute
   ScanRoute: typeof ScanRoute
   TermsRoute: typeof TermsRoute
   CompareIndexRoute: typeof CompareIndexRoute
@@ -142,6 +155,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recommendations': {
+      id: '/recommendations'
+      path: '/recommendations'
+      fullPath: '/recommendations'
+      preLoaderRoute: typeof RecommendationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/scan': {
@@ -179,6 +199,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   HowNuraWorksRoute: HowNuraWorksRoute,
   PrivacyRoute: PrivacyRoute,
+  RecommendationsRoute: RecommendationsRoute,
   ScanRoute: ScanRoute,
   TermsRoute: TermsRoute,
   CompareIndexRoute: CompareIndexRoute,
