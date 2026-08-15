@@ -16,6 +16,7 @@ import { Route as RecommendationsRouteImport } from './routes/recommendations'
 import { Route as ScanRouteImport } from './routes/scan'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as CompareIndexRouteImport } from './routes/compare.index'
+import { Route as FoodIndexRouteImport } from './routes/food.index'
 import { Route as NuraScoreIndexRouteImport } from './routes/nura-score.index'
 
 const IndexRoute = IndexRouteImport.update({
@@ -53,6 +54,11 @@ const CompareIndexRoute = CompareIndexRouteImport.update({
   path: '/compare/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FoodIndexRoute = FoodIndexRouteImport.update({
+  id: '/food/',
+  path: '/food/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NuraScoreIndexRoute = NuraScoreIndexRouteImport.update({
   id: '/nura-score/',
   path: '/nura-score/',
@@ -67,6 +73,7 @@ export interface FileRoutesByFullPath {
   '/scan': typeof ScanRoute
   '/terms': typeof TermsRoute
   '/compare/': typeof CompareIndexRoute
+  '/food/': typeof FoodIndexRoute
   '/nura-score/': typeof NuraScoreIndexRoute
 }
 export interface FileRoutesByTo {
@@ -77,6 +84,7 @@ export interface FileRoutesByTo {
   '/scan': typeof ScanRoute
   '/terms': typeof TermsRoute
   '/compare': typeof CompareIndexRoute
+  '/food': typeof FoodIndexRoute
   '/nura-score': typeof NuraScoreIndexRoute
 }
 export interface FileRoutesById {
@@ -88,6 +96,7 @@ export interface FileRoutesById {
   '/scan': typeof ScanRoute
   '/terms': typeof TermsRoute
   '/compare/': typeof CompareIndexRoute
+  '/food/': typeof FoodIndexRoute
   '/nura-score/': typeof NuraScoreIndexRoute
 }
 export interface FileRouteTypes {
@@ -100,6 +109,7 @@ export interface FileRouteTypes {
     | '/scan'
     | '/terms'
     | '/compare/'
+    | '/food/'
     | '/nura-score/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -110,6 +120,7 @@ export interface FileRouteTypes {
     | '/scan'
     | '/terms'
     | '/compare'
+    | '/food'
     | '/nura-score'
   id:
     | '__root__'
@@ -120,6 +131,7 @@ export interface FileRouteTypes {
     | '/scan'
     | '/terms'
     | '/compare/'
+    | '/food/'
     | '/nura-score/'
   fileRoutesById: FileRoutesById
 }
@@ -131,6 +143,7 @@ export interface RootRouteChildren {
   ScanRoute: typeof ScanRoute
   TermsRoute: typeof TermsRoute
   CompareIndexRoute: typeof CompareIndexRoute
+  FoodIndexRoute: typeof FoodIndexRoute
   NuraScoreIndexRoute: typeof NuraScoreIndexRoute
 }
 
@@ -185,6 +198,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CompareIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/food/': {
+      id: '/food/'
+      path: '/food'
+      fullPath: '/food/'
+      preLoaderRoute: typeof FoodIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/nura-score/': {
       id: '/nura-score/'
       path: '/nura-score'
@@ -203,6 +223,7 @@ const rootRouteChildren: RootRouteChildren = {
   ScanRoute: ScanRoute,
   TermsRoute: TermsRoute,
   CompareIndexRoute: CompareIndexRoute,
+  FoodIndexRoute: FoodIndexRoute,
   NuraScoreIndexRoute: NuraScoreIndexRoute,
 }
 export const routeTree = rootRouteImport
