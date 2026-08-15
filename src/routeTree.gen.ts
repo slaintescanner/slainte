@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as HowNuraWorksRouteImport } from './routes/how-nura-works'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as NuraScoreIndexRouteImport } from './routes/nura-score.index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +35,25 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NuraScoreIndexRoute = NuraScoreIndexRouteImport.update({
+  id: '/nura-score/',
+  path: '/nura-score/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/how-nura-works': typeof HowNuraWorksRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
+  '/nura-score/': typeof NuraScoreIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/how-nura-works': typeof HowNuraWorksRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
+  '/nura-score': typeof NuraScoreIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +61,20 @@ export interface FileRoutesById {
   '/how-nura-works': typeof HowNuraWorksRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
+  '/nura-score/': typeof NuraScoreIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/how-nura-works' | '/privacy' | '/terms'
+  fullPaths: '/' | '/how-nura-works' | '/privacy' | '/terms' | '/nura-score/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/how-nura-works' | '/privacy' | '/terms'
-  id: '__root__' | '/' | '/how-nura-works' | '/privacy' | '/terms'
+  to: '/' | '/how-nura-works' | '/privacy' | '/terms' | '/nura-score'
+  id:
+    | '__root__'
+    | '/'
+    | '/how-nura-works'
+    | '/privacy'
+    | '/terms'
+    | '/nura-score/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +82,7 @@ export interface RootRouteChildren {
   HowNuraWorksRoute: typeof HowNuraWorksRoute
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
+  NuraScoreIndexRoute: typeof NuraScoreIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +115,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/nura-score/': {
+      id: '/nura-score/'
+      path: '/nura-score'
+      fullPath: '/nura-score/'
+      preLoaderRoute: typeof NuraScoreIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +130,7 @@ const rootRouteChildren: RootRouteChildren = {
   HowNuraWorksRoute: HowNuraWorksRoute,
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
+  NuraScoreIndexRoute: NuraScoreIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
