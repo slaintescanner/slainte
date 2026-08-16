@@ -17,6 +17,7 @@ import { Route as ScanRouteImport } from './routes/scan'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as CompareIndexRouteImport } from './routes/compare.index'
 import { Route as FoodIndexRouteImport } from './routes/food.index'
+import { Route as LearnIngredientsRouteImport } from './routes/learn.ingredients'
 import { Route as LearnNutritionRouteImport } from './routes/learn.nutrition'
 import { Route as LearnSupplementsRouteImport } from './routes/learn.supplements'
 import { Route as NuraScoreIndexRouteImport } from './routes/nura-score.index'
@@ -62,6 +63,11 @@ const FoodIndexRoute = FoodIndexRouteImport.update({
   path: '/food/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnIngredientsRoute = LearnIngredientsRouteImport.update({
+  id: '/learn/ingredients',
+  path: '/learn/ingredients',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnNutritionRoute = LearnNutritionRouteImport.update({
   id: '/learn/nutrition',
   path: '/learn/nutrition',
@@ -90,6 +96,7 @@ export interface FileRoutesByFullPath {
   '/recommendations': typeof RecommendationsRoute
   '/scan': typeof ScanRoute
   '/terms': typeof TermsRoute
+  '/learn/ingredients': typeof LearnIngredientsRoute
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/supplements': typeof LearnSupplementsRoute
   '/compare/': typeof CompareIndexRoute
@@ -104,6 +111,7 @@ export interface FileRoutesByTo {
   '/recommendations': typeof RecommendationsRoute
   '/scan': typeof ScanRoute
   '/terms': typeof TermsRoute
+  '/learn/ingredients': typeof LearnIngredientsRoute
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/supplements': typeof LearnSupplementsRoute
   '/compare': typeof CompareIndexRoute
@@ -119,6 +127,7 @@ export interface FileRoutesById {
   '/recommendations': typeof RecommendationsRoute
   '/scan': typeof ScanRoute
   '/terms': typeof TermsRoute
+  '/learn/ingredients': typeof LearnIngredientsRoute
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/supplements': typeof LearnSupplementsRoute
   '/compare/': typeof CompareIndexRoute
@@ -135,6 +144,7 @@ export interface FileRouteTypes {
     | '/recommendations'
     | '/scan'
     | '/terms'
+    | '/learn/ingredients'
     | '/learn/nutrition'
     | '/learn/supplements'
     | '/compare/'
@@ -149,6 +159,7 @@ export interface FileRouteTypes {
     | '/recommendations'
     | '/scan'
     | '/terms'
+    | '/learn/ingredients'
     | '/learn/nutrition'
     | '/learn/supplements'
     | '/compare'
@@ -163,6 +174,7 @@ export interface FileRouteTypes {
     | '/recommendations'
     | '/scan'
     | '/terms'
+    | '/learn/ingredients'
     | '/learn/nutrition'
     | '/learn/supplements'
     | '/compare/'
@@ -178,6 +190,7 @@ export interface RootRouteChildren {
   RecommendationsRoute: typeof RecommendationsRoute
   ScanRoute: typeof ScanRoute
   TermsRoute: typeof TermsRoute
+  LearnIngredientsRoute: typeof LearnIngredientsRoute
   LearnNutritionRoute: typeof LearnNutritionRoute
   LearnSupplementsRoute: typeof LearnSupplementsRoute
   CompareIndexRoute: typeof CompareIndexRoute
@@ -244,6 +257,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FoodIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/ingredients': {
+      id: '/learn/ingredients'
+      path: '/learn/ingredients'
+      fullPath: '/learn/ingredients'
+      preLoaderRoute: typeof LearnIngredientsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/nutrition': {
       id: '/learn/nutrition'
       path: '/learn/nutrition'
@@ -282,6 +302,7 @@ const rootRouteChildren: RootRouteChildren = {
   RecommendationsRoute: RecommendationsRoute,
   ScanRoute: ScanRoute,
   TermsRoute: TermsRoute,
+  LearnIngredientsRoute: LearnIngredientsRoute,
   LearnNutritionRoute: LearnNutritionRoute,
   LearnSupplementsRoute: LearnSupplementsRoute,
   CompareIndexRoute: CompareIndexRoute,
