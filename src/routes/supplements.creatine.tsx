@@ -86,7 +86,10 @@ function CreatinePage() {
         </p>
       </Block>
 
-      <Disclaimer />
+      <Disclaimer>
+        Nura provides product information and comparisons. It does not diagnose conditions or provide
+        medical advice.
+      </Disclaimer>
 
       <RelatedLinks
         links={[
