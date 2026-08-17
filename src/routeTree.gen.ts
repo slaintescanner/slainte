@@ -16,6 +16,11 @@ import { Route as RecommendationsRouteImport } from './routes/recommendations'
 import { Route as ScanRouteImport } from './routes/scan'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as CompareIndexRouteImport } from './routes/compare.index'
+import { Route as CompareCerealRouteImport } from './routes/compare.cereal'
+import { Route as CompareProteinBarsRouteImport } from './routes/compare.protein-bars'
+import { Route as CompareProteinPowderRouteImport } from './routes/compare.protein-powder'
+import { Route as CompareSupplementsRouteImport } from './routes/compare.supplements'
+import { Route as CompareVitaminsRouteImport } from './routes/compare.vitamins'
 import { Route as FoodIndexRouteImport } from './routes/food.index'
 import { Route as FoodCerealRouteImport } from './routes/food.cereal'
 import { Route as FoodDrinksRouteImport } from './routes/food.drinks'
@@ -65,6 +70,31 @@ const TermsRoute = TermsRouteImport.update({
 const CompareIndexRoute = CompareIndexRouteImport.update({
   id: '/compare/',
   path: '/compare/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareCerealRoute = CompareCerealRouteImport.update({
+  id: '/compare/cereal',
+  path: '/compare/cereal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareProteinBarsRoute = CompareProteinBarsRouteImport.update({
+  id: '/compare/protein-bars',
+  path: '/compare/protein-bars',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareProteinPowderRoute = CompareProteinPowderRouteImport.update({
+  id: '/compare/protein-powder',
+  path: '/compare/protein-powder',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareSupplementsRoute = CompareSupplementsRouteImport.update({
+  id: '/compare/supplements',
+  path: '/compare/supplements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareVitaminsRoute = CompareVitaminsRouteImport.update({
+  id: '/compare/vitamins',
+  path: '/compare/vitamins',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FoodIndexRoute = FoodIndexRouteImport.update({
@@ -151,6 +181,11 @@ export interface FileRoutesByFullPath {
   '/recommendations': typeof RecommendationsRoute
   '/scan': typeof ScanRoute
   '/terms': typeof TermsRoute
+  '/compare/cereal': typeof CompareCerealRoute
+  '/compare/protein-bars': typeof CompareProteinBarsRoute
+  '/compare/protein-powder': typeof CompareProteinPowderRoute
+  '/compare/supplements': typeof CompareSupplementsRoute
+  '/compare/vitamins': typeof CompareVitaminsRoute
   '/food/cereal': typeof FoodCerealRoute
   '/food/drinks': typeof FoodDrinksRoute
   '/food/protein-bars': typeof FoodProteinBarsRoute
@@ -175,6 +210,11 @@ export interface FileRoutesByTo {
   '/recommendations': typeof RecommendationsRoute
   '/scan': typeof ScanRoute
   '/terms': typeof TermsRoute
+  '/compare/cereal': typeof CompareCerealRoute
+  '/compare/protein-bars': typeof CompareProteinBarsRoute
+  '/compare/protein-powder': typeof CompareProteinPowderRoute
+  '/compare/supplements': typeof CompareSupplementsRoute
+  '/compare/vitamins': typeof CompareVitaminsRoute
   '/food/cereal': typeof FoodCerealRoute
   '/food/drinks': typeof FoodDrinksRoute
   '/food/protein-bars': typeof FoodProteinBarsRoute
@@ -200,6 +240,11 @@ export interface FileRoutesById {
   '/recommendations': typeof RecommendationsRoute
   '/scan': typeof ScanRoute
   '/terms': typeof TermsRoute
+  '/compare/cereal': typeof CompareCerealRoute
+  '/compare/protein-bars': typeof CompareProteinBarsRoute
+  '/compare/protein-powder': typeof CompareProteinPowderRoute
+  '/compare/supplements': typeof CompareSupplementsRoute
+  '/compare/vitamins': typeof CompareVitaminsRoute
   '/food/cereal': typeof FoodCerealRoute
   '/food/drinks': typeof FoodDrinksRoute
   '/food/protein-bars': typeof FoodProteinBarsRoute
@@ -226,6 +271,11 @@ export interface FileRouteTypes {
     | '/recommendations'
     | '/scan'
     | '/terms'
+    | '/compare/cereal'
+    | '/compare/protein-bars'
+    | '/compare/protein-powder'
+    | '/compare/supplements'
+    | '/compare/vitamins'
     | '/food/cereal'
     | '/food/drinks'
     | '/food/protein-bars'
@@ -250,6 +300,11 @@ export interface FileRouteTypes {
     | '/recommendations'
     | '/scan'
     | '/terms'
+    | '/compare/cereal'
+    | '/compare/protein-bars'
+    | '/compare/protein-powder'
+    | '/compare/supplements'
+    | '/compare/vitamins'
     | '/food/cereal'
     | '/food/drinks'
     | '/food/protein-bars'
@@ -274,6 +329,11 @@ export interface FileRouteTypes {
     | '/recommendations'
     | '/scan'
     | '/terms'
+    | '/compare/cereal'
+    | '/compare/protein-bars'
+    | '/compare/protein-powder'
+    | '/compare/supplements'
+    | '/compare/vitamins'
     | '/food/cereal'
     | '/food/drinks'
     | '/food/protein-bars'
@@ -299,6 +359,11 @@ export interface RootRouteChildren {
   RecommendationsRoute: typeof RecommendationsRoute
   ScanRoute: typeof ScanRoute
   TermsRoute: typeof TermsRoute
+  CompareCerealRoute: typeof CompareCerealRoute
+  CompareProteinBarsRoute: typeof CompareProteinBarsRoute
+  CompareProteinPowderRoute: typeof CompareProteinPowderRoute
+  CompareSupplementsRoute: typeof CompareSupplementsRoute
+  CompareVitaminsRoute: typeof CompareVitaminsRoute
   FoodCerealRoute: typeof FoodCerealRoute
   FoodDrinksRoute: typeof FoodDrinksRoute
   FoodProteinBarsRoute: typeof FoodProteinBarsRoute
@@ -366,6 +431,41 @@ declare module '@tanstack/react-router' {
       path: '/compare'
       fullPath: '/compare/'
       preLoaderRoute: typeof CompareIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare/cereal': {
+      id: '/compare/cereal'
+      path: '/compare/cereal'
+      fullPath: '/compare/cereal'
+      preLoaderRoute: typeof CompareCerealRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare/protein-bars': {
+      id: '/compare/protein-bars'
+      path: '/compare/protein-bars'
+      fullPath: '/compare/protein-bars'
+      preLoaderRoute: typeof CompareProteinBarsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare/protein-powder': {
+      id: '/compare/protein-powder'
+      path: '/compare/protein-powder'
+      fullPath: '/compare/protein-powder'
+      preLoaderRoute: typeof CompareProteinPowderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare/supplements': {
+      id: '/compare/supplements'
+      path: '/compare/supplements'
+      fullPath: '/compare/supplements'
+      preLoaderRoute: typeof CompareSupplementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare/vitamins': {
+      id: '/compare/vitamins'
+      path: '/compare/vitamins'
+      fullPath: '/compare/vitamins'
+      preLoaderRoute: typeof CompareVitaminsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/food/': {
@@ -483,6 +583,11 @@ const rootRouteChildren: RootRouteChildren = {
   RecommendationsRoute: RecommendationsRoute,
   ScanRoute: ScanRoute,
   TermsRoute: TermsRoute,
+  CompareCerealRoute: CompareCerealRoute,
+  CompareProteinBarsRoute: CompareProteinBarsRoute,
+  CompareProteinPowderRoute: CompareProteinPowderRoute,
+  CompareSupplementsRoute: CompareSupplementsRoute,
+  CompareVitaminsRoute: CompareVitaminsRoute,
   FoodCerealRoute: FoodCerealRoute,
   FoodDrinksRoute: FoodDrinksRoute,
   FoodProteinBarsRoute: FoodProteinBarsRoute,
