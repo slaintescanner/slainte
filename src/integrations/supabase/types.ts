@@ -14,6 +14,147 @@ export type Database = {
   }
   public: {
     Tables: {
+      products: {
+        Row: {
+          additives: string[]
+          barcode: string
+          brand: string | null
+          category: string | null
+          created_at: string
+          image_url: string | null
+          ingredients_text: string | null
+          name: string
+          nova_group: number | null
+          nutriments: Json
+          score: number | null
+          score_breakdown: Json
+          source: string
+          updated_at: string
+        }
+        Insert: {
+          additives?: string[]
+          barcode: string
+          brand?: string | null
+          category?: string | null
+          created_at?: string
+          image_url?: string | null
+          ingredients_text?: string | null
+          name: string
+          nova_group?: number | null
+          nutriments?: Json
+          score?: number | null
+          score_breakdown?: Json
+          source?: string
+          updated_at?: string
+        }
+        Update: {
+          additives?: string[]
+          barcode?: string
+          brand?: string | null
+          category?: string | null
+          created_at?: string
+          image_url?: string | null
+          ingredients_text?: string | null
+          name?: string
+          nova_group?: number | null
+          nutriments?: Json
+          score?: number | null
+          score_breakdown?: Json
+          source?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          display_name: string | null
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      scans: {
+        Row: {
+          barcode: string
+          brand: string | null
+          created_at: string
+          id: string
+          image_url: string | null
+          note: string | null
+          product_name: string
+          score: number | null
+          score_breakdown: Json
+          user_id: string
+        }
+        Insert: {
+          barcode: string
+          brand?: string | null
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          note?: string | null
+          product_name: string
+          score?: number | null
+          score_breakdown?: Json
+          user_id: string
+        }
+        Update: {
+          barcode?: string
+          brand?: string | null
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          note?: string | null
+          product_name?: string
+          score?: number | null
+          score_breakdown?: Json
+          user_id?: string
+        }
+        Relationships: []
+      }
+      step_days: {
+        Row: {
+          day: string
+          goal: number
+          id: string
+          steps: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          day: string
+          goal?: number
+          id?: string
+          steps?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          day?: string
+          goal?: number
+          id?: string
+          steps?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       waitlist_signups: {
         Row: {
           created_at: string
