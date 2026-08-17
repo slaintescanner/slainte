@@ -19,6 +19,7 @@ import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RecommendationsRouteImport } from './routes/recommendations'
 import { Route as ScanRouteImport } from './routes/scan'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as CompareIndexRouteImport } from './routes/compare.index'
 import { Route as CompareCerealRouteImport } from './routes/compare.cereal'
@@ -91,6 +92,11 @@ const RecommendationsRoute = RecommendationsRouteImport.update({
 const ScanRoute = ScanRouteImport.update({
   id: '/scan',
   path: '/scan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -221,6 +227,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
   '/scan': typeof ScanRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/compare/cereal': typeof CompareCerealRoute
   '/compare/protein-bars': typeof CompareProteinBarsRoute
@@ -256,6 +263,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
   '/scan': typeof ScanRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/compare/cereal': typeof CompareCerealRoute
   '/compare/protein-bars': typeof CompareProteinBarsRoute
@@ -292,6 +300,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
   '/scan': typeof ScanRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/compare/cereal': typeof CompareCerealRoute
   '/compare/protein-bars': typeof CompareProteinBarsRoute
@@ -329,6 +338,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/recommendations'
     | '/scan'
+    | '/sitemap.xml'
     | '/terms'
     | '/compare/cereal'
     | '/compare/protein-bars'
@@ -364,6 +374,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/recommendations'
     | '/scan'
+    | '/sitemap.xml'
     | '/terms'
     | '/compare/cereal'
     | '/compare/protein-bars'
@@ -399,6 +410,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/recommendations'
     | '/scan'
+    | '/sitemap.xml'
     | '/terms'
     | '/compare/cereal'
     | '/compare/protein-bars'
@@ -435,6 +447,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   RecommendationsRoute: typeof RecommendationsRoute
   ScanRoute: typeof ScanRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   CompareCerealRoute: typeof CompareCerealRoute
   CompareProteinBarsRoute: typeof CompareProteinBarsRoute
@@ -530,6 +543,13 @@ declare module '@tanstack/react-router' {
       path: '/scan'
       fullPath: '/scan'
       preLoaderRoute: typeof ScanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -707,6 +727,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   RecommendationsRoute: RecommendationsRoute,
   ScanRoute: ScanRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   CompareCerealRoute: CompareCerealRoute,
   CompareProteinBarsRoute: CompareProteinBarsRoute,
