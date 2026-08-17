@@ -10,12 +10,23 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CookiesRouteImport } from './routes/cookies'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as HowNuraWorksRouteImport } from './routes/how-nura-works'
+import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RecommendationsRouteImport } from './routes/recommendations'
 import { Route as ScanRouteImport } from './routes/scan'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as CompareIndexRouteImport } from './routes/compare.index'
+import { Route as CompareCerealRouteImport } from './routes/compare.cereal'
+import { Route as CompareProteinBarsRouteImport } from './routes/compare.protein-bars'
+import { Route as CompareProteinPowderRouteImport } from './routes/compare.protein-powder'
+import { Route as CompareSupplementsRouteImport } from './routes/compare.supplements'
+import { Route as CompareVitaminsRouteImport } from './routes/compare.vitamins'
 import { Route as FoodIndexRouteImport } from './routes/food.index'
 import { Route as FoodCerealRouteImport } from './routes/food.cereal'
 import { Route as FoodDrinksRouteImport } from './routes/food.drinks'
@@ -26,6 +37,7 @@ import { Route as LearnIngredientsRouteImport } from './routes/learn.ingredients
 import { Route as LearnNutritionRouteImport } from './routes/learn.nutrition'
 import { Route as LearnSupplementsRouteImport } from './routes/learn.supplements'
 import { Route as NuraScoreIndexRouteImport } from './routes/nura-score.index'
+import { Route as NuraScoreExplainedRouteImport } from './routes/nura-score.explained'
 import { Route as SupplementsIndexRouteImport } from './routes/supplements.index'
 import { Route as SupplementsCreatineRouteImport } from './routes/supplements.creatine'
 import { Route as SupplementsMineralsRouteImport } from './routes/supplements.minerals'
@@ -37,9 +49,34 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CookiesRoute = CookiesRouteImport.update({
+  id: '/cookies',
+  path: '/cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HowNuraWorksRoute = HowNuraWorksRouteImport.update({
   id: '/how-nura-works',
   path: '/how-nura-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MethodologyRoute = MethodologyRouteImport.update({
+  id: '/methodology',
+  path: '/methodology',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -57,6 +94,11 @@ const ScanRoute = ScanRouteImport.update({
   path: '/scan',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -65,6 +107,31 @@ const TermsRoute = TermsRouteImport.update({
 const CompareIndexRoute = CompareIndexRouteImport.update({
   id: '/compare/',
   path: '/compare/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareCerealRoute = CompareCerealRouteImport.update({
+  id: '/compare/cereal',
+  path: '/compare/cereal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareProteinBarsRoute = CompareProteinBarsRouteImport.update({
+  id: '/compare/protein-bars',
+  path: '/compare/protein-bars',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareProteinPowderRoute = CompareProteinPowderRouteImport.update({
+  id: '/compare/protein-powder',
+  path: '/compare/protein-powder',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareSupplementsRoute = CompareSupplementsRouteImport.update({
+  id: '/compare/supplements',
+  path: '/compare/supplements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareVitaminsRoute = CompareVitaminsRouteImport.update({
+  id: '/compare/vitamins',
+  path: '/compare/vitamins',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FoodIndexRoute = FoodIndexRouteImport.update({
@@ -117,6 +184,11 @@ const NuraScoreIndexRoute = NuraScoreIndexRouteImport.update({
   path: '/nura-score/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NuraScoreExplainedRoute = NuraScoreExplainedRouteImport.update({
+  id: '/nura-score/explained',
+  path: '/nura-score/explained',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SupplementsIndexRoute = SupplementsIndexRouteImport.update({
   id: '/supplements/',
   path: '/supplements/',
@@ -146,11 +218,22 @@ const SupplementsVitaminsRoute = SupplementsVitaminsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/cookies': typeof CookiesRoute
+  '/faq': typeof FaqRoute
   '/how-nura-works': typeof HowNuraWorksRoute
+  '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
   '/scan': typeof ScanRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/compare/cereal': typeof CompareCerealRoute
+  '/compare/protein-bars': typeof CompareProteinBarsRoute
+  '/compare/protein-powder': typeof CompareProteinPowderRoute
+  '/compare/supplements': typeof CompareSupplementsRoute
+  '/compare/vitamins': typeof CompareVitaminsRoute
   '/food/cereal': typeof FoodCerealRoute
   '/food/drinks': typeof FoodDrinksRoute
   '/food/protein-bars': typeof FoodProteinBarsRoute
@@ -159,6 +242,7 @@ export interface FileRoutesByFullPath {
   '/learn/ingredients': typeof LearnIngredientsRoute
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/supplements': typeof LearnSupplementsRoute
+  '/nura-score/explained': typeof NuraScoreExplainedRoute
   '/supplements/creatine': typeof SupplementsCreatineRoute
   '/supplements/minerals': typeof SupplementsMineralsRoute
   '/supplements/protein-powder': typeof SupplementsProteinPowderRoute
@@ -170,11 +254,22 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/cookies': typeof CookiesRoute
+  '/faq': typeof FaqRoute
   '/how-nura-works': typeof HowNuraWorksRoute
+  '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
   '/scan': typeof ScanRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/compare/cereal': typeof CompareCerealRoute
+  '/compare/protein-bars': typeof CompareProteinBarsRoute
+  '/compare/protein-powder': typeof CompareProteinPowderRoute
+  '/compare/supplements': typeof CompareSupplementsRoute
+  '/compare/vitamins': typeof CompareVitaminsRoute
   '/food/cereal': typeof FoodCerealRoute
   '/food/drinks': typeof FoodDrinksRoute
   '/food/protein-bars': typeof FoodProteinBarsRoute
@@ -183,6 +278,7 @@ export interface FileRoutesByTo {
   '/learn/ingredients': typeof LearnIngredientsRoute
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/supplements': typeof LearnSupplementsRoute
+  '/nura-score/explained': typeof NuraScoreExplainedRoute
   '/supplements/creatine': typeof SupplementsCreatineRoute
   '/supplements/minerals': typeof SupplementsMineralsRoute
   '/supplements/protein-powder': typeof SupplementsProteinPowderRoute
@@ -195,11 +291,22 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/cookies': typeof CookiesRoute
+  '/faq': typeof FaqRoute
   '/how-nura-works': typeof HowNuraWorksRoute
+  '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
   '/scan': typeof ScanRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/compare/cereal': typeof CompareCerealRoute
+  '/compare/protein-bars': typeof CompareProteinBarsRoute
+  '/compare/protein-powder': typeof CompareProteinPowderRoute
+  '/compare/supplements': typeof CompareSupplementsRoute
+  '/compare/vitamins': typeof CompareVitaminsRoute
   '/food/cereal': typeof FoodCerealRoute
   '/food/drinks': typeof FoodDrinksRoute
   '/food/protein-bars': typeof FoodProteinBarsRoute
@@ -208,6 +315,7 @@ export interface FileRoutesById {
   '/learn/ingredients': typeof LearnIngredientsRoute
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/supplements': typeof LearnSupplementsRoute
+  '/nura-score/explained': typeof NuraScoreExplainedRoute
   '/supplements/creatine': typeof SupplementsCreatineRoute
   '/supplements/minerals': typeof SupplementsMineralsRoute
   '/supplements/protein-powder': typeof SupplementsProteinPowderRoute
@@ -221,11 +329,22 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
+    | '/contact'
+    | '/cookies'
+    | '/faq'
     | '/how-nura-works'
+    | '/methodology'
     | '/privacy'
     | '/recommendations'
     | '/scan'
+    | '/sitemap.xml'
     | '/terms'
+    | '/compare/cereal'
+    | '/compare/protein-bars'
+    | '/compare/protein-powder'
+    | '/compare/supplements'
+    | '/compare/vitamins'
     | '/food/cereal'
     | '/food/drinks'
     | '/food/protein-bars'
@@ -234,6 +353,7 @@ export interface FileRouteTypes {
     | '/learn/ingredients'
     | '/learn/nutrition'
     | '/learn/supplements'
+    | '/nura-score/explained'
     | '/supplements/creatine'
     | '/supplements/minerals'
     | '/supplements/protein-powder'
@@ -245,11 +365,22 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
+    | '/contact'
+    | '/cookies'
+    | '/faq'
     | '/how-nura-works'
+    | '/methodology'
     | '/privacy'
     | '/recommendations'
     | '/scan'
+    | '/sitemap.xml'
     | '/terms'
+    | '/compare/cereal'
+    | '/compare/protein-bars'
+    | '/compare/protein-powder'
+    | '/compare/supplements'
+    | '/compare/vitamins'
     | '/food/cereal'
     | '/food/drinks'
     | '/food/protein-bars'
@@ -258,6 +389,7 @@ export interface FileRouteTypes {
     | '/learn/ingredients'
     | '/learn/nutrition'
     | '/learn/supplements'
+    | '/nura-score/explained'
     | '/supplements/creatine'
     | '/supplements/minerals'
     | '/supplements/protein-powder'
@@ -269,11 +401,22 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/about'
+    | '/contact'
+    | '/cookies'
+    | '/faq'
     | '/how-nura-works'
+    | '/methodology'
     | '/privacy'
     | '/recommendations'
     | '/scan'
+    | '/sitemap.xml'
     | '/terms'
+    | '/compare/cereal'
+    | '/compare/protein-bars'
+    | '/compare/protein-powder'
+    | '/compare/supplements'
+    | '/compare/vitamins'
     | '/food/cereal'
     | '/food/drinks'
     | '/food/protein-bars'
@@ -282,6 +425,7 @@ export interface FileRouteTypes {
     | '/learn/ingredients'
     | '/learn/nutrition'
     | '/learn/supplements'
+    | '/nura-score/explained'
     | '/supplements/creatine'
     | '/supplements/minerals'
     | '/supplements/protein-powder'
@@ -294,11 +438,22 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
+  CookiesRoute: typeof CookiesRoute
+  FaqRoute: typeof FaqRoute
   HowNuraWorksRoute: typeof HowNuraWorksRoute
+  MethodologyRoute: typeof MethodologyRoute
   PrivacyRoute: typeof PrivacyRoute
   RecommendationsRoute: typeof RecommendationsRoute
   ScanRoute: typeof ScanRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  CompareCerealRoute: typeof CompareCerealRoute
+  CompareProteinBarsRoute: typeof CompareProteinBarsRoute
+  CompareProteinPowderRoute: typeof CompareProteinPowderRoute
+  CompareSupplementsRoute: typeof CompareSupplementsRoute
+  CompareVitaminsRoute: typeof CompareVitaminsRoute
   FoodCerealRoute: typeof FoodCerealRoute
   FoodDrinksRoute: typeof FoodDrinksRoute
   FoodProteinBarsRoute: typeof FoodProteinBarsRoute
@@ -307,6 +462,7 @@ export interface RootRouteChildren {
   LearnIngredientsRoute: typeof LearnIngredientsRoute
   LearnNutritionRoute: typeof LearnNutritionRoute
   LearnSupplementsRoute: typeof LearnSupplementsRoute
+  NuraScoreExplainedRoute: typeof NuraScoreExplainedRoute
   SupplementsCreatineRoute: typeof SupplementsCreatineRoute
   SupplementsMineralsRoute: typeof SupplementsMineralsRoute
   SupplementsProteinPowderRoute: typeof SupplementsProteinPowderRoute
@@ -326,11 +482,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cookies': {
+      id: '/cookies'
+      path: '/cookies'
+      fullPath: '/cookies'
+      preLoaderRoute: typeof CookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/how-nura-works': {
       id: '/how-nura-works'
       path: '/how-nura-works'
       fullPath: '/how-nura-works'
       preLoaderRoute: typeof HowNuraWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/methodology': {
+      id: '/methodology'
+      path: '/methodology'
+      fullPath: '/methodology'
+      preLoaderRoute: typeof MethodologyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -354,6 +545,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ScanRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -366,6 +564,41 @@ declare module '@tanstack/react-router' {
       path: '/compare'
       fullPath: '/compare/'
       preLoaderRoute: typeof CompareIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare/cereal': {
+      id: '/compare/cereal'
+      path: '/compare/cereal'
+      fullPath: '/compare/cereal'
+      preLoaderRoute: typeof CompareCerealRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare/protein-bars': {
+      id: '/compare/protein-bars'
+      path: '/compare/protein-bars'
+      fullPath: '/compare/protein-bars'
+      preLoaderRoute: typeof CompareProteinBarsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare/protein-powder': {
+      id: '/compare/protein-powder'
+      path: '/compare/protein-powder'
+      fullPath: '/compare/protein-powder'
+      preLoaderRoute: typeof CompareProteinPowderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare/supplements': {
+      id: '/compare/supplements'
+      path: '/compare/supplements'
+      fullPath: '/compare/supplements'
+      preLoaderRoute: typeof CompareSupplementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare/vitamins': {
+      id: '/compare/vitamins'
+      path: '/compare/vitamins'
+      fullPath: '/compare/vitamins'
+      preLoaderRoute: typeof CompareVitaminsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/food/': {
@@ -438,6 +671,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NuraScoreIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/nura-score/explained': {
+      id: '/nura-score/explained'
+      path: '/nura-score/explained'
+      fullPath: '/nura-score/explained'
+      preLoaderRoute: typeof NuraScoreExplainedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/supplements/': {
       id: '/supplements/'
       path: '/supplements'
@@ -478,11 +718,22 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
+  CookiesRoute: CookiesRoute,
+  FaqRoute: FaqRoute,
   HowNuraWorksRoute: HowNuraWorksRoute,
+  MethodologyRoute: MethodologyRoute,
   PrivacyRoute: PrivacyRoute,
   RecommendationsRoute: RecommendationsRoute,
   ScanRoute: ScanRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  CompareCerealRoute: CompareCerealRoute,
+  CompareProteinBarsRoute: CompareProteinBarsRoute,
+  CompareProteinPowderRoute: CompareProteinPowderRoute,
+  CompareSupplementsRoute: CompareSupplementsRoute,
+  CompareVitaminsRoute: CompareVitaminsRoute,
   FoodCerealRoute: FoodCerealRoute,
   FoodDrinksRoute: FoodDrinksRoute,
   FoodProteinBarsRoute: FoodProteinBarsRoute,
@@ -491,6 +742,7 @@ const rootRouteChildren: RootRouteChildren = {
   LearnIngredientsRoute: LearnIngredientsRoute,
   LearnNutritionRoute: LearnNutritionRoute,
   LearnSupplementsRoute: LearnSupplementsRoute,
+  NuraScoreExplainedRoute: NuraScoreExplainedRoute,
   SupplementsCreatineRoute: SupplementsCreatineRoute,
   SupplementsMineralsRoute: SupplementsMineralsRoute,
   SupplementsProteinPowderRoute: SupplementsProteinPowderRoute,
