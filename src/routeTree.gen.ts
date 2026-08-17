@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as HowNuraWorksRouteImport } from './routes/how-nura-works'
+import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RecommendationsRouteImport } from './routes/recommendations'
 import { Route as ScanRouteImport } from './routes/scan'
@@ -31,6 +33,7 @@ import { Route as LearnIngredientsRouteImport } from './routes/learn.ingredients
 import { Route as LearnNutritionRouteImport } from './routes/learn.nutrition'
 import { Route as LearnSupplementsRouteImport } from './routes/learn.supplements'
 import { Route as NuraScoreIndexRouteImport } from './routes/nura-score.index'
+import { Route as NuraScoreExplainedRouteImport } from './routes/nura-score.explained'
 import { Route as SupplementsIndexRouteImport } from './routes/supplements.index'
 import { Route as SupplementsCreatineRouteImport } from './routes/supplements.creatine'
 import { Route as SupplementsMineralsRouteImport } from './routes/supplements.minerals'
@@ -42,9 +45,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HowNuraWorksRoute = HowNuraWorksRouteImport.update({
   id: '/how-nura-works',
   path: '/how-nura-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MethodologyRoute = MethodologyRouteImport.update({
+  id: '/methodology',
+  path: '/methodology',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -147,6 +160,11 @@ const NuraScoreIndexRoute = NuraScoreIndexRouteImport.update({
   path: '/nura-score/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NuraScoreExplainedRoute = NuraScoreExplainedRouteImport.update({
+  id: '/nura-score/explained',
+  path: '/nura-score/explained',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SupplementsIndexRoute = SupplementsIndexRouteImport.update({
   id: '/supplements/',
   path: '/supplements/',
@@ -176,7 +194,9 @@ const SupplementsVitaminsRoute = SupplementsVitaminsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/how-nura-works': typeof HowNuraWorksRoute
+  '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
   '/scan': typeof ScanRoute
@@ -194,6 +214,7 @@ export interface FileRoutesByFullPath {
   '/learn/ingredients': typeof LearnIngredientsRoute
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/supplements': typeof LearnSupplementsRoute
+  '/nura-score/explained': typeof NuraScoreExplainedRoute
   '/supplements/creatine': typeof SupplementsCreatineRoute
   '/supplements/minerals': typeof SupplementsMineralsRoute
   '/supplements/protein-powder': typeof SupplementsProteinPowderRoute
@@ -205,7 +226,9 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/how-nura-works': typeof HowNuraWorksRoute
+  '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
   '/scan': typeof ScanRoute
@@ -223,6 +246,7 @@ export interface FileRoutesByTo {
   '/learn/ingredients': typeof LearnIngredientsRoute
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/supplements': typeof LearnSupplementsRoute
+  '/nura-score/explained': typeof NuraScoreExplainedRoute
   '/supplements/creatine': typeof SupplementsCreatineRoute
   '/supplements/minerals': typeof SupplementsMineralsRoute
   '/supplements/protein-powder': typeof SupplementsProteinPowderRoute
@@ -235,7 +259,9 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/how-nura-works': typeof HowNuraWorksRoute
+  '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
   '/scan': typeof ScanRoute
@@ -253,6 +279,7 @@ export interface FileRoutesById {
   '/learn/ingredients': typeof LearnIngredientsRoute
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/supplements': typeof LearnSupplementsRoute
+  '/nura-score/explained': typeof NuraScoreExplainedRoute
   '/supplements/creatine': typeof SupplementsCreatineRoute
   '/supplements/minerals': typeof SupplementsMineralsRoute
   '/supplements/protein-powder': typeof SupplementsProteinPowderRoute
@@ -266,7 +293,9 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/how-nura-works'
+    | '/methodology'
     | '/privacy'
     | '/recommendations'
     | '/scan'
@@ -284,6 +313,7 @@ export interface FileRouteTypes {
     | '/learn/ingredients'
     | '/learn/nutrition'
     | '/learn/supplements'
+    | '/nura-score/explained'
     | '/supplements/creatine'
     | '/supplements/minerals'
     | '/supplements/protein-powder'
@@ -295,7 +325,9 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/how-nura-works'
+    | '/methodology'
     | '/privacy'
     | '/recommendations'
     | '/scan'
@@ -313,6 +345,7 @@ export interface FileRouteTypes {
     | '/learn/ingredients'
     | '/learn/nutrition'
     | '/learn/supplements'
+    | '/nura-score/explained'
     | '/supplements/creatine'
     | '/supplements/minerals'
     | '/supplements/protein-powder'
@@ -324,7 +357,9 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/how-nura-works'
+    | '/methodology'
     | '/privacy'
     | '/recommendations'
     | '/scan'
@@ -342,6 +377,7 @@ export interface FileRouteTypes {
     | '/learn/ingredients'
     | '/learn/nutrition'
     | '/learn/supplements'
+    | '/nura-score/explained'
     | '/supplements/creatine'
     | '/supplements/minerals'
     | '/supplements/protein-powder'
@@ -354,7 +390,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   HowNuraWorksRoute: typeof HowNuraWorksRoute
+  MethodologyRoute: typeof MethodologyRoute
   PrivacyRoute: typeof PrivacyRoute
   RecommendationsRoute: typeof RecommendationsRoute
   ScanRoute: typeof ScanRoute
@@ -372,6 +410,7 @@ export interface RootRouteChildren {
   LearnIngredientsRoute: typeof LearnIngredientsRoute
   LearnNutritionRoute: typeof LearnNutritionRoute
   LearnSupplementsRoute: typeof LearnSupplementsRoute
+  NuraScoreExplainedRoute: typeof NuraScoreExplainedRoute
   SupplementsCreatineRoute: typeof SupplementsCreatineRoute
   SupplementsMineralsRoute: typeof SupplementsMineralsRoute
   SupplementsProteinPowderRoute: typeof SupplementsProteinPowderRoute
@@ -391,11 +430,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/how-nura-works': {
       id: '/how-nura-works'
       path: '/how-nura-works'
       fullPath: '/how-nura-works'
       preLoaderRoute: typeof HowNuraWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/methodology': {
+      id: '/methodology'
+      path: '/methodology'
+      fullPath: '/methodology'
+      preLoaderRoute: typeof MethodologyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -538,6 +591,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NuraScoreIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/nura-score/explained': {
+      id: '/nura-score/explained'
+      path: '/nura-score/explained'
+      fullPath: '/nura-score/explained'
+      preLoaderRoute: typeof NuraScoreExplainedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/supplements/': {
       id: '/supplements/'
       path: '/supplements'
@@ -578,7 +638,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   HowNuraWorksRoute: HowNuraWorksRoute,
+  MethodologyRoute: MethodologyRoute,
   PrivacyRoute: PrivacyRoute,
   RecommendationsRoute: RecommendationsRoute,
   ScanRoute: ScanRoute,
@@ -596,6 +658,7 @@ const rootRouteChildren: RootRouteChildren = {
   LearnIngredientsRoute: LearnIngredientsRoute,
   LearnNutritionRoute: LearnNutritionRoute,
   LearnSupplementsRoute: LearnSupplementsRoute,
+  NuraScoreExplainedRoute: NuraScoreExplainedRoute,
   SupplementsCreatineRoute: SupplementsCreatineRoute,
   SupplementsMineralsRoute: SupplementsMineralsRoute,
   SupplementsProteinPowderRoute: SupplementsProteinPowderRoute,
