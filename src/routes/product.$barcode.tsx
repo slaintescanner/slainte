@@ -9,6 +9,7 @@ import type { Product } from "@/services/products/types";
 import { calculateFoodScore } from "@/services/score/foodScore";
 import { ScoreCard } from "@/components/nura/score-card";
 import { IngredientBreakdown } from "@/components/nura/ingredient-breakdown";
+import { AdditiveBreakdown } from "@/components/nura/additive-breakdown";
 import { ProductImage } from "@/components/nura/product-image";
 import { assessIngredientList } from "@/services/score/ingredientList";
 

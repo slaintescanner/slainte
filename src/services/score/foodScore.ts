@@ -148,6 +148,7 @@ export function calculateFoodScore(product: Product): NuraScoreResult {
     nutrition,
     ingredientScore: ingredients,
     qualityScore: quality,
+    additives: flagged,
     flaggedIngredients: flagged.filter((item) => item.concern !== "none"),
     criticalFlag: flagged.some((item) => item.concern === "high"),
     reasons: buildReasons(product, nutrition.normalizedScore, ingredients, quality, flagged),
