@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { queryOptions, useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { getProductByBarcode } from "@/services/products/products.functions";
+import { Input } from "@/components/ui/input";
+import { getProductByBarcode, submitProduct } from "@/services/products/products.functions";
 import type { Product } from "@/services/products/types";
 import { calculateFoodScore } from "@/services/score/foodScore";
 import { ScoreCard } from "@/components/nura/score-card";
@@ -75,20 +77,16 @@ function ProductPage() {
   const { data } = useSuspenseQuery(productQuery(barcode));
 
   if (!data.found) {
+    if (data.reason === "not_found") {
+      return (
+        <Shell>
+          <AddProduct barcode={barcode} />
+        </Shell>
+      );
+    }
     return (
       <Shell>
-        <Message
-          headline={
-            data.reason === "not_found"
-              ? "We haven't seen this one before."
-              : "Couldn't connect to Nura."
-          }
-          body={
-            data.reason === "not_found"
-              ? "Nura doesn't have this product yet."
-              : "Please try that scan again."
-          }
-        />
+        <Message headline="Couldn't connect to Nura." body="Please try that scan again." />
       </Shell>
     );
   }
@@ -118,7 +116,20 @@ function ProductPage() {
           </div>
         </header>
 
-        <ScoreCard result={calculateFoodScore(product)} />
+        {hasNutrition(product) ? (
+          <ScoreCard result={calculateFoodScore(product)} />
+        ) : (
+          <section className="space-y-3 rounded-2xl border border-border bg-card p-8 text-center">
+            <h2 className="text-xs font-bold uppercase tracking-[0.22em] text-muted-foreground">
+              Nura Score
+            </h2>
+            <p className="text-base font-bold">Not enough data to score yet</p>
+            <p className="text-sm text-muted-foreground">
+              We found this product but the open databases do not list its nutrition panel, so we
+              will not guess a score. Supplements and own brand products are often missing this.
+            </p>
+          </section>
+        )}
 
         <Nutrition product={product} />
 
@@ -183,5 +194,104 @@ function Nutrition({ product }: { product: Product }) {
         ))}
       </dl>
     </section>
+  );
+}
+
+function hasNutrition(product: Product): boolean {
+  const n = product.nutriments;
+  return [n.energyKcal100g, n.sugars100g, n.saturatedFat100g, n.salt100g].some(
+    (value) => typeof value === "number",
+  );
+}
+
+function AddProduct({ barcode }: { barcode: string }) {
+  const queryClient = useQueryClient();
+  const [name, setName] = useState("");
+  const [brand, setBrand] = useState("");
+  const [ingredientsText, setIngredients] = useState("");
+
+  const mutation = useMutation({
+    mutationFn: () =>
+      submitProduct({
+        data: {
+          barcode,
+          name,
+          ...(brand.trim() ? { brand } : {}),
+          ...(ingredientsText.trim() ? { ingredientsText } : {}),
+        },
+      }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["product", barcode] }),
+  });
+
+  return (
+    <div className="space-y-8">
+      <div className="space-y-3 text-center">
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+          We haven't seen this one before.
+        </h1>
+        <p className="text-base text-muted-foreground">
+          Barcode {barcode} is not in the open product databases yet. Own brand groceries and
+          supplements are the usual gaps. Add the basics and it will be here next time.
+        </p>
+      </div>
+
+      <form
+        className="mx-auto w-full max-w-md space-y-4"
+        onSubmit={(event) => {
+          event.preventDefault();
+          mutation.mutate();
+        }}
+      >
+        <label className="block space-y-2">
+          <span className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
+            Product name
+          </span>
+          <Input
+            required
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            placeholder="Ground coffee, 227 g"
+            className="h-12"
+          />
+        </label>
+        <label className="block space-y-2">
+          <span className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
+            Brand (optional)
+          </span>
+          <Input
+            value={brand}
+            onChange={(event) => setBrand(event.target.value)}
+            placeholder="SuperValu"
+            className="h-12"
+          />
+        </label>
+        <label className="block space-y-2">
+          <span className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
+            Ingredients (optional)
+          </span>
+          <Input
+            value={ingredientsText}
+            onChange={(event) => setIngredients(event.target.value)}
+            placeholder="100% arabica coffee"
+            className="h-12"
+          />
+        </label>
+        {mutation.isError && (
+          <p className="text-sm font-semibold text-destructive">
+            {(mutation.error as Error).message}
+          </p>
+        )}
+        <Button
+          type="submit"
+          disabled={mutation.isPending}
+          className="h-12 w-full rounded-full text-base font-bold"
+        >
+          {mutation.isPending ? "Saving..." : "Add this product"}
+        </Button>
+        <Button asChild variant="ghost" className="h-12 w-full rounded-full text-base font-bold">
+          <Link to="/scan">Scan something else</Link>
+        </Button>
+      </form>
+    </div>
   );
 }
