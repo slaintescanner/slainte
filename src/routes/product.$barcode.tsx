@@ -4,6 +4,8 @@ import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getProductByBarcode } from "@/services/products/products.functions";
 import type { Product } from "@/services/products/types";
+import { calculateFoodScore } from "@/services/score/foodScore";
+import { ScoreCard } from "@/components/nura/score-card";
 
 const productQuery = (barcode: string) =>
   queryOptions({
@@ -116,12 +118,7 @@ function ProductPage() {
           </div>
         </header>
 
-        <section className="rounded-2xl border-2 border-dashed border-border bg-card p-8 text-center">
-          <h2 className="text-lg font-bold sm:text-xl">Nura Score</h2>
-          <p className="pt-3 text-sm text-muted-foreground">
-            Scoring arrives next. This product page already holds everything the score needs.
-          </p>
-        </section>
+        <ScoreCard result={calculateFoodScore(product)} />
 
         <Nutrition product={product} />
 

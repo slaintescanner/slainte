@@ -5,8 +5,12 @@ export interface Nutriments {
   salt100g?: number | undefined;
   fibre100g?: number | undefined;
   protein100g?: number | undefined;
+  fat100g?: number | undefined;
+  fruitVegetablePulse100g?: number | undefined;
   /** Non nutrient labels kept alongside, for example organic certification. */
   labels?: string[] | undefined;
+  /** Raw category tags from the source, used for category specific scoring. */
+  categoryTags?: string[] | undefined;
 }
 
 export interface Product {
