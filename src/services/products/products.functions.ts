@@ -299,3 +299,44 @@ export const deleteScan = createServerFn({ method: "POST" })
     if (error) throw new Error("Could not remove this scan.");
     return { ok: true as const };
   });
+
+const correctionSchema = z.object({
+  barcode: z
+    .string()
+    .trim()
+    .transform((value) => value.replace(/\D/g, ""))
+    .refine((value) => value.length >= 6 && value.length <= 14, "Barcode must be 6 to 14 digits"),
+  field: z.enum(["product_name", "brand", "ingredients", "nutrition", "allergens", "image", "other"]),
+  suggestedValue: z.string().trim().max(2000).optional(),
+  note: z.string().trim().max(1000).optional(),
+});
+
+/**
+ * Lets a signed in person flag something wrong in a product record. Corrections
+ * are stored for review and never change the live record on their own.
+ */
+export const submitProductCorrection = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => correctionSchema.parse(input))
+  .handler(async ({ data, context }) => {
+    const barcode = normalizeBarcode(data.barcode);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+    const existing = await supabaseAdmin
+      .from("nura_products")
+      .select("id")
+      .eq("barcode", barcode)
+      .maybeSingle();
+
+    const { error } = await context.supabase.from("nura_product_corrections").insert({
+      product_id: existing.data?.id ?? null,
+      barcode,
+      user_id: context.userId,
+      field: data.field,
+      suggested_value: data.suggestedValue ?? null,
+      user_note: data.note ?? null,
+    });
+    if (error) throw new Error("Could not send this correction. Please try again.");
+
+    return { ok: true as const };
+  });
