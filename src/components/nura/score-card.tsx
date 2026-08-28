@@ -1,4 +1,4 @@
-import { AlertTriangle, Check, Minus } from "lucide-react";
+import { AlertTriangle, Minus } from "lucide-react";
 import type { NuraScoreResult } from "@/services/score/types";
 
 function scoreTone(score: number): { text: string; fill: string } {
@@ -8,26 +8,24 @@ function scoreTone(score: number): { text: string; fill: string } {
   return { text: "text-risk-high", fill: "bg-risk-high" };
 }
 
-function Bar({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="space-y-2">
-      <div className="flex items-baseline justify-between text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
-        <span>{label}</span>
-        <span className="text-foreground">{value}</span>
-      </div>
-      <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
-        <div
-          className={`h-full rounded-full ${scoreTone(value).fill}`}
-          style={{ width: `${Math.max(2, value)}%` }}
-        />
-      </div>
-    </div>
-  );
+function verdict(result: NuraScoreResult): string {
+  if (result.criticalFlag) return "Avoid - contains a high concern ingredient.";
+  switch (result.band) {
+    case "Excellent":
+    case "Very good":
+      return "Good for you.";
+    case "Good":
+      return "Mostly good for you.";
+    case "Consider":
+      return "Be careful - check the additives.";
+    default:
+      return "Avoid - several risky additives.";
+  }
 }
 
 export function ScoreCard({ result }: { result: NuraScoreResult }) {
   return (
-    <section className="space-y-8 rounded-2xl border border-border bg-card p-8">
+    <section className="space-y-6 rounded-2xl border border-border bg-card p-8">
       <div className="text-center">
         <h2 className="text-xs font-bold uppercase tracking-[0.22em] text-muted-foreground">
           Nura Score
@@ -37,9 +35,7 @@ export function ScoreCard({ result }: { result: NuraScoreResult }) {
           <span className="text-2xl text-muted-foreground"> / 100</span>
         </p>
         <p className="pt-2 text-base font-bold">{result.band}</p>
-        <p className="pt-1 text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
-          {result.confidence} confidence
-        </p>
+        <p className="pt-2 text-sm font-bold text-foreground">{verdict(result)}</p>
       </div>
 
       {result.criticalFlag && (
@@ -49,59 +45,16 @@ export function ScoreCard({ result }: { result: NuraScoreResult }) {
         </div>
       )}
 
-      <ul className="space-y-2 text-sm text-muted-foreground">
-        {result.reasons.map((reason) => (
-          <li key={reason} className="flex items-start gap-2">
-            <Minus className="mt-1.5 h-3 w-3 shrink-0 text-primary" aria-hidden />
-            <span>{reason}</span>
-          </li>
-        ))}
-      </ul>
-
-      <div className="space-y-5">
-        <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
-          How the score is built
-        </h3>
-        <div className="grid gap-5 sm:grid-cols-3">
-          <Bar label="Nutrition 70%" value={result.nutrition.normalizedScore} />
-          <Bar label="Ingredients 20%" value={result.ingredientScore} />
-          <Bar label="Quality 10%" value={result.qualityScore} />
-        </div>
-        <ul className="space-y-2 text-sm">
-          {[
-            { label: "Nutrition", weight: 70, value: result.nutrition.normalizedScore },
-            { label: "Ingredients and additives", weight: 20, value: result.ingredientScore },
-            { label: "Processing and quality", weight: 10, value: result.qualityScore },
-          ].map((part) => (
-            <li
-              key={part.label}
-              className="flex items-baseline justify-between gap-4 border-b border-border pb-2 last:border-0"
-            >
-              <span className="text-muted-foreground">{part.label}</span>
-              <span className="font-bold">
-                {Math.round((part.value * part.weight) / 100)} of {part.weight} points
-              </span>
+      {result.reasons.length > 0 && (
+        <ul className="space-y-2 text-sm text-muted-foreground">
+          {result.reasons.map((reason) => (
+            <li key={reason} className="flex items-start gap-2">
+              <Minus className="mt-1.5 h-3 w-3 shrink-0 text-primary" aria-hidden />
+              <span>{reason}</span>
             </li>
           ))}
         </ul>
-        <p className="text-sm text-muted-foreground">
-          Nutrient profile grade {result.nutrition.grade} for the {result.nutrition.category.replace("_", " ")} category.
-        </p>
-      </div>
-
-
-      <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 border-t border-border pt-6 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
-        {result.confidenceChecks.map((check) => (
-          <span key={check.label} className="inline-flex items-center gap-1.5">
-            {check.present ? (
-              <Check className="h-3.5 w-3.5 text-primary" aria-hidden />
-            ) : (
-              <Minus className="h-3.5 w-3.5" aria-hidden />
-            )}
-            {check.label}
-          </span>
-        ))}
-      </div>
+      )}
 
       <p className="text-center text-xs text-muted-foreground">
         Calculated with deterministic rules based on the updated Nutri-Score nutrient profile plus
