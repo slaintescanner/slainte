@@ -72,6 +72,7 @@ export function mapOffProduct(barcode: string, raw: OffProduct): Product | null 
         num(nutrimentsRaw["fruits-vegetables-legumes-estimate-from-ingredients_100g"]) ??
         num(nutrimentsRaw["fruits-vegetables-nuts-estimate-from-ingredients_100g"]),
       labels,
+      categoryTags: categories.map(cleanTag),
     },
     organic: labels.some((label) => label.includes("organic") || label.includes("bio")),
     source: "open_food_facts",

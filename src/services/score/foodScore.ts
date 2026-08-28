@@ -100,7 +100,7 @@ function buildReasons(
 
 /** Deterministic Nura Food Score. No AI involved in the calculation. */
 export function calculateFoodScore(product: Product): NuraScoreResult {
-  const category = resolveFoodCategory(product.category);
+  const category = resolveFoodCategory(product.category, product.nutriments.categoryTags);
   const nutrition = nutriScore2023(
     {
       energyKcal100g: product.nutriments.energyKcal100g,

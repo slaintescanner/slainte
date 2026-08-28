@@ -146,13 +146,19 @@ export function nutriScore2023(
   };
 }
 
-/** Maps a free text category string from the product source to a scoring category. */
-export function resolveFoodCategory(category?: string): FoodCategory {
-  const value = (category ?? "").toLowerCase();
-  if (/\b(beverage|drink|water|juice|soda|tea|coffee|smoothie|lemonade)\b/.test(value)) {
+/** Maps source category text and tags to a scoring category. */
+export function resolveFoodCategory(category?: string, tags?: string[]): FoodCategory {
+  const value = [category ?? "", ...(tags ?? [])].join(" ").toLowerCase();
+  if (
+    /(beverage|drink|water|juice|soda|sodas|tea|coffee|smoothie|lemonade|bebida|boisson|getr\u00e4nk|refresco|zumo|bibite|cola)/.test(
+      value,
+    )
+  ) {
     return "beverage";
   }
-  if (/\b(cheese|cheeses)\b/.test(value)) return "cheese";
-  if (/\b(oil|oils|butter|margarine|fats?)\b/.test(value)) return "fat_oil";
+  if (/(cheese|fromage|queso|k\u00e4se|formaggi)/.test(value)) return "cheese";
+  if (/(\bolive oil\b|\boils?\b|huile|aceite|butter|margarine|\bfats\b|mati\u00e8res grasses)/.test(value)) {
+    return "fat_oil";
+  }
   return "general";
 }
