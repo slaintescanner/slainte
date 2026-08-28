@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as FaqRouteImport } from './routes/faq'
@@ -18,9 +20,12 @@ import { Route as HowNuraWorksRouteImport } from './routes/how-nura-works'
 import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RecommendationsRouteImport } from './routes/recommendations'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ScanRouteImport } from './routes/scan'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedHistoryRouteImport } from './routes/_authenticated/history'
 import { Route as CompareIndexRouteImport } from './routes/compare.index'
 import { Route as CompareCerealRouteImport } from './routes/compare.cereal'
 import { Route as CompareProteinBarsRouteImport } from './routes/compare.protein-bars'
@@ -38,6 +43,7 @@ import { Route as LearnNutritionRouteImport } from './routes/learn.nutrition'
 import { Route as LearnSupplementsRouteImport } from './routes/learn.supplements'
 import { Route as NuraScoreIndexRouteImport } from './routes/nura-score.index'
 import { Route as NuraScoreExplainedRouteImport } from './routes/nura-score.explained'
+import { Route as ProductBarcodeRouteImport } from './routes/product.$barcode'
 import { Route as SupplementsIndexRouteImport } from './routes/supplements.index'
 import { Route as SupplementsCreatineRouteImport } from './routes/supplements.creatine'
 import { Route as SupplementsMineralsRouteImport } from './routes/supplements.minerals'
@@ -49,9 +55,18 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -89,6 +104,11 @@ const RecommendationsRoute = RecommendationsRouteImport.update({
   path: '/recommendations',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ScanRoute = ScanRouteImport.update({
   id: '/scan',
   path: '/scan',
@@ -103,6 +123,16 @@ const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedHistoryRoute = AuthenticatedHistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const CompareIndexRoute = CompareIndexRouteImport.update({
   id: '/compare/',
@@ -189,6 +219,11 @@ const NuraScoreExplainedRoute = NuraScoreExplainedRouteImport.update({
   path: '/nura-score/explained',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductBarcodeRoute = ProductBarcodeRouteImport.update({
+  id: '/product/$barcode',
+  path: '/product/$barcode',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SupplementsIndexRoute = SupplementsIndexRouteImport.update({
   id: '/supplements/',
   path: '/supplements/',
@@ -219,6 +254,7 @@ const SupplementsVitaminsRoute = SupplementsVitaminsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/faq': typeof FaqRoute
@@ -226,9 +262,12 @@ export interface FileRoutesByFullPath {
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/scan': typeof ScanRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/history': typeof AuthenticatedHistoryRoute
   '/compare/cereal': typeof CompareCerealRoute
   '/compare/protein-bars': typeof CompareProteinBarsRoute
   '/compare/protein-powder': typeof CompareProteinPowderRoute
@@ -243,6 +282,7 @@ export interface FileRoutesByFullPath {
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/supplements': typeof LearnSupplementsRoute
   '/nura-score/explained': typeof NuraScoreExplainedRoute
+  '/product/$barcode': typeof ProductBarcodeRoute
   '/supplements/creatine': typeof SupplementsCreatineRoute
   '/supplements/minerals': typeof SupplementsMineralsRoute
   '/supplements/protein-powder': typeof SupplementsProteinPowderRoute
@@ -255,6 +295,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/faq': typeof FaqRoute
@@ -262,9 +303,12 @@ export interface FileRoutesByTo {
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/scan': typeof ScanRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/history': typeof AuthenticatedHistoryRoute
   '/compare/cereal': typeof CompareCerealRoute
   '/compare/protein-bars': typeof CompareProteinBarsRoute
   '/compare/protein-powder': typeof CompareProteinPowderRoute
@@ -279,6 +323,7 @@ export interface FileRoutesByTo {
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/supplements': typeof LearnSupplementsRoute
   '/nura-score/explained': typeof NuraScoreExplainedRoute
+  '/product/$barcode': typeof ProductBarcodeRoute
   '/supplements/creatine': typeof SupplementsCreatineRoute
   '/supplements/minerals': typeof SupplementsMineralsRoute
   '/supplements/protein-powder': typeof SupplementsProteinPowderRoute
@@ -291,7 +336,9 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/faq': typeof FaqRoute
@@ -299,9 +346,12 @@ export interface FileRoutesById {
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/scan': typeof ScanRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/history': typeof AuthenticatedHistoryRoute
   '/compare/cereal': typeof CompareCerealRoute
   '/compare/protein-bars': typeof CompareProteinBarsRoute
   '/compare/protein-powder': typeof CompareProteinPowderRoute
@@ -316,6 +366,7 @@ export interface FileRoutesById {
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/supplements': typeof LearnSupplementsRoute
   '/nura-score/explained': typeof NuraScoreExplainedRoute
+  '/product/$barcode': typeof ProductBarcodeRoute
   '/supplements/creatine': typeof SupplementsCreatineRoute
   '/supplements/minerals': typeof SupplementsMineralsRoute
   '/supplements/protein-powder': typeof SupplementsProteinPowderRoute
@@ -330,6 +381,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/auth'
     | '/contact'
     | '/cookies'
     | '/faq'
@@ -337,9 +389,12 @@ export interface FileRouteTypes {
     | '/methodology'
     | '/privacy'
     | '/recommendations'
+    | '/reset-password'
     | '/scan'
     | '/sitemap.xml'
     | '/terms'
+    | '/dashboard'
+    | '/history'
     | '/compare/cereal'
     | '/compare/protein-bars'
     | '/compare/protein-powder'
@@ -354,6 +409,7 @@ export interface FileRouteTypes {
     | '/learn/nutrition'
     | '/learn/supplements'
     | '/nura-score/explained'
+    | '/product/$barcode'
     | '/supplements/creatine'
     | '/supplements/minerals'
     | '/supplements/protein-powder'
@@ -366,6 +422,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/auth'
     | '/contact'
     | '/cookies'
     | '/faq'
@@ -373,9 +430,12 @@ export interface FileRouteTypes {
     | '/methodology'
     | '/privacy'
     | '/recommendations'
+    | '/reset-password'
     | '/scan'
     | '/sitemap.xml'
     | '/terms'
+    | '/dashboard'
+    | '/history'
     | '/compare/cereal'
     | '/compare/protein-bars'
     | '/compare/protein-powder'
@@ -390,6 +450,7 @@ export interface FileRouteTypes {
     | '/learn/nutrition'
     | '/learn/supplements'
     | '/nura-score/explained'
+    | '/product/$barcode'
     | '/supplements/creatine'
     | '/supplements/minerals'
     | '/supplements/protein-powder'
@@ -401,7 +462,9 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/about'
+    | '/auth'
     | '/contact'
     | '/cookies'
     | '/faq'
@@ -409,9 +472,12 @@ export interface FileRouteTypes {
     | '/methodology'
     | '/privacy'
     | '/recommendations'
+    | '/reset-password'
     | '/scan'
     | '/sitemap.xml'
     | '/terms'
+    | '/_authenticated/dashboard'
+    | '/_authenticated/history'
     | '/compare/cereal'
     | '/compare/protein-bars'
     | '/compare/protein-powder'
@@ -426,6 +492,7 @@ export interface FileRouteTypes {
     | '/learn/nutrition'
     | '/learn/supplements'
     | '/nura-score/explained'
+    | '/product/$barcode'
     | '/supplements/creatine'
     | '/supplements/minerals'
     | '/supplements/protein-powder'
@@ -438,7 +505,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
+  AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
   CookiesRoute: typeof CookiesRoute
   FaqRoute: typeof FaqRoute
@@ -446,6 +515,7 @@ export interface RootRouteChildren {
   MethodologyRoute: typeof MethodologyRoute
   PrivacyRoute: typeof PrivacyRoute
   RecommendationsRoute: typeof RecommendationsRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ScanRoute: typeof ScanRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
@@ -463,6 +533,7 @@ export interface RootRouteChildren {
   LearnNutritionRoute: typeof LearnNutritionRoute
   LearnSupplementsRoute: typeof LearnSupplementsRoute
   NuraScoreExplainedRoute: typeof NuraScoreExplainedRoute
+  ProductBarcodeRoute: typeof ProductBarcodeRoute
   SupplementsCreatineRoute: typeof SupplementsCreatineRoute
   SupplementsMineralsRoute: typeof SupplementsMineralsRoute
   SupplementsProteinPowderRoute: typeof SupplementsProteinPowderRoute
@@ -482,11 +553,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -538,6 +623,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RecommendationsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/scan': {
       id: '/scan'
       path: '/scan'
@@ -558,6 +650,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/history': {
+      id: '/_authenticated/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof AuthenticatedHistoryRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/compare/': {
       id: '/compare/'
@@ -678,6 +784,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NuraScoreExplainedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/product/$barcode': {
+      id: '/product/$barcode'
+      path: '/product/$barcode'
+      fullPath: '/product/$barcode'
+      preLoaderRoute: typeof ProductBarcodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/supplements/': {
       id: '/supplements/'
       path: '/supplements'
@@ -716,9 +829,24 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedHistoryRoute: typeof AuthenticatedHistoryRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedHistoryRoute: AuthenticatedHistoryRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
+  AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
   CookiesRoute: CookiesRoute,
   FaqRoute: FaqRoute,
@@ -726,6 +854,7 @@ const rootRouteChildren: RootRouteChildren = {
   MethodologyRoute: MethodologyRoute,
   PrivacyRoute: PrivacyRoute,
   RecommendationsRoute: RecommendationsRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ScanRoute: ScanRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
@@ -743,6 +872,7 @@ const rootRouteChildren: RootRouteChildren = {
   LearnNutritionRoute: LearnNutritionRoute,
   LearnSupplementsRoute: LearnSupplementsRoute,
   NuraScoreExplainedRoute: NuraScoreExplainedRoute,
+  ProductBarcodeRoute: ProductBarcodeRoute,
   SupplementsCreatineRoute: SupplementsCreatineRoute,
   SupplementsMineralsRoute: SupplementsMineralsRoute,
   SupplementsProteinPowderRoute: SupplementsProteinPowderRoute,

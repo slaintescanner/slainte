@@ -160,3 +160,21 @@
   opacity: 1;
   transform: none;
 }
+
+@keyframes nura-sweep {
+  0% {
+    transform: translateY(-60px);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(60px);
+    opacity: 0.2;
+  }
+}
+
+.nura-scan-sweep {
+  animation: nura-sweep 2s ease-in-out infinite;
+}
