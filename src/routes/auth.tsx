@@ -113,19 +113,19 @@ function AuthPage() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-background px-5 py-16">
       <Link to="/" aria-label="Nura home" className="mb-10">
-        <NuraLogo markClassName="h-14 w-14" wordClassName="text-4xl" />
+        <NuraLogo markClassName="h-10 w-10" wordClassName="text-2xl" />
       </Link>
 
-      <div className="w-full max-w-md space-y-8 text-center">
+      <div className="w-full max-w-md space-y-6 text-center">
         {confirmSent ? (
           <>
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Check your email</h1>
-            <p className="text-xl text-muted-foreground">
+            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Check your email</h1>
+            <p className="text-base text-muted-foreground">
               We sent a confirmation link to {email}. Open it to finish creating your account.
             </p>
             <Button
               variant="outline"
-              className="h-14 w-full text-xl font-bold"
+              className="h-12 w-full text-base font-bold"
               onClick={() => {
                 setConfirmSent(false);
                 setMode("signin");
@@ -136,12 +136,12 @@ function AuthPage() {
           </>
         ) : (
           <>
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
               {mode === "signup" && "Create your account"}
               {mode === "signin" && "Welcome back"}
               {mode === "forgot" && "Reset your password"}
             </h1>
-            <p className="text-xl text-muted-foreground">
+            <p className="text-base text-muted-foreground">
               {mode === "forgot"
                 ? "We will email you a link to set a new password."
                 : "Scan products and keep every scan in one place."}
@@ -153,13 +153,13 @@ function AuthPage() {
                   onClick={handleGoogle}
                   disabled={busy}
                   variant="outline"
-                  className="h-16 w-full rounded-full text-xl font-bold"
+                  className="h-12 w-full rounded-full text-base font-bold"
                 >
                   Continue with Google
                 </Button>
                 <div className="flex items-center gap-4">
                   <span className="h-px flex-1 bg-border" />
-                  <span className="text-base font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                  <span className="text-sm font-bold uppercase tracking-[0.2em] text-muted-foreground">
                     or
                   </span>
                   <span className="h-px flex-1 bg-border" />
@@ -167,9 +167,9 @@ function AuthPage() {
               </>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-5 text-left">
+            <form onSubmit={handleSubmit} className="space-y-4 text-left">
               <div className="space-y-2">
-                <Label htmlFor="email" className="text-lg font-bold">
+                <Label htmlFor="email" className="text-sm font-bold">
                   Email
                 </Label>
                 <Input
@@ -179,13 +179,13 @@ function AuthPage() {
                   autoComplete="email"
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
-                  className="h-14 text-xl"
+                  className="h-11 text-base"
                 />
               </div>
 
               {mode !== "forgot" && (
                 <div className="space-y-2">
-                  <Label htmlFor="password" className="text-lg font-bold">
+                  <Label htmlFor="password" className="text-sm font-bold">
                     Password
                   </Label>
                   <Input
@@ -196,7 +196,7 @@ function AuthPage() {
                     autoComplete={mode === "signup" ? "new-password" : "current-password"}
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
-                    className="h-14 text-xl"
+                    className="h-11 text-base"
                   />
                 </div>
               )}
@@ -204,7 +204,7 @@ function AuthPage() {
               <Button
                 type="submit"
                 disabled={busy}
-                className="h-16 w-full rounded-full text-xl font-bold"
+                className="h-12 w-full rounded-full text-base font-bold"
               >
                 {mode === "signup" && "Create account"}
                 {mode === "signin" && "Sign in"}
@@ -212,7 +212,7 @@ function AuthPage() {
               </Button>
             </form>
 
-            <div className="space-y-3 text-lg font-semibold">
+            <div className="space-y-2 text-sm font-semibold">
               {mode === "signup" && (
                 <button type="button" className="underline" onClick={() => setMode("signin")}>
                   Already have an account? Sign in

@@ -43,32 +43,32 @@ export function WaitlistDialog() {
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="rounded-[2rem] border-border bg-card p-8 text-center sm:max-w-lg sm:p-10">
-        <AppleMark className="mx-auto h-20 w-20" />
+      <DialogContent className="rounded-[2rem] border-border bg-card p-8 text-center sm:max-w-md">
+        <AppleMark className="mx-auto h-12 w-14" />
         <DialogHeader>
-          <DialogTitle className="text-center text-4xl font-extrabold text-primary sm:text-5xl">
+          <DialogTitle className="text-center text-3xl font-extrabold text-primary">
             {status === "done" ? "You're on the list." : "Be first to know."}
           </DialogTitle>
         </DialogHeader>
 
         {status === "done" ? (
           <>
-            <p className="text-xl leading-snug text-muted-foreground sm:text-2xl">
+            <p className="text-sm leading-snug text-muted-foreground">
               We will be in touch when Nura is ready.
             </p>
             <Button
               onClick={() => handleOpenChange(false)}
-              className="mt-4 h-16 w-full rounded-full text-xl font-bold"
+              className="mt-4 h-12 w-full rounded-full text-base font-bold"
             >
               Close
             </Button>
           </>
         ) : (
           <>
-            <p className="text-xl leading-snug text-muted-foreground sm:text-2xl">
+            <p className="text-sm leading-snug text-muted-foreground">
               Nura is coming soon. Join the waitlist for early access.
             </p>
-            <form onSubmit={handleSubmit} className="mt-2 space-y-4">
+            <form onSubmit={handleSubmit} className="mt-2 space-y-3">
               <label htmlFor="waitlist-email" className="sr-only">
                 Email address
               </label>
@@ -79,16 +79,16 @@ export function WaitlistDialog() {
                 placeholder="Email address"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                className="h-16 rounded-full bg-background text-center text-xl"
+                className="h-12 rounded-full bg-background text-center text-base"
                 required
               />
               {status === "error" ? (
-                <p className="text-lg font-semibold text-destructive">{message}</p>
+                <p className="text-sm font-semibold text-destructive">{message}</p>
               ) : null}
               <Button
                 type="submit"
                 disabled={status === "loading"}
-                className="h-16 w-full rounded-full text-xl font-bold"
+                className="h-12 w-full rounded-full text-base font-bold"
               >
                 {status === "loading" ? "Joining..." : "Join the waitlist"}
               </Button>

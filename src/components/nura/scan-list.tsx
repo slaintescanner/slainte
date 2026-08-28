@@ -23,28 +23,28 @@ export function ScanList({
 
   if (scans.length === 0) {
     return (
-      <p className="rounded-3xl border border-dashed border-border bg-card p-10 text-center text-xl text-muted-foreground">
+      <p className="rounded-2xl border border-dashed border-border bg-card p-8 text-center text-base text-muted-foreground">
         No scans yet. Your first scan will show up here.
       </p>
     );
   }
 
   return (
-    <ul className="space-y-4">
+    <ul className="space-y-3">
       {scans.map((scan) => (
         <li
           key={scan.id}
-          className="flex items-center gap-5 rounded-3xl border border-border bg-card p-5"
+          className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4"
         >
           {scan.imageUrl ? (
             <img
               src={scan.imageUrl}
               alt={scan.productName}
               loading="lazy"
-              className="h-20 w-20 shrink-0 rounded-2xl object-contain"
+              className="h-14 w-14 shrink-0 rounded-xl object-contain"
             />
           ) : (
-            <span className="h-20 w-20 shrink-0 rounded-2xl bg-secondary" aria-hidden />
+            <span className="h-14 w-14 shrink-0 rounded-xl bg-secondary" aria-hidden />
           )}
 
           <Link
@@ -52,11 +52,11 @@ export function ScanList({
             params={{ barcode: scan.barcode }}
             className="min-w-0 flex-1"
           >
-            <p className="truncate text-2xl font-bold">{scan.productName}</p>
+            <p className="truncate text-base font-bold">{scan.productName}</p>
             {scan.brand && (
-              <p className="truncate text-lg font-semibold text-muted-foreground">{scan.brand}</p>
+              <p className="truncate text-sm font-semibold text-muted-foreground">{scan.brand}</p>
             )}
-            <p className="text-base font-bold uppercase tracking-[0.15em] text-muted-foreground">
+            <p className="text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">
               {new Date(scan.createdAt).toLocaleDateString()}
             </p>
           </Link>
@@ -66,9 +66,9 @@ export function ScanList({
               type="button"
               aria-label={`Remove ${scan.productName}`}
               onClick={() => remove.mutate(scan.id)}
-              className="rounded-full p-3 text-muted-foreground transition-colors hover:text-foreground"
+              className="rounded-full p-2 text-muted-foreground transition-colors hover:text-foreground"
             >
-              <Trash2 className="h-6 w-6" aria-hidden />
+              <Trash2 className="h-4 w-4" aria-hidden />
             </button>
           )}
         </li>

@@ -22,8 +22,8 @@ export const Route = createFileRoute("/_authenticated/history")({
     ],
   }),
   component: History,
-  errorComponent: () => <p className="p-10 text-xl">Your history didn't load. Please refresh.</p>,
-  notFoundComponent: () => <p className="p-10 text-xl">Not found.</p>,
+  errorComponent: () => <p className="p-10 text-base">Your history didn't load. Please refresh.</p>,
+  notFoundComponent: () => <p className="p-10 text-base">Not found.</p>,
 });
 
 function History() {
@@ -33,11 +33,11 @@ function History() {
     <WaitlistProvider>
       <Header />
       <main className="mx-auto w-full max-w-4xl px-5 pb-24 pt-14 sm:px-8">
-        <h1 className="text-center text-5xl font-bold tracking-tight sm:text-7xl">Your scans</h1>
-        <p className="pt-6 text-center text-xl text-muted-foreground sm:text-2xl">
+        <h1 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">Your scans</h1>
+        <p className="pt-4 text-center text-base text-muted-foreground sm:text-lg">
           {scans.length === 1 ? "1 product scanned" : `${scans.length} products scanned`}
         </p>
-        <div className="pt-14">
+        <div className="pt-10">
           <ScanList scans={scans} removable />
         </div>
       </main>

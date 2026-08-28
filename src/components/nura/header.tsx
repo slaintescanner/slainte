@@ -27,17 +27,17 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+      <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-3 sm:px-8">
         <Link to="/" aria-label="Nura home">
-          <NuraLogo markClassName="h-10 w-10" wordClassName="text-3xl sm:text-4xl" />
+          <NuraLogo markClassName="h-8 w-8" wordClassName="text-xl sm:text-2xl" />
         </Link>
 
-        <div className="flex items-center gap-3 sm:gap-5">
+        <div className="flex items-center gap-3 sm:gap-4">
           {user ? (
             <>
               <Link
                 to="/scan"
-                className="hidden text-xl font-bold text-foreground underline-offset-8 hover:underline sm:inline"
+                className="hidden text-sm font-bold text-foreground underline-offset-8 hover:underline sm:inline"
               >
                 Scan
               </Link>
@@ -45,19 +45,19 @@ export function Header() {
                 <DropdownMenuTrigger asChild>
                   <Button
                     variant="outline"
-                    className="h-12 rounded-full px-6 text-lg font-bold sm:h-14 sm:px-7 sm:text-xl"
+                    className="h-10 rounded-full px-4 text-sm font-bold sm:h-10 sm:px-5"
                   >
                     Account
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="min-w-56">
-                  <DropdownMenuItem asChild className="text-lg font-semibold">
+                <DropdownMenuContent align="end" className="min-w-48">
+                  <DropdownMenuItem asChild className="text-sm font-semibold">
                     <Link to="/dashboard">Dashboard</Link>
                   </DropdownMenuItem>
-                  <DropdownMenuItem asChild className="text-lg font-semibold">
+                  <DropdownMenuItem asChild className="text-sm font-semibold">
                     <Link to="/history">History</Link>
                   </DropdownMenuItem>
-                  <DropdownMenuItem onSelect={handleSignOut} className="text-lg font-semibold">
+                  <DropdownMenuItem onSelect={handleSignOut} className="text-sm font-semibold">
                     Sign out
                   </DropdownMenuItem>
                 </DropdownMenuContent>
@@ -68,13 +68,14 @@ export function Header() {
               <button
                 type="button"
                 onClick={openWaitlist}
-                className="hidden text-xl font-semibold text-muted-foreground underline-offset-8 hover:underline sm:inline"
+                className="hidden text-sm font-semibold text-muted-foreground underline-offset-8 hover:underline sm:inline"
               >
                 Join the waitlist
               </button>
               <Button
                 asChild
-                className="h-12 rounded-full px-6 text-lg font-bold sm:h-14 sm:px-8 sm:text-xl"
+                size="sm"
+                className="h-10 rounded-full px-4 text-sm font-bold"
                 disabled={loading}
               >
                 <Link to="/auth">Sign in</Link>

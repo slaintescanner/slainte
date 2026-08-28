@@ -45,13 +45,13 @@ function ResetPasswordPage() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-background px-5 py-16">
       <Link to="/" aria-label="Nura home" className="mb-10">
-        <NuraLogo markClassName="h-14 w-14" wordClassName="text-4xl" />
+        <NuraLogo markClassName="h-10 w-10" wordClassName="text-2xl" />
       </Link>
-      <div className="w-full max-w-md space-y-8 text-center">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Set a new password</h1>
-        <form onSubmit={handleSubmit} className="space-y-5 text-left">
+      <div className="w-full max-w-md space-y-6 text-center">
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Set a new password</h1>
+        <form onSubmit={handleSubmit} className="space-y-4 text-left">
           <div className="space-y-2">
-            <Label htmlFor="password" className="text-lg font-bold">
+            <Label htmlFor="password" className="text-sm font-bold">
               New password
             </Label>
             <Input
@@ -62,13 +62,13 @@ function ResetPasswordPage() {
               autoComplete="new-password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              className="h-14 text-xl"
+              className="h-11 text-base"
             />
           </div>
           <Button
             type="submit"
             disabled={busy}
-            className="h-16 w-full rounded-full text-xl font-bold"
+            className="h-12 w-full rounded-full text-base font-bold"
           >
             Save password
           </Button>

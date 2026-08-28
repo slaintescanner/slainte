@@ -38,7 +38,7 @@ function ScanRoute() {
   if (loading) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-[oklch(0.22_0.03_160)]">
-        <p className="text-xl font-bold text-white/70">Loading</p>
+        <p className="text-base font-bold text-white/70">Loading</p>
       </main>
     );
   }
@@ -50,19 +50,19 @@ function SignInGate() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-8 bg-background px-5 py-16 text-center">
       <Link to="/" aria-label="Nura home">
-        <NuraLogo markClassName="h-14 w-14" wordClassName="text-4xl" />
+        <NuraLogo markClassName="h-10 w-10" wordClassName="text-2xl" />
       </Link>
-      <h1 className="max-w-2xl text-4xl font-bold tracking-tight sm:text-6xl">
+      <h1 className="max-w-2xl text-2xl font-bold tracking-tight sm:text-3xl">
         Sign in to start scanning
       </h1>
-      <p className="max-w-xl text-xl text-muted-foreground sm:text-2xl">
+      <p className="max-w-xl text-base text-muted-foreground sm:text-lg">
         An account keeps every scan in your history, so you can come back to a product later.
       </p>
-      <div className="flex flex-col gap-4 sm:flex-row">
-        <Button asChild className="h-16 rounded-full px-10 text-xl font-bold">
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <Button asChild className="h-12 rounded-full px-8 text-base font-bold">
           <Link to="/auth">Create your account</Link>
         </Button>
-        <Button asChild variant="outline" className="h-16 rounded-full px-10 text-xl font-bold">
+        <Button asChild variant="outline" className="h-12 rounded-full px-8 text-base font-bold">
           <Link to="/how-nura-works">How Nura works</Link>
         </Button>
       </div>
@@ -156,7 +156,7 @@ function ScannerScreen() {
               await reset();
               void start();
             }}
-            className="h-16 rounded-full px-10 text-xl font-bold"
+            className="h-12 rounded-full px-8 text-base font-bold"
           >
             Scan again
           </Button>

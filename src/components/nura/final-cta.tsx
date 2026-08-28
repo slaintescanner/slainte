@@ -8,26 +8,26 @@ export function FinalCta() {
   const { openWaitlist } = useWaitlist();
 
   return (
-    <section className="bg-surface px-5 py-28 sm:px-8 sm:py-40">
+    <section className="bg-surface px-5 py-24 sm:px-8 sm:py-32">
       <Reveal className="mx-auto flex max-w-4xl flex-col items-center text-center">
-        <AppleMark className="h-28 w-28 sm:h-36 sm:w-36" />
-        <h2 className="mt-10 text-[3.75rem] font-extrabold leading-[0.95] text-primary sm:text-[7rem]">
+        <AppleMark className="h-20 w-20" />
+        <h2 className="mt-8 text-4xl font-extrabold leading-[0.95] text-primary sm:text-6xl">
           Know what's inside.
         </h2>
-        <p className="mt-6 text-2xl font-semibold text-muted-foreground sm:text-4xl">
+        <p className="mt-5 text-lg font-semibold text-muted-foreground">
           Start scanning in under a minute.
         </p>
         <Button
           asChild
           size="lg"
-          className="mt-10 h-16 rounded-full px-10 text-xl font-bold shadow-soft sm:h-20 sm:px-14 sm:text-2xl"
+          className="mt-8 h-14 rounded-full px-9 text-base font-bold shadow-soft"
         >
           <Link to="/auth">Create your free account</Link>
         </Button>
         <button
           type="button"
           onClick={openWaitlist}
-          className="mt-5 text-lg font-semibold text-muted-foreground underline underline-offset-8 sm:text-xl"
+          className="mt-4 text-sm font-semibold text-muted-foreground underline underline-offset-8 sm:text-base"
         >
           Or join the waitlist for updates
         </button>
