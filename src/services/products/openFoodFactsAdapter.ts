@@ -157,18 +157,35 @@ export function mapOffProduct(barcode: string, raw: OffProduct): Product | null 
   };
 }
 
-const SOURCES: Array<{ host: string; source: string }> = [
-  { host: "world.openfoodfacts.org", source: "open_food_facts" },
-  { host: "world.openproductsfacts.org", source: "open_products_facts" },
-  { host: "world.openbeautyfacts.org", source: "open_beauty_facts" },
+const SOURCES: Array<{ host: string; source: string; v3: boolean }> = [
+  { host: "world.openfoodfacts.org", source: "open_food_facts", v3: true },
+  { host: "world.openproductsfacts.org", source: "open_products_facts", v3: false },
+  { host: "world.openbeautyfacts.org", source: "open_beauty_facts", v3: false },
 ];
 
-async function fetchFromHost(
+/** The source record exactly as the open database returned it, plus provenance. */
+export interface RawLookup {
+  product: Product;
+  raw: OffProduct;
+  source: string;
+  host: string;
+  /** The barcode variant that actually resolved. */
+  matchedCode: string;
+  url: string;
+  apiVersion: "v3" | "v2";
+}
+
+async function fetchRawFromHost(
   barcode: string,
   host: string,
   source: string,
-): Promise<Product | null> {
-  const url = `https://${host}/api/v2/product/${encodeURIComponent(barcode)}.json?fields=${FIELDS}`;
+  version: "v3" | "v2",
+): Promise<RawLookup | null> {
+  const path =
+    version === "v3"
+      ? `/api/v3/product/${encodeURIComponent(barcode)}?fields=${FIELDS}`
+      : `/api/v2/product/${encodeURIComponent(barcode)}.json?fields=${FIELDS}`;
+  const url = `https://${host}${path}`;
 
   const response = await fetch(url, {
     headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
@@ -177,11 +194,34 @@ async function fetchFromHost(
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`${host} responded ${response.status}`);
 
-  const body = (await response.json()) as { status?: number; product?: OffProduct };
-  if (!body.product || body.status === 0) return null;
+  const body = (await response.json()) as {
+    status?: number | string;
+    product?: OffProduct;
+  };
+  // v2 uses status 0 for a miss, v3 uses the string "failure".
+  if (!body.product || body.status === 0 || body.status === "failure") return null;
 
   const product = mapOffProduct(barcode, body.product);
-  return product ? { ...product, source } : null;
+  if (!product) return null;
+
+  return {
+    product: { ...product, source },
+    raw: body.product,
+    source,
+    host,
+    matchedCode: barcode,
+    url: `https://${host}/product/${encodeURIComponent(barcode)}`,
+    apiVersion: version,
+  };
+}
+
+async function fetchFromHost(
+  barcode: string,
+  host: string,
+  source: string,
+): Promise<Product | null> {
+  const found = await fetchRawFromHost(barcode, host, source, "v2");
+  return found?.product ?? null;
 }
 
 /** Barcode variants worth trying: EAN 13 and UPC 12 differ by a leading zero. */
@@ -196,17 +236,25 @@ function barcodeVariants(barcode: string): string[] {
 /**
  * Looks a barcode up across the open product databases: food first, then the
  * general products and personal care catalogues, which hold most supplements.
+ * The food database is read through API v3, falling back to v2 so an outage or
+ * schema change never costs us a lookup that used to work.
  */
-export async function lookupProduct(barcode: string): Promise<Product | null> {
+export async function lookupProductRaw(barcode: string): Promise<RawLookup | null> {
   let networkError: unknown = null;
 
   for (const code of barcodeVariants(barcode)) {
-    for (const { host, source } of SOURCES) {
-      try {
-        const product = await fetchFromHost(code, host, source);
-        if (product) return { ...product, id: barcode, barcode };
-      } catch (error) {
-        networkError = error;
+    for (const { host, source, v3 } of SOURCES) {
+      const versions: Array<"v3" | "v2"> = v3 ? ["v3", "v2"] : ["v2"];
+      for (const version of versions) {
+        try {
+          const found = await fetchRawFromHost(code, host, source, version);
+          if (found) {
+            return { ...found, product: { ...found.product, id: barcode, barcode } };
+          }
+          break;
+        } catch (error) {
+          networkError = error;
+        }
       }
     }
   }
@@ -215,7 +263,14 @@ export async function lookupProduct(barcode: string): Promise<Product | null> {
   return null;
 }
 
+export async function lookupProduct(barcode: string): Promise<Product | null> {
+  const found = await lookupProductRaw(barcode);
+  return found?.product ?? null;
+}
+
 /** Kept for callers that only want the food database. */
 export async function fetchFromOpenFoodFacts(barcode: string): Promise<Product | null> {
   return fetchFromHost(barcode, "world.openfoodfacts.org", "open_food_facts");
+}
+
 }
