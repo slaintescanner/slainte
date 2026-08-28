@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { NuraLogo } from "@/components/nura/logo";
 
 const title = "Terms of Use: Nura";
-const description = "The terms that apply to this Nura website and the Nura waitlist.";
+const description = "The terms that apply to this Nura website and your account.";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
@@ -30,13 +30,6 @@ function TermsPage() {
           <p className="mt-2">
             Nura is not released yet. Everything shown here previews the product and may change.
             Scores shown on this page are examples.
-          </p>
-        </div>
-        <div>
-          <h2 className="text-base font-extrabold text-primary sm:text-lg">The waitlist</h2>
-          <p className="mt-2">
-            Joining the waitlist does not guarantee access at launch, and there is no charge for
-            joining.
           </p>
         </div>
         <div>

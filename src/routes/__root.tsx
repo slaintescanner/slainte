@@ -83,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Scan food and supplements for a simple 0 to 100 Nura Score. Join the waitlist for early access.",
+          "Scan food and supplements for a simple 0 to 100 Nura Score. Create a free account to start scanning.",
       },
       { name: "author", content: "Nura" },
       { property: "og:type", content: "website" },

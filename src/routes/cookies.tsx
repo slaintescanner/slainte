@@ -35,8 +35,7 @@ function CookiesPage() {
 
       <Block tone="card" title="What we use today">
         <p>
-          The waitlist form requires only the technical storage needed to load the site and submit your
-          email address.
+          The site uses only the technical storage needed to load pages and keep you signed in.
         </p>
         <p>
           If analytics or marketing cookies are introduced, this page will list them along with their
