@@ -3,6 +3,10 @@ import type { Product } from "./types";
 const FIELDS = [
   "code",
   "product_name",
+  "product_name_en",
+  "generic_name",
+  "generic_name_en",
+  "abbreviated_product_name",
   "brands",
   "image_front_url",
   "image_url",
@@ -30,8 +34,21 @@ function cleanTag(tag: string): string {
 
 /** Converts an Open Food Facts payload into the normalised Nura product. */
 export function mapOffProduct(barcode: string, raw: OffProduct): Product | null {
-  const name = typeof raw["product_name"] === "string" ? raw["product_name"].trim() : "";
-  if (!name) return null;
+  const nameKeys = [
+    "product_name",
+    "product_name_en",
+    "abbreviated_product_name",
+    "generic_name",
+    "generic_name_en",
+  ];
+  let name = "";
+  for (const key of nameKeys) {
+    const value = raw[key];
+    if (typeof value === "string" && value.trim()) {
+      name = value.trim();
+      break;
+    }
+  }
 
   const nutrimentsRaw = (raw["nutriments"] ?? {}) as Record<string, unknown>;
   const categories = Array.isArray(raw["categories_tags"]) ? (raw["categories_tags"] as string[]) : [];
@@ -46,6 +63,13 @@ export function mapOffProduct(barcode: string, raw: OffProduct): Product | null 
   const image =
     (typeof raw["image_front_url"] === "string" ? raw["image_front_url"] : undefined) ??
     (typeof raw["image_url"] === "string" ? raw["image_url"] : undefined);
+
+  if (!name) {
+    // Some records carry a brand and a category but no product name yet.
+    const fallbackCategory = categories.length ? cleanTag(categories[categories.length - 1]!) : "";
+    name = [brands, fallbackCategory].filter(Boolean).join(" ").trim();
+  }
+  if (!name) return null;
 
   return {
     id: barcode,
