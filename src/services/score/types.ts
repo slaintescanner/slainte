@@ -29,10 +29,10 @@ export interface IngredientAssessment {
   evidenceLevel: "strong" | "moderate" | "limited" | "insufficient";
   explanation: string;
   /** Master flags such as the EU colour warning or sulphite labelling. */
-  flags?: string[];
-  euFoodStatus?: string;
-  regulatoryNote?: string;
-  functionalClass?: string;
+  flags?: string[] | undefined;
+  euFoodStatus?: string | undefined;
+  regulatoryNote?: string | undefined;
+  functionalClass?: string | undefined;
 }
 
 export interface ConfidenceCheck {
