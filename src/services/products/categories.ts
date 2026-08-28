@@ -56,7 +56,7 @@ const RULES: Array<{ category: NuraCategory; keywords: string[]; confidence: Cat
   { category: "plant_milk", keywords: ["oat drink", "soy drink", "almond drink", "plant milk", "plant-based milk", "oat milk", "soy milk", "almond milk"], confidence: "high" },
   { category: "milk", keywords: ["milk", "dairy drink"], confidence: "medium" },
   { category: "yogurt", keywords: ["yogurt", "yoghurt", "yaourt"], confidence: "high" },
-  { category: "chocolate", keywords: ["chocolate", "cocoa spread", "chocolat"], confidence: "high" },
+  { category: "chocolate", keywords: ["chocolate", "cocoa", "chocolat", "hazelnut spread"], confidence: "high" },
   { category: "biscuits", keywords: ["biscuit", "cookie", "cracker"], confidence: "high" },
   { category: "sweets", keywords: ["candy", "sweets", "confectionery", "gum", "jelly"], confidence: "high" },
   { category: "crisps", keywords: ["crisp", "chips", "tortilla"], confidence: "high" },
