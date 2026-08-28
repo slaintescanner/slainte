@@ -24,7 +24,7 @@ const columns: { heading: string; links: { label: string; to: string }[] }[] = [
 
 export function Footer() {
   return (
-    <footer className="relative w-full overflow-hidden border-t border-border bg-background">
+    <footer className="relative w-full overflow-hidden border-t border-border bg-card">
       {/* Full-bleed decorative landscape, anchored to the bottom edge */}
       <div
         aria-hidden="true"
@@ -32,7 +32,7 @@ export function Footer() {
         style={{
           backgroundImage: `url(${footerLandscape.url})`,
           backgroundRepeat: "no-repeat",
-          backgroundPosition: "bottom center",
+          backgroundPosition: "bottom right",
           backgroundSize: "cover",
         }}
       />
