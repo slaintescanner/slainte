@@ -2,11 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { AppleMark } from "./logo";
 import { Reveal } from "./section";
-import { useWaitlist } from "./waitlist-context";
 
 export function FinalCta() {
-  const { openWaitlist } = useWaitlist();
-
   return (
     <section className="bg-surface px-5 py-24 sm:px-8 sm:py-32">
       <Reveal className="mx-auto flex max-w-4xl flex-col items-center text-center">
@@ -24,13 +21,6 @@ export function FinalCta() {
         >
           <Link to="/auth">Create your free account</Link>
         </Button>
-        <button
-          type="button"
-          onClick={openWaitlist}
-          className="mt-4 text-sm font-semibold text-muted-foreground underline underline-offset-8 sm:text-base"
-        >
-          Or join the waitlist for updates
-        </button>
       </Reveal>
     </section>
   );

@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { Header } from "@/components/nura/header";
-import { WaitlistProvider } from "@/components/nura/waitlist-context";
 import { listScans } from "@/services/products/products.functions";
 import { ScanList } from "@/components/nura/scan-list";
 
@@ -30,7 +29,7 @@ function History() {
   const { data: scans } = useSuspenseQuery(scansQuery);
 
   return (
-    <WaitlistProvider>
+    <>
       <Header />
       <main className="mx-auto w-full max-w-4xl px-5 pb-24 pt-14 sm:px-8">
         <h1 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">Your scans</h1>
@@ -41,6 +40,6 @@ function History() {
           <ScanList scans={scans} removable />
         </div>
       </main>
-    </WaitlistProvider>
+    </>
   );
 }

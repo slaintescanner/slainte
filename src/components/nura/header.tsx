@@ -1,7 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { NuraLogo } from "./logo";
-import { useWaitlist } from "./waitlist-context";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -13,7 +12,6 @@ import { useSession } from "@/hooks/use-session";
 import { supabase } from "@/integrations/supabase/client";
 
 export function Header() {
-  const { openWaitlist } = useWaitlist();
   const { user, loading } = useSession();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -64,23 +62,14 @@ export function Header() {
               </DropdownMenu>
             </>
           ) : (
-            <>
-              <button
-                type="button"
-                onClick={openWaitlist}
-                className="hidden text-sm font-semibold text-muted-foreground underline-offset-8 hover:underline sm:inline"
-              >
-                Join the waitlist
-              </button>
-              <Button
-                asChild
-                size="sm"
-                className="h-10 rounded-full px-4 text-sm font-bold"
-                disabled={loading}
-              >
-                <Link to="/auth">Sign in</Link>
-              </Button>
-            </>
+            <Button
+              asChild
+              size="sm"
+              className="h-10 rounded-full px-4 text-sm font-bold"
+              disabled={loading}
+            >
+              <Link to="/auth">Sign in</Link>
+            </Button>
           )}
         </div>
       </div>

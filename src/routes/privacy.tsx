@@ -3,7 +3,7 @@ import { NuraLogo } from "@/components/nura/logo";
 
 const title = "Privacy Policy: Nura";
 const description =
-  "How Nura handles the information you share, including waitlist email addresses.";
+  "How Nura handles the information you share when you create an account and use the app.";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -31,15 +31,15 @@ function PrivacyPage() {
         <div>
           <h2 className="text-base font-extrabold text-primary sm:text-lg">What we collect</h2>
           <p className="mt-2">
-            If you join the waitlist we store the email address you give us, plus the date you
-            joined. Nothing else is collected on this page.
+            When you create an account we store your email address and a Nura profile. We also keep
+            the products you scan so you can revisit your history.
           </p>
         </div>
         <div>
           <h2 className="text-base font-extrabold text-primary sm:text-lg">How we use it</h2>
           <p className="mt-2">
-            We use your email address only to tell you when Nura is available. We do not sell it or
-            share it with advertisers.
+            We use your details to run your account and show your scan history. We do not sell your
+            information or share it with advertisers.
           </p>
         </div>
         <div>
@@ -49,7 +49,7 @@ function PrivacyPage() {
             <a className="font-bold text-primary underline" href="mailto:hello@nura.app">
               hello@nura.app
             </a>{" "}
-            at any time and we will remove you from the waitlist.
+            at any time and we will remove your account and data.
           </p>
         </div>
       </div>

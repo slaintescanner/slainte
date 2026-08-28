@@ -2,11 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { PhoneMockup, ScoreScreen } from "./phone-mockup";
 import { Reveal } from "./section";
-import { useWaitlist } from "./waitlist-context";
 
 export function Hero() {
-  const { openWaitlist } = useWaitlist();
-
   return (
     <section className="relative overflow-hidden bg-background px-5 pb-20 pt-14 text-center sm:px-8 sm:pb-28 sm:pt-20">
       <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-surface" />
@@ -29,13 +26,6 @@ export function Hero() {
             >
               <Link to="/auth">Create your free account</Link>
             </Button>
-            <button
-              type="button"
-              onClick={openWaitlist}
-              className="text-sm font-semibold text-muted-foreground underline underline-offset-8 sm:text-base"
-            >
-              Or join the waitlist for updates
-            </button>
           </div>
         </Reveal>
 

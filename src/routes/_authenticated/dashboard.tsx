@@ -3,7 +3,6 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ScanLine } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Header } from "@/components/nura/header";
-import { WaitlistProvider } from "@/components/nura/waitlist-context";
 import { listScans } from "@/services/products/products.functions";
 import { ScanList } from "@/components/nura/scan-list";
 
@@ -33,7 +32,7 @@ function Dashboard() {
   const recent = scans.slice(0, 6);
 
   return (
-    <WaitlistProvider>
+    <>
       <Header />
       <main className="mx-auto w-full max-w-4xl px-5 pb-24 pt-14 sm:px-8">
         <h1 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">
@@ -66,6 +65,6 @@ function Dashboard() {
           </div>
         </section>
       </main>
-    </WaitlistProvider>
+    </>
   );
 }

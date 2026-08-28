@@ -1,8 +1,6 @@
 import { useEffect } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useSession } from "@/hooks/use-session";
-import { WaitlistProvider } from "@/components/nura/waitlist-context";
-import { WaitlistDialog } from "@/components/nura/waitlist-dialog";
 import { Header } from "@/components/nura/header";
 import { Hero } from "@/components/nura/hero";
 import { Steps } from "@/components/nura/steps";
@@ -17,7 +15,7 @@ import { Footer } from "@/components/nura/footer";
 
 const title = "Nura: Know what's inside";
 const description =
-  "Scan food and supplements. Get a simple 0 to 100 Nura Score and understand why. Join the waitlist for early access.";
+  "Scan food and supplements. Get a simple 0 to 100 Nura Score and understand why.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -44,7 +42,7 @@ function Index() {
   if (!loading && user) return null;
 
   return (
-    <WaitlistProvider>
+    <>
       <Header />
       <main>
         <h1 className="sr-only">Nura: know what's inside your food and supplements</h1>
@@ -59,7 +57,6 @@ function Index() {
         <FinalCta />
       </main>
       <Footer />
-      <WaitlistDialog />
-    </WaitlistProvider>
+    </>
   );
 }
