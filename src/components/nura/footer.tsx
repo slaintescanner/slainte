@@ -32,7 +32,7 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="grid w-full gap-8 text-center sm:grid-cols-2 lg:grid-cols-3">
+        <div className="flex w-full justify-center gap-16 text-center sm:gap-24">
           {columns.map((column) => (
             <div key={column.heading}>
               <h2 className="text-xs font-extrabold uppercase tracking-[0.18em] text-accent-foreground sm:text-sm">
