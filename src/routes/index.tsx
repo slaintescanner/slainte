@@ -32,7 +32,7 @@ function Index() {
     <>
       <Header />
       <main>
-        <h1 className="sr-only">Nura: know what's inside your food and supplements</h1>
+        <h1 className="sr-only">Nura: scan food and supplements</h1>
         <Hero />
         <Steps />
         <ScoreDemo />
