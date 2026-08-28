@@ -135,12 +135,7 @@ function ProductPage() {
           </section>
         )}
 
-        {score && (
-          <AdditiveBreakdown
-            additives={score.additives}
-            ingredientScore={score.ingredientScore}
-          />
-        )}
+        {score && <AdditiveBreakdown additives={score.additives} />}
 
         <Nutrition product={product} />
 
