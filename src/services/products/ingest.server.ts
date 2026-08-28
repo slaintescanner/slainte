@@ -48,7 +48,7 @@ export async function ingestProductRecord(input: {
     supabaseAdmin.from("nura_product_allergens").delete().eq("product_id", productId),
   ]);
 
-  const writes: Array<Promise<unknown>> = [];
+  const writes: Array<PromiseLike<unknown>> = [];
 
   if (normalised.ingredients.length > 0) {
     writes.push(
