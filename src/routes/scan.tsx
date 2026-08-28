@@ -79,7 +79,14 @@ function ScannerScreen() {
     async (barcode: string) => {
       try {
         const result = await lookupProduct({ data: { barcode } });
-        if (!result.found) return result.reason === "not_found" ? "not_found" : "error";
+        if (!result.found) {
+          if (result.reason === "not_found") {
+            // Send them to the product page, where they can add the missing product.
+            void navigate({ to: "/product/$barcode", params: { barcode } });
+            return "not_found" as const;
+          }
+          return "error" as const;
+        }
         await recordScan({ data: { barcode } }).catch(() => {});
         void navigate({ to: "/product/$barcode", params: { barcode } });
         return "found" as const;
