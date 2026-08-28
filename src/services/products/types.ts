@@ -28,10 +28,38 @@ export interface Product {
   source: string;
 }
 
+/** Allergen line as declared by the source, never inferred by Nura. */
+export interface AllergenDeclaration {
+  allergen: string;
+  status: "contains" | "may_contain" | "traces" | "unknown";
+}
+
+/**
+ * Provenance and completeness for a product record. This describes the data,
+ * not the food, and is shown separately from the Nura Score.
+ */
+export interface ProductDataLayer {
+  qualityScore: number;
+  completeness: "complete" | "good" | "partial" | "limited" | "insufficient";
+  completenessLabel: string;
+  missing: string[];
+  allergens: AllergenDeclaration[];
+  nuraCategory: string;
+  categoryConfidence: string;
+  ingredientsCount: number;
+  additivesCount: number;
+  sourceName: string;
+  sourceUrl?: string | undefined;
+  sourceLastUpdated?: string | undefined;
+  sourceLicense?: string | undefined;
+  servingSize?: string | undefined;
+}
+
 export type ProductLookupResult =
-  | { found: true; product: Product }
+  | { found: true; product: Product; dataLayer?: ProductDataLayer | undefined }
   | { found: false; reason: "not_found" }
   | { found: false; reason: "network_error" };
+
 
 export interface ScanRecord {
   id: string;
