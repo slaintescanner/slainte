@@ -17,7 +17,7 @@ function verdict(result: NuraScoreResult): string {
     case "Good":
       return "Mostly good for you.";
     case "Consider":
-      return "Be careful - check the additives.";
+      return "Okay in moderation.";
     default:
       return "Avoid - several risky additives.";
   }
