@@ -56,10 +56,6 @@ export function ScoreCard({ result }: { result: NuraScoreResult }) {
         </ul>
       )}
 
-      <p className="text-center text-xs text-muted-foreground">
-        Calculated with deterministic rules based on the updated Nutri-Score nutrient profile plus
-        Nura's ingredient and quality layers. Decision support, not medical advice.
-      </p>
     </section>
   );
 }
