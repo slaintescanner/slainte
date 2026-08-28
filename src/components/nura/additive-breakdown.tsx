@@ -53,7 +53,9 @@ export function AdditiveBreakdown({
   const sorted = [...additives].sort(
     (a, b) => ORDER.indexOf(a.concern) - ORDER.indexOf(b.concern),
   );
-  const flaggedCount = sorted.filter((item) => item.concern !== "none").length;
+  const flaggedCount = sorted.filter(
+    (item) => item.concern === "high" || item.concern === "moderate",
+  ).length;
 
   return (
     <section className="space-y-4">
