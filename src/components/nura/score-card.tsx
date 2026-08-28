@@ -32,7 +32,7 @@ export function ScoreCard({ result }: { result: NuraScoreResult }) {
         <h2 className="text-xs font-bold uppercase tracking-[0.22em] text-muted-foreground">
           Nura Score
         </h2>
-        <p className={`pt-2 text-[4.5rem] font-bold leading-none ${toneClasses(result.score)}`}>
+        <p className={`pt-2 text-[4.5rem] font-bold leading-none ${scoreTone(result.score).text}`}>
           {result.score}
           <span className="text-2xl text-muted-foreground"> / 100</span>
         </p>
