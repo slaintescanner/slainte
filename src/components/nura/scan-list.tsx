@@ -36,16 +36,11 @@ export function ScanList({
           key={scan.id}
           className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4"
         >
-          {scan.imageUrl ? (
-            <img
-              src={scan.imageUrl}
-              alt={scan.productName}
-              loading="lazy"
-              className="h-14 w-14 shrink-0 rounded-xl object-contain"
-            />
-          ) : (
-            <span className="h-14 w-14 shrink-0 rounded-xl bg-secondary" aria-hidden />
-          )}
+          <ProductImage
+            src={scan.imageUrl}
+            alt={scan.productName}
+            className="h-14 w-14 shrink-0 rounded-xl"
+          />
 
           <Link
             to="/product/$barcode"
