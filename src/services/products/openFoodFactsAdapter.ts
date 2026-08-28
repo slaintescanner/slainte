@@ -14,16 +14,29 @@ const FIELDS = [
   "image_small_url",
   "selected_images",
   "images",
+  "categories",
   "categories_tags",
   "ingredients_text",
+  "ingredients",
+  "ingredients_n",
   "additives_tags",
+  "allergens_tags",
+  "traces_tags",
+  "countries",
+  "countries_tags",
+  "serving_size",
+  "serving_quantity",
+  "nutriscore_grade",
   "nova_group",
   "nutriments",
   "nutriscore_data",
   "labels_tags",
+  "last_modified_t",
 ].join(",");
 
-const USER_AGENT = "Nura/0.1 (hello@nurascan.app)";
+// Open Food Facts asks for an identifying agent with a contact route.
+const USER_AGENT = "NURA/1.0 (https://nurascan.lovable.app; contact@nurascan.lovable.app)";
+
 
 type OffProduct = Record<string, unknown>;
 
