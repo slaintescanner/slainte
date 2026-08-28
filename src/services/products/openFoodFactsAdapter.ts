@@ -9,7 +9,11 @@ const FIELDS = [
   "abbreviated_product_name",
   "brands",
   "image_front_url",
+  "image_front_small_url",
   "image_url",
+  "image_small_url",
+  "selected_images",
+  "images",
   "categories_tags",
   "ingredients_text",
   "additives_tags",
@@ -31,6 +35,45 @@ function num(value: unknown): number | undefined {
 function cleanTag(tag: string): string {
   return tag.replace(/^[a-z]{2}:/, "").replace(/-/g, " ");
 }
+
+function str(value: unknown): string | undefined {
+  return typeof value === "string" && value.trim().startsWith("http") ? value.trim() : undefined;
+}
+
+/**
+ * Picks the real front-of-pack photo for a record. Open Food Facts stores the
+ * chosen photo in several places depending on how the record was edited, so we
+ * walk them from the largest front image down to any uploaded image, rather
+ * than showing a stand-in.
+ */
+function pickImage(raw: OffProduct): string | undefined {
+  const direct =
+    str(raw["image_front_url"]) ??
+    str(raw["image_url"]) ??
+    str(raw["image_front_small_url"]) ??
+    str(raw["image_small_url"]);
+  if (direct) return direct;
+
+  const selected = raw["selected_images"] as
+    | Record<string, Record<string, Record<string, unknown>>>
+    | undefined;
+  if (selected && typeof selected === "object") {
+    for (const key of ["front", "packaging", "ingredients", "nutrition"]) {
+      const group = selected[key];
+      if (!group) continue;
+      for (const size of ["display", "small", "thumb"]) {
+        const byLocale = group[size];
+        if (!byLocale || typeof byLocale !== "object") continue;
+        for (const value of Object.values(byLocale)) {
+          const url = str(value);
+          if (url) return url;
+        }
+      }
+    }
+  }
+  return undefined;
+}
+
 
 /** Converts an Open Food Facts payload into the normalised Nura product. */
 export function mapOffProduct(barcode: string, raw: OffProduct): Product | null {
@@ -60,9 +103,7 @@ export function mapOffProduct(barcode: string, raw: OffProduct): Product | null 
   ).map((tag) => cleanTag(tag).toUpperCase());
 
   const brands = typeof raw["brands"] === "string" ? raw["brands"].split(",")[0]?.trim() : undefined;
-  const image =
-    (typeof raw["image_front_url"] === "string" ? raw["image_front_url"] : undefined) ??
-    (typeof raw["image_url"] === "string" ? raw["image_url"] : undefined);
+  const image = pickImage(raw);
 
   if (!name) {
     // Some records carry a brand and a category but no product name yet.

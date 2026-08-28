@@ -57,6 +57,10 @@
   --color-sidebar-ring: var(--sidebar-ring);
   --shadow-soft: 0 1px 2px oklch(0.371 0.067 163.3 / 0.04), 0 12px 32px oklch(0.371 0.067 163.3 / 0.07);
   --shadow-lift: 0 2px 6px oklch(0.371 0.067 163.3 / 0.05), 0 28px 60px oklch(0.371 0.067 163.3 / 0.12);
+  --color-risk-free: var(--risk-free);
+  --color-risk-low: var(--risk-low);
+  --color-risk-moderate: var(--risk-moderate);
+  --color-risk-high: var(--risk-high);
 }
 
 :root {
@@ -77,6 +81,11 @@
   --accent-foreground: oklch(0.297 0.05 165.5);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.988 0.006 128.5);
+  /* Risk scale, matched to the four step green, yellow, orange, red system. */
+  --risk-free: oklch(0.703 0.176 145.2);
+  --risk-low: oklch(0.855 0.163 92.5);
+  --risk-moderate: oklch(0.735 0.176 55.5);
+  --risk-high: oklch(0.605 0.222 27.3);
   --border: oklch(0.924 0.06 132.3);
   --input: oklch(0.924 0.06 132.3);
   --ring: oklch(0.781 0.209 134.7);

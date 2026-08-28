@@ -6,13 +6,13 @@ import type { Concern } from "@/services/score/types";
 function dotClass(concern: Concern): string {
   switch (concern) {
     case "high":
-      return "bg-destructive";
+      return "bg-risk-high";
     case "moderate":
-      return "bg-amber-500";
+      return "bg-risk-moderate";
     case "low":
-      return "bg-yellow-400";
+      return "bg-risk-low";
     default:
-      return "bg-primary";
+      return "bg-risk-free";
   }
 }
 
@@ -96,7 +96,7 @@ export function IngredientBreakdown({ entries }: { entries: IngredientEntry[] })
                   {clear.length} other {clear.length === 1 ? "ingredient" : "ingredients"}
                 </span>
                 <span className="flex items-center gap-2 pt-1 text-sm text-muted-foreground">
-                  <span className="h-2.5 w-2.5 rounded-full bg-primary" aria-hidden />
+                  <span className="h-2.5 w-2.5 rounded-full bg-risk-free" aria-hidden />
                   Risk-free
                 </span>
               </span>

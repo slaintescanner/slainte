@@ -9,6 +9,7 @@ import type { Product } from "@/services/products/types";
 import { calculateFoodScore } from "@/services/score/foodScore";
 import { ScoreCard } from "@/components/nura/score-card";
 import { IngredientBreakdown } from "@/components/nura/ingredient-breakdown";
+import { ProductImage } from "@/components/nura/product-image";
 import { assessIngredientList } from "@/services/score/ingredientList";
 
 const productQuery = (barcode: string) =>
@@ -99,14 +100,12 @@ function ProductPage() {
     <Shell>
       <article className="space-y-12">
         <header className="space-y-6 text-center">
-          {product.imageUrl && (
-            <img
-              src={product.imageUrl}
-              alt={product.name}
-              loading="lazy"
-              className="mx-auto h-40 w-40 rounded-2xl border border-border bg-card object-contain p-3"
-            />
-          )}
+          <ProductImage
+            src={product.imageUrl}
+            alt={product.name}
+            showLabel
+            className="mx-auto h-40 w-40 rounded-2xl border border-border p-3"
+          />
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{product.name}</h1>
           {product.brand && (
             <p className="text-base font-semibold text-muted-foreground">{product.brand}</p>
