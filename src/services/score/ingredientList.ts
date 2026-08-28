@@ -234,7 +234,12 @@ export function assessIngredientList(product: Product): IngredientEntry[] {
     for (const raw of parseIngredients(product.ingredientsText)) push(assessOne(raw));
   }
 
-  for (const tag of product.additives) push(assessOne(tag));
+  for (const tag of product.additives) {
+    const entry = assessOne(tag);
+    // Unknown codes are usually already listed by name on the label.
+    if (entry.concern === "none" && entry.evidence === "insufficient") continue;
+    push(entry);
+  }
 
   return entries.sort((a, b) => ORDER[a.concern] - ORDER[b.concern]);
 }
