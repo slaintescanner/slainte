@@ -61,7 +61,7 @@ function Dashboard() {
             )}
           </div>
           <div className="pt-6">
-            <ScanList scans={recent} />
+            <ScanList scans={recent} removable />
           </div>
         </section>
       </main>
