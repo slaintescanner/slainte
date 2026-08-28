@@ -65,6 +65,6 @@ function Dashboard() {
           </div>
         </section>
       </main>
-    </WaitlistProvider>
+    </>
   );
 }
