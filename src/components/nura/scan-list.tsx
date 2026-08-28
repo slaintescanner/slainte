@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { ProductImage } from "@/components/nura/product-image";
 import { deleteScan } from "@/services/products/products.functions";
 import type { ScanRecord } from "@/services/products/types";
 
