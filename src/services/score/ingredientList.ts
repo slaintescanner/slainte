@@ -30,7 +30,7 @@ interface KnownIngredient {
  */
 const KNOWN: KnownIngredient[] = [
   {
-    match: /hydrogenated|trans fat/i,
+    match: /hydrogenated|hydrog[eé]n[eé]e?s?|trans fat/i,
     name: "Partially hydrogenated fat",
     concern: "high",
     role: "Fat used for texture and shelf life",
@@ -48,7 +48,7 @@ const KNOWN: KnownIngredient[] = [
     evidence: "strong",
   },
   {
-    match: /glucose[- ]fructose syrup|high fructose corn syrup|fructose syrup/i,
+    match: /glucose[- ]fructose syrup|high fructose corn syrup|fructose syrup|sirop de glucose[- ]fructose|jarabe de glucosa/i,
     name: "Glucose fructose syrup",
     concern: "moderate",
     role: "Sweetener",
@@ -57,7 +57,7 @@ const KNOWN: KnownIngredient[] = [
     evidence: "moderate",
   },
   {
-    match: /palm oil|palm fat|palm kernel/i,
+    match: /palm oil|palm fat|palm kernel|huile de palme|aceite de palma|palm(?:in|itin)?fett|olio di palma/i,
     name: "Palm oil",
     concern: "moderate",
     role: "Fat for texture and shelf life",
@@ -66,7 +66,15 @@ const KNOWN: KnownIngredient[] = [
     evidence: "moderate",
   },
   {
-    match: /^sugar$|cane sugar|invert sugar|dextrose|maltodextrin|glucose syrup/i,
+    match: /lecithin|l[eé]cithine|lecitina/i,
+    name: "Lecithin",
+    concern: "none",
+    role: "Emulsifier",
+    explanation: "A common emulsifier from soy or sunflower with no specific concern on file.",
+    evidence: "strong",
+  },
+  {
+    match: /^sugar$|^sucre|az[uú]car|zucker|zucchero|cane sugar|invert sugar|dextrose|maltodextrin|glucose syrup/i,
     name: "Added sugar",
     concern: "low",
     role: "Sweetener",
@@ -75,7 +83,7 @@ const KNOWN: KnownIngredient[] = [
     evidence: "strong",
   },
   {
-    match: /salt|sodium chloride/i,
+    match: /\bsalt\b|sodium chloride|^sel\b|^sal\b|^salz\b/i,
     name: "Salt",
     concern: "low",
     role: "Flavour and preservation",
@@ -84,7 +92,7 @@ const KNOWN: KnownIngredient[] = [
     evidence: "strong",
   },
   {
-    match: /flavouring|flavoring|natural flavour|artificial flavour/i,
+    match: /flavouring|flavoring|natural flavour|artificial flavour|ar[oô]mes?\b|vanillin|vanilline|aroma/i,
     name: "Flavourings",
     concern: "low",
     role: "Flavour",
@@ -102,7 +110,7 @@ const KNOWN: KnownIngredient[] = [
     evidence: "strong",
   },
   {
-    match: /whey|milk|cream|butter/i,
+    match: /whey|lactoserum|lactos[eé]rum|\bmilk\b|\blait\b|leche|milch|cream|cr[eè]me|butter|beurre/i,
     name: "Dairy ingredient",
     concern: "none",
     role: "Dairy base",
@@ -111,21 +119,24 @@ const KNOWN: KnownIngredient[] = [
   },
 ];
 
-const NOISE = /^(?:contains?|may contain|of which|ingredients?|and|or|traces of)$/i;
+const NOISE =
+  /^(?:contains?|may contain|of which|ingredients?|ingr[eé]dients?|and|or|traces of|sans .*|without .*|free from .*|peut contenir.*|emulsifiants?|[eé]mulsifiants?|emulsifiers?|conservateurs?|preservatives?|antioxydants?|antioxidants?|colorants?|colours?|colors?|stabilisers?|stabilisants?|thickeners?|[eé]paississants?)$/i;
 
 /** Splits a label ingredient list into individual ingredients. */
 export function parseIngredients(text: string): string[] {
   const flattened = text
-    .replace(/[()\[\]]/g, ",")
-    .replace(/\s+/g, " ")
-    .replace(/\*|\u00a0/g, " ");
+    // Strip quantities first so decimal commas like "7,4%" do not split an ingredient.
+    .replace(/\d+(?:[.,]\d+)?\s?%/g, " ")
+    .replace(/[()\[\]{}]/g, ",")
+    .replace(/\*|\u00a0/g, " ")
+    .replace(/\s+/g, " ");
 
   const seen = new Set<string>();
   const out: string[] = [];
 
   for (const part of flattened.split(/,|;|:|\./)) {
     const cleaned = part
-      .replace(/\d+([.,]\d+)?\s?%/g, "")
+      .replace(/\d+([.,]\d+)?\s?%?/g, "")
       .replace(/^[\s\-_]+|[\s\-_]+$/g, "")
       .trim();
     if (cleaned.length < 2 || cleaned.length > 60) continue;
