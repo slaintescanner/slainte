@@ -64,9 +64,7 @@ export function mapOffProduct(barcode: string, raw: OffProduct): Product | null 
   ).map((tag) => cleanTag(tag).toUpperCase());
 
   const brands = typeof raw["brands"] === "string" ? raw["brands"].split(",")[0]?.trim() : undefined;
-  const image =
-    (typeof raw["image_front_url"] === "string" ? raw["image_front_url"] : undefined) ??
-    (typeof raw["image_url"] === "string" ? raw["image_url"] : undefined);
+  const image = pickImage(raw);
 
   if (!name) {
     // Some records carry a brand and a category but no product name yet.
