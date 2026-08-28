@@ -169,16 +169,22 @@ function Nutrition({ product }: { product: Product }) {
     <section className="space-y-4">
       <h2 className="text-lg font-bold sm:text-xl">Nutrition per 100 g</h2>
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {present.map(([label, value, unit]) => (
-          <div key={label} className="rounded-xl border border-border bg-card p-4 text-center">
-            <dt className="text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">
-              {label}
-            </dt>
-            <dd className="pt-1 text-xl font-bold">
-              {value} {unit}
-            </dd>
-          </div>
-        ))}
+        {present.map(([label, value, unit]) => {
+          const display =
+            unit === "kcal" && typeof value === "number"
+              ? Math.round(value)
+              : value;
+          return (
+            <div key={label} className="rounded-xl border border-border bg-card p-4 text-center">
+              <dt className="text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">
+                {label}
+              </dt>
+              <dd className="pt-1 text-xl font-bold">
+                {display} {unit}
+              </dd>
+            </div>
+          );
+        })}
       </dl>
     </section>
   );
