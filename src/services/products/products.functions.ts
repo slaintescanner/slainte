@@ -205,12 +205,27 @@ export const listScans = createServerFn({ method: "GET" })
 
     if (error) throw new Error("Could not load your scans.");
 
-    return (data ?? []).map((row) => ({
+    const rows = data ?? [];
+    // Fill in the real product photo for scans saved before the record had one.
+    const missing = [...new Set(rows.filter((row) => !row.image_url).map((row) => row.barcode))];
+    const images = new Map<string, string>();
+    if (missing.length > 0) {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const cached = await supabaseAdmin
+        .from("products")
+        .select("barcode, image_url")
+        .in("barcode", missing);
+      for (const row of cached.data ?? []) {
+        if (row.image_url) images.set(row.barcode, row.image_url);
+      }
+    }
+
+    return rows.map((row) => ({
       id: row.id,
       barcode: row.barcode,
       productName: row.product_name,
       brand: row.brand ?? undefined,
-      imageUrl: row.image_url ?? undefined,
+      imageUrl: row.image_url ?? images.get(row.barcode) ?? undefined,
       createdAt: row.created_at,
     }));
   });
