@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { AppleMark } from "./logo";
 import { Reveal } from "./section";
@@ -14,18 +15,22 @@ export function FinalCta() {
           Know what's inside.
         </h2>
         <p className="mt-6 text-2xl font-semibold text-muted-foreground sm:text-4xl">
-          Nura is coming soon.
+          Start scanning in under a minute.
         </p>
         <Button
-          onClick={openWaitlist}
+          asChild
           size="lg"
           className="mt-10 h-16 rounded-full px-10 text-xl font-bold shadow-soft sm:h-20 sm:px-14 sm:text-2xl"
         >
-          Join the waitlist
+          <Link to="/auth">Create your free account</Link>
         </Button>
-        <p className="mt-5 text-lg font-semibold text-muted-foreground sm:text-xl">
-          Be the first to try Nura.
-        </p>
+        <button
+          type="button"
+          onClick={openWaitlist}
+          className="mt-5 text-lg font-semibold text-muted-foreground underline underline-offset-8 sm:text-xl"
+        >
+          Or join the waitlist for updates
+        </button>
       </Reveal>
     </section>
   );
