@@ -1,6 +1,4 @@
-import { useEffect } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useSession } from "@/hooks/use-session";
+import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/nura/header";
 import { Hero } from "@/components/nura/hero";
 import { Steps } from "@/components/nura/steps";
@@ -30,17 +28,6 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const navigate = useNavigate();
-  const { user, loading } = useSession();
-
-  useEffect(() => {
-    if (!loading && user) {
-      void navigate({ to: "/scan", replace: true });
-    }
-  }, [loading, user, navigate]);
-
-  if (!loading && user) return null;
-
   return (
     <>
       <Header />
