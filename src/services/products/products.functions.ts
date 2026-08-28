@@ -64,7 +64,24 @@ export const getProductByBarcode = createServerFn({ method: "POST" })
       .maybeSingle();
 
     if (cached.data) {
-      return { found: true, product: rowToProduct(cached.data as ProductRow) };
+      const row = cached.data as ProductRow;
+      // Older cache rows were written before we widened the photo lookup, so
+      // backfill the real product photo once instead of leaving a blank tile.
+      if (!row.image_url && row.source !== "community") {
+        try {
+          const fresh = await lookupProduct(barcode);
+          if (fresh?.imageUrl) {
+            await supabaseAdmin
+              .from("products")
+              .update({ image_url: fresh.imageUrl, updated_at: new Date().toISOString() })
+              .eq("barcode", barcode);
+            return { found: true, product: { ...rowToProduct(row), imageUrl: fresh.imageUrl } };
+          }
+        } catch (error) {
+          console.error("[nura] image backfill failed", error);
+        }
+      }
+      return { found: true, product: rowToProduct(row) };
     }
 
     let product: Product | null = null;
