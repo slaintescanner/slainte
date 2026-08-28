@@ -58,13 +58,38 @@ export function ScoreCard({ result }: { result: NuraScoreResult }) {
         ))}
       </ul>
 
-      <div className="grid gap-5 sm:grid-cols-3">
-        <Bar label="Nutrition 70%" value={result.nutrition.normalizedScore} />
-        <Bar label="Ingredients 20%" value={result.ingredientScore} />
-        <Bar label="Quality 10%" value={result.qualityScore} />
+      <div className="space-y-5">
+        <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
+          How the score is built
+        </h3>
+        <div className="grid gap-5 sm:grid-cols-3">
+          <Bar label="Nutrition 70%" value={result.nutrition.normalizedScore} />
+          <Bar label="Ingredients 20%" value={result.ingredientScore} />
+          <Bar label="Quality 10%" value={result.qualityScore} />
+        </div>
+        <ul className="space-y-2 text-sm">
+          {[
+            { label: "Nutrition", weight: 70, value: result.nutrition.normalizedScore },
+            { label: "Ingredients and additives", weight: 20, value: result.ingredientScore },
+            { label: "Processing and quality", weight: 10, value: result.qualityScore },
+          ].map((part) => (
+            <li
+              key={part.label}
+              className="flex items-baseline justify-between gap-4 border-b border-border pb-2 last:border-0"
+            >
+              <span className="text-muted-foreground">{part.label}</span>
+              <span className="font-bold">
+                {Math.round((part.value * part.weight) / 100)} of {part.weight} points
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="text-sm text-muted-foreground">
+          Nutrient profile grade {result.nutrition.grade} for the {result.nutrition.category.replace("_", " ")} category.
+        </p>
       </div>
 
-      {result.flaggedIngredients.length > 0 && (
+      {false && result.flaggedIngredients.length > 0 && (
         <div className="space-y-3">
           <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
             Ingredients Nura flags
