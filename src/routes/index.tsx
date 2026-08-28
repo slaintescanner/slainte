@@ -11,9 +11,9 @@ import { Trust } from "@/components/nura/trust";
 import { FinalCta } from "@/components/nura/final-cta";
 import { Footer } from "@/components/nura/footer";
 
-const title = "Nura: Know what's inside";
+const title = "Nura: Scan food and supplements";
 const description =
-  "Scan food and supplements. Get a simple 0 to 100 Nura Score and understand why.";
+  "Scan food and supplements. Get a simple 0 to 100 Nura Score. Understand what's actually in the products you consume.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
