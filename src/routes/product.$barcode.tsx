@@ -52,11 +52,11 @@ function Shell({ children }: { children: React.ReactNode }) {
     <main className="min-h-screen bg-background px-5 pb-24 pt-8 sm:px-8">
       <div className="mx-auto w-full max-w-3xl">
         <Link
-          to="/scan"
+          to="/dashboard"
           className="inline-flex items-center gap-2 text-sm font-bold text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden />
-          Scan another
+          Back to dashboard
         </Link>
         <div className="pt-8">{children}</div>
       </div>
@@ -154,6 +154,14 @@ function ProductPage() {
         <p className="text-center text-sm text-muted-foreground">
           Product information from {product.source === "open_food_facts" ? "Open Food Facts" : product.source}.
         </p>
+        <div className="flex justify-center pt-2">
+          <Link
+            to="/scan"
+            className="inline-flex items-center gap-2 text-sm font-bold text-primary underline underline-offset-4 hover:opacity-80"
+          >
+            Scan another
+          </Link>
+        </div>
       </article>
     </Shell>
   );
