@@ -120,8 +120,8 @@ function ProductPage() {
           </div>
         </header>
 
-        {hasNutrition(product) ? (
-          <ScoreCard result={calculateFoodScore(product)} />
+        {score ? (
+          <ScoreCard result={score} />
         ) : (
           <section className="space-y-3 rounded-2xl border border-border bg-card p-8 text-center">
             <h2 className="text-xs font-bold uppercase tracking-[0.22em] text-muted-foreground">
@@ -135,9 +135,17 @@ function ProductPage() {
           </section>
         )}
 
+        {score && (
+          <AdditiveBreakdown
+            additives={score.additives}
+            ingredientScore={score.ingredientScore}
+          />
+        )}
+
         <Nutrition product={product} />
 
         <IngredientBreakdown entries={assessIngredientList(product)} />
+
 
         {product.ingredientsText && (
           <section className="space-y-3">
