@@ -1,0 +1,54 @@
+import { useEffect } from "react";
+import { createFileRoute, useNavigate, useSearch } from "@tanstack/react-router";
+import { z } from "zod";
+import { useSession } from "@/hooks/use-session";
+import { AppleMark } from "@/components/nura/logo";
+
+const searchSchema = z.object({
+  next: z.string().optional(),
+});
+
+export const Route = createFileRoute("/auth/callback")({
+  ssr: false,
+  validateSearch: searchSchema,
+  head: () => ({
+    meta: [
+      { title: "Signing you in | Nura" },
+      { name: "description", content: "Completing your Nura sign in." },
+      { property: "og:title", content: "Signing you in" },
+      { property: "og:description", content: "Completing your Nura sign in." },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
+  component: AuthCallbackPage,
+});
+
+function safePath(value: string | undefined): string {
+  if (!value || !value.startsWith("/") || value.startsWith("//")) return "/scan";
+  return value;
+}
+
+function AuthCallbackPage() {
+  const navigate = useNavigate();
+  const search = useSearch({ from: "/auth/callback" });
+  const { user, loading } = useSession();
+
+  useEffect(() => {
+    if (loading) return;
+    if (user) {
+      void navigate({ to: safePath(search.next), replace: true });
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      void navigate({ to: "/auth", replace: true });
+    }, 2500);
+    return () => window.clearTimeout(timer);
+  }, [loading, user, navigate, search.next]);
+
+  return (
+    <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-5">
+      <AppleMark className="h-12 w-12 animate-pulse" />
+      <p className="text-sm text-muted-foreground">Signing you in...</p>
+    </main>
+  );
+}

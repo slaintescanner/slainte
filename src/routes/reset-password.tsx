@@ -32,7 +32,7 @@ function ResetPasswordPage() {
       const { error } = await supabase.auth.updateUser({ password });
       if (error) throw error;
       toast.success("Your password is updated.");
-      void navigate({ to: "/dashboard", replace: true });
+      void navigate({ to: "/scan", replace: true });
     } catch (error) {
       toast.error(
         error instanceof Error ? error.message : "That link may have expired. Request a new one.",

@@ -1,4 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useSession } from "@/hooks/use-session";
 import { WaitlistProvider } from "@/components/nura/waitlist-context";
 import { WaitlistDialog } from "@/components/nura/waitlist-dialog";
 import { Header } from "@/components/nura/header";
@@ -30,6 +32,17 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const navigate = useNavigate();
+  const { user, loading } = useSession();
+
+  useEffect(() => {
+    if (!loading && user) {
+      void navigate({ to: "/scan", replace: true });
+    }
+  }, [loading, user, navigate]);
+
+  if (!loading && user) return null;
+
   return (
     <WaitlistProvider>
       <Header />

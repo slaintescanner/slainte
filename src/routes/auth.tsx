@@ -35,7 +35,7 @@ export const Route = createFileRoute("/auth")({
 type Mode = "signup" | "signin" | "forgot";
 
 function safePath(value: string | undefined): string {
-  if (!value || !value.startsWith("/") || value.startsWith("//")) return "/dashboard";
+  if (!value || !value.startsWith("/") || value.startsWith("//")) return "/scan";
   return value;
 }
 
@@ -59,7 +59,7 @@ function AuthPage() {
     setBusy(true);
     try {
       await lovable.auth.signInWithOAuth("google", {
-        redirect_uri: window.location.origin,
+        redirect_uri: `${window.location.origin}/auth/callback?next=${encodeURIComponent(destination)}`,
       });
     } catch {
       toast.error("Google sign in did not complete. Please try again.");
@@ -86,7 +86,9 @@ function AuthPage() {
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
-          options: { emailRedirectTo: window.location.origin },
+          options: {
+            emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(destination)}`,
+          },
         });
         if (error) throw error;
         if (!data.session) {
