@@ -11,6 +11,7 @@ const FIELDS = [
   "additives_tags",
   "nova_group",
   "nutriments",
+  "nutriscore_data",
   "labels_tags",
 ].join(",");
 
@@ -66,6 +67,10 @@ export function mapOffProduct(barcode: string, raw: OffProduct): Product | null 
       salt100g: num(nutrimentsRaw["salt_100g"]),
       fibre100g: num(nutrimentsRaw["fiber_100g"]),
       protein100g: num(nutrimentsRaw["proteins_100g"]),
+      fat100g: num(nutrimentsRaw["fat_100g"]),
+      fruitVegetablePulse100g:
+        num(nutrimentsRaw["fruits-vegetables-legumes-estimate-from-ingredients_100g"]) ??
+        num(nutrimentsRaw["fruits-vegetables-nuts-estimate-from-ingredients_100g"]),
       labels,
     },
     organic: labels.some((label) => label.includes("organic") || label.includes("bio")),
