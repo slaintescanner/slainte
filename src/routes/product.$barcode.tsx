@@ -154,6 +154,14 @@ function ProductPage() {
         <p className="text-center text-sm text-muted-foreground">
           Product information from {product.source === "open_food_facts" ? "Open Food Facts" : product.source}.
         </p>
+        <div className="flex justify-center pt-2">
+          <Link
+            to="/scan"
+            className="inline-flex items-center gap-2 text-sm font-bold text-primary underline underline-offset-4 hover:opacity-80"
+          >
+            Scan another
+          </Link>
+        </div>
       </article>
     </Shell>
   );
