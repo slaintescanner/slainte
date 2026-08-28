@@ -48,6 +48,17 @@ function rowToProduct(row: ProductRow): Product {
 const PRODUCT_COLUMNS =
   "barcode, name, brand, image_url, category, ingredients_text, nutriments, additives, nova_group, source";
 
+/** Best effort read of the richer product layer: never blocks a lookup. */
+async function safeReadLayer(barcode: string): Promise<ProductDataLayer | undefined> {
+  try {
+    const { readProductLayer } = await import("./ingest.server");
+    return (await readProductLayer(barcode)) ?? undefined;
+  } catch (error) {
+    console.error("[nura] product layer read failed", error);
+    return undefined;
+  }
+}
+
 /**
  * Public lookup: shared product cache first, Open Food Facts second.
  * The browser never talks to Open Food Facts directly.
@@ -76,24 +87,54 @@ export const getProductByBarcode = createServerFn({ method: "POST" })
               .from("products")
               .update({ image_url: fresh.imageUrl, updated_at: new Date().toISOString() })
               .eq("barcode", barcode);
-            return { found: true, product: { ...rowToProduct(row), imageUrl: fresh.imageUrl } };
+            return {
+              found: true,
+              product: { ...rowToProduct(row), imageUrl: fresh.imageUrl },
+              dataLayer: await safeReadLayer(barcode),
+            };
           }
         } catch (error) {
           console.error("[nura] image backfill failed", error);
         }
       }
-      return { found: true, product: rowToProduct(row) };
+
+      let dataLayer = await safeReadLayer(barcode);
+      // A product cached before the richer layer existed gets backfilled once.
+      if (!dataLayer && row.source !== "community") {
+        try {
+          const fresh = await lookupProductRaw(barcode);
+          if (fresh) {
+            const { ingestProductRecord } = await import("./ingest.server");
+            dataLayer =
+              (await ingestProductRecord({
+                scannedCode: barcode,
+                raw: fresh.raw,
+                source: fresh.source,
+                sourceUrl: fresh.url,
+                apiVersion: fresh.apiVersion,
+                fallbackName: fresh.product.name,
+                fallbackImage: fresh.product.imageUrl ?? null,
+                additiveTags: fresh.product.additives,
+              })) ?? undefined;
+          }
+        } catch (error) {
+          console.error("[nura] product layer backfill failed", error);
+        }
+      }
+
+      return { found: true, product: rowToProduct(row), dataLayer };
     }
 
-    let product: Product | null = null;
+    let found: Awaited<ReturnType<typeof lookupProductRaw>> = null;
     try {
-      product = await lookupProduct(barcode);
+      found = await lookupProductRaw(barcode);
     } catch (error) {
       console.error("[nura] product lookup failed", error);
       return { found: false, reason: "network_error" };
     }
 
-    if (!product) return { found: false, reason: "not_found" };
+    if (!found) return { found: false, reason: "not_found" };
+    const product = found.product;
 
     const { error } = await supabaseAdmin.from("products").upsert(
       {
@@ -113,8 +154,27 @@ export const getProductByBarcode = createServerFn({ method: "POST" })
     );
     if (error) console.error("[nura] product cache write failed", error);
 
-    return { found: true, product };
+    let dataLayer: ProductDataLayer | undefined;
+    try {
+      const { ingestProductRecord } = await import("./ingest.server");
+      dataLayer =
+        (await ingestProductRecord({
+          scannedCode: barcode,
+          raw: found.raw,
+          source: found.source,
+          sourceUrl: found.url,
+          apiVersion: found.apiVersion,
+          fallbackName: product.name,
+          fallbackImage: product.imageUrl ?? null,
+          additiveTags: product.additives,
+        })) ?? undefined;
+    } catch (layerError) {
+      console.error("[nura] product layer write failed", layerError);
+    }
+
+    return { found: true, product, dataLayer };
   });
+
 
 const submitSchema = z.object({
   barcode: z
