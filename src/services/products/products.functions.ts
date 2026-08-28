@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { fetchFromOpenFoodFacts } from "./openFoodFactsAdapter";
+import { lookupProduct } from "./openFoodFactsAdapter";
 import { normalizeBarcode, type Product, type ProductLookupResult, type ScanRecord } from "./types";
 
 const barcodeSchema = z.object({
@@ -9,7 +9,7 @@ const barcodeSchema = z.object({
     .string()
     .trim()
     .transform((value) => value.replace(/\D/g, ""))
-    .refine((value) => [8, 12, 13, 14].includes(value.length), "Barcode must be 8 to 14 digits"),
+    .refine((value) => value.length >= 6 && value.length <= 14, "Barcode must be 6 to 14 digits"),
 });
 
 type ProductRow = {
@@ -69,7 +69,7 @@ export const getProductByBarcode = createServerFn({ method: "POST" })
 
     let product: Product | null = null;
     try {
-      product = await fetchFromOpenFoodFacts(barcode);
+      product = await lookupProduct(barcode);
     } catch (error) {
       console.error("[nura] product lookup failed", error);
       return { found: false, reason: "network_error" };
@@ -94,6 +94,58 @@ export const getProductByBarcode = createServerFn({ method: "POST" })
       { onConflict: "barcode" },
     );
     if (error) console.error("[nura] product cache write failed", error);
+
+    return { found: true, product };
+  });
+
+const submitSchema = z.object({
+  barcode: z
+    .string()
+    .trim()
+    .transform((value) => value.replace(/\D/g, ""))
+    .refine((value) => value.length >= 6 && value.length <= 14, "Barcode must be 6 to 14 digits"),
+  name: z.string().trim().min(2, "Please add a product name").max(120),
+  brand: z.string().trim().max(80).optional(),
+  ingredientsText: z.string().trim().max(2000).optional(),
+});
+
+/** Lets a signed in person add a product the open databases do not carry yet. */
+export const submitProduct = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => submitSchema.parse(input))
+  .handler(async ({ data }): Promise<ProductLookupResult> => {
+    const barcode = normalizeBarcode(data.barcode);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+    const product: Product = {
+      id: barcode,
+      barcode,
+      name: data.name,
+      brand: data.brand || undefined,
+      ingredientsText: data.ingredientsText || undefined,
+      additives: [],
+      nutriments: {},
+      organic: false,
+      source: "community",
+    };
+
+    const { error } = await supabaseAdmin.from("products").upsert(
+      {
+        barcode,
+        name: product.name,
+        brand: product.brand ?? null,
+        image_url: null,
+        category: null,
+        ingredients_text: product.ingredientsText ?? null,
+        nutriments: {} as never,
+        additives: [],
+        nova_group: null,
+        source: product.source,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: "barcode" },
+    );
+    if (error) throw new Error("Could not save this product. Please try again.");
 
     return { found: true, product };
   });

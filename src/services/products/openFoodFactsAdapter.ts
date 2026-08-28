@@ -3,6 +3,10 @@ import type { Product } from "./types";
 const FIELDS = [
   "code",
   "product_name",
+  "product_name_en",
+  "generic_name",
+  "generic_name_en",
+  "abbreviated_product_name",
   "brands",
   "image_front_url",
   "image_url",
@@ -30,8 +34,21 @@ function cleanTag(tag: string): string {
 
 /** Converts an Open Food Facts payload into the normalised Nura product. */
 export function mapOffProduct(barcode: string, raw: OffProduct): Product | null {
-  const name = typeof raw["product_name"] === "string" ? raw["product_name"].trim() : "";
-  if (!name) return null;
+  const nameKeys = [
+    "product_name",
+    "product_name_en",
+    "abbreviated_product_name",
+    "generic_name",
+    "generic_name_en",
+  ];
+  let name = "";
+  for (const key of nameKeys) {
+    const value = raw[key];
+    if (typeof value === "string" && value.trim()) {
+      name = value.trim();
+      break;
+    }
+  }
 
   const nutrimentsRaw = (raw["nutriments"] ?? {}) as Record<string, unknown>;
   const categories = Array.isArray(raw["categories_tags"]) ? (raw["categories_tags"] as string[]) : [];
@@ -46,6 +63,13 @@ export function mapOffProduct(barcode: string, raw: OffProduct): Product | null 
   const image =
     (typeof raw["image_front_url"] === "string" ? raw["image_front_url"] : undefined) ??
     (typeof raw["image_url"] === "string" ? raw["image_url"] : undefined);
+
+  if (!name) {
+    // Some records carry a brand and a category but no product name yet.
+    const fallbackCategory = categories.length ? cleanTag(categories[categories.length - 1]!) : "";
+    name = [brands, fallbackCategory].filter(Boolean).join(" ").trim();
+  }
+  if (!name) return null;
 
   return {
     id: barcode,
@@ -79,20 +103,65 @@ export function mapOffProduct(barcode: string, raw: OffProduct): Product | null 
   };
 }
 
-export async function fetchFromOpenFoodFacts(barcode: string): Promise<Product | null> {
-  const url = `https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(
-    barcode,
-  )}.json?fields=${FIELDS}`;
+const SOURCES: Array<{ host: string; source: string }> = [
+  { host: "world.openfoodfacts.org", source: "open_food_facts" },
+  { host: "world.openproductsfacts.org", source: "open_products_facts" },
+  { host: "world.openbeautyfacts.org", source: "open_beauty_facts" },
+];
+
+async function fetchFromHost(
+  barcode: string,
+  host: string,
+  source: string,
+): Promise<Product | null> {
+  const url = `https://${host}/api/v2/product/${encodeURIComponent(barcode)}.json?fields=${FIELDS}`;
 
   const response = await fetch(url, {
     headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
   });
 
   if (response.status === 404) return null;
-  if (!response.ok) throw new Error(`Open Food Facts responded ${response.status}`);
+  if (!response.ok) throw new Error(`${host} responded ${response.status}`);
 
   const body = (await response.json()) as { status?: number; product?: OffProduct };
   if (!body.product || body.status === 0) return null;
 
-  return mapOffProduct(barcode, body.product);
+  const product = mapOffProduct(barcode, body.product);
+  return product ? { ...product, source } : null;
+}
+
+/** Barcode variants worth trying: EAN 13 and UPC 12 differ by a leading zero. */
+function barcodeVariants(barcode: string): string[] {
+  const variants = new Set<string>([barcode]);
+  if (barcode.length === 12) variants.add(`0${barcode}`);
+  if (barcode.length === 13 && barcode.startsWith("0")) variants.add(barcode.slice(1));
+  if (barcode.length === 8) variants.add(barcode.padStart(13, "0"));
+  return [...variants];
+}
+
+/**
+ * Looks a barcode up across the open product databases: food first, then the
+ * general products and personal care catalogues, which hold most supplements.
+ */
+export async function lookupProduct(barcode: string): Promise<Product | null> {
+  let networkError: unknown = null;
+
+  for (const code of barcodeVariants(barcode)) {
+    for (const { host, source } of SOURCES) {
+      try {
+        const product = await fetchFromHost(code, host, source);
+        if (product) return { ...product, id: barcode, barcode };
+      } catch (error) {
+        networkError = error;
+      }
+    }
+  }
+
+  if (networkError) throw networkError;
+  return null;
+}
+
+/** Kept for callers that only want the food database. */
+export async function fetchFromOpenFoodFacts(barcode: string): Promise<Product | null> {
+  return fetchFromHost(barcode, "world.openfoodfacts.org", "open_food_facts");
 }
