@@ -8,6 +8,8 @@ import { getProductByBarcode, submitProduct } from "@/services/products/products
 import type { Product } from "@/services/products/types";
 import { calculateFoodScore } from "@/services/score/foodScore";
 import { ScoreCard } from "@/components/nura/score-card";
+import { IngredientBreakdown } from "@/components/nura/ingredient-breakdown";
+import { assessIngredientList } from "@/services/score/ingredientList";
 
 const productQuery = (barcode: string) =>
   queryOptions({
@@ -133,28 +135,14 @@ function ProductPage() {
 
         <Nutrition product={product} />
 
+        <IngredientBreakdown entries={assessIngredientList(product)} />
+
         {product.ingredientsText && (
-          <section className="space-y-4">
-            <h2 className="text-lg font-bold sm:text-xl">Ingredients</h2>
+          <section className="space-y-3">
+            <h2 className="text-lg font-bold sm:text-xl">Full label list</h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
               {product.ingredientsText}
             </p>
-          </section>
-        )}
-
-        {product.additives.length > 0 && (
-          <section className="space-y-4">
-            <h2 className="text-lg font-bold sm:text-xl">Additives listed</h2>
-            <div className="flex flex-wrap gap-2">
-              {product.additives.map((additive) => (
-                <span
-                  key={additive}
-                  className="rounded-full border border-border px-4 py-1.5 text-sm font-bold"
-                >
-                  {additive}
-                </span>
-              ))}
-            </div>
           </section>
         )}
 

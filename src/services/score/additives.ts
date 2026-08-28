@@ -1,6 +1,6 @@
 import type { Concern, IngredientAssessment } from "./types";
 
-interface AdditiveRecord {
+export interface AdditiveRecord {
   name: string;
   concern: Concern;
   evidenceLevel: IngredientAssessment["evidenceLevel"];
@@ -39,6 +39,25 @@ const ADDITIVES: Record<string, AdditiveRecord> = {
   E338: { name: "Phosphoric acid", concern: "low", evidenceLevel: "limited", explanation: "Added phosphates are worth limiting for people with kidney concerns." },
   E450: { name: "Diphosphates", concern: "low", evidenceLevel: "limited", explanation: "Added phosphates are worth limiting for people with kidney concerns." },
 };
+
+export function additiveByCode(code: string): AdditiveRecord | undefined {
+  return ADDITIVES[code.toUpperCase()];
+}
+
+const NAME_INDEX: Record<string, { code: string; record: AdditiveRecord }> = Object.fromEntries(
+  Object.entries(ADDITIVES).map(([code, record]) => [record.name.toLowerCase(), { code, record }]),
+);
+
+/** Finds an additive record from a plain ingredient name, for example "aspartame". */
+export function additiveByName(
+  name: string,
+): { code: string; record: AdditiveRecord } | undefined {
+  return NAME_INDEX[name.trim().toLowerCase()];
+}
+
+export function additiveCodeFromText(text: string): string | null {
+  return codeOf(text);
+}
 
 const SWEETENER_CODES = new Set(["E950", "E951", "E952", "E954", "E955", "E960", "E961", "E962"]);
 
