@@ -6,13 +6,13 @@ import type { Concern } from "@/services/score/types";
 function dotClass(concern: Concern): string {
   switch (concern) {
     case "high":
-      return "bg-destructive";
+      return "bg-risk-high";
     case "moderate":
-      return "bg-amber-500";
+      return "bg-risk-moderate";
     case "low":
-      return "bg-yellow-400";
+      return "bg-risk-low";
     default:
-      return "bg-primary";
+      return "bg-risk-free";
   }
 }
 
