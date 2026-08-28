@@ -14,6 +14,84 @@ export type Database = {
   }
   public: {
     Tables: {
+      nura_additives: {
+        Row: {
+          ai_allowed_claims: string
+          ai_prohibited_claims: string
+          category: string
+          context_required: boolean
+          e_number: string
+          e_number_spaced: string | null
+          eu_food_status: string
+          fact_confidence: string
+          flags: string | null
+          functional_class: string
+          last_reviewed: string | null
+          lookup_aliases: string | null
+          lookup_key: string
+          name: string
+          nura_attention_band: string
+          nura_attention_score: number
+          nura_editorial_confidence: string
+          nura_score_definition: string
+          plain_english_explanation: string | null
+          regulatory_note: string | null
+          review_level: string
+          source_crosscheck: string | null
+          source_primary: string
+        }
+        Insert: {
+          ai_allowed_claims?: string
+          ai_prohibited_claims?: string
+          category: string
+          context_required?: boolean
+          e_number: string
+          e_number_spaced?: string | null
+          eu_food_status: string
+          fact_confidence?: string
+          flags?: string | null
+          functional_class: string
+          last_reviewed?: string | null
+          lookup_aliases?: string | null
+          lookup_key: string
+          name: string
+          nura_attention_band: string
+          nura_attention_score: number
+          nura_editorial_confidence?: string
+          nura_score_definition?: string
+          plain_english_explanation?: string | null
+          regulatory_note?: string | null
+          review_level: string
+          source_crosscheck?: string | null
+          source_primary?: string
+        }
+        Update: {
+          ai_allowed_claims?: string
+          ai_prohibited_claims?: string
+          category?: string
+          context_required?: boolean
+          e_number?: string
+          e_number_spaced?: string | null
+          eu_food_status?: string
+          fact_confidence?: string
+          flags?: string | null
+          functional_class?: string
+          last_reviewed?: string | null
+          lookup_aliases?: string | null
+          lookup_key?: string
+          name?: string
+          nura_attention_band?: string
+          nura_attention_score?: number
+          nura_editorial_confidence?: string
+          nura_score_definition?: string
+          plain_english_explanation?: string | null
+          regulatory_note?: string | null
+          review_level?: string
+          source_crosscheck?: string | null
+          source_primary?: string
+        }
+        Relationships: []
+      }
       products: {
         Row: {
           additives: string[]
