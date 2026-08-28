@@ -97,7 +97,7 @@ export function IngredientBreakdown({ entries }: { entries: IngredientEntry[] })
                 </span>
                 <span className="flex items-center gap-2 pt-1 text-sm text-muted-foreground">
                   <span className="h-2.5 w-2.5 rounded-full bg-risk-free" aria-hidden />
-                  Risk-free
+                  No attention flags
                 </span>
               </span>
               <ChevronDown className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden />
@@ -107,8 +107,8 @@ export function IngredientBreakdown({ entries }: { entries: IngredientEntry[] })
       </ul>
 
       <p className="text-xs text-muted-foreground">
-        Risk levels come from Nura's evidence reference for additives and common ingredients. They
-        describe how much regular intake is worth limiting, not a medical assessment.
+        Attention levels come from Nura's additive reference, built on the EU additive framework.
+        They show what is worth understanding on a label, not a safety or medical judgement.
       </p>
     </section>
   );

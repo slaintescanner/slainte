@@ -247,12 +247,12 @@ export function assessIngredientList(product: Product): IngredientEntry[] {
 export function concernLabel(concern: Concern): string {
   switch (concern) {
     case "high":
-      return "High risk";
+      return "Higher attention";
     case "moderate":
-      return "Moderate risk";
+      return "Some attention";
     case "low":
-      return "Low risk";
+      return "Low attention";
     default:
-      return "Risk-free";
+      return "No attention flags";
   }
 }

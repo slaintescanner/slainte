@@ -2,11 +2,33 @@ import { Check } from "lucide-react";
 import type { Concern, IngredientAssessment } from "@/services/score/types";
 
 const LABEL: Record<Concern, string> = {
-  high: "High risk",
-  moderate: "Moderate risk",
-  low: "Limited risk",
-  none: "No risk on file",
+  high: "Higher attention",
+  moderate: "Some attention",
+  low: "Low attention",
+  none: "No attention flags",
 };
+
+const FLAG_LABEL: Record<string, string> = {
+  eu_attention_warning: "EU colour warning",
+  eu_southampton_colour_warning: "EU colour warning",
+  sulphite: "Sulphites",
+  sulphites: "Sulphites",
+  sulphite_labelling: "Sulphites",
+  nitrite: "Nitrites",
+  nitrites: "Nitrites",
+  nitrate: "Nitrates",
+  nitrates: "Nitrates",
+  nitrate_nitrite: "Nitrates and nitrites",
+  phenylalanine_labelling: "Phenylalanine labelling",
+  phenylalanine: "Phenylalanine labelling",
+  animal_derived: "Animal derived",
+  animal_derived_possible: "Possible animal sourcing",
+  not_currently_authorised_for_food: "Not currently authorised for EU food",
+};
+
+function flagLabel(flag: string): string | null {
+  return FLAG_LABEL[flag] ?? null;
+}
 
 function tone(concern: Concern): { dot: string; text: string; ring: string } {
   switch (concern) {
@@ -31,7 +53,9 @@ export function AdditiveBreakdown({
   const sorted = [...additives].sort(
     (a, b) => ORDER.indexOf(a.concern) - ORDER.indexOf(b.concern),
   );
-  const flaggedCount = sorted.filter((item) => item.concern !== "none").length;
+  const flaggedCount = sorted.filter(
+    (item) => item.concern === "high" || item.concern === "moderate",
+  ).length;
 
   return (
     <section className="space-y-4">
@@ -57,6 +81,11 @@ export function AdditiveBreakdown({
         <ul className="space-y-3">
           {sorted.map((item) => {
             const t = tone(item.concern);
+            const chips = (item.flags ?? [])
+              .map(flagLabel)
+              .filter((label): label is string => Boolean(label));
+            const uniqueChips = Array.from(new Set(chips));
+            const unauthorised = item.euFoodStatus === "not_currently_authorised_for_food";
             return (
               <li
                 key={item.normalizedName}
@@ -73,12 +102,34 @@ export function AdditiveBreakdown({
                       <span className={`h-3 w-3 shrink-0 rounded-full ${t.dot}`} aria-hidden />
                     )}
                     <span className={`font-bold ${t.text}`}>{LABEL[item.concern]}</span>
+                    {item.functionalClass ? (
+                      <span className="text-muted-foreground">{item.functionalClass}</span>
+                    ) : null}
                   </p>
                 </div>
                 <p className="text-sm leading-relaxed text-muted-foreground">{item.explanation}</p>
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                  Evidence: {item.evidenceLevel}
-                </p>
+                {unauthorised ? (
+                  <p className="text-sm font-bold text-risk-high">
+                    Not currently authorised as a food additive in the EU.
+                  </p>
+                ) : null}
+                {item.regulatoryNote ? (
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {item.regulatoryNote}
+                  </p>
+                ) : null}
+                {uniqueChips.length > 0 ? (
+                  <ul className="flex flex-wrap gap-2">
+                    {uniqueChips.map((chip) => (
+                      <li
+                        key={chip}
+                        className="rounded-full border border-border px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground"
+                      >
+                        {chip}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </li>
             );
           })}
