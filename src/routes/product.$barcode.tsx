@@ -96,6 +96,8 @@ function ProductPage() {
   }
 
   const product = data.product;
+  const score = hasNutrition(product) ? calculateFoodScore(product) : null;
+
 
   return (
     <Shell>
