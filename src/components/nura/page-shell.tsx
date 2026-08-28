@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { WaitlistProvider, useWaitlist } from "./waitlist-context";
-import { WaitlistDialog } from "./waitlist-dialog";
 import { Header } from "./header";
 import { Footer } from "./footer";
 import { Reveal, Section } from "./section";
@@ -10,12 +8,11 @@ import type { Crumb } from "@/lib/seo";
 
 export function PageShell({ children }: { children: ReactNode }) {
   return (
-    <WaitlistProvider>
+    <>
       <Header />
       <main>{children}</main>
       <Footer />
-      <WaitlistDialog />
-    </WaitlistProvider>
+    </>
   );
 }
 
@@ -213,7 +210,6 @@ export function PageCta({
   title: string;
   copy?: string;
 }) {
-  const { openWaitlist } = useWaitlist();
   return (
     <Section tone="card">
       <Reveal className="mx-auto max-w-4xl text-center">
@@ -225,10 +221,10 @@ export function PageCta({
         ) : null}
         <div className="mt-10 flex flex-col items-center gap-5">
           <Button
-            onClick={openWaitlist}
+            asChild
             className="h-14 rounded-full px-9 text-base font-bold sm:h-14"
           >
-            Join the waitlist
+            <Link to="/auth">Create your free account</Link>
           </Button>
           <Link
             to="/"
