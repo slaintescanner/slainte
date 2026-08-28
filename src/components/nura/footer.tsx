@@ -7,49 +7,7 @@ const columns: { heading: string; links: { label: string; to: string }[] }[] = [
     links: [
       { label: "How Nura Works", to: "/how-nura-works" },
       { label: "Nura Score", to: "/nura-score" },
-      { label: "Score Explained", to: "/nura-score/explained" },
       { label: "Scan", to: "/scan" },
-      { label: "Recommendations", to: "/recommendations" },
-    ],
-  },
-  {
-    heading: "Food",
-    links: [
-      { label: "Food", to: "/food" },
-      { label: "Protein Bars", to: "/food/protein-bars" },
-      { label: "Cereal", to: "/food/cereal" },
-      { label: "Drinks", to: "/food/drinks" },
-    ],
-  },
-  {
-    heading: "Supplements",
-    links: [
-      { label: "Supplements", to: "/supplements" },
-      { label: "Vitamins", to: "/supplements/vitamins" },
-      { label: "Minerals", to: "/supplements/minerals" },
-      { label: "Protein Powder", to: "/supplements/protein-powder" },
-      { label: "Creatine", to: "/supplements/creatine" },
-    ],
-  },
-  {
-    heading: "Compare",
-    links: [
-      { label: "Compare", to: "/compare" },
-      { label: "Protein Bars", to: "/compare/protein-bars" },
-      { label: "Cereal", to: "/compare/cereal" },
-      { label: "Protein Powder", to: "/compare/protein-powder" },
-      { label: "Supplements", to: "/compare/supplements" },
-      { label: "Vitamins", to: "/compare/vitamins" },
-    ],
-  },
-  {
-    heading: "Learn",
-    links: [
-      { label: "Nutrition", to: "/learn/nutrition" },
-      { label: "Food Labels", to: "/learn/food-labels" },
-      { label: "Supplements", to: "/learn/supplements" },
-      { label: "Ingredients", to: "/learn/ingredients" },
-      { label: "Nutrition FAQs", to: "/learn/faqs" },
     ],
   },
   {
@@ -74,7 +32,7 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="grid w-full gap-8 text-center sm:grid-cols-2 lg:grid-cols-3">
+        <div className="flex w-full justify-center gap-16 text-center sm:gap-24">
           {columns.map((column) => (
             <div key={column.heading}>
               <h2 className="text-xs font-extrabold uppercase tracking-[0.18em] text-accent-foreground sm:text-sm">
