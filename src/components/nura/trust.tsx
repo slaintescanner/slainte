@@ -22,17 +22,15 @@ export function Trust() {
         title="A score you can trust."
         copy="Nura is built to give you clear, independent information without sponsored scores."
       />
-      <div className="mt-16 grid gap-5 sm:grid-cols-3">
+      <div className="mt-12 grid gap-4 sm:grid-cols-3">
         {points.map((point, index) => (
           <Reveal key={point.title} delay={index * 90} className="h-full">
-            <div className="flex h-full flex-col items-center rounded-[2rem] bg-surface p-9 text-center">
-              <span className="block h-3 w-12 rounded-full bg-accent" />
-              <h3 className="mt-6 text-3xl font-extrabold leading-tight text-primary sm:text-4xl">
+            <div className="flex h-full flex-col items-center rounded-3xl bg-surface p-7 text-center">
+              <span className="block h-2 w-8 rounded-full bg-accent" />
+              <h3 className="mt-5 text-xl font-extrabold leading-tight text-primary">
                 {point.title}
               </h3>
-              <p className="mt-4 text-xl leading-snug text-muted-foreground sm:text-2xl">
-                {point.copy}
-              </p>
+              <p className="mt-3 text-sm leading-snug text-muted-foreground">{point.copy}</p>
             </div>
           </Reveal>
         ))}

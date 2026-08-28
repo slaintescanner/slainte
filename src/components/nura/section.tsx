@@ -41,7 +41,7 @@ export function Section({
   } as const;
 
   return (
-    <section id={id} className={cn("px-5 py-24 sm:px-8 sm:py-32", tones[tone], className)}>
+    <section id={id} className={cn("px-5 py-20 sm:px-8 sm:py-28", tones[tone], className)}>
       <div className="mx-auto w-full max-w-6xl">{children}</div>
     </section>
   );
@@ -51,25 +51,23 @@ export function SectionHeading({
   eyebrow,
   title,
   copy,
+  align = "center",
 }: {
   eyebrow?: string;
   title: string;
   copy?: string;
+  align?: "center" | "left";
 }) {
   return (
-    <Reveal className="mx-auto max-w-4xl text-center">
+    <Reveal className={cn("max-w-2xl", align === "center" && "mx-auto text-center")}>
       {eyebrow ? (
-        <p className="text-base font-extrabold uppercase tracking-[0.3em] text-accent-foreground/70 sm:text-lg">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent-foreground/70">
           {eyebrow}
         </p>
       ) : null}
-      <h2 className="mt-4 text-5xl font-extrabold leading-[1.02] text-primary sm:text-7xl">
-        {title}
-      </h2>
+      <h2 className="mt-3 text-4xl font-extrabold text-primary sm:text-5xl">{title}</h2>
       {copy ? (
-        <p className="mx-auto mt-6 max-w-3xl text-2xl leading-snug text-muted-foreground sm:text-3xl">
-          {copy}
-        </p>
+        <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">{copy}</p>
       ) : null}
     </Reveal>
   );

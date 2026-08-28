@@ -22,7 +22,7 @@ export function PageShell({ children }: { children: ReactNode }) {
 export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
   return (
     <nav aria-label="Breadcrumb" className="mb-10">
-      <ol className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-base font-bold uppercase tracking-[0.2em] text-muted-foreground sm:text-lg">
+      <ol className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground sm:text-sm">
         {crumbs.map((crumb, index) => (
           <li key={crumb.to} className="flex items-center gap-3">
             {index > 0 ? <span aria-hidden>/</span> : null}
@@ -56,13 +56,13 @@ export function PageHero({
     <Section className="pt-14 sm:pt-20">
       <Breadcrumbs crumbs={crumbs} />
       <Reveal className="mx-auto max-w-4xl text-center">
-        <h1 className="text-5xl font-extrabold leading-[1.02] text-primary sm:text-7xl">{h1}</h1>
+        <h1 className="text-4xl font-extrabold leading-[1.02] text-primary sm:text-5xl">{h1}</h1>
         {lead ? (
-          <p className="mt-8 text-3xl font-extrabold leading-tight text-accent-foreground sm:text-4xl">
+          <p className="mt-6 text-lg font-extrabold leading-tight text-accent-foreground sm:text-xl">
             {lead}
           </p>
         ) : null}
-        <div className="mt-8 space-y-6 text-2xl leading-snug text-muted-foreground sm:text-3xl">
+        <div className="mt-6 space-y-5 text-base leading-snug text-muted-foreground sm:text-lg">
           {intro}
         </div>
       </Reveal>
@@ -83,11 +83,11 @@ export function Block({
     <Section tone={tone}>
       <Reveal className="mx-auto max-w-4xl text-center">
         {title ? (
-          <h2 className="text-4xl font-extrabold leading-[1.05] text-primary sm:text-6xl">
+          <h2 className="text-3xl font-extrabold leading-[1.05] text-primary sm:text-4xl">
             {title}
           </h2>
         ) : null}
-        <div className="mt-8 space-y-6 text-2xl leading-snug text-muted-foreground sm:text-3xl">
+        <div className="mt-6 space-y-5 text-base leading-snug text-muted-foreground sm:text-lg">
           {children}
         </div>
       </Reveal>
@@ -97,16 +97,16 @@ export function Block({
 
 export function Points({ items }: { items: string[] }) {
   return (
-    <ul className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-2">
-      {items.map((item) => (
-        <li
-          key={item}
-          className="rounded-3xl border border-border bg-card px-6 py-6 text-xl font-bold leading-snug text-primary sm:text-2xl"
-        >
-          {item}
-        </li>
-      ))}
-    </ul>
+      <ul className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-2">
+        {items.map((item) => (
+          <li
+            key={item}
+            className="rounded-3xl border border-border bg-card px-6 py-6 text-sm font-bold leading-snug text-primary sm:text-base"
+          >
+            {item}
+          </li>
+        ))}
+      </ul>
   );
 }
 
@@ -128,14 +128,14 @@ export function CardGrid({
         <Reveal key={card.title} delay={index * 60}>
           <article className="flex h-full flex-col items-center rounded-[2rem] border border-border bg-card px-8 py-10 text-center">
             {card.label ? (
-              <p className="text-base font-extrabold uppercase tracking-[0.3em] text-accent-foreground/70 sm:text-lg">
+              <p className="text-xs font-extrabold uppercase tracking-[0.3em] text-accent-foreground/70 sm:text-sm">
                 {card.label}
               </p>
             ) : null}
-            <h3 className="mt-3 text-3xl font-extrabold leading-tight text-primary sm:text-4xl">
+            <h3 className="mt-3 text-xl font-extrabold leading-tight text-primary sm:text-2xl">
               {card.title}
             </h3>
-            <p className="mt-4 text-xl leading-snug text-muted-foreground sm:text-2xl">
+            <p className="mt-4 text-sm leading-snug text-muted-foreground sm:text-base">
               {card.body}
             </p>
           </article>
@@ -155,13 +155,13 @@ export function RelatedLinks({
   return (
     <Section tone="surface">
       <Reveal className="text-center">
-        <h2 className="text-4xl font-extrabold text-primary sm:text-6xl">{title}</h2>
-        <ul className="mt-10 flex flex-wrap justify-center gap-4">
+        <h2 className="text-3xl font-extrabold text-primary sm:text-4xl">{title}</h2>
+        <ul className="mt-8 flex flex-wrap justify-center gap-4">
           {links.map((link) => (
             <li key={link.to}>
               <a
                 href={link.to}
-                className="inline-block rounded-full border border-border bg-card px-7 py-4 text-xl font-bold text-primary transition-colors hover:border-accent-foreground hover:text-accent-foreground sm:text-2xl"
+                className="inline-block rounded-full border border-border bg-card px-7 py-4 text-sm font-bold text-primary transition-colors hover:border-accent-foreground hover:text-accent-foreground sm:text-base"
               >
                 {link.label}
               </a>
@@ -184,7 +184,7 @@ export function Sources({
     <Section>
       <Reveal className="mx-auto max-w-4xl text-center">
         <h2 className="text-3xl font-extrabold text-primary sm:text-4xl">Sources</h2>
-        <ul className="mt-6 space-y-3 text-xl leading-snug text-muted-foreground sm:text-2xl">
+        <ul className="mt-6 space-y-3 text-sm leading-snug text-muted-foreground sm:text-base">
           {sources.map((source) => (
             <li key={source.href}>
               <a
@@ -198,7 +198,7 @@ export function Sources({
             </li>
           ))}
         </ul>
-        <p className="mt-8 text-lg font-bold uppercase tracking-[0.2em] text-muted-foreground">
+        <p className="mt-8 text-sm font-bold uppercase tracking-[0.2em] text-muted-foreground">
           Last reviewed: {reviewed}
         </p>
       </Reveal>
@@ -217,22 +217,22 @@ export function PageCta({
   return (
     <Section tone="card">
       <Reveal className="mx-auto max-w-4xl text-center">
-        <h2 className="text-5xl font-extrabold leading-[1.02] text-primary sm:text-7xl">{title}</h2>
+        <h2 className="text-4xl font-extrabold leading-[1.02] text-primary sm:text-5xl">{title}</h2>
         {copy ? (
-          <p className="mx-auto mt-6 max-w-3xl text-2xl leading-snug text-muted-foreground sm:text-3xl">
+          <p className="mx-auto mt-6 max-w-3xl text-base leading-snug text-muted-foreground sm:text-lg">
             {copy}
           </p>
         ) : null}
         <div className="mt-10 flex flex-col items-center gap-5">
           <Button
             onClick={openWaitlist}
-            className="h-16 rounded-full px-12 text-2xl font-bold sm:h-20 sm:px-16 sm:text-3xl"
+            className="h-14 rounded-full px-9 text-base font-bold sm:h-14"
           >
             Join the waitlist
           </Button>
           <Link
             to="/"
-            className="text-xl font-bold text-muted-foreground underline transition-colors hover:text-primary sm:text-2xl"
+            className="text-sm font-bold text-muted-foreground underline transition-colors hover:text-primary"
           >
             Back to home
           </Link>
@@ -246,7 +246,7 @@ export function Disclaimer({ children }: { children: ReactNode }) {
   return (
     <Section>
       <Reveal className="mx-auto max-w-4xl rounded-[2rem] border border-border bg-surface px-8 py-10 text-center">
-        <p className="text-xl leading-snug text-muted-foreground sm:text-2xl">{children}</p>
+        <p className="text-sm leading-snug text-muted-foreground sm:text-base">{children}</p>
       </Reveal>
     </Section>
   );

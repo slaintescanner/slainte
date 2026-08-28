@@ -45,12 +45,12 @@ function Shell({ children }: { children: React.ReactNode }) {
       <div className="mx-auto w-full max-w-3xl">
         <Link
           to="/scan"
-          className="inline-flex items-center gap-2 text-lg font-bold text-muted-foreground hover:text-foreground"
+          className="inline-flex items-center gap-2 text-sm font-bold text-muted-foreground hover:text-foreground"
         >
-          <ArrowLeft className="h-5 w-5" aria-hidden />
+          <ArrowLeft className="h-4 w-4" aria-hidden />
           Scan another
         </Link>
-        <div className="pt-10">{children}</div>
+        <div className="pt-8">{children}</div>
       </div>
     </main>
   );
@@ -59,9 +59,9 @@ function Shell({ children }: { children: React.ReactNode }) {
 function Message({ headline, body }: { headline: string; body: string }) {
   return (
     <div className="space-y-6 text-center">
-      <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">{headline}</h1>
-      <p className="text-xl text-muted-foreground sm:text-2xl">{body}</p>
-      <Button asChild className="h-16 rounded-full px-10 text-xl font-bold">
+      <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{headline}</h1>
+      <p className="text-base text-muted-foreground sm:text-lg">{body}</p>
+      <Button asChild className="h-12 rounded-full px-8 text-base font-bold">
         <Link to="/scan">Scan again</Link>
       </Button>
     </div>
@@ -102,23 +102,23 @@ function ProductPage() {
               src={product.imageUrl}
               alt={product.name}
               loading="lazy"
-              className="mx-auto h-56 w-56 rounded-3xl border border-border bg-card object-contain p-3"
+              className="mx-auto h-40 w-40 rounded-2xl border border-border bg-card object-contain p-3"
             />
           )}
-          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">{product.name}</h1>
+          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{product.name}</h1>
           {product.brand && (
-            <p className="text-2xl font-semibold text-muted-foreground">{product.brand}</p>
+            <p className="text-base font-semibold text-muted-foreground">{product.brand}</p>
           )}
-          <div className="flex flex-wrap items-center justify-center gap-3 text-base font-bold uppercase tracking-[0.2em] text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
             {product.category && <span>{product.category}</span>}
             {product.organic && <span className="text-primary">Organic certified</span>}
             <span>Barcode {product.barcode}</span>
           </div>
         </header>
 
-        <section className="rounded-3xl border-2 border-dashed border-border bg-card p-10 text-center">
-          <h2 className="text-3xl font-bold sm:text-4xl">Nura Score</h2>
-          <p className="pt-4 text-xl text-muted-foreground">
+        <section className="rounded-2xl border-2 border-dashed border-border bg-card p-8 text-center">
+          <h2 className="text-lg font-bold sm:text-xl">Nura Score</h2>
+          <p className="pt-3 text-sm text-muted-foreground">
             Scoring arrives next. This product page already holds everything the score needs.
           </p>
         </section>
@@ -127,8 +127,8 @@ function ProductPage() {
 
         {product.ingredientsText && (
           <section className="space-y-4">
-            <h2 className="text-3xl font-bold sm:text-4xl">Ingredients</h2>
-            <p className="text-xl leading-relaxed text-muted-foreground">
+            <h2 className="text-lg font-bold sm:text-xl">Ingredients</h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">
               {product.ingredientsText}
             </p>
           </section>
@@ -136,12 +136,12 @@ function ProductPage() {
 
         {product.additives.length > 0 && (
           <section className="space-y-4">
-            <h2 className="text-3xl font-bold sm:text-4xl">Additives listed</h2>
-            <div className="flex flex-wrap gap-3">
+            <h2 className="text-lg font-bold sm:text-xl">Additives listed</h2>
+            <div className="flex flex-wrap gap-2">
               {product.additives.map((additive) => (
                 <span
                   key={additive}
-                  className="rounded-full border border-border px-5 py-2 text-lg font-bold"
+                  className="rounded-full border border-border px-4 py-1.5 text-sm font-bold"
                 >
                   {additive}
                 </span>
@@ -150,7 +150,7 @@ function ProductPage() {
           </section>
         )}
 
-        <p className="text-center text-lg text-muted-foreground">
+        <p className="text-center text-sm text-muted-foreground">
           Product information from {product.source === "open_food_facts" ? "Open Food Facts" : product.source}.
         </p>
       </article>
@@ -172,14 +172,14 @@ function Nutrition({ product }: { product: Product }) {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-3xl font-bold sm:text-4xl">Nutrition per 100 g</h2>
-      <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+      <h2 className="text-lg font-bold sm:text-xl">Nutrition per 100 g</h2>
+      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {present.map(([label, value, unit]) => (
-          <div key={label} className="rounded-2xl border border-border bg-card p-6 text-center">
-            <dt className="text-base font-bold uppercase tracking-[0.15em] text-muted-foreground">
+          <div key={label} className="rounded-xl border border-border bg-card p-4 text-center">
+            <dt className="text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">
               {label}
             </dt>
-            <dd className="pt-2 text-3xl font-bold">
+            <dd className="pt-1 text-xl font-bold">
               {value} {unit}
             </dd>
           </div>

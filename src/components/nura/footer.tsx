@@ -65,27 +65,27 @@ const columns: { heading: string; links: { label: string; to: string }[] }[] = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-background px-5 py-16 text-center sm:px-8">
-      <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-14">
+    <footer className="border-t border-border bg-background px-5 py-14 text-center sm:px-8">
+      <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-10">
         <div className="flex flex-col items-center">
-          <NuraLogo markClassName="h-11 w-11" wordClassName="text-3xl sm:text-4xl" />
-          <p className="mt-4 text-xl font-semibold text-muted-foreground sm:text-2xl">
+          <NuraLogo markClassName="h-8 w-8" wordClassName="text-xl sm:text-2xl" />
+          <p className="mt-3 text-sm font-semibold text-muted-foreground">
             Know what's inside.
           </p>
         </div>
 
-        <div className="grid w-full gap-12 text-center sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid w-full gap-8 text-center sm:grid-cols-2 lg:grid-cols-3">
           {columns.map((column) => (
             <div key={column.heading}>
-              <h2 className="text-xl font-extrabold uppercase tracking-[0.18em] text-accent-foreground sm:text-2xl">
+              <h2 className="text-xs font-extrabold uppercase tracking-[0.18em] text-accent-foreground sm:text-sm">
                 {column.heading}
               </h2>
-              <ul className="mt-5 space-y-3">
+              <ul className="mt-3 space-y-2">
                 {column.links.map((link) => (
                   <li key={link.to + link.label}>
                     <Link
                       to={link.to}
-                      className="text-lg font-bold text-muted-foreground transition-colors hover:text-primary sm:text-xl"
+                      className="text-sm font-bold text-muted-foreground transition-colors hover:text-primary"
                     >
                       {link.label}
                     </Link>
@@ -96,7 +96,7 @@ export function Footer() {
           ))}
         </div>
 
-        <nav className="flex flex-wrap justify-center gap-8 text-xl font-bold text-primary sm:text-2xl">
+        <nav className="flex flex-wrap justify-center gap-6 text-sm font-bold text-primary">
           <Link to="/privacy" className="transition-colors hover:text-accent-foreground">
             Privacy
           </Link>
@@ -107,7 +107,7 @@ export function Footer() {
             Cookies
           </Link>
         </nav>
-        <p className="text-base font-semibold text-muted-foreground sm:text-lg">&copy; 2026 Nura</p>
+        <p className="text-xs font-semibold text-muted-foreground">&copy; 2026 Nura</p>
       </div>
     </footer>
   );

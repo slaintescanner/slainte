@@ -13,19 +13,15 @@ export function Steps() {
         title="One scan. One score."
         copy="Scan a product and get an instant Nura Score from 0 to 100."
       />
-      <div className="mt-16 grid gap-5 sm:grid-cols-3">
+      <div className="mt-14 grid gap-4 sm:grid-cols-3">
         {steps.map((step, index) => (
           <Reveal key={step.number} delay={index * 90} className="h-full">
-            <div className="flex h-full flex-col items-center rounded-[2rem] bg-surface p-9 text-center">
-              <span className="text-xl font-extrabold tracking-[0.3em] text-accent-foreground/70 sm:text-2xl">
+            <div className="flex h-full flex-col items-center rounded-3xl bg-surface p-7 text-center">
+              <span className="text-sm font-extrabold tracking-[0.2em] text-accent-foreground/70">
                 {step.number}
               </span>
-              <h3 className="mt-5 text-4xl font-extrabold text-primary sm:text-5xl">
-                {step.title}
-              </h3>
-              <p className="mt-4 text-xl leading-snug text-muted-foreground sm:text-2xl">
-                {step.copy}
-              </p>
+              <h3 className="mt-5 text-2xl font-extrabold text-primary">{step.title}</h3>
+              <p className="mt-4 text-sm leading-snug text-muted-foreground">{step.copy}</p>
             </div>
           </Reveal>
         ))}

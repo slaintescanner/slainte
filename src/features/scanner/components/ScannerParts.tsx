@@ -10,15 +10,15 @@ export function ScannerHeader({ onBack }: { onBack: () => void }) {
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-lg font-bold text-white/90 transition-colors hover:text-white"
+        className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-bold text-white/90 transition-colors hover:text-white"
       >
-        <ArrowLeft className="h-6 w-6" aria-hidden />
+        <ArrowLeft className="h-4 w-4" aria-hidden />
         Back
       </button>
-      <span className="text-lg font-bold uppercase tracking-[0.25em] text-white/60">
+      <span className="text-xs font-bold uppercase tracking-[0.25em] text-white/60">
         Scan a product
       </span>
-      <span className="w-16" aria-hidden />
+      <span className="w-12" aria-hidden />
     </div>
   );
 }
@@ -62,7 +62,7 @@ export function ScannerOverlay({ state }: { state: ScannerState }) {
 
 export function ScannerStatus({ children }: { children: ReactNode }) {
   return (
-    <p className="max-w-sm text-center text-2xl font-bold leading-snug text-white">{children}</p>
+    <p className="max-w-sm text-center text-base font-bold leading-snug text-white">{children}</p>
   );
 }
 
@@ -78,11 +78,11 @@ export function ScannerControls({
       type="button"
       onClick={onTorch}
       aria-pressed={torchOn}
-      className={`inline-flex items-center gap-3 rounded-full border-2 px-6 py-3 text-lg font-bold transition-colors ${
+      className={`inline-flex items-center gap-2 rounded-full border-2 px-4 py-2 text-sm font-bold transition-colors ${
         torchOn ? "border-primary bg-primary text-primary-foreground" : "border-white/70 text-white"
       }`}
     >
-      <Flashlight className="h-6 w-6" aria-hidden />
+      <Flashlight className="h-4 w-4" aria-hidden />
       Flash
     </button>
   );
@@ -104,7 +104,7 @@ export function ManualBarcodeEntry({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="text-xl font-bold text-white/80 underline underline-offset-8 transition-colors hover:text-white"
+        className="text-sm font-bold text-white/80 underline underline-offset-4 transition-colors hover:text-white"
       >
         Enter barcode manually
       </button>
@@ -127,11 +127,11 @@ export function ManualBarcodeEntry({
         value={value}
         onChange={(event) => setValue(event.target.value)}
         placeholder="Barcode number"
-        className="h-14 bg-white text-xl"
+        className="h-11 bg-white text-base"
         aria-label="Barcode number"
       />
-      {error && <p className="text-lg font-semibold text-white">{error}</p>}
-      <Button type="submit" disabled={disabled} className="h-14 w-full text-xl font-bold">
+      {error && <p className="text-sm font-semibold text-white">{error}</p>}
+      <Button type="submit" disabled={disabled} className="h-11 w-full text-base font-bold">
         Find product
       </Button>
     </form>

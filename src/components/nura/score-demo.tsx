@@ -14,47 +14,43 @@ export function ScoreDemo() {
   return (
     <Section>
       <Reveal>
-        <div className="mx-auto max-w-4xl rounded-[2.5rem] bg-card p-8 text-center shadow-lift sm:p-14">
-          <div className="flex flex-col items-center gap-4">
-            <h2 className="text-4xl font-extrabold text-primary sm:text-6xl">Protein Bar</h2>
+        <div className="mx-auto max-w-3xl rounded-[2rem] bg-card p-8 text-center shadow-lift sm:p-12">
+          <div className="flex flex-col items-center gap-3">
+            <h2 className="text-3xl font-extrabold text-primary sm:text-4xl">Protein Bar</h2>
             <ScoreBadge label="Excellent" />
           </div>
 
-          <div className="mt-10 rounded-[2rem] bg-surface px-6 py-12">
-            <p className="text-base font-extrabold uppercase tracking-[0.3em] text-accent-foreground/70 sm:text-lg">
+          <div className="mt-8 rounded-[1.75rem] bg-surface px-6 py-10">
+            <p className="text-xs font-extrabold uppercase tracking-[0.3em] text-accent-foreground/70">
               Nura Score
             </p>
-            <p className="mt-5 flex items-end justify-center gap-3 text-primary">
+            <p className="mt-4 flex items-end justify-center gap-2 text-primary">
               <span
                 ref={ref}
-                className="text-[8rem] font-extrabold leading-none tabular-nums sm:text-[12rem]"
+                className="text-8xl font-extrabold leading-none tabular-nums"
               >
                 {value}
               </span>
-              <span className="pb-4 text-3xl font-bold text-muted-foreground sm:text-5xl">
-                / 100
-              </span>
+              <span className="pb-2 text-2xl font-bold text-muted-foreground">/ 100</span>
             </p>
           </div>
 
-          <dl className="mt-6 grid gap-4 sm:grid-cols-3">
+          <dl className="mt-5 grid gap-3 sm:grid-cols-3">
             {attributes.map((item) => (
-              <div key={item.label} className="rounded-[1.75rem] border border-border px-6 py-7">
-                <dt className="text-base font-bold uppercase tracking-[0.2em] text-muted-foreground sm:text-lg">
+              <div key={item.label} className="rounded-3xl border border-border px-5 py-5">
+                <dt className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
                   {item.label}
                 </dt>
-                <dd className="mt-2 text-3xl font-extrabold text-primary sm:text-4xl">
-                  {item.value}
-                </dd>
+                <dd className="mt-2 text-xl font-extrabold text-primary">{item.value}</dd>
               </div>
             ))}
           </dl>
 
-          <div className="mt-6 rounded-[1.75rem] bg-surface p-8">
-            <p className="text-base font-bold uppercase tracking-[0.24em] text-muted-foreground sm:text-lg">
+          <div className="mt-5 rounded-3xl bg-surface p-6">
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-muted-foreground">
               Why?
             </p>
-            <p className="mx-auto mt-3 max-w-2xl text-2xl font-semibold leading-snug text-primary sm:text-3xl">
+            <p className="mx-auto mt-2 max-w-xl text-base font-semibold leading-snug text-primary">
               Strong nutritional profile and a short ingredient list.
             </p>
           </div>
