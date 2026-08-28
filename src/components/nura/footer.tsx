@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { NuraLogo } from "./logo";
+import footerLandscape from "@/assets/footer-landscape.png.asset.json";
 
 const columns: { heading: string; links: { label: string; to: string }[] }[] = [
   {
@@ -23,9 +24,21 @@ const columns: { heading: string; links: { label: string; to: string }[] }[] = [
 
 export function Footer() {
   return (
-    <footer className="w-full overflow-hidden border-t border-border bg-background">
-      {/* Row 1: compact content row */}
-      <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-8 px-6 py-10 sm:flex-row sm:items-start sm:justify-between sm:gap-12 sm:px-8 sm:py-12">
+    <footer className="relative w-full overflow-hidden border-t border-border bg-background">
+      {/* Full-bleed decorative landscape, anchored to the bottom edge */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] select-none"
+        style={{
+          backgroundImage: `url(${footerLandscape.url})`,
+          backgroundRepeat: "no-repeat",
+          backgroundPosition: "bottom center",
+          backgroundSize: "cover",
+        }}
+      />
+
+      {/* Content row sits in the clear upper band */}
+      <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center gap-8 px-6 pb-40 pt-10 sm:flex-row sm:items-start sm:justify-between sm:gap-12 sm:px-8 sm:pb-48 sm:pt-12 md:pb-56">
         {/* Left: logo + tagline */}
         <div className="flex flex-col items-center sm:items-start">
           <NuraLogo markClassName="h-8 w-8" wordClassName="text-xl sm:text-2xl" />
@@ -76,28 +89,6 @@ export function Footer() {
           </div>
         </div>
       </div>
-
-      {/* Row 2: full-bleed banner image */}
-      <div className="relative h-40 w-full sm:h-52 md:h-64">
-        <FooterBanner />
-      </div>
     </footer>
-  );
-}
-
-/**
- * Banner strip along the bottom of the footer, full-bleed.
- * Placeholder gradient until the user's footer image is attached and externalized.
- */
-function FooterBanner() {
-  return (
-    <div
-      aria-hidden="true"
-      className="absolute inset-0 w-full"
-      style={{
-        background:
-          "linear-gradient(120deg, oklch(0.781 0.209 134.7) 0%, oklch(0.62 0.16 150) 45%, oklch(0.45 0.11 163) 100%)",
-      }}
-    />
   );
 }
