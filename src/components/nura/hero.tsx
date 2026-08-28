@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { PhoneMockup, ScoreScreen } from "./phone-mockup";
 import { Reveal } from "./section";
@@ -23,15 +24,19 @@ export function Hero() {
           </p>
           <div className="mt-10 flex flex-col items-center gap-4">
             <Button
-              onClick={openWaitlist}
+              asChild
               size="lg"
               className="h-16 rounded-full px-10 text-xl font-bold shadow-soft sm:h-20 sm:px-14 sm:text-2xl"
             >
-              Join the waitlist
+              <Link to="/auth">Create your free account</Link>
             </Button>
-            <span className="text-lg font-semibold text-muted-foreground sm:text-xl">
-              Coming soon
-            </span>
+            <button
+              type="button"
+              onClick={openWaitlist}
+              className="text-lg font-semibold text-muted-foreground underline underline-offset-8 sm:text-xl"
+            >
+              Or join the waitlist for updates
+            </button>
           </div>
         </Reveal>
 

@@ -1,0 +1,156 @@
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { fetchFromOpenFoodFacts } from "./openFoodFactsAdapter";
+import { normalizeBarcode, type Product, type ProductLookupResult, type ScanRecord } from "./types";
+
+const barcodeSchema = z.object({
+  barcode: z
+    .string()
+    .trim()
+    .transform((value) => value.replace(/\D/g, ""))
+    .refine((value) => [8, 12, 13, 14].includes(value.length), "Barcode must be 8 to 14 digits"),
+});
+
+type ProductRow = {
+  barcode: string;
+  name: string;
+  brand: string | null;
+  image_url: string | null;
+  category: string | null;
+  ingredients_text: string | null;
+  nutriments: unknown;
+  additives: string[] | null;
+  nova_group: number | null;
+  source: string;
+};
+
+function rowToProduct(row: ProductRow): Product {
+  const nutriments = (row.nutriments ?? {}) as Product["nutriments"];
+  const labels = nutriments.labels ?? [];
+  return {
+    id: row.barcode,
+    barcode: row.barcode,
+    name: row.name,
+    brand: row.brand ?? undefined,
+    imageUrl: row.image_url ?? undefined,
+    category: row.category ?? undefined,
+    ingredientsText: row.ingredients_text ?? undefined,
+    additives: row.additives ?? [],
+    novaGroup: row.nova_group ?? undefined,
+    nutriments,
+    organic: labels.some((label) => label.includes("organic") || label.includes("bio")),
+    source: row.source,
+  };
+}
+
+const PRODUCT_COLUMNS =
+  "barcode, name, brand, image_url, category, ingredients_text, nutriments, additives, nova_group, source";
+
+/**
+ * Public lookup: shared product cache first, Open Food Facts second.
+ * The browser never talks to Open Food Facts directly.
+ */
+export const getProductByBarcode = createServerFn({ method: "POST" })
+  .inputValidator((input: unknown) => barcodeSchema.parse(input))
+  .handler(async ({ data }): Promise<ProductLookupResult> => {
+    const barcode = normalizeBarcode(data.barcode);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+    const cached = await supabaseAdmin
+      .from("products")
+      .select(PRODUCT_COLUMNS)
+      .eq("barcode", barcode)
+      .maybeSingle();
+
+    if (cached.data) {
+      return { found: true, product: rowToProduct(cached.data as ProductRow) };
+    }
+
+    let product: Product | null = null;
+    try {
+      product = await fetchFromOpenFoodFacts(barcode);
+    } catch (error) {
+      console.error("[nura] product lookup failed", error);
+      return { found: false, reason: "network_error" };
+    }
+
+    if (!product) return { found: false, reason: "not_found" };
+
+    const { error } = await supabaseAdmin.from("products").upsert(
+      {
+        barcode: product.barcode,
+        name: product.name,
+        brand: product.brand ?? null,
+        image_url: product.imageUrl ?? null,
+        category: product.category ?? null,
+        ingredients_text: product.ingredientsText ?? null,
+        nutriments: product.nutriments as never,
+        additives: product.additives,
+        nova_group: product.novaGroup ?? null,
+        source: product.source,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: "barcode" },
+    );
+    if (error) console.error("[nura] product cache write failed", error);
+
+    return { found: true, product };
+  });
+
+export const saveScan = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => barcodeSchema.parse(input))
+  .handler(async ({ data, context }) => {
+    const barcode = normalizeBarcode(data.barcode);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+    const cached = await supabaseAdmin
+      .from("products")
+      .select("barcode, name, brand, image_url")
+      .eq("barcode", barcode)
+      .maybeSingle();
+
+    if (!cached.data) return { ok: false as const };
+
+    const { error } = await context.supabase.from("scans").insert({
+      user_id: context.userId,
+      barcode,
+      product_name: cached.data.name,
+      brand: cached.data.brand,
+      image_url: cached.data.image_url,
+    });
+    if (error) throw new Error("Could not save this scan. Please try again.");
+
+    return { ok: true as const };
+  });
+
+export const listScans = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }): Promise<ScanRecord[]> => {
+    const { data, error } = await context.supabase
+      .from("scans")
+      .select("id, barcode, product_name, brand, image_url, created_at")
+      .order("created_at", { ascending: false })
+      .limit(200);
+
+    if (error) throw new Error("Could not load your scans.");
+
+    return (data ?? []).map((row) => ({
+      id: row.id,
+      barcode: row.barcode,
+      productName: row.product_name,
+      brand: row.brand ?? undefined,
+      imageUrl: row.image_url ?? undefined,
+      createdAt: row.created_at,
+    }));
+  });
+
+export const deleteScan = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase.from("scans").delete().eq("id", data.id);
+    if (error) throw new Error("Could not remove this scan.");
+    return { ok: true as const };
+  });

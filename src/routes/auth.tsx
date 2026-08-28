@@ -1,0 +1,247 @@
+import { useState } from "react";
+import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-router";
+import { z } from "zod";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { lovable } from "@/integrations/lovable";
+import { NuraLogo } from "@/components/nura/logo";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useSession } from "@/hooks/use-session";
+
+const title = "Create your Nura account";
+const description =
+  "Sign in to Nura to scan food and supplements and keep a history of everything you scan.";
+
+const searchSchema = z.object({
+  redirect: z.string().optional(),
+});
+
+export const Route = createFileRoute("/auth")({
+  validateSearch: searchSchema,
+  head: () => ({
+    meta: [
+      { title: `${title} | Nura` },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
+  component: AuthPage,
+});
+
+type Mode = "signup" | "signin" | "forgot";
+
+function safePath(value: string | undefined): string {
+  if (!value || !value.startsWith("/") || value.startsWith("//")) return "/dashboard";
+  return value;
+}
+
+function AuthPage() {
+  const navigate = useNavigate();
+  const search = useSearch({ from: "/auth" });
+  const { user, loading } = useSession();
+  const [mode, setMode] = useState<Mode>("signup");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [confirmSent, setConfirmSent] = useState(false);
+
+  const destination = safePath(search.redirect);
+
+  if (!loading && user) {
+    void navigate({ to: destination, replace: true });
+  }
+
+  async function handleGoogle() {
+    setBusy(true);
+    try {
+      await lovable.auth.signInWithOAuth("google", {
+        redirect_uri: window.location.origin,
+      });
+    } catch {
+      toast.error("Google sign in did not complete. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleSubmit(event: React.FormEvent) {
+    event.preventDefault();
+    setBusy(true);
+    try {
+      if (mode === "forgot") {
+        const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+          redirectTo: `${window.location.origin}/reset-password`,
+        });
+        if (error) throw error;
+        toast.success("Check your email for a reset link.");
+        setMode("signin");
+        return;
+      }
+
+      if (mode === "signup") {
+        const { data, error } = await supabase.auth.signUp({
+          email: email.trim(),
+          password,
+          options: { emailRedirectTo: window.location.origin },
+        });
+        if (error) throw error;
+        if (!data.session) {
+          setConfirmSent(true);
+          return;
+        }
+        void navigate({ to: destination, replace: true });
+        return;
+      }
+
+      const { error } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
+      if (error) throw error;
+      void navigate({ to: destination, replace: true });
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Something went wrong.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <main className="flex min-h-screen flex-col items-center justify-center bg-background px-5 py-16">
+      <Link to="/" aria-label="Nura home" className="mb-10">
+        <NuraLogo markClassName="h-14 w-14" wordClassName="text-4xl" />
+      </Link>
+
+      <div className="w-full max-w-md space-y-8 text-center">
+        {confirmSent ? (
+          <>
+            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Check your email</h1>
+            <p className="text-xl text-muted-foreground">
+              We sent a confirmation link to {email}. Open it to finish creating your account.
+            </p>
+            <Button
+              variant="outline"
+              className="h-14 w-full text-xl font-bold"
+              onClick={() => {
+                setConfirmSent(false);
+                setMode("signin");
+              }}
+            >
+              Back to sign in
+            </Button>
+          </>
+        ) : (
+          <>
+            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+              {mode === "signup" && "Create your account"}
+              {mode === "signin" && "Welcome back"}
+              {mode === "forgot" && "Reset your password"}
+            </h1>
+            <p className="text-xl text-muted-foreground">
+              {mode === "forgot"
+                ? "We will email you a link to set a new password."
+                : "Scan products and keep every scan in one place."}
+            </p>
+
+            {mode !== "forgot" && (
+              <>
+                <Button
+                  onClick={handleGoogle}
+                  disabled={busy}
+                  variant="outline"
+                  className="h-16 w-full rounded-full text-xl font-bold"
+                >
+                  Continue with Google
+                </Button>
+                <div className="flex items-center gap-4">
+                  <span className="h-px flex-1 bg-border" />
+                  <span className="text-base font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                    or
+                  </span>
+                  <span className="h-px flex-1 bg-border" />
+                </div>
+              </>
+            )}
+
+            <form onSubmit={handleSubmit} className="space-y-5 text-left">
+              <div className="space-y-2">
+                <Label htmlFor="email" className="text-lg font-bold">
+                  Email
+                </Label>
+                <Input
+                  id="email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  className="h-14 text-xl"
+                />
+              </div>
+
+              {mode !== "forgot" && (
+                <div className="space-y-2">
+                  <Label htmlFor="password" className="text-lg font-bold">
+                    Password
+                  </Label>
+                  <Input
+                    id="password"
+                    type="password"
+                    required
+                    minLength={8}
+                    autoComplete={mode === "signup" ? "new-password" : "current-password"}
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                    className="h-14 text-xl"
+                  />
+                </div>
+              )}
+
+              <Button
+                type="submit"
+                disabled={busy}
+                className="h-16 w-full rounded-full text-xl font-bold"
+              >
+                {mode === "signup" && "Create account"}
+                {mode === "signin" && "Sign in"}
+                {mode === "forgot" && "Send reset link"}
+              </Button>
+            </form>
+
+            <div className="space-y-3 text-lg font-semibold">
+              {mode === "signup" && (
+                <button type="button" className="underline" onClick={() => setMode("signin")}>
+                  Already have an account? Sign in
+                </button>
+              )}
+              {mode === "signin" && (
+                <>
+                  <button type="button" className="underline" onClick={() => setMode("signup")}>
+                    New to Nura? Create an account
+                  </button>
+                  <br />
+                  <button
+                    type="button"
+                    className="underline text-muted-foreground"
+                    onClick={() => setMode("forgot")}
+                  >
+                    Forgot your password?
+                  </button>
+                </>
+              )}
+              {mode === "forgot" && (
+                <button type="button" className="underline" onClick={() => setMode("signin")}>
+                  Back to sign in
+                </button>
+              )}
+            </div>
+          </>
+        )}
+      </div>
+    </main>
+  );
+}
