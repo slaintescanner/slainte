@@ -89,7 +89,9 @@ export function assessAdditives(additiveTags: string[]): IngredientAssessment[] 
   return out;
 }
 
-const PENALTY: Record<Concern, number> = { none: 0, low: 4, moderate: 14, high: 32 };
+export const ADDITIVE_PENALTY: Record<Concern, number> = { none: 0, low: 4, moderate: 14, high: 32 };
+const PENALTY = ADDITIVE_PENALTY;
+
 
 export function ingredientScore(assessments: IngredientAssessment[]): number {
   let score = 100;
