@@ -27,7 +27,6 @@ export async function ingestProductRecord(input: {
 }): Promise<ProductDataLayer | null> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const normalised = normaliseProductRecord(input);
-  const barcode = normalised.product["barcode"] as string;
 
   const upserted = await supabaseAdmin
     .from("nura_products")
@@ -120,7 +119,6 @@ export async function ingestProductRecord(input: {
     sourceLastUpdated: (normalised.product["source_last_updated"] as string) ?? undefined,
     sourceLicense: (normalised.product["source_license"] as string) ?? undefined,
     servingSize: normalised.nutrition.serving_size ?? undefined,
-    ...(barcode ? {} : {}),
   };
 }
 
