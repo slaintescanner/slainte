@@ -1,8 +1,9 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { lookupProduct } from "./openFoodFactsAdapter";
-import { normalizeBarcode, type Product, type ProductLookupResult, type ScanRecord } from "./types";
+import { lookupProduct, lookupProductRaw } from "./openFoodFactsAdapter";
+import { normalizeBarcode, type Product, type ProductDataLayer, type ProductLookupResult, type ScanRecord } from "./types";
+
 
 const barcodeSchema = z.object({
   barcode: z
