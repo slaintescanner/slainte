@@ -38,7 +38,29 @@ const ADDITIVES: Record<string, AdditiveRecord> = {
   E955: { name: "Sucralose", concern: "low", evidenceLevel: "limited", explanation: "A sweetener authorised within an acceptable daily intake." },
   E338: { name: "Phosphoric acid", concern: "low", evidenceLevel: "limited", explanation: "Added phosphates are worth limiting for people with kidney concerns." },
   E450: { name: "Diphosphates", concern: "low", evidenceLevel: "limited", explanation: "Added phosphates are worth limiting for people with kidney concerns." },
+  // Common additives with no current concern on file, listed so the score can be checked line by line.
+  E100: { name: "Curcumin", concern: "none", evidenceLevel: "moderate", explanation: "A colour from turmeric with no current concern at normal use levels." },
+  E160: { name: "Carotenes", concern: "none", evidenceLevel: "moderate", explanation: "A natural colour with no current concern at normal use levels." },
+  E296: { name: "Malic acid", concern: "none", evidenceLevel: "moderate", explanation: "An acidity regulator found naturally in fruit." },
+  E300: { name: "Ascorbic acid", concern: "none", evidenceLevel: "strong", explanation: "Vitamin C used as an antioxidant, with no concern at food use levels." },
+  E306: { name: "Tocopherols", concern: "none", evidenceLevel: "moderate", explanation: "Vitamin E antioxidants, with no concern at food use levels." },
+  E322: { name: "Lecithins", concern: "none", evidenceLevel: "strong", explanation: "An emulsifier usually from soy or sunflower, with no current concern." },
+  E330: { name: "Citric acid", concern: "none", evidenceLevel: "strong", explanation: "An acidity regulator found naturally in citrus fruit." },
+  E331: { name: "Sodium citrates", concern: "none", evidenceLevel: "moderate", explanation: "An acidity regulator with no current concern at normal use levels." },
+  E333: { name: "Calcium citrates", concern: "none", evidenceLevel: "moderate", explanation: "An acidity regulator with no current concern at normal use levels." },
+  E406: { name: "Agar", concern: "none", evidenceLevel: "moderate", explanation: "A seaweed gelling agent with no current concern." },
+  E410: { name: "Locust bean gum", concern: "none", evidenceLevel: "moderate", explanation: "A plant thickener with no current concern." },
+  E412: { name: "Guar gum", concern: "none", evidenceLevel: "moderate", explanation: "A plant thickener with no current concern at food use levels." },
+  E414: { name: "Acacia gum", concern: "none", evidenceLevel: "moderate", explanation: "A plant thickener with no current concern." },
+  E415: { name: "Xanthan gum", concern: "none", evidenceLevel: "moderate", explanation: "A fermentation derived thickener with no current concern." },
+  E440: { name: "Pectins", concern: "none", evidenceLevel: "strong", explanation: "A fruit fibre gelling agent with no current concern." },
+  E471: { name: "Mono and diglycerides of fatty acids", concern: "none", evidenceLevel: "limited", explanation: "A very common emulsifier with no specific concern on file, though it signals processing." },
+  E500: { name: "Sodium carbonates", concern: "none", evidenceLevel: "strong", explanation: "A raising agent with no current concern." },
+  E501: { name: "Potassium carbonates", concern: "none", evidenceLevel: "moderate", explanation: "A raising agent with no current concern." },
+  E503: { name: "Ammonium carbonates", concern: "none", evidenceLevel: "moderate", explanation: "A raising agent with no current concern." },
+  E504: { name: "Magnesium carbonates", concern: "none", evidenceLevel: "moderate", explanation: "An anti caking agent with no current concern." },
 };
+
 
 export function additiveByCode(code: string): AdditiveRecord | undefined {
   return ADDITIVES[code.toUpperCase()];
@@ -89,7 +111,9 @@ export function assessAdditives(additiveTags: string[]): IngredientAssessment[] 
   return out;
 }
 
-const PENALTY: Record<Concern, number> = { none: 0, low: 4, moderate: 14, high: 32 };
+export const ADDITIVE_PENALTY: Record<Concern, number> = { none: 0, low: 4, moderate: 14, high: 32 };
+const PENALTY = ADDITIVE_PENALTY;
+
 
 export function ingredientScore(assessments: IngredientAssessment[]): number {
   let score = 100;

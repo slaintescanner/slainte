@@ -43,6 +43,7 @@ export interface NuraScoreResult {
   nutrition: NutritionScoreResult;
   ingredientScore: number;
   qualityScore: number;
+  additives: IngredientAssessment[];
   flaggedIngredients: IngredientAssessment[];
   criticalFlag: boolean;
   reasons: string[];
