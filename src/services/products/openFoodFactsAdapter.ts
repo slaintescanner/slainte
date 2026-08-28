@@ -273,4 +273,3 @@ export async function fetchFromOpenFoodFacts(barcode: string): Promise<Product |
   return fetchFromHost(barcode, "world.openfoodfacts.org", "open_food_facts");
 }
 
-}
