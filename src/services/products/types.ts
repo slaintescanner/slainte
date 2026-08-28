@@ -1,24 +1,24 @@
 export interface Nutriments {
-  energyKcal100g?: number;
-  sugars100g?: number;
-  saturatedFat100g?: number;
-  salt100g?: number;
-  fibre100g?: number;
-  protein100g?: number;
+  energyKcal100g?: number | undefined;
+  sugars100g?: number | undefined;
+  saturatedFat100g?: number | undefined;
+  salt100g?: number | undefined;
+  fibre100g?: number | undefined;
+  protein100g?: number | undefined;
   /** Non nutrient labels kept alongside, for example organic certification. */
-  labels?: string[];
+  labels?: string[] | undefined;
 }
 
 export interface Product {
   id: string;
   barcode: string;
   name: string;
-  brand?: string;
-  imageUrl?: string;
-  category?: string;
-  ingredientsText?: string;
+  brand?: string | undefined;
+  imageUrl?: string | undefined;
+  category?: string | undefined;
+  ingredientsText?: string | undefined;
   additives: string[];
-  novaGroup?: number;
+  novaGroup?: number | undefined;
   nutriments: Nutriments;
   organic: boolean;
   source: string;
@@ -33,8 +33,8 @@ export interface ScanRecord {
   id: string;
   barcode: string;
   productName: string;
-  brand?: string;
-  imageUrl?: string;
+  brand?: string | undefined;
+  imageUrl?: string | undefined;
   createdAt: string;
 }
 
