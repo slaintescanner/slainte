@@ -1,11 +1,11 @@
 import { AlertTriangle, Check, Minus } from "lucide-react";
 import type { NuraScoreResult } from "@/services/score/types";
 
-function toneClasses(score: number): string {
-  if (score >= 75) return "text-primary";
-  if (score >= 60) return "text-foreground";
-  if (score >= 40) return "text-amber-600 dark:text-amber-500";
-  return "text-destructive";
+function scoreTone(score: number): { text: string; fill: string } {
+  if (score >= 75) return { text: "text-risk-free", fill: "bg-risk-free" };
+  if (score >= 50) return { text: "text-risk-low", fill: "bg-risk-low" };
+  if (score >= 25) return { text: "text-risk-moderate", fill: "bg-risk-moderate" };
+  return { text: "text-risk-high", fill: "bg-risk-high" };
 }
 
 function Bar({ label, value }: { label: string; value: number }) {
@@ -17,7 +17,7 @@ function Bar({ label, value }: { label: string; value: number }) {
       </div>
       <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
         <div
-          className="h-full rounded-full bg-primary"
+          className={`h-full rounded-full ${scoreTone(value).fill}`}
           style={{ width: `${Math.max(2, value)}%` }}
         />
       </div>
