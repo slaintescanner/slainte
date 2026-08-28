@@ -40,7 +40,7 @@ const ADDITIVES: Record<string, AdditiveRecord> = {
   E450: { name: "Diphosphates", concern: "low", evidenceLevel: "limited", explanation: "Added phosphates are worth limiting for people with kidney concerns." },
   // Common additives with no current concern on file, listed so the score can be checked line by line.
   E100: { name: "Curcumin", concern: "none", evidenceLevel: "moderate", explanation: "A colour from turmeric with no current concern at normal use levels." },
-  E160a: { name: "Carotenes", concern: "none", evidenceLevel: "moderate", explanation: "A natural colour with no current concern at normal use levels." },
+  E160: { name: "Carotenes", concern: "none", evidenceLevel: "moderate", explanation: "A natural colour with no current concern at normal use levels." },
   E296: { name: "Malic acid", concern: "none", evidenceLevel: "moderate", explanation: "An acidity regulator found naturally in fruit." },
   E300: { name: "Ascorbic acid", concern: "none", evidenceLevel: "strong", explanation: "Vitamin C used as an antioxidant, with no concern at food use levels." },
   E306: { name: "Tocopherols", concern: "none", evidenceLevel: "moderate", explanation: "Vitamin E antioxidants, with no concern at food use levels." },
