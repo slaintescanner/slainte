@@ -89,26 +89,6 @@ export function ScoreCard({ result }: { result: NuraScoreResult }) {
         </p>
       </div>
 
-      {false && result.flaggedIngredients.length > 0 && (
-        <div className="space-y-3">
-          <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
-            Ingredients Nura flags
-          </h3>
-          <ul className="space-y-3">
-            {result.flaggedIngredients.map((item) => (
-              <li key={item.normalizedName} className="rounded-xl border border-border p-4">
-                <p className="text-sm font-bold">
-                  {item.normalizedName}
-                  <span className="pl-2 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                    {item.concern} concern
-                  </span>
-                </p>
-                <p className="pt-1 text-sm text-muted-foreground">{item.explanation}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
 
       <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 border-t border-border pt-6 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
         {result.confidenceChecks.map((check) => (
