@@ -13,10 +13,10 @@ export function Hero() {
             Nura
           </p>
           <h1 className="mx-auto mt-5 max-w-3xl text-[3.25rem] font-extrabold leading-[0.95] text-primary sm:text-7xl">
-            Know what's inside.
+            Scan food and supplements.
           </h1>
           <p className="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            Scan food and supplements. Get a simple 0 to 100 Nura Score. Understand why.
+            Get a simple 0 to 100 Nura Score. Understand what's actually in the products you consume.
           </p>
           <div className="mt-8 flex flex-col items-center gap-3">
             <Button
