@@ -6,7 +6,7 @@ const title = "Family | Sláinte";
 const description = "Sláinte for families.";
 const crumbs = [
   { label: "Home", to: "/" },
-  { label: "Family", to: "/family" },
+  { label: "STORY", to: "/family" },
 ];
 
 export const Route = createFileRoute("/family")({
@@ -21,7 +21,7 @@ function FamilyPage() {
     <PageShell>
       <PageHero
         crumbs={crumbs}
-        h1="Family"
+        h1="Story"
         intro={<p>Coming soon.</p>}
       />
     </PageShell>
