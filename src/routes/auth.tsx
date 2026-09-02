@@ -35,7 +35,7 @@ export const Route = createFileRoute("/auth")({
 type Mode = "signup" | "signin" | "forgot";
 
 function safePath(value: string | undefined): string {
-  if (!value || !value.startsWith("/") || value.startsWith("//")) return "/scan";
+  if (!value || !value.startsWith("/") || value.startsWith("//")) return "/dashboard";
   return value;
 }
 
