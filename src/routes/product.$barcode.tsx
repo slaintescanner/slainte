@@ -13,6 +13,7 @@ import { AdditiveBreakdown } from "@/components/nura/additive-breakdown";
 import { ProductImage } from "@/components/nura/product-image";
 import { assessIngredientList } from "@/services/score/ingredientList";
 import { AllergenPanel, DataQualityPanel } from "@/components/nura/product-data-panel";
+import { LabelCapture } from "@/components/nura/label-capture";
 
 const productQuery = (barcode: string) =>
   queryOptions({
