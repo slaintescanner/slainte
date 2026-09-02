@@ -69,7 +69,7 @@ export function Header() {
                 to="/family"
                 className="hidden text-sm font-bold text-foreground underline-offset-8 hover:underline sm:inline"
               >
-                Family
+                Story
               </Link>
               <Link
                 to="/sovereignty"
