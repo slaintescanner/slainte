@@ -17,6 +17,7 @@ const FIELDS = [
   "categories",
   "categories_tags",
   "ingredients_text",
+  "ingredients_text_en",
   "ingredients",
   "ingredients_n",
   "additives_tags",
@@ -88,14 +89,31 @@ function pickImage(raw: OffProduct): string | undefined {
 }
 
 
+/** Prefers the English category tag so labels never come back in a local language. */
+function englishCategory(tags: string[]): string | undefined {
+  const english = tags.filter((tag) => tag.startsWith("en:"));
+  const pool = english.length ? english : tags;
+  const last = pool[pool.length - 1];
+  return last ? cleanTag(last) : undefined;
+}
+
+/** First non-empty string field, in preference order. */
+function firstText(raw: OffProduct, keys: string[]): string | undefined {
+  for (const key of keys) {
+    const value = raw[key];
+    if (typeof value === "string" && value.trim()) return value.trim();
+  }
+  return undefined;
+}
+
 /** Converts an Open Food Facts payload into the normalised Nura product. */
 export function mapOffProduct(barcode: string, raw: OffProduct): Product | null {
   const nameKeys = [
-    "product_name",
     "product_name_en",
+    "generic_name_en",
+    "product_name",
     "abbreviated_product_name",
     "generic_name",
-    "generic_name_en",
   ];
   let name = "";
   for (const key of nameKeys) {
@@ -120,7 +138,7 @@ export function mapOffProduct(barcode: string, raw: OffProduct): Product | null 
 
   if (!name) {
     // Some records carry a brand and a category but no product name yet.
-    const fallbackCategory = categories.length ? cleanTag(categories[categories.length - 1]!) : "";
+    const fallbackCategory = englishCategory(categories) ?? "";
     name = [brands, fallbackCategory].filter(Boolean).join(" ").trim();
   }
   if (!name) return null;
@@ -131,11 +149,8 @@ export function mapOffProduct(barcode: string, raw: OffProduct): Product | null 
     name,
     brand: brands || undefined,
     imageUrl: image,
-    category: categories.length ? cleanTag(categories[categories.length - 1]!) : undefined,
-    ingredientsText:
-      typeof raw["ingredients_text"] === "string" && raw["ingredients_text"].trim()
-        ? raw["ingredients_text"].trim()
-        : undefined,
+    category: englishCategory(categories),
+    ingredientsText: firstText(raw, ["ingredients_text_en", "ingredients_text"]),
     additives,
     novaGroup: num(raw["nova_group"]),
     nutriments: {
@@ -183,8 +198,8 @@ async function fetchRawFromHost(
 ): Promise<RawLookup | null> {
   const path =
     version === "v3"
-      ? `/api/v3/product/${encodeURIComponent(barcode)}?fields=${FIELDS}`
-      : `/api/v2/product/${encodeURIComponent(barcode)}.json?fields=${FIELDS}`;
+      ? `/api/v3/product/${encodeURIComponent(barcode)}?fields=${FIELDS}&lc=en&cc=ie`
+      : `/api/v2/product/${encodeURIComponent(barcode)}.json?fields=${FIELDS}&lc=en&cc=ie`;
   const url = `https://${host}${path}`;
 
   const response = await fetch(url, {
