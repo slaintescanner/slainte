@@ -30,7 +30,7 @@ export function SláinteLogo({
           wordClassName,
         )}
       >
-        nura
+        sláinte
       </span>
     </span>
   );
