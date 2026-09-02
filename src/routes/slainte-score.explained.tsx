@@ -19,7 +19,7 @@ const crumbs = [
   { label: "Explained", to: "/slainte-score/explained" },
 ];
 
-export const Route = createFileRoute("/nura-score/explained")({
+export const Route = createFileRoute("/slainte-score/explained")({
   head: () => ({
     ...pageHead({ title, description, path: "/slainte-score/explained", type: "article" }),
     scripts: [

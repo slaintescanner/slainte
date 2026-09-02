@@ -17,7 +17,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as FamilyRouteImport } from './routes/family'
 import { Route as FaqRouteImport } from './routes/faq'
-import { Route as HowNuraWorksRouteImport } from './routes/how-nura-works'
+import { Route as HowSlainteWorksRouteImport } from './routes/how-slainte-works'
 import { Route as HowToUseRouteImport } from './routes/how-to-use'
 import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -46,9 +46,9 @@ import { Route as LearnFoodLabelsRouteImport } from './routes/learn.food-labels'
 import { Route as LearnIngredientsRouteImport } from './routes/learn.ingredients'
 import { Route as LearnNutritionRouteImport } from './routes/learn.nutrition'
 import { Route as LearnSupplementsRouteImport } from './routes/learn.supplements'
-import { Route as NuraScoreIndexRouteImport } from './routes/nura-score.index'
-import { Route as NuraScoreExplainedRouteImport } from './routes/nura-score.explained'
 import { Route as ProductBarcodeRouteImport } from './routes/product.$barcode'
+import { Route as SlainteScoreIndexRouteImport } from './routes/slainte-score.index'
+import { Route as SlainteScoreExplainedRouteImport } from './routes/slainte-score.explained'
 import { Route as SupplementsIndexRouteImport } from './routes/supplements.index'
 import { Route as SupplementsCreatineRouteImport } from './routes/supplements.creatine'
 import { Route as SupplementsMineralsRouteImport } from './routes/supplements.minerals'
@@ -94,9 +94,9 @@ const FaqRoute = FaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HowNuraWorksRoute = HowNuraWorksRouteImport.update({
-  id: '/how-nura-works',
-  path: '/how-nura-works',
+const HowSlainteWorksRoute = HowSlainteWorksRouteImport.update({
+  id: '/how-slainte-works',
+  path: '/how-slainte-works',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HowToUseRoute = HowToUseRouteImport.update({
@@ -239,19 +239,19 @@ const LearnSupplementsRoute = LearnSupplementsRouteImport.update({
   path: '/learn/supplements',
   getParentRoute: () => rootRouteImport,
 } as any)
-const NuraScoreIndexRoute = NuraScoreIndexRouteImport.update({
-  id: '/nura-score/',
-  path: '/nura-score/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NuraScoreExplainedRoute = NuraScoreExplainedRouteImport.update({
-  id: '/nura-score/explained',
-  path: '/nura-score/explained',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ProductBarcodeRoute = ProductBarcodeRouteImport.update({
   id: '/product/$barcode',
   path: '/product/$barcode',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SlainteScoreIndexRoute = SlainteScoreIndexRouteImport.update({
+  id: '/slainte-score/',
+  path: '/slainte-score/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SlainteScoreExplainedRoute = SlainteScoreExplainedRouteImport.update({
+  id: '/slainte-score/explained',
+  path: '/slainte-score/explained',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SupplementsIndexRoute = SupplementsIndexRouteImport.update({
@@ -289,7 +289,7 @@ export interface FileRoutesByFullPath {
   '/cookies': typeof CookiesRoute
   '/family': typeof FamilyRoute
   '/faq': typeof FaqRoute
-  '/how-nura-works': typeof HowNuraWorksRoute
+  '/how-slainte-works': typeof HowSlainteWorksRoute
   '/how-to-use': typeof HowToUseRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
@@ -316,15 +316,15 @@ export interface FileRoutesByFullPath {
   '/learn/ingredients': typeof LearnIngredientsRoute
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/supplements': typeof LearnSupplementsRoute
-  '/nura-score/explained': typeof NuraScoreExplainedRoute
   '/product/$barcode': typeof ProductBarcodeRoute
+  '/slainte-score/explained': typeof SlainteScoreExplainedRoute
   '/supplements/creatine': typeof SupplementsCreatineRoute
   '/supplements/minerals': typeof SupplementsMineralsRoute
   '/supplements/protein-powder': typeof SupplementsProteinPowderRoute
   '/supplements/vitamins': typeof SupplementsVitaminsRoute
   '/compare/': typeof CompareIndexRoute
   '/food/': typeof FoodIndexRoute
-  '/nura-score/': typeof NuraScoreIndexRoute
+  '/slainte-score/': typeof SlainteScoreIndexRoute
   '/supplements/': typeof SupplementsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -335,7 +335,7 @@ export interface FileRoutesByTo {
   '/cookies': typeof CookiesRoute
   '/family': typeof FamilyRoute
   '/faq': typeof FaqRoute
-  '/how-nura-works': typeof HowNuraWorksRoute
+  '/how-slainte-works': typeof HowSlainteWorksRoute
   '/how-to-use': typeof HowToUseRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
@@ -362,15 +362,15 @@ export interface FileRoutesByTo {
   '/learn/ingredients': typeof LearnIngredientsRoute
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/supplements': typeof LearnSupplementsRoute
-  '/nura-score/explained': typeof NuraScoreExplainedRoute
   '/product/$barcode': typeof ProductBarcodeRoute
+  '/slainte-score/explained': typeof SlainteScoreExplainedRoute
   '/supplements/creatine': typeof SupplementsCreatineRoute
   '/supplements/minerals': typeof SupplementsMineralsRoute
   '/supplements/protein-powder': typeof SupplementsProteinPowderRoute
   '/supplements/vitamins': typeof SupplementsVitaminsRoute
   '/compare': typeof CompareIndexRoute
   '/food': typeof FoodIndexRoute
-  '/nura-score': typeof NuraScoreIndexRoute
+  '/slainte-score': typeof SlainteScoreIndexRoute
   '/supplements': typeof SupplementsIndexRoute
 }
 export interface FileRoutesById {
@@ -383,7 +383,7 @@ export interface FileRoutesById {
   '/cookies': typeof CookiesRoute
   '/family': typeof FamilyRoute
   '/faq': typeof FaqRoute
-  '/how-nura-works': typeof HowNuraWorksRoute
+  '/how-slainte-works': typeof HowSlainteWorksRoute
   '/how-to-use': typeof HowToUseRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
@@ -410,15 +410,15 @@ export interface FileRoutesById {
   '/learn/ingredients': typeof LearnIngredientsRoute
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/supplements': typeof LearnSupplementsRoute
-  '/nura-score/explained': typeof NuraScoreExplainedRoute
   '/product/$barcode': typeof ProductBarcodeRoute
+  '/slainte-score/explained': typeof SlainteScoreExplainedRoute
   '/supplements/creatine': typeof SupplementsCreatineRoute
   '/supplements/minerals': typeof SupplementsMineralsRoute
   '/supplements/protein-powder': typeof SupplementsProteinPowderRoute
   '/supplements/vitamins': typeof SupplementsVitaminsRoute
   '/compare/': typeof CompareIndexRoute
   '/food/': typeof FoodIndexRoute
-  '/nura-score/': typeof NuraScoreIndexRoute
+  '/slainte-score/': typeof SlainteScoreIndexRoute
   '/supplements/': typeof SupplementsIndexRoute
 }
 export interface FileRouteTypes {
@@ -431,7 +431,7 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/family'
     | '/faq'
-    | '/how-nura-works'
+    | '/how-slainte-works'
     | '/how-to-use'
     | '/methodology'
     | '/privacy'
@@ -458,15 +458,15 @@ export interface FileRouteTypes {
     | '/learn/ingredients'
     | '/learn/nutrition'
     | '/learn/supplements'
-    | '/nura-score/explained'
     | '/product/$barcode'
+    | '/slainte-score/explained'
     | '/supplements/creatine'
     | '/supplements/minerals'
     | '/supplements/protein-powder'
     | '/supplements/vitamins'
     | '/compare/'
     | '/food/'
-    | '/nura-score/'
+    | '/slainte-score/'
     | '/supplements/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -477,7 +477,7 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/family'
     | '/faq'
-    | '/how-nura-works'
+    | '/how-slainte-works'
     | '/how-to-use'
     | '/methodology'
     | '/privacy'
@@ -504,15 +504,15 @@ export interface FileRouteTypes {
     | '/learn/ingredients'
     | '/learn/nutrition'
     | '/learn/supplements'
-    | '/nura-score/explained'
     | '/product/$barcode'
+    | '/slainte-score/explained'
     | '/supplements/creatine'
     | '/supplements/minerals'
     | '/supplements/protein-powder'
     | '/supplements/vitamins'
     | '/compare'
     | '/food'
-    | '/nura-score'
+    | '/slainte-score'
     | '/supplements'
   id:
     | '__root__'
@@ -524,7 +524,7 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/family'
     | '/faq'
-    | '/how-nura-works'
+    | '/how-slainte-works'
     | '/how-to-use'
     | '/methodology'
     | '/privacy'
@@ -551,15 +551,15 @@ export interface FileRouteTypes {
     | '/learn/ingredients'
     | '/learn/nutrition'
     | '/learn/supplements'
-    | '/nura-score/explained'
     | '/product/$barcode'
+    | '/slainte-score/explained'
     | '/supplements/creatine'
     | '/supplements/minerals'
     | '/supplements/protein-powder'
     | '/supplements/vitamins'
     | '/compare/'
     | '/food/'
-    | '/nura-score/'
+    | '/slainte-score/'
     | '/supplements/'
   fileRoutesById: FileRoutesById
 }
@@ -572,7 +572,7 @@ export interface RootRouteChildren {
   CookiesRoute: typeof CookiesRoute
   FamilyRoute: typeof FamilyRoute
   FaqRoute: typeof FaqRoute
-  HowNuraWorksRoute: typeof HowNuraWorksRoute
+  HowSlainteWorksRoute: typeof HowSlainteWorksRoute
   HowToUseRoute: typeof HowToUseRoute
   MethodologyRoute: typeof MethodologyRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -596,15 +596,15 @@ export interface RootRouteChildren {
   LearnIngredientsRoute: typeof LearnIngredientsRoute
   LearnNutritionRoute: typeof LearnNutritionRoute
   LearnSupplementsRoute: typeof LearnSupplementsRoute
-  NuraScoreExplainedRoute: typeof NuraScoreExplainedRoute
   ProductBarcodeRoute: typeof ProductBarcodeRoute
+  SlainteScoreExplainedRoute: typeof SlainteScoreExplainedRoute
   SupplementsCreatineRoute: typeof SupplementsCreatineRoute
   SupplementsMineralsRoute: typeof SupplementsMineralsRoute
   SupplementsProteinPowderRoute: typeof SupplementsProteinPowderRoute
   SupplementsVitaminsRoute: typeof SupplementsVitaminsRoute
   CompareIndexRoute: typeof CompareIndexRoute
   FoodIndexRoute: typeof FoodIndexRoute
-  NuraScoreIndexRoute: typeof NuraScoreIndexRoute
+  SlainteScoreIndexRoute: typeof SlainteScoreIndexRoute
   SupplementsIndexRoute: typeof SupplementsIndexRoute
 }
 
@@ -666,11 +666,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/how-nura-works': {
-      id: '/how-nura-works'
-      path: '/how-nura-works'
-      fullPath: '/how-nura-works'
-      preLoaderRoute: typeof HowNuraWorksRouteImport
+    '/how-slainte-works': {
+      id: '/how-slainte-works'
+      path: '/how-slainte-works'
+      fullPath: '/how-slainte-works'
+      preLoaderRoute: typeof HowSlainteWorksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/how-to-use': {
@@ -869,25 +869,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnSupplementsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/nura-score/': {
-      id: '/nura-score/'
-      path: '/nura-score'
-      fullPath: '/nura-score/'
-      preLoaderRoute: typeof NuraScoreIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/nura-score/explained': {
-      id: '/nura-score/explained'
-      path: '/nura-score/explained'
-      fullPath: '/nura-score/explained'
-      preLoaderRoute: typeof NuraScoreExplainedRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/product/$barcode': {
       id: '/product/$barcode'
       path: '/product/$barcode'
       fullPath: '/product/$barcode'
       preLoaderRoute: typeof ProductBarcodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/slainte-score/': {
+      id: '/slainte-score/'
+      path: '/slainte-score'
+      fullPath: '/slainte-score/'
+      preLoaderRoute: typeof SlainteScoreIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/slainte-score/explained': {
+      id: '/slainte-score/explained'
+      path: '/slainte-score/explained'
+      fullPath: '/slainte-score/explained'
+      preLoaderRoute: typeof SlainteScoreExplainedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/supplements/': {
@@ -960,7 +960,7 @@ const rootRouteChildren: RootRouteChildren = {
   CookiesRoute: CookiesRoute,
   FamilyRoute: FamilyRoute,
   FaqRoute: FaqRoute,
-  HowNuraWorksRoute: HowNuraWorksRoute,
+  HowSlainteWorksRoute: HowSlainteWorksRoute,
   HowToUseRoute: HowToUseRoute,
   MethodologyRoute: MethodologyRoute,
   PrivacyRoute: PrivacyRoute,
@@ -984,15 +984,15 @@ const rootRouteChildren: RootRouteChildren = {
   LearnIngredientsRoute: LearnIngredientsRoute,
   LearnNutritionRoute: LearnNutritionRoute,
   LearnSupplementsRoute: LearnSupplementsRoute,
-  NuraScoreExplainedRoute: NuraScoreExplainedRoute,
   ProductBarcodeRoute: ProductBarcodeRoute,
+  SlainteScoreExplainedRoute: SlainteScoreExplainedRoute,
   SupplementsCreatineRoute: SupplementsCreatineRoute,
   SupplementsMineralsRoute: SupplementsMineralsRoute,
   SupplementsProteinPowderRoute: SupplementsProteinPowderRoute,
   SupplementsVitaminsRoute: SupplementsVitaminsRoute,
   CompareIndexRoute: CompareIndexRoute,
   FoodIndexRoute: FoodIndexRoute,
-  NuraScoreIndexRoute: NuraScoreIndexRoute,
+  SlainteScoreIndexRoute: SlainteScoreIndexRoute,
   SupplementsIndexRoute: SupplementsIndexRoute,
 }
 export const routeTree = rootRouteImport

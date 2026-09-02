@@ -17,7 +17,7 @@ const crumbs = [
   { label: "Sláinte Score", to: "/slainte-score" },
 ];
 
-export const Route = createFileRoute("/nura-score/")({
+export const Route = createFileRoute("/slainte-score/")({
   head: () => ({
     ...pageHead({ title, description, path: "/slainte-score" }),
     scripts: [breadcrumbJsonLd(crumbs)],

@@ -19,7 +19,7 @@ const crumbs = [
   { label: "How Sláinte Works", to: "/how-slainte-works" },
 ];
 
-export const Route = createFileRoute("/how-nura-works")({
+export const Route = createFileRoute("/how-slainte-works")({
   head: () => ({
     ...pageHead({ title, description, path: "/how-slainte-works" }),
     scripts: [breadcrumbJsonLd(crumbs)],
