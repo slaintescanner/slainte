@@ -13,10 +13,10 @@ export const Route = createFileRoute("/auth/callback")({
   validateSearch: searchSchema,
   head: () => ({
     meta: [
-      { title: "Signing you in | Nura" },
-      { name: "description", content: "Completing your Nura sign in." },
+      { title: "Signing you in | Sláinte" },
+      { name: "description", content: "Completing your Sláinte sign in." },
       { property: "og:title", content: "Signing you in" },
-      { property: "og:description", content: "Completing your Nura sign in." },
+      { property: "og:description", content: "Completing your Sláinte sign in." },
       { name: "robots", content: "noindex" },
     ],
   }),

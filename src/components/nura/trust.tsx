@@ -3,7 +3,7 @@ import { Reveal, Section, SectionHeading } from "./section";
 const points = [
   {
     title: "No paid scores",
-    copy: "Brands cannot pay for a better Nura Score.",
+    copy: "Brands cannot pay for a better Sláinte Score.",
   },
   {
     title: "No sponsored rankings",
@@ -11,7 +11,7 @@ const points = [
   },
   {
     title: "Clear methodology",
-    copy: "Nura's scoring system is built to be transparent and understandable.",
+    copy: "Sláinte's scoring system is built to be transparent and understandable.",
   },
 ];
 
@@ -20,7 +20,7 @@ export function Trust() {
     <Section tone="card">
       <SectionHeading
         title="A score you can trust."
-        copy="Nura is built to give you clear, independent information without sponsored scores."
+        copy="Sláinte is built to give you clear, independent information without sponsored scores."
       />
       <div className="mt-12 grid gap-4 sm:grid-cols-3">
         {points.map((point, index) => (

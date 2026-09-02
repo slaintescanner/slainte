@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { NuraLogo } from "@/components/nura/logo";
+import { SláinteLogo } from "@/components/nura/logo";
 
-const title = "Privacy Policy: Nura";
+const title = "Privacy Policy: Sláinte";
 const description =
-  "How Nura handles the information you share when you create an account and use the app.";
+  "How Sláinte handles the information you share when you create an account and use the app.";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -20,18 +20,18 @@ export const Route = createFileRoute("/privacy")({
 function PrivacyPage() {
   return (
     <main className="mx-auto w-full max-w-2xl px-5 py-16 sm:px-8 sm:py-24">
-      <Link to="/" aria-label="Nura home">
-        <NuraLogo />
+      <Link to="/" aria-label="Sláinte home">
+        <SláinteLogo />
       </Link>
       <h1 className="mt-10 text-3xl font-extrabold text-primary sm:text-4xl">Privacy</h1>
       <div className="mt-8 space-y-8 text-sm leading-snug text-muted-foreground sm:text-base">
         <p>
-          This is placeholder copy. Replace it with Nura's full privacy policy before launch.
+          This is placeholder copy. Replace it with Sláinte's full privacy policy before launch.
         </p>
         <div>
           <h2 className="text-base font-extrabold text-primary sm:text-lg">What we collect</h2>
           <p className="mt-2">
-            When you create an account we store your email address and a Nura profile. We also keep
+            When you create an account we store your email address and a Sláinte profile. We also keep
             the products you scan so you can revisit your history.
           </p>
         </div>

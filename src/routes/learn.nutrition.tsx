@@ -10,7 +10,7 @@ import {
 } from "@/components/nura/page-shell";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
-const title = "Nutrition Guide | Understand Food Labels and Nutrition | Nura";
+const title = "Nutrition Guide | Understand Food Labels and Nutrition | Sláinte";
 const description =
   "A clear guide to nutrition, food labels, protein, sugar, fibre, fat, salt and other information found on packaged food.";
 const reviewed = "August 2026";
@@ -86,7 +86,7 @@ function NutritionGuidePage() {
 
       <Block title="Nutrition is a pattern">
         <p>One number on one label cannot describe an entire diet.</p>
-        <p>Nura's purpose is to help you make more informed product level decisions.</p>
+        <p>Sláinte's purpose is to help you make more informed product level decisions.</p>
       </Block>
 
       <RelatedLinks
@@ -95,7 +95,7 @@ function NutritionGuidePage() {
           { label: "How to Read a Food Label", to: "/learn/food-labels" },
           { label: "Ingredient Guide", to: "/learn/ingredients" },
           { label: "Nutrition FAQs", to: "/learn/faqs" },
-          { label: "Nura Score", to: "/nura-score" },
+          { label: "Sláinte Score", to: "/slainte-score" },
           { label: "Food", to: "/food" },
         ]}
       />
@@ -114,7 +114,7 @@ function NutritionGuidePage() {
         ]}
       />
 
-      <PageCta title="Know what's inside." copy="Scan a product and see what Nura finds." />
+      <PageCta title="Know what's inside." copy="Scan a product and see what Sláinte finds." />
     </PageShell>
   );
 }

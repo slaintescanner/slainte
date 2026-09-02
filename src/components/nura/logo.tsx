@@ -12,7 +12,7 @@ export function AppleMark({ className }: { className?: string | undefined }) {
   );
 }
 
-export function NuraLogo({
+export function SláinteLogo({
   className,
   markClassName,
   wordClassName,
@@ -30,7 +30,7 @@ export function NuraLogo({
           wordClassName,
         )}
       >
-        nura
+        sláinte
       </span>
     </span>
   );

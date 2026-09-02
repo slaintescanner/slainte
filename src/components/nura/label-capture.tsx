@@ -1,6 +1,6 @@
 /**
  * Lets the person holding the pack fill the gaps in a product record by taking
- * a photo of the label. Nothing is saved until they confirm what Nura read.
+ * a photo of the label. Nothing is saved until they confirm what Sláinte read.
  */
 
 import { useRef, useState } from "react";
@@ -100,8 +100,8 @@ export function LabelCapture({ barcode, missing }: { barcode: string; missing: s
 
       <p className="text-sm text-muted-foreground">
         {missing.length > 0
-          ? `The databases are missing ${missing.join(", ")} for this product. Snap the label and Nura will read it.`
-          : "Snap the ingredients and nutrition panels and Nura will read them straight off the pack."}
+          ? `The databases are missing ${missing.join(", ")} for this product. Snap the label and Sláinte will read it.`
+          : "Snap the ingredients and nutrition panels and Sláinte will read them straight off the pack."}
       </p>
 
       <input
@@ -140,7 +140,7 @@ export function LabelCapture({ barcode, missing }: { barcode: string; missing: s
         <div className="space-y-4">
           <div className="space-y-2 rounded-xl border border-border bg-background p-4">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
-              What Nura read
+              What Sláinte read
             </p>
             <ul className="space-y-1 text-sm leading-relaxed">
               {summarise(label).map((line) => (
@@ -167,7 +167,7 @@ export function LabelCapture({ barcode, missing }: { barcode: string; missing: s
             </Button>
           </div>
           <p className="text-xs text-muted-foreground">
-            Check this against the pack before you save. Nura will mark these fields as read from a
+            Check this against the pack before you save. Sláinte will mark these fields as read from a
             label photo.
           </p>
         </div>

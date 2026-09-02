@@ -37,7 +37,7 @@ const FIBRE = [3.0, 4.1, 5.2, 6.3, 7.4];
 const PROTEIN_GENERAL = [2.4, 4.8, 7.2, 9.6, 12, 14, 17];
 const PROTEIN_BEVERAGE = [1.2, 1.5, 1.8, 2.1, 2.4, 2.7, 3.0];
 
-/** Piecewise linear mapping of a raw Nutri-Score to a 0-100 Nura nutrition score. */
+/** Piecewise linear mapping of a raw Nutri-Score to a 0-100 Sláinte nutrition score. */
 function normalize(raw: number, anchors: Array<[number, number]>): number {
   const first = anchors[0]!;
   const last = anchors[anchors.length - 1]!;

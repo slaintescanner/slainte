@@ -10,9 +10,9 @@ import {
 } from "@/components/nura/page-shell";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
-const title = "Protein Bars: Nutrition, Ingredients and Scores | Nura";
+const title = "Protein Bars: Nutrition, Ingredients and Scores | Sláinte";
 const description =
-  "Compare protein bars by protein, sugar, ingredients and other nutrition information with Nura.";
+  "Compare protein bars by protein, sugar, ingredients and other nutrition information with Sláinte.";
 const crumbs = [
   { label: "Home", to: "/" },
   { label: "Food", to: "/food" },
@@ -45,7 +45,7 @@ function ProteinBarsPage() {
               added protein.
             </p>
             <p>
-              Compare protein per 100 g, sugar, fibre, fat and the ingredient list, and Nura helps
+              Compare protein per 100 g, sugar, fibre, fat and the ingredient list, and Sláinte helps
               you see the information behind the packaging.
             </p>
           </>
@@ -91,13 +91,13 @@ function ProteinBarsPage() {
         <p>
           The better question is what this product provides, and what you are getting along with it.
         </p>
-        <p>Nura's score considers the relevant product information and explains the result.</p>
+        <p>Sláinte's score considers the relevant product information and explains the result.</p>
       </Block>
 
       <Block tone="surface" title="Compare before you choose">
         <p>A protein bar that scores 63 may look attractive on the front of the pack.</p>
         <p>Another bar might score 91.</p>
-        <p>Nura's job is to explain the difference.</p>
+        <p>Sláinte's job is to explain the difference.</p>
       </Block>
 
       <RelatedLinks
@@ -106,7 +106,7 @@ function ProteinBarsPage() {
           { label: "Cereal", to: "/food/cereal" },
           { label: "Drinks", to: "/food/drinks" },
           { label: "How to Read a Food Label", to: "/learn/food-labels" },
-          { label: "Nura Score", to: "/nura-score" },
+          { label: "Sláinte Score", to: "/slainte-score" },
         ]}
       />
 

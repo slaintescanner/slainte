@@ -11,9 +11,9 @@ import {
 } from "@/components/nura/page-shell";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
-const title = "Vitamins: Supplement Guide and Product Comparison | Nura";
+const title = "Vitamins: Supplement Guide and Product Comparison | Sláinte";
 const description =
-  "Understand vitamin supplements, label information, ingredients and product differences with Nura.";
+  "Understand vitamin supplements, label information, ingredients and product differences with Sláinte.";
 const crumbs = [
   { label: "Home", to: "/" },
   { label: "Supplements", to: "/supplements" },
@@ -80,7 +80,7 @@ function VitaminsPage() {
             "What the label tells you",
             "Relevant safety considerations",
             "Authorised health claims where relevant",
-            "What Nura evaluates",
+            "What Sláinte evaluates",
           ]}
         />
       </Block>
@@ -95,7 +95,7 @@ function VitaminsPage() {
 
       <Block title="Compare products">
         <p>
-          Nura can help compare vitamin products by amount per recommended serving, formulation,
+          Sláinte can help compare vitamin products by amount per recommended serving, formulation,
           ingredient list and other relevant information.
         </p>
       </Block>

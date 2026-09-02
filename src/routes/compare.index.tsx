@@ -10,9 +10,9 @@ import {
 } from "@/components/nura/page-shell";
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
-const title = "Compare Food and Supplements | Nura";
+const title = "Compare Food and Supplements | Sláinte";
 const description =
-  "Compare food and supplement products side by side with Nura and see which products score better and why.";
+  "Compare food and supplement products side by side with Sláinte and see which products score better and why.";
 const crumbs = [
   { label: "Home", to: "/" },
   { label: "Compare", to: "/compare" },
@@ -37,7 +37,7 @@ function ComparePage() {
           <>
             <p>A score becomes more useful when you can compare it.</p>
             <p>
-              Nura lets you compare similar products side by side, helping you understand the
+              Sláinte lets you compare similar products side by side, helping you understand the
               differences that matter.
             </p>
           </>
@@ -55,7 +55,7 @@ function ComparePage() {
               "Vitamins",
               "Minerals",
               "Creatine",
-              "Other products in the Nura database",
+              "Other products in the Sláinte database",
             ]}
           />
         </div>
@@ -63,7 +63,7 @@ function ComparePage() {
 
       <Block title="What can you compare?">
         <p>
-          Nura can surface differences in the product information that influence the overall result.
+          Sláinte can surface differences in the product information that influence the overall result.
           For example:
         </p>
         <div className="pt-6">
@@ -76,7 +76,7 @@ function ComparePage() {
           />
         </div>
         <p className="pt-6">
-          Then Nura explains the difference. Product B may have more protein, less sugar, a simpler
+          Then Sláinte explains the difference. Product B may have more protein, less sugar, a simpler
           ingredient list, or another combination of factors that affect the score.
         </p>
       </Block>
@@ -93,7 +93,7 @@ function ComparePage() {
       </Block>
 
       <Block title="The goal is not to pick for you">
-        <p>Nura can identify a stronger scoring option, but the final decision is yours.</p>
+        <p>Sláinte can identify a stronger scoring option, but the final decision is yours.</p>
         <p>
           Price, taste, dietary requirements, allergies, availability and personal preference all
           matter.
@@ -108,7 +108,7 @@ function ComparePage() {
           { label: "Protein Powder Comparisons", to: "/compare/protein-powder" },
           { label: "Supplement Comparisons", to: "/compare/supplements" },
           { label: "Vitamin Comparisons", to: "/compare/vitamins" },
-          { label: "Nura Score", to: "/nura-score" },
+          { label: "Sláinte Score", to: "/slainte-score" },
         ]}
       />
 

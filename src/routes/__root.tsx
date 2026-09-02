@@ -79,13 +79,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Nura: Make every choice count" },
+      { title: "Sláinte: Make every choice count" },
       {
         name: "description",
         content:
-          "Scan food and supplements for a simple 0 to 100 Nura Score. Create a free account to start scanning.",
+          "Scan food and supplements for a simple 0 to 100 Sláinte Score. Create a free account to start scanning.",
       },
-      { name: "author", content: "Nura" },
+      { name: "author", content: "Sláinte" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

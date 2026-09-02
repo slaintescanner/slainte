@@ -10,9 +10,9 @@ import {
 } from "@/components/nura/page-shell";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
-const title = "Protein Powder: How to Compare Protein Supplements | Nura";
+const title = "Protein Powder: How to Compare Protein Supplements | Sláinte";
 const description =
-  "Compare protein powders by protein content, ingredients, serving size and other product information with Nura.";
+  "Compare protein powders by protein content, ingredients, serving size and other product information with Sláinte.";
 const crumbs = [
   { label: "Home", to: "/" },
   { label: "Supplements", to: "/supplements" },
@@ -45,7 +45,7 @@ function ProteinPowderPage() {
             </p>
             <p>
               Compare protein per serving alongside the serving size, the protein source, the added
-              ingredients, and the carbohydrate, sugar and fat figures. Nura helps you compare what is
+              ingredients, and the carbohydrate, sugar and fat figures. Sláinte helps you compare what is
               actually in the tub.
             </p>
           </>
@@ -88,7 +88,7 @@ function ProteinPowderPage() {
           The right product depends on why someone is using protein powder, their diet, preferences
           and the product itself.
         </p>
-        <p>Nura's role is to make those differences easier to see.</p>
+        <p>Sláinte's role is to make those differences easier to see.</p>
       </Block>
 
       <RelatedLinks

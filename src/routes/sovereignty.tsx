@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/nura/page-shell";
 import { pageHead } from "@/lib/seo";
 
-const title = "Sovereignty | Nura";
-const description = "Food sovereignty and Nura.";
+const title = "Sovereignty | Sláinte";
+const description = "Food sovereignty and Sláinte.";
 const crumbs = [
   { label: "Home", to: "/" },
   { label: "Sovereignty", to: "/sovereignty" },

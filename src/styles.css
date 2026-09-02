@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Nura design system.
+ * Sláinte design system.
  * Palette: dark green, apple green, soft green, off white, charcoal.
  * All colours are oklch tokens. Never hardcode colour utilities in components.
  */

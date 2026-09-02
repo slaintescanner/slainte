@@ -107,7 +107,7 @@ export function IngredientBreakdown({ entries }: { entries: IngredientEntry[] })
       </ul>
 
       <p className="text-xs text-muted-foreground">
-        Attention levels come from Nura's additive reference, built on the EU additive framework.
+        Attention levels come from Sláinte's additive reference, built on the EU additive framework.
         They show what is worth understanding on a label, not a safety or medical judgement.
       </p>
     </section>

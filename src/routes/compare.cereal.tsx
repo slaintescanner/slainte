@@ -10,9 +10,9 @@ import {
 } from "@/components/nura/page-shell";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
-const title = "Cereal Comparison | Compare Sugar, Fibre and Protein | Nura";
+const title = "Cereal Comparison | Compare Sugar, Fibre and Protein | Sláinte";
 const description =
-  "Compare breakfast cereals side by side on sugar, fibre, protein, ingredients and Nura Score.";
+  "Compare breakfast cereals side by side on sugar, fibre, protein, ingredients and Sláinte Score.";
 const crumbs = [
   { label: "Home", to: "/" },
   { label: "Compare", to: "/compare" },
@@ -39,7 +39,7 @@ function CompareCerealPage() {
         lead="Compare breakfast cereals without the guesswork."
         intro={
           <p>
-            Nura compares cereal products using the information on their labels and explains the
+            Sláinte compares cereal products using the information on their labels and explains the
             differences. Each comparison covers score, energy, sugars, fibre, protein, saturates, salt
             and ingredients, and always makes clear whether values are shown per 100 g, per serving, or
             both.
@@ -51,7 +51,7 @@ function CompareCerealPage() {
         <div className="pt-4">
           <Points
             items={[
-              "Nura Score",
+              "Sláinte Score",
               "Energy",
               "Sugars",
               "Fibre",

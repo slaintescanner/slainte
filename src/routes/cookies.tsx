@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Block, PageHero, PageShell, RelatedLinks } from "@/components/nura/page-shell";
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
-const title = "Cookie Policy | Nura";
+const title = "Cookie Policy | Sláinte";
 const description =
-  "How Nura uses cookies and similar technologies on this website, and how to control them.";
+  "How Sláinte uses cookies and similar technologies on this website, and how to control them.";
 const crumbs = [
   { label: "Home", to: "/" },
   { label: "Cookies", to: "/cookies" },
@@ -27,7 +27,7 @@ function CookiesPage() {
         lead="Placeholder policy pending legal review."
         intro={
           <p>
-            This page explains, in outline, how Nura uses cookies and similar technologies. The final
+            This page explains, in outline, how Sláinte uses cookies and similar technologies. The final
             wording will be reviewed by a qualified adviser before launch.
           </p>
         }

@@ -10,7 +10,7 @@ import {
 } from "@/components/nura/page-shell";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
-const title = "Protein Bar Comparison | Compare Protein, Sugar and Ingredients | Nura";
+const title = "Protein Bar Comparison | Compare Protein, Sugar and Ingredients | Sláinte";
 const description = "Compare protein bars side by side and see which scores better and why.";
 const crumbs = [
   { label: "Home", to: "/" },
@@ -40,7 +40,7 @@ function CompareProteinBarsPage() {
           <>
             <p>The answer depends on what you are comparing.</p>
             <p>
-              A Nura comparison places two bars side by side on score, protein, sugar, fibre,
+              A Sláinte comparison places two bars side by side on score, protein, sugar, fibre,
               saturates, salt and ingredients, then explains what the difference actually means.
             </p>
           </>
@@ -52,7 +52,7 @@ function CompareProteinBarsPage() {
         <div className="pt-4">
           <Points
             items={[
-              "Nura Score",
+              "Sláinte Score",
               "Protein",
               "Sugar",
               "Fibre",
@@ -68,7 +68,7 @@ function CompareProteinBarsPage() {
       <Block title="Why isn't this score higher?">
         <p>Each comparison includes a concise explanation based on the actual product data.</p>
         <p>
-          Where a comparable alternative exists, Nura also answers the follow up question: what would
+          Where a comparable alternative exists, Sláinte also answers the follow up question: what would
           you choose instead?
         </p>
       </Block>
@@ -83,7 +83,7 @@ function CompareProteinBarsPage() {
           ]}
         />
         <p className="pt-8">
-          Once Nura holds enough product data, individual comparison pages such as one bar versus
+          Once Sláinte holds enough product data, individual comparison pages such as one bar versus
           another will be published, and only where the comparison carries meaningful information.
         </p>
       </Block>
@@ -93,7 +93,7 @@ function CompareProteinBarsPage() {
           { label: "Protein Bars", to: "/food/protein-bars" },
           { label: "Cereal Comparison", to: "/compare/cereal" },
           { label: "Protein Powder Comparison", to: "/compare/protein-powder" },
-          { label: "Nura Score", to: "/nura-score" },
+          { label: "Sláinte Score", to: "/slainte-score" },
         ]}
       />
 

@@ -14,7 +14,7 @@ const conversation = [
 export function AiSection() {
   return (
     <Section tone="card">
-      <SectionHeading title="More than a score." copy="Nura explains why." />
+      <SectionHeading title="More than a score." copy="Sláinte explains why." />
       <div className="mt-12 grid items-center gap-10 lg:grid-cols-2">
         <Reveal>
           <PhoneMockup className="max-w-[290px]">
@@ -49,7 +49,7 @@ export function AiSection() {
               <div>
                 <p className="text-xs font-bold text-muted-foreground">/ 100</p>
                 <p className="text-sm font-extrabold uppercase tracking-[0.16em] text-accent-foreground">
-                  Nura recommendation
+                  Sláinte recommendation
                 </p>
               </div>
             </div>

@@ -11,7 +11,7 @@ import {
 } from "@/components/nura/page-shell";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
-const title = "Supplement Guide | Vitamins, Minerals and More | Nura";
+const title = "Supplement Guide | Vitamins, Minerals and More | Sláinte";
 const description =
   "Learn how to read supplement labels, understand ingredients and compare vitamins, minerals, protein powders and other supplements.";
 const crumbs = [
@@ -92,7 +92,7 @@ function SupplementGuidePage() {
           Irish and EU rules require food supplements to state that they should not be used as a
           substitute for a varied diet.
         </p>
-        <p>Nura follows that principle.</p>
+        <p>Sláinte follows that principle.</p>
       </Block>
 
       <Block tone="surface" title="Be careful with health claims">
@@ -100,7 +100,7 @@ function SupplementGuidePage() {
           Nutrition and health claims about foods and supplements in the EU are subject to specific
           rules. Authorised claims have conditions of use.
         </p>
-        <p>Nura explains evidence without turning marketing language into medical claims.</p>
+        <p>Sláinte explains evidence without turning marketing language into medical claims.</p>
       </Block>
 
       <RelatedLinks
@@ -128,7 +128,7 @@ function SupplementGuidePage() {
       />
 
       <Disclaimer>
-        Food supplements are regulated as food, not as medicines. Nura does not provide medical
+        Food supplements are regulated as food, not as medicines. Sláinte does not provide medical
         advice, diagnosis or treatment.
       </Disclaimer>
 

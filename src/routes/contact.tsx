@@ -10,8 +10,8 @@ import {
 } from "@/components/nura/page-shell";
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
-const title = "Contact Nura";
-const description = "Contact Nura with product questions, corrections, feedback or partnership enquiries.";
+const title = "Contact Sláinte";
+const description = "Contact Sláinte with product questions, corrections, feedback or partnership enquiries.";
 const crumbs = [
   { label: "Home", to: "/" },
   { label: "Contact", to: "/contact" },
@@ -30,11 +30,11 @@ function ContactPage() {
     <PageShell>
       <PageHero
         crumbs={crumbs}
-        h1="Contact Nura"
+        h1="Contact Sláinte"
         lead="Have a question?"
         intro={
           <>
-            <p>We want Nura to be useful, accurate and easy to understand.</p>
+            <p>We want Sláinte to be useful, accurate and easy to understand.</p>
             <p>
               Email{" "}
               <a
@@ -86,8 +86,8 @@ function ContactPage() {
 
       <RelatedLinks
         links={[
-          { label: "About Nura", to: "/about" },
-          { label: "Nura FAQ", to: "/faq" },
+          { label: "About Sláinte", to: "/about" },
+          { label: "Sláinte FAQ", to: "/faq" },
           { label: "Methodology", to: "/methodology" },
         ]}
       />

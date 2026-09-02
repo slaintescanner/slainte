@@ -37,7 +37,7 @@ const FIELDS = [
 ].join(",");
 
 // Open Food Facts asks for an identifying agent with a contact route.
-const USER_AGENT = "NURA/1.0 (https://nurascan.lovable.app; contact@nurascan.lovable.app)";
+const USER_AGENT = "SLÁINTE/1.0 (https://nurascan.lovable.app; contact@nurascan.lovable.app)";
 
 
 type OffProduct = Record<string, unknown>;
@@ -107,14 +107,14 @@ function firstText(raw: OffProduct, keys: string[]): string | undefined {
   return undefined;
 }
 
-/** Nura's own category label first, so foreign source labels never surface. */
+/** Sláinte's own category label first, so foreign source labels never surface. */
 function displayCategory(tags: string[], name: string): string | undefined {
   const match = classifyCategory({ categoryTags: tags.map(cleanTag), productName: name });
   if (match.category !== "unknown") return match.category.replace(/_/g, " ");
   return englishCategory(tags);
 }
 
-/** Converts an Open Food Facts payload into the normalised Nura product. */
+/** Converts an Open Food Facts payload into the normalised Sláinte product. */
 export function mapOffProduct(barcode: string, raw: OffProduct): Product | null {
   const nameKeys = [
     "product_name_en",

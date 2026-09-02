@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 
 const paths = [
   "/",
-  "/how-nura-works",
-  "/nura-score",
-  "/nura-score/explained",
+  "/how-slainte-works",
+  "/slainte-score",
+  "/slainte-score/explained",
   "/methodology",
   "/scan",
   "/recommendations",

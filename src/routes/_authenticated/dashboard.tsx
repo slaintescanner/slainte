@@ -15,10 +15,10 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
   loader: ({ context }) => context.queryClient.ensureQueryData(scansQuery),
   head: () => ({
     meta: [
-      { title: "Your Nura dashboard" },
-      { name: "description", content: "Scan a product and see your recent Nura scans." },
-      { property: "og:title", content: "Your Nura dashboard" },
-      { property: "og:description", content: "Scan a product and see your recent Nura scans." },
+      { title: "Your Sláinte dashboard" },
+      { name: "description", content: "Scan a product and see your recent Sláinte scans." },
+      { property: "og:title", content: "Your Sláinte dashboard" },
+      { property: "og:description", content: "Scan a product and see your recent Sláinte scans." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -39,7 +39,7 @@ function Dashboard() {
           Know what's inside
         </h1>
         <p className="pt-4 text-center text-base text-muted-foreground sm:text-lg">
-          Point your phone at a barcode and Nura does the rest.
+          Point your phone at a barcode and Sláinte does the rest.
         </p>
 
         <div className="flex justify-center pt-8">

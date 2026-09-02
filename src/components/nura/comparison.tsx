@@ -35,7 +35,7 @@ export function Comparison() {
               </p>
               <p className="mt-auto flex items-center justify-center gap-2 rounded-full bg-surface px-4 py-2.5 text-sm font-extrabold text-primary">
                 <AppleMark className="h-5 w-5 shrink-0" />
-                {product.recommended ? "Nura recommends this one" : "Lower scoring option"}
+                {product.recommended ? "Sláinte recommends this one" : "Lower scoring option"}
               </p>
             </div>
           </Reveal>

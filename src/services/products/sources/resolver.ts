@@ -1,6 +1,6 @@
 /**
  * Source resolver. The open food database stays the first stop; when the record
- * it returns is missing an ingredient list or a nutrition panel, Nura keeps
+ * it returns is missing an ingredient list or a nutrition panel, Sláinte keeps
  * looking in USDA FoodData Central and the NIH supplement label database and
  * merges the missing pieces in field by field. Every field group records where
  * it came from, so a merged record stays auditable.
@@ -19,13 +19,13 @@ export type FieldSources = Partial<Record<FieldGroup, string>>;
 export interface ResolvedLookup extends RawLookup {
   fieldSources: FieldSources;
   sourcesUsed: string[];
-  /** Worked out by Nura from the barcode range and the pack name. */
+  /** Worked out by Sláinte from the barcode range and the pack name. */
   retailer?: string;
   irish?: boolean;
 }
 
 /**
- * Fills the brand and retailer Nura can work out itself. Never overwrites a
+ * Fills the brand and retailer Sláinte can work out itself. Never overwrites a
  * brand a real source supplied, and always records itself as the source.
  */
 function applyIrishIdentity(lookup: ResolvedLookup): ResolvedLookup {
@@ -135,14 +135,14 @@ function fragmentToLookup(barcode: string, fragment: SourceFragment): ResolvedLo
 }
 
 /**
- * Looks a barcode up across every source Nura knows, newest gaps last.
+ * Looks a barcode up across every source Sláinte knows, newest gaps last.
  * Returns null only when no source carries the product at all.
  */
 export async function resolveProduct(barcode: string): Promise<ResolvedLookup | null> {
   let base: RawLookup | null = null;
   let networkError: unknown = null;
 
-  // Nura's Irish catalogue first: Irish own-label records elsewhere are thin.
+  // Sláinte's Irish catalogue first: Irish own-label records elsewhere are thin.
   let irishFragment: SourceFragment | null = null;
   try {
     irishFragment = await lookupIrishCatalogue(barcode);

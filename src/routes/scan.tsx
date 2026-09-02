@@ -2,7 +2,7 @@ import { useCallback, useEffect } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { Button } from "@/components/ui/button";
-import { NuraLogo } from "@/components/nura/logo";
+import { SláinteLogo } from "@/components/nura/logo";
 import { useSession } from "@/hooks/use-session";
 import { track } from "@/lib/analytics";
 import { useBarcodeScanner } from "@/features/scanner/hooks/useBarcodeScanner";
@@ -18,12 +18,12 @@ import { getProductByBarcode, saveScan } from "@/services/products/products.func
 
 const title = "Scan a product";
 const description =
-  "Scan a food or supplement barcode with Nura and see what is inside the product.";
+  "Scan a food or supplement barcode with Sláinte and see what is inside the product.";
 
 export const Route = createFileRoute("/scan")({
   head: () => ({
     meta: [
-      { title: `${title} | Nura` },
+      { title: `${title} | Sláinte` },
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
@@ -49,8 +49,8 @@ function ScanRoute() {
 function SignInGate() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-8 bg-background px-5 py-16 text-center">
-      <Link to="/" aria-label="Nura home">
-        <NuraLogo markClassName="h-10 w-10" wordClassName="text-2xl" />
+      <Link to="/" aria-label="Sláinte home">
+        <SláinteLogo markClassName="h-10 w-10" wordClassName="text-2xl" />
       </Link>
       <h1 className="max-w-2xl text-2xl font-bold tracking-tight sm:text-3xl">
         Sign in to start scanning
@@ -63,7 +63,7 @@ function SignInGate() {
           <Link to="/auth">Create your account</Link>
         </Button>
         <Button asChild variant="outline" className="h-12 rounded-full px-8 text-base font-bold">
-          <Link to="/how-nura-works">How Nura works</Link>
+          <Link to="/how-slainte-works">How Sláinte works</Link>
         </Button>
       </div>
     </main>

@@ -4,15 +4,15 @@ import { z } from "zod";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
-import { NuraLogo } from "@/components/nura/logo";
+import { SláinteLogo } from "@/components/nura/logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useSession } from "@/hooks/use-session";
 
-const title = "Create your Nura account";
+const title = "Create your Sláinte account";
 const description =
-  "Sign in to Nura to scan food and supplements and keep a history of everything you scan.";
+  "Sign in to Sláinte to scan food and supplements and keep a history of everything you scan.";
 
 const searchSchema = z.object({
   redirect: z.string().optional(),
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/auth")({
   validateSearch: searchSchema,
   head: () => ({
     meta: [
-      { title: `${title} | Nura` },
+      { title: `${title} | Sláinte` },
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
@@ -114,8 +114,8 @@ function AuthPage() {
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-background px-5 py-16">
-      <Link to="/" aria-label="Nura home" className="mb-10">
-        <NuraLogo markClassName="h-10 w-10" wordClassName="text-2xl" />
+      <Link to="/" aria-label="Sláinte home" className="mb-10">
+        <SláinteLogo markClassName="h-10 w-10" wordClassName="text-2xl" />
       </Link>
 
       <div className="w-full max-w-md space-y-6 text-center">
@@ -223,7 +223,7 @@ function AuthPage() {
               {mode === "signin" && (
                 <>
                   <button type="button" className="underline" onClick={() => setMode("signup")}>
-                    New to Nura? Create an account
+                    New to Sláinte? Create an account
                   </button>
                   <br />
                   <button

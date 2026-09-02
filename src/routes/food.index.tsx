@@ -9,9 +9,9 @@ import {
 } from "@/components/nura/page-shell";
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
-const title = "Food Nutrition and Product Scores | Nura";
+const title = "Food Nutrition and Product Scores | Sláinte";
 const description =
-  "Explore food categories, nutrition guides and Nura Scores for everyday packaged foods.";
+  "Explore food categories, nutrition guides and Sláinte Scores for everyday packaged foods.";
 const crumbs = [
   { label: "Home", to: "/" },
   { label: "Food", to: "/food" },
@@ -36,11 +36,11 @@ function FoodPage() {
           <>
             <p>
               From breakfast cereals to snacks and drinks, packaged food can contain a lot of
-              information. Nura helps you understand it faster.
+              information. Sláinte helps you understand it faster.
             </p>
             <p>
               Explore food categories, learn how to read nutrition information, and compare products
-              using the Nura Score.
+              using the Sláinte Score.
             </p>
           </>
         }
@@ -68,11 +68,11 @@ function FoodPage() {
         </div>
       </Block>
 
-      <Block title="What Nura looks at">
+      <Block title="What Sláinte looks at">
         <p>The factors that matter depend on the product category.</p>
         <p>
-          Nura can consider relevant nutrition information, ingredient characteristics and other
-          product data defined by the Nura methodology.
+          Sláinte can consider relevant nutrition information, ingredient characteristics and other
+          product data defined by the Sláinte methodology.
         </p>
       </Block>
 
@@ -84,7 +84,7 @@ function FoodPage() {
           while limiting excessive intake of foods high in saturated fat, sugars and salt.
         </p>
         <p>
-          Nura's role is to make packaged food information easier to understand within that broader
+          Sláinte's role is to make packaged food information easier to understand within that broader
           context.
         </p>
       </Block>

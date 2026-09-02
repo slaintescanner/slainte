@@ -10,9 +10,9 @@ import {
 } from "@/components/nura/page-shell";
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
-const title = "Supplements Guide and Product Scores | Nura";
+const title = "Supplements Guide and Product Scores | Sláinte";
 const description =
-  "Understand vitamins, minerals, protein powders and other supplements with clear product information and Nura Scores.";
+  "Understand vitamins, minerals, protein powders and other supplements with clear product information and Sláinte Scores.";
 const crumbs = [
   { label: "Home", to: "/" },
   { label: "Supplements", to: "/supplements" },
@@ -40,7 +40,7 @@ function SupplementsPage() {
               matters.
             </p>
             <p>
-              Nura helps you understand what a supplement contains, how the product is presented, and
+              Sláinte helps you understand what a supplement contains, how the product is presented, and
               how it compares with alternatives.
             </p>
           </>
@@ -79,18 +79,18 @@ function SupplementsPage() {
           labels can include the portion recommended for daily consumption, warnings about exceeding
           the stated dose, and statements that supplements should not replace a varied diet.
         </p>
-        <p>Nura can help make those labels easier to understand.</p>
+        <p>Sláinte can help make those labels easier to understand.</p>
       </Block>
 
       <Block tone="surface" title="Supplements are not medicines">
         <p>Food supplements are regulated as food products, not as medicines.</p>
         <p>They should not be presented as products that prevent, treat or cure disease.</p>
-        <p>Nura follows the same principle.</p>
+        <p>Sláinte follows the same principle.</p>
       </Block>
 
       <Block title="Choose with context">
         <p>The right supplement depends on the person, the product and the reason for using it.</p>
-        <p>Nura can explain the product.</p>
+        <p>Sláinte can explain the product.</p>
         <p>It cannot determine whether a supplement is medically appropriate for you.</p>
       </Block>
 
@@ -106,7 +106,7 @@ function SupplementsPage() {
       />
 
       <Disclaimer>
-        Nura provides information about products. It does not provide medical advice, diagnosis or
+        Sláinte provides information about products. It does not provide medical advice, diagnosis or
         treatment.
       </Disclaimer>
 

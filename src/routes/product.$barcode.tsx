@@ -27,11 +27,11 @@ export const Route = createFileRoute("/product/$barcode")({
   loader: ({ context, params }) => context.queryClient.ensureQueryData(productQuery(params.barcode)),
   head: ({ loaderData }) => {
     const name = loaderData && loaderData.found ? loaderData.product.name : "Product";
-    const title = `${name} | Nura`;
+    const title = `${name} | Sláinte`;
     const description =
       loaderData && loaderData.found
-        ? `What is inside ${name}${loaderData.product.brand ? ` by ${loaderData.product.brand}` : ""}, shown by Nura.`
-        : "Nura does not have this product yet.";
+        ? `What is inside ${name}${loaderData.product.brand ? ` by ${loaderData.product.brand}` : ""}, shown by Sláinte.`
+        : "Sláinte does not have this product yet.";
     return {
       meta: [
         { title },
@@ -45,7 +45,7 @@ export const Route = createFileRoute("/product/$barcode")({
   errorComponent: () => <Shell><Message headline="This product didn't load" body="Please try again in a moment." /></Shell>,
   notFoundComponent: () => (
     <Shell>
-      <Message headline="We haven't seen this one before." body="Nura doesn't have this product yet." />
+      <Message headline="We haven't seen this one before." body="Sláinte doesn't have this product yet." />
     </Shell>
   ),
 });
@@ -93,7 +93,7 @@ function ProductPage() {
     }
     return (
       <Shell>
-        <Message headline="Couldn't connect to Nura." body="Please try that scan again." />
+        <Message headline="Couldn't connect to Sláinte." body="Please try that scan again." />
       </Shell>
     );
   }
@@ -135,7 +135,7 @@ function ProductPage() {
         ) : (
           <section className="space-y-3 rounded-2xl border border-border bg-card p-8 text-center">
             <h2 className="text-xs font-bold uppercase tracking-[0.22em] text-muted-foreground">
-              Nura Score
+              Sláinte Score
             </h2>
             <p className="text-base font-bold">Not enough data to score yet</p>
             <p className="text-sm text-muted-foreground">

@@ -11,9 +11,9 @@ import {
 } from "@/components/nura/page-shell";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
-const title = "Supplement Comparison | Compare Labels Side By Side | Nura";
+const title = "Supplement Comparison | Compare Labels Side By Side | Sláinte";
 const description =
-  "Compare supplements using label information such as active ingredients, amount per portion, other ingredients and Nura Score.";
+  "Compare supplements using label information such as active ingredients, amount per portion, other ingredients and Sláinte Score.";
 const crumbs = [
   { label: "Home", to: "/" },
   { label: "Compare", to: "/compare" },
@@ -40,9 +40,9 @@ function CompareSupplementsPage() {
         lead="Compare supplements with the label in front of you."
         intro={
           <p>
-            Nura comparisons focus on product information that consumers can actually verify. Depending
+            Sláinte comparisons focus on product information that consumers can actually verify. Depending
             on the category, that includes active ingredients, amount per recommended portion, serving
-            size, reference intake information, other ingredients, warnings and the Nura Score.
+            size, reference intake information, other ingredients, warnings and the Sláinte Score.
           </p>
         }
       />
@@ -57,14 +57,14 @@ function CompareSupplementsPage() {
               "Reference intake information",
               "Other ingredients",
               "Warnings",
-              "Nura Score",
+              "Sláinte Score",
             ]}
           />
         </div>
       </Block>
 
       <Disclaimer>
-        A higher score never means a supplement is medically more appropriate for an individual. Nura
+        A higher score never means a supplement is medically more appropriate for an individual. Sláinte
         provides product information, not medical advice.
       </Disclaimer>
 

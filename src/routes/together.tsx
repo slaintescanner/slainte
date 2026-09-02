@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/nura/page-shell";
 import { pageHead } from "@/lib/seo";
 
-const title = "Together | Nura";
-const description = "Nura, together.";
+const title = "Together | Sláinte";
+const description = "Sláinte, together.";
 const crumbs = [
   { label: "Home", to: "/" },
   { label: "Together", to: "/together" },

@@ -1,5 +1,5 @@
 /**
- * Nura's own Irish catalogue, read from the pack in Ireland. It is the first
+ * Sláinte's own Irish catalogue, read from the pack in Ireland. It is the first
  * stop for a scan because Irish own-label records in the open databases are
  * usually thin: a bare name with no brand, no store and no ingredients.
  */
@@ -78,7 +78,7 @@ export async function lookupIrishCatalogue(barcode: string): Promise<SourceFragm
       nura_retailer: data.retailer ?? undefined,
     },
     source: SOURCE,
-    sourceName: "Nura Irish catalogue",
+    sourceName: "Sláinte Irish catalogue",
     url: `https://nurascan.lovable.app/product/${data.barcode}`,
     provides,
   };

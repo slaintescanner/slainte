@@ -2,7 +2,7 @@ import { Reveal, Section, SectionHeading } from "./section";
 
 const steps = [
   { number: "01", title: "Scan", copy: "Point your phone at a product." },
-  { number: "02", title: "Score", copy: "Nura gives it a score from 0 to 100." },
+  { number: "02", title: "Score", copy: "Sláinte gives it a score from 0 to 100." },
   { number: "03", title: "Understand", copy: "See what matters and why." },
 ];
 
@@ -11,7 +11,7 @@ export function Steps() {
     <Section tone="card">
       <SectionHeading
         title="One scan. One score."
-        copy="Scan a product and get an instant Nura Score from 0 to 100."
+        copy="Scan a product and get an instant Sláinte Score from 0 to 100."
       />
       <div className="mt-14 grid gap-4 sm:grid-cols-3">
         {steps.map((step, index) => (

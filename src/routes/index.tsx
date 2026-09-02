@@ -11,9 +11,9 @@ import { Trust } from "@/components/nura/trust";
 import { FinalCta } from "@/components/nura/final-cta";
 import { Footer } from "@/components/nura/footer";
 
-const title = "Nura: Scan food and supplements";
+const title = "Sláinte: Scan food and supplements";
 const description =
-  "Scan food and supplements. Get a simple 0 to 100 Nura Score. Understand what's actually in the products you consume.";
+  "Scan food and supplements. Get a simple 0 to 100 Sláinte Score. Understand what's actually in the products you consume.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -32,7 +32,7 @@ function Index() {
     <>
       <Header />
       <main>
-        <h1 className="sr-only">Nura: scan food and supplements</h1>
+        <h1 className="sr-only">Sláinte: scan food and supplements</h1>
         <Hero />
         <Steps />
         <ScoreDemo />

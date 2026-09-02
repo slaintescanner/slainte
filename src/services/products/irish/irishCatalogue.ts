@@ -2,7 +2,7 @@
  * Irish reference data. Open databases carry Irish own-label products badly:
  * a scan often returns a bare product name with no brand and no store. The
  * barcode prefix and the pack name are enough to work out the retailer and the
- * brand, so Nura fills those in and always says it worked them out itself.
+ * brand, so Sláinte fills those in and always says it worked them out itself.
  *
  * This file is data, not logic. Adding another grocer is one entry.
  */

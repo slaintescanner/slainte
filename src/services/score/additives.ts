@@ -6,7 +6,7 @@ export interface AdditiveRecord {
   name: string;
   category: string;
   functionalClass: string;
-  /** Editorial Nura attention profile, 0 to 100. Higher means less attention. Never shown as a number. */
+  /** Editorial Sláinte attention profile, 0 to 100. Higher means less attention. Never shown as a number. */
   attentionScore: number;
   attentionBand: string;
   reviewLevel: string;
@@ -52,7 +52,7 @@ function toRecord(row: AdditiveMasterRecord): AdditiveRecord {
     evidenceLevel: evidenceOf(row),
     explanation:
       row.x ||
-      "Nura recognises this additive and has no specific attention note on file for it.",
+      "Sláinte recognises this additive and has no specific attention note on file for it.",
   };
 }
 
@@ -142,7 +142,7 @@ export function assessAdditives(additiveTags: string[]): IngredientAssessment[] 
       evidenceLevel: record ? record.evidenceLevel : "insufficient",
       explanation: record
         ? record.explanation
-        : "Nura has no record on file for this additive yet.",
+        : "Sláinte has no record on file for this additive yet.",
       flags: record ? record.flags : [],
       euFoodStatus: record?.euFoodStatus,
       regulatoryNote: record?.regulatoryNote || undefined,

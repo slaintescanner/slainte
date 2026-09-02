@@ -22,7 +22,7 @@ export function ScoreDemo() {
 
           <div className="mt-8 rounded-[1.75rem] bg-surface px-6 py-10">
             <p className="text-xs font-extrabold uppercase tracking-[0.3em] text-accent-foreground/70">
-              Nura Score
+              Sláinte Score
             </p>
             <p className="mt-4 flex items-end justify-center gap-2 text-primary">
               <span

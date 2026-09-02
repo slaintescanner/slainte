@@ -1,9 +1,9 @@
 /**
- * Nura's own category layer. Source categories are messy and multilingual, so
+ * Sláinte's own category layer. Source categories are messy and multilingual, so
  * we map them onto a small, stable list and record how sure we are.
  */
 
-export const NURA_CATEGORIES = [
+export const SLÁINTE_CATEGORIES = [
   "soft_drinks",
   "energy_drinks",
   "sports_drinks",
@@ -41,11 +41,11 @@ export const NURA_CATEGORIES = [
   "unknown",
 ] as const;
 
-export type NuraCategory = (typeof NURA_CATEGORIES)[number];
+export type SláinteCategory = (typeof SLÁINTE_CATEGORIES)[number];
 export type CategoryConfidence = "high" | "medium" | "low" | "none";
 
 /** Keyword rules, most specific first so "energy drink" beats "drink". */
-const RULES: Array<{ category: NuraCategory; keywords: string[]; confidence: CategoryConfidence }> = [
+const RULES: Array<{ category: SláinteCategory; keywords: string[]; confidence: CategoryConfidence }> = [
   { category: "energy_drinks", keywords: ["energy drink", "energy-drink"], confidence: "high" },
   { category: "sports_drinks", keywords: ["sports drink", "isotonic"], confidence: "high" },
   { category: "protein_powders", keywords: ["protein powder", "whey", "casein"], confidence: "high" },
@@ -82,7 +82,7 @@ const RULES: Array<{ category: NuraCategory; keywords: string[]; confidence: Cat
 ];
 
 export interface CategoryMatch {
-  category: NuraCategory;
+  category: SláinteCategory;
   confidence: CategoryConfidence;
   matchedSource: string | null;
 }

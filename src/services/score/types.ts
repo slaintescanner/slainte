@@ -40,7 +40,7 @@ export interface ConfidenceCheck {
   present: boolean;
 }
 
-export interface NuraScoreResult {
+export interface SláinteScoreResult {
   score: number;
   band: ScoreBand;
   confidence: Confidence;

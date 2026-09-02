@@ -10,9 +10,9 @@ import {
 } from "@/components/nura/page-shell";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
-const title = "Protein Powder Comparison | Compare What Is In The Tub | Nura";
+const title = "Protein Powder Comparison | Compare What Is In The Tub | Sláinte";
 const description =
-  "Compare protein powders on protein per serving, source, ingredients, serving size and Nura Score.";
+  "Compare protein powders on protein per serving, source, ingredients, serving size and Sláinte Score.";
 const crumbs = [
   { label: "Home", to: "/" },
   { label: "Compare", to: "/compare" },
@@ -40,7 +40,7 @@ function CompareProteinPowderPage() {
         intro={
           <p>
             Two tubs can advertise similar protein numbers and still differ in source, serving size and
-            added ingredients. Nura compares protein per serving, protein source, energy, carbohydrate,
+            added ingredients. Sláinte compares protein per serving, protein source, energy, carbohydrate,
             sugars, fat, saturates, ingredients and score, then explains the meaningful differences
             rather than simply declaring a winner.
           </p>
@@ -60,7 +60,7 @@ function CompareProteinPowderPage() {
               "Saturates",
               "Ingredients",
               "Serving size",
-              "Nura Score",
+              "Sláinte Score",
             ]}
           />
         </div>
@@ -77,7 +77,7 @@ function CompareProteinPowderPage() {
         links={[
           { label: "Protein Powder", to: "/supplements/protein-powder" },
           { label: "Supplement Comparison", to: "/compare/supplements" },
-          { label: "Nura Score", to: "/nura-score" },
+          { label: "Sláinte Score", to: "/slainte-score" },
         ]}
       />
 

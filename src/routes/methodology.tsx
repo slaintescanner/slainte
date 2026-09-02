@@ -11,9 +11,9 @@ import {
 } from "@/components/nura/page-shell";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
-const title = "Nura Score Methodology | How Nura Scores Food and Supplements";
+const title = "Sláinte Score Methodology | How Sláinte Scores Food and Supplements";
 const description =
-  "Learn how the Nura Score works, what information it uses, how category differences are handled and why the score includes an explanation.";
+  "Learn how the Sláinte Score works, what information it uses, how category differences are handled and why the score includes an explanation.";
 const crumbs = [
   { label: "Home", to: "/" },
   { label: "Methodology", to: "/methodology" },
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/methodology")({
     ...pageHead({ title, description, path: "/methodology", type: "article" }),
     scripts: [
       breadcrumbJsonLd(crumbs),
-      articleJsonLd({ headline: "Nura Score Methodology", description, reviewed: "2026-08-14" }),
+      articleJsonLd({ headline: "Sláinte Score Methodology", description, reviewed: "2026-08-14" }),
     ],
   }),
   component: MethodologyPage,
@@ -35,16 +35,16 @@ function MethodologyPage() {
     <PageShell>
       <PageHero
         crumbs={crumbs}
-        h1="Nura Score Methodology"
-        lead="How Nura turns product information into a score."
+        h1="Sláinte Score Methodology"
+        lead="How Sláinte turns product information into a score."
         intro={
           <>
             <p>
-              The Nura Score summarises product information in a way that is easy to understand and
+              The Sláinte Score summarises product information in a way that is easy to understand and
               compare. The methodology is always published so you can see what the score is built on.
             </p>
             <p>
-              Nura scores information traceable to the label, applies category specific logic, weighs
+              Sláinte scores information traceable to the label, applies category specific logic, weighs
               multiple factors rather than one nutrient, explains every result, and avoids implying
               more precision than the data supports.
             </p>
@@ -60,7 +60,7 @@ function MethodologyPage() {
               {
                 label: "01",
                 title: "Use product information",
-                body: "Nura scores information that can be traced to the product label or another clearly identified data source.",
+                body: "Sláinte scores information that can be traced to the product label or another clearly identified data source.",
               },
               {
                 label: "02",
@@ -116,17 +116,17 @@ function MethodologyPage() {
 
       <Block title="Transparency">
         <p>
-          Nura publishes a clear explanation of its data sources, category rules and scoring logic, and
+          Sláinte publishes a clear explanation of its data sources, category rules and scoring logic, and
           updates it as the methodology develops.
         </p>
       </Block>
 
       <RelatedLinks
         links={[
-          { label: "Nura Score", to: "/nura-score" },
-          { label: "Nura Score Explained", to: "/nura-score/explained" },
-          { label: "How Nura Works", to: "/how-nura-works" },
-          { label: "About Nura", to: "/about" },
+          { label: "Sláinte Score", to: "/slainte-score" },
+          { label: "Sláinte Score Explained", to: "/slainte-score/explained" },
+          { label: "How Sláinte Works", to: "/how-slainte-works" },
+          { label: "About Sláinte", to: "/about" },
         ]}
       />
 

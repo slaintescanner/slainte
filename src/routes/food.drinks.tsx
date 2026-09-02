@@ -10,9 +10,9 @@ import {
 } from "@/components/nura/page-shell";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
-const title = "Drinks: Sugar, Ingredients and Nutrition | Nura";
+const title = "Drinks: Sugar, Ingredients and Nutrition | Sláinte";
 const description =
-  "Understand and compare packaged drinks by sugar, energy, ingredients and Nura Score.";
+  "Understand and compare packaged drinks by sugar, energy, ingredients and Sláinte Score.";
 const crumbs = [
   { label: "Home", to: "/" },
   { label: "Food", to: "/food" },
@@ -45,7 +45,7 @@ function DrinksPage() {
             </p>
             <p>
               Check sugar and energy in the nutrition declaration, confirm how many servings the
-              container holds, then read the ingredient list. Nura helps you see the differences.
+              container holds, then read the ingredient list. Sláinte helps you see the differences.
             </p>
           </>
         }
@@ -75,7 +75,7 @@ function DrinksPage() {
       </Block>
 
       <Block title="Compare similar drinks">
-        <p>Nura comparisons should focus on meaningful alternatives.</p>
+        <p>Sláinte comparisons should focus on meaningful alternatives.</p>
         <p>
           For example, compare two energy drinks or two protein drinks rather than comparing an energy
           drink with a bottle of water.

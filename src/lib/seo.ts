@@ -75,7 +75,7 @@ export function articleJsonLd({
       headline,
       description,
       dateModified: reviewed,
-      publisher: { "@type": "Organization", name: "Nura" },
+      publisher: { "@type": "Organization", name: "Sláinte" },
     }),
   };
 }

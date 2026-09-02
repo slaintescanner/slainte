@@ -10,9 +10,9 @@ import {
 } from "@/components/nura/page-shell";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
-const title = "Breakfast Cereal: Nutrition, Sugar and Ingredients | Nura";
+const title = "Breakfast Cereal: Nutrition, Sugar and Ingredients | Sláinte";
 const description =
-  "Compare breakfast cereals by nutrition information, sugar, fibre, ingredients and Nura Score.";
+  "Compare breakfast cereals by nutrition information, sugar, fibre, ingredients and Sláinte Score.";
 const crumbs = [
   { label: "Home", to: "/" },
   { label: "Food", to: "/food" },
@@ -83,7 +83,7 @@ function CerealPage() {
       <Block title="A cereal does not have to be perfect">
         <p>Breakfast is part of an overall dietary pattern.</p>
         <p>
-          Nura helps you understand packaged products without turning one food choice into a
+          Sláinte helps you understand packaged products without turning one food choice into a
           judgement about your entire diet.
         </p>
       </Block>

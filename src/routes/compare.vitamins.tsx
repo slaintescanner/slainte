@@ -10,9 +10,9 @@ import {
 } from "@/components/nura/page-shell";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
-const title = "Vitamin Comparison | Compare Amounts, Forms and Claims | Nura";
+const title = "Vitamin Comparison | Compare Amounts, Forms and Claims | Sláinte";
 const description =
-  "Compare vitamin products by amount, recommended serving, vitamin form, other ingredients, claims and Nura Score.";
+  "Compare vitamin products by amount, recommended serving, vitamin form, other ingredients, claims and Sláinte Score.";
 const crumbs = [
   { label: "Home", to: "/" },
   { label: "Compare", to: "/compare" },
@@ -39,8 +39,8 @@ function CompareVitaminsPage() {
         lead="Two vitamin products can look similar and contain very different formulations."
         intro={
           <p>
-            Nura compares vitamin products by vitamin amount, recommended serving, form of vitamin,
-            other ingredients, product claims, relevant label information and the Nura Score. Where
+            Sláinte compares vitamin products by vitamin amount, recommended serving, form of vitamin,
+            other ingredients, product claims, relevant label information and the Sláinte Score. Where
             claims are discussed, the EU Register of Nutrition and Health Claims is the regulatory
             reference.
           </p>
@@ -57,7 +57,7 @@ function CompareVitaminsPage() {
               "Other ingredients",
               "Product claims",
               "Relevant label information",
-              "Nura Score",
+              "Sláinte Score",
             ]}
           />
         </div>
@@ -65,7 +65,7 @@ function CompareVitaminsPage() {
 
       <Block title="Claims need a reference">
         <p>
-          In the EU, nutrition and health claims must meet specific authorised conditions, so Nura
+          In the EU, nutrition and health claims must meet specific authorised conditions, so Sláinte
           points to the register rather than repeating marketing language.
         </p>
       </Block>
