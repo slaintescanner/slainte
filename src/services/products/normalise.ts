@@ -216,6 +216,9 @@ const LICENSES: Record<string, string> = {
   open_food_facts: "Open Database Licence (ODbL), Open Food Facts",
   open_products_facts: "Open Database Licence (ODbL), Open Products Facts",
   open_beauty_facts: "Open Database Licence (ODbL), Open Beauty Facts",
+  usda_fdc: "Public domain, USDA FoodData Central",
+  nih_dsld: "Public domain, NIH Dietary Supplement Label Database",
+  label_photo: "Read from a label photo added by a Nura user",
   community: "Submitted by a Nura user",
 };
 
@@ -238,6 +241,9 @@ export function normaliseProductRecord(input: {
   fallbackName?: string | null;
   fallbackImage?: string | null;
   additiveTags?: string[];
+  /** Which source supplied each field group, for merged records. */
+  fieldSources?: Record<string, string>;
+  sourcesUsed?: string[];
 }): NormalisedProduct {
   const { raw, source } = input;
   const barcode = normalizeBarcodeStrict(text(raw["code"]) ?? input.scannedCode);
@@ -315,6 +321,8 @@ export function normaliseProductRecord(input: {
       nura_last_checked: new Date().toISOString(),
       ingredients_hash: fingerprint(ingredientsRaw ?? ""),
       nutrition_hash: fingerprint(JSON.stringify(nutrition)),
+      field_sources: input.fieldSources ?? {},
+      sources_used: (input.sourcesUsed ?? [source]).join(", "),
     },
     ingredients,
     additives: [...additiveCodes.entries()].map(([code, meta]) => ({
