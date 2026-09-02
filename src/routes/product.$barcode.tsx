@@ -140,12 +140,17 @@ function ProductPage() {
 
         {data.dataLayer && <AllergenPanel allergens={data.dataLayer.allergens} />}
 
+        {(!score || (data.dataLayer?.missing.length ?? 0) > 0) && (
+          <LabelCapture barcode={product.barcode} missing={data.dataLayer?.missing ?? []} />
+        )}
+
         <Nutrition product={product} />
 
         <IngredientBreakdown entries={assessIngredientList(product)} />
 
 
         {data.dataLayer && <DataQualityPanel layer={data.dataLayer} barcode={product.barcode} />}
+
 
         {product.ingredientsText && (
           <section className="space-y-3">
