@@ -1,7 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { lookupProduct, lookupProductRaw } from "./openFoodFactsAdapter";
+import { lookupProduct } from "./openFoodFactsAdapter";
+import { resolveProduct } from "./sources/resolver";
 import { normalizeBarcode, type Product, type ProductDataLayer, type ProductLookupResult, type ScanRecord } from "./types";
 
 
@@ -102,7 +103,7 @@ export const getProductByBarcode = createServerFn({ method: "POST" })
       // A product cached before the richer layer existed gets backfilled once.
       if (!dataLayer && row.source !== "community") {
         try {
-          const fresh = await lookupProductRaw(barcode);
+          const fresh = await resolveProduct(barcode);
           if (fresh) {
             const { ingestProductRecord } = await import("./ingest.server");
             dataLayer =
@@ -115,6 +116,8 @@ export const getProductByBarcode = createServerFn({ method: "POST" })
                 fallbackName: fresh.product.name,
                 fallbackImage: fresh.product.imageUrl ?? null,
                 additiveTags: fresh.product.additives,
+                fieldSources: fresh.fieldSources,
+                sourcesUsed: fresh.sourcesUsed,
               })) ?? undefined;
           }
         } catch (error) {
@@ -125,9 +128,9 @@ export const getProductByBarcode = createServerFn({ method: "POST" })
       return { found: true, product: rowToProduct(row), dataLayer };
     }
 
-    let found: Awaited<ReturnType<typeof lookupProductRaw>> = null;
+    let found: Awaited<ReturnType<typeof resolveProduct>> = null;
     try {
-      found = await lookupProductRaw(barcode);
+      found = await resolveProduct(barcode);
     } catch (error) {
       console.error("[nura] product lookup failed", error);
       return { found: false, reason: "network_error" };
@@ -167,6 +170,8 @@ export const getProductByBarcode = createServerFn({ method: "POST" })
           fallbackName: product.name,
           fallbackImage: product.imageUrl ?? null,
           additiveTags: product.additives,
+          fieldSources: found.fieldSources,
+          sourcesUsed: found.sourcesUsed,
         })) ?? undefined;
     } catch (layerError) {
       console.error("[nura] product layer write failed", layerError);
