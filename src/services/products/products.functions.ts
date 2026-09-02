@@ -99,7 +99,29 @@ export const getProductByBarcode = createServerFn({ method: "POST" })
         }
       }
 
+      // Thin cached rows, common for Irish own-label packs, are refreshed once
+      // so a brand or ingredient list Nura can now fill does not stay blank.
+      let row2 = row;
+      if ((!row.brand || !row.ingredients_text) && row.source !== "community" && row.source !== "label_photo") {
+        try {
+          const fresh = await resolveProduct(barcode);
+          if (fresh && (fresh.product.brand || fresh.product.ingredientsText)) {
+            const patch = {
+              name: fresh.product.name || row.name,
+              brand: fresh.product.brand ?? row.brand,
+              ingredients_text: fresh.product.ingredientsText ?? row.ingredients_text,
+              updated_at: new Date().toISOString(),
+            };
+            await supabaseAdmin.from("products").update(patch).eq("barcode", barcode);
+            row2 = { ...row, ...patch } as ProductRow;
+          }
+        } catch (error) {
+          console.error("[nura] thin cache refresh failed", error);
+        }
+      }
+
       let dataLayer = await safeReadLayer(barcode);
+
       // A product cached before the richer layer existed gets backfilled once.
       if (!dataLayer && row.source !== "community") {
         try {
