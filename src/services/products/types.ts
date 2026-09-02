@@ -53,6 +53,10 @@ export interface ProductDataLayer {
   sourceLastUpdated?: string | undefined;
   sourceLicense?: string | undefined;
   servingSize?: string | undefined;
+  /** Which source supplied each field group, for records merged from several sources. */
+  fieldSources?: Record<string, string> | undefined;
+  /** Display names of every source that contributed to this record. */
+  sourceNames?: string[] | undefined;
 }
 
 export type ProductLookupResult =

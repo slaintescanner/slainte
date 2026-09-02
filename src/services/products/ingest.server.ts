@@ -12,6 +12,9 @@ const SOURCE_NAMES: Record<string, string> = {
   open_food_facts: "Open Food Facts",
   open_products_facts: "Open Products Facts",
   open_beauty_facts: "Open Beauty Facts",
+  usda_fdc: "USDA FoodData Central",
+  nih_dsld: "NIH Dietary Supplement Label Database",
+  label_photo: "Label photo added in Nura",
   community: "Nura community",
 };
 
@@ -24,6 +27,8 @@ export async function ingestProductRecord(input: {
   fallbackName?: string | null;
   fallbackImage?: string | null;
   additiveTags?: string[];
+  fieldSources?: Record<string, string>;
+  sourcesUsed?: string[];
 }): Promise<ProductDataLayer | null> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const normalised = normaliseProductRecord(input);
@@ -119,6 +124,8 @@ export async function ingestProductRecord(input: {
     sourceLastUpdated: (normalised.product["source_last_updated"] as string) ?? undefined,
     sourceLicense: (normalised.product["source_license"] as string) ?? undefined,
     servingSize: normalised.nutrition.serving_size ?? undefined,
+    fieldSources: input.fieldSources ?? {},
+    sourceNames: (input.sourcesUsed ?? [input.source]).map((key) => SOURCE_NAMES[key] ?? key),
   };
 }
 
@@ -129,7 +136,7 @@ export async function readProductLayer(barcode: string): Promise<ProductDataLaye
   const { data, error } = await supabaseAdmin
     .from("nura_products")
     .select(
-      "id, category, category_confidence, data_quality_score, data_completeness, ingredients_count, additives_count, source, source_url, source_last_updated, source_license",
+      "id, category, category_confidence, data_quality_score, data_completeness, ingredients_count, additives_count, source, source_url, source_last_updated, source_license, field_sources, sources_used",
     )
     .eq("barcode", barcode)
     .maybeSingle();
@@ -168,5 +175,11 @@ export async function readProductLayer(barcode: string): Promise<ProductDataLaye
     sourceLastUpdated: data.source_last_updated ?? undefined,
     sourceLicense: data.source_license ?? undefined,
     servingSize: nutrition.data?.serving_size ?? undefined,
+    fieldSources: (data.field_sources ?? {}) as Record<string, string>,
+    sourceNames: (data.sources_used ?? data.source)
+      .split(",")
+      .map((key: string) => key.trim())
+      .filter(Boolean)
+      .map((key: string) => SOURCE_NAMES[key] ?? key),
   };
 }
