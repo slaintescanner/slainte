@@ -1,4 +1,5 @@
 import type { Product } from "./types";
+import { classifyCategory } from "./categories";
 
 const FIELDS = [
   "code",
@@ -106,6 +107,13 @@ function firstText(raw: OffProduct, keys: string[]): string | undefined {
   return undefined;
 }
 
+/** Nura's own category label first, so foreign source labels never surface. */
+function displayCategory(tags: string[], name: string): string | undefined {
+  const match = classifyCategory({ categoryTags: tags.map(cleanTag), productName: name });
+  if (match.category !== "unknown") return match.category.replace(/_/g, " ");
+  return englishCategory(tags);
+}
+
 /** Converts an Open Food Facts payload into the normalised Nura product. */
 export function mapOffProduct(barcode: string, raw: OffProduct): Product | null {
   const nameKeys = [
@@ -149,7 +157,7 @@ export function mapOffProduct(barcode: string, raw: OffProduct): Product | null 
     name,
     brand: brands || undefined,
     imageUrl: image,
-    category: englishCategory(categories),
+    category: displayCategory(categories, name),
     ingredientsText: firstText(raw, ["ingredients_text_en", "ingredients_text"]),
     additives,
     novaGroup: num(raw["nova_group"]),
