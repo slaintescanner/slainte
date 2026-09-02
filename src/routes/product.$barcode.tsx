@@ -14,6 +14,7 @@ import { ProductImage } from "@/components/nura/product-image";
 import { assessIngredientList } from "@/services/score/ingredientList";
 import { AllergenPanel, DataQualityPanel } from "@/components/nura/product-data-panel";
 import { LabelCapture } from "@/components/nura/label-capture";
+import { identifyIrish } from "@/services/products/irish/irishCatalogue";
 
 const productQuery = (barcode: string) =>
   queryOptions({
@@ -99,6 +100,11 @@ function ProductPage() {
 
   const product = data.product;
   const score = hasNutrition(product) ? calculateFoodScore(product) : null;
+  const irish = identifyIrish({
+    barcode: product.barcode,
+    name: product.name,
+    brand: product.brand,
+  });
 
 
   return (
@@ -117,6 +123,8 @@ function ProductPage() {
           )}
           <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
             {product.category && <span>{product.category}</span>}
+            {irish.retailer && <span>{irish.retailer}</span>}
+            {irish.irish && <span className="text-primary">Irish product</span>}
             {product.organic && <span className="text-primary">Organic certified</span>}
             <span>Barcode {product.barcode}</span>
           </div>

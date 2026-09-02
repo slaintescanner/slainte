@@ -12,6 +12,8 @@ const SOURCE_NAMES: Record<string, string> = {
   open_food_facts: "Open Food Facts",
   open_products_facts: "Open Products Facts",
   open_beauty_facts: "Open Beauty Facts",
+  nura_irish: "Nura Irish catalogue",
+  off_search: "Open Food Facts",
   usda_fdc: "USDA FoodData Central",
   nih_dsld: "NIH Dietary Supplement Label Database",
   label_photo: "Label photo added in Nura",
