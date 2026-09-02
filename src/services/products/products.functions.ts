@@ -147,7 +147,7 @@ export const getProductByBarcode = createServerFn({ method: "POST" })
         }
       }
 
-      return { found: true, product: rowToProduct(row), dataLayer };
+      return { found: true, product: rowToProduct(row2), dataLayer };
     }
 
     let found: Awaited<ReturnType<typeof resolveProduct>> = null;
