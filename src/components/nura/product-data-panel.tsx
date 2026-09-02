@@ -139,6 +139,8 @@ const SOURCE_LABELS: Record<string, string> = {
   open_food_facts: "from Open Food Facts",
   open_products_facts: "from Open Products Facts",
   open_beauty_facts: "from Open Beauty Facts",
+  nura_irish: "from the Nura Irish catalogue",
+  off_search: "from an Open Food Facts Irish search",
   usda_fdc: "from USDA FoodData Central",
   nih_dsld: "from the NIH supplement label database",
   label_photo: "read from a label photo",

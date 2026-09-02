@@ -216,6 +216,8 @@ const LICENSES: Record<string, string> = {
   open_food_facts: "Open Database Licence (ODbL), Open Food Facts",
   open_products_facts: "Open Database Licence (ODbL), Open Products Facts",
   open_beauty_facts: "Open Database Licence (ODbL), Open Beauty Facts",
+  nura_irish: "Nura Irish catalogue, read from the retail pack",
+  off_search: "Open Database Licence (ODbL), Open Food Facts",
   usda_fdc: "Public domain, USDA FoodData Central",
   nih_dsld: "Public domain, NIH Dietary Supplement Label Database",
   label_photo: "Read from a label photo added by a Nura user",

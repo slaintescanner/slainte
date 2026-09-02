@@ -122,6 +122,69 @@ export type Database = {
         }
         Relationships: []
       }
+      nura_irish_products: {
+        Row: {
+          barcode: string
+          brand: string | null
+          carbohydrate_g_100g: number | null
+          category: string | null
+          created_at: string
+          energy_kcal_100g: number | null
+          fat_g_100g: number | null
+          fibre_g_100g: number | null
+          ingredients_text: string | null
+          product_name: string
+          protein_g_100g: number | null
+          quantity: string | null
+          retailer: string | null
+          salt_g_100g: number | null
+          saturated_fat_g_100g: number | null
+          source_note: string
+          sugars_g_100g: number | null
+          updated_at: string
+        }
+        Insert: {
+          barcode: string
+          brand?: string | null
+          carbohydrate_g_100g?: number | null
+          category?: string | null
+          created_at?: string
+          energy_kcal_100g?: number | null
+          fat_g_100g?: number | null
+          fibre_g_100g?: number | null
+          ingredients_text?: string | null
+          product_name: string
+          protein_g_100g?: number | null
+          quantity?: string | null
+          retailer?: string | null
+          salt_g_100g?: number | null
+          saturated_fat_g_100g?: number | null
+          source_note?: string
+          sugars_g_100g?: number | null
+          updated_at?: string
+        }
+        Update: {
+          barcode?: string
+          brand?: string | null
+          carbohydrate_g_100g?: number | null
+          category?: string | null
+          created_at?: string
+          energy_kcal_100g?: number | null
+          fat_g_100g?: number | null
+          fibre_g_100g?: number | null
+          ingredients_text?: string | null
+          product_name?: string
+          protein_g_100g?: number | null
+          quantity?: string | null
+          retailer?: string | null
+          salt_g_100g?: number | null
+          saturated_fat_g_100g?: number | null
+          source_note?: string
+          sugars_g_100g?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       nura_product_additives: {
         Row: {
           created_at: string
