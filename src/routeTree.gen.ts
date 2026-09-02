@@ -15,15 +15,19 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiesRouteImport } from './routes/cookies'
+import { Route as FamilyRouteImport } from './routes/family'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as HowNuraWorksRouteImport } from './routes/how-nura-works'
+import { Route as HowToUseRouteImport } from './routes/how-to-use'
 import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RecommendationsRouteImport } from './routes/recommendations'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ScanRouteImport } from './routes/scan'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SovereigntyRouteImport } from './routes/sovereignty'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TogetherRouteImport } from './routes/together'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedHistoryRouteImport } from './routes/_authenticated/history'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
@@ -80,6 +84,11 @@ const CookiesRoute = CookiesRouteImport.update({
   path: '/cookies',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FamilyRoute = FamilyRouteImport.update({
+  id: '/family',
+  path: '/family',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
@@ -88,6 +97,11 @@ const FaqRoute = FaqRouteImport.update({
 const HowNuraWorksRoute = HowNuraWorksRouteImport.update({
   id: '/how-nura-works',
   path: '/how-nura-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowToUseRoute = HowToUseRouteImport.update({
+  id: '/how-to-use',
+  path: '/how-to-use',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MethodologyRoute = MethodologyRouteImport.update({
@@ -120,9 +134,19 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SovereigntyRoute = SovereigntyRouteImport.update({
+  id: '/sovereignty',
+  path: '/sovereignty',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TogetherRoute = TogetherRouteImport.update({
+  id: '/together',
+  path: '/together',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
@@ -263,15 +287,19 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRouteWithChildren
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
+  '/family': typeof FamilyRoute
   '/faq': typeof FaqRoute
   '/how-nura-works': typeof HowNuraWorksRoute
+  '/how-to-use': typeof HowToUseRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scan': typeof ScanRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sovereignty': typeof SovereigntyRoute
   '/terms': typeof TermsRoute
+  '/together': typeof TogetherRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/history': typeof AuthenticatedHistoryRoute
   '/auth/callback': typeof AuthCallbackRoute
@@ -305,15 +333,19 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRouteWithChildren
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
+  '/family': typeof FamilyRoute
   '/faq': typeof FaqRoute
   '/how-nura-works': typeof HowNuraWorksRoute
+  '/how-to-use': typeof HowToUseRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scan': typeof ScanRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sovereignty': typeof SovereigntyRoute
   '/terms': typeof TermsRoute
+  '/together': typeof TogetherRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/history': typeof AuthenticatedHistoryRoute
   '/auth/callback': typeof AuthCallbackRoute
@@ -349,15 +381,19 @@ export interface FileRoutesById {
   '/auth': typeof AuthRouteWithChildren
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
+  '/family': typeof FamilyRoute
   '/faq': typeof FaqRoute
   '/how-nura-works': typeof HowNuraWorksRoute
+  '/how-to-use': typeof HowToUseRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scan': typeof ScanRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sovereignty': typeof SovereigntyRoute
   '/terms': typeof TermsRoute
+  '/together': typeof TogetherRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/history': typeof AuthenticatedHistoryRoute
   '/auth/callback': typeof AuthCallbackRoute
@@ -393,15 +429,19 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/cookies'
+    | '/family'
     | '/faq'
     | '/how-nura-works'
+    | '/how-to-use'
     | '/methodology'
     | '/privacy'
     | '/recommendations'
     | '/reset-password'
     | '/scan'
     | '/sitemap.xml'
+    | '/sovereignty'
     | '/terms'
+    | '/together'
     | '/dashboard'
     | '/history'
     | '/auth/callback'
@@ -435,15 +475,19 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/cookies'
+    | '/family'
     | '/faq'
     | '/how-nura-works'
+    | '/how-to-use'
     | '/methodology'
     | '/privacy'
     | '/recommendations'
     | '/reset-password'
     | '/scan'
     | '/sitemap.xml'
+    | '/sovereignty'
     | '/terms'
+    | '/together'
     | '/dashboard'
     | '/history'
     | '/auth/callback'
@@ -478,15 +522,19 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/cookies'
+    | '/family'
     | '/faq'
     | '/how-nura-works'
+    | '/how-to-use'
     | '/methodology'
     | '/privacy'
     | '/recommendations'
     | '/reset-password'
     | '/scan'
     | '/sitemap.xml'
+    | '/sovereignty'
     | '/terms'
+    | '/together'
     | '/_authenticated/dashboard'
     | '/_authenticated/history'
     | '/auth/callback'
@@ -522,15 +570,19 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRouteWithChildren
   ContactRoute: typeof ContactRoute
   CookiesRoute: typeof CookiesRoute
+  FamilyRoute: typeof FamilyRoute
   FaqRoute: typeof FaqRoute
   HowNuraWorksRoute: typeof HowNuraWorksRoute
+  HowToUseRoute: typeof HowToUseRoute
   MethodologyRoute: typeof MethodologyRoute
   PrivacyRoute: typeof PrivacyRoute
   RecommendationsRoute: typeof RecommendationsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ScanRoute: typeof ScanRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SovereigntyRoute: typeof SovereigntyRoute
   TermsRoute: typeof TermsRoute
+  TogetherRoute: typeof TogetherRoute
   CompareCerealRoute: typeof CompareCerealRoute
   CompareProteinBarsRoute: typeof CompareProteinBarsRoute
   CompareProteinPowderRoute: typeof CompareProteinPowderRoute
@@ -600,6 +652,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CookiesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/family': {
+      id: '/family'
+      path: '/family'
+      fullPath: '/family'
+      preLoaderRoute: typeof FamilyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/faq': {
       id: '/faq'
       path: '/faq'
@@ -612,6 +671,13 @@ declare module '@tanstack/react-router' {
       path: '/how-nura-works'
       fullPath: '/how-nura-works'
       preLoaderRoute: typeof HowNuraWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-to-use': {
+      id: '/how-to-use'
+      path: '/how-to-use'
+      fullPath: '/how-to-use'
+      preLoaderRoute: typeof HowToUseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/methodology': {
@@ -656,11 +722,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sovereignty': {
+      id: '/sovereignty'
+      path: '/sovereignty'
+      fullPath: '/sovereignty'
+      preLoaderRoute: typeof SovereigntyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/together': {
+      id: '/together'
+      path: '/together'
+      fullPath: '/together'
+      preLoaderRoute: typeof TogetherRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/dashboard': {
@@ -878,15 +958,19 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRouteWithChildren,
   ContactRoute: ContactRoute,
   CookiesRoute: CookiesRoute,
+  FamilyRoute: FamilyRoute,
   FaqRoute: FaqRoute,
   HowNuraWorksRoute: HowNuraWorksRoute,
+  HowToUseRoute: HowToUseRoute,
   MethodologyRoute: MethodologyRoute,
   PrivacyRoute: PrivacyRoute,
   RecommendationsRoute: RecommendationsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ScanRoute: ScanRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SovereigntyRoute: SovereigntyRoute,
   TermsRoute: TermsRoute,
+  TogetherRoute: TogetherRoute,
   CompareCerealRoute: CompareCerealRoute,
   CompareProteinBarsRoute: CompareProteinBarsRoute,
   CompareProteinPowderRoute: CompareProteinPowderRoute,
