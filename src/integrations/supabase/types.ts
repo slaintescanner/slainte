@@ -429,6 +429,7 @@ export type Database = {
           created_at: string
           data_completeness: string | null
           data_quality_score: number | null
+          field_sources: Json
           generic_name: string | null
           id: string
           ingredients_count: number
@@ -451,6 +452,7 @@ export type Database = {
           source_product_id: string | null
           source_schema_version: string | null
           source_url: string | null
+          sources_used: string | null
           subcategory: string | null
           traces: string | null
           updated_at: string
@@ -469,6 +471,7 @@ export type Database = {
           created_at?: string
           data_completeness?: string | null
           data_quality_score?: number | null
+          field_sources?: Json
           generic_name?: string | null
           id?: string
           ingredients_count?: number
@@ -491,6 +494,7 @@ export type Database = {
           source_product_id?: string | null
           source_schema_version?: string | null
           source_url?: string | null
+          sources_used?: string | null
           subcategory?: string | null
           traces?: string | null
           updated_at?: string
@@ -509,6 +513,7 @@ export type Database = {
           created_at?: string
           data_completeness?: string | null
           data_quality_score?: number | null
+          field_sources?: Json
           generic_name?: string | null
           id?: string
           ingredients_count?: number
@@ -531,6 +536,7 @@ export type Database = {
           source_product_id?: string | null
           source_schema_version?: string | null
           source_url?: string | null
+          sources_used?: string | null
           subcategory?: string | null
           traces?: string | null
           updated_at?: string
