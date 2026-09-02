@@ -190,10 +190,13 @@ function Nutrition({ product }: { product: Product }) {
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {present.map(([label, value, unit]) => {
           const display =
-            unit === "kcal" && typeof value === "number"
-              ? Math.round(value)
+            typeof value === "number"
+              ? unit === "kcal"
+                ? Math.round(value)
+                : Math.round(value * 100) / 100
               : value;
           return (
+
             <div key={label} className="rounded-xl border border-border bg-card p-4 text-center">
               <dt className="text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">
                 {label}
