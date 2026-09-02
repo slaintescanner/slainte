@@ -100,7 +100,7 @@ export const getProductByBarcode = createServerFn({ method: "POST" })
       }
 
       // Thin cached rows, common for Irish own-label packs, are refreshed once
-      // so a brand or ingredient list Nura can now fill does not stay blank.
+      // so a brand or ingredient list Sláinte can now fill does not stay blank.
       let row2 = row;
       if ((!row.brand || !row.ingredients_text) && row.source !== "community" && row.source !== "label_photo") {
         try {

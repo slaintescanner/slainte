@@ -9,7 +9,7 @@ import {
 import { Reveal, Section } from "@/components/nura/section";
 import { breadcrumbJsonLd, faqJsonLd, pageHead } from "@/lib/seo";
 
-const title = "Nutrition FAQs | Food and Supplement Questions Answered | Nura";
+const title = "Nutrition FAQs | Food and Supplement Questions Answered | Sláinte";
 const description =
   "Clear answers to common questions about food labels, nutrition, ingredients, supplements and product comparisons.";
 const crumbs = [
@@ -40,11 +40,11 @@ const faqs = [
     a: "Not for everyone. Whether a supplement is appropriate depends on diet, individual needs, life stage and other circumstances. Supplements can be useful in specific situations, but they should not replace a varied diet.",
   },
   {
-    q: "Is Nura a medical tool?",
-    a: "No. Nura is a consumer information and product comparison tool. It does not diagnose conditions or provide medical treatment.",
+    q: "Is Sláinte a medical tool?",
+    a: "No. Sláinte is a consumer information and product comparison tool. It does not diagnose conditions or provide medical treatment.",
   },
   {
-    q: "Does a Nura Score tell me what I should eat?",
+    q: "Does a Sláinte Score tell me what I should eat?",
     a: "No. The score is designed to help you understand and compare products. Your overall diet, preferences and individual circumstances matter.",
   },
   {
@@ -52,8 +52,8 @@ const faqs = [
     a: "Claims can provide useful information, but in the EU nutrition and health claims are regulated and must meet specific conditions. The ingredient list and nutrition declaration provide additional context.",
   },
   {
-    q: "Why does Nura use a 0 to 100 score?",
-    a: "A simple score gives you a quick way to compare products. Nura pairs that score with an explanation because the number alone is not enough.",
+    q: "Why does Sláinte use a 0 to 100 score?",
+    a: "A simple score gives you a quick way to compare products. Sláinte pairs that score with an explanation because the number alone is not enough.",
   },
 ];
 
@@ -76,7 +76,7 @@ function NutritionFaqsPage() {
           <p>
             Common questions about food labels, nutrition, ingredients and supplements, answered in
             plain English. Start with the serving basis on a label, treat any single number as
-            context rather than a verdict, and remember that Nura is an information tool rather than
+            context rather than a verdict, and remember that Sláinte is an information tool rather than
             a medical service.
           </p>
         }
@@ -102,7 +102,7 @@ function NutritionFaqsPage() {
           { label: "Nutrition Guide", to: "/learn/nutrition" },
           { label: "How to Read a Food Label", to: "/learn/food-labels" },
           { label: "Supplement Guide", to: "/learn/supplements" },
-          { label: "Nura FAQ", to: "/faq" },
+          { label: "Sláinte FAQ", to: "/faq" },
         ]}
       />
 

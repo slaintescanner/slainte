@@ -11,7 +11,7 @@ import {
 } from "@/components/nura/page-shell";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
-const title = "Creatine Supplements: What to Look For on the Label | Nura";
+const title = "Creatine Supplements: What to Look For on the Label | Sláinte";
 const description =
   "Learn what creatine is, how creatine supplements are labelled, and what to compare when choosing a creatine product.";
 const crumbs = [
@@ -82,12 +82,12 @@ function CreatinePage() {
           everyone and evidence should be interpreted in context.
         </p>
         <p>
-          Nura explains the evidence without making personal medical or performance guarantees.
+          Sláinte explains the evidence without making personal medical or performance guarantees.
         </p>
       </Block>
 
       <Disclaimer>
-        Nura provides product information and comparisons. It does not diagnose conditions or provide
+        Sláinte provides product information and comparisons. It does not diagnose conditions or provide
         medical advice.
       </Disclaimer>
 

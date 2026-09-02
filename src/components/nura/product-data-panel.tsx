@@ -13,7 +13,7 @@ const STATUS_COPY: Record<ProductDataLayer["allergens"][number]["status"], strin
   unknown: "Not declared",
 };
 
-/** Allergens exactly as the label declares them. Nura never infers an allergen. */
+/** Allergens exactly as the label declares them. Sláinte never infers an allergen. */
 export function AllergenPanel({ allergens }: { allergens: ProductDataLayer["allergens"] }) {
   if (allergens.length === 0) return null;
 
@@ -45,7 +45,7 @@ export function AllergenPanel({ allergens }: { allergens: ProductDataLayer["alle
 
 /**
  * How complete the product record is, plus where it came from. This describes
- * the data, never the food, so it is kept well away from the Nura Score.
+ * the data, never the food, so it is kept well away from the Sláinte Score.
  */
 export function DataQualityPanel({
   layer,
@@ -139,12 +139,12 @@ const SOURCE_LABELS: Record<string, string> = {
   open_food_facts: "from Open Food Facts",
   open_products_facts: "from Open Products Facts",
   open_beauty_facts: "from Open Beauty Facts",
-  nura_irish: "from the Nura Irish catalogue",
+  nura_irish: "from the Sláinte Irish catalogue",
   off_search: "from an Open Food Facts Irish search",
   usda_fdc: "from USDA FoodData Central",
   nih_dsld: "from the NIH supplement label database",
   label_photo: "read from a label photo",
-  community: "added by a Nura user",
+  community: "added by a Sláinte user",
 };
 
 const FIELDS = [

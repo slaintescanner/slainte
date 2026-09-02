@@ -9,7 +9,7 @@ export function ScoreBadge({ label }: { label: string }) {
   );
 }
 
-/** The Nura score screen shown inside phone mockups. */
+/** The Sláinte score screen shown inside phone mockups. */
 export function ScoreScreen({
   score,
   verdict,
@@ -30,7 +30,7 @@ export function ScoreScreen({
   return (
     <div className={cn("flex h-full flex-col gap-4 bg-background p-4 text-center", className)}>
       <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
-        <span>Nura score</span>
+        <span>Sláinte score</span>
         <span>Scanned</span>
       </div>
 

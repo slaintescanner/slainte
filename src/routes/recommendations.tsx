@@ -11,9 +11,9 @@ import {
 } from "@/components/nura/page-shell";
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
-const title = "Nura Recommendations | Find a Better-Scoring Alternative";
+const title = "Sláinte Recommendations | Find a Better-Scoring Alternative";
 const description =
-  "Nura recommendations help you find comparable products that score better and explain what makes them different.";
+  "Sláinte recommendations help you find comparable products that score better and explain what makes them different.";
 const crumbs = [
   { label: "Home", to: "/" },
   { label: "Recommendations", to: "/recommendations" },
@@ -32,14 +32,14 @@ function RecommendationsPage() {
     <PageShell>
       <PageHero
         crumbs={crumbs}
-        h1="Nura Recommendations"
+        h1="Sláinte Recommendations"
         lead="More than a score."
         intro={
           <>
             <p>A score tells you where a product lands.</p>
             <p>A recommendation helps you decide what to look at next.</p>
             <p>
-              When Nura identifies a product with a weaker score, it can show comparable products
+              When Sláinte identifies a product with a weaker score, it can show comparable products
               that score better according to the same methodology.
             </p>
           </>
@@ -49,11 +49,11 @@ function RecommendationsPage() {
       <Block tone="card" title="Why recommendations matter">
         <p>Knowing that one product scores 63 and another scores 91 is useful.</p>
         <p>Knowing why they differ is more useful.</p>
-        <p>Nura can surface the relevant differences so you can understand what changed.</p>
+        <p>Sláinte can surface the relevant differences so you can understand what changed.</p>
       </Block>
 
       <Block title="Recommendations should be comparable">
-        <p>Nura recommendations should prioritise products that are genuinely comparable.</p>
+        <p>Sláinte recommendations should prioritise products that are genuinely comparable.</p>
         <div className="pt-6">
           <CardGrid
             columns={2}
@@ -77,7 +77,7 @@ function RecommendationsPage() {
         </p>
       </Block>
 
-      <Block tone="surface" title="What Nura can explain">
+      <Block tone="surface" title="What Sláinte can explain">
         <p>A recommendation may highlight differences in:</p>
         <div className="pt-4">
           <Points
@@ -94,7 +94,7 @@ function RecommendationsPage() {
           />
         </div>
         <p className="pt-6">
-          The exact factors shown depend on the category and Nura's published methodology.
+          The exact factors shown depend on the category and Sláinte's published methodology.
         </p>
       </Block>
 
@@ -102,15 +102,15 @@ function RecommendationsPage() {
         links={[
           { label: "Compare Products", to: "/compare" },
           { label: "Methodology", to: "/methodology" },
-          { label: "Nura Score", to: "/nura-score" },
+          { label: "Sláinte Score", to: "/slainte-score" },
           { label: "Supplements", to: "/supplements" },
         ]}
       />
 
       <Disclaimer>
-        Nura recommendations are based on product information and Nura's scoring methodology. They do
+        Sláinte recommendations are based on product information and Sláinte's scoring methodology. They do
         not account for medical conditions, medications, allergies, pregnancy, or other individual
-        circumstances unless Nura explicitly introduces a validated personalisation feature.
+        circumstances unless Sláinte explicitly introduces a validated personalisation feature.
       </Disclaimer>
 
       <PageCta title="Find the better option. Understand why." />

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { NuraLogo } from "@/components/nura/logo";
+import { SláinteLogo } from "@/components/nura/logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -10,10 +10,10 @@ import { Label } from "@/components/ui/label";
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
     meta: [
-      { title: "Set a new password | Nura" },
-      { name: "description", content: "Set a new password for your Nura account." },
+      { title: "Set a new password | Sláinte" },
+      { name: "description", content: "Set a new password for your Sláinte account." },
       { property: "og:title", content: "Set a new password" },
-      { property: "og:description", content: "Set a new password for your Nura account." },
+      { property: "og:description", content: "Set a new password for your Sláinte account." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -44,8 +44,8 @@ function ResetPasswordPage() {
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-background px-5 py-16">
-      <Link to="/" aria-label="Nura home" className="mb-10">
-        <NuraLogo markClassName="h-10 w-10" wordClassName="text-2xl" />
+      <Link to="/" aria-label="Sláinte home" className="mb-10">
+        <SláinteLogo markClassName="h-10 w-10" wordClassName="text-2xl" />
       </Link>
       <div className="w-full max-w-md space-y-6 text-center">
         <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Set a new password</h1>

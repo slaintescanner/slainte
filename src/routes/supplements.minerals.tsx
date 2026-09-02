@@ -11,9 +11,9 @@ import {
 } from "@/components/nura/page-shell";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
-const title = "Minerals: Supplement Guide and Product Comparison | Nura";
+const title = "Minerals: Supplement Guide and Product Comparison | Sláinte";
 const description =
-  "Understand mineral supplements including magnesium and other common minerals, and compare products with Nura.";
+  "Understand mineral supplements including magnesium and other common minerals, and compare products with Sláinte.";
 const crumbs = [
   { label: "Home", to: "/" },
   { label: "Supplements", to: "/supplements" },

@@ -1,7 +1,7 @@
 import type { Product } from "@/services/products/types";
 import { assessAdditives, containsSweetener, ingredientScore } from "./additives";
 import { nutriScore2023, resolveFoodCategory } from "./nutriScore2023";
-import type { Confidence, ConfidenceCheck, NuraScoreResult, ScoreBand } from "./types";
+import type { Confidence, ConfidenceCheck, SláinteScoreResult, ScoreBand } from "./types";
 
 export function scoreBand(score: number): ScoreBand {
   if (score >= 90) return "Excellent";
@@ -62,7 +62,7 @@ function buildReasons(
   nutritionScore: number,
   ingredients: number,
   quality: number,
-  flagged: NuraScoreResult["flaggedIngredients"],
+  flagged: SláinteScoreResult["flaggedIngredients"],
 ): string[] {
   const reasons: string[] = [];
   const n = product.nutriments;
@@ -88,7 +88,7 @@ function buildReasons(
   const high = flagged.filter((item) => item.concern === "high");
   const moderate = flagged.filter((item) => item.concern === "moderate");
   if (high.length) {
-    reasons.push(`Contains ${high.length} additive Nura classifies as high concern.`);
+    reasons.push(`Contains ${high.length} additive Sláinte classifies as high concern.`);
   } else if (moderate.length) {
     reasons.push(`Contains ${moderate.length} additive with a moderate level of concern.`);
   } else if (ingredients >= 95) {
@@ -102,8 +102,8 @@ function buildReasons(
   return reasons.slice(0, 4);
 }
 
-/** Deterministic Nura Food Score. No AI involved in the calculation. */
-export function calculateFoodScore(product: Product): NuraScoreResult {
+/** Deterministic Sláinte Food Score. No AI involved in the calculation. */
+export function calculateFoodScore(product: Product): SláinteScoreResult {
   const category = resolveFoodCategory(product.category, product.nutriments.categoryTags);
   const nutrition = nutriScore2023(
     {

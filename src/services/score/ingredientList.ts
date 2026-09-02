@@ -10,7 +10,7 @@ export interface IngredientEntry {
   concern: Concern;
   /** What the ingredient does in the product. */
   role?: string | undefined;
-  /** Why Nura rates it this way, in plain language. */
+  /** Why Sláinte rates it this way, in plain language. */
   explanation: string;
   evidence?: "strong" | "moderate" | "limited" | "insufficient" | undefined;
 }
@@ -199,7 +199,7 @@ function assessOne(raw: string): IngredientEntry {
       concern: "none",
       role: "Additive",
       explanation:
-        "An authorised additive with no specific concern on file at typical use levels in Nura's reference.",
+        "An authorised additive with no specific concern on file at typical use levels in Sláinte's reference.",
       evidence: "insufficient",
     };
   }

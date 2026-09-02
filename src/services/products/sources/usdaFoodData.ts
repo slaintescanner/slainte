@@ -1,7 +1,7 @@
 /**
  * USDA FoodData Central branded foods, used as a fallback when the open food
  * database carries a product but no ingredient list or nutrition panel.
- * Values for branded foods are published per 100 g, which matches Nura.
+ * Values for branded foods are published per 100 g, which matches Sláinte.
  */
 
 export interface SourceFragment {

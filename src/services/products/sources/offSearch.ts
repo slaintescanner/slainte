@@ -1,13 +1,13 @@
 /**
  * Last automatic resort: when no source carries the barcode, search the open
  * food database for Irish records by brand and product words. Only a single
- * confident match counts, so Nura never shows a guess as a scan result.
+ * confident match counts, so Sláinte never shows a guess as a scan result.
  */
 
 import type { SourceFragment } from "./usdaFoodData";
 
 const SOURCE = "off_search";
-const USER_AGENT = "Nura/1.0 (nurascan.lovable.app)";
+const USER_AGENT = "Sláinte/1.0 (nurascan.lovable.app)";
 
 interface SearchProduct {
   code?: string;

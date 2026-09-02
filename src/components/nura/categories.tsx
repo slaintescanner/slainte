@@ -18,7 +18,7 @@ export function Categories() {
     <Section>
       <SectionHeading
         title="Food and supplements."
-        copy="From the food you eat to the supplements you take, Nura helps you understand what's inside."
+        copy="From the food you eat to the supplements you take, Sláinte helps you understand what's inside."
       />
       <div className="mt-12 grid gap-4 lg:grid-cols-2">
         {groups.map((group, index) => (

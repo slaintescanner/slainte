@@ -13,10 +13,10 @@ export const Route = createFileRoute("/_authenticated/history")({
   loader: ({ context }) => context.queryClient.ensureQueryData(scansQuery),
   head: () => ({
     meta: [
-      { title: "Your scan history | Nura" },
-      { name: "description", content: "Every product you have scanned with Nura." },
+      { title: "Your scan history | Sláinte" },
+      { name: "description", content: "Every product you have scanned with Sláinte." },
       { property: "og:title", content: "Your scan history" },
-      { property: "og:description", content: "Every product you have scanned with Nura." },
+      { property: "og:description", content: "Every product you have scanned with Sláinte." },
       { name: "robots", content: "noindex" },
     ],
   }),

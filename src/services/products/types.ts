@@ -28,7 +28,7 @@ export interface Product {
   source: string;
 }
 
-/** Allergen line as declared by the source, never inferred by Nura. */
+/** Allergen line as declared by the source, never inferred by Sláinte. */
 export interface AllergenDeclaration {
   allergen: string;
   status: "contains" | "may_contain" | "traces" | "unknown";
@@ -36,7 +36,7 @@ export interface AllergenDeclaration {
 
 /**
  * Provenance and completeness for a product record. This describes the data,
- * not the food, and is shown separately from the Nura Score.
+ * not the food, and is shown separately from the Sláinte Score.
  */
 export interface ProductDataLayer {
   qualityScore: number;

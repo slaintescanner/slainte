@@ -11,34 +11,34 @@ import {
 } from "@/components/nura/page-shell";
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
-const title = "How Nura Works | Scan Food and Supplements";
+const title = "How Sláinte Works | Scan Food and Supplements";
 const description =
-  "Nura scans food and supplements, gives them a simple 0 to 100 score, explains the result, and helps you compare products.";
+  "Sláinte scans food and supplements, gives them a simple 0 to 100 score, explains the result, and helps you compare products.";
 const crumbs = [
   { label: "Home", to: "/" },
-  { label: "How Nura Works", to: "/how-nura-works" },
+  { label: "How Sláinte Works", to: "/how-slainte-works" },
 ];
 
 export const Route = createFileRoute("/how-nura-works")({
   head: () => ({
-    ...pageHead({ title, description, path: "/how-nura-works" }),
+    ...pageHead({ title, description, path: "/how-slainte-works" }),
     scripts: [breadcrumbJsonLd(crumbs)],
   }),
-  component: HowNuraWorksPage,
+  component: HowSláinteWorksPage,
 });
 
-function HowNuraWorksPage() {
+function HowSláinteWorksPage() {
   return (
     <PageShell>
       <PageHero
         crumbs={crumbs}
-        h1="How Nura Works"
+        h1="How Sláinte Works"
         lead="One scan. One score. A clearer answer."
         intro={
           <>
-            <p>Nura makes food and supplement labels easier to understand.</p>
+            <p>Sláinte makes food and supplement labels easier to understand.</p>
             <p>
-              Scan a product and Nura turns the information on the label into a simple Nura Score
+              Scan a product and Sláinte turns the information on the label into a simple Sláinte Score
               from 0 to 100. Then it explains what is driving the score, so you are not left staring
               at a list of ingredients wondering what matters.
             </p>
@@ -52,7 +52,7 @@ function HowNuraWorksPage() {
           Nutrition declarations, ingredient lists, serving sizes, additives, claims and percentages
           can all compete for attention.
         </p>
-        <p>Nura brings the relevant information together.</p>
+        <p>Sláinte brings the relevant information together.</p>
         <div className="pt-6">
           <CardGrid
             columns={4}
@@ -60,22 +60,22 @@ function HowNuraWorksPage() {
               {
                 label: "01",
                 title: "Scan",
-                body: "Point your phone at a food or supplement product. Nura reads the product information and identifies what is needed to evaluate it.",
+                body: "Point your phone at a food or supplement product. Sláinte reads the product information and identifies what is needed to evaluate it.",
               },
               {
                 label: "02",
                 title: "Score",
-                body: "Nura gives the product a score from 0 to 100. It is a quick starting point, not a replacement for your judgement.",
+                body: "Sláinte gives the product a score from 0 to 100. It is a quick starting point, not a replacement for your judgement.",
               },
               {
                 label: "03",
                 title: "Understand",
-                body: "Nura explains what is behind the score, such as protein, sugar or ingredient complexity.",
+                body: "Sláinte explains what is behind the score, such as protein, sugar or ingredient complexity.",
               },
               {
                 label: "04",
                 title: "Compare",
-                body: "A score becomes more useful with something to compare it with. Nura puts similar products side by side.",
+                body: "A score becomes more useful with something to compare it with. Sláinte puts similar products side by side.",
               },
             ]}
           />
@@ -87,11 +87,11 @@ function HowNuraWorksPage() {
           A single number can be useful because it makes comparison faster. It can also hide nuance
           if it is treated as a complete definition of a food.
         </p>
-        <p>Nura therefore pairs the score with an explanation.</p>
+        <p>Sláinte therefore pairs the score with an explanation.</p>
         <p>The goal is not to tell you what you must eat. The goal is to make the information easier to understand.</p>
       </Block>
 
-      <Block tone="surface" title="What Nura is designed to help with">
+      <Block tone="surface" title="What Sláinte is designed to help with">
         <Points
           items={[
             "Food labels",
@@ -105,10 +105,10 @@ function HowNuraWorksPage() {
         />
       </Block>
 
-      <Block title="What Nura does not do">
-        <p>Nura is not a doctor, dietitian or medical diagnostic tool.</p>
+      <Block title="What Sláinte does not do">
+        <p>Sláinte is not a doctor, dietitian or medical diagnostic tool.</p>
         <p>
-          A Nura Score is not a diagnosis, treatment recommendation or guarantee that a product is
+          A Sláinte Score is not a diagnosis, treatment recommendation or guarantee that a product is
           suitable for a particular person.
         </p>
         <p>
@@ -119,7 +119,7 @@ function HowNuraWorksPage() {
 
       <RelatedLinks
         links={[
-          { label: "Nura Score", to: "/nura-score" },
+          { label: "Sláinte Score", to: "/slainte-score" },
           { label: "Scan Products", to: "/scan" },
           { label: "Compare Products", to: "/compare" },
           { label: "Methodology", to: "/methodology" },
@@ -129,11 +129,11 @@ function HowNuraWorksPage() {
       />
 
       <Disclaimer>
-        Nura's output is informational. It is not medical advice and does not account for every
+        Sláinte's output is informational. It is not medical advice and does not account for every
         individual's health needs.
       </Disclaimer>
 
-      <PageCta title="Know what's inside." copy="Scan a product and see what Nura finds." />
+      <PageCta title="Know what's inside." copy="Scan a product and see what Sláinte finds." />
     </PageShell>
   );
 }

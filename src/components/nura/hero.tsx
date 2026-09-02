@@ -10,13 +10,13 @@ export function Hero() {
       <div className="relative mx-auto flex w-full max-w-5xl flex-col items-center">
         <Reveal className="w-full">
           <p className="text-xs font-extrabold uppercase tracking-[0.32em] text-accent-foreground/70 sm:text-sm">
-            Nura
+            Sláinte
           </p>
           <h1 className="mx-auto mt-5 max-w-3xl text-[3.25rem] font-extrabold leading-[0.95] text-primary sm:text-7xl">
             Scan food and supplements.
           </h1>
           <p className="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            Get a simple 0 to 100 Nura Score. Understand what's actually in the products you consume.
+            Get a simple 0 to 100 Sláinte Score. Understand what's actually in the products you consume.
           </p>
           <div className="mt-8 flex flex-col items-center gap-3">
             <Button

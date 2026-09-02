@@ -1,5 +1,5 @@
 import { AlertTriangle, Minus } from "lucide-react";
-import type { NuraScoreResult } from "@/services/score/types";
+import type { SláinteScoreResult } from "@/services/score/types";
 
 function scoreTone(score: number): { text: string; fill: string } {
   if (score >= 75) return { text: "text-risk-free", fill: "bg-risk-free" };
@@ -8,7 +8,7 @@ function scoreTone(score: number): { text: string; fill: string } {
   return { text: "text-risk-high", fill: "bg-risk-high" };
 }
 
-function verdict(result: NuraScoreResult): string {
+function verdict(result: SláinteScoreResult): string {
   if (result.criticalFlag) return "Avoid - contains a high concern ingredient.";
   switch (result.band) {
     case "Excellent":
@@ -23,12 +23,12 @@ function verdict(result: NuraScoreResult): string {
   }
 }
 
-export function ScoreCard({ result }: { result: NuraScoreResult }) {
+export function ScoreCard({ result }: { result: SláinteScoreResult }) {
   return (
     <section className="space-y-6 rounded-2xl border border-border bg-card p-8">
       <div className="text-center">
         <h2 className="text-xs font-bold uppercase tracking-[0.22em] text-muted-foreground">
-          Nura Score
+          Sláinte Score
         </h2>
         <p className={`pt-2 text-[4.5rem] font-bold leading-none ${scoreTone(result.score).text}`}>
           {result.score}
@@ -41,7 +41,7 @@ export function ScoreCard({ result }: { result: NuraScoreResult }) {
       {result.criticalFlag && (
         <div className="flex items-start gap-3 rounded-xl border border-destructive/40 bg-destructive/5 p-4 text-sm">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" aria-hidden />
-          <p>Contains an ingredient Nura has classified as high concern.</p>
+          <p>Contains an ingredient Sláinte has classified as high concern.</p>
         </div>
       )}
 

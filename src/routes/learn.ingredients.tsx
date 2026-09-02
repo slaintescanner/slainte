@@ -10,7 +10,7 @@ import {
 } from "@/components/nura/page-shell";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
-const title = "Ingredient Guide | Understand Food and Supplement Ingredients | Nura";
+const title = "Ingredient Guide | Understand Food and Supplement Ingredients | Sláinte";
 const description =
   "Learn what common food and supplement ingredients are, why they are used, and what the evidence says.";
 const crumbs = [
@@ -50,7 +50,7 @@ function IngredientGuidePage() {
         }
       />
 
-      <Block tone="card" title="How Nura approaches ingredients">
+      <Block tone="card" title="How Sláinte approaches ingredients">
         <p>An unfamiliar chemical name is not automatically a bad ingredient.</p>
         <p>Likewise, a familiar ingredient is not automatically beneficial.</p>
         <div className="pt-4">
@@ -77,7 +77,7 @@ function IngredientGuidePage() {
               "How much is typically used?",
               "Are there recognised concerns?",
               "What does the evidence actually show?",
-              "Does Nura penalise or reward it, and why?",
+              "Does Sláinte penalise or reward it, and why?",
             ]}
           />
         </div>
@@ -85,7 +85,7 @@ function IngredientGuidePage() {
 
       <Block tone="surface" title="No fear based ingredient scoring">
         <p>
-          Nura never implies that an ingredient is dangerous simply because it has a long name or an
+          Sláinte never implies that an ingredient is dangerous simply because it has a long name or an
           E number.
         </p>
         <p>The guide explains context.</p>
@@ -107,7 +107,7 @@ function IngredientGuidePage() {
           />
         </div>
         <p className="pt-6">
-          Each ingredient gets a page only when Nura has enough useful information to make it
+          Each ingredient gets a page only when Sláinte has enough useful information to make it
           genuinely valuable.
         </p>
       </Block>

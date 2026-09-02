@@ -1,5 +1,5 @@
 /**
- * Server only writes for the richer Nura product layer. This runs alongside the
+ * Server only writes for the richer Sláinte product layer. This runs alongside the
  * existing product cache: nothing here replaces or removes that path, so a
  * failure in this layer never blocks a scan.
  */
@@ -12,12 +12,12 @@ const SOURCE_NAMES: Record<string, string> = {
   open_food_facts: "Open Food Facts",
   open_products_facts: "Open Products Facts",
   open_beauty_facts: "Open Beauty Facts",
-  nura_irish: "Nura Irish catalogue",
+  nura_irish: "Sláinte Irish catalogue",
   off_search: "Open Food Facts",
   usda_fdc: "USDA FoodData Central",
   nih_dsld: "NIH Dietary Supplement Label Database",
-  label_photo: "Label photo added in Nura",
-  community: "Nura community",
+  label_photo: "Label photo added in Sláinte",
+  community: "Sláinte community",
 };
 
 export async function ingestProductRecord(input: {

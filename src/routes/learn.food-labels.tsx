@@ -10,7 +10,7 @@ import {
 } from "@/components/nura/page-shell";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
-const title = "How to Read a Food Label | Nura";
+const title = "How to Read a Food Label | Sláinte";
 const description =
   "Learn how to read a food label, including serving size, calories, fat, saturates, carbohydrate, sugars, protein, fibre and salt.";
 const crumbs = [
@@ -101,7 +101,7 @@ function FoodLabelGuidePage() {
         <p>A product with more protein is not automatically better.</p>
         <p>A product with less sugar is not automatically better.</p>
         <p>The useful question is how the different pieces of information fit together.</p>
-        <p>Nura brings the relevant information together, scores it, and explains the result.</p>
+        <p>Sláinte brings the relevant information together, scores it, and explains the result.</p>
       </Block>
 
       <RelatedLinks

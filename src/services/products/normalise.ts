@@ -1,5 +1,5 @@
 /**
- * Turns a raw open database payload into the richer Nura product record plus
+ * Turns a raw open database payload into the richer Sláinte product record plus
  * its ingredient, additive, nutrition and allergen rows. Nothing is invented:
  * a field the source does not carry stays empty and lowers data quality.
  */
@@ -216,12 +216,12 @@ const LICENSES: Record<string, string> = {
   open_food_facts: "Open Database Licence (ODbL), Open Food Facts",
   open_products_facts: "Open Database Licence (ODbL), Open Products Facts",
   open_beauty_facts: "Open Database Licence (ODbL), Open Beauty Facts",
-  nura_irish: "Nura Irish catalogue, read from the retail pack",
+  nura_irish: "Sláinte Irish catalogue, read from the retail pack",
   off_search: "Open Database Licence (ODbL), Open Food Facts",
   usda_fdc: "Public domain, USDA FoodData Central",
   nih_dsld: "Public domain, NIH Dietary Supplement Label Database",
-  label_photo: "Read from a label photo added by a Nura user",
-  community: "Submitted by a Nura user",
+  label_photo: "Read from a label photo added by a Sláinte user",
+  community: "Submitted by a Sláinte user",
 };
 
 export interface NormalisedProduct {

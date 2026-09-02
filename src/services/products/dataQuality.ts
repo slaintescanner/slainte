@@ -1,6 +1,6 @@
 /**
  * Data quality is about how complete the product record is. It is never a food
- * health judgement and must never be shown as the Nura Score.
+ * health judgement and must never be shown as the Sláinte Score.
  */
 
 export type DataCompleteness = "complete" | "good" | "partial" | "limited" | "insufficient";
