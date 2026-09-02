@@ -4,11 +4,12 @@ import footerLandscape from "@/assets/footer-landscape.png.asset.json";
 
 const columns: { heading: string; links: { label: string; to: string }[] }[] = [
   {
-    heading: "HOW TO USE",
+    heading: "NURA",
     links: [
-      { label: "How Nura Works", to: "/how-nura-works" },
-      { label: "Nura Score", to: "/nura-score" },
-      { label: "Scan", to: "/scan" },
+      { label: "How to use", to: "/how-to-use" },
+      { label: "Family", to: "/family" },
+      { label: "Sovereignty", to: "/sovereignty" },
+      { label: "Together", to: "/together" },
     ],
   },
   {
