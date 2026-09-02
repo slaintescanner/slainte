@@ -13,6 +13,7 @@ import { AdditiveBreakdown } from "@/components/nura/additive-breakdown";
 import { ProductImage } from "@/components/nura/product-image";
 import { assessIngredientList } from "@/services/score/ingredientList";
 import { AllergenPanel, DataQualityPanel } from "@/components/nura/product-data-panel";
+import { LabelCapture } from "@/components/nura/label-capture";
 
 const productQuery = (barcode: string) =>
   queryOptions({
@@ -140,12 +141,17 @@ function ProductPage() {
 
         {data.dataLayer && <AllergenPanel allergens={data.dataLayer.allergens} />}
 
+        {(!score || (data.dataLayer?.missing.length ?? 0) > 0) && (
+          <LabelCapture barcode={product.barcode} missing={data.dataLayer?.missing ?? []} />
+        )}
+
         <Nutrition product={product} />
 
         <IngredientBreakdown entries={assessIngredientList(product)} />
 
 
         {data.dataLayer && <DataQualityPanel layer={data.dataLayer} barcode={product.barcode} />}
+
 
         {product.ingredientsText && (
           <section className="space-y-3">

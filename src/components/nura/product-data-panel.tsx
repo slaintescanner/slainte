@@ -97,9 +97,23 @@ export function DataQualityPanel({
           <dt className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
             Source
           </dt>
-          <dd className="font-bold">{layer.sourceName}</dd>
+          <dd className="font-bold">
+            {layer.sourceNames && layer.sourceNames.length > 0
+              ? layer.sourceNames.join(", ")
+              : layer.sourceName}
+          </dd>
         </div>
       </dl>
+
+      {layer.fieldSources && Object.keys(layer.fieldSources).length > 0 && (
+        <ul className="space-y-1 text-xs text-muted-foreground">
+          {Object.entries(layer.fieldSources).map(([field, key]) => (
+            <li key={field}>
+              {FIELD_LABELS[field] ?? field}: {SOURCE_LABELS[key] ?? key}
+            </li>
+          ))}
+        </ul>
+      )}
 
       {layer.sourceLastUpdated && (
         <p className="text-xs text-muted-foreground">
@@ -111,6 +125,25 @@ export function DataQualityPanel({
     </section>
   );
 }
+
+const FIELD_LABELS: Record<string, string> = {
+  product_name: "Product name",
+  brand: "Brand",
+  ingredients: "Ingredients",
+  nutrition: "Nutrition",
+  allergens: "Allergens",
+  image: "Photo",
+};
+
+const SOURCE_LABELS: Record<string, string> = {
+  open_food_facts: "from Open Food Facts",
+  open_products_facts: "from Open Products Facts",
+  open_beauty_facts: "from Open Beauty Facts",
+  usda_fdc: "from USDA FoodData Central",
+  nih_dsld: "from the NIH supplement label database",
+  label_photo: "read from a label photo",
+  community: "added by a Nura user",
+};
 
 const FIELDS = [
   { value: "product_name", label: "Product name" },
