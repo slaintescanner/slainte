@@ -53,6 +53,10 @@ function confidenceOf(checks: ConfidenceCheck[]): Confidence {
   return "Low";
 }
 
+function round2(value: number): number {
+  return Math.round(value * 100) / 100;
+}
+
 function buildReasons(
   product: Product,
   nutritionScore: number,
@@ -68,17 +72,17 @@ function buildReasons(
   else reasons.push("Weak nutritional profile for its category.");
 
   if (n.sugars100g !== undefined && n.sugars100g >= 15) {
-    reasons.push(`High in sugars at ${n.sugars100g}g per 100g.`);
+    reasons.push(`High in sugars at ${round2(n.sugars100g)}g per 100g.`);
   } else if (n.sugars100g !== undefined && n.sugars100g <= 5) {
-    reasons.push(`Low in sugars at ${n.sugars100g}g per 100g.`);
+    reasons.push(`Low in sugars at ${round2(n.sugars100g)}g per 100g.`);
   }
 
   if (n.salt100g !== undefined && n.salt100g >= 1.2) {
-    reasons.push(`Salt is on the high side at ${n.salt100g}g per 100g.`);
+    reasons.push(`Salt is on the high side at ${round2(n.salt100g)}g per 100g.`);
   }
 
   if (n.fibre100g !== undefined && n.fibre100g >= 6) {
-    reasons.push(`Good source of fibre at ${n.fibre100g}g per 100g.`);
+    reasons.push(`Good source of fibre at ${round2(n.fibre100g)}g per 100g.`);
   }
 
   const high = flagged.filter((item) => item.concern === "high");
