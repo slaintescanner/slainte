@@ -34,8 +34,8 @@ function trimTail(parts: string[]): string[] {
 }
 
 export function shortProductName(product: {
-  name?: string | null;
-  brand?: string | null;
+  name?: string | null | undefined;
+  brand?: string | null | undefined;
 }): string {
   const brand = (product.brand ?? "").trim();
   let name = (product.name ?? "").trim();
