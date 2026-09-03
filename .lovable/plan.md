@@ -1,0 +1,1 @@
+Update the expandable rows in `src/components/nura/nutrient-panel.tsx` so the right-side arrow indicator uses the same nutrient icon as the row (e.g., Flame for Energy, Candy for Sugars, etc.) instead of the generic `ChevronDown`. Preserve the existing open/close rotation behavior. Verify on a product page with expandable rows.
