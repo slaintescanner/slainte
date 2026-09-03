@@ -60,17 +60,20 @@ function markerPercent(scale: NutrientScaleRow): number {
   return 100;
 }
 
-function ScaleBar({ scale }: { scale: NutrientScaleRow }) {
+function ScaleBar({ scale, icon }: { scale: NutrientScaleRow; icon: NutrientIcon }) {
+  const Icon = ICONS[icon];
   const colours = scale.direction === "lowerBetter" ? GOOD_TO_BAD : [...GOOD_TO_BAD].reverse();
   const percent = markerPercent(scale);
   return (
     <div className="pb-4 pl-9 pr-1 pt-1">
       <div className="relative">
         <span
-          className="absolute -top-2 h-0 w-0 -translate-x-1/2 border-x-4 border-t-[6px] border-x-transparent border-t-foreground"
+          className="absolute -top-5 h-4 w-4 -translate-x-1/2"
           style={{ left: `${percent}%` }}
           aria-hidden
-        />
+        >
+          <Icon className="h-full w-full text-foreground" aria-hidden />
+        </span>
         <div className="flex h-1.5 overflow-hidden rounded-full">
           {colours.map((colour, index) => (
             <span key={index} className={`h-full flex-1 ${colour}`} />
@@ -121,7 +124,7 @@ function Row({ row }: { row: NutrientPanelRow }) {
         <RowBody row={row} />
       </AccordionTrigger>
       <AccordionContent>
-        <ScaleBar scale={row.scale} />
+        <ScaleBar scale={row.scale} icon={row.icon} />
       </AccordionContent>
     </AccordionItem>
   );
