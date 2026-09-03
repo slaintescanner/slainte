@@ -31,8 +31,8 @@ function hasExtremeNutrient(product: Product): boolean {
   );
 }
 
-/** True for table salts, seasonings and stock cubes, which are eaten in grams. */
 /** Text used to classify a product by name, brand and category tags. */
+
 function classificationText(product: Product): string {
   return [product.name, product.brand, product.category, ...(product.nutriments.categoryTags ?? [])]
     .filter(Boolean)
