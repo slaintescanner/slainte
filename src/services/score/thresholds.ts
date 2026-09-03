@@ -196,11 +196,24 @@ export const CONDIMENT_DENSITY = {
 export const SNACK_PATTERN =
   /\bcrisps?\b|tortilla chips?|\bnachos?\b|doritos|pringles|\bchips\b|\bpopcorn\b|corn snack|potato snack|cheese puffs?|\bpuffs?\b|\bpretzels?\b|\bcheetos\b|\btaytos?\b|hula hoops|savou?ry snack/i;
 
-/** A savoury snack dense on any of these per 100 g is capped in the Poor band. */
-export const SNACK_DENSITY = {
-  fat100g: 17,
-  salt100g: 1,
+/**
+ * Donuts, cakes, pastries, biscuits, sweets and chocolate bars. These are
+ * confectionery by intent, so they get no clean-label headroom and a dense one
+ * is capped in the Bad band.
+ */
+export const SWEET_BAKERY_PATTERN =
+  /\bdonuts?\b|\bdoughnuts?\b|iced ring|\bcakes?\b|\bmuffins?\b|\bcupcakes?\b|\bpastr(y|ies)\b|croissant|\bdanish\b|\bbrownies?\b|\bcookies?\b|\bbiscuits?\b|\bwaffles?\b|\bdessert\b|\bswiss roll\b|\béclair\b|\beclair\b|\bscones?\b|\bbuns?\b|\bconfectioner|\bsweets\b|\bcandy\b|\bchocolate bar\b|\bchoc bar\b|\bcandies\b|\btoffee\b|\bfudge\b|\bwafers?\b/i;
+
+/**
+ * A sweet bakery item dense on either of these per 100 g is capped in the Bad
+ * band. A genuinely light item falls below both lines and is scored on merit.
+ */
+export const SWEET_BAKERY_DENSITY = {
+  sugars100g: 10,
+  saturatedFat100g: 3,
 } as const;
+
+
 
 
 
