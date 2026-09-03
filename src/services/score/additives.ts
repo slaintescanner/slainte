@@ -1,4 +1,5 @@
 import { ADDITIVE_MASTER, type AdditiveMasterRecord } from "./additive-data";
+import { ADDITIVE_SCORE_FLOOR, SWEETENER_PENALTY } from "./thresholds";
 import type { Concern, IngredientAssessment } from "./types";
 
 export interface AdditiveRecord {
