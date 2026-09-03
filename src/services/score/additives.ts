@@ -161,12 +161,31 @@ export function ingredientScore(assessments: IngredientAssessment[]): number {
   for (const item of assessments) score -= PENALTY[item.concern];
   // Long additive lists carry a small extra penalty for overall complexity.
   if (assessments.length > 6) score -= (assessments.length - 6) * 2;
-  return Math.max(0, Math.min(100, Math.round(score)));
+  // Bounded below, so no single ingredient can destroy an otherwise good product.
+  return Math.max(ADDITIVE_SCORE_FLOOR, Math.min(100, Math.round(score)));
+}
+
+/** Distinct artificial sweeteners present, by canonical E number. */
+export function sweetenerCodes(additiveTags: string[]): string[] {
+  const found = new Set<string>();
+  for (const tag of additiveTags) {
+    const code = codeOf(tag);
+    if (code && SWEETENER_CODES.has(code)) found.add(code);
+  }
+  return [...found];
 }
 
 export function containsSweetener(additiveTags: string[]): boolean {
-  return additiveTags.some((tag) => {
-    const code = codeOf(tag);
-    return code ? SWEETENER_CODES.has(code) : false;
-  });
+  return sweetenerCodes(additiveTags).length > 0;
+}
+
+/**
+ * Escalating but capped penalty for artificial sweeteners. Applied to the final
+ * score, because a sweetener blend is a property of the whole product rather
+ * than of its nutrition table.
+ */
+export function sweetenerPenalty(count: number): number {
+  if (count <= 0) return 0;
+  const raw = SWEETENER_PENALTY.first + (count - 1) * SWEETENER_PENALTY.additional;
+  return Math.min(SWEETENER_PENALTY.max, raw);
 }
