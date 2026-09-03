@@ -124,3 +124,25 @@ export const SCORE_CAPS = {
   /** An artificially sweetened product is never presented as Excellent. */
   sweetenedMax: 74,
 } as const;
+
+/**
+ * Presentation-only scales for the nutrient panel bars. Each scale is four
+ * segments defined by five breakpoints, ordered from the first to the last
+ * boundary. `direction` says which end is good: "lowerBetter" paints
+ * green -> red, "higherBetter" paints red -> green.
+ */
+export interface NutrientScale {
+  breakpoints: [number, number, number, number, number];
+  direction: "lowerBetter" | "higherBetter";
+  /** Suffix shown on the final tick, e.g. "+" for open ended scales. */
+  openEnded?: boolean;
+}
+
+export const NUTRIENT_SCALES = {
+  energy: { breakpoints: [0, 160, 360, 560, 800], direction: "lowerBetter", openEnded: true },
+  sugars: { breakpoints: [0, 9, 18, 31, 45], direction: "lowerBetter" },
+  saturatedFat: { breakpoints: [0, 2, 5, 8, 10], direction: "lowerBetter" },
+  salt: { breakpoints: [0, 0.46, 0.92, 1.62, 2.3], direction: "lowerBetter" },
+  fibre: { breakpoints: [0, 1.5, 3.5, 5, 6], direction: "higherBetter", openEnded: true },
+  protein: { breakpoints: [0, 3, 6, 8, 10], direction: "higherBetter", openEnded: true },
+} as const satisfies Record<string, NutrientScale>;
