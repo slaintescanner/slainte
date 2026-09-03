@@ -191,6 +191,11 @@ function buildReasons(
     reasons.push("Scored per 100 g; sauces and dressings are dense for their weight.");
   }
 
+  if (isSweetBakery(product)) {
+    reasons.push("Sweet bakery items are dense in sugar and fat for their weight.");
+  }
+
+
   if (nutritionScore >= NUTRIENT_CUTOFFS.nutritionStrong) {
     reasons.push("Strong nutritional profile for its category.");
   } else if (nutritionScore >= NUTRIENT_CUTOFFS.nutritionMiddling) {
