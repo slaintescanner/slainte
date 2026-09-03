@@ -26,23 +26,11 @@ const TERMS = [
 ];
 
 const CODES: [string, string][] = [
-  ["5449000131805", "Coke Zero"],
-  ["5000112637939", "Pepsi Max"],
-  ["5000112548167", "Pepsi Max (alt)"],
-  ["50184453", "Lucozade Sport"],
-  ["5060221208194", "Grenade protein bar"],
-  ["5000159484695", "Snickers"],
-  ["5053827207454", "Special K"],
-  ["5010029000276", "Weetabix"],
-  ["5000108001615", "Kelloggs Coco Pops"],
-  ["4008400402222", "Muller Light yoghurt"],
-  ["3033490004743", "Activia natural yoghurt"],
-  ["20030101", "Glenisk organic yoghurt"],
-  ["5391520941016", "Avonmore milk"],
+  ["5449000131805", "Coke Zero (EU)"],
   ["3017620422003", "Nutella"],
-  ["5000168203294", "Jacobs cream crackers"],
-  ["8710428019424", "Optimum Nutrition whey"],
-  ["5060258883638", "Vitamin supplement"],
+  ["5000112548167", "Pepsi Max"],
+  ["4008400402222", "Nutella (DE)"],
+  ["3033490004743", "Skyr"],
 ];
 
 /** The previous model: 70/20/10, no additive floor, sweetener folded into quality. */
