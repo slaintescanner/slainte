@@ -9,6 +9,7 @@ import {
   Sources,
 } from "@/components/nura/page-shell";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
+import { SCORE_BANDS } from "@/services/score/thresholds";
 
 const title = "Sláinte Score Explained | What 0 to 100 Means";
 const description =
