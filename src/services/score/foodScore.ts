@@ -8,6 +8,8 @@ import {
 } from "./additives";
 import { nutriScore2023, resolveFoodCategory } from "./nutriScore2023";
 import {
+  CONDIMENT_DENSITY,
+  CONDIMENT_PATTERN,
   EXTREME_NUTRIENTS,
   NUTRIENT_CUTOFFS,
   SCORE_CAPS,
@@ -15,6 +17,7 @@ import {
   SEASONING_PATTERN,
   bandFor,
 } from "./thresholds";
+
 import type { Confidence, ConfidenceCheck, SláinteScoreResult, ScoreBand } from "./types";
 
 /** True when one nutrient is extreme enough to dominate the whole product. */
