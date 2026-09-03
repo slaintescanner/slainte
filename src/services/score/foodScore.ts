@@ -207,14 +207,17 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
 
   // A clean additive list lifts a product, but only so far above what its own
   // nutrition supports, and a sweetened product never reaches Excellent. When a
-  // single nutrient is extreme, or the product is a seasoning eaten in grams,
-  // that headroom is suspended entirely.
-  const noHeadroom = hasExtremeNutrient(product) || isSeasoning(product);
+  // single nutrient is extreme, or the product is a seasoning or condiment eaten
+  // by the spoon, that headroom is suspended entirely.
+  const noHeadroom =
+    hasExtremeNutrient(product) || isSeasoning(product) || isCondiment(product);
   const ceilings = [
     100,
     nutrition.normalizedScore + (noHeadroom ? 0 : SCORE_CAPS.nutritionHeadroom),
   ];
   if (sweeteners.length > 0) ceilings.push(SCORE_CAPS.sweetenedMax);
+  if (isDenseCondiment(product)) ceilings.push(SCORE_CAPS.condimentMax);
+
   const score = Math.max(0, Math.min(...ceilings, Math.round(weighted - penalty)));
 
   const n = product.nutriments;
