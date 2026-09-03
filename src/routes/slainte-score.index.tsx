@@ -8,6 +8,7 @@ import {
   RelatedLinks,
 } from "@/components/nura/page-shell";
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
+import { SCORE_BANDS } from "@/services/score/thresholds";
 
 const title = "Sláinte Score | A Simple 0 to 100 Food and Supplement Score";
 const description =
