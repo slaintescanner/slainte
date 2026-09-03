@@ -261,7 +261,10 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     ...additivesFromIngredients(product.ingredientsText),
   ];
   const flagged = assessAdditives(additiveTags);
-  const ingredients = ingredientScore(flagged);
+  // An unknown label is neutral, not clean: with no ingredient list and no
+  // additive tags there is nothing to award full marks to.
+  const unknownLabel = !product.ingredientsText && additiveTags.length === 0;
+  const ingredients = unknownLabel ? UNKNOWN_INGREDIENTS_SCORE : ingredientScore(flagged);
   const sweeteners = sweetenerCodes(additiveTags);
   const penalty = sweetenerPenalty(sweeteners.length);
   const quality = qualitySignals(product);
@@ -273,13 +276,16 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
 
   // A clean additive list lifts a product, but only so far above what its own
   // nutrition supports, and a sweetened product never reaches Excellent. When a
-  // single nutrient is extreme, or the product is a seasoning, condiment or
-  // savoury snack, that headroom is suspended entirely.
+  // single nutrient is extreme, the label is unknown, or the product is a
+  // seasoning, condiment, savoury snack or sweet bakery item, that headroom is
+  // suspended entirely.
   const noHeadroom =
     hasExtremeNutrient(product) ||
+    unknownLabel ||
     isSeasoning(product) ||
     isCondiment(product) ||
-    isSavourySnack(product);
+    isSavourySnack(product) ||
+    isSweetBakery(product);
   const ceilings = [
     100,
     nutrition.normalizedScore + (noHeadroom ? 0 : SCORE_CAPS.nutritionHeadroom),
@@ -287,6 +293,8 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
   if (sweeteners.length > 0) ceilings.push(SCORE_CAPS.sweetenedMax);
   if (isDenseCondiment(product)) ceilings.push(SCORE_CAPS.condimentMax);
   if (isDenseSnack(product)) ceilings.push(SCORE_CAPS.snackMax);
+  if (isDenseSweetBakery(product)) ceilings.push(SCORE_CAPS.sweetBakeryMax);
+
 
   const capped = Math.max(0, Math.min(...ceilings, Math.round(weighted - penalty)));
   // An unprocessed, single-ingredient food is never ranked below a processed
