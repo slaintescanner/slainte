@@ -96,6 +96,12 @@ function buildReasons(
     reasons.push("No additives of concern found in the listed ingredients.");
   }
 
+  if (sweeteners >= 2) {
+    reasons.push(`Sweetened with ${sweeteners} artificial sweeteners rather than one.`);
+  } else if (sweeteners === 1) {
+    reasons.push("Contains an artificial sweetener in place of sugar.");
+  }
+
   if (product.novaGroup === 4 && quality < 60) {
     reasons.push("Ingredient list shows signs of heavy processing, shown here as context.");
   }
