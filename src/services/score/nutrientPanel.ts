@@ -94,7 +94,6 @@ export function buildNutrientPanel(
   result: SláinteScoreResult,
 ): NutrientPanel {
   const n = product.nutriments;
-  const c = result.nutrition.components;
   const negatives: NutrientPanelRow[] = [];
   const positives: NutrientPanelRow[] = [];
 
@@ -106,75 +105,73 @@ export function buildNutrientPanel(
   };
 
   if (typeof n.energyKcal100g === "number") {
-    const points = c.energy ?? 0;
     place({
       key: "energy",
       label: "Energy",
       icon: "energy",
       value: `${Math.round(n.energyKcal100g)} kcal`,
-      verdict: level(
-        points,
-        "Energy dense for its category",
-        "A moderate amount of energy",
+      verdict: segmentVerdict("energy", n.energyKcal100g, [
         "Light in energy",
-      ),
-      concern: negativeConcern(points),
+        "A moderate amount of energy",
+        "Fairly energy dense",
+        "Energy dense for its category",
+      ]),
+      concern: segmentConcern("energy", n.energyKcal100g),
       scale: scaleFor("energy", n.energyKcal100g),
     });
   }
 
   if (typeof n.sugars100g === "number") {
-    const points = c.sugars ?? 0;
-    const verdict =
-      n.sugars100g >= NUTRIENT_CUTOFFS.sugarsHigh
-        ? "High in sugars"
-        : n.sugars100g <= NUTRIENT_CUTOFFS.sugarsLow
-          ? "Low in sugars"
-          : "A moderate amount of sugars";
     place({
       key: "sugars",
       label: "Sugars",
       icon: "sugars",
       value: `${round2(n.sugars100g)} g`,
-      verdict,
-      concern: negativeConcern(points),
+      verdict: segmentVerdict("sugars", n.sugars100g, [
+        "Low in sugars",
+        "A moderate amount of sugars",
+        "Fairly high in sugars",
+        "High in sugars",
+      ]),
+      concern: segmentConcern("sugars", n.sugars100g),
       scale: scaleFor("sugars", n.sugars100g),
     });
   }
 
   if (typeof n.saturatedFat100g === "number") {
-    const points = c.saturatedFat ?? 0;
     place({
       key: "saturatedFat",
       label: "Saturated fat",
       icon: "saturatedFat",
       value: `${round2(n.saturatedFat100g)} g`,
-      verdict: level(
-        points,
-        "High in saturated fat",
-        "A moderate amount of saturated fat",
+      verdict: segmentVerdict("saturatedFat", n.saturatedFat100g, [
         "Low in saturated fat",
-      ),
-      concern: negativeConcern(points),
+        "A moderate amount of saturated fat",
+        "Fairly high in saturated fat",
+        "High in saturated fat",
+      ]),
+      concern: segmentConcern("saturatedFat", n.saturatedFat100g),
       scale: scaleFor("saturatedFat", n.saturatedFat100g),
     });
   }
 
   if (typeof n.salt100g === "number") {
-    const points = c.salt ?? 0;
-    const concern =
-      n.salt100g >= NUTRIENT_CUTOFFS.saltHigh ? "high" : negativeConcern(points);
-    const verdict =
-      n.salt100g >= NUTRIENT_CUTOFFS.saltHigh
-        ? "Salt is on the high side"
-        : level(points, "Salt is on the high side", "A moderate amount of salt", "Low in salt");
+    // Salt keeps its hard cutoff: past it the row is red whatever the segment.
+    const veryHigh = n.salt100g >= NUTRIENT_CUTOFFS.saltHigh;
     place({
       key: "salt",
       label: "Salt",
       icon: "salt",
       value: `${round2(n.salt100g)} g`,
-      verdict,
-      concern,
+      verdict: veryHigh
+        ? "Salt is on the high side"
+        : segmentVerdict("salt", n.salt100g, [
+            "Low in salt",
+            "A moderate amount of salt",
+            "Fairly high in salt",
+            "Salt is on the high side",
+          ]),
+      concern: veryHigh ? "high" : segmentConcern("salt", n.salt100g),
       scale: scaleFor("salt", n.salt100g),
     });
   }
@@ -211,36 +208,39 @@ export function buildNutrientPanel(
   }
 
   if (typeof n.fibre100g === "number") {
-    const points = c.fibre ?? 0;
     place({
       key: "fibre",
       label: "Fibre",
       icon: "fibre",
       value: `${round2(n.fibre100g)} g`,
-      verdict:
-        n.fibre100g >= NUTRIENT_CUTOFFS.fibreGood
-          ? "Good source of fibre"
-          : points >= 1
-            ? "Some fibre"
-            : "Little fibre",
-      concern: positiveConcern(points),
+      verdict: segmentVerdict("fibre", n.fibre100g, [
+        "Little fibre",
+        "Some fibre",
+        "A decent amount of fibre",
+        "Good source of fibre",
+      ]),
+      concern: segmentConcern("fibre", n.fibre100g),
       scale: scaleFor("fibre", n.fibre100g),
     });
   }
 
   if (typeof n.protein100g === "number") {
-    const points = c.protein ?? 0;
     place({
       key: "protein",
       label: "Protein",
       icon: "protein",
       value: `${round2(n.protein100g)} g`,
-      verdict:
-        points >= 3 ? "Good source of protein" : points >= 1 ? "Some protein" : "Little protein",
-      concern: positiveConcern(points),
+      verdict: segmentVerdict("protein", n.protein100g, [
+        "Little protein",
+        "Some protein",
+        "A decent amount of protein",
+        "Good source of protein",
+      ]),
+      concern: segmentConcern("protein", n.protein100g),
       scale: scaleFor("protein", n.protein100g),
     });
   }
+
 
   negatives.sort((a, b) => NEGATIVE_ORDER.indexOf(a.concern) - NEGATIVE_ORDER.indexOf(b.concern));
   positives.sort((a, b) => POSITIVE_ORDER.indexOf(a.concern) - POSITIVE_ORDER.indexOf(b.concern));
