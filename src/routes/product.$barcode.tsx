@@ -155,7 +155,7 @@ function ProductPage() {
 
         <IngredientBreakdown entries={assessIngredientList(product)} />
 
-        {score && <AdditiveBreakdown additives={score.additives} />
+        {score && <AdditiveBreakdown additives={score.additives} />}
 
 
         {data.dataLayer && <DataQualityPanel layer={data.dataLayer} barcode={product.barcode} />}
