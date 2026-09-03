@@ -12,7 +12,13 @@ const barcodeSchema = z.object({
     .trim()
     .transform((value) => value.replace(/\D/g, ""))
     .refine((value) => value.length >= 6 && value.length <= 14, "Barcode must be 6 to 14 digits"),
+  /** Set when the person on the product page asks for a fresh source read. */
+  forceRefresh: z.boolean().optional(),
 });
+
+/** Cached product rows older than this are re-read from the sources on lookup. */
+const PRODUCT_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
 
 type ProductRow = {
   barcode: string;
@@ -25,6 +31,8 @@ type ProductRow = {
   additives: string[] | null;
   nova_group: number | null;
   source: string;
+  updated_at: string;
+
 };
 
 function rowToProduct(row: ProductRow): Product {
@@ -47,7 +55,7 @@ function rowToProduct(row: ProductRow): Product {
 }
 
 const PRODUCT_COLUMNS =
-  "barcode, name, brand, image_url, category, ingredients_text, nutriments, additives, nova_group, source";
+  "barcode, name, brand, image_url, category, ingredients_text, nutriments, additives, nova_group, source, updated_at";
 
 /** Best effort read of the richer product layer: never blocks a lookup. */
 async function safeReadLayer(barcode: string): Promise<ProductDataLayer | undefined> {
@@ -58,6 +66,54 @@ async function safeReadLayer(barcode: string): Promise<ProductDataLayer | undefi
     console.error("[nura] product layer read failed", error);
     return undefined;
   }
+}
+
+type ResolvedProduct = NonNullable<Awaited<ReturnType<typeof resolveProduct>>>;
+
+/** Writes a freshly resolved product into the cache and richer layer. */
+async function storeResolved(barcode: string, found: ResolvedProduct): Promise<ProductLookupResult> {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const product = found.product;
+
+  const { error } = await supabaseAdmin.from("products").upsert(
+    {
+      barcode: product.barcode,
+      name: product.name,
+      brand: product.brand ?? null,
+      image_url: product.imageUrl ?? null,
+      category: product.category ?? null,
+      ingredients_text: product.ingredientsText ?? null,
+      nutriments: product.nutriments as never,
+      additives: product.additives,
+      nova_group: product.novaGroup ?? null,
+      source: product.source,
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: "barcode" },
+  );
+  if (error) console.error("[nura] product cache write failed", error);
+
+  let dataLayer: ProductDataLayer | undefined;
+  try {
+    const { ingestProductRecord } = await import("./ingest.server");
+    dataLayer =
+      (await ingestProductRecord({
+        scannedCode: barcode,
+        raw: found.raw,
+        source: found.source,
+        sourceUrl: found.url,
+        apiVersion: found.apiVersion,
+        fallbackName: product.name,
+        fallbackImage: product.imageUrl ?? null,
+        additiveTags: product.additives,
+        fieldSources: found.fieldSources,
+        sourcesUsed: found.sourcesUsed,
+      })) ?? undefined;
+  } catch (layerError) {
+    console.error("[nura] product layer write failed", layerError);
+  }
+
+  return { found: true, product, dataLayer };
 }
 
 /**
@@ -78,6 +134,22 @@ export const getProductByBarcode = createServerFn({ method: "POST" })
 
     if (cached.data) {
       const row = cached.data as ProductRow;
+
+      // Cached rows go stale: source databases get corrected and Sláinte's own
+      // lookup keeps improving, so re-read once past the TTL, or on request.
+      const cachedAt = new Date(row.updated_at).getTime();
+      const isStale = Number.isFinite(cachedAt) && Date.now() - cachedAt > PRODUCT_CACHE_TTL_MS;
+      const userWritten = row.source === "community" || row.source === "label_photo";
+      if ((data.forceRefresh || isStale) && !userWritten) {
+        try {
+          const fresh = await resolveProduct(barcode);
+          if (fresh) return await storeResolved(barcode, fresh);
+        } catch (error) {
+          // A failed refresh must never break a scan: fall through to the cache.
+          console.error("[nura] product cache refresh failed", error);
+        }
+      }
+
       // Older cache rows were written before we widened the photo lookup, so
       // backfill the real product photo once instead of leaving a blank tile.
       if (!row.image_url && row.source !== "community") {
@@ -159,47 +231,8 @@ export const getProductByBarcode = createServerFn({ method: "POST" })
     }
 
     if (!found) return { found: false, reason: "not_found" };
-    const product = found.product;
 
-    const { error } = await supabaseAdmin.from("products").upsert(
-      {
-        barcode: product.barcode,
-        name: product.name,
-        brand: product.brand ?? null,
-        image_url: product.imageUrl ?? null,
-        category: product.category ?? null,
-        ingredients_text: product.ingredientsText ?? null,
-        nutriments: product.nutriments as never,
-        additives: product.additives,
-        nova_group: product.novaGroup ?? null,
-        source: product.source,
-        updated_at: new Date().toISOString(),
-      },
-      { onConflict: "barcode" },
-    );
-    if (error) console.error("[nura] product cache write failed", error);
-
-    let dataLayer: ProductDataLayer | undefined;
-    try {
-      const { ingestProductRecord } = await import("./ingest.server");
-      dataLayer =
-        (await ingestProductRecord({
-          scannedCode: barcode,
-          raw: found.raw,
-          source: found.source,
-          sourceUrl: found.url,
-          apiVersion: found.apiVersion,
-          fallbackName: product.name,
-          fallbackImage: product.imageUrl ?? null,
-          additiveTags: product.additives,
-          fieldSources: found.fieldSources,
-          sourcesUsed: found.sourcesUsed,
-        })) ?? undefined;
-    } catch (layerError) {
-      console.error("[nura] product layer write failed", layerError);
-    }
-
-    return { found: true, product, dataLayer };
+    return await storeResolved(barcode, found);
   });
 
 
