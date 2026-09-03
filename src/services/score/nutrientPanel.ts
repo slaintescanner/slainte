@@ -1,5 +1,5 @@
 import type { Product } from "@/services/products/types";
-import { NUTRIENT_CUTOFFS } from "./thresholds";
+import { NUTRIENT_CUTOFFS, NUTRIENT_SCALES } from "./thresholds";
 import type { Concern, SláinteScoreResult } from "./types";
 
 export type NutrientIcon =
@@ -19,6 +19,28 @@ export interface NutrientPanelRow {
   value: string;
   verdict: string;
   concern: Concern;
+  /** Optional graded scale shown when the row is expanded. */
+  scale?: NutrientScaleRow;
+}
+
+export interface NutrientScaleRow {
+  value: number;
+  breakpoints: number[];
+  direction: "lowerBetter" | "higherBetter";
+  openEnded?: boolean | undefined;
+}
+
+function scaleFor(
+  key: keyof typeof NUTRIENT_SCALES,
+  value: number,
+): NutrientScaleRow {
+  const scale = NUTRIENT_SCALES[key];
+  return {
+    value,
+    breakpoints: [...scale.breakpoints],
+    direction: scale.direction,
+    openEnded: "openEnded" in scale ? scale.openEnded : undefined,
+  };
 }
 
 export interface NutrientPanel {
@@ -77,6 +99,7 @@ export function buildNutrientPanel(
         "Light in energy",
       ),
       concern: negativeConcern(points),
+      scale: scaleFor("energy", n.energyKcal100g),
     });
   }
 
@@ -95,6 +118,7 @@ export function buildNutrientPanel(
       value: `${round2(n.sugars100g)} g`,
       verdict,
       concern: negativeConcern(points),
+      scale: scaleFor("sugars", n.sugars100g),
     });
   }
 
@@ -112,6 +136,7 @@ export function buildNutrientPanel(
         "Low in saturated fat",
       ),
       concern: negativeConcern(points),
+      scale: scaleFor("saturatedFat", n.saturatedFat100g),
     });
   }
 
@@ -128,6 +153,7 @@ export function buildNutrientPanel(
       value: `${round2(n.salt100g)} g`,
       verdict,
       concern: negativeConcern(points),
+      scale: scaleFor("salt", n.salt100g),
     });
   }
 
@@ -176,6 +202,7 @@ export function buildNutrientPanel(
             ? "Some fibre"
             : "Little fibre",
       concern,
+      scale: scaleFor("fibre", n.fibre100g),
     };
     if (points >= 1) positives.push(row);
     else negatives.push({ ...row, concern: "low" });
@@ -190,6 +217,7 @@ export function buildNutrientPanel(
       value: `${round2(n.protein100g)} g`,
       verdict: points >= 3 ? "Good source of protein" : points >= 1 ? "Some protein" : "Little protein",
       concern: positiveConcern(points),
+      scale: scaleFor("protein", n.protein100g),
     };
     if (points >= 1) positives.push(row);
     else negatives.push({ ...row, concern: "low" });
