@@ -121,6 +121,10 @@ function buildReasons(
   const reasons: string[] = [];
   const n = product.nutriments;
 
+  if (isCondiment(product)) {
+    reasons.push("Scored per 100 g; sauces and dressings are dense for their weight.");
+  }
+
   if (nutritionScore >= NUTRIENT_CUTOFFS.nutritionStrong) {
     reasons.push("Strong nutritional profile for its category.");
   } else if (nutritionScore >= NUTRIENT_CUTOFFS.nutritionMiddling) {
@@ -128,6 +132,7 @@ function buildReasons(
   } else {
     reasons.push("Weak nutritional profile for its category.");
   }
+
 
   if (n.sugars100g !== undefined && n.sugars100g >= NUTRIENT_CUTOFFS.sugarsHigh) {
     reasons.push(`High in sugars at ${round2(n.sugars100g)}g per 100g.`);
