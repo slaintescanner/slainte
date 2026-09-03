@@ -196,6 +196,13 @@ export const CONDIMENT_DENSITY = {
 export const SNACK_PATTERN =
   /\bcrisps?\b|tortilla chips?|\bnachos?\b|doritos|pringles|\bchips\b|\bpopcorn\b|corn snack|potato snack|cheese puffs?|\bpuffs?\b|\bpretzels?\b|\bcheetos\b|\btaytos?\b|hula hoops|savou?ry snack/i;
 
+/** A savoury snack dense on any of these per 100 g is capped in the Poor band. */
+export const SNACK_DENSITY = {
+  fat100g: 17,
+  salt100g: 1,
+} as const;
+
+
 /**
  * Donuts, cakes, pastries, biscuits, sweets and chocolate bars. These are
  * confectionery by intent, so they get no clean-label headroom and a dense one
