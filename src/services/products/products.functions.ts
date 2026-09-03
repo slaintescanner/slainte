@@ -134,6 +134,22 @@ export const getProductByBarcode = createServerFn({ method: "POST" })
 
     if (cached.data) {
       const row = cached.data as ProductRow;
+
+      // Cached rows go stale: source databases get corrected and Sláinte's own
+      // lookup keeps improving, so re-read once past the TTL, or on request.
+      const cachedAt = new Date(row.updated_at).getTime();
+      const isStale = Number.isFinite(cachedAt) && Date.now() - cachedAt > PRODUCT_CACHE_TTL_MS;
+      const userWritten = row.source === "community" || row.source === "label_photo";
+      if ((data.forceRefresh || isStale) && !userWritten) {
+        try {
+          const fresh = await resolveProduct(barcode);
+          if (fresh) return await storeResolved(barcode, fresh);
+        } catch (error) {
+          // A failed refresh must never break a scan: fall through to the cache.
+          console.error("[nura] product cache refresh failed", error);
+        }
+      }
+
       // Older cache rows were written before we widened the photo lookup, so
       // backfill the real product photo once instead of leaving a blank tile.
       if (!row.image_url && row.source !== "community") {
