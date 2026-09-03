@@ -158,9 +158,15 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     category,
   );
 
-  const flagged = assessAdditives(product.additives);
+  // Source additive tags are often thin, so the ingredients text is read as a
+  // fallback for anything the source did not tag.
+  const additiveTags = [
+    ...product.additives,
+    ...additivesFromIngredients(product.ingredientsText),
+  ];
+  const flagged = assessAdditives(additiveTags);
   const ingredients = ingredientScore(flagged);
-  const sweeteners = sweetenerCodes(product.additives);
+  const sweeteners = sweetenerCodes(additiveTags);
   const penalty = sweetenerPenalty(sweeteners.length);
   const quality = qualitySignals(product);
 
@@ -170,8 +176,14 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     quality * SCORE_WEIGHTS.quality;
 
   // A clean additive list lifts a product, but only so far above what its own
-  // nutrition supports, and a sweetened product never reaches Excellent.
-  const ceilings = [100, nutrition.normalizedScore + SCORE_CAPS.nutritionHeadroom];
+  // nutrition supports, and a sweetened product never reaches Excellent. When a
+  // single nutrient is extreme, or the product is a seasoning eaten in grams,
+  // that headroom is suspended entirely.
+  const noHeadroom = hasExtremeNutrient(product) || isSeasoning(product);
+  const ceilings = [
+    100,
+    nutrition.normalizedScore + (noHeadroom ? 0 : SCORE_CAPS.nutritionHeadroom),
+  ];
   if (sweeteners.length > 0) ceilings.push(SCORE_CAPS.sweetenedMax);
   const score = Math.max(0, Math.min(...ceilings, Math.round(weighted - penalty)));
 
