@@ -10,11 +10,8 @@ import { buildNutrientPanel } from "@/services/score/nutrientPanel";
 import { NutrientPanel } from "@/components/nura/nutrient-panel";
 import { calculateFoodScore } from "@/services/score/foodScore";
 import { ScoreCard } from "@/components/nura/score-card";
-import { IngredientBreakdown } from "@/components/nura/ingredient-breakdown";
-import { AdditiveBreakdown } from "@/components/nura/additive-breakdown";
 import { ProductImage } from "@/components/nura/product-image";
-import { assessIngredientList } from "@/services/score/ingredientList";
-import { AllergenPanel, DataQualityPanel } from "@/components/nura/product-data-panel";
+
 import { LabelCapture } from "@/components/nura/label-capture";
 import { identifyIrish } from "@/services/products/irish/irishCatalogue";
 
@@ -150,28 +147,10 @@ function ProductPage() {
           </section>
         )}
 
-        {data.dataLayer && <AllergenPanel allergens={data.dataLayer.allergens} />}
-
         {(!score || (data.dataLayer?.missing.length ?? 0) > 0) && (
           <LabelCapture barcode={product.barcode} missing={data.dataLayer?.missing ?? []} />
         )}
 
-        <IngredientBreakdown entries={assessIngredientList(product)} />
-
-        {score && <AdditiveBreakdown additives={score.additives} />}
-
-
-        {data.dataLayer && <DataQualityPanel layer={data.dataLayer} barcode={product.barcode} />}
-
-
-        {product.ingredientsText && (
-          <section className="space-y-3">
-            <h2 className="text-lg font-bold sm:text-xl">Full label list</h2>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              {product.ingredientsText}
-            </p>
-          </section>
-        )}
 
         <p className="text-center text-sm text-muted-foreground">
           Product information from {product.source === "open_food_facts" ? "Open Food Facts" : product.source}.
