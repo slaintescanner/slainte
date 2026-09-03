@@ -125,7 +125,7 @@ function Row({ row }: { row: NutrientPanelRow }) {
         <RowBody row={row} />
       </AccordionTrigger>
       <AccordionContent>
-        <ScaleBar scale={row.scale} icon={row.icon} />
+        <ScaleBar scale={row.scale} />
       </AccordionContent>
     </AccordionItem>
   );
