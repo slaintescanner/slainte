@@ -287,16 +287,15 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
 
   // A clean additive list lifts a product, but only so far above what its own
   // nutrition supports, and a sweetened product never reaches Excellent. When a
-  // single nutrient is extreme, the label is unknown, or the product is a
-  // seasoning, condiment, savoury snack or sweet bakery item, that headroom is
-  // suspended entirely.
+  // single nutrient is extreme, or the product is a seasoning, condiment,
+  // savoury snack or sweet bakery item, that headroom is suspended entirely.
   const noHeadroom =
     hasExtremeNutrient(product) ||
-    unknownLabel ||
     isSeasoning(product) ||
     isCondiment(product) ||
     isSavourySnack(product) ||
     isSweetBakery(product);
+
   const ceilings = [
     100,
     nutrition.normalizedScore + (noHeadroom ? 0 : SCORE_CAPS.nutritionHeadroom),
