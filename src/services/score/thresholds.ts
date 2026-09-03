@@ -127,7 +127,17 @@ export const SCORE_CAPS = {
   condimentMax: 49,
   /** A fried or extruded savoury snack is never presented as Good. */
   snackMax: 49,
+  /** A dense donut, cake, pastry or confection is presented as Bad. */
+  sweetBakeryMax: 24,
 } as const;
+
+/**
+ * Additive component used when a product has no ingredient list and no additive
+ * tags at all. An unknown label is neutral, not clean, so a thin record can no
+ * longer float up to a Good rating on missing data alone.
+ */
+export const UNKNOWN_INGREDIENTS_SCORE = 55;
+
 
 /**
  * Floors that stop an unprocessed, single-ingredient whole food from being
