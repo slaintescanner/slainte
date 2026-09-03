@@ -84,8 +84,27 @@ function RowBody({ row }: { row: NutrientPanelRow }) {
   );
 }
 
-function Row({ row }: { row: NutrientPanelRow }) {
-  if (!row.scale) {
+function AdditiveList({ additives }: { additives: IngredientAssessment[] }) {
+  const sorted = [...additives].sort(
+    (a, b) => ADDITIVE_ORDER.indexOf(a.concern) - ADDITIVE_ORDER.indexOf(b.concern),
+  );
+  return (
+    <ul className="space-y-3 pb-4 pl-9 pr-1 pt-1">
+      {sorted.map((item) => (
+        <li
+          key={item.normalizedName}
+          className={`rounded-xl border bg-background p-4 ${additiveTone(item.concern).ring}`}
+        >
+          <AdditiveDetail item={item} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Row({ row, additives }: { row: NutrientPanelRow; additives: IngredientAssessment[] }) {
+  const showAdditives = row.expandable === "additives" && additives.length > 0;
+  if (!row.scale && !showAdditives) {
     return (
       <div className="flex border-b border-border py-4 last:border-0">
         <RowBody row={row} />
@@ -99,13 +118,25 @@ function Row({ row }: { row: NutrientPanelRow }) {
         <RowBody row={row} />
       </AccordionTrigger>
       <AccordionContent>
-        <ScaleBar scale={row.scale} />
+        {showAdditives ? (
+          <AdditiveList additives={additives} />
+        ) : row.scale ? (
+          <ScaleBar scale={row.scale} />
+        ) : null}
       </AccordionContent>
     </AccordionItem>
   );
 }
 
-function Group({ title, rows }: { title: string; rows: NutrientPanelRow[] }) {
+function Group({
+  title,
+  rows,
+  additives,
+}: {
+  title: string;
+  rows: NutrientPanelRow[];
+  additives: IngredientAssessment[];
+}) {
   if (rows.length === 0) return null;
   return (
     <section className="rounded-2xl border border-border bg-card px-5 py-4">
@@ -115,7 +146,7 @@ function Group({ title, rows }: { title: string; rows: NutrientPanelRow[] }) {
       </header>
       <Accordion type="multiple" className="pt-1">
         {rows.map((row) => (
-          <Row key={row.key} row={row} />
+          <Row key={row.key} row={row} additives={additives} />
         ))}
       </Accordion>
     </section>
@@ -125,15 +156,18 @@ function Group({ title, rows }: { title: string; rows: NutrientPanelRow[] }) {
 export function NutrientPanel({
   negatives,
   positives,
+  additives = [],
 }: {
   negatives: NutrientPanelRow[];
   positives: NutrientPanelRow[];
+  additives?: IngredientAssessment[];
 }) {
   if (negatives.length === 0 && positives.length === 0) return null;
   return (
     <div className="space-y-3">
-      <Group title="Negatives" rows={negatives} />
-      <Group title="Positives" rows={positives} />
+      <Group title="Negatives" rows={negatives} additives={additives} />
+      <Group title="Positives" rows={positives} additives={additives} />
     </div>
   );
 }
+
