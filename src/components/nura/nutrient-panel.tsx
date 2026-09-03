@@ -5,7 +5,12 @@ import type {
   NutrientPanelRow,
   NutrientScaleRow,
 } from "@/services/score/nutrientPanel";
-import type { Concern } from "@/services/score/types";
+import type { Concern, IngredientAssessment } from "@/services/score/types";
+import {
+  ADDITIVE_ORDER,
+  AdditiveDetail,
+  additiveTone,
+} from "@/components/nura/additive-detail";
 import {
   Accordion,
   AccordionContent,
