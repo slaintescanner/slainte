@@ -19,7 +19,7 @@ export function FinalCta() {
           size="lg"
           className="mt-8 h-14 rounded-full px-9 text-base font-bold shadow-soft"
         >
-          <Link to="/auth">Create your free account</Link>
+          <Link to="/scan">Scan your first product</Link>
         </Button>
       </Reveal>
     </section>
