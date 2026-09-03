@@ -87,9 +87,16 @@ export function buildNutrientPanel(
   const negatives: NutrientPanelRow[] = [];
   const positives: NutrientPanelRow[] = [];
 
+  // A row is grouped by the colour it already has: green rows are positives,
+  // anything with a level of concern is a negative.
+  const place = (row: NutrientPanelRow) => {
+    if (row.concern === "none") positives.push(row);
+    else negatives.push(row);
+  };
+
   if (typeof n.energyKcal100g === "number") {
     const points = c.energy ?? 0;
-    negatives.push({
+    place({
       key: "energy",
       label: "Energy",
       icon: "energy",
@@ -113,7 +120,7 @@ export function buildNutrientPanel(
         : n.sugars100g <= NUTRIENT_CUTOFFS.sugarsLow
           ? "Low in sugars"
           : "A moderate amount of sugars";
-    negatives.push({
+    place({
       key: "sugars",
       label: "Sugars",
       icon: "sugars",
@@ -126,7 +133,7 @@ export function buildNutrientPanel(
 
   if (typeof n.saturatedFat100g === "number") {
     const points = c.saturatedFat ?? 0;
-    negatives.push({
+    place({
       key: "saturatedFat",
       label: "Saturated fat",
       icon: "saturatedFat",
@@ -144,17 +151,19 @@ export function buildNutrientPanel(
 
   if (typeof n.salt100g === "number") {
     const points = c.salt ?? 0;
+    const concern =
+      n.salt100g >= NUTRIENT_CUTOFFS.saltHigh ? "high" : negativeConcern(points);
     const verdict =
       n.salt100g >= NUTRIENT_CUTOFFS.saltHigh
         ? "Salt is on the high side"
         : level(points, "Salt is on the high side", "A moderate amount of salt", "Low in salt");
-    negatives.push({
+    place({
       key: "salt",
       label: "Salt",
       icon: "salt",
       value: `${round2(n.salt100g)} g`,
       verdict,
-      concern: negativeConcern(points),
+      concern,
       scale: scaleFor("salt", n.salt100g),
     });
   }
@@ -165,7 +174,7 @@ export function buildNutrientPanel(
   const total = result.additives.length;
   if (total > 0) {
     const concern: Concern = high > 0 ? "high" : moderate > 0 ? "moderate" : "low";
-    negatives.push({
+    place({
       key: "additives",
       label: "Additives",
       icon: "additives",
@@ -179,9 +188,8 @@ export function buildNutrientPanel(
       concern,
       expandable: "additives",
     });
-
   } else {
-    positives.push({
+    place({
       key: "additives",
       label: "Additives",
       icon: "additives",
@@ -193,8 +201,7 @@ export function buildNutrientPanel(
 
   if (typeof n.fibre100g === "number") {
     const points = c.fibre ?? 0;
-    const concern = positiveConcern(points);
-    const row: NutrientPanelRow = {
+    place({
       key: "fibre",
       label: "Fibre",
       icon: "fibre",
@@ -205,26 +212,23 @@ export function buildNutrientPanel(
           : points >= 1
             ? "Some fibre"
             : "Little fibre",
-      concern,
+      concern: positiveConcern(points),
       scale: scaleFor("fibre", n.fibre100g),
-    };
-    if (points >= 1) positives.push(row);
-    else negatives.push({ ...row, concern: "low" });
+    });
   }
 
   if (typeof n.protein100g === "number") {
     const points = c.protein ?? 0;
-    const row: NutrientPanelRow = {
+    place({
       key: "protein",
       label: "Protein",
       icon: "protein",
       value: `${round2(n.protein100g)} g`,
-      verdict: points >= 3 ? "Good source of protein" : points >= 1 ? "Some protein" : "Little protein",
+      verdict:
+        points >= 3 ? "Good source of protein" : points >= 1 ? "Some protein" : "Little protein",
       concern: positiveConcern(points),
       scale: scaleFor("protein", n.protein100g),
-    };
-    if (points >= 1) positives.push(row);
-    else negatives.push({ ...row, concern: "low" });
+    });
   }
 
   negatives.sort((a, b) => NEGATIVE_ORDER.indexOf(a.concern) - NEGATIVE_ORDER.indexOf(b.concern));
