@@ -1,0 +1,85 @@
+import type { ScoreBand } from "./types";
+
+/**
+ * Single source of truth for Sláinte Score bands, their colours and their
+ * plain-language verdicts. Four tiers, one set of cutoffs, used by the scoring
+ * engine, the score card and every public page that describes the scale.
+ */
+export interface BandDefinition {
+  band: ScoreBand;
+  /** Lowest score that still belongs to this band. */
+  min: number;
+  /** Highest score that still belongs to this band. */
+  max: number;
+  /** Human range label, e.g. "75 to 100". */
+  range: string;
+  /** Semantic colour tokens. */
+  text: string;
+  fill: string;
+  /** Plain-language verdict line, no numbers. */
+  verdict: string;
+  /** Longer description for the public score pages. */
+  description: string;
+}
+
+/** Ordered from best to worst. */
+export const SCORE_BANDS: BandDefinition[] = [
+  {
+    band: "Excellent",
+    min: 75,
+    max: 100,
+    range: "75 to 100",
+    text: "text-risk-free",
+    fill: "bg-risk-free",
+    verdict: "Good for you.",
+    description: "A strong overall profile according to the Sláinte methodology.",
+  },
+  {
+    band: "Good",
+    min: 50,
+    max: 74,
+    range: "50 to 74",
+    text: "text-risk-low",
+    fill: "bg-risk-low",
+    verdict: "Mostly good for you.",
+    description: "A generally favourable profile, with some characteristics worth understanding.",
+  },
+  {
+    band: "Poor",
+    min: 25,
+    max: 49,
+    range: "25 to 49",
+    text: "text-risk-moderate",
+    fill: "bg-risk-moderate",
+    verdict: "Best kept occasional.",
+    description: "A weak profile. Several characteristics pull the score down.",
+  },
+  {
+    band: "Bad",
+    min: 0,
+    max: 24,
+    range: "0 to 24",
+    text: "text-risk-high",
+    fill: "bg-risk-high",
+    verdict: "Avoid.",
+    description: "A poor profile according to the Sláinte methodology.",
+  },
+];
+
+export function bandFor(score: number): BandDefinition {
+  return SCORE_BANDS.find((entry) => score >= entry.min) ?? SCORE_BANDS[SCORE_BANDS.length - 1]!;
+}
+
+/** Verdict shown when a high concern ingredient overrides the band. */
+export const CRITICAL_VERDICT = "Avoid, contains a high concern ingredient.";
+
+/** Named nutrient cutoffs used to build the plain-language reason lines. */
+export const NUTRIENT_CUTOFFS = {
+  nutritionStrong: 75,
+  nutritionMiddling: 55,
+  sugarsHigh: 15,
+  sugarsLow: 5,
+  saltHigh: 1.2,
+  fibreGood: 6,
+  noAdditiveConcern: 95,
+} as const;

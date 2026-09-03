@@ -1,14 +1,11 @@
 import type { Product } from "@/services/products/types";
 import { assessAdditives, containsSweetener, ingredientScore } from "./additives";
 import { nutriScore2023, resolveFoodCategory } from "./nutriScore2023";
+import { NUTRIENT_CUTOFFS, bandFor } from "./thresholds";
 import type { Confidence, ConfidenceCheck, SláinteScoreResult, ScoreBand } from "./types";
 
 export function scoreBand(score: number): ScoreBand {
-  if (score >= 90) return "Excellent";
-  if (score >= 75) return "Very good";
-  if (score >= 60) return "Good";
-  if (score >= 40) return "Consider";
-  return "Poor";
+  return bandFor(score).band;
 }
 
 function qualitySignals(product: Product, sweetened: boolean): number {
@@ -67,21 +64,25 @@ function buildReasons(
   const reasons: string[] = [];
   const n = product.nutriments;
 
-  if (nutritionScore >= 75) reasons.push("Strong nutritional profile for its category.");
-  else if (nutritionScore >= 55) reasons.push("Middling nutritional profile for its category.");
-  else reasons.push("Weak nutritional profile for its category.");
+  if (nutritionScore >= NUTRIENT_CUTOFFS.nutritionStrong) {
+    reasons.push("Strong nutritional profile for its category.");
+  } else if (nutritionScore >= NUTRIENT_CUTOFFS.nutritionMiddling) {
+    reasons.push("Middling nutritional profile for its category.");
+  } else {
+    reasons.push("Weak nutritional profile for its category.");
+  }
 
-  if (n.sugars100g !== undefined && n.sugars100g >= 15) {
+  if (n.sugars100g !== undefined && n.sugars100g >= NUTRIENT_CUTOFFS.sugarsHigh) {
     reasons.push(`High in sugars at ${round2(n.sugars100g)}g per 100g.`);
-  } else if (n.sugars100g !== undefined && n.sugars100g <= 5) {
+  } else if (n.sugars100g !== undefined && n.sugars100g <= NUTRIENT_CUTOFFS.sugarsLow) {
     reasons.push(`Low in sugars at ${round2(n.sugars100g)}g per 100g.`);
   }
 
-  if (n.salt100g !== undefined && n.salt100g >= 1.2) {
+  if (n.salt100g !== undefined && n.salt100g >= NUTRIENT_CUTOFFS.saltHigh) {
     reasons.push(`Salt is on the high side at ${round2(n.salt100g)}g per 100g.`);
   }
 
-  if (n.fibre100g !== undefined && n.fibre100g >= 6) {
+  if (n.fibre100g !== undefined && n.fibre100g >= NUTRIENT_CUTOFFS.fibreGood) {
     reasons.push(`Good source of fibre at ${round2(n.fibre100g)}g per 100g.`);
   }
 
@@ -91,7 +92,7 @@ function buildReasons(
     reasons.push(`Contains ${high.length} additive Sláinte classifies as high concern.`);
   } else if (moderate.length) {
     reasons.push(`Contains ${moderate.length} additive with a moderate level of concern.`);
-  } else if (ingredients >= 95) {
+  } else if (ingredients >= NUTRIENT_CUTOFFS.noAdditiveConcern) {
     reasons.push("No additives of concern found in the listed ingredients.");
   }
 

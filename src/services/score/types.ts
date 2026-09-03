@@ -1,6 +1,6 @@
 export type FoodCategory = "general" | "beverage" | "cheese" | "fat_oil";
 
-export type ScoreBand = "Excellent" | "Very good" | "Good" | "Consider" | "Poor";
+export type ScoreBand = "Excellent" | "Good" | "Poor" | "Bad";
 
 export type Confidence = "High" | "Moderate" | "Low";
 

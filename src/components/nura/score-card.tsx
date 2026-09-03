@@ -1,41 +1,23 @@
 import { AlertTriangle, Minus } from "lucide-react";
+import { CRITICAL_VERDICT, bandFor } from "@/services/score/thresholds";
 import type { SláinteScoreResult } from "@/services/score/types";
 
-function scoreTone(score: number): { text: string; fill: string } {
-  if (score >= 75) return { text: "text-risk-free", fill: "bg-risk-free" };
-  if (score >= 50) return { text: "text-risk-low", fill: "bg-risk-low" };
-  if (score >= 25) return { text: "text-risk-moderate", fill: "bg-risk-moderate" };
-  return { text: "text-risk-high", fill: "bg-risk-high" };
-}
-
-function verdict(result: SláinteScoreResult): string {
-  if (result.criticalFlag) return "Avoid - contains a high concern ingredient.";
-  switch (result.band) {
-    case "Excellent":
-    case "Very good":
-      return "Good for you.";
-    case "Good":
-      return "Mostly good for you.";
-    case "Consider":
-      return "Okay in moderation.";
-    default:
-      return "Avoid - several risky additives.";
-  }
-}
-
 export function ScoreCard({ result }: { result: SláinteScoreResult }) {
+  const tier = bandFor(result.score);
+  const verdict = result.criticalFlag ? CRITICAL_VERDICT : tier.verdict;
+
   return (
     <section className="space-y-6 rounded-2xl border border-border bg-card p-8">
       <div className="text-center">
         <h2 className="text-xs font-bold uppercase tracking-[0.22em] text-muted-foreground">
           Sláinte Score
         </h2>
-        <p className={`pt-2 text-[4.5rem] font-bold leading-none ${scoreTone(result.score).text}`}>
+        <p className={`pt-2 text-[4.5rem] font-bold leading-none ${tier.text}`}>
           {result.score}
           <span className="text-2xl text-muted-foreground"> / 100</span>
         </p>
-        <p className="pt-2 text-base font-bold">{result.band}</p>
-        <p className="pt-2 text-sm font-bold text-foreground">{verdict(result)}</p>
+        <p className="pt-2 text-base font-bold">{tier.band}</p>
+        <p className="pt-2 text-sm font-bold text-foreground">{verdict}</p>
       </div>
 
       {result.criticalFlag && (
