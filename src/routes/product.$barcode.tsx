@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { getProductByBarcode, submitProduct } from "@/services/products/products.functions";
 import type { Product } from "@/services/products/types";
+import { shortProductName } from "@/services/products/displayName";
 import { buildNutrientPanel } from "@/services/score/nutrientPanel";
 import { NutrientPanel } from "@/components/nura/nutrient-panel";
 import { calculateFoodScore } from "@/services/score/foodScore";
@@ -110,7 +111,7 @@ function ProductPage() {
             className="mx-auto h-40 w-40 rounded-2xl border border-border p-3"
           />
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            {[product.brand, product.name, product.category].filter(Boolean).join(" ")}
+            {shortProductName(product)}
           </h1>
         </header>
 
