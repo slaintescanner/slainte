@@ -154,12 +154,43 @@ function ProductPage() {
   );
 }
 
+function RefreshProduct({ barcode }: { barcode: string }) {
+  const queryClient = useQueryClient();
+  const mutation = useMutation({
+    mutationFn: () => getProductByBarcode({ data: { barcode, forceRefresh: true } }),
+    onSuccess: (fresh) => {
+      queryClient.setQueryData(["product", barcode], fresh);
+    },
+  });
+
+  return (
+    <div className="flex flex-col items-center gap-2">
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        disabled={mutation.isPending}
+        onClick={() => mutation.mutate()}
+      >
+        {mutation.isPending ? "Refreshing…" : "Refresh product data"}
+      </Button>
+      {mutation.isSuccess ? (
+        <p className="text-xs text-muted-foreground">Re-read from the source databases.</p>
+      ) : null}
+      {mutation.isError ? (
+        <p className="text-xs text-muted-foreground">That refresh didn't work. Please try again.</p>
+      ) : null}
+    </div>
+  );
+}
+
 function hasNutrition(product: Product): boolean {
   const n = product.nutriments;
   return [n.energyKcal100g, n.sugars100g, n.saturatedFat100g, n.salt100g].some(
     (value) => typeof value === "number",
   );
 }
+
 
 function AddProduct({ barcode }: { barcode: string }) {
   const queryClient = useQueryClient();
