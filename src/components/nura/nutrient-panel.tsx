@@ -123,6 +123,9 @@ function Row({ row, additives }: { row: NutrientPanelRow; additives: IngredientA
         <RowBody row={row} />
       </AccordionTrigger>
       <AccordionContent>
+        {row.daily ? (
+          <p className="pb-1 pl-9 pr-3 text-sm text-muted-foreground">{row.daily}</p>
+        ) : null}
         {showAdditives ? (
           <AdditiveList additives={additives} />
         ) : row.scale ? (
