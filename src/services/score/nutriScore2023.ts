@@ -32,7 +32,16 @@ const SUGARS_GENERAL = [3.4, 6.8, 10, 14, 17, 20, 24, 27, 31, 34, 37, 41, 44, 48
 const SUGARS_BEVERAGE = [0, 1.5, 3, 4.5, 6, 7.5, 9, 10.5, 12, 13.5];
 const SAT_FAT = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const SAT_FAT_RATIO_OIL = [10, 16, 22, 28, 34, 40, 46, 52, 58, 64];
-const SALT = [0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8, 2, 2.2, 2.4, 2.6, 2.8, 3, 3.2, 3.4, 3.6, 3.8, 4];
+/**
+ * Official Nutri-Score salt points stop at 4 g per 100 g, which makes table
+ * salt look the same as a salty sauce. Sláinte continues the scale beyond that
+ * point so extreme salt keeps accumulating negative points, bounded at 34.
+ */
+const SALT = [
+  0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8, 2, 2.2, 2.4, 2.6, 2.8, 3, 3.2, 3.4, 3.6, 3.8, 4,
+  // Sláinte continuation.
+  5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20, 25, 30, 40,
+];
 const FIBRE = [3.0, 4.1, 5.2, 6.3, 7.4];
 const PROTEIN_GENERAL = [2.4, 4.8, 7.2, 9.6, 12, 14, 17];
 const PROTEIN_BEVERAGE = [1.2, 1.5, 1.8, 2.1, 2.4, 2.7, 3.0];
