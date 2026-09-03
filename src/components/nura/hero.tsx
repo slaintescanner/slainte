@@ -24,7 +24,7 @@ export function Hero() {
               size="lg"
               className="h-14 rounded-full px-8 text-base font-bold shadow-soft"
             >
-              <Link to="/scan">Scan your first product</Link>
+              <Link to="/dashboard">Scan your first product</Link>
             </Button>
           </div>
         </Reveal>
