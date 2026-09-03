@@ -126,6 +126,26 @@ export const SCORE_CAPS = {
 } as const;
 
 /**
+ * Levels at which a single nutrient is extreme enough to dominate the whole
+ * product. When any of these is met the nutrition headroom is suspended, so a
+ * short clean ingredient list can no longer lift the score above what the
+ * nutrition itself supports.
+ */
+export const EXTREME_NUTRIENTS = {
+  salt100g: 5,
+  sugars100g: 50,
+  saturatedFat100g: 40,
+} as const;
+
+/**
+ * Seasonings, table salts and stock cubes are eaten in grams, not in 100 g
+ * portions. Until a portion model exists they are treated as always subject to
+ * the extreme-nutrient rule above.
+ */
+export const SEASONING_PATTERN =
+  /\bsalts?\b|seasoning|table salt|sea salt|stock cube|bouillon|gravy granul|spice mix|meat rub/i;
+
+/**
  * Presentation-only scales for the nutrient panel bars. Each scale is four
  * segments defined by five breakpoints, ordered from the first to the last
  * boundary. `direction` says which end is good: "lowerBetter" paints

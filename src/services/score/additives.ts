@@ -127,6 +127,48 @@ function codeOf(tag: string): string | null {
   return record ? record.code : raw.replace(/[A-Z]$/, "");
 }
 
+/**
+ * Names that appear on labels without an E number and that the source databases
+ * often fail to tag. Maps the printed name onto its canonical E number.
+ */
+const NAME_ALIASES: Array<[RegExp, string]> = [
+  [/sodium\s+hexacyanoferrate|sodium\s+ferrocyanide/i, "E535"],
+  [/potassium\s+hexacyanoferrate|potassium\s+ferrocyanide/i, "E536"],
+  [/calcium\s+hexacyanoferrate|calcium\s+ferrocyanide/i, "E538"],
+  [/magnesium\s+carbonate/i, "E504"],
+  [/silicon\s+dioxide|anti[- ]?caking\s+agent\s*\(?\s*silica/i, "E551"],
+];
+
+/**
+ * Reads additives straight from the ingredients text, used as a fallback when a
+ * source's own additive tags are thin. Returns canonical E numbers only.
+ */
+export function additivesFromIngredients(text?: string): string[] {
+  if (!text) return [];
+  const found = new Set<string>();
+
+  for (const match of text.toUpperCase().matchAll(/E\s?-?(\d{3}[A-Z]?)/g)) {
+    const code = codeOf(`E${match[1]}`);
+    if (code) found.add(code);
+  }
+
+  for (const part of text.split(/[,;()]/)) {
+    const name = part.trim();
+    if (!name) continue;
+    const byName = additiveByName(name);
+    if (byName) {
+      found.add(byName.code);
+      continue;
+    }
+    for (const [pattern, code] of NAME_ALIASES) {
+      if (pattern.test(name)) found.add(code);
+    }
+  }
+
+  return [...found];
+}
+
+
 export function assessAdditives(additiveTags: string[]): IngredientAssessment[] {
   const seen = new Set<string>();
   const out: IngredientAssessment[] = [];
