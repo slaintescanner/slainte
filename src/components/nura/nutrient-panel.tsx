@@ -64,10 +64,10 @@ function ScaleBar({ scale }: { scale: NutrientScaleRow }) {
   const colours = scale.direction === "lowerBetter" ? GOOD_TO_BAD : [...GOOD_TO_BAD].reverse();
   const percent = markerPercent(scale);
   return (
-    <div className="pb-4 pl-9 pr-1 pt-1">
-      <div className="relative">
+    <div className="pb-4 pl-9 pr-1 pt-2">
+      <div className="relative pl-1 pr-3 pt-6 pb-1">
         <span
-          className="absolute -top-6 h-5 w-5 -translate-x-1/2 text-foreground"
+          className="absolute top-0 h-5 w-5 -translate-x-1/2 text-foreground"
           style={{ left: `${percent}%` }}
           aria-hidden
         >
@@ -81,7 +81,7 @@ function ScaleBar({ scale }: { scale: NutrientScaleRow }) {
           ))}
         </div>
       </div>
-      <div className="mt-1 flex justify-between text-[11px] tabular-nums text-muted-foreground">
+      <div className="mt-1 flex justify-between pl-1 pr-3 text-[11px] tabular-nums text-muted-foreground">
         {scale.breakpoints.map((point, index) => (
           <span key={index}>
             {tick(point)}
