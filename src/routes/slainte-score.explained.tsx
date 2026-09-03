@@ -45,7 +45,7 @@ function ScoreExplainedPage() {
               you want to look deeper.
             </p>
             <p>
-              90 to 100 is excellent, 75 to 89 is good, 50 to 74 is okay and 0 to 49 is poor according
+              75 to 100 is excellent, 50 to 74 is good, 25 to 49 is poor and 0 to 24 is bad according
               to the Sláinte methodology. The explanation beside the number tells you why.
             </p>
           </>
@@ -56,28 +56,11 @@ function ScoreExplainedPage() {
         <div className="pt-6">
           <CardGrid
             columns={2}
-            cards={[
-              {
-                label: "90 to 100",
-                title: "Excellent",
-                body: "A strong overall profile according to the Sláinte methodology.",
-              },
-              {
-                label: "75 to 89",
-                title: "Good",
-                body: "Generally a favourable profile, with some characteristics worth considering.",
-              },
-              {
-                label: "50 to 74",
-                title: "Okay",
-                body: "A mixed profile. Some characteristics support the score while others reduce it.",
-              },
-              {
-                label: "0 to 49",
-                title: "Poor",
-                body: "A weaker overall profile according to the Sláinte methodology.",
-              },
-            ]}
+            cards={SCORE_BANDS.map((entry) => ({
+              label: entry.range,
+              title: entry.band,
+              body: entry.description,
+            }))}
           />
         </div>
       </Block>
