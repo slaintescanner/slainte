@@ -12,7 +12,13 @@ const barcodeSchema = z.object({
     .trim()
     .transform((value) => value.replace(/\D/g, ""))
     .refine((value) => value.length >= 6 && value.length <= 14, "Barcode must be 6 to 14 digits"),
+  /** Set when the person on the product page asks for a fresh source read. */
+  forceRefresh: z.boolean().optional(),
 });
+
+/** Cached product rows older than this are re-read from the sources on lookup. */
+const PRODUCT_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
 
 type ProductRow = {
   barcode: string;
