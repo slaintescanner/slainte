@@ -18,8 +18,12 @@ import {
   SEASONING_PATTERN,
   SNACK_DENSITY,
   SNACK_PATTERN,
+  SWEET_BAKERY_DENSITY,
+  SWEET_BAKERY_PATTERN,
+  UNKNOWN_INGREDIENTS_SCORE,
   bandFor,
 } from "./thresholds";
+
 
 
 import type { Confidence, ConfidenceCheck, SláinteScoreResult, ScoreBand } from "./types";
@@ -80,17 +84,48 @@ function isDenseSnack(product: Product): boolean {
   );
 }
 
+/** True for donuts, cakes, pastries, biscuits, sweets and chocolate bars. */
+function isSweetBakery(product: Product): boolean {
+  return SWEET_BAKERY_PATTERN.test(classificationText(product));
+}
+
+/**
+ * True when a sweet bakery item is dense enough per 100 g to be capped at Bad.
+ * With no sugar or saturated fat figures at all the item is assumed dense: a
+ * donut with missing nutrition is still a donut.
+ */
+function isDenseSweetBakery(product: Product): boolean {
+  if (!isSweetBakery(product)) return false;
+  const n = product.nutriments;
+  if (n.sugars100g === undefined && n.saturatedFat100g === undefined) return true;
+  return (
+    (n.sugars100g !== undefined && n.sugars100g >= SWEET_BAKERY_DENSITY.sugars100g) ||
+    (n.saturatedFat100g !== undefined &&
+      n.saturatedFat100g >= SWEET_BAKERY_DENSITY.saturatedFat100g)
+  );
+}
+
+
 /**
  * True for an unprocessed, additive-free food with a single ingredient, such as
  * honey, nuts, plain yoghurt or olive oil. These are never ranked below an
  * ultra-processed snack.
  */
 function isWholeFood(product: Product, additiveTags: string[]): boolean {
-  if (product.novaGroup !== undefined && product.novaGroup > 1) return false;
+  if (product.novaGroup !== undefined && product.novaGroup > 2) return false;
   if (additiveTags.length > 0) return false;
-  if (isCondiment(product) || isSeasoning(product) || isSavourySnack(product)) return false;
+  if (
+    isCondiment(product) ||
+    isSeasoning(product) ||
+    isSavourySnack(product) ||
+    isSweetBakery(product)
+  ) {
+    return false;
+  }
+
   const text = product.ingredientsText;
-  if (!text) return product.novaGroup === 1;
+  if (!text) return product.novaGroup === 1 || product.novaGroup === 2;
+
   const parts = text
     .split(/,|;|\(|\)/)
     .map((part) => part.trim())
@@ -163,6 +198,11 @@ function buildReasons(
     reasons.push("Scored per 100 g; sauces and dressings are dense for their weight.");
   }
 
+  if (isSweetBakery(product)) {
+    reasons.push("Sweet bakery items are dense in sugar and fat for their weight.");
+  }
+
+
   if (nutritionScore >= NUTRIENT_CUTOFFS.nutritionStrong) {
     reasons.push("Strong nutritional profile for its category.");
   } else if (nutritionScore >= NUTRIENT_CUTOFFS.nutritionMiddling) {
@@ -233,7 +273,10 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     ...additivesFromIngredients(product.ingredientsText),
   ];
   const flagged = assessAdditives(additiveTags);
-  const ingredients = ingredientScore(flagged);
+  // An unknown label is neutral, not clean: with no ingredient list and no
+  // additive tags there is nothing to award full marks to.
+  const unknownLabel = !product.ingredientsText && additiveTags.length === 0;
+  const ingredients = unknownLabel ? UNKNOWN_INGREDIENTS_SCORE : ingredientScore(flagged);
   const sweeteners = sweetenerCodes(additiveTags);
   const penalty = sweetenerPenalty(sweeteners.length);
   const quality = qualitySignals(product);
@@ -245,13 +288,15 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
 
   // A clean additive list lifts a product, but only so far above what its own
   // nutrition supports, and a sweetened product never reaches Excellent. When a
-  // single nutrient is extreme, or the product is a seasoning, condiment or
-  // savoury snack, that headroom is suspended entirely.
+  // single nutrient is extreme, or the product is a seasoning, condiment,
+  // savoury snack or sweet bakery item, that headroom is suspended entirely.
   const noHeadroom =
     hasExtremeNutrient(product) ||
     isSeasoning(product) ||
     isCondiment(product) ||
-    isSavourySnack(product);
+    isSavourySnack(product) ||
+    isSweetBakery(product);
+
   const ceilings = [
     100,
     nutrition.normalizedScore + (noHeadroom ? 0 : SCORE_CAPS.nutritionHeadroom),
@@ -259,6 +304,8 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
   if (sweeteners.length > 0) ceilings.push(SCORE_CAPS.sweetenedMax);
   if (isDenseCondiment(product)) ceilings.push(SCORE_CAPS.condimentMax);
   if (isDenseSnack(product)) ceilings.push(SCORE_CAPS.snackMax);
+  if (isDenseSweetBakery(product)) ceilings.push(SCORE_CAPS.sweetBakeryMax);
+
 
   const capped = Math.max(0, Math.min(...ceilings, Math.round(weighted - penalty)));
   // An unprocessed, single-ingredient food is never ranked below a processed
