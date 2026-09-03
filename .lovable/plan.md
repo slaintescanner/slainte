@@ -57,3 +57,14 @@ Admin role check via a `has_role`-style security definer helper kept out of the 
 ## Notes
 
 The catalogue starts small - only products already scanned or imported qualify - so early recommendations will often return the fallback. That is the intended behaviour, and coverage grows as products are ingested.
+
+---
+
+# Welcome email on sign-up
+
+A welcome email needs a sender domain you own — this project has none configured yet, and there is no shared Lovable sender for app emails. So this part runs in two steps:
+
+1. You complete the email domain setup (a short dialog plus DNS records at your registrar). Sign-up emails cannot send before this is verified.
+2. Then: create a branded Sláinte welcome template (dark, minimal, matching the app) and send it once from the server immediately after a successful sign-up, keyed to the new user's id so retries don't send twice. Google sign-ups get the same email on first account creation.
+
+Nothing about the existing auth flow changes — auto-confirm stays on, so the welcome email is the only email a new user receives.
