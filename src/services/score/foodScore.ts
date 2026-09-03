@@ -18,8 +18,12 @@ import {
   SEASONING_PATTERN,
   SNACK_DENSITY,
   SNACK_PATTERN,
+  SWEET_BAKERY_DENSITY,
+  SWEET_BAKERY_PATTERN,
+  UNKNOWN_INGREDIENTS_SCORE,
   bandFor,
 } from "./thresholds";
+
 
 
 import type { Confidence, ConfidenceCheck, SláinteScoreResult, ScoreBand } from "./types";
