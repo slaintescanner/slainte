@@ -59,6 +59,7 @@ function buildReasons(
   ingredients: number,
   quality: number,
   flagged: SláinteScoreResult["flaggedIngredients"],
+  sweeteners: number,
 ): string[] {
   const reasons: string[] = [];
   const n = product.nutriments;
