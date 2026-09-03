@@ -110,7 +110,7 @@ function ProductPage() {
             className="mx-auto h-40 w-40 rounded-2xl border border-border p-3"
           />
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            {[product.brand, product.name, product.category].filter(Boolean).join(" ")}
+            {shortProductName(product)}
           </h1>
         </header>
 
