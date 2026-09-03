@@ -1,7 +1,7 @@
 import type { Product } from "@/services/products/types";
 import { assessAdditives, ingredientScore, sweetenerCodes, sweetenerPenalty } from "./additives";
 import { nutriScore2023, resolveFoodCategory } from "./nutriScore2023";
-import { NUTRIENT_CUTOFFS, SCORE_WEIGHTS, bandFor } from "./thresholds";
+import { NUTRIENT_CUTOFFS, SCORE_CAPS, SCORE_WEIGHTS, bandFor } from "./thresholds";
 import type { Confidence, ConfidenceCheck, SláinteScoreResult, ScoreBand } from "./types";
 
 export function scoreBand(score: number): ScoreBand {
