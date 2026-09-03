@@ -65,9 +65,43 @@ function isDenseCondiment(product: Product): boolean {
 }
 
 
+/** True for crisps and other fried or extruded savoury snacks. */
+function isSavourySnack(product: Product): boolean {
+  return SNACK_PATTERN.test(classificationText(product));
+}
+
+/** True when a savoury snack is dense enough per 100 g to be capped at Poor. */
+function isDenseSnack(product: Product): boolean {
+  if (!isSavourySnack(product)) return false;
+  const n = product.nutriments;
+  return (
+    (n.fat100g !== undefined && n.fat100g >= SNACK_DENSITY.fat100g) ||
+    (n.salt100g !== undefined && n.salt100g >= SNACK_DENSITY.salt100g)
+  );
+}
+
+/**
+ * True for an unprocessed, additive-free food with a single ingredient, such as
+ * honey, nuts, plain yoghurt or olive oil. These are never ranked below an
+ * ultra-processed snack.
+ */
+function isWholeFood(product: Product, additiveTags: string[]): boolean {
+  if (product.novaGroup !== undefined && product.novaGroup > 1) return false;
+  if (additiveTags.length > 0) return false;
+  if (isCondiment(product) || isSeasoning(product) || isSavourySnack(product)) return false;
+  const text = product.ingredientsText;
+  if (!text) return product.novaGroup === 1;
+  const parts = text
+    .split(/,|;|\(|\)/)
+    .map((part) => part.trim())
+    .filter((part) => part.length > 1);
+  return parts.length <= 2;
+}
+
 export function scoreBand(score: number): ScoreBand {
   return bandFor(score).band;
 }
+
 
 function qualitySignals(product: Product): number {
   let score = 60;
