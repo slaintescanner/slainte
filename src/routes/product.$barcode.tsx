@@ -98,12 +98,6 @@ function ProductPage() {
 
   const product = data.product;
   const score = hasNutrition(product) ? calculateFoodScore(product) : null;
-  const irish = identifyIrish({
-    barcode: product.barcode,
-    name: product.name,
-    brand: product.brand,
-  });
-
 
   return (
     <Shell>
