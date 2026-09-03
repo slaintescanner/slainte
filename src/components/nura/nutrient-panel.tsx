@@ -82,6 +82,11 @@ function RowBody({ row }: { row: NutrientPanelRow }) {
         <span className="block truncate pt-1 text-sm font-normal text-muted-foreground">
           {row.verdict}
         </span>
+        {row.daily ? (
+          <span className="block pt-1 text-xs font-normal leading-4 text-muted-foreground">
+            {row.daily}
+          </span>
+        ) : null}
       </span>
       <span className="shrink-0 text-sm font-bold tabular-nums">{row.value}</span>
       <span className={`h-3 w-3 shrink-0 rounded-full ${dotClass(row.concern)}`} aria-hidden />

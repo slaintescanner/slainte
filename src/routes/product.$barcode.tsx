@@ -9,6 +9,8 @@ import type { Product } from "@/services/products/types";
 import { shortProductName } from "@/services/products/displayName";
 import { buildNutrientPanel } from "@/services/score/nutrientPanel";
 import { NutrientPanel } from "@/components/nura/nutrient-panel";
+import { DietContextChips } from "@/components/nura/diet-context";
+import { buildDietContext } from "@/services/score/dailyReference";
 import { calculateFoodScore } from "@/services/score/foodScore";
 import { ScoreCard } from "@/components/nura/score-card";
 import { ProductImage } from "@/components/nura/product-image";
@@ -118,6 +120,7 @@ function ProductPage() {
         {score ? (
           <div className="space-y-3">
             <ScoreCard result={score} />
+            <DietContextChips context={buildDietContext(product, score)} />
             <NutrientPanel {...buildNutrientPanel(product, score)} additives={score.additives} />
           </div>
         ) : (
