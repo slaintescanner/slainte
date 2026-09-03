@@ -8,7 +8,7 @@ export function scoreBand(score: number): ScoreBand {
   return bandFor(score).band;
 }
 
-function qualitySignals(product: Product, sweetened: boolean): number {
+function qualitySignals(product: Product): number {
   let score = 60;
   switch (product.novaGroup) {
     case 1:
@@ -38,8 +38,7 @@ function qualitySignals(product: Product, sweetened: boolean): number {
     else if (ingredientCount > 20) score -= 10;
   }
 
-  if (sweetened) score -= 8;
-
+  // Sweeteners are handled by the dedicated bounded penalty, not counted twice here.
   return Math.max(0, Math.min(100, Math.round(score)));
 }
 
