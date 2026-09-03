@@ -13,10 +13,14 @@ import {
   EXTREME_NUTRIENTS,
   NUTRIENT_CUTOFFS,
   SCORE_CAPS,
+  SCORE_FLOORS,
   SCORE_WEIGHTS,
   SEASONING_PATTERN,
+  SNACK_DENSITY,
+  SNACK_PATTERN,
   bandFor,
 } from "./thresholds";
+
 
 import type { Confidence, ConfidenceCheck, SláinteScoreResult, ScoreBand } from "./types";
 
@@ -61,9 +65,43 @@ function isDenseCondiment(product: Product): boolean {
 }
 
 
+/** True for crisps and other fried or extruded savoury snacks. */
+function isSavourySnack(product: Product): boolean {
+  return SNACK_PATTERN.test(classificationText(product));
+}
+
+/** True when a savoury snack is dense enough per 100 g to be capped at Poor. */
+function isDenseSnack(product: Product): boolean {
+  if (!isSavourySnack(product)) return false;
+  const n = product.nutriments;
+  return (
+    (n.fat100g !== undefined && n.fat100g >= SNACK_DENSITY.fat100g) ||
+    (n.salt100g !== undefined && n.salt100g >= SNACK_DENSITY.salt100g)
+  );
+}
+
+/**
+ * True for an unprocessed, additive-free food with a single ingredient, such as
+ * honey, nuts, plain yoghurt or olive oil. These are never ranked below an
+ * ultra-processed snack.
+ */
+function isWholeFood(product: Product, additiveTags: string[]): boolean {
+  if (product.novaGroup !== undefined && product.novaGroup > 1) return false;
+  if (additiveTags.length > 0) return false;
+  if (isCondiment(product) || isSeasoning(product) || isSavourySnack(product)) return false;
+  const text = product.ingredientsText;
+  if (!text) return product.novaGroup === 1;
+  const parts = text
+    .split(/,|;|\(|\)/)
+    .map((part) => part.trim())
+    .filter((part) => part.length > 1);
+  return parts.length <= 2;
+}
+
 export function scoreBand(score: number): ScoreBand {
   return bandFor(score).band;
 }
+
 
 function qualitySignals(product: Product): number {
   let score = 60;
@@ -207,18 +245,28 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
 
   // A clean additive list lifts a product, but only so far above what its own
   // nutrition supports, and a sweetened product never reaches Excellent. When a
-  // single nutrient is extreme, or the product is a seasoning or condiment eaten
-  // by the spoon, that headroom is suspended entirely.
+  // single nutrient is extreme, or the product is a seasoning, condiment or
+  // savoury snack, that headroom is suspended entirely.
   const noHeadroom =
-    hasExtremeNutrient(product) || isSeasoning(product) || isCondiment(product);
+    hasExtremeNutrient(product) ||
+    isSeasoning(product) ||
+    isCondiment(product) ||
+    isSavourySnack(product);
   const ceilings = [
     100,
     nutrition.normalizedScore + (noHeadroom ? 0 : SCORE_CAPS.nutritionHeadroom),
   ];
   if (sweeteners.length > 0) ceilings.push(SCORE_CAPS.sweetenedMax);
   if (isDenseCondiment(product)) ceilings.push(SCORE_CAPS.condimentMax);
+  if (isDenseSnack(product)) ceilings.push(SCORE_CAPS.snackMax);
 
-  const score = Math.max(0, Math.min(...ceilings, Math.round(weighted - penalty)));
+  const capped = Math.max(0, Math.min(...ceilings, Math.round(weighted - penalty)));
+  // An unprocessed, single-ingredient food is never ranked below a processed
+  // snack or sauce, however high one of its natural nutrients runs.
+  const score = isWholeFood(product, additiveTags)
+    ? Math.max(capped, SCORE_FLOORS.wholeFood)
+    : capped;
+
 
   const n = product.nutriments;
   const checks: ConfidenceCheck[] = [

@@ -125,7 +125,20 @@ export const SCORE_CAPS = {
   sweetenedMax: 74,
   /** A dense sauce, dressing or condiment is never presented as Good. */
   condimentMax: 49,
+  /** A fried or extruded savoury snack is never presented as Good. */
+  snackMax: 49,
 } as const;
+
+/**
+ * Floors that stop an unprocessed, single-ingredient whole food from being
+ * ranked below an ultra-processed snack simply because one nutrient is naturally
+ * high, as with honey, nuts, olive oil or plain cheese.
+ */
+export const SCORE_FLOORS = {
+  /** Lowest score a NOVA 1, additive-free, single-ingredient food can receive. */
+  wholeFood: 55,
+} as const;
+
 
 
 /**
@@ -165,6 +178,20 @@ export const CONDIMENT_DENSITY = {
   salt100g: 1.2,
   sugars100g: 15,
 } as const;
+
+/**
+ * Crisps, tortilla chips, extruded and fried savoury snacks. Their fibre and
+ * protein points flatter them, so they get no clean-label headroom.
+ */
+export const SNACK_PATTERN =
+  /\bcrisps?\b|tortilla chips?|\bnachos?\b|doritos|pringles|\bchips\b|\bpopcorn\b|corn snack|potato snack|cheese puffs?|\bpuffs?\b|\bpretzels?\b|\bcheetos\b|\btaytos?\b|hula hoops|savou?ry snack/i;
+
+/** A savoury snack dense on any of these per 100 g is capped in the Poor band. */
+export const SNACK_DENSITY = {
+  fat100g: 17,
+  salt100g: 1,
+} as const;
+
 
 
 
