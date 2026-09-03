@@ -68,6 +68,54 @@ async function safeReadLayer(barcode: string): Promise<ProductDataLayer | undefi
   }
 }
 
+type ResolvedProduct = NonNullable<Awaited<ReturnType<typeof resolveProduct>>>;
+
+/** Writes a freshly resolved product into the cache and richer layer. */
+async function storeResolved(barcode: string, found: ResolvedProduct): Promise<ProductLookupResult> {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const product = found.product;
+
+  const { error } = await supabaseAdmin.from("products").upsert(
+    {
+      barcode: product.barcode,
+      name: product.name,
+      brand: product.brand ?? null,
+      image_url: product.imageUrl ?? null,
+      category: product.category ?? null,
+      ingredients_text: product.ingredientsText ?? null,
+      nutriments: product.nutriments as never,
+      additives: product.additives,
+      nova_group: product.novaGroup ?? null,
+      source: product.source,
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: "barcode" },
+  );
+  if (error) console.error("[nura] product cache write failed", error);
+
+  let dataLayer: ProductDataLayer | undefined;
+  try {
+    const { ingestProductRecord } = await import("./ingest.server");
+    dataLayer =
+      (await ingestProductRecord({
+        scannedCode: barcode,
+        raw: found.raw,
+        source: found.source,
+        sourceUrl: found.url,
+        apiVersion: found.apiVersion,
+        fallbackName: product.name,
+        fallbackImage: product.imageUrl ?? null,
+        additiveTags: product.additives,
+        fieldSources: found.fieldSources,
+        sourcesUsed: found.sourcesUsed,
+      })) ?? undefined;
+  } catch (layerError) {
+    console.error("[nura] product layer write failed", layerError);
+  }
+
+  return { found: true, product, dataLayer };
+}
+
 /**
  * Public lookup: shared product cache first, Open Food Facts second.
  * The browser never talks to Open Food Facts directly.
