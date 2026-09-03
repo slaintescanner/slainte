@@ -136,7 +136,12 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     nutrition.normalizedScore * SCORE_WEIGHTS.nutrition +
     ingredients * SCORE_WEIGHTS.ingredients +
     quality * SCORE_WEIGHTS.quality;
-  const score = Math.max(0, Math.min(100, Math.round(weighted - penalty)));
+
+  // A clean additive list lifts a product, but only so far above what its own
+  // nutrition supports, and a sweetened product never reaches Excellent.
+  const ceilings = [100, nutrition.normalizedScore + SCORE_CAPS.nutritionHeadroom];
+  if (sweeteners.length > 0) ceilings.push(SCORE_CAPS.sweetenedMax);
+  const score = Math.max(0, Math.min(...ceilings, Math.round(weighted - penalty)));
 
   const n = product.nutriments;
   const checks: ConfidenceCheck[] = [
