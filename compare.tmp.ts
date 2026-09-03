@@ -4,6 +4,27 @@ import { calculateFoodScore } from "@/services/score/foodScore";
 import { nutriScore2023, resolveFoodCategory } from "@/services/score/nutriScore2023";
 import type { Product } from "@/services/products/types";
 
+const TERMS = [
+  "Lucozade Sport",
+  "Coca-Cola Zero",
+  "Pepsi Max",
+  "Grenade Carb Killa protein bar",
+  "Special K",
+  "Weetabix",
+  "Coco Pops",
+  "Muller Light",
+  "Activia natural yoghurt",
+  "Glenisk organic yoghurt",
+  "Avonmore milk",
+  "Cream crackers",
+  "Optimum Nutrition whey protein",
+  "Centrum multivitamin",
+  "Cod liver oil capsules",
+  "Berocca",
+  "Diet Coke",
+  "Volvic Touch of Fruit",
+];
+
 const CODES: [string, string][] = [
   ["5449000131805", "Coke Zero"],
   ["5000112637939", "Pepsi Max"],
@@ -79,7 +100,27 @@ function oldBand(score: number): string {
 }
 
 const rows: string[] = [];
-for (const [code, label] of CODES) {
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+const resolved: [string, string][] = [...CODES];
+for (const term of TERMS) {
+  await sleep(2500);
+  const r = await fetch(
+    `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(term)}&json=1&page_size=1&fields=code,product_name`,
+    { headers: { "User-Agent": "Slainte/1.0 (score calibration)" } },
+  );
+  if (!r.ok) {
+    rows.push(`SEARCH ${term} | HTTP ${r.status}`);
+    continue;
+  }
+  const j = (await r.json()) as { products?: { code?: string }[] };
+  const code = j.products?.[0]?.code;
+  if (code) resolved.push([term, code]);
+  else rows.push(`SEARCH ${term} | no result`);
+}
+
+for (const [label, code] of resolved.map(([a, b]) => (/^\d+$/.test(a) ? [b, a] : [a, b]) as [string, string])) {
+  await sleep(2500);
   const res = await fetch(
     `https://world.openfoodfacts.org/api/v2/product/${code}.json?lc=en&cc=ie`,
     { headers: { "User-Agent": "Slainte/1.0 (score calibration)" } },
