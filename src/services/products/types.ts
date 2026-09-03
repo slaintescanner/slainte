@@ -1,4 +1,7 @@
+import type { ScoreBand } from "@/services/score/types";
+
 export interface Nutriments {
+
   energyKcal100g?: number | undefined;
   sugars100g?: number | undefined;
   saturatedFat100g?: number | undefined;
@@ -72,7 +75,11 @@ export interface ScanRecord {
   brand?: string | undefined;
   imageUrl?: string | undefined;
   createdAt: string;
+  /** Sláinte Score, absent when the record has no nutrition to score. */
+  score?: number | undefined;
+  band?: ScoreBand | undefined;
 }
+
 
 export function normalizeBarcode(value: string): string {
   return value.replace(/\D/g, "");

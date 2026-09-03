@@ -327,29 +327,62 @@ export const listScans = createServerFn({ method: "GET" })
     if (error) throw new Error("Could not load your scans.");
 
     const rows = data ?? [];
-    // Fill in the real product photo for scans saved before the record had one.
-    const missing = [...new Set(rows.filter((row) => !row.image_url).map((row) => row.barcode))];
-    const images = new Map<string, string>();
-    if (missing.length > 0) {
+    const barcodes = [...new Set(rows.map((row) => row.barcode))];
+
+    /** Cached product data per barcode, used for titles, photos and scores. */
+    const cached = new Map<string, Product>();
+    /** Last resort photo from the richer product layer. */
+    const layerImages = new Map<string, string>();
+
+    if (barcodes.length > 0) {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const cached = await supabaseAdmin
-        .from("products")
-        .select("barcode, image_url")
-        .in("barcode", missing);
-      for (const row of cached.data ?? []) {
-        if (row.image_url) images.set(row.barcode, row.image_url);
+      const [products, layer] = await Promise.all([
+        supabaseAdmin.from("products").select(PRODUCT_COLUMNS).in("barcode", barcodes),
+        supabaseAdmin
+          .from("nura_products")
+          .select("barcode, product_image_url, product_image_small_url")
+          .in("barcode", barcodes),
+      ]);
+      for (const row of products.data ?? []) {
+        cached.set(row.barcode, rowToProduct(row as ProductRow));
+      }
+      for (const row of layer.data ?? []) {
+        const image = row.product_image_url ?? row.product_image_small_url;
+        if (image) layerImages.set(row.barcode, image);
       }
     }
 
-    return rows.map((row) => ({
-      id: row.id,
-      barcode: row.barcode,
-      productName: row.product_name,
-      brand: row.brand ?? undefined,
-      imageUrl: row.image_url ?? images.get(row.barcode) ?? undefined,
-      createdAt: row.created_at,
-    }));
+    const { calculateFoodScore } = await import("@/services/score/foodScore");
+
+    return rows.map((row) => {
+      const product = cached.get(row.barcode);
+      const nutriments = product?.nutriments;
+      const scorable =
+        nutriments !== undefined &&
+        [
+          nutriments.energyKcal100g,
+          nutriments.sugars100g,
+          nutriments.saturatedFat100g,
+          nutriments.salt100g,
+        ].some((value) => typeof value === "number");
+      const scored = scorable && product ? calculateFoodScore(product) : null;
+
+      const imageUrl =
+        row.image_url ?? product?.imageUrl ?? layerImages.get(row.barcode) ?? undefined;
+      const brand = product?.brand ?? row.brand ?? undefined;
+
+      return {
+        id: row.id,
+        barcode: row.barcode,
+        productName: product?.name ?? row.product_name,
+        ...(brand ? { brand } : {}),
+        ...(imageUrl ? { imageUrl } : {}),
+        createdAt: row.created_at,
+        ...(scored ? { score: scored.score, band: scored.band } : {}),
+      } satisfies ScanRecord;
+    });
   });
+
 
 export const deleteScan = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
