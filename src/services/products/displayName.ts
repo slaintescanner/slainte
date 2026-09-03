@@ -57,7 +57,7 @@ export function shortProductName(product: {
   if (short.length > MAX_WORDS) short = short.slice(0, MAX_WORDS);
 
 
-  let result = parts.join(" ");
+  let result = short.join(" ");
   if (result.length > MAX_CHARS) {
     const cut = result.slice(0, MAX_CHARS);
     const boundary = cut.lastIndexOf(" ");
