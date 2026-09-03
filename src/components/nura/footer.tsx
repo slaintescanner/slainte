@@ -9,7 +9,7 @@ const columns: { heading: string; links: { label: string; to: string }[] }[] = [
       { label: "How to use", to: "/how-to-use" },
       { label: "Family", to: "/family" },
       { label: "Sovereignty", to: "/sovereignty" },
-      { label: "Together", to: "/together" },
+      { label: "Media", to: "/together" },
     ],
   },
   {
