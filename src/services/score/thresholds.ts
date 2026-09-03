@@ -113,3 +113,14 @@ export const SWEETENER_PENALTY = {
  * wipe out an otherwise good product on its own.
  */
 export const ADDITIVE_SCORE_FLOOR = 40;
+
+/**
+ * Guard rails that stop the lighter nutrition weighting from flattering
+ * nutritionally poor products that simply happen to have a short additive list.
+ */
+export const SCORE_CAPS = {
+  /** A product can finish at most this far above its own nutrition score. */
+  nutritionHeadroom: 15,
+  /** An artificially sweetened product is never presented as Excellent. */
+  sweetenedMax: 74,
+} as const;
