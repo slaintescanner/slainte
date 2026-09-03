@@ -55,7 +55,7 @@ function rowToProduct(row: ProductRow): Product {
 }
 
 const PRODUCT_COLUMNS =
-  "barcode, name, brand, image_url, category, ingredients_text, nutriments, additives, nova_group, source";
+  "barcode, name, brand, image_url, category, ingredients_text, nutriments, additives, nova_group, source, updated_at";
 
 /** Best effort read of the richer product layer: never blocks a lookup. */
 async function safeReadLayer(barcode: string): Promise<ProductDataLayer | undefined> {
