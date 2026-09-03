@@ -145,7 +145,7 @@ function ProductPage() {
           </section>
         )}
 
-        {score && <AdditiveBreakdown additives={score.additives} />}
+        {score && <NutrientPanel {...buildNutrientPanel(product, score)} />}
 
         {data.dataLayer && <AllergenPanel allergens={data.dataLayer.allergens} />}
 
@@ -153,9 +153,9 @@ function ProductPage() {
           <LabelCapture barcode={product.barcode} missing={data.dataLayer?.missing ?? []} />
         )}
 
-        <Nutrition product={product} />
-
         <IngredientBreakdown entries={assessIngredientList(product)} />
+
+        {score && <AdditiveBreakdown additives={score.additives} />
 
 
         {data.dataLayer && <DataQualityPanel layer={data.dataLayer} barcode={product.barcode} />}
