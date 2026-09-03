@@ -60,19 +60,20 @@ function markerPercent(scale: NutrientScaleRow): number {
   return 100;
 }
 
-function ScaleBar({ scale, icon }: { scale: NutrientScaleRow; icon: NutrientIcon }) {
-  const Icon = ICONS[icon];
+function ScaleBar({ scale }: { scale: NutrientScaleRow }) {
   const colours = scale.direction === "lowerBetter" ? GOOD_TO_BAD : [...GOOD_TO_BAD].reverse();
   const percent = markerPercent(scale);
   return (
     <div className="pb-4 pl-9 pr-1 pt-1">
       <div className="relative">
         <span
-          className="absolute -top-5 h-4 w-4 -translate-x-1/2"
+          className="absolute -top-6 h-5 w-5 -translate-x-1/2 text-foreground"
           style={{ left: `${percent}%` }}
           aria-hidden
         >
-          <Icon className="h-full w-full text-foreground" aria-hidden />
+          <svg viewBox="0 0 24 24" fill="currentColor" className="h-full w-full">
+            <path d="M12 4l10 16H2L12 4z" />
+          </svg>
         </span>
         <div className="flex h-1.5 overflow-hidden rounded-full">
           {colours.map((colour, index) => (
