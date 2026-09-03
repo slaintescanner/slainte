@@ -13,7 +13,6 @@ import { ScoreCard } from "@/components/nura/score-card";
 import { ProductImage } from "@/components/nura/product-image";
 
 import { LabelCapture } from "@/components/nura/label-capture";
-import { identifyIrish } from "@/services/products/irish/irishCatalogue";
 
 const productQuery = (barcode: string) =>
   queryOptions({
