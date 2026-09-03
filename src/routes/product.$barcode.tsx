@@ -116,17 +116,9 @@ function ProductPage() {
             showLabel
             className="mx-auto h-40 w-40 rounded-2xl border border-border p-3"
           />
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{product.name}</h1>
-          {product.brand && (
-            <p className="text-base font-semibold text-muted-foreground">{product.brand}</p>
-          )}
-          <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
-            {product.category && <span>{product.category}</span>}
-            {irish.retailer && <span>{irish.retailer}</span>}
-            {irish.irish && <span className="text-primary">Irish product</span>}
-            {product.organic && <span className="text-primary">Organic certified</span>}
-            <span>Barcode {product.barcode}</span>
-          </div>
+          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+            {[product.brand, product.name, product.category].filter(Boolean).join(" ")}
+          </h1>
         </header>
 
         {score ? (
