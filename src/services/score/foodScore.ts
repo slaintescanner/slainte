@@ -13,10 +13,14 @@ import {
   EXTREME_NUTRIENTS,
   NUTRIENT_CUTOFFS,
   SCORE_CAPS,
+  SCORE_FLOORS,
   SCORE_WEIGHTS,
   SEASONING_PATTERN,
+  SNACK_DENSITY,
+  SNACK_PATTERN,
   bandFor,
 } from "./thresholds";
+
 
 import type { Confidence, ConfidenceCheck, SláinteScoreResult, ScoreBand } from "./types";
 
