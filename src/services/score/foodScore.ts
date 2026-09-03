@@ -106,7 +106,7 @@ function buildReasons(
     reasons.push("Ingredient list shows signs of heavy processing, shown here as context.");
   }
 
-  return reasons.slice(0, 4);
+  return reasons.slice(0, 5);
 }
 
 /** Deterministic Sláinte Food Score. No AI involved in the calculation. */
