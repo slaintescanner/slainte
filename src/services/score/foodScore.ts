@@ -1,8 +1,40 @@
 import type { Product } from "@/services/products/types";
-import { assessAdditives, ingredientScore, sweetenerCodes, sweetenerPenalty } from "./additives";
+import {
+  additivesFromIngredients,
+  assessAdditives,
+  ingredientScore,
+  sweetenerCodes,
+  sweetenerPenalty,
+} from "./additives";
 import { nutriScore2023, resolveFoodCategory } from "./nutriScore2023";
-import { NUTRIENT_CUTOFFS, SCORE_CAPS, SCORE_WEIGHTS, bandFor } from "./thresholds";
+import {
+  EXTREME_NUTRIENTS,
+  NUTRIENT_CUTOFFS,
+  SCORE_CAPS,
+  SCORE_WEIGHTS,
+  SEASONING_PATTERN,
+  bandFor,
+} from "./thresholds";
 import type { Confidence, ConfidenceCheck, SláinteScoreResult, ScoreBand } from "./types";
+
+/** True when one nutrient is extreme enough to dominate the whole product. */
+function hasExtremeNutrient(product: Product): boolean {
+  const n = product.nutriments;
+  return (
+    (n.salt100g !== undefined && n.salt100g >= EXTREME_NUTRIENTS.salt100g) ||
+    (n.sugars100g !== undefined && n.sugars100g >= EXTREME_NUTRIENTS.sugars100g) ||
+    (n.saturatedFat100g !== undefined &&
+      n.saturatedFat100g >= EXTREME_NUTRIENTS.saturatedFat100g)
+  );
+}
+
+/** True for table salts, seasonings and stock cubes, which are eaten in grams. */
+function isSeasoning(product: Product): boolean {
+  const text = [product.name, product.category, ...(product.nutriments.categoryTags ?? [])]
+    .filter(Boolean)
+    .join(" ");
+  return SEASONING_PATTERN.test(text);
+}
 
 export function scoreBand(score: number): ScoreBand {
   return bandFor(score).band;
