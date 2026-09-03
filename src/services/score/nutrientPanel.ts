@@ -1,5 +1,6 @@
 import type { Product } from "@/services/products/types";
 import { NUTRIENT_CUTOFFS, NUTRIENT_SCALES } from "./thresholds";
+import { REFERENCE_INTAKE, dailyLine, percentOfDay } from "./dailyReference";
 import type { Concern, SláinteScoreResult } from "./types";
 
 export type NutrientIcon =
@@ -19,6 +20,8 @@ export interface NutrientPanelRow {
   value: string;
   verdict: string;
   concern: Concern;
+  /** What 100 g means against an adult's daily reference intake. */
+  daily?: string | undefined;
   /** Optional graded scale shown when the row is expanded. */
   scale?: NutrientScaleRow;
   /** Non-numeric expandable content, e.g. the additive list. */
@@ -117,6 +120,7 @@ export function buildNutrientPanel(
         "Energy dense for its category",
       ]),
       concern: segmentConcern("energy", n.energyKcal100g),
+      daily: dailyLine(percentOfDay(n.energyKcal100g, REFERENCE_INTAKE.energyKcal), "energy"),
       scale: scaleFor("energy", n.energyKcal100g),
     });
   }
@@ -134,6 +138,7 @@ export function buildNutrientPanel(
         "High in sugars",
       ]),
       concern: segmentConcern("sugars", n.sugars100g),
+      daily: dailyLine(percentOfDay(n.sugars100g, REFERENCE_INTAKE.sugars), "sugar intake"),
       scale: scaleFor("sugars", n.sugars100g),
     });
   }
@@ -151,6 +156,7 @@ export function buildNutrientPanel(
         "High in saturated fat",
       ]),
       concern: segmentConcern("saturatedFat", n.saturatedFat100g),
+      daily: dailyLine(percentOfDay(n.saturatedFat100g, REFERENCE_INTAKE.saturatedFat), "saturated fat limit"),
       scale: scaleFor("saturatedFat", n.saturatedFat100g),
     });
   }
@@ -172,6 +178,7 @@ export function buildNutrientPanel(
             "Salt is on the high side",
           ]),
       concern: veryHigh ? "high" : segmentConcern("salt", n.salt100g),
+      daily: dailyLine(percentOfDay(n.salt100g, REFERENCE_INTAKE.salt), "salt limit"),
       scale: scaleFor("salt", n.salt100g),
     });
   }
@@ -220,6 +227,7 @@ export function buildNutrientPanel(
         "Good source of fibre",
       ]),
       concern: segmentConcern("fibre", n.fibre100g),
+      daily: dailyLine(percentOfDay(n.fibre100g, REFERENCE_INTAKE.fibre), "fibre target"),
       scale: scaleFor("fibre", n.fibre100g),
     });
   }
@@ -237,6 +245,7 @@ export function buildNutrientPanel(
         "Good source of protein",
       ]),
       concern: segmentConcern("protein", n.protein100g),
+      daily: dailyLine(percentOfDay(n.protein100g, REFERENCE_INTAKE.protein), "protein needs"),
       scale: scaleFor("protein", n.protein100g),
     });
   }
