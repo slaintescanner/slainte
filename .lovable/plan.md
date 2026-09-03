@@ -1,59 +1,64 @@
-# Make the dot colour match the segment the value sits in
+# Two fixes: dot colours that match the scale, and short product names
 
-## Why they disagree today
+## 1. Why the dot and the bar disagree
 
-The dot and the bar are coloured from two different sets of numbers.
+They are coloured from two different sets of numbers.
 
 - The **bar** uses the presentation breakpoints in `NUTRIENT_SCALES`
   (`thresholds.ts`): sugars 0 / 9 / 18 / 31 / 45, protein 0 / 3 / 6 / 8 / 10+.
 - The **dot** uses the Nutri-Score component points for that nutrient
-  (sugars point steps start at 3.4 g, protein steps at 2.4 g), then buckets
-  those points into green / yellow / orange / red.
+  (sugar points start stepping at 3.4 g, protein at 2.4 g), bucketed into
+  green / yellow / orange / red.
 
-So in the screenshot:
+In your screenshot: sugars 5.3 g sits in the bar's green segment but earns 2
+Nutri-Score sugar points, so the dot is yellow. Protein 4.2 g sits in the bar's
+orange segment but also earns 2 points, so that dot is yellow too. Each is
+right against its own scale, which is exactly the problem.
 
-- Sugars 5.3 g sits in the bar's first (green) segment, but earns 2 Nutri-Score
-  sugar points, which the panel buckets as yellow.
-- Protein 4.2 g sits in the bar's second-from-left (orange) segment, but earns
-  2 protein points, which the panel also buckets as yellow.
+### What changes
 
-Both are "correct" against their own scale, which is exactly the problem: the
-user sees one number and two different verdicts.
+The bar becomes the single source of truth for the row:
 
-## What changes
+- The dot takes the colour of the segment the value actually falls in — same
+  four colours, reversed for higher-is-better nutrients (fibre, protein).
+- The one-line verdict is keyed off that same segment, so "Low in sugars" can
+  never sit beside a yellow dot.
+- Because grouping follows the dot, sugars 5.3 g becomes green and moves to
+  Positives; protein 4.2 g becomes orange and moves to Negatives.
+- Salt keeps its override: at or above the existing high-salt cutoff it is red
+  regardless of segment. The additives row has no bar and keeps its current
+  additive-concern colour.
 
-Make the bar the single source of truth for the row's colour and wording:
+The Sláinte Score itself is untouched — only the panel's colour and wording.
 
-- The dot takes the colour of the segment the value actually falls in, using the
-  same four colours in the same order as the bar (green / yellow / orange / red,
-  reversed for higher-is-better nutrients like fibre and protein).
-- The one-line verdict is keyed off that same segment, so "Low in sugars" can no
-  longer appear next to a yellow dot. Wording per segment stays in the existing
-  style: best segment "Low in sugars" / "Good source of protein", then moderate,
-  then high.
-- Because groups are chosen by concern, this also fixes placement: sugars 5.3 g
-  becomes green and moves to Positives; protein 4.2 g becomes orange and moves
-  to Negatives.
-- The additives row has no bar and keeps its current additive-concern colour.
+## 2. Short product names
 
-Salt keeps its extra rule: at or above the existing `saltHigh` cutoff it is
-always red, even if the bar segment would be softer.
+The product heading currently glues brand + name + category together, which is
+how "Duneen Greek style 0% fat natural Irish yogurt milk" happens.
 
-## Not a scoring change
+New rule for the displayed title:
 
-The Sláinte Score, Nutri-Score points and additive penalties are untouched.
-Only the panel's dot colour and verdict line change, so the row now reads
-consistently with the bar underneath it.
+- Brand once, then the product name with the brand removed if it repeats.
+- Drop the category suffix entirely.
+- Strip trailing marketing/spec fragments: percentages ("0% fat"), nationality
+  words ("Irish"), and generic tails ("natural", "milk", "product").
+- Cap at roughly 5 words / 40 characters, trimmed on a word boundary.
+
+Result: **Duneen Greek style yogurt**. The full source name still drives the
+page metadata and search, only the on-screen heading is shortened.
 
 ## Technical notes
 
-- `src/services/score/nutrientPanel.ts`: add a helper that returns the segment
-  index (0-3) for a value against a `NUTRIENT_SCALES` entry, plus a
-  `direction`-aware mapping from segment index to `Concern`. Use it for energy,
-  sugars, saturated fat, salt, fibre and protein instead of
-  `negativeConcern(points)` / `positiveConcern(points)`, and pick the verdict
-  from the same index. `negativeConcern`/`positiveConcern` and the points
-  lookups drop out of this file.
-- `src/components/nura/nutrient-panel.tsx` needs no change: `dotClass` already
+- `src/services/score/nutrientPanel.ts`: add a segment lookup (value ->
+  index 0-3 against a `NUTRIENT_SCALES` entry) plus a `direction`-aware map from
+  index to `Concern`; use it for energy, sugars, saturated fat, salt, fibre and
+  protein in place of `negativeConcern`/`positiveConcern`, and select the verdict
+  from the same index.
+- `src/components/nura/nutrient-panel.tsx` needs no change; `dotClass` already
   maps the four concerns to the four bar colours.
-- `thresholds.ts`, `foodScore.ts`, `nutriScore2023.ts` stay read-only.
+- New pure helper `src/services/products/displayName.ts` with
+  `shortProductName(product)`; used at `src/routes/product.$barcode.tsx:113`
+  instead of the brand/name/category join, and reused by the scan/history list
+  titles so they match.
+- `thresholds.ts`, `foodScore.ts`, `nutriScore2023.ts` and the ingest/normalise
+  layer stay read-only.
