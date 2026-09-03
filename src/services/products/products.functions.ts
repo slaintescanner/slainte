@@ -31,6 +31,8 @@ type ProductRow = {
   additives: string[] | null;
   nova_group: number | null;
   source: string;
+  updated_at: string;
+
 };
 
 function rowToProduct(row: ProductRow): Product {
