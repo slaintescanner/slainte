@@ -125,7 +125,20 @@ export const SCORE_CAPS = {
   sweetenedMax: 74,
   /** A dense sauce, dressing or condiment is never presented as Good. */
   condimentMax: 49,
+  /** A fried or extruded savoury snack is never presented as Good. */
+  snackMax: 49,
 } as const;
+
+/**
+ * Floors that stop an unprocessed, single-ingredient whole food from being
+ * ranked below an ultra-processed snack simply because one nutrient is naturally
+ * high, as with honey, nuts, olive oil or plain cheese.
+ */
+export const SCORE_FLOORS = {
+  /** Lowest score a NOVA 1, additive-free, single-ingredient food can receive. */
+  wholeFood: 55,
+} as const;
+
 
 
 /**
