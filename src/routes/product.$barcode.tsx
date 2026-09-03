@@ -140,6 +140,7 @@ function ProductPage() {
         <p className="text-center text-sm text-muted-foreground">
           Product information from {product.source === "open_food_facts" ? "Open Food Facts" : product.source}.
         </p>
+        <RefreshProduct barcode={product.barcode} />
         <div className="flex justify-center pt-2">
           <Link
             to="/scan"
