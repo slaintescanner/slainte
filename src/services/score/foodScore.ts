@@ -112,7 +112,7 @@ function isDenseSweetBakery(product: Product): boolean {
  * ultra-processed snack.
  */
 function isWholeFood(product: Product, additiveTags: string[]): boolean {
-  if (product.novaGroup !== undefined && product.novaGroup > 1) return false;
+  if (product.novaGroup !== undefined && product.novaGroup > 2) return false;
   if (additiveTags.length > 0) return false;
   if (
     isCondiment(product) ||
@@ -124,7 +124,8 @@ function isWholeFood(product: Product, additiveTags: string[]): boolean {
   }
 
   const text = product.ingredientsText;
-  if (!text) return product.novaGroup === 1;
+  if (!text) return product.novaGroup === 1 || product.novaGroup === 2;
+
   const parts = text
     .split(/,|;|\(|\)/)
     .map((part) => part.trim())
