@@ -128,13 +128,15 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
 
   const flagged = assessAdditives(product.additives);
   const ingredients = ingredientScore(flagged);
-  const sweetened = containsSweetener(product.additives);
-  const quality = qualitySignals(product, sweetened);
+  const sweeteners = sweetenerCodes(product.additives);
+  const penalty = sweetenerPenalty(sweeteners.length);
+  const quality = qualitySignals(product);
 
-  const score = Math.max(
-    0,
-    Math.min(100, Math.round(nutrition.normalizedScore * 0.7 + ingredients * 0.2 + quality * 0.1)),
-  );
+  const weighted =
+    nutrition.normalizedScore * SCORE_WEIGHTS.nutrition +
+    ingredients * SCORE_WEIGHTS.ingredients +
+    quality * SCORE_WEIGHTS.quality;
+  const score = Math.max(0, Math.min(100, Math.round(weighted - penalty)));
 
   const n = product.nutriments;
   const checks: ConfidenceCheck[] = [
