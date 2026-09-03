@@ -123,7 +123,10 @@ export const SCORE_CAPS = {
   nutritionHeadroom: 15,
   /** An artificially sweetened product is never presented as Excellent. */
   sweetenedMax: 74,
+  /** A dense sauce, dressing or condiment is never presented as Good. */
+  condimentMax: 49,
 } as const;
+
 
 /**
  * Levels at which a single nutrient is extreme enough to dominate the whole
