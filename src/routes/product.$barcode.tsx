@@ -133,7 +133,10 @@ function ProductPage() {
         </header>
 
         {score ? (
-          <ScoreCard result={score} />
+          <div className="space-y-3">
+            <ScoreCard result={score} />
+            <NutrientPanel {...buildNutrientPanel(product, score)} />
+          </div>
         ) : (
           <section className="space-y-3 rounded-2xl border border-border bg-card p-8 text-center">
             <h2 className="text-xs font-bold uppercase tracking-[0.22em] text-muted-foreground">
@@ -146,8 +149,6 @@ function ProductPage() {
             </p>
           </section>
         )}
-
-        {score && <NutrientPanel {...buildNutrientPanel(product, score)} />}
 
         {data.dataLayer && <AllergenPanel allergens={data.dataLayer.allergens} />}
 

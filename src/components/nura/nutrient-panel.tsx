@@ -42,13 +42,15 @@ function Row({ row }: { row: NutrientPanelRow }) {
   );
 }
 
-function Group({ title, rows }: { title: string; rows: NutrientPanelRow[] }) {
+function Group({ title, rows, showTitle = true }: { title: string; rows: NutrientPanelRow[]; showTitle?: boolean }) {
   if (rows.length === 0) return null;
   return (
     <div className="space-y-3">
-      <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
-        {title}
-      </h3>
+      {showTitle && (
+        <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
+          {title}
+        </h3>
+      )}
       <ul className="rounded-2xl border border-border bg-card px-5">
         {rows.map((row) => (
           <Row key={row.key} row={row} />
@@ -67,9 +69,8 @@ export function NutrientPanel({
 }) {
   if (negatives.length === 0 && positives.length === 0) return null;
   return (
-    <section className="space-y-6">
-      <h2 className="text-lg font-bold sm:text-xl">Per 100 g</h2>
-      <Group title="Negatives" rows={negatives} />
+    <section className="space-y-4">
+      <Group title="Negatives" rows={negatives} showTitle={false} />
       <Group title="Positives" rows={positives} />
     </section>
   );
