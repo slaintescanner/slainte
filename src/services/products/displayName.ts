@@ -9,28 +9,22 @@ const MAX_WORDS = 5;
 const MAX_CHARS = 40;
 
 /** Fragments that add nothing once the product is already named. */
-const NOISE =
-  /^(natural|organic|irish|british|original|classic|style|new|fresh|pure|whole|low|fat|free|milk|product|pack|value|range|brand)$/i;
+const NOISE = /^(natural|irish|british|pure|new|milk|product|pack|value|range|brand)$/i;
+
+/** Words that only exist to qualify a spec, e.g. the "fat" in "0% fat". */
+const SPEC_TAIL = /^(fat|fats|sugar|sugars|salt|alcohol|abv)$/i;
 
 const SPEC = /^\d+([.,]\d+)?\s*(%|g|kg|ml|l|cl|oz|kcal)?$/i;
+
+function bare(part: string): string {
+  return part.replace(/[^\w%.,]/g, "");
+}
 
 function words(value: string): string[] {
   return value
     .replace(/[\u2019']/g, "'")
     .split(/\s+/)
     .filter(Boolean);
-}
-
-/** Removes trailing noise, keeping at least the first two words. */
-function trimTail(parts: string[]): string[] {
-  const out = [...parts];
-  while (out.length > 2) {
-    const last = out[out.length - 1]!;
-    const bare = last.replace(/[^\w%.,]/g, "");
-    if (NOISE.test(bare) || SPEC.test(bare)) out.pop();
-    else break;
-  }
-  return out;
 }
 
 export function shortProductName(product: {
@@ -45,12 +39,23 @@ export function shortProductName(product: {
     name = name.slice(brand.length).trim();
   }
 
-  let parts = words([brand, name].filter(Boolean).join(" "));
-  // Drop mid-name spec fragments such as "0%" or "0% fat".
-  parts = parts.filter((part, index) => index < 2 || !SPEC.test(part.replace(/[^\w%.,]/g, "")));
-  parts = trimTail(parts);
+  const parts = words([brand, name].filter(Boolean).join(" "));
+  const kept: string[] = [];
+  parts.forEach((part, index) => {
+    const token = bare(part);
+    if (index >= 1) {
+      // Drop spec fragments such as "0%" and the qualifier that follows them.
+      if (SPEC.test(token)) return;
+      const previous = bare(parts[index - 1] ?? "");
+      if (SPEC.test(previous) && SPEC_TAIL.test(token)) return;
+      if (NOISE.test(token)) return;
+    }
+    kept.push(part);
+  });
 
-  if (parts.length > MAX_WORDS) parts = parts.slice(0, MAX_WORDS);
+  let short = kept.length >= 2 ? kept : parts;
+  if (short.length > MAX_WORDS) short = short.slice(0, MAX_WORDS);
+
 
   let result = parts.join(" ");
   if (result.length > MAX_CHARS) {
