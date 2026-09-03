@@ -27,7 +27,7 @@ export interface NutrientScaleRow {
   value: number;
   breakpoints: number[];
   direction: "lowerBetter" | "higherBetter";
-  openEnded?: boolean;
+  openEnded?: boolean | undefined;
 }
 
 function scaleFor(
