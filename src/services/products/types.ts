@@ -1,4 +1,7 @@
+import type { ScoreBand } from "@/services/score/types";
+
 export interface Nutriments {
+
   energyKcal100g?: number | undefined;
   sugars100g?: number | undefined;
   saturatedFat100g?: number | undefined;

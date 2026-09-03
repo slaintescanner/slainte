@@ -4,6 +4,8 @@ import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { ProductImage } from "@/components/nura/product-image";
 import { deleteScan } from "@/services/products/products.functions";
+import { shortProductName } from "@/services/products/displayName";
+import { bandFor } from "@/services/score/thresholds";
 import type { ScanRecord } from "@/services/products/types";
 
 export function ScanList({
@@ -32,43 +34,72 @@ export function ScanList({
 
   return (
     <ul className="space-y-3">
-      {scans.map((scan) => (
-        <li
-          key={scan.id}
-          className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4"
-        >
-          <ProductImage
-            src={scan.imageUrl}
-            alt={scan.productName}
-            className="h-14 w-14 shrink-0 rounded-xl"
-          />
+      {scans.map((scan) => {
+        const title = shortProductName({ name: scan.productName, brand: scan.brand });
+        const brandShown =
+          scan.brand && !title.toLowerCase().includes(scan.brand.toLowerCase())
+            ? scan.brand
+            : null;
+        const band = typeof scan.score === "number" ? bandFor(scan.score) : null;
 
-          <Link
-            to="/product/$barcode"
-            params={{ barcode: scan.barcode }}
-            className="min-w-0 flex-1"
+        return (
+          <li
+            key={scan.id}
+            className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4"
           >
-            <p className="truncate text-base font-bold">{scan.productName}</p>
-            {scan.brand && (
-              <p className="truncate text-sm font-semibold text-muted-foreground">{scan.brand}</p>
-            )}
-            <p className="text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">
-              {new Date(scan.createdAt).toLocaleDateString()}
-            </p>
-          </Link>
+            <ProductImage
+              src={scan.imageUrl}
+              alt={title}
+              className="h-14 w-14 shrink-0 rounded-xl"
+            />
 
-          {removable && (
-            <button
-              type="button"
-              aria-label={`Remove ${scan.productName}`}
-              onClick={() => remove.mutate(scan.id)}
-              className="rounded-full p-2 text-muted-foreground transition-colors hover:text-foreground"
+            <Link
+              to="/product/$barcode"
+              params={{ barcode: scan.barcode }}
+              className="min-w-0 flex-1"
             >
-              <Trash2 className="h-4 w-4" aria-hidden />
-            </button>
-          )}
-        </li>
-      ))}
+              <p className="truncate text-base font-bold">{title}</p>
+              {brandShown && (
+                <p className="truncate text-sm font-semibold text-muted-foreground">{brandShown}</p>
+              )}
+              <p className="text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">
+                {new Date(scan.createdAt).toLocaleDateString()}
+              </p>
+            </Link>
+
+            <div className="flex shrink-0 items-center gap-2">
+              {band ? (
+                <>
+                  <span className="text-sm font-bold tabular-nums">{scan.score}</span>
+                  <span
+                    className={`h-2.5 w-2.5 rounded-full ${band.fill}`}
+                    role="img"
+                    aria-label={`${band.band}, ${scan.score} out of 100`}
+                  />
+                </>
+              ) : (
+                <span
+                  className="text-sm font-bold text-muted-foreground"
+                  aria-label="Not enough data to score"
+                >
+                  —
+                </span>
+              )}
+
+              {removable && (
+                <button
+                  type="button"
+                  aria-label={`Remove ${title}`}
+                  onClick={() => remove.mutate(scan.id)}
+                  className="rounded-full p-2 text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  <Trash2 className="h-4 w-4" aria-hidden />
+                </button>
+              )}
+            </div>
+          </li>
+        );
+      })}
     </ul>
   );
 }
