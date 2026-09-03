@@ -161,10 +161,19 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     nutrition,
     ingredientScore: ingredients,
     qualityScore: quality,
+    sweetenerCount: sweeteners.length,
+    sweetenerPenalty: penalty,
     additives: flagged,
     flaggedIngredients: flagged.filter((item) => item.concern !== "none"),
     criticalFlag: flagged.some((item) => item.concern === "high"),
-    reasons: buildReasons(product, nutrition.normalizedScore, ingredients, quality, flagged),
+    reasons: buildReasons(
+      product,
+      nutrition.normalizedScore,
+      ingredients,
+      quality,
+      flagged,
+      sweeteners.length,
+    ),
     organic: product.organic,
   };
 }
