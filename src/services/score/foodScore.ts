@@ -1,14 +1,11 @@
 import type { Product } from "@/services/products/types";
 import { assessAdditives, containsSweetener, ingredientScore } from "./additives";
 import { nutriScore2023, resolveFoodCategory } from "./nutriScore2023";
+import { NUTRIENT_CUTOFFS, bandFor } from "./thresholds";
 import type { Confidence, ConfidenceCheck, SláinteScoreResult, ScoreBand } from "./types";
 
 export function scoreBand(score: number): ScoreBand {
-  if (score >= 90) return "Excellent";
-  if (score >= 75) return "Very good";
-  if (score >= 60) return "Good";
-  if (score >= 40) return "Consider";
-  return "Poor";
+  return bandFor(score).band;
 }
 
 function qualitySignals(product: Product, sweetened: boolean): number {
