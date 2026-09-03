@@ -84,6 +84,22 @@ function isDenseSnack(product: Product): boolean {
   );
 }
 
+/** True for donuts, cakes, pastries, biscuits, sweets and chocolate bars. */
+function isSweetBakery(product: Product): boolean {
+  return SWEET_BAKERY_PATTERN.test(classificationText(product));
+}
+
+/** True when a sweet bakery item is dense enough per 100 g to be capped at Bad. */
+function isDenseSweetBakery(product: Product): boolean {
+  if (!isSweetBakery(product)) return false;
+  const n = product.nutriments;
+  return (
+    (n.sugars100g !== undefined && n.sugars100g >= SWEET_BAKERY_DENSITY.sugars100g) ||
+    (n.saturatedFat100g !== undefined &&
+      n.saturatedFat100g >= SWEET_BAKERY_DENSITY.saturatedFat100g)
+  );
+}
+
 /**
  * True for an unprocessed, additive-free food with a single ingredient, such as
  * honey, nuts, plain yoghurt or olive oil. These are never ranked below an
@@ -92,7 +108,15 @@ function isDenseSnack(product: Product): boolean {
 function isWholeFood(product: Product, additiveTags: string[]): boolean {
   if (product.novaGroup !== undefined && product.novaGroup > 1) return false;
   if (additiveTags.length > 0) return false;
-  if (isCondiment(product) || isSeasoning(product) || isSavourySnack(product)) return false;
+  if (
+    isCondiment(product) ||
+    isSeasoning(product) ||
+    isSavourySnack(product) ||
+    isSweetBakery(product)
+  ) {
+    return false;
+  }
+
   const text = product.ingredientsText;
   if (!text) return product.novaGroup === 1;
   const parts = text
