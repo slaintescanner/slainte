@@ -57,26 +57,37 @@ function round2(value: number): number {
   return Math.round(value * 100) / 100;
 }
 
-/** Concern for a Nutri-Score negative component, from its own points. */
-function negativeConcern(points: number): Concern {
-  if (points >= 7) return "high";
-  if (points >= 4) return "moderate";
-  if (points >= 1) return "low";
-  return "none";
+/**
+ * Index (0-3) of the scale segment a value falls in, so the dot and the bar
+ * underneath it always tell the same story.
+ */
+function segmentIndex(key: keyof typeof NUTRIENT_SCALES, value: number): 0 | 1 | 2 | 3 {
+  const [, b1, b2, b3] = NUTRIENT_SCALES[key].breakpoints;
+  if (value < b1) return 0;
+  if (value < b2) return 1;
+  if (value < b3) return 2;
+  return 3;
 }
 
-/** Concern for a Nutri-Score positive component, from its own points. */
-function positiveConcern(points: number): Concern {
-  if (points >= 3) return "none";
-  if (points >= 1) return "low";
-  return "moderate";
+/** Segment colour as a concern, respecting which end of the scale is good. */
+function segmentConcern(key: keyof typeof NUTRIENT_SCALES, value: number): Concern {
+  const index = segmentIndex(key, value);
+  const order: Concern[] =
+    NUTRIENT_SCALES[key].direction === "lowerBetter"
+      ? ["none", "low", "moderate", "high"]
+      : ["high", "moderate", "low", "none"];
+  return order[index]!;
 }
 
-function level(points: number, high: string, some: string, little: string): string {
-  if (points >= 7) return high;
-  if (points >= 4) return some;
-  return little;
+/** Verdict wording keyed off the same segment as the colour. */
+function segmentVerdict(
+  key: keyof typeof NUTRIENT_SCALES,
+  value: number,
+  wording: [string, string, string, string],
+): string {
+  return wording[segmentIndex(key, value)]!;
 }
+
 
 export function buildNutrientPanel(
   product: Product,
