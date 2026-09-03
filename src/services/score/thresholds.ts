@@ -83,3 +83,44 @@ export const NUTRIENT_CUTOFFS = {
   fibreGood: 6,
   noAdditiveConcern: 95,
 } as const;
+
+/**
+ * Component weights for the final score. Nutrition still leads, but no longer
+ * dominates: what is in the product now carries close to half the weight.
+ */
+export const SCORE_WEIGHTS = {
+  nutrition: 0.55,
+  ingredients: 0.3,
+  quality: 0.15,
+} as const;
+
+/**
+ * Artificial sweeteners are penalised separately from the general additive
+ * assessment, and the penalty escalates when several are combined in one
+ * product. Every part of it is bounded.
+ */
+export const SWEETENER_PENALTY = {
+  /** Points removed for the first artificial sweetener. */
+  first: 7,
+  /** Extra points removed for each additional sweetener beyond the first. */
+  additional: 5,
+  /** Hard ceiling on the sweetener penalty, however many are present. */
+  max: 17,
+} as const;
+
+/**
+ * Floor on the additive component, so a single flagged ingredient can never
+ * wipe out an otherwise good product on its own.
+ */
+export const ADDITIVE_SCORE_FLOOR = 40;
+
+/**
+ * Guard rails that stop the lighter nutrition weighting from flattering
+ * nutritionally poor products that simply happen to have a short additive list.
+ */
+export const SCORE_CAPS = {
+  /** A product can finish at most this far above its own nutrition score. */
+  nutritionHeadroom: 15,
+  /** An artificially sweetened product is never presented as Excellent. */
+  sweetenedMax: 74,
+} as const;

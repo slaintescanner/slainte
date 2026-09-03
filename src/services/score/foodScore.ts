@@ -1,14 +1,14 @@
 import type { Product } from "@/services/products/types";
-import { assessAdditives, containsSweetener, ingredientScore } from "./additives";
+import { assessAdditives, ingredientScore, sweetenerCodes, sweetenerPenalty } from "./additives";
 import { nutriScore2023, resolveFoodCategory } from "./nutriScore2023";
-import { NUTRIENT_CUTOFFS, bandFor } from "./thresholds";
+import { NUTRIENT_CUTOFFS, SCORE_CAPS, SCORE_WEIGHTS, bandFor } from "./thresholds";
 import type { Confidence, ConfidenceCheck, SláinteScoreResult, ScoreBand } from "./types";
 
 export function scoreBand(score: number): ScoreBand {
   return bandFor(score).band;
 }
 
-function qualitySignals(product: Product, sweetened: boolean): number {
+function qualitySignals(product: Product): number {
   let score = 60;
   switch (product.novaGroup) {
     case 1:
@@ -38,8 +38,7 @@ function qualitySignals(product: Product, sweetened: boolean): number {
     else if (ingredientCount > 20) score -= 10;
   }
 
-  if (sweetened) score -= 8;
-
+  // Sweeteners are handled by the dedicated bounded penalty, not counted twice here.
   return Math.max(0, Math.min(100, Math.round(score)));
 }
 
@@ -60,6 +59,7 @@ function buildReasons(
   ingredients: number,
   quality: number,
   flagged: SláinteScoreResult["flaggedIngredients"],
+  sweeteners: number,
 ): string[] {
   const reasons: string[] = [];
   const n = product.nutriments;
@@ -96,11 +96,17 @@ function buildReasons(
     reasons.push("No additives of concern found in the listed ingredients.");
   }
 
+  if (sweeteners >= 2) {
+    reasons.push(`Sweetened with ${sweeteners} artificial sweeteners rather than one.`);
+  } else if (sweeteners === 1) {
+    reasons.push("Contains an artificial sweetener in place of sugar.");
+  }
+
   if (product.novaGroup === 4 && quality < 60) {
     reasons.push("Ingredient list shows signs of heavy processing, shown here as context.");
   }
 
-  return reasons.slice(0, 4);
+  return reasons.slice(0, 5);
 }
 
 /** Deterministic Sláinte Food Score. No AI involved in the calculation. */
@@ -122,13 +128,20 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
 
   const flagged = assessAdditives(product.additives);
   const ingredients = ingredientScore(flagged);
-  const sweetened = containsSweetener(product.additives);
-  const quality = qualitySignals(product, sweetened);
+  const sweeteners = sweetenerCodes(product.additives);
+  const penalty = sweetenerPenalty(sweeteners.length);
+  const quality = qualitySignals(product);
 
-  const score = Math.max(
-    0,
-    Math.min(100, Math.round(nutrition.normalizedScore * 0.7 + ingredients * 0.2 + quality * 0.1)),
-  );
+  const weighted =
+    nutrition.normalizedScore * SCORE_WEIGHTS.nutrition +
+    ingredients * SCORE_WEIGHTS.ingredients +
+    quality * SCORE_WEIGHTS.quality;
+
+  // A clean additive list lifts a product, but only so far above what its own
+  // nutrition supports, and a sweetened product never reaches Excellent.
+  const ceilings = [100, nutrition.normalizedScore + SCORE_CAPS.nutritionHeadroom];
+  if (sweeteners.length > 0) ceilings.push(SCORE_CAPS.sweetenedMax);
+  const score = Math.max(0, Math.min(...ceilings, Math.round(weighted - penalty)));
 
   const n = product.nutriments;
   const checks: ConfidenceCheck[] = [
@@ -153,10 +166,19 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     nutrition,
     ingredientScore: ingredients,
     qualityScore: quality,
+    sweetenerCount: sweeteners.length,
+    sweetenerPenalty: penalty,
     additives: flagged,
     flaggedIngredients: flagged.filter((item) => item.concern !== "none"),
     criticalFlag: flagged.some((item) => item.concern === "high"),
-    reasons: buildReasons(product, nutrition.normalizedScore, ingredients, quality, flagged),
+    reasons: buildReasons(
+      product,
+      nutrition.normalizedScore,
+      ingredients,
+      quality,
+      flagged,
+      sweeteners.length,
+    ),
     organic: product.organic,
   };
 }

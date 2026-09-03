@@ -48,6 +48,10 @@ export interface SláinteScoreResult {
   nutrition: NutritionScoreResult;
   ingredientScore: number;
   qualityScore: number;
+  /** Distinct artificial sweeteners found in the ingredients. */
+  sweetenerCount: number;
+  /** Bounded points removed from the final score for those sweeteners. */
+  sweetenerPenalty: number;
   additives: IngredientAssessment[];
   flaggedIngredients: IngredientAssessment[];
   criticalFlag: boolean;
