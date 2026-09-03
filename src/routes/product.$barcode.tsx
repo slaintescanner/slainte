@@ -10,11 +10,8 @@ import { buildNutrientPanel } from "@/services/score/nutrientPanel";
 import { NutrientPanel } from "@/components/nura/nutrient-panel";
 import { calculateFoodScore } from "@/services/score/foodScore";
 import { ScoreCard } from "@/components/nura/score-card";
-import { IngredientBreakdown } from "@/components/nura/ingredient-breakdown";
-import { AdditiveBreakdown } from "@/components/nura/additive-breakdown";
 import { ProductImage } from "@/components/nura/product-image";
-import { assessIngredientList } from "@/services/score/ingredientList";
-import { AllergenPanel, DataQualityPanel } from "@/components/nura/product-data-panel";
+
 import { LabelCapture } from "@/components/nura/label-capture";
 import { identifyIrish } from "@/services/products/irish/irishCatalogue";
 
