@@ -1,11 +1,15 @@
+import { SCORE_BANDS } from "@/services/score/thresholds";
 import { Reveal, Section, SectionHeading } from "./section";
 
-const levels = [
-  { range: "90 to 100", label: "Excellent", width: "100%", tone: "bg-accent" },
-  { range: "75 to 89", label: "Good", width: "78%", tone: "bg-accent/70" },
-  { range: "50 to 74", label: "Okay", width: "55%", tone: "bg-accent/45" },
-  { range: "0 to 49", label: "Poor", width: "30%", tone: "bg-primary/25" },
-];
+const widths = ["100%", "72%", "48%", "26%"];
+const tones = ["bg-accent", "bg-accent/70", "bg-accent/45", "bg-primary/25"];
+
+const levels = SCORE_BANDS.map((entry, index) => ({
+  range: entry.range,
+  label: entry.band,
+  width: widths[index]!,
+  tone: tones[index]!,
+}));
 
 export function ScoreScale() {
   return (
