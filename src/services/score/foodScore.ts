@@ -89,16 +89,22 @@ function isSweetBakery(product: Product): boolean {
   return SWEET_BAKERY_PATTERN.test(classificationText(product));
 }
 
-/** True when a sweet bakery item is dense enough per 100 g to be capped at Bad. */
+/**
+ * True when a sweet bakery item is dense enough per 100 g to be capped at Bad.
+ * With no sugar or saturated fat figures at all the item is assumed dense: a
+ * donut with missing nutrition is still a donut.
+ */
 function isDenseSweetBakery(product: Product): boolean {
   if (!isSweetBakery(product)) return false;
   const n = product.nutriments;
+  if (n.sugars100g === undefined && n.saturatedFat100g === undefined) return true;
   return (
     (n.sugars100g !== undefined && n.sugars100g >= SWEET_BAKERY_DENSITY.sugars100g) ||
     (n.saturatedFat100g !== undefined &&
       n.saturatedFat100g >= SWEET_BAKERY_DENSITY.saturatedFat100g)
   );
 }
+
 
 /**
  * True for an unprocessed, additive-free food with a single ingredient, such as
