@@ -14,6 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
+      dietary_tags: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          is_restriction: boolean
+          name: string
+          slug: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_restriction?: boolean
+          name: string
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_restriction?: boolean
+          name?: string
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       nura_additives: {
         Row: {
           ai_allowed_claims: string
@@ -606,6 +636,123 @@ export type Database = {
         }
         Relationships: []
       }
+      product_recommendations: {
+        Row: {
+          additive_delta: number | null
+          availability_score: number
+          calorie_delta: number | null
+          category_match_score: number
+          created_at: string
+          dietary_match_score: number
+          fibre_delta: number | null
+          id: string
+          ingredient_count_delta: number | null
+          ingredient_improvement_score: number
+          nutrition_improvement_score: number
+          original_product_id: string
+          overall_recommendation_score: number
+          price_similarity_score: number
+          primary_reason: string | null
+          protein_delta: number | null
+          purpose_match_score: number
+          rank: number | null
+          recommendation_algorithm_version: string
+          recommendation_confidence: string
+          recommended_product_id: string
+          rule_version: number
+          salt_delta: number | null
+          saturated_fat_delta: number | null
+          score_delta: number | null
+          secondary_reason: string | null
+          slainte_score_delta: number | null
+          sugar_delta: number | null
+          sweetener_delta: number | null
+          tertiary_reason: string | null
+          updated_at: string
+        }
+        Insert: {
+          additive_delta?: number | null
+          availability_score?: number
+          calorie_delta?: number | null
+          category_match_score?: number
+          created_at?: string
+          dietary_match_score?: number
+          fibre_delta?: number | null
+          id?: string
+          ingredient_count_delta?: number | null
+          ingredient_improvement_score?: number
+          nutrition_improvement_score?: number
+          original_product_id: string
+          overall_recommendation_score?: number
+          price_similarity_score?: number
+          primary_reason?: string | null
+          protein_delta?: number | null
+          purpose_match_score?: number
+          rank?: number | null
+          recommendation_algorithm_version: string
+          recommendation_confidence?: string
+          recommended_product_id: string
+          rule_version?: number
+          salt_delta?: number | null
+          saturated_fat_delta?: number | null
+          score_delta?: number | null
+          secondary_reason?: string | null
+          slainte_score_delta?: number | null
+          sugar_delta?: number | null
+          sweetener_delta?: number | null
+          tertiary_reason?: string | null
+          updated_at?: string
+        }
+        Update: {
+          additive_delta?: number | null
+          availability_score?: number
+          calorie_delta?: number | null
+          category_match_score?: number
+          created_at?: string
+          dietary_match_score?: number
+          fibre_delta?: number | null
+          id?: string
+          ingredient_count_delta?: number | null
+          ingredient_improvement_score?: number
+          nutrition_improvement_score?: number
+          original_product_id?: string
+          overall_recommendation_score?: number
+          price_similarity_score?: number
+          primary_reason?: string | null
+          protein_delta?: number | null
+          purpose_match_score?: number
+          rank?: number | null
+          recommendation_algorithm_version?: string
+          recommendation_confidence?: string
+          recommended_product_id?: string
+          rule_version?: number
+          salt_delta?: number | null
+          saturated_fat_delta?: number | null
+          score_delta?: number | null
+          secondary_reason?: string | null
+          slainte_score_delta?: number | null
+          sugar_delta?: number | null
+          sweetener_delta?: number | null
+          tertiary_reason?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_recommendations_original_product_id_fkey"
+            columns: ["original_product_id"]
+            isOneToOne: false
+            referencedRelation: "recommendation_products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_recommendations_recommended_product_id_fkey"
+            columns: ["recommended_product_id"]
+            isOneToOne: false
+            referencedRelation: "recommendation_products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       products: {
         Row: {
           additives: string[]
@@ -681,6 +828,559 @@ export type Database = {
         }
         Relationships: []
       }
+      recommendation_categories: {
+        Row: {
+          created_at: string
+          exclude_keyword: string[]
+          id: string
+          is_active: boolean
+          match_keyword: string[]
+          name: string
+          parent_id: string | null
+          purpose: string | null
+          slug: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          exclude_keyword?: string[]
+          id?: string
+          is_active?: boolean
+          match_keyword?: string[]
+          name: string
+          parent_id?: string | null
+          purpose?: string | null
+          slug: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          exclude_keyword?: string[]
+          id?: string
+          is_active?: boolean
+          match_keyword?: string[]
+          name?: string
+          parent_id?: string | null
+          purpose?: string | null
+          slug?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recommendation_categories_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "recommendation_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      recommendation_product_ingredients: {
+        Row: {
+          attention_score: number | null
+          created_at: string
+          e_number: string | null
+          id: string
+          is_added_sugar: boolean
+          is_additive: boolean
+          is_artificial_sweetener: boolean
+          normalised_name: string | null
+          position: number
+          product_id: string
+          raw_text: string | null
+          source_confidence: string | null
+          updated_at: string
+        }
+        Insert: {
+          attention_score?: number | null
+          created_at?: string
+          e_number?: string | null
+          id?: string
+          is_added_sugar?: boolean
+          is_additive?: boolean
+          is_artificial_sweetener?: boolean
+          normalised_name?: string | null
+          position: number
+          product_id: string
+          raw_text?: string | null
+          source_confidence?: string | null
+          updated_at?: string
+        }
+        Update: {
+          attention_score?: number | null
+          created_at?: string
+          e_number?: string | null
+          id?: string
+          is_added_sugar?: boolean
+          is_additive?: boolean
+          is_artificial_sweetener?: boolean
+          normalised_name?: string | null
+          position?: number
+          product_id?: string
+          raw_text?: string | null
+          source_confidence?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recommendation_product_ingredients_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "recommendation_products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      recommendation_product_nutrition: {
+        Row: {
+          added_sugars_g_100g: number | null
+          carbohydrate_g_100g: number | null
+          created_at: string
+          energy_kcal_100g: number | null
+          energy_kcal_serving: number | null
+          energy_kj_100g: number | null
+          fat_g_100g: number | null
+          fibre_g_100g: number | null
+          fibre_g_serving: number | null
+          id: string
+          nutrition_confidence: string
+          nutrition_source: string | null
+          product_id: string
+          protein_g_100g: number | null
+          protein_g_serving: number | null
+          salt_g_100g: number | null
+          salt_g_serving: number | null
+          saturated_fat_g_100g: number | null
+          saturated_fat_g_serving: number | null
+          sodium_g_100g: number | null
+          sugars_g_100g: number | null
+          sugars_g_serving: number | null
+          updated_at: string
+        }
+        Insert: {
+          added_sugars_g_100g?: number | null
+          carbohydrate_g_100g?: number | null
+          created_at?: string
+          energy_kcal_100g?: number | null
+          energy_kcal_serving?: number | null
+          energy_kj_100g?: number | null
+          fat_g_100g?: number | null
+          fibre_g_100g?: number | null
+          fibre_g_serving?: number | null
+          id?: string
+          nutrition_confidence?: string
+          nutrition_source?: string | null
+          product_id: string
+          protein_g_100g?: number | null
+          protein_g_serving?: number | null
+          salt_g_100g?: number | null
+          salt_g_serving?: number | null
+          saturated_fat_g_100g?: number | null
+          saturated_fat_g_serving?: number | null
+          sodium_g_100g?: number | null
+          sugars_g_100g?: number | null
+          sugars_g_serving?: number | null
+          updated_at?: string
+        }
+        Update: {
+          added_sugars_g_100g?: number | null
+          carbohydrate_g_100g?: number | null
+          created_at?: string
+          energy_kcal_100g?: number | null
+          energy_kcal_serving?: number | null
+          energy_kj_100g?: number | null
+          fat_g_100g?: number | null
+          fibre_g_100g?: number | null
+          fibre_g_serving?: number | null
+          id?: string
+          nutrition_confidence?: string
+          nutrition_source?: string | null
+          product_id?: string
+          protein_g_100g?: number | null
+          protein_g_serving?: number | null
+          salt_g_100g?: number | null
+          salt_g_serving?: number | null
+          saturated_fat_g_100g?: number | null
+          saturated_fat_g_serving?: number | null
+          sodium_g_100g?: number | null
+          sugars_g_100g?: number | null
+          sugars_g_serving?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recommendation_product_nutrition_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: true
+            referencedRelation: "recommendation_products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      recommendation_product_retailers: {
+        Row: {
+          country: string
+          created_at: string
+          data_source: string
+          id: string
+          irish_available: boolean
+          last_price_checked: string | null
+          online_available: boolean
+          price_eur: number | null
+          product_id: string
+          retailer: string
+          retailer_url: string | null
+          updated_at: string
+        }
+        Insert: {
+          country?: string
+          created_at?: string
+          data_source: string
+          id?: string
+          irish_available?: boolean
+          last_price_checked?: string | null
+          online_available?: boolean
+          price_eur?: number | null
+          product_id: string
+          retailer: string
+          retailer_url?: string | null
+          updated_at?: string
+        }
+        Update: {
+          country?: string
+          created_at?: string
+          data_source?: string
+          id?: string
+          irish_available?: boolean
+          last_price_checked?: string | null
+          online_available?: boolean
+          price_eur?: number | null
+          product_id?: string
+          retailer?: string
+          retailer_url?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recommendation_product_retailers_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "recommendation_products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      recommendation_product_tags: {
+        Row: {
+          confidence: string
+          created_at: string
+          id: string
+          product_id: string
+          source: string
+          tag_id: string
+          updated_at: string
+        }
+        Insert: {
+          confidence?: string
+          created_at?: string
+          id?: string
+          product_id: string
+          source: string
+          tag_id: string
+          updated_at?: string
+        }
+        Update: {
+          confidence?: string
+          created_at?: string
+          id?: string
+          product_id?: string
+          source?: string
+          tag_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recommendation_product_tags_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "recommendation_products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recommendation_product_tags_tag_id_fkey"
+            columns: ["tag_id"]
+            isOneToOne: false
+            referencedRelation: "dietary_tags"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      recommendation_products: {
+        Row: {
+          additive_count: number | null
+          artificial_sweetener_count: number | null
+          availability_status: string
+          barcode: string
+          brand: string | null
+          calories: number | null
+          carbohydrates: number | null
+          category_confidence: string
+          category_id: string | null
+          country: string | null
+          created_at: string
+          data_confidence: string
+          data_source: string
+          fibre: number | null
+          id: string
+          image_url: string | null
+          ingredient_count: number | null
+          ingredient_profile: Json
+          irish_available: boolean
+          last_price_checked: string | null
+          last_verified: string | null
+          needs_verification: boolean
+          nutrition_profile: Json
+          price: number | null
+          price_eur: number | null
+          price_per_100g: number | null
+          price_per_serving: number | null
+          product_name: string
+          protein: number | null
+          retailer: string | null
+          salt: number | null
+          saturated_fat: number | null
+          serving_size: string | null
+          short_name: string | null
+          slainte_band: string | null
+          slainte_score: number | null
+          subcategory_id: string | null
+          sugar: number | null
+          total_fat: number | null
+          updated_at: string
+        }
+        Insert: {
+          additive_count?: number | null
+          artificial_sweetener_count?: number | null
+          availability_status?: string
+          barcode: string
+          brand?: string | null
+          calories?: number | null
+          carbohydrates?: number | null
+          category_confidence?: string
+          category_id?: string | null
+          country?: string | null
+          created_at?: string
+          data_confidence?: string
+          data_source: string
+          fibre?: number | null
+          id?: string
+          image_url?: string | null
+          ingredient_count?: number | null
+          ingredient_profile?: Json
+          irish_available?: boolean
+          last_price_checked?: string | null
+          last_verified?: string | null
+          needs_verification?: boolean
+          nutrition_profile?: Json
+          price?: number | null
+          price_eur?: number | null
+          price_per_100g?: number | null
+          price_per_serving?: number | null
+          product_name: string
+          protein?: number | null
+          retailer?: string | null
+          salt?: number | null
+          saturated_fat?: number | null
+          serving_size?: string | null
+          short_name?: string | null
+          slainte_band?: string | null
+          slainte_score?: number | null
+          subcategory_id?: string | null
+          sugar?: number | null
+          total_fat?: number | null
+          updated_at?: string
+        }
+        Update: {
+          additive_count?: number | null
+          artificial_sweetener_count?: number | null
+          availability_status?: string
+          barcode?: string
+          brand?: string | null
+          calories?: number | null
+          carbohydrates?: number | null
+          category_confidence?: string
+          category_id?: string | null
+          country?: string | null
+          created_at?: string
+          data_confidence?: string
+          data_source?: string
+          fibre?: number | null
+          id?: string
+          image_url?: string | null
+          ingredient_count?: number | null
+          ingredient_profile?: Json
+          irish_available?: boolean
+          last_price_checked?: string | null
+          last_verified?: string | null
+          needs_verification?: boolean
+          nutrition_profile?: Json
+          price?: number | null
+          price_eur?: number | null
+          price_per_100g?: number | null
+          price_per_serving?: number | null
+          product_name?: string
+          protein?: number | null
+          retailer?: string | null
+          salt?: number | null
+          saturated_fat?: number | null
+          serving_size?: string | null
+          short_name?: string | null
+          slainte_band?: string | null
+          slainte_score?: number | null
+          subcategory_id?: string | null
+          sugar?: number | null
+          total_fat?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recommendation_products_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "recommendation_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recommendation_products_subcategory_id_fkey"
+            columns: ["subcategory_id"]
+            isOneToOne: false
+            referencedRelation: "recommendation_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      recommendation_reason_templates: {
+        Row: {
+          created_at: string
+          id: string
+          is_active: boolean
+          metric: string | null
+          priority: number
+          reason_code: string
+          template: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          metric?: string | null
+          priority?: number
+          reason_code: string
+          template: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          metric?: string | null
+          priority?: number
+          reason_code?: string
+          template?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      recommendation_rules: {
+        Row: {
+          category_id: string
+          created_at: string
+          explanation: string
+          id: string
+          is_active: boolean
+          metric: string
+          operator: string
+          priority: number
+          recommendation_direction: string
+          rule_version: number
+          severity: string
+          threshold: number
+          updated_at: string
+        }
+        Insert: {
+          category_id: string
+          created_at?: string
+          explanation: string
+          id?: string
+          is_active?: boolean
+          metric: string
+          operator: string
+          priority?: number
+          recommendation_direction: string
+          rule_version?: number
+          severity: string
+          threshold: number
+          updated_at?: string
+        }
+        Update: {
+          category_id?: string
+          created_at?: string
+          explanation?: string
+          id?: string
+          is_active?: boolean
+          metric?: string
+          operator?: string
+          priority?: number
+          recommendation_direction?: string
+          rule_version?: number
+          severity?: string
+          threshold?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recommendation_rules_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "recommendation_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      recommendation_settings: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          setting_key: string
+          setting_value: Json
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          setting_key: string
+          setting_value: Json
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          setting_key?: string
+          setting_value?: Json
+          updated_at?: string
+        }
+        Relationships: []
+      }
       scans: {
         Row: {
           barcode: string
@@ -747,6 +1447,30 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -755,7 +1479,7 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "moderator" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -882,6 +1606,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "moderator", "user"],
+    },
   },
 } as const
