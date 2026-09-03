@@ -32,12 +32,34 @@ function hasExtremeNutrient(product: Product): boolean {
 }
 
 /** True for table salts, seasonings and stock cubes, which are eaten in grams. */
-function isSeasoning(product: Product): boolean {
-  const text = [product.name, product.category, ...(product.nutriments.categoryTags ?? [])]
+/** Text used to classify a product by name, brand and category tags. */
+function classificationText(product: Product): string {
+  return [product.name, product.brand, product.category, ...(product.nutriments.categoryTags ?? [])]
     .filter(Boolean)
     .join(" ");
-  return SEASONING_PATTERN.test(text);
 }
+
+/** True for table salts, seasonings and stock cubes, which are eaten in grams. */
+function isSeasoning(product: Product): boolean {
+  return SEASONING_PATTERN.test(classificationText(product));
+}
+
+/** True for sauces, dressings and condiments, which are eaten by the spoon. */
+function isCondiment(product: Product): boolean {
+  return CONDIMENT_PATTERN.test(classificationText(product));
+}
+
+/** True when a condiment is dense enough per 100 g to be capped at Poor. */
+function isDenseCondiment(product: Product): boolean {
+  if (!isCondiment(product)) return false;
+  const n = product.nutriments;
+  return (
+    (n.fat100g !== undefined && n.fat100g >= CONDIMENT_DENSITY.fat100g) ||
+    (n.salt100g !== undefined && n.salt100g >= CONDIMENT_DENSITY.salt100g) ||
+    (n.sugars100g !== undefined && n.sugars100g >= CONDIMENT_DENSITY.sugars100g)
+  );
+}
+
 
 export function scoreBand(score: number): ScoreBand {
   return bandFor(score).band;
