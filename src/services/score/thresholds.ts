@@ -149,6 +149,26 @@ export const SEASONING_PATTERN =
   /\bsalts?\b|seasoning|table salt|sea salt|stock cube|bouillon|gravy granul|spice mix|meat rub/i;
 
 /**
+ * Sauces, dressings and condiments are eaten by the spoon, not by the 100 g.
+ * A clean ingredient list must not lift them above what their own nutrition
+ * supports, so they are treated like seasonings above.
+ */
+export const CONDIMENT_PATTERN =
+  /mayonnaise|\bmayo\b|ketchup|\branch\b|dressing|salad cream|relish|\bsauces?\b|\bgravy\b|mustard|aioli|\bbbq\b|barbecue|sweet chilli|sweet chili|hot sauce|sriracha|pesto|\bdips?\b|tartare|salsa|\bmarinade\b|\bchutney\b/i;
+
+/**
+ * A condiment dense on any of these per 100 g is capped in the Poor band. Light
+ * condiments fall below every line here and are scored on their own merits.
+ */
+export const CONDIMENT_DENSITY = {
+  fat100g: 20,
+  salt100g: 1.2,
+  sugars100g: 15,
+} as const;
+
+
+
+/**
  * Presentation-only scales for the nutrient panel bars. Each scale is four
  * segments defined by five breakpoints, ordered from the first to the last
  * boundary. `direction` says which end is good: "lowerBetter" paints
