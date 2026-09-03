@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { getProductByBarcode, submitProduct } from "@/services/products/products.functions";
 import type { Product } from "@/services/products/types";
+import { shortProductName } from "@/services/products/displayName";
 import { buildNutrientPanel } from "@/services/score/nutrientPanel";
 import { NutrientPanel } from "@/components/nura/nutrient-panel";
 import { calculateFoodScore } from "@/services/score/foodScore";
