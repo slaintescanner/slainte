@@ -21,6 +21,8 @@ export interface NutrientPanelRow {
   concern: Concern;
   /** Optional graded scale shown when the row is expanded. */
   scale?: NutrientScaleRow;
+  /** Non-numeric expandable content, e.g. the additive list. */
+  expandable?: "additives";
 }
 
 export interface NutrientScaleRow {
@@ -175,7 +177,9 @@ export function buildNutrientPanel(
             ? "Contains additives worth a look"
             : "Additives with no attention flags",
       concern,
+      expandable: "additives",
     });
+
   } else {
     positives.push({
       key: "additives",
