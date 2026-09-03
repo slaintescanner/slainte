@@ -40,41 +40,14 @@ function dotClass(concern: Concern): string {
 const GOOD_TO_BAD = ["bg-risk-free", "bg-risk-low", "bg-risk-moderate", "bg-risk-high"];
 
 function tick(value: number): string {
-  return Number.isInteger(value) ? `${value}` : `${value}`;
-}
-
-/** Position of the value on a four segment scale, as a 0-100 percentage. */
-function markerPercent(scale: NutrientScaleRow): number {
-  const points = scale.breakpoints;
-  const last = points[points.length - 1] ?? 0;
-  if (scale.value <= (points[0] ?? 0)) return 0;
-  if (scale.value >= last) return 100;
-  for (let i = 0; i < points.length - 1; i += 1) {
-    const start = points[i] ?? 0;
-    const end = points[i + 1] ?? 0;
-    if (scale.value <= end) {
-      const within = end === start ? 0 : (scale.value - start) / (end - start);
-      return ((i + within) / (points.length - 1)) * 100;
-    }
-  }
-  return 100;
+  return `${value}`;
 }
 
 function ScaleBar({ scale }: { scale: NutrientScaleRow }) {
   const colours = scale.direction === "lowerBetter" ? GOOD_TO_BAD : [...GOOD_TO_BAD].reverse();
-  const percent = markerPercent(scale);
   return (
-    <div className="pb-4 pl-9 pr-1 pt-2">
-      <div className="relative pl-1 pr-3 pt-6 pb-1">
-        <span
-          className="absolute top-0 h-5 w-5 -translate-x-1/2 text-foreground"
-          style={{ left: `${percent}%` }}
-          aria-hidden
-        >
-          <svg viewBox="0 0 24 24" fill="currentColor" className="h-full w-full">
-            <path d="M12 4l10 16H2L12 4z" />
-          </svg>
-        </span>
+    <div className="pb-4 pl-9 pr-1 pt-1">
+      <div className="pb-1 pl-1 pr-3">
         <div className="flex h-1.5 overflow-hidden rounded-full">
           {colours.map((colour, index) => (
             <span key={index} className={`h-full flex-1 ${colour}`} />
@@ -92,6 +65,7 @@ function ScaleBar({ scale }: { scale: NutrientScaleRow }) {
     </div>
   );
 }
+
 
 function RowBody({ row }: { row: NutrientPanelRow }) {
   const Icon = ICONS[row.icon];
