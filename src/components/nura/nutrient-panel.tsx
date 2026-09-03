@@ -5,7 +5,12 @@ import type {
   NutrientPanelRow,
   NutrientScaleRow,
 } from "@/services/score/nutrientPanel";
-import type { Concern } from "@/services/score/types";
+import type { Concern, IngredientAssessment } from "@/services/score/types";
+import {
+  ADDITIVE_ORDER,
+  AdditiveDetail,
+  additiveTone,
+} from "@/components/nura/additive-detail";
 import {
   Accordion,
   AccordionContent,
@@ -40,41 +45,14 @@ function dotClass(concern: Concern): string {
 const GOOD_TO_BAD = ["bg-risk-free", "bg-risk-low", "bg-risk-moderate", "bg-risk-high"];
 
 function tick(value: number): string {
-  return Number.isInteger(value) ? `${value}` : `${value}`;
-}
-
-/** Position of the value on a four segment scale, as a 0-100 percentage. */
-function markerPercent(scale: NutrientScaleRow): number {
-  const points = scale.breakpoints;
-  const last = points[points.length - 1] ?? 0;
-  if (scale.value <= (points[0] ?? 0)) return 0;
-  if (scale.value >= last) return 100;
-  for (let i = 0; i < points.length - 1; i += 1) {
-    const start = points[i] ?? 0;
-    const end = points[i + 1] ?? 0;
-    if (scale.value <= end) {
-      const within = end === start ? 0 : (scale.value - start) / (end - start);
-      return ((i + within) / (points.length - 1)) * 100;
-    }
-  }
-  return 100;
+  return `${value}`;
 }
 
 function ScaleBar({ scale }: { scale: NutrientScaleRow }) {
   const colours = scale.direction === "lowerBetter" ? GOOD_TO_BAD : [...GOOD_TO_BAD].reverse();
-  const percent = markerPercent(scale);
   return (
-    <div className="pb-4 pl-9 pr-1 pt-2">
-      <div className="relative pl-1 pr-3 pt-6 pb-1">
-        <span
-          className="absolute top-0 h-5 w-5 -translate-x-1/2 text-foreground"
-          style={{ left: `${percent}%` }}
-          aria-hidden
-        >
-          <svg viewBox="0 0 24 24" fill="currentColor" className="h-full w-full">
-            <path d="M12 4l10 16H2L12 4z" />
-          </svg>
-        </span>
+    <div className="pb-4 pl-9 pr-1 pt-1">
+      <div className="pb-1 pl-1 pr-3">
         <div className="flex h-1.5 overflow-hidden rounded-full">
           {colours.map((colour, index) => (
             <span key={index} className={`h-full flex-1 ${colour}`} />
@@ -93,6 +71,7 @@ function ScaleBar({ scale }: { scale: NutrientScaleRow }) {
   );
 }
 
+
 function RowBody({ row }: { row: NutrientPanelRow }) {
   const Icon = ICONS[row.icon];
   return (
@@ -110,8 +89,27 @@ function RowBody({ row }: { row: NutrientPanelRow }) {
   );
 }
 
-function Row({ row }: { row: NutrientPanelRow }) {
-  if (!row.scale) {
+function AdditiveList({ additives }: { additives: IngredientAssessment[] }) {
+  const sorted = [...additives].sort(
+    (a, b) => ADDITIVE_ORDER.indexOf(a.concern) - ADDITIVE_ORDER.indexOf(b.concern),
+  );
+  return (
+    <ul className="space-y-3 pb-4 pl-9 pr-1 pt-1">
+      {sorted.map((item) => (
+        <li
+          key={item.normalizedName}
+          className={`rounded-xl border bg-background p-4 ${additiveTone(item.concern).ring}`}
+        >
+          <AdditiveDetail item={item} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Row({ row, additives }: { row: NutrientPanelRow; additives: IngredientAssessment[] }) {
+  const showAdditives = row.expandable === "additives" && additives.length > 0;
+  if (!row.scale && !showAdditives) {
     return (
       <div className="flex border-b border-border py-4 last:border-0">
         <RowBody row={row} />
@@ -125,13 +123,25 @@ function Row({ row }: { row: NutrientPanelRow }) {
         <RowBody row={row} />
       </AccordionTrigger>
       <AccordionContent>
-        <ScaleBar scale={row.scale} />
+        {showAdditives ? (
+          <AdditiveList additives={additives} />
+        ) : row.scale ? (
+          <ScaleBar scale={row.scale} />
+        ) : null}
       </AccordionContent>
     </AccordionItem>
   );
 }
 
-function Group({ title, rows }: { title: string; rows: NutrientPanelRow[] }) {
+function Group({
+  title,
+  rows,
+  additives,
+}: {
+  title: string;
+  rows: NutrientPanelRow[];
+  additives: IngredientAssessment[];
+}) {
   if (rows.length === 0) return null;
   return (
     <section className="rounded-2xl border border-border bg-card px-5 py-4">
@@ -141,7 +151,7 @@ function Group({ title, rows }: { title: string; rows: NutrientPanelRow[] }) {
       </header>
       <Accordion type="multiple" className="pt-1">
         {rows.map((row) => (
-          <Row key={row.key} row={row} />
+          <Row key={row.key} row={row} additives={additives} />
         ))}
       </Accordion>
     </section>
@@ -151,15 +161,18 @@ function Group({ title, rows }: { title: string; rows: NutrientPanelRow[] }) {
 export function NutrientPanel({
   negatives,
   positives,
+  additives = [],
 }: {
   negatives: NutrientPanelRow[];
   positives: NutrientPanelRow[];
+  additives?: IngredientAssessment[];
 }) {
   if (negatives.length === 0 && positives.length === 0) return null;
   return (
     <div className="space-y-3">
-      <Group title="Negatives" rows={negatives} />
-      <Group title="Positives" rows={positives} />
+      <Group title="Negatives" rows={negatives} additives={additives} />
+      <Group title="Positives" rows={positives} additives={additives} />
     </div>
   );
 }
+

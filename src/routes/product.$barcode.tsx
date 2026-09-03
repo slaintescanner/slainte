@@ -117,7 +117,7 @@ function ProductPage() {
         {score ? (
           <div className="space-y-3">
             <ScoreCard result={score} />
-            <NutrientPanel {...buildNutrientPanel(product, score)} />
+            <NutrientPanel {...buildNutrientPanel(product, score)} additives={score.additives} />
           </div>
         ) : (
           <section className="space-y-3 rounded-2xl border border-border bg-card p-8 text-center">
