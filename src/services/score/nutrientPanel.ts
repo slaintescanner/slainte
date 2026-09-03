@@ -1,0 +1,202 @@
+import type { Product } from "@/services/products/types";
+import { NUTRIENT_CUTOFFS } from "./thresholds";
+import type { Concern, SláinteScoreResult } from "./types";
+
+export type NutrientIcon =
+  | "energy"
+  | "sugars"
+  | "saturatedFat"
+  | "salt"
+  | "fibre"
+  | "protein"
+  | "additives";
+
+export interface NutrientPanelRow {
+  key: string;
+  label: string;
+  icon: NutrientIcon;
+  /** Preformatted raw value, e.g. "1.4 g" or "6". */
+  value: string;
+  verdict: string;
+  concern: Concern;
+}
+
+export interface NutrientPanel {
+  negatives: NutrientPanelRow[];
+  positives: NutrientPanelRow[];
+}
+
+const NEGATIVE_ORDER: Concern[] = ["high", "moderate", "low", "none"];
+const POSITIVE_ORDER: Concern[] = ["none", "low", "moderate", "high"];
+
+function round2(value: number): number {
+  return Math.round(value * 100) / 100;
+}
+
+/** Concern for a Nutri-Score negative component, from its own points. */
+function negativeConcern(points: number): Concern {
+  if (points >= 7) return "high";
+  if (points >= 4) return "moderate";
+  if (points >= 1) return "low";
+  return "none";
+}
+
+/** Concern for a Nutri-Score positive component, from its own points. */
+function positiveConcern(points: number): Concern {
+  if (points >= 3) return "none";
+  if (points >= 1) return "low";
+  return "moderate";
+}
+
+function level(points: number, high: string, some: string, little: string): string {
+  if (points >= 7) return high;
+  if (points >= 4) return some;
+  return little;
+}
+
+export function buildNutrientPanel(
+  product: Product,
+  result: SláinteScoreResult,
+): NutrientPanel {
+  const n = product.nutriments;
+  const c = result.nutrition.components;
+  const negatives: NutrientPanelRow[] = [];
+  const positives: NutrientPanelRow[] = [];
+
+  if (typeof n.energyKcal100g === "number") {
+    const points = c.energy ?? 0;
+    negatives.push({
+      key: "energy",
+      label: "Energy",
+      icon: "energy",
+      value: `${Math.round(n.energyKcal100g)} kcal`,
+      verdict: level(
+        points,
+        "Energy dense for its category",
+        "A moderate amount of energy",
+        "Light in energy",
+      ),
+      concern: negativeConcern(points),
+    });
+  }
+
+  if (typeof n.sugars100g === "number") {
+    const points = c.sugars ?? 0;
+    const verdict =
+      n.sugars100g >= NUTRIENT_CUTOFFS.sugarsHigh
+        ? "High in sugars"
+        : n.sugars100g <= NUTRIENT_CUTOFFS.sugarsLow
+          ? "Low in sugars"
+          : "A moderate amount of sugars";
+    negatives.push({
+      key: "sugars",
+      label: "Sugars",
+      icon: "sugars",
+      value: `${round2(n.sugars100g)} g`,
+      verdict,
+      concern: negativeConcern(points),
+    });
+  }
+
+  if (typeof n.saturatedFat100g === "number") {
+    const points = c.saturatedFat ?? 0;
+    negatives.push({
+      key: "saturatedFat",
+      label: "Saturated fat",
+      icon: "saturatedFat",
+      value: `${round2(n.saturatedFat100g)} g`,
+      verdict: level(
+        points,
+        "High in saturated fat",
+        "A moderate amount of saturated fat",
+        "Low in saturated fat",
+      ),
+      concern: negativeConcern(points),
+    });
+  }
+
+  if (typeof n.salt100g === "number") {
+    const points = c.salt ?? 0;
+    const verdict =
+      n.salt100g >= NUTRIENT_CUTOFFS.saltHigh
+        ? "Salt is on the high side"
+        : level(points, "Salt is on the high side", "A moderate amount of salt", "Low in salt");
+    negatives.push({
+      key: "salt",
+      label: "Salt",
+      icon: "salt",
+      value: `${round2(n.salt100g)} g`,
+      verdict,
+      concern: negativeConcern(points),
+    });
+  }
+
+  // Additives fold into the same list rather than sitting in their own box.
+  const high = result.additives.filter((item) => item.concern === "high").length;
+  const moderate = result.additives.filter((item) => item.concern === "moderate").length;
+  const total = result.additives.length;
+  if (total > 0) {
+    const concern: Concern = high > 0 ? "high" : moderate > 0 ? "moderate" : "low";
+    negatives.push({
+      key: "additives",
+      label: "Additives",
+      icon: "additives",
+      value: `${total}`,
+      verdict:
+        high > 0
+          ? "Contains additives to avoid"
+          : moderate > 0
+            ? "Contains additives worth a look"
+            : "Additives with no attention flags",
+      concern,
+    });
+  } else {
+    positives.push({
+      key: "additives",
+      label: "Additives",
+      icon: "additives",
+      value: "0",
+      verdict: "No additives declared on this label",
+      concern: "none",
+    });
+  }
+
+  if (typeof n.fibre100g === "number") {
+    const points = c.fibre ?? 0;
+    const concern = positiveConcern(points);
+    const row: NutrientPanelRow = {
+      key: "fibre",
+      label: "Fibre",
+      icon: "fibre",
+      value: `${round2(n.fibre100g)} g`,
+      verdict:
+        n.fibre100g >= NUTRIENT_CUTOFFS.fibreGood
+          ? "Good source of fibre"
+          : points >= 1
+            ? "Some fibre"
+            : "Little fibre",
+      concern,
+    };
+    if (points >= 1) positives.push(row);
+    else negatives.push({ ...row, concern: "low" });
+  }
+
+  if (typeof n.protein100g === "number") {
+    const points = c.protein ?? 0;
+    const row: NutrientPanelRow = {
+      key: "protein",
+      label: "Protein",
+      icon: "protein",
+      value: `${round2(n.protein100g)} g`,
+      verdict: points >= 3 ? "Good source of protein" : points >= 1 ? "Some protein" : "Little protein",
+      concern: positiveConcern(points),
+    };
+    if (points >= 1) positives.push(row);
+    else negatives.push({ ...row, concern: "low" });
+  }
+
+  negatives.sort((a, b) => NEGATIVE_ORDER.indexOf(a.concern) - NEGATIVE_ORDER.indexOf(b.concern));
+  positives.sort((a, b) => POSITIVE_ORDER.indexOf(a.concern) - POSITIVE_ORDER.indexOf(b.concern));
+
+  return { negatives, positives };
+}

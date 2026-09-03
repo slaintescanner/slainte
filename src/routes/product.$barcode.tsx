@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { getProductByBarcode, submitProduct } from "@/services/products/products.functions";
 import type { Product } from "@/services/products/types";
+import { buildNutrientPanel } from "@/services/score/nutrientPanel";
+import { NutrientPanel } from "@/components/nura/nutrient-panel";
 import { calculateFoodScore } from "@/services/score/foodScore";
 import { ScoreCard } from "@/components/nura/score-card";
 import { IngredientBreakdown } from "@/components/nura/ingredient-breakdown";
@@ -145,7 +147,7 @@ function ProductPage() {
           </section>
         )}
 
-        {score && <AdditiveBreakdown additives={score.additives} />}
+        {score && <NutrientPanel {...buildNutrientPanel(product, score)} />}
 
         {data.dataLayer && <AllergenPanel allergens={data.dataLayer.allergens} />}
 
@@ -153,9 +155,9 @@ function ProductPage() {
           <LabelCapture barcode={product.barcode} missing={data.dataLayer?.missing ?? []} />
         )}
 
-        <Nutrition product={product} />
-
         <IngredientBreakdown entries={assessIngredientList(product)} />
+
+        {score && <AdditiveBreakdown additives={score.additives} />}
 
 
         {data.dataLayer && <DataQualityPanel layer={data.dataLayer} barcode={product.barcode} />}
@@ -183,46 +185,6 @@ function ProductPage() {
         </div>
       </article>
     </Shell>
-  );
-}
-
-function Nutrition({ product }: { product: Product }) {
-  const rows: Array<[string, number | undefined, string]> = [
-    ["Energy", product.nutriments.energyKcal100g, "kcal"],
-    ["Sugars", product.nutriments.sugars100g, "g"],
-    ["Saturated fat", product.nutriments.saturatedFat100g, "g"],
-    ["Salt", product.nutriments.salt100g, "g"],
-    ["Fibre", product.nutriments.fibre100g, "g"],
-    ["Protein", product.nutriments.protein100g, "g"],
-  ];
-  const present = rows.filter(([, value]) => typeof value === "number");
-  if (present.length === 0) return null;
-
-  return (
-    <section className="space-y-4">
-      <h2 className="text-lg font-bold sm:text-xl">Nutrition per 100 g</h2>
-      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {present.map(([label, value, unit]) => {
-          const display =
-            typeof value === "number"
-              ? unit === "kcal"
-                ? Math.round(value)
-                : Math.round(value * 100) / 100
-              : value;
-          return (
-
-            <div key={label} className="rounded-xl border border-border bg-card p-4 text-center">
-              <dt className="text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">
-                {label}
-              </dt>
-              <dd className="pt-1 text-xl font-bold">
-                {display} {unit}
-              </dd>
-            </div>
-          );
-        })}
-      </dl>
-    </section>
   );
 }
 
