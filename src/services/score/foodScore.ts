@@ -245,18 +245,28 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
 
   // A clean additive list lifts a product, but only so far above what its own
   // nutrition supports, and a sweetened product never reaches Excellent. When a
-  // single nutrient is extreme, or the product is a seasoning or condiment eaten
-  // by the spoon, that headroom is suspended entirely.
+  // single nutrient is extreme, or the product is a seasoning, condiment or
+  // savoury snack, that headroom is suspended entirely.
   const noHeadroom =
-    hasExtremeNutrient(product) || isSeasoning(product) || isCondiment(product);
+    hasExtremeNutrient(product) ||
+    isSeasoning(product) ||
+    isCondiment(product) ||
+    isSavourySnack(product);
   const ceilings = [
     100,
     nutrition.normalizedScore + (noHeadroom ? 0 : SCORE_CAPS.nutritionHeadroom),
   ];
   if (sweeteners.length > 0) ceilings.push(SCORE_CAPS.sweetenedMax);
   if (isDenseCondiment(product)) ceilings.push(SCORE_CAPS.condimentMax);
+  if (isDenseSnack(product)) ceilings.push(SCORE_CAPS.snackMax);
 
-  const score = Math.max(0, Math.min(...ceilings, Math.round(weighted - penalty)));
+  const capped = Math.max(0, Math.min(...ceilings, Math.round(weighted - penalty)));
+  // An unprocessed, single-ingredient food is never ranked below a processed
+  // snack or sauce, however high one of its natural nutrients runs.
+  const score = isWholeFood(product, additiveTags)
+    ? Math.max(capped, SCORE_FLOORS.wholeFood)
+    : capped;
+
 
   const n = product.nutriments;
   const checks: ConfidenceCheck[] = [
