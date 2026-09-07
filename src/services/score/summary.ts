@@ -5,10 +5,9 @@ import type { NutrientPanel } from "./nutrientPanel";
  * line is an existing nutrient row verdict, so nothing new is claimed here.
  */
 export function summaryPoints(panel: NutrientPanel): string[] {
-  const strengths = panel.positives.map((row) => row.verdict);
-  const worst = panel.negatives.filter((row) => row.concern === "high").map((row) => row.verdict);
-  return [...strengths.slice(0, 3), ...worst.slice(0, 1)];
+  return panel.positives.slice(0, 4).map((row) => row.verdict);
 }
+
 
 /**
  * One factual line explaining the result, built from the reason lines the
