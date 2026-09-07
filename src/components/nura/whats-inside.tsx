@@ -183,7 +183,7 @@ export function WhatsInside({
   positives: NutrientPanelRow[];
   additives?: IngredientAssessment[];
 }) {
-  const isAdditive = (row: NutrientPanelRow) => row.expandable === "additives";
+  const isAdditive = (row: NutrientPanelRow) => row.key === "additives";
   const additiveRow = [...positives, ...negatives].find(isAdditive);
   const good = positives.filter((row) => !isAdditive(row));
   const watch = negatives.filter((row) => !isAdditive(row));
