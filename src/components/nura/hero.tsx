@@ -16,7 +16,7 @@ export function Hero() {
             Make better choices for your health.
           </h1>
           <p className="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground sm:text-xl lg:mx-0">
-            Scan food and supplements to get a simple 0 to 100 Sláinte Score. Understand what's actually in the products you consume.
+            Scan barcodes for free. Understand what's actually in the products you consume.
           </p>
           <div className="mt-8 flex flex-col items-center gap-3 lg:items-start">
             <Button
