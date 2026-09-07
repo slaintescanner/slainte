@@ -14,8 +14,8 @@ import { buildDietContext } from "@/services/score/dailyReference";
 import { calculateFoodScore } from "@/services/score/foodScore";
 import { ScoreHero } from "@/components/nura/score-hero";
 import { WhyThisScore } from "@/components/nura/why-this-score";
-import { BetterChoices } from "@/components/nura/better-choices";
-import { summaryPoints, whyThisScore } from "@/services/score/summary";
+import { BetterChoices, MethodologyLink } from "@/components/nura/better-choices";
+import { scoreHighlights, whyThisScore } from "@/services/score/summary";
 import { ProductImage } from "@/components/nura/product-image";
 
 import { LabelCapture } from "@/components/nura/label-capture";
@@ -129,11 +129,12 @@ function ProductPage() {
 
         {score ? (
           <div className="space-y-4">
-            <ScoreHero result={score} summary={summaryPoints(panel!)} />
+            <ScoreHero result={score} highlights={scoreHighlights(panel!)} />
             <DietContextChips context={buildDietContext(product, score)} />
             <WhatsInside {...panel!} additives={score.additives} />
-            <WhyThisScore reasons={whyThisScore(score.reasons)} />
+            <WhyThisScore score={score.score} reasons={whyThisScore(score.reasons)} />
             <BetterChoices score={score.score} />
+            <MethodologyLink />
           </div>
         ) : (
           <section className="space-y-3 rounded-2xl border border-border bg-card p-8 text-center">
@@ -152,20 +153,6 @@ function ProductPage() {
           <LabelCapture barcode={product.barcode} missing={data.dataLayer?.missing ?? []} />
         )}
 
-
-        <section className="rounded-3xl border border-border bg-card px-5 py-6 sm:px-7">
-          <h2 className="text-base font-bold">How Sláinte scores products</h2>
-          <p className="pt-2 text-sm text-muted-foreground">
-            Sláinte looks at nutrition, ingredients and additives to give each product a score out
-            of 100.
-          </p>
-          <Link
-            to="/slainte-score"
-            className="mt-3 inline-flex text-sm font-bold text-primary underline underline-offset-4 hover:opacity-80"
-          >
-            Learn how we score →
-          </Link>
-        </section>
 
         <p className="text-center text-sm text-muted-foreground">
           Product information from {product.source === "open_food_facts" ? "Open Food Facts" : product.source}.
