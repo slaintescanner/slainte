@@ -43,15 +43,13 @@ const GOOD_TO_BAD = ["bg-risk-free", "bg-risk-low", "bg-risk-moderate", "bg-risk
 function ScaleBar({ scale }: { scale: NutrientScaleRow }) {
   const colours = scale.direction === "lowerBetter" ? GOOD_TO_BAD : [...GOOD_TO_BAD].reverse();
   return (
-    <div className="pb-4 pl-9 pr-1 pt-1">
-      <div className="pb-1 pl-1 pr-3">
-        <div className="flex h-1.5 overflow-hidden rounded-full">
-          {colours.map((colour, index) => (
-            <span key={index} className={`h-full flex-1 ${colour}`} />
-          ))}
-        </div>
+    <div className="pb-4 pl-8 pr-1 pt-1">
+      <div className="flex h-1.5 overflow-hidden rounded-full">
+        {colours.map((colour, index) => (
+          <span key={index} className={`h-full flex-1 ${colour}`} />
+        ))}
       </div>
-      <div className="mt-1 flex justify-between pl-1 pr-3 text-[11px] tabular-nums text-muted-foreground">
+      <div className="mt-1 flex justify-between text-[11px] tabular-nums text-muted-foreground">
         {scale.breakpoints.map((point, index) => (
           <span key={index}>
             {point}
@@ -69,12 +67,12 @@ function RowBody({ row }: { row: NutrientPanelRow }) {
     <span className="flex flex-1 items-center gap-3 text-left">
       <Icon className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-base font-bold">{row.label}</span>
-        <span className="block truncate pt-1 text-sm font-normal text-muted-foreground">
+        <span className="block truncate text-sm font-bold">{row.label}</span>
+        <span className="block truncate text-sm font-normal text-muted-foreground">
           {row.verdict}
         </span>
         {row.daily ? (
-          <span className="block pt-1 text-xs font-normal leading-4 text-muted-foreground">
+          <span className="block pt-0.5 text-xs font-normal leading-4 text-muted-foreground">
             {row.daily}
           </span>
         ) : null}
@@ -85,76 +83,96 @@ function RowBody({ row }: { row: NutrientPanelRow }) {
   );
 }
 
-function AdditiveList({ additives }: { additives: IngredientAssessment[] }) {
-  const sorted = [...additives].sort(
-    (a, b) => ADDITIVE_ORDER.indexOf(a.concern) - ADDITIVE_ORDER.indexOf(b.concern),
-  );
+function NutrientRows({ rows }: { rows: NutrientPanelRow[] }) {
   return (
-    <ul className="space-y-3 pb-4 pl-9 pr-1 pt-1">
-      {sorted.map((item) => (
-        <li
-          key={item.normalizedName}
-          className={`rounded-xl border bg-background p-4 ${additiveTone(item.concern).ring}`}
-        >
-          <AdditiveDetail item={item} />
-        </li>
-      ))}
-    </ul>
+    <Accordion type="multiple">
+      {rows.map((row) =>
+        row.scale ? (
+          <AccordionItem key={row.key} value={row.key} className="border-b border-border last:border-0">
+            <AccordionTrigger className="py-3 hover:no-underline [&>svg]:hidden">
+              <RowBody row={row} />
+            </AccordionTrigger>
+            <AccordionContent>
+              <ScaleBar scale={row.scale} />
+            </AccordionContent>
+          </AccordionItem>
+        ) : (
+          <div key={row.key} className="flex border-b border-border py-3 last:border-0">
+            <RowBody row={row} />
+          </div>
+        ),
+      )}
+    </Accordion>
   );
 }
 
-function Row({ row, additives }: { row: NutrientPanelRow; additives: IngredientAssessment[] }) {
-  const showAdditives = row.expandable === "additives" && additives.length > 0;
-  if (!row.scale && !showAdditives) {
+function AdditiveRow({
+  row,
+  additives,
+}: {
+  row: NutrientPanelRow;
+  additives: IngredientAssessment[];
+}) {
+  const sorted = [...additives].sort(
+    (a, b) => ADDITIVE_ORDER.indexOf(a.concern) - ADDITIVE_ORDER.indexOf(b.concern),
+  );
+  if (sorted.length === 0) {
     return (
-      <div className="flex border-b border-border py-4 last:border-0">
+      <div className="rounded-2xl border border-border px-4 py-3">
         <RowBody row={row} />
-        <span className="w-4 shrink-0" aria-hidden />
       </div>
     );
   }
   return (
-    <AccordionItem value={row.key} className="border-b border-border last:border-0">
-      <AccordionTrigger className="py-4 hover:no-underline">
-        <RowBody row={row} />
-      </AccordionTrigger>
-      <AccordionContent>
-        {showAdditives ? <AdditiveList additives={additives} /> : row.scale ? <ScaleBar scale={row.scale} /> : null}
-      </AccordionContent>
-    </AccordionItem>
+    <Accordion type="single" collapsible className="rounded-2xl border border-border px-4">
+      <AccordionItem value="additives" className="border-0">
+        <AccordionTrigger className="py-3 hover:no-underline [&>svg]:hidden">
+          <RowBody row={row} />
+        </AccordionTrigger>
+        <AccordionContent>
+          <ul className="space-y-3 pb-4 pt-1">
+            {sorted.map((item) => (
+              <li
+                key={item.normalizedName}
+                className={`rounded-xl border bg-background p-4 ${additiveTone(item.concern).ring}`}
+              >
+                <AdditiveDetail item={item} />
+              </li>
+            ))}
+          </ul>
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
   );
 }
 
 function Column({
   heading,
+  accent,
   rows,
-  additives,
   empty,
 }: {
   heading: string;
+  accent: string;
   rows: NutrientPanelRow[];
-  additives: IngredientAssessment[];
   empty: string;
 }) {
   return (
-    <div className="min-w-0">
-      <h3 className="text-base font-bold">{heading}</h3>
+    <div className="min-w-0 rounded-2xl border border-border px-4 pb-2 pt-3">
+      <h3 className={`border-b-2 pb-2 text-sm font-bold ${accent}`}>{heading}</h3>
       {rows.length === 0 ? (
-        <p className="pt-3 text-sm text-muted-foreground">{empty}</p>
+        <p className="py-3 text-sm text-muted-foreground">{empty}</p>
       ) : (
-        <Accordion type="multiple" className="pt-1">
-          {rows.map((row) => (
-            <Row key={row.key} row={row} additives={additives} />
-          ))}
-        </Accordion>
+        <NutrientRows rows={rows} />
       )}
     </div>
   );
 }
 
 /**
- * Two halves of the same section: what helped the score, and what held it back.
- * Grouping and wording come straight from the existing scoring output.
+ * "What's inside": strengths and weaknesses side by side, with the additive
+ * count as a full-width row underneath. Grouping, wording and colours all come
+ * from the existing scoring output.
  */
 export function WhatsInside({
   negatives,
@@ -165,31 +183,37 @@ export function WhatsInside({
   positives: NutrientPanelRow[];
   additives?: IngredientAssessment[];
 }) {
-  if (negatives.length === 0 && positives.length === 0) return null;
+  const isAdditive = (row: NutrientPanelRow) => row.expandable === "additives";
+  const additiveRow = [...positives, ...negatives].find(isAdditive);
+  const good = positives.filter((row) => !isAdditive(row));
+  const watch = negatives.filter((row) => !isAdditive(row));
+  if (good.length === 0 && watch.length === 0 && !additiveRow) return null;
+
   return (
     <section className="rounded-3xl border border-border bg-card px-5 py-6 sm:px-7">
-      <header className="flex items-baseline justify-between pb-4">
-        <h2 className="text-lg font-bold tracking-tight">What&apos;s inside</h2>
-        <span className="text-sm text-muted-foreground">per 100 g</span>
-      </header>
-      <div className="grid gap-8 md:grid-cols-2 md:gap-0">
-        <div className="md:pr-7">
-          <Column
-            heading="Why it's good"
-            rows={positives}
-            additives={additives}
-            empty="Nothing stands out here."
-          />
-        </div>
-        <div className="border-t border-border pt-8 md:border-l md:border-t-0 md:pl-7 md:pt-0">
-          <Column
-            heading="Watch out for:"
-            rows={negatives}
-            additives={additives}
-            empty="Nothing significant."
-          />
-        </div>
+      <h2 className="pb-4 text-lg font-bold tracking-tight">
+        What&apos;s inside{" "}
+        <span className="text-sm font-normal text-muted-foreground">(per 100 g)</span>
+      </h2>
+      <div className="grid gap-4 md:grid-cols-2">
+        <Column
+          heading="Good stuff"
+          accent="border-risk-free text-risk-free"
+          rows={good}
+          empty="Nothing stands out here."
+        />
+        <Column
+          heading="Watch outs"
+          accent="border-risk-moderate text-risk-moderate"
+          rows={watch}
+          empty="Nothing significant."
+        />
       </div>
+      {additiveRow ? (
+        <div className="pt-4">
+          <AdditiveRow row={additiveRow} additives={additives} />
+        </div>
+      ) : null}
     </section>
   );
 }
