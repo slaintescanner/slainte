@@ -6,11 +6,7 @@ import type {
   NutrientScaleRow,
 } from "@/services/score/nutrientPanel";
 import type { Concern, IngredientAssessment } from "@/services/score/types";
-import {
-  ADDITIVE_ORDER,
-  AdditiveDetail,
-  additiveTone,
-} from "@/components/nura/additive-detail";
+import { ADDITIVE_ORDER, AdditiveDetail, additiveTone } from "@/components/nura/additive-detail";
 import {
   Accordion,
   AccordionContent,
@@ -28,7 +24,7 @@ const ICONS: Record<NutrientIcon, LucideIcon> = {
   additives: FlaskConical,
 };
 
-/** Same dot tokens as the Ingredients section. */
+/** Same dot tokens as the ingredient rows. */
 function dotClass(concern: Concern): string {
   switch (concern) {
     case "high":
@@ -44,10 +40,6 @@ function dotClass(concern: Concern): string {
 
 const GOOD_TO_BAD = ["bg-risk-free", "bg-risk-low", "bg-risk-moderate", "bg-risk-high"];
 
-function tick(value: number): string {
-  return `${value}`;
-}
-
 function ScaleBar({ scale }: { scale: NutrientScaleRow }) {
   const colours = scale.direction === "lowerBetter" ? GOOD_TO_BAD : [...GOOD_TO_BAD].reverse();
   return (
@@ -62,7 +54,7 @@ function ScaleBar({ scale }: { scale: NutrientScaleRow }) {
       <div className="mt-1 flex justify-between pl-1 pr-3 text-[11px] tabular-nums text-muted-foreground">
         {scale.breakpoints.map((point, index) => (
           <span key={index}>
-            {tick(point)}
+            {point}
             {scale.openEnded && index === scale.breakpoints.length - 1 ? "+" : ""}
           </span>
         ))}
@@ -71,11 +63,10 @@ function ScaleBar({ scale }: { scale: NutrientScaleRow }) {
   );
 }
 
-
 function RowBody({ row }: { row: NutrientPanelRow }) {
   const Icon = ICONS[row.icon];
   return (
-    <span className="flex flex-1 items-center gap-4 text-left">
+    <span className="flex flex-1 items-center gap-3 text-left">
       <Icon className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-base font-bold">{row.label}</span>
@@ -128,42 +119,44 @@ function Row({ row, additives }: { row: NutrientPanelRow; additives: IngredientA
         <RowBody row={row} />
       </AccordionTrigger>
       <AccordionContent>
-        {showAdditives ? (
-          <AdditiveList additives={additives} />
-        ) : row.scale ? (
-          <ScaleBar scale={row.scale} />
-        ) : null}
+        {showAdditives ? <AdditiveList additives={additives} /> : row.scale ? <ScaleBar scale={row.scale} /> : null}
       </AccordionContent>
     </AccordionItem>
   );
 }
 
-function Group({
-  title,
+function Column({
+  heading,
   rows,
   additives,
+  empty,
 }: {
-  title: string;
+  heading: string;
   rows: NutrientPanelRow[];
   additives: IngredientAssessment[];
+  empty: string;
 }) {
-  if (rows.length === 0) return null;
   return (
-    <section className="rounded-2xl border border-border bg-card px-5 py-4">
-      <header className="flex items-baseline justify-between">
-        <h2 className="text-base font-bold">{title}</h2>
-        <span className="text-sm text-muted-foreground">per 100 g</span>
-      </header>
-      <Accordion type="multiple" className="pt-1">
-        {rows.map((row) => (
-          <Row key={row.key} row={row} additives={additives} />
-        ))}
-      </Accordion>
-    </section>
+    <div className="min-w-0">
+      <h3 className="text-base font-bold">{heading}</h3>
+      {rows.length === 0 ? (
+        <p className="pt-3 text-sm text-muted-foreground">{empty}</p>
+      ) : (
+        <Accordion type="multiple" className="pt-1">
+          {rows.map((row) => (
+            <Row key={row.key} row={row} additives={additives} />
+          ))}
+        </Accordion>
+      )}
+    </div>
   );
 }
 
-export function NutrientPanel({
+/**
+ * Two halves of the same section: what helped the score, and what held it back.
+ * Grouping and wording come straight from the existing scoring output.
+ */
+export function WhatsInside({
   negatives,
   positives,
   additives = [],
@@ -174,10 +167,29 @@ export function NutrientPanel({
 }) {
   if (negatives.length === 0 && positives.length === 0) return null;
   return (
-    <div className="space-y-3">
-      <Group title="Negatives" rows={negatives} additives={additives} />
-      <Group title="Positives" rows={positives} additives={additives} />
-    </div>
+    <section className="rounded-3xl border border-border bg-card px-5 py-6 sm:px-7">
+      <header className="flex items-baseline justify-between pb-4">
+        <h2 className="text-lg font-bold tracking-tight">What&apos;s inside</h2>
+        <span className="text-sm text-muted-foreground">per 100 g</span>
+      </header>
+      <div className="grid gap-8 md:grid-cols-2 md:gap-0">
+        <div className="md:pr-7">
+          <Column
+            heading="Why it's good"
+            rows={positives}
+            additives={additives}
+            empty="Nothing stands out here."
+          />
+        </div>
+        <div className="border-t border-border pt-8 md:border-l md:border-t-0 md:pl-7 md:pt-0">
+          <Column
+            heading="Watch out for:"
+            rows={negatives}
+            additives={additives}
+            empty="Nothing significant."
+          />
+        </div>
+      </div>
+    </section>
   );
 }
-

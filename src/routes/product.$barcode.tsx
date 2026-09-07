@@ -8,11 +8,14 @@ import { getProductByBarcode, submitProduct } from "@/services/products/products
 import type { Product } from "@/services/products/types";
 import { shortProductName } from "@/services/products/displayName";
 import { buildNutrientPanel } from "@/services/score/nutrientPanel";
-import { NutrientPanel } from "@/components/nura/nutrient-panel";
+import { WhatsInside } from "@/components/nura/whats-inside";
 import { DietContextChips } from "@/components/nura/diet-context";
 import { buildDietContext } from "@/services/score/dailyReference";
 import { calculateFoodScore } from "@/services/score/foodScore";
-import { ScoreCard } from "@/components/nura/score-card";
+import { ScoreHero } from "@/components/nura/score-hero";
+import { WhyThisScore } from "@/components/nura/why-this-score";
+import { BetterChoices } from "@/components/nura/better-choices";
+import { summaryPoints, whyThisScore } from "@/services/score/summary";
 import { ProductImage } from "@/components/nura/product-image";
 
 import { LabelCapture } from "@/components/nura/label-capture";
@@ -101,27 +104,36 @@ function ProductPage() {
 
   const product = data.product;
   const score = hasNutrition(product) ? calculateFoodScore(product) : null;
+  const panel = score ? buildNutrientPanel(product, score) : null;
 
   return (
     <Shell>
-      <article className="space-y-12">
-        <header className="space-y-6 text-center">
+      <article className="space-y-8">
+        <header className="space-y-5 text-center">
           <ProductImage
             src={product.imageUrl}
             alt={product.name}
             showLabel
             className="mx-auto h-40 w-40 rounded-2xl border border-border p-3"
           />
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            {shortProductName(product)}
-          </h1>
+          <div className="space-y-2">
+            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+              {shortProductName(product)}
+            </h1>
+            {product.brand ? (
+              <p className="text-sm font-bold text-muted-foreground">{product.brand}</p>
+            ) : null}
+            <ContextPills product={product} category={data.dataLayer?.nuraCategory} />
+          </div>
         </header>
 
         {score ? (
-          <div className="space-y-3">
-            <ScoreCard result={score} />
+          <div className="space-y-4">
+            <ScoreHero result={score} summary={summaryPoints(panel!)} />
             <DietContextChips context={buildDietContext(product, score)} />
-            <NutrientPanel {...buildNutrientPanel(product, score)} additives={score.additives} />
+            <WhatsInside {...panel!} additives={score.additives} />
+            <WhyThisScore reasons={whyThisScore(score.reasons)} />
+            <BetterChoices score={score.score} />
           </div>
         ) : (
           <section className="space-y-3 rounded-2xl border border-border bg-card p-8 text-center">
@@ -141,6 +153,20 @@ function ProductPage() {
         )}
 
 
+        <section className="rounded-3xl border border-border bg-card px-5 py-6 sm:px-7">
+          <h2 className="text-base font-bold">How Sláinte scores products</h2>
+          <p className="pt-2 text-sm text-muted-foreground">
+            Sláinte looks at nutrition, ingredients and additives to give each product a score out
+            of 100.
+          </p>
+          <Link
+            to="/slainte-score"
+            className="mt-3 inline-flex text-sm font-bold text-primary underline underline-offset-4 hover:opacity-80"
+          >
+            Learn how we score →
+          </Link>
+        </section>
+
         <p className="text-center text-sm text-muted-foreground">
           Product information from {product.source === "open_food_facts" ? "Open Food Facts" : product.source}.
         </p>
@@ -156,6 +182,35 @@ function ProductPage() {
       </article>
     </Shell>
   );
+}
+
+function ContextPills({
+  product,
+  category,
+}: {
+  product: Product;
+  category?: string | undefined;
+}) {
+  const kind = isSupplement(product, category) ? "Supplement" : "Food";
+  const label = (category ?? product.category ?? "").replace(/_/g, " ").trim();
+  const pills = [kind, ...(label && label !== "unknown" ? [label] : [])];
+  return (
+    <ul className="flex flex-wrap justify-center gap-2 pt-1">
+      {pills.map((pill) => (
+        <li
+          key={pill}
+          className="rounded-full bg-muted px-3 py-1 text-xs font-bold uppercase tracking-[0.1em] text-muted-foreground"
+        >
+          {pill}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function isSupplement(product: Product, category?: string | undefined): boolean {
+  const haystack = `${category ?? ""} ${product.category ?? ""}`.toLowerCase();
+  return haystack.includes("supplement") || haystack.includes("vitamin");
 }
 
 function RefreshProduct({ barcode }: { barcode: string }) {
