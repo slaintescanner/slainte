@@ -123,7 +123,6 @@ function ProductPage() {
             {product.brand ? (
               <p className="text-sm font-bold text-muted-foreground">{product.brand}</p>
             ) : null}
-            <ContextPills product={product} category={data.dataLayer?.nuraCategory} />
           </div>
         </header>
 
@@ -154,9 +153,6 @@ function ProductPage() {
         )}
 
 
-        <p className="text-center text-sm text-muted-foreground">
-          Product information from {product.source === "open_food_facts" ? "Open Food Facts" : product.source}.
-        </p>
         <RefreshProduct barcode={product.barcode} />
         <div className="flex justify-center pt-2">
           <Link
@@ -171,34 +167,6 @@ function ProductPage() {
   );
 }
 
-function ContextPills({
-  product,
-  category,
-}: {
-  product: Product;
-  category?: string | undefined;
-}) {
-  const kind = isSupplement(product, category) ? "Supplement" : "Food";
-  const label = (category ?? product.category ?? "").replace(/_/g, " ").trim();
-  const pills = [kind, ...(label && label !== "unknown" ? [label] : [])];
-  return (
-    <ul className="flex flex-wrap justify-center gap-2 pt-1">
-      {pills.map((pill) => (
-        <li
-          key={pill}
-          className="rounded-full bg-muted px-3 py-1 text-xs font-bold uppercase tracking-[0.1em] text-muted-foreground"
-        >
-          {pill}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function isSupplement(product: Product, category?: string | undefined): boolean {
-  const haystack = `${category ?? ""} ${product.category ?? ""}`.toLowerCase();
-  return haystack.includes("supplement") || haystack.includes("vitamin");
-}
 
 function RefreshProduct({ barcode }: { barcode: string }) {
   const queryClient = useQueryClient();
