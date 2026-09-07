@@ -16,6 +16,10 @@ export interface BandDefinition {
   /** Semantic colour tokens. */
   text: string;
   fill: string;
+  /** Border token for the circular score ring. */
+  ring: string;
+  /** Soft background wash behind the score ring. */
+  soft: string;
   /** Plain-language verdict line, no numbers. */
   verdict: string;
   /** Longer description for the public score pages. */
@@ -31,6 +35,8 @@ export const SCORE_BANDS: BandDefinition[] = [
     range: "75 to 100",
     text: "text-risk-free",
     fill: "bg-risk-free",
+    ring: "border-risk-free",
+    soft: "bg-risk-free/10",
     verdict: "Good for you.",
     description: "A strong overall profile according to the Sláinte methodology.",
   },
@@ -41,6 +47,8 @@ export const SCORE_BANDS: BandDefinition[] = [
     range: "50 to 74",
     text: "text-risk-low",
     fill: "bg-risk-low",
+    ring: "border-risk-low",
+    soft: "bg-risk-low/10",
     verdict: "Mostly good for you.",
     description: "A generally favourable profile, with some characteristics worth understanding.",
   },
@@ -51,6 +59,8 @@ export const SCORE_BANDS: BandDefinition[] = [
     range: "25 to 49",
     text: "text-risk-moderate",
     fill: "bg-risk-moderate",
+    ring: "border-risk-moderate",
+    soft: "bg-risk-moderate/10",
     verdict: "Best kept occasional.",
     description: "A weak profile. Several characteristics pull the score down.",
   },
@@ -61,6 +71,8 @@ export const SCORE_BANDS: BandDefinition[] = [
     range: "0 to 24",
     text: "text-risk-high",
     fill: "bg-risk-high",
+    ring: "border-risk-high",
+    soft: "bg-risk-high/10",
     verdict: "Avoid.",
     description: "A poor profile according to the Sláinte methodology.",
   },
