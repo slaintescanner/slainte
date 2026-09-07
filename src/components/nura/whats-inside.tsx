@@ -197,13 +197,13 @@ export function WhatsInside({
       </h2>
       <div className="grid gap-4 md:grid-cols-2">
         <Column
-          heading="Good stuff"
+          heading="The Good Stuff"
           accent="border-risk-free text-risk-free"
           rows={good}
           empty="Nothing stands out here."
         />
         <Column
-          heading="Watch outs"
+          heading="Watch out for"
           accent="border-risk-moderate text-risk-moderate"
           rows={watch}
           empty="Nothing significant."
