@@ -1,4 +1,4 @@
-import { Barcode, CircleX, Gauge, Leaf, Lightbulb, ThumbsUp, TriangleAlert } from "lucide-react";
+import { Barcode, Gauge, Lightbulb } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { SCORE_BANDS } from "@/services/score/thresholds";
 import { Reveal, Section, SectionHeading } from "./section";
@@ -12,21 +12,14 @@ const steps: Array<{ number: string; title: string; copy: string; icon: LucideIc
 
 const widths = ["100%", "72%", "48%", "26%"];
 const tones = ["bg-accent", "bg-accent/70", "bg-accent/45", "bg-primary/25"];
-const bandIcons: LucideIcon[] = [Leaf, ThumbsUp, TriangleAlert, CircleX];
-const bandIconTones = [
-  "bg-accent/15 text-accent-foreground",
-  "bg-accent/10 text-accent-foreground/80",
-  "bg-primary/10 text-primary/70",
-  "bg-primary/15 text-primary",
-];
 
 const levels = SCORE_BANDS.map((entry, index) => ({
   range: entry.range,
   label: entry.band,
   width: widths[index]!,
   tone: tones[index]!,
-  icon: bandIcons[index]!,
-  iconTone: bandIconTones[index]!,
+  dot: entry.fill,
+  ring: entry.soft,
 }));
 
 export function Steps() {
@@ -64,9 +57,9 @@ export function Steps() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="flex items-center gap-3">
                   <span
-                    className={`flex h-10 w-10 items-center justify-center rounded-xl ${level.iconTone}`}
+                    className={`flex h-7 w-7 items-center justify-center rounded-full ${level.ring}`}
                   >
-                    <level.icon className="h-5 w-5" strokeWidth={2.2} />
+                    <span className={`h-5 w-5 rounded-full ${level.dot}`} />
                   </span>
                   <span className="text-sm font-extrabold tracking-[0.16em] text-muted-foreground">
                     {level.range}
