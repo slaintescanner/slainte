@@ -3,8 +3,8 @@ import taytoImage from "@/assets/tayto-cheese-onion.webp.asset.json";
 import oatsImage from "@/assets/flahavans-oats.jpg.asset.json";
 import strawberriesImage from "@/assets/keelings-strawberries.jpg.asset.json";
 import wheyImage from "@/assets/kinetica-whey.jpg.asset.json";
-import creatineImage from "@/assets/kinetica-creatine.jpg.asset.json";
-import oatgainImage from "@/assets/kinetica-oatgain.jpg.asset.json";
+import goldStandardImage from "@/assets/on-gold-standard-whey.jpg.asset.json";
+import creamOfRiceImage from "@/assets/per4m-cream-of-rice.jpg.asset.json";
 import { bandFor } from "@/services/score/thresholds";
 
 interface FeaturedProduct {
@@ -24,16 +24,16 @@ const groups: Array<{
     copy: "Snacks, breakfast foods, ready meals and everyday food.",
     products: [
       {
-        name: "Keelings Strawberries",
-        image: strawberriesImage,
-        alt: "Keelings strawberries punnet",
-        score: 93,
-      },
-      {
         name: "Flahavan's Organic Porridge Oats",
         image: oatsImage,
         alt: "Flahavan's organic porridge oats bag",
-        score: 79,
+        score: 82,
+      },
+      {
+        name: "Keelings Strawberries",
+        image: strawberriesImage,
+        alt: "Keelings strawberries punnet",
+        score: 68,
       },
       {
         name: "Tayto Cheese & Onion",
@@ -45,25 +45,25 @@ const groups: Array<{
   },
   {
     title: "Supplements",
-    copy: "Vitamins, minerals, protein, creatine, peptides and more.",
+    copy: "Vitamins, minerals, protein, creatine, carbs and more.",
     products: [
       {
-        name: "Kinetica Whey Protein",
+        name: "Per4m Cream of Rice",
+        image: creamOfRiceImage,
+        alt: "Per4m Cream of Rice tub",
+        score: 67,
+      },
+      {
+        name: "Kinetica Whey Vanilla",
         image: wheyImage,
         alt: "Kinetica whey protein tub",
-        score: 75,
+        score: 65,
       },
       {
-        name: "Kinetica Creatine",
-        image: creatineImage,
-        alt: "Kinetica creatine monohydrate tub",
-        score: 75,
-      },
-      {
-        name: "Kinetica Oatgain",
-        image: oatgainImage,
-        alt: "Kinetica Oatgain carbohydrate powder tub",
-        score: 57,
+        name: "Optimum Nutrition Gold Standard Whey",
+        image: goldStandardImage,
+        alt: "Optimum Nutrition 100% Whey Gold Standard tub",
+        score: 47,
       },
     ],
   },

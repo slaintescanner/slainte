@@ -13,6 +13,7 @@ Today "Better choices, made simple." shows one fixed pair (Tayto vs Keogh's). Re
 - Controls: swipe on mobile, arrows on desktop, dot indicators showing which of the four pairs is active. Looping enabled, keyboard accessible, and no auto-advance that fights a reader.
 - Score numbers, band names and colours keep coming from the existing band thresholds.
 - If a chosen pairing has no clean data in the barcode database, substitute the nearest real product in the same category and say which one changed.
+- Add product tabs with icons, too salty, high in protein etc. 
 
 ## 2. Finish the two items already in progress
 
