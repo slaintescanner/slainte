@@ -21,7 +21,7 @@ const groups: Array<{
 }> = [
   {
     title: "Food",
-    copy: "Snacks, breakfast foods, ready meals and everyday food.",
+    copy: "\n",
     products: [
       {
         name: "Flahavan's Organic Porridge Oats",
@@ -45,7 +45,7 @@ const groups: Array<{
   },
   {
     title: "Supplements",
-    copy: "Vitamins, minerals, protein, creatine, carbs and more.",
+    copy: "\n",
     products: [
       {
         name: "Per4m Cream of Rice",
