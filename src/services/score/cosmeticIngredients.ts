@@ -38,6 +38,8 @@ const KNOWN: KnownCosmeticIngredient[] = [
     name: "BHT",
     concern: "high",
     role: "Synthetic antioxidant that stops the formula going off",
+    effect:
+      "In animal studies high doses affected hormones, the thyroid and reproduction; the EU keeps reviewing it for cosmetic use.",
     explanation:
       "A synthetic antioxidant flagged as a suspected endocrine disruptor and reviewed by the EU for its safety in cosmetics. There are gentler alternatives, so its presence pulls the score down.",
   },
@@ -46,6 +48,8 @@ const KNOWN: KnownCosmeticIngredient[] = [
     name: "BHA",
     concern: "high",
     role: "Synthetic antioxidant",
+    effect:
+      "Classed as possibly cancer-causing in humans and shown to disturb hormones in animal studies.",
     explanation:
       "Butylated hydroxyanisole is classified as a suspected endocrine disruptor and is restricted in the EU. Best avoided in products used daily.",
   },
@@ -54,6 +58,8 @@ const KNOWN: KnownCosmeticIngredient[] = [
     name: "Isothiazolinone preservative",
     concern: "high",
     role: "Preservative",
+    effect:
+      "A leading cause of itchy, red contact allergy that, once triggered, can keep flaring for years.",
     explanation:
       "A potent skin sensitiser and a leading cause of contact allergy, which is why the EU has tightened the levels allowed in cosmetics.",
   },
@@ -62,6 +68,8 @@ const KNOWN: KnownCosmeticIngredient[] = [
     name: "Antibacterial agent",
     concern: "high",
     role: "Antibacterial",
+    effect:
+      "Linked to thyroid hormone changes in animal studies and to bacteria becoming harder to kill.",
     explanation:
       "An antibacterial linked to hormone disruption and to bacterial resistance. Plain soap does the same job for everyday hand washing.",
   },
@@ -70,6 +78,8 @@ const KNOWN: KnownCosmeticIngredient[] = [
     name: "Formaldehyde releaser",
     concern: "high",
     role: "Preservative",
+    effect:
+      "Slowly gives off formaldehyde, which irritates skin and airways and is classed as cancer-causing in humans.",
     explanation:
       "Releases small amounts of formaldehyde, a recognised sensitiser and human carcinogen, into the product over time.",
   },
@@ -78,6 +88,8 @@ const KNOWN: KnownCosmeticIngredient[] = [
     name: "Paraben preservative",
     concern: "high",
     role: "Preservative",
+    effect:
+      "Acts weakly like oestrogen in lab studies, which is why these longer-chain parabens are restricted or banned in the EU.",
     explanation:
       "The longer-chain parabens are the ones with the strongest endocrine-disruption evidence, and several are banned or restricted in the EU.",
   },
@@ -86,6 +98,8 @@ const KNOWN: KnownCosmeticIngredient[] = [
     name: "Paraben preservative",
     concern: "moderate",
     role: "Preservative",
+    effect:
+      "Very weak hormone-like activity in lab studies; considered safe at the levels the EU allows.",
     explanation:
       "One of the better-tolerated parabens, still under scrutiny for weak hormonal activity. Considered acceptable at the levels the EU allows.",
   },
@@ -94,6 +108,8 @@ const KNOWN: KnownCosmeticIngredient[] = [
     name: "Fragrance",
     concern: "moderate",
     role: "Scent",
+    effect:
+      "Undeclared scent chemicals are one of the most common causes of cosmetic rashes and allergy.",
     explanation:
       "\"Fragrance\" can hide dozens of undeclared components, including known allergens. There is no way to tell from the label what is actually in it.",
   },
@@ -102,6 +118,7 @@ const KNOWN: KnownCosmeticIngredient[] = [
     name: "Phenoxyethanol",
     concern: "moderate",
     role: "Preservative",
+    effect: "Can sting or irritate skin and eyes, mainly on sensitive or broken skin.",
     explanation:
       "A widely used preservative that is generally well tolerated, but can irritate the skin and is restricted to 1% in the EU.",
   },
@@ -110,6 +127,8 @@ const KNOWN: KnownCosmeticIngredient[] = [
     name: "Cocamide MEA/DEA",
     concern: "moderate",
     role: "Foam booster and thickener",
+    effect:
+      "Can carry nitrosamine traces from manufacturing, a group of compounds linked to cancer in animal studies.",
     explanation:
       "Ethanolamide surfactants can carry nitrosamine impurities from manufacturing, which is why the DEA versions are restricted in the EU.",
   },
@@ -118,9 +137,12 @@ const KNOWN: KnownCosmeticIngredient[] = [
     name: "Synthetic colourant",
     concern: "moderate",
     role: "Colour",
+    effect:
+      "No benefit for your skin, and some dyes in this family can trigger irritation or allergy.",
     explanation:
       "A synthetic dye added purely for looks. It does nothing for your skin, and some of this family are sensitisers.",
   },
+
   {
     match: /sodium (?:laureth|lauryl) sulfate|\bsles\b|\bsls\b|ammonium laureth sulfate/i,
     name: "Sulfate surfactant",
