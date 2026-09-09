@@ -48,9 +48,9 @@ type Item = {
 };
 
 const toneClass: Record<TagTone, string> = {
-  good: "bg-success/10 text-success",
-  watch: "bg-warning/10 text-warning",
-  bad: "bg-destructive/10 text-destructive",
+  good: "bg-risk-free/12 text-risk-free",
+  watch: "bg-risk-moderate/12 text-risk-moderate",
+  bad: "bg-risk-high/12 text-risk-high",
 };
 
 const pairs: { id: string; label: string; lower: Item; better: Item }[] = [
