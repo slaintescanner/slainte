@@ -340,8 +340,10 @@ export function assessCosmeticIngredients(text: string): CosmeticIngredientEntry
         concern: hit.concern,
         known: true,
         role: hit.role,
+        effect: hit.effect,
         explanation: hit.explanation,
       });
+
     } else {
       entries.push({
         name: titleCase(raw),
