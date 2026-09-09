@@ -8,7 +8,7 @@ const groups = [
   },
   {
     title: "Supplements",
-    items: ["Vitamin", "Mineral", "Protein powder", "Creatine", "Peptide supplement"],
+    items: ["Vitamin", "Mineral", "Protein powder", "Creatine"],
     copy: "Vitamins, minerals, protein, creatine, peptides and more.",
   },
 ];
