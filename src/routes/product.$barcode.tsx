@@ -131,7 +131,13 @@ function ProductPage() {
           </div>
         </header>
 
-        {score ? (
+        {cosmetic ? (
+          <div className="space-y-4">
+            <CosmeticScoreHero result={cosmetic} />
+            <CosmeticIngredients items={cosmetic.ingredients} />
+            <MethodologyLink />
+          </div>
+        ) : score ? (
           <div className="space-y-4">
             <ScoreHero result={score} highlights={scoreHighlights(panel!)} />
             {product.dataWarnings?.length ? (
@@ -154,15 +160,20 @@ function ProductPage() {
             </h2>
             <p className="text-base font-bold">Not enough data to score yet</p>
             <p className="text-sm text-muted-foreground">
-              We found this product but the open databases do not list its nutrition panel, so we
-              will not guess a score. Supplements and own brand products are often missing this.
+              {isCosmeticProduct(product)
+                ? "We found this product but the open databases do not list its ingredient list, so we will not guess a score."
+                : "We found this product but the open databases do not list its nutrition panel, so we will not guess a score. Supplements and own brand products are often missing this."}
             </p>
           </section>
         )}
 
-        {(!score || (product.dataWarnings?.length ?? 0) > 0 || (data.dataLayer?.missing.length ?? 0) > 0) && (
-          <LabelCapture barcode={product.barcode} missing={data.dataLayer?.missing ?? []} />
-        )}
+        {!cosmetic &&
+          (!score ||
+            (product.dataWarnings?.length ?? 0) > 0 ||
+            (data.dataLayer?.missing.length ?? 0) > 0) && (
+            <LabelCapture barcode={product.barcode} missing={data.dataLayer?.missing ?? []} />
+          )}
+
 
 
         <RefreshProduct barcode={product.barcode} />
