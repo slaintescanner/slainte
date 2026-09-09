@@ -126,12 +126,13 @@ export function buildNutrientPanel(
     place({
       key: "glutenFree",
       label: "Gluten free",
-      icon: "fibre",
+      icon: "glutenFree",
       value: "Yes",
       verdict: "Gluten free",
       concern: "none",
     });
   }
+
 
 
   if (typeof n.energyKcal100g === "number") {
