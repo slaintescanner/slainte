@@ -231,12 +231,56 @@
   animation-name: slainte-demo-second;
 }
 
+@keyframes slainte-cycle {
+  0% {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  3%,
+  29% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  33%,
+  100% {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+}
+
+.slainte-cycle {
+  opacity: 0;
+  animation-name: slainte-cycle;
+  animation-duration: 16.5s;
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.slainte-cycle-2 {
+  animation-delay: 5.5s;
+}
+
+.slainte-cycle-3 {
+  animation-delay: 11s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .slainte-demo-screen {
     animation: none;
   }
 
   .slainte-demo-screen-second {
+    display: none;
+  }
+
+  .slainte-cycle {
+    animation: none;
+    opacity: 1;
+  }
+
+  .slainte-cycle-2,
+  .slainte-cycle-3 {
     display: none;
   }
 }
