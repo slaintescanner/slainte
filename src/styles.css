@@ -341,4 +341,16 @@
   .slainte-cycle-3 {
     display: none;
   }
+
+  .slainte-cycle4 {
+    animation: none;
+    opacity: 1;
+  }
+
+  .slainte-cycle4-2,
+  .slainte-cycle4-3,
+  .slainte-cycle4-4 {
+    display: none;
+  }
 }
+

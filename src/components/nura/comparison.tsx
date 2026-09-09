@@ -81,28 +81,28 @@ const pairs: { id: string; label: string; lower: Item; better: Item }[] = [
     },
   },
   {
-    id: "breakfast",
-    label: "Breakfast",
+    id: "cereal",
+    label: "Breakfast cereal",
     lower: {
-      name: "Oreo Original",
-      image: oreoImage,
-      alt: "Oreo Original biscuits pack",
-      score: 24,
+      name: "Kellogg's Coco Pops",
+      image: cocoPopsImage,
+      alt: "Kellogg's Coco Pops cereal box",
+      score: 47,
       tags: [
         { label: "Too sweet", icon: Candy, tone: "bad" },
-        { label: "Saturated fat", icon: Droplet, tone: "watch" },
+        { label: "Energy dense", icon: Flame, tone: "watch" },
         { label: "Has additives", icon: FlaskConical, tone: "watch" },
       ],
     },
     better: {
-      name: "Flahavan's Organic Oats",
-      image: oatsImage,
-      alt: "Flahavan's Organic Porridge Oats pack",
-      score: 82,
+      name: "Weetabix Original",
+      image: weetabixImage,
+      alt: "Weetabix Original cereal box",
+      score: 60,
       tags: [
         { label: "High in fibre", icon: Wheat, tone: "good" },
-        { label: "No additives", icon: CheckCircle2, tone: "good" },
         { label: "Low in sugars", icon: Candy, tone: "good" },
+        { label: "High in protein", icon: Dumbbell, tone: "good" },
       ],
     },
   },
@@ -132,33 +132,8 @@ const pairs: { id: string; label: string; lower: Item; better: Item }[] = [
       ],
     },
   },
-  {
-    id: "snacks",
-    label: "Sweet snack",
-    lower: {
-      name: "M&M's Peanut",
-      image: mmsImage,
-      alt: "M&M's Peanut pouch",
-      score: 22,
-      tags: [
-        { label: "Too sweet", icon: Candy, tone: "bad" },
-        { label: "High saturated fat", icon: Droplet, tone: "bad" },
-        { label: "10 additives", icon: FlaskConical, tone: "bad" },
-      ],
-    },
-    better: {
-      name: "Keelings Strawberries",
-      image: strawberriesImage,
-      alt: "Keelings fresh strawberries punnet",
-      score: 68,
-      tags: [
-        { label: "Low in sugars", icon: Candy, tone: "good" },
-        { label: "Light in energy", icon: Flame, tone: "good" },
-        { label: "No additives", icon: CheckCircle2, tone: "good" },
-      ],
-    },
-  },
 ];
+
 
 function ProductCard({ item, recommended }: { item: Item; recommended: boolean }) {
   const tier = bandFor(item.score);
