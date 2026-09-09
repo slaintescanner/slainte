@@ -100,7 +100,7 @@ export function Categories() {
                       {group.featured.name}
                     </p>
                     <p className="mt-1 flex items-center gap-1.5 text-xs font-bold text-muted-foreground">
-                      <span className={`inline-block h-2.5 w-2.5 rounded-full ${tier.dot}`} />
+                      <span className={`inline-block h-2.5 w-2.5 rounded-full bg-current ${tier.text}`} />
                       {group.featured.score}/100 · {tier.band}
                     </p>
                   </div>
