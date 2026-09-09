@@ -31,7 +31,7 @@ export function Footer() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] select-none"
         style={{
-          backgroundImage: `url(${footerLandscape.url})`,
+          backgroundImage: `url(${footerImage.url})`,
           backgroundRepeat: "no-repeat",
           backgroundPosition: "bottom right",
           backgroundSize: "cover",
