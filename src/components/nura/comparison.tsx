@@ -206,7 +206,7 @@ export function Comparison() {
   return (
     <Section>
       <SectionHeading
-        title="Better choices, made simple."
+        title="Product Alternatives."
         copy="."
       />
       <Reveal className="mx-auto mt-6 max-w-3xl">
