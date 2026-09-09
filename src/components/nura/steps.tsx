@@ -1,7 +1,7 @@
 import { Barcode, Gauge, Lightbulb } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { SCORE_BANDS } from "@/services/score/thresholds";
-import { Reveal, Section, SectionHeading } from "./section";
+import { Reveal, Section } from "./section";
 
 const steps: Array<{ number: string; title: string; copy: string; icon: LucideIcon }> = [
   { number: "01", title: "Scan", copy: "Point your phone at a product.", icon: Barcode },
