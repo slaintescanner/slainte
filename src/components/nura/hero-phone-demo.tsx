@@ -100,7 +100,7 @@ function ResultScreen() {
         <img
           src={kineticaMilkshake.url}
           alt="Kinetica Sports High Protein Milkshake"
-          className="h-full w-full scale-[1.35] object-cover object-center"
+          className="h-full w-full object-contain object-center p-2"
         />
       </div>
       <p className="mt-3 max-w-[210px] text-base font-extrabold leading-tight text-primary">
