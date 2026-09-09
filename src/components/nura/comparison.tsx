@@ -28,7 +28,7 @@ import oreoImage from "@/assets/oreo-original.jpg.asset.json";
 import oatsImage from "@/assets/flahavans-oats.jpg.asset.json";
 import nutellaImage from "@/assets/nutella.jpg.asset.json";
 import peanutImage from "@/assets/whole-earth-peanut-butter.jpg.asset.json";
-import princeImage from "@/assets/prince-biscuits.jpg.asset.json";
+import mmsImage from "@/assets/mms-peanut.jpg.asset.json";
 import strawberriesImage from "@/assets/keelings-strawberries.jpg.asset.json";
 
 type TagTone = "good" | "watch" | "bad";

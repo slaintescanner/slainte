@@ -1,5 +1,4 @@
 import {
-  AlertTriangle,
   Beef,
   Candy,
   CheckCircle2,
@@ -7,9 +6,10 @@ import {
   Flame,
   FlaskConical,
   Soup,
+  Wheat,
   type LucideIcon,
 } from "lucide-react";
-import mmsImage from "@/assets/mms-peanut.jpg.asset.json";
+import taytoImage from "@/assets/tayto-cheese-onion.webp.asset.json";
 import { useCountUp } from "@/hooks/use-reveal";
 
 type Row = {
@@ -23,96 +23,75 @@ type Row = {
 
 const goodRows: Row[] = [
   {
-    icon: Soup,
-    label: "Salt",
-    verdict: "Low in salt",
-    context: "2% of the daily salt limit.",
-    value: "0.09 g",
-    dot: "bg-risk-free",
-  },
-  {
-    icon: Beef,
-    label: "Protein",
-    verdict: "Good source of protein",
-    context: "19% of daily protein needs.",
-    value: "9.7 g",
+    icon: Candy,
+    label: "Sugars",
+    verdict: "Low in sugars",
+    context: "2% of daily sugar intake.",
+    value: "2 g",
     dot: "bg-risk-free",
   },
 ];
 
 const watchRows: Row[] = [
   {
-    icon: Candy,
-    label: "Sugars",
-    verdict: "High in sugars",
-    context: "59% of daily sugar intake.",
-    value: "53.3 g",
-    dot: "bg-risk-high",
-  },
-  {
-    icon: Droplet,
-    label: "Saturated fat",
-    verdict: "High in saturated fat",
-    context: "52% of the daily limit.",
-    value: "10.4 g",
+    icon: Soup,
+    label: "Salt",
+    verdict: "Salt is on the high side",
+    context: "66% of the daily salt limit.",
+    value: "3.94 g",
     dot: "bg-risk-high",
   },
   {
     icon: Flame,
     label: "Energy",
     verdict: "Fairly energy dense",
-    context: "25% of daily energy.",
-    value: "504 kcal",
+    context: "26% of daily energy.",
+    value: "523 kcal",
     dot: "bg-risk-moderate",
   },
-];
-
-const additives: Array<{
-  name: string;
-  kind: string;
-  copy: string;
-  level: "high" | "low" | "none";
-  chip?: string;
-}> = [
   {
-    name: "E171 Titanium dioxide",
-    kind: "colour",
-    copy: "Not currently authorised as a food additive in EU food categories. Kept on file so Sláinte still recognises the E-number.",
-    level: "high",
-    chip: "Additive to avoid",
+    icon: Droplet,
+    label: "Saturated fat",
+    verdict: "A moderate amount of saturated fat",
+    context: "14% of the daily limit.",
+    value: "2.86 g",
+    dot: "bg-risk-low",
   },
   {
-    name: "E120 Cochineal; Carmine",
-    kind: "colour",
-    copy: "Colour derived from cochineal insects. The main flag is sourcing: it is not suitable for vegans.",
-    level: "low",
-    chip: "Animal derived",
+    icon: Wheat,
+    label: "Fibre",
+    verdict: "A decent amount of fibre",
+    context: "14% of the daily fibre target.",
+    value: "4.29 g",
+    dot: "bg-risk-low",
   },
   {
-    name: "E133 Brilliant Blue FCF",
-    kind: "colour",
-    copy: "Colouring agent used to alter or restore appearance. Sláinte separates colour function from overall product quality.",
-    level: "low",
-  },
-  {
-    name: "E160e Beta-apo-8'-carotenal",
-    kind: "colour",
-    copy: "Colouring agent used to alter or restore appearance. Sláinte separates colour function from overall product quality.",
-    level: "low",
+    icon: Beef,
+    label: "Protein",
+    verdict: "A decent amount of protein",
+    context: "13% of daily protein needs.",
+    value: "6.29 g",
+    dot: "bg-risk-low",
   },
 ];
 
-const levelText: Record<"high" | "low" | "none", string> = {
-  high: "text-risk-high",
-  low: "text-risk-low",
-  none: "text-risk-free",
-};
-
-const levelBorder: Record<"high" | "low" | "none", string> = {
-  high: "border-risk-high/50",
-  low: "border-risk-low/40",
-  none: "border-risk-free/40",
-};
+const additives = [
+  {
+    name: "E100 Curcumin",
+    kind: "colour",
+    copy: "Colouring agent based on a naturally occurring pigment or plant-derived source.",
+  },
+  {
+    name: "E160c Paprika extract",
+    kind: "colour",
+    copy: "Colouring agent based on a naturally occurring pigment or plant-derived source.",
+  },
+  {
+    name: "E392 Extracts of rosemary",
+    kind: "antioxidant",
+    copy: "Functional additive used as an antioxidant. Sláinte weighs any specific flags separately.",
+  },
+];
 
 function DemoRow({ row }: { row: Row }) {
   const Icon = row.icon;
@@ -131,20 +110,20 @@ function DemoRow({ row }: { row: Row }) {
 }
 
 function ScoreScreen() {
-  const { ref, value } = useCountUp(22, 900);
+  const { ref, value } = useCountUp(21, 900);
   return (
     <div className="flex h-full flex-col items-center bg-background px-3 pb-3 pt-4 text-center">
       <div className="flex h-[104px] w-[100px] items-center justify-center overflow-hidden rounded-[1.8rem] border border-border bg-card">
         <img
-          src={mmsImage.url}
-          alt="M&amp;M&apos;s Peanut"
-          className="h-full w-full scale-105 object-contain p-1"
+          src={taytoImage.url}
+          alt="Tayto Cheese &amp; Onion crisps bag"
+          className="h-full w-full object-contain p-1"
         />
       </div>
       <p className="mt-3 max-w-[210px] text-base font-extrabold leading-tight text-primary">
-        M&amp;M&apos;s Peanut
+        Tayto Cheese &amp; Onion
       </p>
-      <p className="mt-1 text-[10px] font-bold text-primary/80">M&amp;M&apos;s</p>
+      <p className="mt-1 text-[10px] font-bold text-primary/80">Tayto Snacks</p>
 
       <div className="mt-3 flex w-full flex-1 flex-col items-center rounded-[1.7rem] border border-border bg-card px-3 py-4">
         <div className="flex size-[100px] flex-col items-center justify-center rounded-full border-[5px] border-risk-high bg-background">
@@ -156,21 +135,21 @@ function ScoreScreen() {
         <p className="mt-3 text-[9px] font-bold uppercase tracking-[0.2em] text-primary">Sláinte score</p>
         <p className="mt-1 text-lg font-extrabold text-risk-high">Bad</p>
         <p className="mt-1 flex items-center gap-1.5 text-[9px] text-muted-foreground">
-          <AlertTriangle className="size-3 text-risk-high" aria-hidden />
+          <CheckCircle2 className="size-3 text-risk-high" aria-hidden />
           Avoid.
         </p>
         <div className="mt-3 flex flex-wrap justify-center gap-1.5">
-          <span className="flex items-center gap-1 rounded-full border border-border bg-surface px-2.5 py-1 text-[8px] font-bold text-primary">
-            10 additives <span className="size-1.5 rounded-full bg-risk-high" aria-hidden />
+          <span className="rounded-full border border-border bg-surface px-2.5 py-1 text-[8px] font-bold text-primary">
+            Low in sugars
           </span>
           <span className="flex items-center gap-1 rounded-full border border-border bg-surface px-2.5 py-1 text-[8px] font-bold text-primary">
-            Too sweet <span className="size-1.5 rounded-full bg-risk-high" aria-hidden />
-          </span>
-          <span className="flex items-center gap-1 rounded-full border border-border bg-surface px-2.5 py-1 text-[8px] font-bold text-primary">
-            Too much saturated fat <span className="size-1.5 rounded-full bg-risk-high" aria-hidden />
+            3 additives <span className="size-1.5 rounded-full bg-risk-low" aria-hidden />
           </span>
           <span className="flex items-center gap-1 rounded-full border border-border bg-surface px-2.5 py-1 text-[8px] font-bold text-primary">
             Too caloric <span className="size-1.5 rounded-full bg-risk-moderate" aria-hidden />
+          </span>
+          <span className="flex items-center gap-1 rounded-full border border-border bg-surface px-2.5 py-1 text-[8px] font-bold text-primary">
+            Too salty <span className="size-1.5 rounded-full bg-risk-high" aria-hidden />
           </span>
         </div>
       </div>
@@ -195,23 +174,12 @@ function InsideScreen() {
       </section>
 
       <section className="mt-2.5 rounded-[1.5rem] border border-border bg-card px-3 py-2">
-        <h4 className="border-b-2 border-risk-high pb-1.5 text-[10px] font-extrabold text-risk-high">
+        <h4 className="border-b-2 border-risk-moderate pb-1.5 text-[10px] font-extrabold text-risk-moderate">
           Watch out for
         </h4>
         {watchRows.map((row) => (
           <DemoRow key={row.label} row={row} />
         ))}
-        <div className="grid grid-cols-[18px_1fr_auto_10px] items-center gap-2 border-t border-border py-1.5">
-          <FlaskConical className="size-3.5 text-muted-foreground" aria-hidden />
-          <div className="min-w-0">
-            <p className="text-[10px] font-extrabold leading-tight text-primary">Additives</p>
-            <p className="mt-0.5 text-[9px] leading-tight text-muted-foreground">
-              Contains additives to avoid
-            </p>
-          </div>
-          <span className="text-[10px] font-extrabold text-primary">10</span>
-          <span className="size-2.5 rounded-full bg-risk-high" aria-hidden />
-        </div>
       </section>
     </div>
   );
@@ -224,29 +192,22 @@ function AdditivesScreen() {
         <FlaskConical className="size-3.5 text-muted-foreground" aria-hidden />
         <div className="min-w-0">
           <p className="text-[10px] font-extrabold text-primary">Additives</p>
-          <p className="truncate text-[8px] text-muted-foreground">Contains additives to avoid</p>
+          <p className="truncate text-[8px] text-muted-foreground">Additives with no attention flags</p>
         </div>
-        <span className="text-[10px] font-extrabold text-primary">10</span>
-        <span className="size-2.5 rounded-full bg-risk-high" aria-hidden />
+        <span className="text-[10px] font-extrabold text-primary">3</span>
+        <span className="size-2.5 rounded-full bg-risk-low" aria-hidden />
       </div>
 
       <div className="mt-2.5 space-y-2">
         {additives.map((item) => (
-          <div
-            key={item.name}
-            className={`rounded-[1.25rem] border bg-card px-3 py-2 ${levelBorder[item.level]}`}
-          >
+          <div key={item.name} className="rounded-[1.25rem] border border-risk-free/40 bg-card px-3 py-2.5">
             <p className="text-[10px] font-extrabold text-primary">{item.name}</p>
-            <p className={`mt-0.5 flex items-center gap-1.5 text-[9px] font-bold ${levelText[item.level]}`}>
-              {item.level === "high" ? (
-                <AlertTriangle className="size-3" aria-hidden />
-              ) : (
-                <CheckCircle2 className="size-3" aria-hidden />
-              )}
-              {item.chip ?? "No attention flags"}
+            <p className="mt-1 flex items-center gap-1.5 text-[9px] font-bold text-risk-free">
+              <CheckCircle2 className="size-3" aria-hidden />
+              No attention flags
               <span className="font-medium text-muted-foreground">{item.kind}</span>
             </p>
-            <p className="mt-0.5 text-[8px] leading-snug text-muted-foreground">{item.copy}</p>
+            <p className="mt-1 text-[8px] leading-snug text-muted-foreground">{item.copy}</p>
           </div>
         ))}
       </div>
