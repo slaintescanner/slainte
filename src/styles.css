@@ -265,6 +265,45 @@
   animation-delay: 11s;
 }
 
+@keyframes slainte-cycle4 {
+  0% {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  1.5%,
+  23% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  26%,
+  100% {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+}
+
+.slainte-cycle4 {
+  opacity: 0;
+  animation-name: slainte-cycle4;
+  animation-duration: 22s;
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.slainte-cycle4-2 {
+  animation-delay: 5.5s;
+}
+
+.slainte-cycle4-3 {
+  animation-delay: 11s;
+}
+
+.slainte-cycle4-4 {
+  animation-delay: 16.5s;
+}
+
+
 @keyframes slainte-mascot-float {
   0%,
   100% {
@@ -302,4 +341,16 @@
   .slainte-cycle-3 {
     display: none;
   }
+
+  .slainte-cycle4 {
+    animation: none;
+    opacity: 1;
+  }
+
+  .slainte-cycle4-2,
+  .slainte-cycle4-3,
+  .slainte-cycle4-4 {
+    display: none;
+  }
 }
+

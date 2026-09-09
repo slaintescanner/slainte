@@ -6,9 +6,11 @@ import {
   FlaskConical,
   Flame,
   Soup,
+  TriangleAlert,
   type LucideIcon,
 } from "lucide-react";
 import kineticaMilkshake from "@/assets/kinetica-chocolate.webp.asset.json";
+import muscleMilkImage from "@/assets/muscle-milk.jpg.asset.json";
 import { useCountUp } from "@/hooks/use-reveal";
 
 type NutrientRow = {
@@ -63,6 +65,30 @@ const watchRows: NutrientRow[] = [
     context: "15% of daily protein needs.",
     value: "7.6 g",
     status: "low",
+  },
+];
+
+/** Muscle Milk Protein Shake, barcode 0876063002813 — 10 additives on the label. */
+const shakeAdditives = [
+  {
+    name: "E950 Acesulfame K",
+    kind: "sweetener",
+    copy: "High-intensity sweetener. Sláinte flags sweetening agents so you can judge the whole product.",
+  },
+  {
+    name: "E955 Sucralose",
+    kind: "sweetener",
+    copy: "High-intensity sweetener. Two sweeteners together carry a bigger penalty than one.",
+  },
+  {
+    name: "E407 Carrageenan",
+    kind: "thickener",
+    copy: "Seaweed-derived thickener. Flagged for awareness because carrageenan forms are often confused.",
+  },
+  {
+    name: "E452 Polyphosphates",
+    kind: "emulsifying salt",
+    copy: "Functional additive used to hold the drink together. Worth knowing it is there.",
   },
 ];
 
@@ -163,14 +189,96 @@ function InsideScreen() {
   );
 }
 
+function ShakeScoreScreen() {
+  const { ref, value } = useCountUp(46, 900);
+
+  return (
+    <div className="flex h-full flex-col items-center bg-background px-3 pb-3 pt-4 text-center">
+      <div className="flex h-[110px] w-[108px] items-center justify-center overflow-hidden rounded-[1.8rem] border border-border bg-card">
+        <img
+          src={muscleMilkImage.url}
+          alt="Muscle Milk Protein Shake bottle"
+          className="h-full w-full object-contain p-1.5"
+        />
+      </div>
+      <p className="mt-3 max-w-[210px] text-base font-extrabold leading-tight text-primary">
+        Muscle Milk Protein Shake
+      </p>
+      <p className="mt-1 text-[10px] font-bold text-primary/80">Muscle Milk</p>
+
+      <div className="mt-4 flex w-full flex-1 flex-col items-center rounded-[1.7rem] border border-border bg-card px-3 py-4">
+        <div className="flex size-[104px] flex-col items-center justify-center rounded-full border-[5px] border-risk-moderate bg-background">
+          <span ref={ref} className="text-4xl font-extrabold leading-none text-risk-moderate tabular-nums">
+            {value}
+          </span>
+          <span className="mt-0.5 text-[9px] font-bold text-primary">/100</span>
+        </div>
+        <p className="mt-3 text-[9px] font-bold uppercase tracking-[0.2em] text-primary">Sláinte score</p>
+        <p className="mt-1 text-lg font-extrabold text-risk-moderate">Poor</p>
+        <p className="mt-1 flex items-center gap-1.5 text-[9px] text-muted-foreground">
+          <TriangleAlert className="size-3 text-risk-moderate" aria-hidden />
+          Best kept occasional.
+        </p>
+        <div className="mt-3 flex flex-wrap justify-center gap-1.5">
+          <span className="rounded-full border border-border bg-surface px-2.5 py-1 text-[8px] font-bold text-primary">
+            High in protein
+          </span>
+          <span className="flex items-center gap-1 rounded-full border border-border bg-surface px-2.5 py-1 text-[8px] font-bold text-primary">
+            10 additives <span className="size-1.5 rounded-full bg-risk-moderate" aria-hidden />
+          </span>
+          <span className="flex items-center gap-1 rounded-full border border-border bg-surface px-2.5 py-1 text-[8px] font-bold text-primary">
+            2 sweeteners <span className="size-1.5 rounded-full bg-risk-low" aria-hidden />
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ShakeAdditivesScreen() {
+  return (
+    <div className="h-full overflow-hidden bg-background px-3 pb-3 pt-5 text-left">
+      <div className="grid grid-cols-[20px_1fr_auto_10px] items-center gap-2 rounded-[1.5rem] border border-border bg-card px-3 py-2.5">
+        <FlaskConical className="size-4 text-muted-foreground" aria-hidden />
+        <div className="min-w-0">
+          <p className="text-[10px] font-extrabold text-primary">Additives</p>
+          <p className="truncate text-[8px] text-muted-foreground">Two sweeteners in one drink</p>
+        </div>
+        <span className="text-[10px] font-extrabold text-primary">10</span>
+        <span className="size-2.5 rounded-full bg-risk-moderate" aria-hidden />
+      </div>
+
+      <div className="mt-2.5 space-y-2">
+        {shakeAdditives.map((item) => (
+          <div key={item.name} className="rounded-[1.25rem] border border-risk-low/40 bg-card px-3 py-2.5">
+            <p className="text-[10px] font-extrabold text-primary">{item.name}</p>
+            <p className="mt-1 flex items-center gap-1.5 text-[9px] font-bold text-risk-low">
+              <TriangleAlert className="size-3" aria-hidden />
+              Worth knowing
+              <span className="font-medium text-muted-foreground">{item.kind}</span>
+            </p>
+            <p className="mt-1 text-[8px] leading-snug text-muted-foreground">{item.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function HeroPhoneDemo() {
   return (
     <div className="relative h-full overflow-hidden bg-background">
-      <div className="slainte-demo-screen slainte-demo-screen-first absolute inset-0">
+      <div className="slainte-cycle4 slainte-cycle4-1 absolute inset-0">
         <ResultScreen />
       </div>
-      <div className="slainte-demo-screen slainte-demo-screen-second absolute inset-0" aria-hidden="true">
+      <div className="slainte-cycle4 slainte-cycle4-2 absolute inset-0" aria-hidden="true">
         <InsideScreen />
+      </div>
+      <div className="slainte-cycle4 slainte-cycle4-3 absolute inset-0" aria-hidden="true">
+        <ShakeScoreScreen />
+      </div>
+      <div className="slainte-cycle4 slainte-cycle4-4 absolute inset-0" aria-hidden="true">
+        <ShakeAdditivesScreen />
       </div>
     </div>
   );
