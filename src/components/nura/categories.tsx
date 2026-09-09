@@ -1,7 +1,6 @@
 import { Beef, Cookie, CupSoda, Dumbbell, Gem, Pill, Wheat, Zap } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Reveal, Section, SectionHeading } from "./section";
-import { Mascot } from "./mascot";
 import taytoImage from "@/assets/tayto-cheese-onion.webp.asset.json";
 import kineticaImage from "@/assets/kinetica-chocolate.webp.asset.json";
 import { bandFor } from "@/services/score/thresholds";

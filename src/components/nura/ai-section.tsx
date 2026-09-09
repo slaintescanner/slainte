@@ -1,7 +1,6 @@
 import { PhoneMockup } from "./phone-mockup";
 import { AiPhoneDemo } from "./ai-phone-demo";
 import { Reveal, Section, SectionHeading } from "./section";
-import { Mascot } from "./mascot";
 
 const conversation = [
   { from: "user" as const, text: "Why isn't this higher?" },
