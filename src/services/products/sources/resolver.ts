@@ -10,6 +10,8 @@ import { lookupProductRaw, type RawLookup } from "../openFoodFactsAdapter";
 import { lookupUsda, type SourceFragment } from "./usdaFoodData";
 import { lookupDsld } from "./dsld";
 import { lookupIrishCatalogue } from "./irishSource";
+import { lookupVerifiedCatalogue } from "./verifiedCatalogue";
+
 import { searchOpenFoodFacts } from "./offSearch";
 import { identifyIrish } from "../irish/irishCatalogue";
 
@@ -156,14 +158,19 @@ export async function resolveProduct(barcode: string): Promise<ResolvedLookup | 
     networkError = error;
   }
 
+  const verifiedFragment = lookupVerifiedCatalogue(barcode);
+
   const fallbacks: Array<() => Promise<SourceFragment | null>> = [
     ...(irishFragment ? [async () => irishFragment] : []),
+    ...(verifiedFragment ? [async () => verifiedFragment] : []),
     () => lookupUsda(barcode),
     () => lookupDsld(barcode),
   ];
 
   if (!base) {
     if (irishFragment) return applyIrishIdentity(fragmentToLookup(barcode, irishFragment));
+    if (verifiedFragment) return applyIrishIdentity(fragmentToLookup(barcode, verifiedFragment));
+
     for (const run of fallbacks) {
       try {
         const fragment = await run();

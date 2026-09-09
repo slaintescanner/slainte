@@ -7,22 +7,14 @@ import { Input } from "@/components/ui/input";
 import { getProductByBarcode, submitProduct } from "@/services/products/products.functions";
 import type { Product } from "@/services/products/types";
 import { shortProductName } from "@/services/products/displayName";
-import { buildNutrientPanel } from "@/services/score/nutrientPanel";
-import { WhatsInside } from "@/components/nura/whats-inside";
-import { DietContextChips } from "@/components/nura/diet-context";
-import { buildDietContext } from "@/services/score/dailyReference";
 import { calculateFoodScore } from "@/services/score/foodScore";
-import { ScoreHero } from "@/components/nura/score-hero";
-import { WhyThisScore } from "@/components/nura/why-this-score";
-import { BetterChoices, MethodologyLink } from "@/components/nura/better-choices";
-import { scoreHighlights, whyThisScore } from "@/services/score/summary";
 import { ProductImage } from "@/components/nura/product-image";
 import { calculateCosmeticScore, isCosmeticProduct } from "@/services/score/cosmeticScore";
-import { CosmeticScoreHero } from "@/components/nura/cosmetic-score-hero";
-import { CosmeticIngredients } from "@/components/nura/cosmetic-ingredients";
-import { CosmeticWhatsInside } from "@/components/nura/cosmetic-whats-inside";
+import { ProductScoreView } from "@/components/nura/product-score-view";
+import { PersonalLabelScan } from "@/components/nura/personal-label-scan";
 
 import { LabelCapture } from "@/components/nura/label-capture";
+
 
 const productQuery = (barcode: string) =>
   queryOptions({
@@ -109,8 +101,6 @@ function ProductPage() {
   const product = data.product;
   const cosmetic = isCosmeticProduct(product) ? calculateCosmeticScore(product) : null;
   const score = !cosmetic && hasNutrition(product) ? calculateFoodScore(product) : null;
-  const panel = score ? buildNutrientPanel(product, score) : null;
-
 
   return (
     <Shell>
@@ -132,42 +122,7 @@ function ProductPage() {
           </div>
         </header>
 
-        {cosmetic ? (
-          <div className="space-y-4">
-            <CosmeticScoreHero result={cosmetic} />
-            <CosmeticWhatsInside result={cosmetic} />
-            <CosmeticIngredients items={cosmetic.ingredients} />
-            <MethodologyLink />
-          </div>
-        ) : score ? (
-          <div className="space-y-4">
-            <ScoreHero result={score} highlights={scoreHighlights(panel!)} />
-            {product.dataWarnings?.length ? (
-              <p className="rounded-2xl border border-border bg-muted px-4 py-3 text-sm text-muted-foreground">
-                Some nutrition data listed for this product looks unreliable
-                {` (${product.dataWarnings[0]})`}, so this score is provisional. Snap the label below
-                and we will score it on the real panel.
-              </p>
-            ) : null}
-            <DietContextChips context={buildDietContext(product, score)} />
-            <WhatsInside {...panel!} additives={score.additives} />
-            <WhyThisScore score={score.score} reasons={whyThisScore(score.reasons)} />
-            <BetterChoices score={score.score} />
-            <MethodologyLink />
-          </div>
-        ) : (
-          <section className="space-y-3 rounded-2xl border border-border bg-card p-8 text-center">
-            <h2 className="text-xs font-bold uppercase tracking-[0.22em] text-muted-foreground">
-              Sláinte Score
-            </h2>
-            <p className="text-base font-bold">Not enough data to score yet</p>
-            <p className="text-sm text-muted-foreground">
-              {isCosmeticProduct(product)
-                ? "We found this product but the open databases do not list its ingredient list, so we will not guess a score."
-                : "We found this product but the open databases do not list its nutrition panel, so we will not guess a score. Supplements and own brand products are often missing this."}
-            </p>
-          </section>
-        )}
+        <ProductScoreView product={product} />
 
         {!cosmetic &&
           (!score ||
@@ -175,6 +130,7 @@ function ProductPage() {
             (data.dataLayer?.missing.length ?? 0) > 0) && (
             <LabelCapture barcode={product.barcode} missing={data.dataLayer?.missing ?? []} />
           )}
+
 
 
 
@@ -250,19 +206,39 @@ function AddProduct({ barcode }: { barcode: string }) {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["product", barcode] }),
   });
 
+  const [showForm, setShowForm] = useState(false);
+
   return (
     <div className="space-y-8">
       <div className="space-y-3 text-center">
         <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-          We haven't seen this one before.
+          We don't have this product yet.
         </h1>
         <p className="text-base text-muted-foreground">
-          Barcode {barcode} is not in the open product databases yet. Own brand groceries and
-          supplements are the usual gaps. Add the basics and it will be here next time.
+          Barcode {barcode} is not in any of the databases Sláinte reads. Imported skincare, own brand
+          groceries and supplements are the usual gaps.
         </p>
       </div>
 
+      <PersonalLabelScan barcode={barcode} />
+
+      {!showForm ? (
+        <div className="flex flex-col items-center gap-3">
+          <Button
+            type="button"
+            variant="ghost"
+            className="h-11 rounded-full px-5 text-sm font-bold"
+            onClick={() => setShowForm(true)}
+          >
+            Or type the details in yourself
+          </Button>
+          <Button asChild variant="ghost" className="h-11 rounded-full px-5 text-sm font-bold">
+            <Link to="/scan">Scan something else</Link>
+          </Button>
+        </div>
+      ) : (
       <form
+
         className="mx-auto w-full max-w-md space-y-4"
         onSubmit={(event) => {
           event.preventDefault();
@@ -319,6 +295,8 @@ function AddProduct({ barcode }: { barcode: string }) {
           <Link to="/scan">Scan something else</Link>
         </Button>
       </form>
+      )}
+
     </div>
   );
 }
