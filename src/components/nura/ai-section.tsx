@@ -1,4 +1,5 @@
-import { PhoneMockup, ScoreScreen } from "./phone-mockup";
+import { PhoneMockup } from "./phone-mockup";
+import { AiPhoneDemo } from "./ai-phone-demo";
 import { Reveal, Section, SectionHeading } from "./section";
 
 const conversation = [
