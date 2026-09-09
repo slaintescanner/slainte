@@ -72,6 +72,9 @@ export function CosmeticIngredients({ items }: { items: CosmeticIngredientEntry[
               </AccordionTrigger>
               <AccordionContent>
                 <div className="space-y-2 pb-2">
+                  {item.effect ? (
+                    <p className={`text-sm font-bold leading-snug ${tone.text}`}>{item.effect}</p>
+                  ) : null}
                   {item.role ? (
                     <p className="text-sm font-bold text-foreground">{item.role}</p>
                   ) : null}
@@ -80,6 +83,7 @@ export function CosmeticIngredients({ items }: { items: CosmeticIngredientEntry[
                   </p>
                 </div>
               </AccordionContent>
+
             </AccordionItem>
           );
         })}

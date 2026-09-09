@@ -6,9 +6,27 @@ import { useCountUp } from "@/hooks/use-reveal";
  * Real Dove Deep Clean Body Wash label (barcode 0011111014145), run through the
  * Sláinte cosmetic ingredient path: 15 / 100, Bad. Nothing here is invented.
  */
-const ingredients: Array<{ name: string; risk: string; dot: string; text: string }> = [
-  { name: "DMDM Hydantoin", risk: "High risk", dot: "bg-risk-high", text: "text-risk-high" },
-  { name: "Methylisothiazolinone", risk: "High risk", dot: "bg-risk-high", text: "text-risk-high" },
+const ingredients: Array<{
+  name: string;
+  risk: string;
+  dot: string;
+  text: string;
+  effect?: string;
+}> = [
+  {
+    name: "DMDM Hydantoin",
+    risk: "High risk",
+    dot: "bg-risk-high",
+    text: "text-risk-high",
+    effect: "Slowly gives off formaldehyde, which irritates skin and airways.",
+  },
+  {
+    name: "Methylisothiazolinone",
+    risk: "High risk",
+    dot: "bg-risk-high",
+    text: "text-risk-high",
+    effect: "A leading cause of itchy, red contact allergy that keeps flaring.",
+  },
   { name: "Parfum", risk: "Moderate risk", dot: "bg-risk-moderate", text: "text-risk-moderate" },
   { name: "Cocamide MEA", risk: "Moderate risk", dot: "bg-risk-moderate", text: "text-risk-moderate" },
   { name: "CI 77499", risk: "Moderate risk", dot: "bg-risk-moderate", text: "text-risk-moderate" },
@@ -16,6 +34,7 @@ const ingredients: Array<{ name: string; risk: string; dot: string; text: string
   { name: "Tetrasodium EDTA", risk: "Low risk", dot: "bg-risk-low", text: "text-risk-low" },
   { name: "Water", risk: "No risk", dot: "bg-risk-free", text: "text-risk-free" },
 ];
+
 
 const summaryRows: Array<{ label: string; count: number; dot: string }> = [
   { label: "High risk", count: 2, dot: "bg-risk-high" },
@@ -102,7 +121,13 @@ function IngredientsScreen() {
                 <span className={`size-1.5 rounded-full ${item.dot}`} aria-hidden />
                 {item.risk}
               </p>
+              {item.effect ? (
+                <p className="mt-0.5 text-[7.5px] leading-snug text-muted-foreground">
+                  {item.effect}
+                </p>
+              ) : null}
             </div>
+
             <Info className="size-3 text-muted-foreground" aria-hidden />
           </div>
         ))}
