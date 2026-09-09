@@ -3,7 +3,7 @@ import { Header } from "@/components/nura/header";
 import { Hero } from "@/components/nura/hero";
 import { Steps } from "@/components/nura/steps";
 import { ScoreDemo } from "@/components/nura/score-demo";
-import { ScoreScale } from "@/components/nura/score-scale";
+
 import { Categories } from "@/components/nura/categories";
 import { AiSection } from "@/components/nura/ai-section";
 import { Comparison } from "@/components/nura/comparison";
@@ -36,7 +36,7 @@ function Index() {
         <Hero />
         <Steps />
         <ScoreDemo />
-        <ScoreScale />
+        
         <Categories />
         <AiSection />
         <Comparison />
