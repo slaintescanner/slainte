@@ -8,7 +8,7 @@ const conversation = [
   { from: "user" as const, text: "Why isn't this higher?" },
   {
     from: "nura" as const,
-    text: "The nutritional profile is good, but it contains more added sugar and additives than similar products.",
+    text: "The nutritional profile is good, but it contains more salt and additives than similar products.",
   },
   { from: "user" as const, text: "What would you choose instead?" },
   { from: "nura" as const, text: "I'd choose this one." },
