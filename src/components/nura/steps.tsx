@@ -28,7 +28,7 @@ export function Steps() {
       <Mascot
         character="apple"
         size={104}
-        className="absolute right-2 top-10 hidden lg:block"
+        className="absolute right-8 top-8 hidden lg:block"
       />
       <div className="mt-14 grid gap-4 sm:grid-cols-3">
         {steps.map((step, index) => (

@@ -24,7 +24,7 @@ export function Categories() {
       <Mascot
         character="carrot"
         size={98}
-        className="absolute left-1 top-8 hidden lg:block"
+        className="absolute left-6 top-6 hidden lg:block"
       />
       <div className="mt-12 grid gap-4 lg:grid-cols-2">
         {groups.map((group, index) => (
