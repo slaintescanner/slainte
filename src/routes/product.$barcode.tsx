@@ -155,7 +155,7 @@ function ProductPage() {
           </section>
         )}
 
-        {(!score || (data.dataLayer?.missing.length ?? 0) > 0) && (
+        {(!score || (product.dataWarnings?.length ?? 0) > 0 || (data.dataLayer?.missing.length ?? 0) > 0) && (
           <LabelCapture barcode={product.barcode} missing={data.dataLayer?.missing ?? []} />
         )}
 
