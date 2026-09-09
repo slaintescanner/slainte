@@ -2,7 +2,6 @@ import { Barcode, Gauge, Lightbulb } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { SCORE_BANDS } from "@/services/score/thresholds";
 import { Reveal, Section, SectionHeading } from "./section";
-import { Mascot } from "./mascot";
 
 const steps: Array<{ number: string; title: string; copy: string; icon: LucideIcon }> = [
   { number: "01", title: "Scan", copy: "Point your phone at a product.", icon: Barcode },
@@ -28,11 +27,6 @@ export function Steps() {
       <SectionHeading
         title="One scan. One score."
         copy="Scan a product and get an instant Sláinte Score from 0 to 100."
-      />
-      <Mascot
-        character="apple"
-        size={104}
-        className="absolute right-8 top-8 hidden lg:block"
       />
       <div className="mt-14 grid gap-4 sm:grid-cols-3">
         {steps.map((step, index) => (

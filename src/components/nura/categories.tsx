@@ -1,7 +1,6 @@
 import { Beef, Cookie, CupSoda, Dumbbell, Gem, Pill, Wheat, Zap } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Reveal, Section, SectionHeading } from "./section";
-import { Mascot } from "./mascot";
 import taytoImage from "@/assets/tayto-cheese-onion.webp.asset.json";
 import kineticaImage from "@/assets/kinetica-chocolate.webp.asset.json";
 import { bandFor } from "@/services/score/thresholds";
@@ -59,11 +58,6 @@ export function Categories() {
       <SectionHeading
         title="Food and supplements."
         copy="From the food you eat to the supplements you take, Sláinte helps you understand what's inside."
-      />
-      <Mascot
-        character="carrot"
-        size={98}
-        className="absolute left-6 top-6 hidden lg:block"
       />
       <div className="mt-12 grid gap-4 lg:grid-cols-2">
         {groups.map((group, index) => {

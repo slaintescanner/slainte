@@ -3,6 +3,7 @@ import { AiPhoneDemo } from "./ai-phone-demo";
 import { Reveal, Section, SectionHeading } from "./section";
 import { Mascot } from "./mascot";
 
+
 const conversation = [
   { from: "user" as const, text: "Why isn't this higher?" },
   {
@@ -50,17 +51,13 @@ export function AiSection() {
               </div>
             </div>
 
-            <div className="-mb-16 hidden pl-6 pt-2 sm:flex">
-              <Mascot
-                character="broccoli"
-                bubble="Here's the better pick"
-                connector
-                size={84}
-              />
-            </div>
           </div>
         </Reveal>
       </div>
+      <div className="relative z-10 -mb-24 mt-6 flex justify-center sm:-mb-28 sm:mt-8">
+        <Mascot character="broccoli" bubble="Better picks below" connector size={76} />
+      </div>
     </Section>
+
   );
 }

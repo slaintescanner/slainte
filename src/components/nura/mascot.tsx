@@ -1,14 +1,8 @@
 import { cn } from "@/lib/utils";
 import broccoliDown from "@/assets/mascot-broccoli-down.png.asset.json";
-import appleBuddy from "@/assets/mascot-apple.png.asset.json";
-import carrotBuddy from "@/assets/mascot-carrot.png.asset.json";
-import bottleBuddy from "@/assets/mascot-bottle.png.asset.json";
 
 const characters = {
   broccoli: { url: broccoliDown.url, alt: "Broccoli character pointing down" },
-  apple: { url: appleBuddy.url, alt: "Apple character pointing" },
-  carrot: { url: carrotBuddy.url, alt: "Carrot character pointing" },
-  bottle: { url: bottleBuddy.url, alt: "Water bottle character giving a thumbs up" },
 } as const;
 
 export type MascotName = keyof typeof characters;
