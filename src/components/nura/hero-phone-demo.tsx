@@ -66,13 +66,14 @@ const watchRows: NutrientRow[] = [
   },
 ];
 
+const statusDotClass: Record<NutrientRow["status"], string> = {
+  free: "bg-risk-free",
+  low: "bg-risk-low",
+  high: "bg-risk-high",
+};
+
 function StatusDot({ status }: { status: NutrientRow["status"] }) {
-  return (
-    <span
-      className={status === "free" ? "size-2.5 rounded-full bg-risk-free" : "size-2.5 rounded-full bg-risk-high"}
-      aria-hidden
-    />
-  );
+  return <span className={`size-2.5 rounded-full ${statusDotClass[status]}`} aria-hidden />;
 }
 
 function DemoRow({ row }: { row: NutrientRow }) {
