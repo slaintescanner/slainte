@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { lookupProduct } from "./openFoodFactsAdapter";
 import { resolveProduct } from "./sources/resolver";
+import { checkNutriments } from "@/services/score/plausibility";
 import { normalizeBarcode, type Product, type ProductDataLayer, type ProductLookupResult, type ScanRecord } from "./types";
 
 
