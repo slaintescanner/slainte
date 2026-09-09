@@ -8,7 +8,11 @@ export function FinalCta() {
   return (
     <section className="bg-surface px-5 py-24 sm:px-8 sm:py-32">
       <Reveal className="mx-auto flex max-w-4xl flex-col items-center text-center">
-        <AppleMark className="h-20 w-20" />
+        <div className="flex items-end gap-3">
+          <AppleMark className="h-20 w-20" />
+          <Mascot character="bottle" size={76} className="hidden sm:block" />
+        </div>
+
         <h2 className="mt-8 text-4xl font-extrabold leading-[0.95] text-primary sm:text-6xl">
           Know what's inside.
         </h2>

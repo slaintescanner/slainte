@@ -29,7 +29,16 @@ export function Comparison() {
         title="Better choices, made simple."
         copy="Compare products and quickly see which one scores better."
       />
-      <div className="mx-auto mt-12 grid max-w-3xl gap-4 sm:grid-cols-2">
+      <div className="mt-8 hidden justify-center sm:flex">
+        <Mascot
+          character="broccoli"
+          bubble="This one's the better swap"
+          bubbleSide="left"
+          size={88}
+          flip
+        />
+      </div>
+      <div className="mx-auto mt-6 grid max-w-3xl gap-4 sm:grid-cols-2">
         {products.map((product, index) => {
           const tier = bandFor(product.score);
           return (

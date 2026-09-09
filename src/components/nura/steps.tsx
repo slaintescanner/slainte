@@ -20,10 +20,15 @@ const levels = SCORE_BANDS.map((entry, index) => ({
 
 export function Steps() {
   return (
-    <Section tone="card">
+    <Section tone="card" className="relative overflow-hidden">
       <SectionHeading
         title="One scan. One score."
         copy="Scan a product and get an instant Sláinte Score from 0 to 100."
+      />
+      <Mascot
+        character="apple"
+        size={104}
+        className="absolute right-2 top-10 hidden lg:block"
       />
       <div className="mt-14 grid gap-4 sm:grid-cols-3">
         {steps.map((step, index) => (
