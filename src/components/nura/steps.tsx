@@ -1,4 +1,4 @@
-import { Barcode, CircleX, Gauge, Leaf, Lightbulb, ThumbsUp, TriangleAlert } from "lucide-react";
+import { Barcode, Gauge, Lightbulb } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { SCORE_BANDS } from "@/services/score/thresholds";
 import { Reveal, Section, SectionHeading } from "./section";
@@ -57,9 +57,9 @@ export function Steps() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="flex items-center gap-3">
                   <span
-                    className={`flex h-10 w-10 items-center justify-center rounded-xl ${level.iconTone}`}
+                    className={`flex h-7 w-7 items-center justify-center rounded-full ${level.ring}`}
                   >
-                    <level.icon className="h-5 w-5" strokeWidth={2.2} />
+                    <span className={`h-5 w-5 rounded-full ${level.dot}`} />
                   </span>
                   <span className="text-sm font-extrabold tracking-[0.16em] text-muted-foreground">
                     {level.range}
