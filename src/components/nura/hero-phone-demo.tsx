@@ -17,7 +17,7 @@ type NutrientRow = {
   verdict: string;
   context: string;
   value: string;
-  status: "free" | "high";
+  status: "free" | "low" | "high";
 };
 
 const positiveRows: NutrientRow[] = [
