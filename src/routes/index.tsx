@@ -3,6 +3,7 @@ import { Header } from "@/components/nura/header";
 import { Hero } from "@/components/nura/hero";
 import { Steps } from "@/components/nura/steps";
 import { ScoreDemo } from "@/components/nura/score-demo";
+import { CosmeticsSection } from "@/components/nura/cosmetics-section";
 
 import { Categories } from "@/components/nura/categories";
 import { AiSection } from "@/components/nura/ai-section";
