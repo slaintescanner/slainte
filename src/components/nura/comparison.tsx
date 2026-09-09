@@ -1,6 +1,6 @@
 import { Reveal, Section, SectionHeading } from "./section";
 import { AppleMark } from "./logo";
-import { Mascot } from "./mascot";
+
 import taytoImage from "@/assets/tayto-cheese-onion.webp.asset.json";
 import keoghsImage from "@/assets/keoghs-chilli.webp.asset.json";
 import { bandFor } from "@/services/score/thresholds";
@@ -29,15 +29,6 @@ export function Comparison() {
         title="Better choices, made simple."
         copy="Compare products and quickly see which one scores better."
       />
-      <div className="mt-8 hidden justify-center sm:flex">
-        <Mascot
-          character="broccoli"
-          bubble="This one's the better swap"
-          bubbleSide="left"
-          size={88}
-          flip
-        />
-      </div>
       <div className="mx-auto mt-6 grid max-w-3xl gap-4 sm:grid-cols-2">
         {products.map((product, index) => {
           const tier = bandFor(product.score);

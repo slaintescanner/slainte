@@ -57,9 +57,10 @@ export function ScoreDemo() {
           </div>
         </div>
       </Reveal>
-      <div className="-mb-14 mt-6 hidden justify-center sm:flex">
-        <Mascot character="broccoli" bubble="Better picks below" connector size={92} />
+      <div className="relative z-10 -mb-16 mt-8 flex justify-center sm:-mb-20 sm:mt-10">
+        <Mascot character="broccoli" bubble="Better picks below" connector size={76} />
       </div>
+
     </Section>
   );
 }

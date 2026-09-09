@@ -29,11 +29,6 @@ export function Steps() {
         title="One scan. One score."
         copy="Scan a product and get an instant Sláinte Score from 0 to 100."
       />
-      <Mascot
-        character="apple"
-        size={104}
-        className="absolute right-8 top-8 hidden lg:block"
-      />
       <div className="mt-14 grid gap-4 sm:grid-cols-3">
         {steps.map((step, index) => (
           <Reveal key={step.number} delay={index * 90} className="h-full">
