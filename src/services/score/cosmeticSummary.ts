@@ -22,7 +22,7 @@ export interface CosmeticSummary {
 export function summariseCosmetic(result: CosmeticScoreResult): CosmeticSummary {
   const { counts, unratedCount, ingredients } = result;
 
-  const rows: CosmeticSummaryRow[] = [
+  const rows: CosmeticSummaryRow[] = ([
     { concern: "high", label: "High risk", count: counts.high },
     { concern: "moderate", label: "Worth watching", count: counts.moderate },
     { concern: "low", label: "Low risk", count: counts.low },
