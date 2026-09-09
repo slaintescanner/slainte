@@ -37,6 +37,8 @@ function Index() {
         <Hero />
         <Steps />
         <ScoreDemo />
+        <CosmeticsSection />
+
         
         <Categories />
         <AiSection />
