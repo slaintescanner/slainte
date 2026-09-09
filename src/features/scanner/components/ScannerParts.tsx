@@ -127,7 +127,7 @@ export function ManualBarcodeEntry({
         value={value}
         onChange={(event) => setValue(event.target.value)}
         placeholder="Barcode number"
-        className="h-11 bg-white text-base"
+        className="h-11 bg-white text-base text-foreground placeholder:text-muted-foreground"
         aria-label="Barcode number"
       />
       {error && <p className="text-sm font-semibold text-white">{error}</p>}
