@@ -28,7 +28,7 @@ export function summariseCosmetic(result: CosmeticScoreResult): CosmeticSummary 
     { concern: "low", label: "Low risk", count: counts.low },
     { concern: "none", label: "No risk", count: counts.none },
     { concern: "unrated", label: "Not rated yet", count: unratedCount },
-  ].filter((row) => row.count > 0);
+  ] satisfies CosmeticSummaryRow[]).filter((row) => row.count > 0);
 
   const worst = ingredients.find((entry) => entry.known && entry.concern === "high");
   const headline = worst
