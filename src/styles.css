@@ -191,16 +191,13 @@
 @keyframes slainte-demo-first {
   0%,
   42% {
-    opacity: 1;
     transform: translateX(0);
   }
   50%,
   92% {
-    opacity: 0;
-    transform: translateX(-12%);
+    transform: translateX(-100%);
   }
   100% {
-    opacity: 1;
     transform: translateX(0);
   }
 }
@@ -208,17 +205,14 @@
 @keyframes slainte-demo-second {
   0%,
   42% {
-    opacity: 0;
-    transform: translateX(12%);
+    transform: translateX(100%);
   }
   50%,
   92% {
-    opacity: 1;
     transform: translateX(0);
   }
   100% {
-    opacity: 0;
-    transform: translateX(12%);
+    transform: translateX(100%);
   }
 }
 
@@ -226,7 +220,7 @@
   animation-duration: 10s;
   animation-iteration-count: infinite;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+  will-change: transform;
 }
 
 .slainte-demo-screen-first {

@@ -25,7 +25,7 @@ const positiveRows: NutrientRow[] = [
     icon: Flame,
     label: "Energy",
     verdict: "Light in energy",
-    context: "3 percent of an adult’s daily energy.",
+    context: "3% of daily energy.",
     value: "50 kcal",
     status: "free",
   },
@@ -33,7 +33,7 @@ const positiveRows: NutrientRow[] = [
     icon: Candy,
     label: "Sugars",
     verdict: "Low in sugars",
-    context: "4 percent of an adult’s daily sugar intake.",
+    context: "4% of daily sugar intake.",
     value: "3.9 g",
     status: "free",
   },
@@ -41,7 +41,7 @@ const positiveRows: NutrientRow[] = [
     icon: Droplet,
     label: "Saturated fat",
     verdict: "Low in saturated fat",
-    context: "1 percent of an adult’s daily limit.",
+    context: "1% of the daily limit.",
     value: "0.1 g",
     status: "free",
   },
@@ -52,7 +52,7 @@ const watchRows: NutrientRow[] = [
     icon: Soup,
     label: "Salt",
     verdict: "Salt is on the high side",
-    context: "127 percent of an adult’s daily salt limit.",
+    context: "127% of the daily salt limit.",
     value: "7.6 g",
     status: "high",
   },
@@ -60,7 +60,7 @@ const watchRows: NutrientRow[] = [
     icon: Beef,
     label: "Protein",
     verdict: "Little protein",
-    context: "0 percent of an adult’s daily protein needs.",
+    context: "0% of daily protein needs.",
     value: "0 g",
     status: "high",
   },
@@ -78,12 +78,12 @@ function StatusDot({ status }: { status: NutrientRow["status"] }) {
 function DemoRow({ row }: { row: NutrientRow }) {
   const Icon = row.icon;
   return (
-    <div className="grid grid-cols-[20px_1fr_auto_10px] items-center gap-2 border-b border-border py-2.5 last:border-0">
+    <div className="grid grid-cols-[20px_1fr_auto_10px] items-center gap-2 border-b border-border py-2 last:border-0">
       <Icon className="size-4 text-muted-foreground" strokeWidth={2} aria-hidden />
       <div className="min-w-0">
         <p className="text-[10px] font-extrabold leading-tight text-primary">{row.label}</p>
         <p className="mt-0.5 text-[9px] leading-tight text-muted-foreground">{row.verdict}</p>
-        <p className="mt-0.5 text-[8px] leading-snug text-muted-foreground">{row.context}</p>
+        <p className="mt-0.5 text-[8px] leading-tight text-muted-foreground">{row.context}</p>
       </div>
       <span className="whitespace-nowrap text-[10px] font-extrabold text-primary">{row.value}</span>
       <StatusDot status={row.status} />
@@ -140,17 +140,17 @@ function InsideScreen() {
         What’s inside <span className="text-[9px] font-medium text-muted-foreground">(per 100 g)</span>
       </h3>
 
-      <section className="mt-3 rounded-[1.5rem] border border-border bg-card px-3 py-2.5">
+      <section className="mt-2.5 rounded-[1.5rem] border border-border bg-card px-3 py-2">
         <h4 className="border-b-2 border-risk-free pb-2 text-[10px] font-extrabold text-risk-free">The Good Stuff</h4>
         {positiveRows.map((row) => <DemoRow key={row.label} row={row} />)}
       </section>
 
-      <section className="mt-3 rounded-[1.5rem] border border-border bg-card px-3 py-2.5">
+      <section className="mt-2.5 rounded-[1.5rem] border border-border bg-card px-3 py-2">
         <h4 className="border-b-2 border-risk-moderate pb-2 text-[10px] font-extrabold text-risk-moderate">Watch out for</h4>
         {watchRows.map((row) => <DemoRow key={row.label} row={row} />)}
       </section>
 
-      <div className="mt-3 grid grid-cols-[20px_1fr_auto_10px] items-center gap-2 rounded-[1.5rem] border border-border bg-card px-3 py-3">
+      <div className="mt-2.5 grid grid-cols-[20px_1fr_auto_10px] items-center gap-2 rounded-[1.5rem] border border-border bg-card px-3 py-2.5">
         <FlaskConical className="size-4 text-muted-foreground" aria-hidden />
         <div className="min-w-0">
           <p className="text-[10px] font-extrabold text-primary">Additives</p>
