@@ -201,7 +201,7 @@ function ProductCard({ item, recommended }: { item: Item; recommended: boolean }
           );
         })}
       </ul>
-      <p className="mt-auto flex items-center justify-center gap-2 rounded-full bg-surface px-4 py-2.5 pt-2.5 text-sm font-extrabold text-primary [margin-top:1.25rem]">
+      <p className="mt-5 flex items-center justify-center gap-2 rounded-full bg-surface px-4 py-2.5 text-sm font-extrabold text-primary">
         <AppleMark className="h-5 w-5 shrink-0" />
         {recommended
           ? isRecommended
