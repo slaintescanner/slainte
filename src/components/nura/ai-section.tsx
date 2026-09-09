@@ -19,13 +19,7 @@ export function AiSection() {
       <div className="mt-12 grid items-center gap-10 lg:grid-cols-2">
         <Reveal>
           <PhoneMockup className="max-w-[290px]">
-            <ScoreScreen
-              score={86}
-              verdict="Good"
-              product="Berry Granola"
-              highlights={["Good protein", "Some added sugar", "A few additives"]}
-              why="Solid overall, with more added sugar than similar products."
-            />
+            <AiPhoneDemo />
           </PhoneMockup>
         </Reveal>
 
