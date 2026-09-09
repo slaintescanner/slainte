@@ -138,7 +138,7 @@ function InsideScreen() {
   return (
     <div className="h-full overflow-hidden bg-background px-3 pb-3 pt-5 text-left">
       <h3 className="text-sm font-extrabold text-primary">
-        What’s inside <span className="text-[9px] font-medium text-muted-foreground">(per 100 g)</span>
+        What’s inside <span className="text-[9px] font-medium text-muted-foreground">(per 100 ml)</span>
       </h3>
 
       <section className="mt-2.5 rounded-[1.5rem] border border-border bg-card px-3 py-2">
@@ -147,19 +147,18 @@ function InsideScreen() {
       </section>
 
       <section className="mt-2.5 rounded-[1.5rem] border border-border bg-card px-3 py-2">
-        <h4 className="border-b-2 border-risk-moderate pb-2 text-[10px] font-extrabold text-risk-moderate">Watch out for</h4>
+        <h4 className="border-b-2 border-risk-low pb-2 text-[10px] font-extrabold text-risk-low">Watch out for</h4>
         {watchRows.map((row) => <DemoRow key={row.label} row={row} />)}
-      </section>
-
-      <div className="mt-2.5 grid grid-cols-[20px_1fr_auto_10px] items-center gap-2 rounded-[1.5rem] border border-border bg-card px-3 py-2.5">
-        <FlaskConical className="size-4 text-muted-foreground" aria-hidden />
-        <div className="min-w-0">
-          <p className="text-[10px] font-extrabold text-primary">Additives</p>
-          <p className="truncate text-[8px] text-muted-foreground">No additives declared</p>
+        <div className="grid grid-cols-[20px_1fr_auto_10px] items-center gap-2 border-t border-border py-2">
+          <FlaskConical className="size-4 text-muted-foreground" aria-hidden />
+          <div className="min-w-0">
+            <p className="text-[10px] font-extrabold text-primary">Additives</p>
+            <p className="truncate text-[8px] text-muted-foreground">No attention flags</p>
+          </div>
+          <span className="text-[10px] font-extrabold text-primary">4</span>
+          <StatusDot status="low" />
         </div>
-        <span className="text-[10px] font-extrabold text-primary">0</span>
-        <StatusDot status="free" />
-      </div>
+      </section>
     </div>
   );
 }
