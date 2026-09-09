@@ -16,14 +16,14 @@ export function FinalCta() {
           Know what's inside.
         </h2>
         <p className="mt-5 text-lg font-semibold text-muted-foreground">
-          Start scanning in under a minute.
+           {"\n"}
         </p>
         <Button
           asChild
           size="lg"
           className="mt-8 h-14 rounded-full px-9 text-base font-bold shadow-soft"
         >
-          <Link to="/dashboard">Scan your first product</Link>
+          <Link to="/dashboard">Scan here</Link>
         </Button>
       </Reveal>
     </section>
