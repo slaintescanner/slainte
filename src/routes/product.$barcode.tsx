@@ -17,6 +17,9 @@ import { WhyThisScore } from "@/components/nura/why-this-score";
 import { BetterChoices, MethodologyLink } from "@/components/nura/better-choices";
 import { scoreHighlights, whyThisScore } from "@/services/score/summary";
 import { ProductImage } from "@/components/nura/product-image";
+import { calculateCosmeticScore, isCosmeticProduct } from "@/services/score/cosmeticScore";
+import { CosmeticScoreHero } from "@/components/nura/cosmetic-score-hero";
+import { CosmeticIngredients } from "@/components/nura/cosmetic-ingredients";
 
 import { LabelCapture } from "@/components/nura/label-capture";
 
