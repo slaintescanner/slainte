@@ -101,13 +101,15 @@ function segmentVerdict(
 export function isGlutenFree(product: Product): boolean {
   const labels = product.nutriments.labels ?? [];
   if (
-    labels.some(
-      (label) =>
-        label.includes("gluten-free") ||
-        label.includes("no-gluten") ||
-        label.includes("sans-gluten") ||
-        label.includes("glutenfrei"),
-    )
+    labels.some((label) => {
+      const normal = label.toLowerCase().replace(/[-_]+/g, " ");
+      return (
+        normal.includes("gluten free") ||
+        normal.includes("no gluten") ||
+        normal.includes("sans gluten") ||
+        normal.includes("glutenfrei")
+      );
+    })
   ) {
     return true;
   }
