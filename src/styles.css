@@ -187,3 +187,62 @@
 .nura-scan-sweep {
   animation: nura-sweep 2s ease-in-out infinite;
 }
+
+@keyframes slainte-demo-first {
+  0%,
+  42% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  50%,
+  92% {
+    opacity: 0;
+    transform: translateX(-12%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slainte-demo-second {
+  0%,
+  42% {
+    opacity: 0;
+    transform: translateX(12%);
+  }
+  50%,
+  92% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(12%);
+  }
+}
+
+.slainte-demo-screen {
+  animation-duration: 10s;
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.slainte-demo-screen-first {
+  animation-name: slainte-demo-first;
+}
+
+.slainte-demo-screen-second {
+  animation-name: slainte-demo-second;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slainte-demo-screen {
+    animation: none;
+  }
+
+  .slainte-demo-screen-second {
+    display: none;
+  }
+}

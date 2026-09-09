@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { PhoneMockup, ScoreScreen } from "./phone-mockup";
+import { PhoneMockup } from "./phone-mockup";
+import { HeroPhoneDemo } from "./hero-phone-demo";
 import { Reveal } from "./section";
 
 export function Hero() {
@@ -31,13 +32,7 @@ export function Hero() {
 
         <Reveal delay={120} className="w-full shrink-0 text-center lg:max-w-[280px]">
           <PhoneMockup className="mx-auto max-w-[280px] lg:max-w-[260px]">
-            <ScoreScreen
-              score={92}
-              verdict="Excellent"
-              product="Protein Bar"
-              highlights={["High protein", "Low sugar", "Simple ingredients"]}
-              why="A strong nutritional profile with a short, simple ingredient list."
-            />
+            <HeroPhoneDemo />
           </PhoneMockup>
         </Reveal>
       </div>
