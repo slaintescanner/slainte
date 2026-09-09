@@ -374,6 +374,9 @@ export const listScans = createServerFn({ method: "GET" })
     }
 
     const { calculateFoodScore } = await import("@/services/score/foodScore");
+    const { calculateCosmeticScore, isCosmeticProduct } = await import(
+      "@/services/score/cosmeticScore"
+    );
 
     return rows.map((row) => {
       const product = cached.get(row.barcode);
@@ -386,7 +389,9 @@ export const listScans = createServerFn({ method: "GET" })
           nutriments.saturatedFat100g,
           nutriments.salt100g,
         ].some((value) => typeof value === "number");
-      const scored = scorable && product ? calculateFoodScore(product) : null;
+      const cosmetic = product && isCosmeticProduct(product) ? calculateCosmeticScore(product) : null;
+      const scored = cosmetic ?? (scorable && product ? calculateFoodScore(product) : null);
+
 
       const imageUrl =
         row.image_url ?? product?.imageUrl ?? layerImages.get(row.barcode) ?? undefined;
