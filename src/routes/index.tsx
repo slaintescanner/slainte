@@ -7,7 +7,7 @@ import { ScoreDemo } from "@/components/nura/score-demo";
 import { Categories } from "@/components/nura/categories";
 import { AiSection } from "@/components/nura/ai-section";
 import { Comparison } from "@/components/nura/comparison";
-import { Trust } from "@/components/nura/trust";
+
 import { FinalCta } from "@/components/nura/final-cta";
 import { Footer } from "@/components/nura/footer";
 
@@ -40,7 +40,7 @@ function Index() {
         <Categories />
         <AiSection />
         <Comparison />
-        <Trust />
+        
         <FinalCta />
       </main>
       <Footer />
