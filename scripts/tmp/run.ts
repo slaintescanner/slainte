@@ -13,7 +13,7 @@ for (const code of codes) {
     console.log(JSON.stringify({
       code, name: p.name, brand: p.brand, score: r.score, band: r.band,
       img: p.imageUrl?.slice(0,80),
-      additives: r.additives.map(a => `${a.name}[${a.concern}]`),
+      additives: r.additives.map(a => `${a.normalizedName}[${a.concern}]`),
       flagged: flagged.length,
       pos: panel.positives.map(x => `${x.label} ${x.value} ${x.verdict}`),
       neg: panel.negatives.map(x => `${x.label} ${x.value} ${x.verdict} (${x.concern}) ${x.daily ?? ''}`),
