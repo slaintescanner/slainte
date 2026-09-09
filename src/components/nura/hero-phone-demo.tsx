@@ -93,7 +93,7 @@ function DemoRow({ row }: { row: NutrientRow }) {
 }
 
 function ResultScreen() {
-  const { ref, value } = useCountUp(34, 900);
+  const { ref, value } = useCountUp(74, 900);
 
   return (
     <div className="flex h-full flex-col items-center bg-background px-3 pb-3 pt-4 text-center">
@@ -105,25 +105,25 @@ function ResultScreen() {
         />
       </div>
       <p className="mt-3 max-w-[210px] text-base font-extrabold leading-tight text-primary">
-        Kinetica Sports High Protein Milkshake
+        Kinetica High Protein Milkshake
       </p>
       <p className="mt-1 text-[10px] font-bold text-primary/80">Kinetica Sports</p>
 
       <div className="mt-4 flex w-full flex-1 flex-col items-center rounded-[1.7rem] border border-border bg-card px-3 py-4">
-        <div className="flex size-[104px] flex-col items-center justify-center rounded-full border-[5px] border-risk-moderate bg-background">
-          <span ref={ref} className="text-4xl font-extrabold leading-none text-risk-moderate tabular-nums">
+        <div className="flex size-[104px] flex-col items-center justify-center rounded-full border-[5px] border-risk-free bg-background">
+          <span ref={ref} className="text-4xl font-extrabold leading-none text-risk-free tabular-nums">
             {value}
           </span>
           <span className="mt-0.5 text-[9px] font-bold text-primary">/100</span>
         </div>
         <p className="mt-3 text-[9px] font-bold uppercase tracking-[0.2em] text-primary">Sláinte score</p>
-        <p className="mt-1 text-lg font-extrabold text-risk-moderate">Poor</p>
+        <p className="mt-1 text-lg font-extrabold text-risk-free">Good</p>
         <p className="mt-1 flex items-center gap-1.5 text-[9px] text-muted-foreground">
-          <CheckCircle2 className="size-3 text-risk-moderate" aria-hidden />
-          Best kept occasional.
+          <CheckCircle2 className="size-3 text-risk-free" aria-hidden />
+          A solid everyday choice.
         </p>
         <div className="mt-3 flex flex-wrap justify-center gap-1.5">
-          {['Light in energy', 'Low in sugars', 'Low in saturated fat'].map((item) => (
+          {['Light in energy', 'Low in sugars', 'Low in salt'].map((item) => (
             <span key={item} className="rounded-full border border-border bg-surface px-2.5 py-1 text-[8px] font-bold text-primary">
               {item}
             </span>
