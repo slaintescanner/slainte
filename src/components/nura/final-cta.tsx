@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { AppleMark } from "./logo";
 import { Reveal } from "./section";
+import { Mascot } from "./mascot";
 
 export function FinalCta() {
   return (

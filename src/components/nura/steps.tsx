@@ -1,5 +1,6 @@
 import { SCORE_BANDS } from "@/services/score/thresholds";
 import { Reveal, Section, SectionHeading } from "./section";
+import { Mascot } from "./mascot";
 
 const steps = [
   { number: "01", title: "Scan", copy: "Point your phone at a product." },

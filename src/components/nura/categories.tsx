@@ -1,4 +1,5 @@
 import { Reveal, Section, SectionHeading } from "./section";
+import { Mascot } from "./mascot";
 
 const groups = [
   {

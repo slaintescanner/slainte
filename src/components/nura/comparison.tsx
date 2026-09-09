@@ -1,5 +1,6 @@
 import { Reveal, Section, SectionHeading } from "./section";
 import { AppleMark } from "./logo";
+import { Mascot } from "./mascot";
 import taytoImage from "@/assets/tayto-cheese-onion.webp.asset.json";
 import keoghsImage from "@/assets/keoghs-chilli.webp.asset.json";
 import { bandFor } from "@/services/score/thresholds";
