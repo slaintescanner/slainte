@@ -1,7 +1,7 @@
 import { Barcode, Gauge, Lightbulb } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { SCORE_BANDS } from "@/services/score/thresholds";
-import { Reveal, Section, SectionHeading } from "./section";
+import { Reveal, Section } from "./section";
 
 const steps: Array<{ number: string; title: string; copy: string; icon: LucideIcon }> = [
   { number: "01", title: "Scan", copy: "Point your phone at a product.", icon: Barcode },
@@ -24,10 +24,6 @@ const levels = SCORE_BANDS.map((entry, index) => ({
 export function Steps() {
   return (
     <Section tone="card" className="relative overflow-hidden">
-      <SectionHeading
-        title="\n"
-        copy="Scan a product and get an instant Sláinte Score from 0 to 100."
-      />
       <div className="mt-14 grid gap-4 sm:grid-cols-3">
         {steps.map((step, index) => (
           <Reveal key={step.number} delay={index * 90} className="h-full">
