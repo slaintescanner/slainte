@@ -15,6 +15,8 @@ export interface CosmeticIngredientEntry {
   known: boolean;
   /** What it does in the product. */
   role?: string | undefined;
+  /** One plain line on what the concern means for a person. Flagged ingredients only. */
+  effect?: string | undefined;
   /** Why Sláinte rates it this way, in plain language. */
   explanation: string;
 }
@@ -24,8 +26,10 @@ interface KnownCosmeticIngredient {
   name: string;
   concern: Concern;
   role: string;
+  effect?: string;
   explanation: string;
 }
+
 
 /** Ordered: the first match wins, so put specific patterns before general ones. */
 const KNOWN: KnownCosmeticIngredient[] = [
