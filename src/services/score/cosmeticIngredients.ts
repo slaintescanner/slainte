@@ -126,7 +126,7 @@ const KNOWN: KnownCosmeticIngredient[] = [
       "An effective cleanser that can strip and irritate the skin on sensitive or frequently washed hands.",
   },
   {
-    match: /pareth[- ]?\d|\bceteareth\b|\blaureth\b|\bsteareth\b/i,
+    match: /\bpareth\b|\bceteareth\b|\blaureth\b|\bsteareth\b/i,
     name: "Ethoxylated surfactant",
     concern: "low",
     role: "Cleansing agent",
