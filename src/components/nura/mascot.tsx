@@ -34,8 +34,8 @@ export function Mascot({
 
   return (
     <div aria-hidden="true" className={cn("pointer-events-none select-none", className)}>
-      <div className={cn("flex items-center gap-3", bubbleSide === "left" && "flex-row-reverse")}>
-        <div className="relative shrink-0">
+      <div className={cn("flex items-start gap-3", bubbleSide === "left" && "flex-row-reverse")}>
+        <div className="flex shrink-0 flex-col items-center">
           <img
             src={entry.url}
             alt=""
@@ -45,22 +45,18 @@ export function Mascot({
             style={{ width: size, height: size }}
             className={cn("slainte-mascot-float object-contain", flip && "-scale-x-100")}
           />
-          <span
-            className="absolute inset-x-2 -bottom-1 h-2 rounded-full bg-primary/10 blur-[3px]"
-            style={{ animation: "none" }}
-          />
+          <span className="h-1.5 w-1/3 rounded-full bg-primary/10 blur-[2px]" />
+          {connector ? (
+            <span className="mt-1 block h-12 w-0 border-l-2 border-dashed border-accent/50 sm:h-14" />
+          ) : null}
         </div>
 
         {bubble ? (
-          <span className="rounded-2xl rounded-bl-sm bg-card px-3.5 py-2 text-xs font-bold leading-snug text-primary shadow-soft ring-1 ring-border sm:text-sm">
+          <span className="mt-6 rounded-2xl rounded-bl-sm bg-card px-3.5 py-2 text-xs font-bold leading-snug text-primary shadow-soft ring-1 ring-border sm:text-sm">
             {bubble}
           </span>
         ) : null}
       </div>
-
-      {connector ? (
-        <span className="mx-auto mt-1 block h-14 w-px border-l-2 border-dashed border-accent/60 sm:h-16" />
-      ) : null}
     </div>
   );
 }
