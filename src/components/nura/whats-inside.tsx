@@ -22,6 +22,7 @@ const ICONS: Record<NutrientIcon, LucideIcon> = {
   fibre: Wheat,
   protein: Beef,
   additives: FlaskConical,
+  glutenFree: WheatOff,
 };
 
 /** Same dot tokens as the ingredient rows. */

@@ -10,7 +10,8 @@ export type NutrientIcon =
   | "salt"
   | "fibre"
   | "protein"
-  | "additives";
+  | "additives"
+  | "glutenFree";
 
 export interface NutrientPanelRow {
   key: string;
