@@ -129,6 +129,13 @@ function ProductPage() {
         {score ? (
           <div className="space-y-4">
             <ScoreHero result={score} highlights={scoreHighlights(panel!)} />
+            {product.dataWarnings?.length ? (
+              <p className="rounded-2xl border border-border bg-muted px-4 py-3 text-sm text-muted-foreground">
+                Some nutrition data listed for this product looks unreliable
+                {` (${product.dataWarnings[0]})`}, so this score is provisional. Snap the label below
+                and we will score it on the real panel.
+              </p>
+            ) : null}
             <DietContextChips context={buildDietContext(product, score)} />
             <WhatsInside {...panel!} additives={score.additives} />
             <WhyThisScore score={score.score} reasons={whyThisScore(score.reasons)} />
