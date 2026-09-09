@@ -81,7 +81,20 @@ type ResolvedProduct = NonNullable<Awaited<ReturnType<typeof resolveProduct>>>;
 /** Writes a freshly resolved product into the cache and richer layer. */
 async function storeResolved(barcode: string, found: ResolvedProduct): Promise<ProductLookupResult> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const product = found.product;
+  // The cache keeps exactly what the source said; the plausibility check runs on
+  // the way out, so a later rule change re-reads the original figures.
+  const source = found.product;
+  const checked = checkNutriments({
+    name: source.name,
+    brand: source.brand,
+    category: source.category,
+    nutriments: source.nutriments,
+  });
+  const product: Product = {
+    ...source,
+    nutriments: checked.nutriments,
+    ...(checked.issues.length > 0 ? { dataWarnings: checked.issues } : {}),
+  };
 
   const { error } = await supabaseAdmin.from("products").upsert(
     {
