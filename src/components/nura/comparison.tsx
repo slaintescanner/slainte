@@ -136,14 +136,14 @@ const pairs: { id: string; label: string; lower: Item; better: Item }[] = [
     id: "snacks",
     label: "Sweet snack",
     lower: {
-      name: "Prince Biscuits",
-      image: princeImage,
-      alt: "Prince chocolate filled biscuits pack",
-      score: 24,
+      name: "M&M's Peanut",
+      image: mmsImage,
+      alt: "M&M's Peanut pouch",
+      score: 22,
       tags: [
         { label: "Too sweet", icon: Candy, tone: "bad" },
-        { label: "Energy dense", icon: Flame, tone: "watch" },
-        { label: "Has additives", icon: FlaskConical, tone: "watch" },
+        { label: "High saturated fat", icon: Droplet, tone: "bad" },
+        { label: "10 additives", icon: FlaskConical, tone: "bad" },
       ],
     },
     better: {
