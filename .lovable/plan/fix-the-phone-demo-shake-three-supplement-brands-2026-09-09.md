@@ -5,6 +5,7 @@
 The first phone currently shows the Kinetica chocolate milkshake with data that came from a bad source record (0 g protein, 7.6 g salt per 100 ml), which is why it displays a Poor 34/100. That data is wrong, so the demo teaches the wrong thing.
 
 Plan:
+
 - Look up real protein shakes by barcode through the app's own lookup pipeline and pick one ready-to-drink shake whose nutrition passes the plausibility checks (sensible protein, salt, sugar).
 - Score it with the live scoring engine — no hand-typed score.
 - Save that product's real photo as an app asset and use it in the phone frame.
@@ -14,9 +15,10 @@ Plan:
 ## 2. Supplements section: three different Irish-leaning brands
 
 Replace the three Kinetica items with one product each from three brands, Irish-leaning:
+
 - Kinetica (protein)
-- Revive Active
-- Cleanmarine
+- Optimum Nutrition ( creatine )
+- Per4m cream of rice
 
 Each entry uses a real barcode, the real product photo, and the score produced by the live engine. If one of those brands has no barcode data available, substitute the next best Irish supplement brand that does and name the swap in the reply.
 
