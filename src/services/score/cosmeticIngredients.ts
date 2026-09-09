@@ -300,9 +300,12 @@ const KNOWN: KnownCosmeticIngredient[] = [
     name: "Colour",
     concern: "moderate",
     role: "Colour",
+    effect:
+      "Purely cosmetic colour with no skin benefit, and some dyes in this family can trigger irritation.",
     explanation:
       "A synthetic colour added only for appearance. It does nothing for your skin, and some cosmetic dyes are linked to irritation, so Sláinte counts it against the score.",
   },
+
 ];
 
 /** Splits an INCI list the way it is printed on the pack. */
