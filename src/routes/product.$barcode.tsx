@@ -20,6 +20,7 @@ import { ProductImage } from "@/components/nura/product-image";
 import { calculateCosmeticScore, isCosmeticProduct } from "@/services/score/cosmeticScore";
 import { CosmeticScoreHero } from "@/components/nura/cosmetic-score-hero";
 import { CosmeticIngredients } from "@/components/nura/cosmetic-ingredients";
+import { CosmeticWhatsInside } from "@/components/nura/cosmetic-whats-inside";
 
 import { LabelCapture } from "@/components/nura/label-capture";
 
@@ -134,6 +135,7 @@ function ProductPage() {
         {cosmetic ? (
           <div className="space-y-4">
             <CosmeticScoreHero result={cosmetic} />
+            <CosmeticWhatsInside result={cosmetic} />
             <CosmeticIngredients items={cosmetic.ingredients} />
             <MethodologyLink />
           </div>
