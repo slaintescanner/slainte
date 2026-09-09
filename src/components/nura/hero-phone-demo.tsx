@@ -8,7 +8,7 @@ import {
   Soup,
   type LucideIcon,
 } from "lucide-react";
-import kineticaMilkshake from "@/assets/kinetica-milkshake.png.asset.json";
+import kineticaMilkshake from "@/assets/kinetica-strawberry.webp.asset.json";
 import { useCountUp } from "@/hooks/use-reveal";
 
 type NutrientRow = {
