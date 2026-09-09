@@ -154,7 +154,28 @@ export const getProductByBarcode = createServerFn({ method: "POST" })
       .maybeSingle();
 
     if (cached.data) {
-      const row = cached.data as ProductRow;
+      let row = cached.data as ProductRow;
+
+      // A pack Sláinte has verified by hand beats a thin typed-in or photographed
+      // record: the name and brand were read straight off the product.
+      const { lookupVerifiedCatalogue } = await import("./sources/verifiedCatalogue");
+      const verified = lookupVerifiedCatalogue(barcode);
+      if (verified) {
+        const raw = verified.raw as Record<string, string | undefined>;
+        const patch = {
+          name: raw["product_name"] ?? row.name,
+          brand: raw["brands"] ?? row.brand,
+          ingredients_text: row.ingredients_text || raw["ingredients_text"] || null,
+        };
+        if (patch.name !== row.name || patch.brand !== row.brand) {
+          await supabaseAdmin
+            .from("products")
+            .update({ ...patch, updated_at: new Date().toISOString() })
+            .eq("barcode", barcode);
+        }
+        row = { ...row, ...patch } as ProductRow;
+      }
+
 
       // Cached rows go stale: source databases get corrected and Sláinte's own
       // lookup keeps improving, so re-read once past the TTL, or on request.

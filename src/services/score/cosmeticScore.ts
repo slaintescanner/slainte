@@ -42,18 +42,59 @@ const COSMETIC_SOURCES = ["open_beauty_facts"];
 const COSMETIC_PATTERN =
   /hand ?(?:wash|soap)|body ?wash|shower gel|shampoo|conditioner|soap|deodorant|antiperspirant|toothpaste|mouthwash|moisturis|moisturiz|\blotion\b|\bcream\b|face wash|cleanser|serum|sunscreen|sun cream|\bspf\b|makeup|make-up|lipstick|mascara|foundation|cosmetic|shaving|razor|hair ?(?:gel|spray|dye|oil)|\bperfume\b|eau de/i;
 
+/**
+ * INCI names that only ever appear on a personal-care label. Two or more of
+ * these, with no nutrition panel, mean the pack is a cosmetic even when the
+ * name Sláinte holds is too thin to say so.
+ */
+const INCI_MARKERS = [
+  /\baqua\b/i,
+  /\bparfum\b/i,
+  /phenoxyethanol/i,
+  /sodium hyaluronate/i,
+  /cocamidopropyl/i,
+  /(sodium|ammonium) (laureth|lauryl) sulfate/i,
+  /dimethicone/i,
+  /tocopheryl acetate/i,
+  /butylene glycol/i,
+  /cetearyl alcohol/i,
+  /methylisothiazolinone/i,
+  /dmdm hydantoin/i,
+  /hydroxyacetophenone/i,
+  /ethoxydiglycol/i,
+  /\bpolysorbate\b/i,
+  /disodium edta/i,
+  /panthenol/i,
+  /niacinamide/i,
+  /\bpeg-\d/i,
+];
+
+function looksLikeCosmeticLabel(product: Product): boolean {
+  const n = product.nutriments;
+  const hasNutrition = [n.energyKcal100g, n.sugars100g, n.saturatedFat100g, n.salt100g].some(
+    (value) => typeof value === "number",
+  );
+  if (hasNutrition) return false;
+  const text = product.ingredientsText ?? "";
+  if (text.trim().length < 10) return false;
+  return INCI_MARKERS.filter((pattern) => pattern.test(text)).length >= 2;
+}
+
 /** Personal-care products get the ingredient-only path; food scoring is untouched. */
 export function isCosmeticProduct(product: Product): boolean {
   if (COSMETIC_SOURCES.includes(product.source)) return true;
   const haystack = [
     product.category ?? "",
     ...(product.nutriments.categoryTags ?? []),
+    product.brand ?? "",
     product.name,
   ]
     .join(" ")
     .toLowerCase();
-  return COSMETIC_PATTERN.test(haystack);
+  if (COSMETIC_PATTERN.test(haystack)) return true;
+  return looksLikeCosmeticLabel(product);
 }
+
 
 export function calculateCosmeticScore(product: Product): CosmeticScoreResult | null {
   const text = product.ingredientsText?.trim();

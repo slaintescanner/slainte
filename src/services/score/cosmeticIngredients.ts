@@ -252,6 +252,28 @@ const KNOWN: KnownCosmeticIngredient[] = [
     explanation: "A mild, well-tolerated ingredient with no attention flags.",
   },
   {
+    match: /sodium hyaluronate|hyaluronic acid|\bpropanediol\b|\blecithin\b|hydrogenated starch hydrolysate|\berythritol\b|niacinamide|\bsqualane\b|\ballantoin\b|\bureal?\b/i,
+    name: "Humectant or skin conditioner",
+    concern: "none",
+    role: "Draws in and holds moisture",
+    explanation: "A well-tolerated moisturising ingredient with no attention flags.",
+  },
+  {
+    match: /hydroxyacetophenone|ethoxydiglycol|\bpentylene glycol\b|caprylyl glycol|\bxanthan gum\b|\bglyceryl stearate\b/i,
+    name: "Mild formulation ingredient",
+    concern: "none",
+    role: "Solvent, stabiliser or texture",
+    explanation: "A standard low-concern ingredient used to keep the formula stable.",
+  },
+  {
+    match: /(?:hibiscus|aphanizomenon|camellia|chamomilla|calendula|rosa|citrus)[a-z ]*extract|\bfruit extract\b|\bflower extract\b|\bleaf extract\b/i,
+    name: "Plant extract",
+    concern: "none",
+    role: "Botanical additive",
+    explanation: "A botanical extract used in small amounts. No attention flags.",
+  },
+
+  {
     match: /lauric acid|myristic acid|stearic acid|palmitic acid|coconut acid/i,
     name: "Fatty acid",
     concern: "none",
