@@ -1,8 +1,10 @@
-import { Beef, Cookie, CupSoda, Dumbbell, Gem, Pill, Wheat, Zap } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import { Reveal, Section, SectionHeading } from "./section";
 import taytoImage from "@/assets/tayto-cheese-onion.webp.asset.json";
-import kineticaImage from "@/assets/kinetica-chocolate.webp.asset.json";
+import oatsImage from "@/assets/flahavans-oats.jpg.asset.json";
+import strawberriesImage from "@/assets/keelings-strawberries.jpg.asset.json";
+import wheyImage from "@/assets/kinetica-whey.jpg.asset.json";
+import creatineImage from "@/assets/kinetica-creatine.jpg.asset.json";
+import oatgainImage from "@/assets/kinetica-oatgain.jpg.asset.json";
 import { bandFor } from "@/services/score/thresholds";
 
 interface FeaturedProduct {
@@ -15,40 +17,55 @@ interface FeaturedProduct {
 const groups: Array<{
   title: string;
   copy: string;
-  items: Array<{ label: string; icon: LucideIcon }>;
-  featured: FeaturedProduct;
+  products: FeaturedProduct[];
 }> = [
   {
     title: "Food",
     copy: "Snacks, breakfast foods, ready meals and everyday food.",
-    items: [
-      { label: "Protein bar", icon: Beef },
-      { label: "Cereal", icon: Wheat },
-      { label: "Drink", icon: CupSoda },
-      { label: "Snack", icon: Cookie },
+    products: [
+      {
+        name: "Keelings Strawberries",
+        image: strawberriesImage,
+        alt: "Keelings strawberries punnet",
+        score: 93,
+      },
+      {
+        name: "Flahavan's Organic Porridge Oats",
+        image: oatsImage,
+        alt: "Flahavan's organic porridge oats bag",
+        score: 79,
+      },
+      {
+        name: "Tayto Cheese & Onion",
+        image: taytoImage,
+        alt: "Tayto Cheese & Onion crisps bag",
+        score: 21,
+      },
     ],
-    featured: {
-      name: "Tayto Cheese & Onion",
-      image: taytoImage,
-      alt: "Tayto Cheese & Onion crisps bag",
-      score: 21,
-    },
   },
   {
     title: "Supplements",
     copy: "Vitamins, minerals, protein, creatine, peptides and more.",
-    items: [
-      { label: "Vitamin", icon: Pill },
-      { label: "Mineral", icon: Gem },
-      { label: "Protein powder", icon: Dumbbell },
-      { label: "Creatine", icon: Zap },
+    products: [
+      {
+        name: "Kinetica Whey Protein",
+        image: wheyImage,
+        alt: "Kinetica whey protein tub",
+        score: 75,
+      },
+      {
+        name: "Kinetica Creatine",
+        image: creatineImage,
+        alt: "Kinetica creatine monohydrate tub",
+        score: 75,
+      },
+      {
+        name: "Kinetica Oatgain",
+        image: oatgainImage,
+        alt: "Kinetica Oatgain carbohydrate powder tub",
+        score: 57,
+      },
     ],
-    featured: {
-      name: "Kinetica High Protein Milkshake",
-      image: kineticaImage,
-      alt: "Kinetica High Protein Milkshake bottle",
-      score: 34,
-    },
   },
 ];
 
@@ -60,49 +77,47 @@ export function Categories() {
         copy="From the food you eat to the supplements you take, Sláinte helps you understand what's inside."
       />
       <div className="mt-12 grid gap-4 lg:grid-cols-2">
-        {groups.map((group, index) => {
-          const tier = bandFor(group.featured.score);
-          return (
-            <Reveal key={group.title} delay={index * 100} className="h-full">
-              <div className="flex h-full flex-col items-center rounded-[2rem] bg-card p-8 text-center shadow-soft sm:p-10">
-                <p className="text-xs font-extrabold uppercase tracking-[0.3em] text-accent-foreground/70">
-                  {group.title}
-                </p>
-                <p className="mt-4 text-lg font-semibold leading-snug text-primary">{group.copy}</p>
-                <ul className="mt-6 flex flex-wrap justify-center gap-2">
-                  {group.items.map((item) => (
-                    <li
-                      key={item.label}
-                      className="flex items-center gap-2 rounded-full bg-surface px-4 py-2 text-sm font-bold text-primary"
+        {groups.map((group, index) => (
+          <Reveal key={group.title} delay={index * 100} className="h-full">
+            <div className="flex h-full flex-col items-center rounded-[2rem] bg-card p-8 text-center shadow-soft sm:p-10">
+              <p className="text-xs font-extrabold uppercase tracking-[0.3em] text-accent-foreground/70">
+                {group.title}
+              </p>
+              <p className="mt-4 text-lg font-semibold leading-snug text-primary">{group.copy}</p>
+              <div className="mt-8 flex w-full flex-col gap-3">
+                {group.products.map((product) => {
+                  const tier = bandFor(product.score);
+                  return (
+                    <div
+                      key={product.name}
+                      className="flex w-full items-center gap-4 rounded-3xl bg-surface p-4 text-left"
                     >
-                      <item.icon className="h-4 w-4 text-accent-foreground" strokeWidth={2.4} />
-                      {item.label}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-8 flex w-full items-center gap-4 rounded-3xl bg-surface p-4 text-left">
-                  <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-border bg-background p-1.5">
-                    <img
-                      src={group.featured.image.url}
-                      alt={group.featured.alt}
-                      className="h-full w-full object-contain"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-extrabold text-primary">
-                      {group.featured.name}
-                    </p>
-                    <p className="mt-1 flex items-center gap-1.5 text-xs font-bold text-muted-foreground">
-                      <span className={`inline-block h-2.5 w-2.5 rounded-full bg-current ${tier.text}`} />
-                      {group.featured.score}/100 · {tier.band}
-                    </p>
-                  </div>
-                </div>
+                      <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-border bg-background p-1.5">
+                        <img
+                          src={product.image.url}
+                          alt={product.alt}
+                          className="h-full w-full object-contain"
+                          loading="lazy"
+                        />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-extrabold text-primary">
+                          {product.name}
+                        </p>
+                        <p className="mt-1 flex items-center gap-1.5 text-xs font-bold text-muted-foreground">
+                          <span
+                            className={`inline-block h-2.5 w-2.5 rounded-full bg-current ${tier.text}`}
+                          />
+                          {product.score}/100 · {tier.band}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
-            </Reveal>
-          );
-        })}
+            </div>
+          </Reveal>
+        ))}
       </div>
     </Section>
   );

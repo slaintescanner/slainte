@@ -12,10 +12,10 @@ On the homepage "Food and supplements." section:
 
 Chosen from products already scanned in the app, so photos and scores are real, not invented:
 
-- Food: Tayto Cheese & Onion (kept), plus Monster Energy Zero Sugar.
-- Supplements: Kinetica High Protein Milkshake (kept), plus Grenade Carb Killa High Protein Shake (Cookies & Cream).
-
-If any of those has no usable photo, the fallback picks are Keogh's Crinkle Cut crisps (food) and Valio Profeel protein milkshake (supplements).
+- Food: What are some highly rated products currently in Ireland? Make them. Scan them internally and create the tabs
+- Supplements: use a whey protein, some creatine, and maltodextrin, find Irish products , make the scan real and use that data. 
+- &nbsp;
+- If any of those has no usable photo, the fallback picks are Keogh's Crinkle Cut crisps (food) and Valio Profeel protein milkshake (supplements).
 
 ## Technical notes
 
