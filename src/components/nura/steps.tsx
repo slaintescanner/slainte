@@ -24,6 +24,11 @@ const levels = SCORE_BANDS.map((entry, index) => ({
 export function Steps() {
   return (
     <Section tone="card" className="relative overflow-hidden">
+      <Reveal className="mx-auto max-w-2xl text-center">
+        <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
+          Scan a product and get an instant Sláinte Score from 0 to 100.
+        </p>
+      </Reveal>
       <div className="mt-14 grid gap-4 sm:grid-cols-3">
         {steps.map((step, index) => (
           <Reveal key={step.number} delay={index * 90} className="h-full">
