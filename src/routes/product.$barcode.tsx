@@ -106,8 +106,10 @@ function ProductPage() {
   }
 
   const product = data.product;
-  const score = hasNutrition(product) ? calculateFoodScore(product) : null;
+  const cosmetic = isCosmeticProduct(product) ? calculateCosmeticScore(product) : null;
+  const score = !cosmetic && hasNutrition(product) ? calculateFoodScore(product) : null;
   const panel = score ? buildNutrientPanel(product, score) : null;
+
 
   return (
     <Shell>
