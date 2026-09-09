@@ -236,12 +236,12 @@
     opacity: 0;
     transform: translateX(14px);
   }
-  3%,
-  29% {
+  2%,
+  33% {
     opacity: 1;
     transform: translateX(0);
   }
-  33%,
+  36%,
   100% {
     opacity: 0;
     transform: translateX(-14px);
