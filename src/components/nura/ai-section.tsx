@@ -1,6 +1,7 @@
 import { PhoneMockup } from "./phone-mockup";
 import { AiPhoneDemo } from "./ai-phone-demo";
 import { Reveal, Section, SectionHeading } from "./section";
+import { Mascot } from "./mascot";
 
 const conversation = [
   { from: "user" as const, text: "Why isn't this higher?" },
@@ -49,6 +50,14 @@ export function AiSection() {
               </div>
             </div>
 
+            <div className="-mb-16 hidden pl-6 pt-2 sm:flex">
+              <Mascot
+                character="broccoli"
+                bubble="Here's the better pick"
+                connector
+                size={84}
+              />
+            </div>
           </div>
         </Reveal>
       </div>

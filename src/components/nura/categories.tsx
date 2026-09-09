@@ -1,4 +1,5 @@
 import { Reveal, Section, SectionHeading } from "./section";
+import { Mascot } from "./mascot";
 
 const groups = [
   {
@@ -15,10 +16,15 @@ const groups = [
 
 export function Categories() {
   return (
-    <Section>
+    <Section className="relative overflow-hidden">
       <SectionHeading
         title="Food and supplements."
         copy="From the food you eat to the supplements you take, Sláinte helps you understand what's inside."
+      />
+      <Mascot
+        character="carrot"
+        size={98}
+        className="absolute left-6 top-6 hidden lg:block"
       />
       <div className="mt-12 grid gap-4 lg:grid-cols-2">
         {groups.map((group, index) => (

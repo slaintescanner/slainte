@@ -1,6 +1,7 @@
 import { useCountUp } from "@/hooks/use-reveal";
 import { Reveal, Section } from "./section";
 import { ScoreBadge } from "./phone-mockup";
+import { Mascot } from "./mascot";
 
 const attributes = [
   { label: "Protein", value: "High" },
@@ -56,6 +57,9 @@ export function ScoreDemo() {
           </div>
         </div>
       </Reveal>
+      <div className="-mb-14 mt-6 hidden justify-center sm:flex">
+        <Mascot character="broccoli" bubble="Better picks below" connector size={92} />
+      </div>
     </Section>
   );
 }
