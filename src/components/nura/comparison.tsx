@@ -58,7 +58,7 @@ export function Comparison() {
                 <p className={`mt-4 text-sm font-extrabold uppercase tracking-[0.16em] ${tier.text}`}>
                   {tier.band}
                 </p>
-                <p className="mt-auto flex items-center justify-center gap-2 rounded-full bg-surface px-4 py-2.5 pt-2.5 text-sm font-extrabold text-primary">
+                <p className="mt-auto flex items-center justify-center gap-2 rounded-full bg-surface px-4 py-2.5 text-sm font-extrabold text-primary">
                   <AppleMark className="h-5 w-5 shrink-0" />
                   {product.recommended ? "Sláinte recommends this one" : "Lower scoring option"}
                 </p>
