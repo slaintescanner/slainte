@@ -233,7 +233,7 @@ export function Comparison() {
     <Section>
       <SectionHeading
         title="Better choices, made simple."
-        copy="Swipe through real swaps. Both products move together, so the comparison always stays matched."
+        copy="."
       />
       <Reveal className="mx-auto mt-6 max-w-3xl">
         <Carousel setApi={setApi} opts={{ loop: true, align: "start" }}>
