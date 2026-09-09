@@ -1,4 +1,4 @@
-import { Beef, Candy, Droplet, Flame, FlaskConical, Soup, Wheat } from "lucide-react";
+import { Beef, Candy, Droplet, Flame, FlaskConical, Soup, Wheat, WheatOff } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { NutrientIcon } from "@/services/score/nutrientPanel";
 import type { DietContext } from "@/services/score/dailyReference";
@@ -12,6 +12,7 @@ const ICONS: Record<NutrientIcon, LucideIcon> = {
   fibre: Wheat,
   protein: Beef,
   additives: FlaskConical,
+  glutenFree: WheatOff,
 };
 
 function dotClass(concern: Concern): string {

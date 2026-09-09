@@ -99,7 +99,7 @@ function segmentVerdict(
  * silent on gluten.
  */
 export function isGlutenFree(product: Product): boolean {
-  const labels = product.labels ?? [];
+  const labels = product.nutriments.labels ?? [];
   if (labels.some((label) => label.includes("gluten-free") || label.includes("sans-gluten"))) {
     return true;
   }
