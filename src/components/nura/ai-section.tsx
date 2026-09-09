@@ -50,6 +50,14 @@ export function AiSection() {
               </div>
             </div>
 
+            <div className="-mb-16 hidden pl-6 pt-2 sm:flex">
+              <Mascot
+                character="broccoli"
+                bubble="Here's the better pick"
+                connector
+                size={84}
+              />
+            </div>
           </div>
         </Reveal>
       </div>
