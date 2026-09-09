@@ -104,7 +104,7 @@ async function storeResolved(barcode: string, found: ResolvedProduct): Promise<P
       image_url: product.imageUrl ?? null,
       category: product.category ?? null,
       ingredients_text: product.ingredientsText ?? null,
-      nutriments: product.nutriments as never,
+      nutriments: source.nutriments as never,
       additives: product.additives,
       nova_group: product.novaGroup ?? null,
       source: product.source,
