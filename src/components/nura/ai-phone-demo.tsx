@@ -9,7 +9,7 @@ import {
   Wheat,
   type LucideIcon,
 } from "lucide-react";
-import taytoImage from "@/assets/tayto-cheese-onion.png.asset.json";
+import taytoImage from "@/assets/tayto-cheese-onion.webp.asset.json";
 import { useCountUp } from "@/hooks/use-reveal";
 
 type Row = {
@@ -113,11 +113,11 @@ function ScoreScreenTayto() {
   const { ref, value } = useCountUp(21, 900);
   return (
     <div className="flex h-full flex-col items-center bg-background px-3 pb-3 pt-4 text-center">
-      <div className="flex h-[104px] w-[100px] items-center justify-center rounded-[1.8rem] border border-border bg-card">
+      <div className="flex h-[104px] w-[100px] items-center justify-center overflow-hidden rounded-[1.8rem] border border-border bg-card">
         <img
           src={taytoImage.url}
           alt="Tayto Snacks Cheese &amp; Onion"
-          className="h-[88px] w-auto object-contain"
+          className="h-full w-full scale-110 object-cover"
         />
       </div>
       <p className="mt-3 max-w-[210px] text-base font-extrabold leading-tight text-primary">
