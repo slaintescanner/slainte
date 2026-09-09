@@ -10,7 +10,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import kineticaMilkshake from "@/assets/kinetica-chocolate.webp.asset.json";
-import muscleMilkImage from "@/assets/muscle-milk.jpg.asset.json";
+import marsProteinImage from "@/assets/mars-protein.jpg.asset.json";
 import { useCountUp } from "@/hooks/use-reveal";
 
 type NutrientRow = {
@@ -68,27 +68,27 @@ const watchRows: NutrientRow[] = [
   },
 ];
 
-/** Muscle Milk Protein Shake, barcode 0876063002813 — 10 additives on the label. */
+/** Mars Protein bar, barcode 5000159516198 — 5 additives on the label. */
 const shakeAdditives = [
   {
-    name: "E950 Acesulfame K",
-    kind: "sweetener",
-    copy: "High-intensity sweetener. Sláinte flags sweetening agents so you can judge the whole product.",
+    name: "E322 Lecithins",
+    kind: "emulsifier",
+    copy: "Emulsifier usually made from soya or sunflower. Low concern, but a sign of heavy processing.",
   },
   {
-    name: "E955 Sucralose",
-    kind: "sweetener",
-    copy: "High-intensity sweetener. Two sweeteners together carry a bigger penalty than one.",
+    name: "E471 Mono- and diglycerides",
+    kind: "emulsifier",
+    copy: "Made from processed fats. Widely used in chocolate coatings — flagged so you know it is there.",
   },
   {
-    name: "E407 Carrageenan",
-    kind: "thickener",
-    copy: "Seaweed-derived thickener. Flagged for awareness because carrageenan forms are often confused.",
+    name: "E476 Polyglycerol polyricinoleate",
+    kind: "emulsifier",
+    copy: "Used to thin chocolate and cut cocoa butter. Not permitted in organic food.",
   },
   {
-    name: "E452 Polyphosphates",
-    kind: "emulsifying salt",
-    copy: "Functional additive used to hold the drink together. Worth knowing it is there.",
+    name: "E422 Glycerol",
+    kind: "humectant",
+    copy: "Keeps the bar moist and chewy. Low concern on its own, but a marker of an engineered product.",
   },
 ];
 
@@ -190,44 +190,41 @@ function InsideScreen() {
 }
 
 function ShakeScoreScreen() {
-  const { ref, value } = useCountUp(46, 900);
+  const { ref, value } = useCountUp(23, 900);
 
   return (
     <div className="flex h-full flex-col items-center bg-background px-3 pb-3 pt-4 text-center">
       <div className="flex h-[110px] w-[108px] items-center justify-center overflow-hidden rounded-[1.8rem] border border-border bg-card">
         <img
-          src={muscleMilkImage.url}
-          alt="Muscle Milk Protein Shake bottle"
+          src={marsProteinImage.url}
+          alt="Mars Protein bar wrapper"
           className="h-full w-full object-contain p-1.5"
         />
       </div>
       <p className="mt-3 max-w-[210px] text-base font-extrabold leading-tight text-primary">
-        Muscle Milk Protein Shake
+        Mars Protein Bar
       </p>
-      <p className="mt-1 text-[10px] font-bold text-primary/80">Muscle Milk</p>
+      <p className="mt-1 text-[10px] font-bold text-primary/80">Mars</p>
 
       <div className="mt-4 flex w-full flex-1 flex-col items-center rounded-[1.7rem] border border-border bg-card px-3 py-4">
-        <div className="flex size-[104px] flex-col items-center justify-center rounded-full border-[5px] border-risk-moderate bg-background">
-          <span ref={ref} className="text-4xl font-extrabold leading-none text-risk-moderate tabular-nums">
+        <div className="flex size-[104px] flex-col items-center justify-center rounded-full border-[5px] border-risk-high bg-background">
+          <span ref={ref} className="text-4xl font-extrabold leading-none text-risk-high tabular-nums">
             {value}
           </span>
           <span className="mt-0.5 text-[9px] font-bold text-primary">/100</span>
         </div>
         <p className="mt-3 text-[9px] font-bold uppercase tracking-[0.2em] text-primary">Sláinte score</p>
-        <p className="mt-1 text-lg font-extrabold text-risk-moderate">Poor</p>
+        <p className="mt-1 text-lg font-extrabold text-risk-high">Bad</p>
         <p className="mt-1 flex items-center gap-1.5 text-[9px] text-muted-foreground">
-          <TriangleAlert className="size-3 text-risk-moderate" aria-hidden />
-          Best kept occasional.
+          <TriangleAlert className="size-3 text-risk-high" aria-hidden />
+          A chocolate bar in protein clothing.
         </p>
         <div className="mt-3 flex flex-wrap justify-center gap-1.5">
-          <span className="rounded-full border border-border bg-surface px-2.5 py-1 text-[8px] font-bold text-primary">
-            High in protein
+          <span className="flex items-center gap-1 rounded-full border border-border bg-surface px-2.5 py-1 text-[8px] font-bold text-primary">
+            High in sugars <span className="size-1.5 rounded-full bg-risk-high" aria-hidden />
           </span>
           <span className="flex items-center gap-1 rounded-full border border-border bg-surface px-2.5 py-1 text-[8px] font-bold text-primary">
-            10 additives <span className="size-1.5 rounded-full bg-risk-moderate" aria-hidden />
-          </span>
-          <span className="flex items-center gap-1 rounded-full border border-border bg-surface px-2.5 py-1 text-[8px] font-bold text-primary">
-            2 sweeteners <span className="size-1.5 rounded-full bg-risk-low" aria-hidden />
+            5 additives <span className="size-1.5 rounded-full bg-risk-moderate" aria-hidden />
           </span>
         </div>
       </div>
@@ -242,9 +239,9 @@ function ShakeAdditivesScreen() {
         <FlaskConical className="size-4 text-muted-foreground" aria-hidden />
         <div className="min-w-0">
           <p className="text-[10px] font-extrabold text-primary">Additives</p>
-          <p className="truncate text-[8px] text-muted-foreground">Two sweeteners in one drink</p>
+          <p className="truncate text-[8px] text-muted-foreground">Five additives in one bar</p>
         </div>
-        <span className="text-[10px] font-extrabold text-primary">10</span>
+        <span className="text-[10px] font-extrabold text-primary">5</span>
         <span className="size-2.5 rounded-full bg-risk-moderate" aria-hidden />
       </div>
 
