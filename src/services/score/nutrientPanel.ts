@@ -10,7 +10,8 @@ export type NutrientIcon =
   | "salt"
   | "fibre"
   | "protein"
-  | "additives";
+  | "additives"
+  | "glutenFree";
 
 export interface NutrientPanelRow {
   key: string;
@@ -92,6 +93,30 @@ function segmentVerdict(
 }
 
 
+/**
+ * A product earns the Gluten free badge only when it actually claims it —
+ * a gluten-free label tag or pack text — never from allergens merely being
+ * silent on gluten.
+ */
+export function isGlutenFree(product: Product): boolean {
+  const labels = product.nutriments.labels ?? [];
+  if (
+    labels.some((label) => {
+      const normal = label.toLowerCase().replace(/[-_]+/g, " ");
+      return (
+        normal.includes("gluten free") ||
+        normal.includes("no gluten") ||
+        normal.includes("sans gluten") ||
+        normal.includes("glutenfrei")
+      );
+    })
+  ) {
+    return true;
+  }
+  const text = (product.ingredientsText ?? "").toLowerCase();
+  return /\bgluten[\s-]?free\b/.test(text);
+}
+
 export function buildNutrientPanel(
   product: Product,
   result: SláinteScoreResult,
@@ -106,6 +131,19 @@ export function buildNutrientPanel(
     if (row.concern === "none") positives.push(row);
     else negatives.push(row);
   };
+
+  if (isGlutenFree(product)) {
+    place({
+      key: "glutenFree",
+      label: "Gluten free",
+      icon: "glutenFree",
+      value: "Yes",
+      verdict: "Gluten free",
+      concern: "none",
+    });
+  }
+
+
 
   if (typeof n.energyKcal100g === "number") {
     place({
