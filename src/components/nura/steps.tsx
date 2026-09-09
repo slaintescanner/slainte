@@ -12,21 +12,14 @@ const steps: Array<{ number: string; title: string; copy: string; icon: LucideIc
 
 const widths = ["100%", "72%", "48%", "26%"];
 const tones = ["bg-accent", "bg-accent/70", "bg-accent/45", "bg-primary/25"];
-const bandIcons: LucideIcon[] = [Leaf, ThumbsUp, TriangleAlert, CircleX];
-const bandIconTones = [
-  "bg-accent/15 text-accent-foreground",
-  "bg-accent/10 text-accent-foreground/80",
-  "bg-primary/10 text-primary/70",
-  "bg-primary/15 text-primary",
-];
 
 const levels = SCORE_BANDS.map((entry, index) => ({
   range: entry.range,
   label: entry.band,
   width: widths[index]!,
   tone: tones[index]!,
-  icon: bandIcons[index]!,
-  iconTone: bandIconTones[index]!,
+  dot: entry.fill,
+  ring: entry.soft,
 }));
 
 export function Steps() {
