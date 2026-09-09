@@ -29,6 +29,11 @@ export interface Product {
   nutriments: Nutriments;
   organic: boolean;
   source: string;
+  /**
+   * Reasons a nutrition figure from the source was judged impossible and left
+   * out. Present only when something was suppressed.
+   */
+  dataWarnings?: string[] | undefined;
 }
 
 /** Allergen line as declared by the source, never inferred by Sláinte. */

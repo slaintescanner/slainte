@@ -36,8 +36,14 @@ type ProductRow = {
 };
 
 function rowToProduct(row: ProductRow): Product {
-  const nutriments = (row.nutriments ?? {}) as Product["nutriments"];
-  const labels = nutriments.labels ?? [];
+  const raw = (row.nutriments ?? {}) as Product["nutriments"];
+  const labels = raw.labels ?? [];
+  const checked = checkNutriments({
+    name: row.name,
+    brand: row.brand ?? undefined,
+    category: row.category ?? undefined,
+    nutriments: raw,
+  });
   return {
     id: row.barcode,
     barcode: row.barcode,
@@ -48,9 +54,10 @@ function rowToProduct(row: ProductRow): Product {
     ingredientsText: row.ingredients_text ?? undefined,
     additives: row.additives ?? [],
     novaGroup: row.nova_group ?? undefined,
-    nutriments,
+    nutriments: checked.nutriments,
     organic: labels.some((label) => label.includes("organic") || label.includes("bio")),
     source: row.source,
+    ...(checked.issues.length > 0 ? { dataWarnings: checked.issues } : {}),
   };
 }
 
