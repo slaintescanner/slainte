@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { lookupProduct } from "./openFoodFactsAdapter";
 import { resolveProduct } from "./sources/resolver";
+import { checkNutriments } from "@/services/score/plausibility";
 import { normalizeBarcode, type Product, type ProductDataLayer, type ProductLookupResult, type ScanRecord } from "./types";
 
 
@@ -36,8 +37,14 @@ type ProductRow = {
 };
 
 function rowToProduct(row: ProductRow): Product {
-  const nutriments = (row.nutriments ?? {}) as Product["nutriments"];
-  const labels = nutriments.labels ?? [];
+  const raw = (row.nutriments ?? {}) as Product["nutriments"];
+  const labels = raw.labels ?? [];
+  const checked = checkNutriments({
+    name: row.name,
+    brand: row.brand ?? undefined,
+    category: row.category ?? undefined,
+    nutriments: raw,
+  });
   return {
     id: row.barcode,
     barcode: row.barcode,
@@ -48,9 +55,10 @@ function rowToProduct(row: ProductRow): Product {
     ingredientsText: row.ingredients_text ?? undefined,
     additives: row.additives ?? [],
     novaGroup: row.nova_group ?? undefined,
-    nutriments,
+    nutriments: checked.nutriments,
     organic: labels.some((label) => label.includes("organic") || label.includes("bio")),
     source: row.source,
+    ...(checked.issues.length > 0 ? { dataWarnings: checked.issues } : {}),
   };
 }
 
@@ -73,7 +81,20 @@ type ResolvedProduct = NonNullable<Awaited<ReturnType<typeof resolveProduct>>>;
 /** Writes a freshly resolved product into the cache and richer layer. */
 async function storeResolved(barcode: string, found: ResolvedProduct): Promise<ProductLookupResult> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const product = found.product;
+  // The cache keeps exactly what the source said; the plausibility check runs on
+  // the way out, so a later rule change re-reads the original figures.
+  const source = found.product;
+  const checked = checkNutriments({
+    name: source.name,
+    brand: source.brand,
+    category: source.category,
+    nutriments: source.nutriments,
+  });
+  const product: Product = {
+    ...source,
+    nutriments: checked.nutriments,
+    ...(checked.issues.length > 0 ? { dataWarnings: checked.issues } : {}),
+  };
 
   const { error } = await supabaseAdmin.from("products").upsert(
     {
@@ -83,7 +104,7 @@ async function storeResolved(barcode: string, found: ResolvedProduct): Promise<P
       image_url: product.imageUrl ?? null,
       category: product.category ?? null,
       ingredients_text: product.ingredientsText ?? null,
-      nutriments: product.nutriments as never,
+      nutriments: source.nutriments as never,
       additives: product.additives,
       nova_group: product.novaGroup ?? null,
       source: product.source,
