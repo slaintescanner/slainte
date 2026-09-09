@@ -232,12 +232,58 @@ const KNOWN: KnownCosmeticIngredient[] = [
     role: "Soap base",
     explanation: "A plant-derived fatty acid used to build the soap base. No concern.",
   },
+  {
+    match: /petrolatum|mineral oil|paraffinum liquidum/i,
+    name: "Petrolatum",
+    concern: "low",
+    role: "Occlusive that seals moisture in",
+    explanation:
+      "Cosmetic-grade petrolatum is refined and considered safe on skin, but it is a petroleum by-product with no benefit beyond sealing water in.",
+  },
+  {
+    match: /acrylates? (?:co)?polymer|carbomer/i,
+    name: "Acrylates copolymer",
+    concern: "low",
+    role: "Thickener and film former",
+    explanation:
+      "A synthetic thickener with no known health flags on skin. It is here for texture, not for your skin.",
+  },
+  {
+    match: /hydrated silica|\bsilica\b|kaolin/i,
+    name: "Silica",
+    concern: "none",
+    role: "Mild abrasive or texture agent",
+    explanation: "A finely ground mineral used for texture or gentle scrub. No attention flags.",
+  },
+  {
+    match: /ammonium chloride|magnesium sulfate|potassium chloride/i,
+    name: "Mineral salt",
+    concern: "none",
+    role: "Thickener",
+    explanation: "A simple mineral salt used to thicken the formula. No concern.",
+  },
+  {
+    match: /cera microcristallina|microcrystalline wax|cera alba|beeswax|candelilla|carnauba/i,
+    name: "Wax",
+    concern: "none",
+    role: "Texture and body",
+    explanation: "A wax used to give the product body. No attention flags.",
+  },
+  {
+    match: /^ci ?\d{3,5}$|^\d{5}$/i,
+    name: "Colour",
+    concern: "moderate",
+    role: "Colour",
+    explanation:
+      "A synthetic colour added only for appearance. It does nothing for your skin, and some cosmetic dyes are linked to irritation, so Sláinte counts it against the score.",
+  },
 ];
 
 /** Splits an INCI list the way it is printed on the pack. */
 export function splitCosmeticIngredients(text: string): string[] {
   return text
     .replace(/\bingredients?\s*:/i, "")
+    .replace(/\([^)]*\)/g, " ")
     .split(/[,;•·]|\s\/\s|\n/)
     .map((part) => part.replace(/[().*]+$/g, "").trim())
     .filter((part) => part.length > 1 && part.length < 90);
