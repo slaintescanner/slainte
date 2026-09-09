@@ -1,0 +1,11 @@
+import { lookupProduct } from "@/services/products/openFoodFactsAdapter";
+import { calculateFoodScore } from "@/services/score/foodScore";
+import { buildNutrientPanel } from "@/services/score/nutrientPanel";
+import { shortProductName } from "@/services/products/displayName";
+const c = process.argv[2]!;
+const p: any = await lookupProduct(c);
+const s = calculateFoodScore(p);
+console.log(JSON.stringify({ name: p.name, short: shortProductName(p), brand: p.brand, image: p.imageUrl, score: s.score, band: s.band, nutriments: p.nutriments }, null, 1));
+const panel = buildNutrientPanel(p, s);
+console.log(JSON.stringify(panel, null, 1).slice(0, 4000));
+console.log("ADDITIVES", JSON.stringify(s.additives?.map((a:any)=>({n:a.normalizedName,c:a.concern,f:a.functionalClass,e:a.explanation})), null, 1));
