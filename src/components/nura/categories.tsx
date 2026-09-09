@@ -74,7 +74,7 @@ export function Categories() {
     <Section className="relative overflow-hidden">
       <SectionHeading
         title="Food and supplements."
-        copy="From the food you eat to the supplements you take, Sláinte helps you understand what's inside."
+        copy="You deserve to know what's in your food. Everyday products contain additives that are still being evaluated for their potential effects."
       />
       <div className="mt-12 grid gap-4 lg:grid-cols-2">
         {groups.map((group, index) => (
