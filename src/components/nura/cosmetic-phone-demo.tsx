@@ -121,7 +121,13 @@ function IngredientsScreen() {
                 <span className={`size-1.5 rounded-full ${item.dot}`} aria-hidden />
                 {item.risk}
               </p>
+              {item.effect ? (
+                <p className="mt-0.5 text-[7.5px] leading-snug text-muted-foreground">
+                  {item.effect}
+                </p>
+              ) : null}
             </div>
+
             <Info className="size-3 text-muted-foreground" aria-hidden />
           </div>
         ))}
