@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { SláinteLogo } from "./logo";
-import footerLandscape from "@/assets/footer-landscape.png.asset.json";
+import footerImage from "@/assets/footer.jpg.asset.json";
 
 const columns: { heading: string; links: { label: string; to: string }[] }[] = [
   {
@@ -31,7 +31,7 @@ export function Footer() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] select-none"
         style={{
-          backgroundImage: `url(${footerLandscape.url})`,
+          backgroundImage: `url(${footerImage.url})`,
           backgroundRepeat: "no-repeat",
           backgroundPosition: "bottom right",
           backgroundSize: "cover",
