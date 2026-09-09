@@ -96,11 +96,11 @@ function ResultScreen() {
 
   return (
     <div className="flex h-full flex-col items-center bg-background px-3 pb-3 pt-4 text-center">
-      <div className="flex h-[110px] w-[108px] items-center justify-center rounded-[1.8rem] border border-border bg-card">
+      <div className="flex h-[110px] w-[108px] items-center justify-center overflow-hidden rounded-[1.8rem] border border-border bg-card">
         <img
           src={kineticaMilkshake.url}
           alt="Kinetica Sports High Protein Milkshake"
-          className="h-[94px] w-auto object-contain"
+          className="h-full w-full scale-[1.35] object-cover object-center"
         />
       </div>
       <p className="mt-3 max-w-[210px] text-base font-extrabold leading-tight text-primary">
