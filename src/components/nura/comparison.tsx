@@ -24,12 +24,11 @@ import { bandFor } from "@/services/score/thresholds";
 
 import taytoImage from "@/assets/tayto-cheese-onion.webp.asset.json";
 import keoghsImage from "@/assets/keoghs-sour-cream.jpg.asset.json";
-import oreoImage from "@/assets/oreo-original.jpg.asset.json";
-import oatsImage from "@/assets/flahavans-oats.jpg.asset.json";
+import cocoPopsImage from "@/assets/coco-pops.jpg.asset.json";
+import weetabixImage from "@/assets/weetabix.jpg.asset.json";
 import nutellaImage from "@/assets/nutella.jpg.asset.json";
 import peanutImage from "@/assets/whole-earth-peanut-butter.jpg.asset.json";
-import mmsImage from "@/assets/mms-peanut.jpg.asset.json";
-import strawberriesImage from "@/assets/keelings-strawberries.jpg.asset.json";
+
 
 type TagTone = "good" | "watch" | "bad";
 
