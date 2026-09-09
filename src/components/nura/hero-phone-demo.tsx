@@ -8,7 +8,7 @@ import {
   Soup,
   type LucideIcon,
 } from "lucide-react";
-import kineticaMilkshake from "@/assets/kinetica-strawberry.webp.asset.json";
+import kineticaMilkshake from "@/assets/kinetica-chocolate.webp.asset.json";
 import { useCountUp } from "@/hooks/use-reveal";
 
 type NutrientRow = {
@@ -99,7 +99,7 @@ function ResultScreen() {
       <div className="flex h-[110px] w-[108px] items-center justify-center overflow-hidden rounded-[1.8rem] border border-border bg-card">
         <img
           src={kineticaMilkshake.url}
-          alt="Kinetica Sports High Protein Milkshake"
+          alt="Kinetica High Protein Milkshake – Chocolate"
           className="h-full w-full object-contain object-center p-2"
         />
       </div>
