@@ -92,6 +92,20 @@ function segmentVerdict(
 }
 
 
+/**
+ * A product earns the Gluten free badge only when it actually claims it —
+ * a gluten-free label tag or pack text — never from allergens merely being
+ * silent on gluten.
+ */
+export function isGlutenFree(product: Product): boolean {
+  const labels = product.labels ?? [];
+  if (labels.some((label) => label.includes("gluten-free") || label.includes("sans-gluten"))) {
+    return true;
+  }
+  const text = (product.ingredientsText ?? "").toLowerCase();
+  return /\bgluten[\s-]?free\b/.test(text);
+}
+
 export function buildNutrientPanel(
   product: Product,
   result: SláinteScoreResult,
@@ -106,6 +120,18 @@ export function buildNutrientPanel(
     if (row.concern === "none") positives.push(row);
     else negatives.push(row);
   };
+
+  if (isGlutenFree(product)) {
+    place({
+      key: "glutenFree",
+      label: "Gluten free",
+      icon: "fibre",
+      value: "Yes",
+      verdict: "Gluten free",
+      concern: "none",
+    });
+  }
+
 
   if (typeof n.energyKcal100g === "number") {
     place({
