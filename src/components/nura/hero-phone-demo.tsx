@@ -26,7 +26,7 @@ const positiveRows: NutrientRow[] = [
     label: "Energy",
     verdict: "Light in energy",
     context: "3% of daily energy.",
-    value: "50 kcal",
+    value: "59 kcal",
     status: "free",
   },
   {
@@ -41,28 +41,28 @@ const positiveRows: NutrientRow[] = [
     icon: Droplet,
     label: "Saturated fat",
     verdict: "Low in saturated fat",
-    context: "1% of the daily limit.",
-    value: "0.1 g",
+    context: "2% of the daily limit.",
+    value: "0.3 g",
+    status: "free",
+  },
+  {
+    icon: Soup,
+    label: "Salt",
+    verdict: "Low in salt",
+    context: "3% of the daily salt limit.",
+    value: "0.18 g",
     status: "free",
   },
 ];
 
 const watchRows: NutrientRow[] = [
   {
-    icon: Soup,
-    label: "Salt",
-    verdict: "Salt is on the high side",
-    context: "127% of the daily salt limit.",
-    value: "7.6 g",
-    status: "high",
-  },
-  {
     icon: Beef,
     label: "Protein",
-    verdict: "Little protein",
-    context: "0% of daily protein needs.",
-    value: "0 g",
-    status: "high",
+    verdict: "A decent amount of protein",
+    context: "15% of daily protein needs.",
+    value: "7.6 g",
+    status: "low",
   },
 ];
 
