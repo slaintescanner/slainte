@@ -190,9 +190,8 @@ function searchHits(payload: SearchResponse): SearchHit[] {
 }
 
 interface ScrapeResponse {
-  data?: { json?: Record<string, unknown>; metadata?: { title?: string; sourceURL?: string } };
-  json?: Record<string, unknown>;
-  metadata?: { title?: string; sourceURL?: string };
+  data?: { markdown?: string };
+  markdown?: string;
 }
 
 function words(value: string): string[] {
