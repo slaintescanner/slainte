@@ -133,24 +133,31 @@ export const identifyFromPhoto = createServerFn({ method: "POST" })
     const barcode = normalizeBarcode(data.barcode);
 
     // 1. Read the front of the pack.
-    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const response = await fetch("https://ai.gateway.lovable.dev/v1/responses", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
+      headers: {
+        "Content-Type": "application/json",
+        "Lovable-API-Key": apiKey,
+        "X-Lovable-AIG-SDK": "fetch",
+      },
       body: JSON.stringify({
         model: VISION_MODEL,
-        messages: [
+        stream: true,
+        reasoning: { effort: "low", summary: "auto" },
+        instructions: FRONT_PROMPT,
+        input: [
           {
             role: "user",
             content: [
-              { type: "text", text: FRONT_PROMPT },
-              { type: "image_url", image_url: { url: data.image } },
+              { type: "input_text", text: "Read the front of this pack." },
+              { type: "input_image", image_url: data.image },
             ],
           },
         ],
       }),
     });
 
-    if (!response.ok) {
+    if (!response.ok || !response.body) {
       const body = await response.text();
       console.error("[slainte] front read failed", response.status, body.slice(0, 300));
       if (response.status === 429) {
@@ -162,11 +169,36 @@ export const identifyFromPhoto = createServerFn({ method: "POST" })
       return { ok: false, message: "Could not read that photo. Try again with the front of the pack in frame." };
     }
 
-    const payload = (await response.json()) as { choices?: Array<{ message?: { content?: string } }> };
+    let content = "";
+    {
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      while (true) {
+        const chunk = await reader.read();
+        if (chunk.done) break;
+        buffer += decoder.decode(chunk.value, { stream: true });
+        const lines = buffer.split("\n");
+        buffer = lines.pop() ?? "";
+        for (const line of lines) {
+          if (!line.startsWith("data:")) continue;
+          const raw = line.slice(5).trim();
+          if (!raw || raw === "[DONE]") continue;
+          try {
+            const event = JSON.parse(raw) as { type?: string; delta?: string };
+            if (event.type === "response.output_text.delta" && typeof event.delta === "string") {
+              content += event.delta;
+            }
+          } catch {
+            // partial or keepalive line; ignore
+          }
+        }
+      }
+    }
 
     let front: z.infer<typeof frontSchema>;
     try {
-      front = frontSchema.parse(parseJsonBlock(payload.choices?.[0]?.message?.content ?? ""));
+      front = frontSchema.parse(parseJsonBlock(content));
     } catch (error) {
       console.error("[slainte] front parse failed", error);
       return { ok: false, message: "Could not read that photo. Try a sharper shot of the front." };
