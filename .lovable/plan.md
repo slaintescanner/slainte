@@ -1,51 +1,50 @@
-# Plain-English ingredient wording
+# Welcome email
 
-The ingredient rows currently read like a regulator's notes: "endocrine disruptor", "sensitiser", "ethoxylated surfactant", "restricted to 1% in the EU". Rewrite every line so anyone can read it at a glance, without softening how serious anything is.
+One short welcome email, sent once, to every new account — including people who sign up with Google.
 
-## What changes
+## First: a sending address
 
-For each flagged ingredient, three pieces of text get rewritten:
+Right now the app has no sending address of its own, so it can't send anything branded. This needs a domain you own (e.g. slainte.ie). Once it's added, emails come from something like `hello@notify.slainte.ie` instead of a generic sender.
 
-- **The name** on the row — say what it is, not its lab name where that helps ("Scent mix" rather than "Fragrance", "Foam booster" rather than "Ethoxylated surfactant").
-- **The bold line** (what it means for a person) — one short sentence, everyday words, keeping the honesty about how strong the evidence is ("in animal tests", "linked to", "one of the most common causes of").
-- **The paragraph underneath** — plain background, one or two short sentences, no jargon.
+Nothing else in this plan can go live until that's done, but I can build it all in the meantime.
 
-Examples of the before and after:
+## About the "shared data" screen
 
-```text
-Propylparaben
-before: Acts weakly like oestrogen in lab studies, which is why these
-        longer-chain parabens are restricted or banned in the EU.
-after:  Behaves a little like the hormone oestrogen in lab tests. Europe has
-        banned or limited the stronger ones in this family.
+That screen isn't an email — it's Google's own consent prompt shown when someone signs in with Google. It can't be edited or removed from an email, and the welcome email is completely separate from it. The welcome email will contain only the copy below: no data notices, no legal boilerplate, no extra links.
 
-Methylisothiazolinone
-before: A potent skin sensitiser and a leading cause of contact allergy...
-after:  One of the most common causes of itchy, red skin reactions. Once your
-        skin reacts to it, it tends to react again for years.
+## Draft copy
 
-Phenoxyethanol
-before: ...generally well tolerated, but can irritate the skin and is
-        restricted to 1% in the EU.
-after:  Keeps the product from going off. Fine for most people, but it can
-        sting sensitive or broken skin. Europe caps how much can go in.
-```
+Subject: **You're in. Go scan something.**
 
-Every entry in the list gets the same treatment: the preservatives, the parabens, scent, the antibacterials, the sulfates and foam boosters, EDTA, silicones, PEGs, colours, alcohol, and the no-risk ones.
+> Hey {first name},
+>
+> Welcome to Sláinte.
+>
+> We've all eaten a yogurt that turned out to be dessert in a lab coat. That's not your fault — the label was never written for you.
+>
+> Point your camera at any barcode. Food, supplements, shampoo. You get a straight 0–100 score and a plain-English list of what's actually in there.
+>
+> No lectures. No guilt. Just the label, translated.
+>
+> Sláinte,
+> Dylan
 
-## One display fix
+Plus one button: **Scan something** → the scanner.
 
-The screenshot shows a row titled "Parfum. Neutrogena Com. LA USA" — the manufacturer address printed after the ingredient list is being read as part of the last ingredient. Trailing company and address text gets stripped when the label is split into ingredients, so the row reads just "Scent".
+Tell me if you want the tone sharper, softer, or signed differently.
 
-## Scope
+## When it sends
 
-- Wording and label parsing only. No change to scores, risk levels, colours, or the four bands.
-- Same set of flagged ingredients as today; nothing gets added to or dropped from the risk list.
-- Same rewritten lines appear on real product pages and in the homepage demo, so they stay consistent.
+- Sent right after an account is first created, whether by email/password or Google.
+- Sent once per account, ever. Signing out and back in, or a second Google sign-in, never re-sends it.
+- If someone's address bounces or they unsubscribe, the send is skipped quietly — sign-in and password-reset emails keep working regardless.
+- A failed welcome email never blocks anyone from getting into the app.
 
 ## Technical notes
 
-- `src/services/score/cosmeticIngredients.ts` — rewrite `name`, `effect`, and `explanation` for every entry in `KNOWN`; `match` patterns and `concern` values untouched.
-- Trailing-address strip in the same file's ingredient splitter (drop segments after a company/address marker such as a trailing "Com.", "Ltd", "Inc", or a country/city tail on the final segment).
-- `src/components/nura/cosmetic-phone-demo.tsx` — update the two hardcoded demo lines to match the new copy.
-- Verify with a typecheck plus a look at `/product/0011111014145` (Dove) and the Neutrogena barcode from the screenshot.
+- Set up the sender domain, then scaffold the app-email templates (registry + server-only send helper).
+- New template `src/lib/email-templates/welcome.tsx` in the existing brand style: white email background, brand green accents, one CTA button.
+- Once-only guard: add a `welcome_email_sent_at` timestamp column to `profiles`; the send path claims it conditionally so concurrent sign-ins can't double-send.
+- Trigger from a server function called after session creation on both auth paths (`auth.tsx` password sign-up and `auth.callback.tsx` Google callback) — profile row is guaranteed to exist there, and first name comes from the profile with a fallback greeting when it's missing.
+- Idempotency key derived from user id + template name.
+- No queue, cron, or email tables — delivery, retries and unsubscribe are handled by the platform.
