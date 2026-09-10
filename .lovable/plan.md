@@ -1,50 +1,34 @@
-# Welcome email
+# Fix "Not rated yet" ingredients
 
-One short welcome email, sent once, to every new account — including people who sign up with Google.
+## What's wrong now
 
-## First: a sending address
+On a cosmetic result, any ingredient Sláinte doesn't recognise is shown with a grey dot and the words "Not rated yet". Because the reference list only covers about 40 patterns, ordinary label items — plain oils, butters, vitamins, thickeners, pH adjusters, common preservatives and emulsifiers — fall through and look like gaps in our knowledge. A long list of grey rows makes the whole result feel unfinished, even when the product is fine.
 
-Right now the app has no sending address of its own, so it can't send anything branded. This needs a domain you own (e.g. slainte.ie). Once it's added, emails come from something like `hello@notify.slainte.ie` instead of a generic sender.
+A second cause: the ingredient splitter sometimes turns non-ingredient text on the pack (manufacturer name, address, "Made in ...") into a row, which can never be rated.
 
-Nothing else in this plan can go live until that's done, but I can build it all in the meantime.
+## What changes
 
-## About the "shared data" screen
+1. **Widen the reference list** so the everyday building blocks of personal-care labels are recognised and rated in plain English. Families to add:
+   - plant oils and butters (sunflower, olive, coconut, argan, jojoba, shea, cocoa)
+   - fatty alcohols and emulsifiers (cetyl, cetearyl, stearyl, glyceryl, sorbitan, polysorbate)
+   - vitamins and actives (tocopheryl acetate, retinyl, ascorbyl, biotin, ceramides, peptides)
+   - thickeners and gums (cellulose, hydroxyethylcellulose, carrageenan, sclerotium gum)
+   - pH and buffer agents (potassium hydroxide, triethanolamine, sodium carbonate, phosphates)
+   - mild preservatives and chelators not yet covered (benzyl alcohol, dehydroacetic acid, sodium phytate, ethylhexylglycerin)
+   - common fragrance allergens declared by name (limonene, linalool, citronellol, geraniol, coumarin, hexyl cinnamal) — rated the same way as fragrance
+   - sunscreen filters (zinc oxide, titanium dioxide, avobenzone, octocrylene, homosalate, oxybenzone) at their real risk levels
+   - mineral pigments and micas
+   Each new entry gets a risk level, a short "what it does", and a plain-English line — same shape as the existing entries, no change to the data structure.
 
-That screen isn't an email — it's Google's own consent prompt shown when someone signs in with Google. It can't be edited or removed from an email, and the welcome email is completely separate from it. The welcome email will contain only the copy below: no data notices, no legal boilerplate, no extra links.
+2. **Stop non-ingredients becoming rows.** Cut the list at pack text that marks the end of the ingredient statement (a manufacturer name, an address, "Distributed by", "Made in", a website or a phone number), and drop fragments that are clearly not ingredient names.
 
-## Draft copy
+3. **Better fallback wording.** When something genuinely is not in the reference, the row reads "Not in our reference yet" with a short line saying it isn't counted for or against the score, rather than the current phrasing which reads like a rating.
 
-Subject: **You're in. Go scan something.**
-
-> Hey {first name},
->
-> Welcome to Sláinte.
->
-> We've all eaten a yogurt that turned out to be dessert in a lab coat. That's not your fault — the label was never written for you.
->
-> Point your camera at any barcode. Food, supplements, shampoo. You get a straight 0–100 score and a plain-English list of what's actually in there.
->
-> No lectures. No guilt. Just the label, translated.
->
-> Sláinte,
-> Dylan
-
-Plus one button: **Scan something** → the scanner.
-
-Tell me if you want the tone sharper, softer, or signed differently.
-
-## When it sends
-
-- Sent right after an account is first created, whether by email/password or Google.
-- Sent once per account, ever. Signing out and back in, or a second Google sign-in, never re-sends it.
-- If someone's address bounces or they unsubscribe, the send is skipped quietly — sign-in and password-reset emails keep working regardless.
-- A failed welcome email never blocks anyone from getting into the app.
+4. **Scoring stays as it is.** Unrecognised ingredients still carry no deduction, and every existing risk level, cap and deduction weight is untouched — the change only affects how many ingredients get recognised.
 
 ## Technical notes
 
-- Set up the sender domain, then scaffold the app-email templates (registry + server-only send helper).
-- New template `src/lib/email-templates/welcome.tsx` in the existing brand style: white email background, brand green accents, one CTA button.
-- Once-only guard: add a `welcome_email_sent_at` timestamp column to `profiles`; the send path claims it conditionally so concurrent sign-ins can't double-send.
-- Trigger from a server function called after session creation on both auth paths (`auth.tsx` password sign-up and `auth.callback.tsx` Google callback) — profile row is guaranteed to exist there, and first name comes from the profile with a fallback greeting when it's missing.
-- Idempotency key derived from user id + template name.
-- No queue, cron, or email tables — delivery, retries and unsubscribe are handled by the platform.
+- `src/services/score/cosmeticIngredients.ts`: append new `KNOWN` patterns (ordered specific → general, since first match wins), tighten `splitCosmeticIngredients` with a trailing-pack-text cut and a fragment filter, and update the unknown-entry explanation.
+- `src/components/nura/cosmetic-ingredients.tsx`: relabel the unknown state.
+- `src/services/score/cosmeticScore.ts`: unchanged.
+- Verify against the two real labels already in the project (Dove Deep Clean body wash `0011111014145` and the Bondi Sands serum `0810020171792`) and confirm their scores and band do not shift unexpectedly.
