@@ -231,9 +231,10 @@ export async function findProductOnWeb(input: {
 
   const search = await call<SearchResponse>("/search", {
     query: `${terms} ingredients`,
-    limit: 6,
+    limit: 5,
     country: "ie",
     lang: "en",
+    scrapeOptions: { formats: ["markdown"], onlyMainContent: true },
   });
   if (!search) return null;
 
@@ -242,22 +243,31 @@ export async function findProductOnWeb(input: {
       url: text(entry.url),
       title: text(entry.title) ?? "",
       description: text(entry.description) ?? "",
+      markdown: text(entry.markdown) ?? "",
     }))
-    .filter((entry): entry is { url: string; title: string; description: string } => Boolean(entry.url))
+    .filter((entry): entry is { url: string; title: string; description: string; markdown: string } =>
+      Boolean(entry.url),
+    )
     .map((entry) => ({ ...entry, score: relevance(terms, `${entry.title} ${entry.description} ${entry.url}`) }))
     .sort((a, b) => b.score - a.score)
     .filter((entry) => entry.score >= 0.5)
     .slice(0, 3);
 
   for (const result of results) {
-    const scraped = await call<ScrapeResponse>("/scrape", {
-      url: result.url,
-      onlyMainContent: true,
-      formats: [{ type: "json", prompt: EXTRACT_PROMPT, schema: EXTRACT_SCHEMA }],
-    });
-    if (!scraped) continue;
+    let pageText = result.markdown || result.description;
+    if (pageText.length < 200) {
+      const scraped = await call<ScrapeResponse>("/scrape", {
+        url: result.url,
+        onlyMainContent: true,
+        formats: ["markdown"],
+      });
+      pageText = text(scraped?.data?.markdown ?? scraped?.markdown) ?? pageText;
+    }
+    if (pageText.length < 60) continue;
 
-    const json = (scraped.data?.json ?? scraped.json ?? {}) as Record<string, unknown>;
+    const json = await extractFromPageText(`Page: ${result.title}\nURL: ${result.url}\n\n${pageText}`);
+    if (!json) continue;
+
     const ingredientsText = text(json["ingredientsText"]);
     const productName = text(json["productName"]);
     if (!ingredientsText || ingredientsText.length < 8) continue;
