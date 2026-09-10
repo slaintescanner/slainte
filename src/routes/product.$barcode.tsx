@@ -12,6 +12,7 @@ import { ProductImage } from "@/components/nura/product-image";
 import { calculateCosmeticScore, isCosmeticProduct } from "@/services/score/cosmeticScore";
 import { ProductScoreView } from "@/components/nura/product-score-view";
 import { PersonalLabelScan } from "@/components/nura/personal-label-scan";
+import { FrontPhotoIdentify } from "@/components/nura/front-photo-identify";
 
 import { LabelCapture } from "@/components/nura/label-capture";
 
