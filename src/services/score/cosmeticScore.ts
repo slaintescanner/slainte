@@ -98,10 +98,11 @@ function hasNutritionPanel(product: Product): boolean {
     n.saturatedFat100g,
     n.salt100g,
     n.protein100g,
-    n.carbohydrates100g,
+    n.fibre100g,
     n.fat100g,
   ].some((value) => typeof value === "number");
 }
+
 
 /** Personal-care products get the ingredient-only path; food scoring is untouched. */
 export function isCosmeticProduct(product: Product): boolean {
