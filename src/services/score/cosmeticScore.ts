@@ -39,8 +39,18 @@ const MULTI_HIGH_RISK_CAP = 24;
 
 const COSMETIC_SOURCES = ["open_beauty_facts"];
 
+/**
+ * Words that only ever describe a personal-care pack. Ambiguous food words
+ * ("cream", "lotion", "serum", "soap", "foundation") are deliberately absent:
+ * "Sour Cream & Chive" is not a body wash.
+ */
 const COSMETIC_PATTERN =
-  /hand ?(?:wash|soap)|body ?wash|shower gel|shampoo|conditioner|soap|deodorant|antiperspirant|toothpaste|mouthwash|moisturis|moisturiz|\blotion\b|\bcream\b|face wash|cleanser|serum|sunscreen|sun cream|\bspf\b|makeup|make-up|lipstick|mascara|foundation|cosmetic|shaving|razor|hair ?(?:gel|spray|dye|oil)|\bperfume\b|eau de/i;
+  /hand ?(?:wash|soap)|body ?wash|bath ?soak|shower gel|shampoo|conditioner|bar of soap|hand sanitiser|deodorant|antiperspirant|toothpaste|mouthwash|moisturis|moisturiz|body ?lotion|face ?(?:wash|cream|serum)|cleanser|micellar|sunscreen|sun cream|after ?sun|\bspf\b|makeup|make-up|lipstick|mascara|cosmetic|shaving|razor|hair ?(?:gel|spray|dye|oil|mask)|\bperfume\b|eau de/i;
+
+/** Clear food or drink wording keeps a product on the food path no matter what. */
+const FOOD_PATTERN =
+  /\bcakes?\b|crisps|biscuit|cookie|yog(?:h)?urt|chocolate|cheese|ice ?cream|coffee|\btea\b|snack|cereal|crackers?|bread|butter|milk|sauce|dressing|mayonnaise|ketchup|crema|drink|juice|water\b|beer|wine|soda|protein bar|sweets|candy|popcorn|nuts|rice|pasta|noodle|soup|meat|chicken|beef|pork|fish|salmon|egg|fruit|vegetable|flavour|flavor/i;
+
 
 /**
  * INCI names that only ever appear on a personal-care label. Two or more of
@@ -80,9 +90,25 @@ function looksLikeCosmeticLabel(product: Product): boolean {
   return INCI_MARKERS.filter((pattern) => pattern.test(text)).length >= 2;
 }
 
+function hasNutritionPanel(product: Product): boolean {
+  const n = product.nutriments;
+  return [
+    n.energyKcal100g,
+    n.sugars100g,
+    n.saturatedFat100g,
+    n.salt100g,
+    n.protein100g,
+    n.fibre100g,
+    n.fat100g,
+  ].some((value) => typeof value === "number");
+}
+
+
 /** Personal-care products get the ingredient-only path; food scoring is untouched. */
 export function isCosmeticProduct(product: Product): boolean {
   if (COSMETIC_SOURCES.includes(product.source)) return true;
+  // A nutrition panel means food, whatever the name says.
+  if (hasNutritionPanel(product)) return false;
   const haystack = [
     product.category ?? "",
     ...(product.nutriments.categoryTags ?? []),
@@ -92,8 +118,10 @@ export function isCosmeticProduct(product: Product): boolean {
     .join(" ")
     .toLowerCase();
   if (COSMETIC_PATTERN.test(haystack)) return true;
+  if (FOOD_PATTERN.test(haystack)) return false;
   return looksLikeCosmeticLabel(product);
 }
+
 
 
 export function calculateCosmeticScore(product: Product): CosmeticScoreResult | null {
