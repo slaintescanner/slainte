@@ -1,34 +1,28 @@
-# Fix "Not rated yet" ingredients
+# Fix: food scanned as a personal-care product
 
-## What's wrong now
+## What's happening
 
-On a cosmetic result, any ingredient Sláinte doesn't recognise is shown with a grey dot and the words "Not rated yet". Because the reference list only covers about 40 patterns, ordinary label items — plain oils, butters, vitamins, thickeners, pH adjusters, common preservatives and emulsifiers — fall through and look like gaps in our knowledge. A long list of grey rows makes the whole result feel unfinished, even when the product is fine.
+Snack a Jacks Sour Cream & Chive rice cakes came back as a 100/100 "Excellent" page with "Scored on the ingredient list, the way personal-care products are judged" and 8 ingredients "Not rated yet". Hobnobs got the normal food page (35/100, nutrition breakdown).
 
-A second cause: the ingredient splitter sometimes turns non-ingredient text on the pack (manufacturer name, address, "Made in ...") into a row, which can never be rated.
+Confirmed cause: the check that decides "is this a body wash / cosmetic?" matches the word "cream" anywhere in the product name or brand. "Sour Cream & Chive" trips it, so the rice cakes were sent down the personal-care path and never scored on their nutrition — even though the saved record has full nutrition (410 kcal, 2.6g salt per 100g) and a full ingredient list. Hobnobs escaped only because its name says "Creams" (plural), which the pattern happens not to match.
 
-## What changes
+## The fix
 
-1. **Widen the reference list** so the everyday building blocks of personal-care labels are recognised and rated in plain English. Families to add:
-   - plant oils and butters (sunflower, olive, coconut, argan, jojoba, shea, cocoa)
-   - fatty alcohols and emulsifiers (cetyl, cetearyl, stearyl, glyceryl, sorbitan, polysorbate)
-   - vitamins and actives (tocopheryl acetate, retinyl, ascorbyl, biotin, ceramides, peptides)
-   - thickeners and gums (cellulose, hydroxyethylcellulose, carrageenan, sclerotium gum)
-   - pH and buffer agents (potassium hydroxide, triethanolamine, sodium carbonate, phosphates)
-   - mild preservatives and chelators not yet covered (benzyl alcohol, dehydroacetic acid, sodium phytate, ethylhexylglycerin)
-   - common fragrance allergens declared by name (limonene, linalool, citronellol, geraniol, coumarin, hexyl cinnamal) — rated the same way as fragrance
-   - sunscreen filters (zinc oxide, titanium dioxide, avobenzone, octocrylene, homosalate, oxybenzone) at their real risk levels
-   - mineral pigments and micas
-   Each new entry gets a risk level, a short "what it does", and a plain-English line — same shape as the existing entries, no change to the data structure.
+1. Nutrition wins. If a product has any nutrition values on file (energy, sugar, saturated fat, salt), it is food — never route it to the personal-care scorer. This alone fixes Snack a Jacks and every similar case.
+2. Remove the words that are ambiguous between food and personal care from the name-based check: "cream", "lotion", "foundation", "soap" on its own, "serum". Keep the unambiguous ones (body wash, shower gel, shampoo, conditioner, deodorant, toothpaste, sunscreen, mascara, lipstick, perfume, etc.).
+3. Add a food veto: if the name, brand or category clearly reads as food or drink (cakes, crisps, biscuits, yogurt, chocolate, cheese, ice cream, coffee, sauce, and so on), it stays on the food path regardless of other wording.
+4. Personal-care detection then relies mainly on the beauty data source, unambiguous product words, and the existing "two or more INCI-only ingredients and no nutrition panel" rule — which is what correctly caught the Dove wash and the Bondi Sands serum.
 
-2. **Stop non-ingredients becoming rows.** Cut the list at pack text that marks the end of the ingredient statement (a manufacturer name, an address, "Distributed by", "Made in", a website or a phone number), and drop fragments that are clearly not ingredient names.
+## Checks after the change
 
-3. **Better fallback wording.** When something genuinely is not in the reference, the row reads "Not in our reference yet" with a short line saying it isn't counted for or against the score, rather than the current phrasing which reads like a rating.
-
-4. **Scoring stays as it is.** Unrecognised ingredients still carry no deduction, and every existing risk level, cap and deduction weight is untouched — the change only affects how many ingredients get recognised.
+- Snack a Jacks `5000328250762` shows a food page with a real score and the nutrition breakdown, not 100/100.
+- Hobnobs `5000168015415` unchanged at 35/100 Poor.
+- Dove body wash `0011111014145` still the personal-care ingredient page at 15/100.
+- Bondi Sands serum `0810020171792` still the personal-care page at 84/100.
+- Sweep every cached scanned product and list any that are still treated as personal care, to catch other food misfires (e.g. ice cream, cream crackers).
 
 ## Technical notes
 
-- `src/services/score/cosmeticIngredients.ts`: append new `KNOWN` patterns (ordered specific → general, since first match wins), tighten `splitCosmeticIngredients` with a trailing-pack-text cut and a fragment filter, and update the unknown-entry explanation.
-- `src/components/nura/cosmetic-ingredients.tsx`: relabel the unknown state.
-- `src/services/score/cosmeticScore.ts`: unchanged.
-- Verify against the two real labels already in the project (Dove Deep Clean body wash `0011111014145` and the Bondi Sands serum `0810020171792`) and confirm their scores and band do not shift unexpectedly.
+- `src/services/score/cosmeticScore.ts`: `isCosmeticProduct()` gains an early nutrition-present return `false`, a FOOD_PATTERN veto, and a trimmed `COSMETIC_PATTERN`.
+- `src/routes/product.$barcode.tsx` line 102 ordering stays as is; the classifier change is enough.
+- Any affected products cached with the wrong path are re-resolved on next view via the existing refresh path; no migration needed.
