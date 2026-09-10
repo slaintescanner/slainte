@@ -1,0 +1,277 @@
+/**
+ * Identify a product from a photo of the front of the pack, for barcodes no
+ * database carries. Sláinte reads the brand and product name off the photo,
+ * searches the open food databases by name, and then the open web. Only a real
+ * ingredient list counts as a find — nothing is invented.
+ */
+
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { normalizeBarcode, type Product } from "./types";
+
+const VISION_MODEL = "google/gemini-3.7-flash";
+
+const identifySchema = z.object({
+  barcode: z
+    .string()
+    .trim()
+    .transform((value) => value.replace(/\D/g, ""))
+    .refine((value) => value.length >= 6 && value.length <= 14, "Barcode must be 6 to 14 digits"),
+  /** Data URL of the front-of-pack photo. */
+  image: z.string().startsWith("data:image/"),
+});
+
+const frontSchema = z.object({
+  brand: z.string().trim().max(120).optional().nullable(),
+  productName: z.string().trim().max(160).optional().nullable(),
+  sizeText: z.string().trim().max(60).optional().nullable(),
+  kind: z.string().trim().max(60).optional().nullable(),
+  confidence: z.number().min(0).max(1).optional().nullable(),
+});
+
+const FRONT_PROMPT = `You read the front of food, drink, supplement and personal care packs.
+Return only what is printed on the front of this pack: the brand, the product name as written, the pack size if shown, and what kind of product it is (for example "crisps", "body wash", "vitamin D tablets").
+Do not guess a brand or product that is not printed. Use null when it is not legible.
+Set confidence between 0 and 1 for how clearly you can read the brand and product name.
+Reply with JSON only, no prose: {"brand":string|null,"productName":string|null,"sizeText":string|null,"kind":string|null,"confidence":number}`;
+
+function parseJsonBlock(content: string): unknown {
+  const trimmed = content.trim().replace(/^```(?:json)?/i, "").replace(/```$/, "");
+  const start = trimmed.indexOf("{");
+  const end = trimmed.lastIndexOf("}");
+  if (start < 0 || end < 0) throw new Error("Could not read that photo.");
+  return JSON.parse(trimmed.slice(start, end + 1));
+}
+
+export interface IdentifyFound {
+  ok: true;
+  product: Product;
+  /** Where the details came from, in plain language. */
+  sourceName: string;
+  sourceUrl?: string | undefined;
+  /** What was read off the front of the pack, so the person can sanity check it. */
+  readAs: string;
+}
+
+export type IdentifyResult = IdentifyFound | { ok: false; message: string; readAs?: string | undefined };
+
+function nutrimentsFromPer100(per100: Record<string, number | null | undefined> | undefined) {
+  const out: Record<string, number> = {};
+  const put = (key: string, value: number | null | undefined) => {
+    if (typeof value === "number" && Number.isFinite(value)) out[key] = value;
+  };
+  const source = per100 ?? {};
+  put("energy-kcal_100g", source["energyKcal"]);
+  put("fat_100g", source["fat"]);
+  put("saturated-fat_100g", source["saturatedFat"]);
+  put("carbohydrates_100g", source["carbohydrate"]);
+  put("sugars_100g", source["sugars"]);
+  put("fiber_100g", source["fibre"]);
+  put("proteins_100g", source["protein"]);
+  put("salt_100g", source["salt"]);
+  return out;
+}
+
+/** Saves a confident find so every later scan of this barcode is instant. */
+async function store(input: {
+  barcode: string;
+  product: Product;
+  raw: Record<string, unknown>;
+  source: string;
+  sourceName: string;
+  sourceUrl: string;
+  fieldSources: Record<string, string>;
+}): Promise<void> {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const product = input.product;
+
+  const { error } = await supabaseAdmin.from("products").upsert(
+    {
+      barcode: product.barcode,
+      name: product.name,
+      brand: product.brand ?? null,
+      image_url: product.imageUrl ?? null,
+      category: product.category ?? null,
+      ingredients_text: product.ingredientsText ?? null,
+      nutriments: product.nutriments as never,
+      additives: product.additives,
+      nova_group: product.novaGroup ?? null,
+      source: input.source,
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: "barcode" },
+  );
+  if (error) console.error("[slainte] identify cache write failed", error);
+
+  try {
+    const { ingestProductRecord } = await import("./ingest.server");
+    await ingestProductRecord({
+      scannedCode: input.barcode,
+      raw: input.raw,
+      source: input.source,
+      sourceUrl: input.sourceUrl,
+      apiVersion: `${input.source}_v1`,
+      fallbackName: product.name,
+      fallbackImage: product.imageUrl ?? null,
+      additiveTags: product.additives,
+      fieldSources: input.fieldSources,
+      sourcesUsed: [input.source],
+    });
+  } catch (layerError) {
+    console.error("[slainte] identify layer write failed", layerError);
+  }
+}
+
+export const identifyFromPhoto = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => identifySchema.parse(input))
+  .handler(async ({ data }): Promise<IdentifyResult> => {
+    const apiKey = process.env["LOVABLE_API_KEY"];
+    if (!apiKey) return { ok: false, message: "Photo lookup is not configured yet." };
+
+    const barcode = normalizeBarcode(data.barcode);
+
+    // 1. Read the front of the pack.
+    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
+      body: JSON.stringify({
+        model: VISION_MODEL,
+        messages: [
+          {
+            role: "user",
+            content: [
+              { type: "text", text: FRONT_PROMPT },
+              { type: "image_url", image_url: { url: data.image } },
+            ],
+          },
+        ],
+      }),
+    });
+
+    if (!response.ok) {
+      const body = await response.text();
+      console.error("[slainte] front read failed", response.status, body.slice(0, 300));
+      if (response.status === 429) {
+        return { ok: false, message: "Too many photo lookups right now. Try again in a minute." };
+      }
+      if (response.status === 402 || response.status === 403) {
+        return { ok: false, message: "Photo lookup is unavailable on this app right now." };
+      }
+      return { ok: false, message: "Could not read that photo. Try again with the front of the pack in frame." };
+    }
+
+    const payload = (await response.json()) as { choices?: Array<{ message?: { content?: string } }> };
+
+    let front: z.infer<typeof frontSchema>;
+    try {
+      front = frontSchema.parse(parseJsonBlock(payload.choices?.[0]?.message?.content ?? ""));
+    } catch (error) {
+      console.error("[slainte] front parse failed", error);
+      return { ok: false, message: "Could not read that photo. Try a sharper shot of the front." };
+    }
+
+    const productName = front.productName?.trim();
+    const brand = front.brand?.trim() || undefined;
+    if (!productName || (front.confidence ?? 1) < 0.35) {
+      return {
+        ok: false,
+        message: "Couldn't read the name off that photo. Try again in better light, filling the frame.",
+      };
+    }
+
+    const readAs = [brand, productName, front.sizeText?.trim()].filter(Boolean).join(" ");
+    const terms = [brand, productName].filter(Boolean).join(" ");
+
+    // 2. The open food databases, searched by brand and name.
+    try {
+      const { searchOpenFoodFacts } = await import("./sources/offSearch");
+      const fragment = await searchOpenFoodFacts({ barcode, terms });
+      if (fragment) {
+        const { mapOffProduct } = await import("./openFoodFactsAdapter");
+        const mapped = mapOffProduct(barcode, fragment.raw as never);
+        if (mapped && mapped.ingredientsText) {
+          const product: Product = { ...mapped, source: "web_lookup" };
+          await store({
+            barcode,
+            product,
+            raw: fragment.raw,
+            source: "web_lookup",
+            sourceName: fragment.sourceName,
+            sourceUrl: fragment.url,
+            fieldSources: { name: "off_search", ingredients: "off_search", nutrition: "off_search" },
+          });
+          return {
+            ok: true,
+            product,
+            sourceName: "Open Food Facts",
+            sourceUrl: fragment.url,
+            readAs,
+          };
+        }
+      }
+    } catch (error) {
+      console.error("[slainte] name search failed", error);
+    }
+
+    // 3. The open web.
+    try {
+      const { findProductOnWeb, webLookupAvailable } = await import("./webIdentify.server");
+      if (webLookupAvailable()) {
+        const finding = await findProductOnWeb({
+          ...(brand ? { brand } : {}),
+          productName,
+          ...(front.sizeText ? { sizeText: front.sizeText } : {}),
+        });
+
+        if (finding) {
+          const nutriments = nutrimentsFromPer100(finding.per100g as Record<string, number | null> | undefined);
+          const raw: Record<string, unknown> = {
+            code: barcode,
+            product_name: finding.productName || productName,
+            brands: finding.brand || brand || null,
+            ingredients_text: finding.ingredientsText,
+            nutriments,
+            image_front_url: finding.imageUrl ?? null,
+            countries_tags: ["en:ireland"],
+            last_modified_t: Math.floor(Date.now() / 1000),
+          };
+
+          const { mapOffProduct } = await import("./openFoodFactsAdapter");
+          const mapped = mapOffProduct(barcode, raw as never);
+          if (mapped) {
+            const product: Product = { ...mapped, source: "web_lookup" };
+            const fieldSources: Record<string, string> = { name: "web_lookup", ingredients: "web_lookup" };
+            if (Object.keys(nutriments).length > 0) fieldSources["nutrition"] = "web_lookup";
+
+            await store({
+              barcode,
+              product,
+              raw,
+              source: "web_lookup",
+              sourceName: finding.sourceTitle ?? "Web page",
+              sourceUrl: finding.sourceUrl,
+              fieldSources,
+            });
+
+            return {
+              ok: true,
+              product,
+              sourceName: new URL(finding.sourceUrl).hostname.replace(/^www\./, ""),
+              sourceUrl: finding.sourceUrl,
+              readAs,
+            };
+          }
+        }
+      }
+    } catch (error) {
+      console.error("[slainte] web lookup failed", error);
+    }
+
+    return {
+      ok: false,
+      readAs,
+      message: `We read this as "${readAs}" but couldn't find its ingredients anywhere. Photograph the ingredients panel instead and Sláinte will score it straight away.`,
+    };
+  });
