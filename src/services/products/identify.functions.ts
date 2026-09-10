@@ -10,7 +10,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { normalizeBarcode, type Product } from "./types";
 
-const VISION_MODEL = "google/gemini-3.7-flash";
+const VISION_MODEL = "openai/gpt-6-astra";
 
 const identifySchema = z.object({
   barcode: z
