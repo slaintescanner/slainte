@@ -168,7 +168,7 @@ export async function findProductOnWeb(input: {
   });
   if (!search) return null;
 
-  const results = (search.data ?? search.web ?? [])
+  const results = searchHits(search)
     .map((entry) => ({
       url: text(entry.url),
       title: text(entry.title) ?? "",
