@@ -102,9 +102,22 @@ const EXTRACT_PROMPT = `Read this product page. Copy the ingredient list verbati
 Nutrition values must come from the per 100 g or per 100 ml column only; if the page prints only a per serving column, leave them null.
 Never estimate or calculate a value that is not printed. Use null for anything the page does not state.`;
 
+interface SearchHit {
+  url?: string;
+  title?: string;
+  description?: string;
+}
+
 interface SearchResponse {
-  data?: Array<{ url?: string; title?: string; description?: string }>;
-  web?: Array<{ url?: string; title?: string; description?: string }>;
+  /** Firecrawl v2 returns { data: { web: [...] } }; older shapes return an array. */
+  data?: SearchHit[] | { web?: SearchHit[] };
+  web?: SearchHit[];
+}
+
+function searchHits(payload: SearchResponse): SearchHit[] {
+  if (Array.isArray(payload.data)) return payload.data;
+  if (payload.data && Array.isArray(payload.data.web)) return payload.data.web;
+  return payload.web ?? [];
 }
 
 interface ScrapeResponse {
