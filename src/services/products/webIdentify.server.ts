@@ -112,12 +112,75 @@ interface SearchHit {
   url?: string;
   title?: string;
   description?: string;
+  markdown?: string;
 }
 
 interface SearchResponse {
   /** Firecrawl v2 returns { data: { web: [...] } }; older shapes return an array. */
   data?: SearchHit[] | { web?: SearchHit[] };
   web?: SearchHit[];
+}
+
+/**
+ * Reads the printed facts off a page's text. Uses Lovable AI so the page can be
+ * any retailer or brand layout; the prompt forbids inventing values.
+ */
+async function extractFromPageText(pageText: string): Promise<Record<string, unknown> | null> {
+  const lovableKey = process.env["LOVABLE_API_KEY"];
+  if (!lovableKey) return null;
+
+  const response = await fetch("https://ai.gateway.lovable.dev/v1/responses", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Lovable-API-Key": lovableKey,
+      "X-Lovable-AIG-SDK": "fetch",
+    },
+    body: JSON.stringify({
+      model: "openai/gpt-6-astra",
+      stream: true,
+      reasoning: { effort: "low", summary: "auto" },
+      instructions: EXTRACT_PROMPT,
+      input: [{ role: "user", content: [{ type: "input_text", text: pageText.slice(0, 24000) }] }],
+      text: {
+        format: { type: "json_schema", name: "product_page", strict: true, schema: EXTRACT_SCHEMA },
+      },
+    }),
+  });
+
+  if (!response.ok || !response.body) {
+    console.error("[slainte] page extraction failed", response.status, (await response.text()).slice(0, 300));
+    return null;
+  }
+
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let out = "";
+  while (true) {
+    const chunk = await reader.read();
+    if (chunk.done) break;
+    buffer += decoder.decode(chunk.value, { stream: true });
+    const lines = buffer.split("\n");
+    buffer = lines.pop() ?? "";
+    for (const line of lines) {
+      if (!line.startsWith("data:")) continue;
+      const payload = line.slice(5).trim();
+      if (!payload || payload === "[DONE]") continue;
+      try {
+        const event = JSON.parse(payload) as { type?: string; delta?: string };
+        if (event.type === "response.output_text.delta" && typeof event.delta === "string") out += event.delta;
+      } catch {
+        // partial or non-JSON keepalive line; ignore
+      }
+    }
+  }
+
+  try {
+    return JSON.parse(out) as Record<string, unknown>;
+  } catch {
+    return null;
+  }
 }
 
 function searchHits(payload: SearchResponse): SearchHit[] {
