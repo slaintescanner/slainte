@@ -90,9 +90,24 @@ function looksLikeCosmeticLabel(product: Product): boolean {
   return INCI_MARKERS.filter((pattern) => pattern.test(text)).length >= 2;
 }
 
+function hasNutritionPanel(product: Product): boolean {
+  const n = product.nutriments;
+  return [
+    n.energyKcal100g,
+    n.sugars100g,
+    n.saturatedFat100g,
+    n.salt100g,
+    n.protein100g,
+    n.carbohydrates100g,
+    n.fat100g,
+  ].some((value) => typeof value === "number");
+}
+
 /** Personal-care products get the ingredient-only path; food scoring is untouched. */
 export function isCosmeticProduct(product: Product): boolean {
   if (COSMETIC_SOURCES.includes(product.source)) return true;
+  // A nutrition panel means food, whatever the name says.
+  if (hasNutritionPanel(product)) return false;
   const haystack = [
     product.category ?? "",
     ...(product.nutriments.categoryTags ?? []),
@@ -102,8 +117,10 @@ export function isCosmeticProduct(product: Product): boolean {
     .join(" ")
     .toLowerCase();
   if (COSMETIC_PATTERN.test(haystack)) return true;
+  if (FOOD_PATTERN.test(haystack)) return false;
   return looksLikeCosmeticLabel(product);
 }
+
 
 
 export function calculateCosmeticScore(product: Product): CosmeticScoreResult | null {
