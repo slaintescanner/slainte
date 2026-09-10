@@ -75,8 +75,21 @@ export function webLookupAvailable(): boolean {
   return firecrawlRequest("/search", {}) !== null;
 }
 
+const NUTRIENT_KEYS = [
+  "energyKcal",
+  "fat",
+  "saturatedFat",
+  "carbohydrate",
+  "sugars",
+  "fibre",
+  "protein",
+  "salt",
+] as const;
+
 const EXTRACT_SCHEMA = {
   type: "object",
+  additionalProperties: false,
+  required: ["productName", "brand", "ingredientsText", "imageUrl", "per100g"],
   properties: {
     productName: { type: ["string", "null"] },
     brand: { type: ["string", "null"] },
@@ -84,16 +97,9 @@ const EXTRACT_SCHEMA = {
     imageUrl: { type: ["string", "null"] },
     per100g: {
       type: ["object", "null"],
-      properties: {
-        energyKcal: { type: ["number", "null"] },
-        fat: { type: ["number", "null"] },
-        saturatedFat: { type: ["number", "null"] },
-        carbohydrate: { type: ["number", "null"] },
-        sugars: { type: ["number", "null"] },
-        fibre: { type: ["number", "null"] },
-        protein: { type: ["number", "null"] },
-        salt: { type: ["number", "null"] },
-      },
+      additionalProperties: false,
+      required: [...NUTRIENT_KEYS],
+      properties: Object.fromEntries(NUTRIENT_KEYS.map((key) => [key, { type: ["number", "null"] }])),
     },
   },
 } as const;
