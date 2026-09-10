@@ -220,6 +220,8 @@ function AddProduct({ barcode }: { barcode: string }) {
         </p>
       </div>
 
+      <FrontPhotoIdentify barcode={barcode} />
+
       <PersonalLabelScan barcode={barcode} />
 
       {!showForm ? (
