@@ -282,7 +282,7 @@ export async function findProductOnWeb(input: {
       ingredientsText,
       ...(text(json["imageUrl"])?.startsWith("http") ? { imageUrl: text(json["imageUrl"]) } : {}),
       ...(per100 ? { per100g: per100 } : {}),
-      sourceUrl: scraped.data?.metadata?.sourceURL ?? scraped.metadata?.sourceURL ?? result.url,
+      sourceUrl: result.url,
       ...(result.title ? { sourceTitle: result.title } : {}),
     };
   }
