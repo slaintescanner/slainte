@@ -23,42 +23,47 @@ export function ScannerHeader({ onBack }: { onBack: () => void }) {
   );
 }
 
-export function BarcodeScannerView({
-  videoRef,
-  children,
-}: {
-  videoRef: RefObject<HTMLVideoElement | null>;
-  children: ReactNode;
-}) {
+export function BarcodeScannerView({ children }: { children: ReactNode }) {
   return (
-    <div className="relative flex-1 overflow-hidden">
-      <video
-        ref={videoRef}
-        className="absolute inset-0 h-full w-full object-cover"
-        playsInline
-        muted
-      />
-      <div className="relative z-10 flex h-full flex-col items-center justify-center gap-8 px-6">
-        {children}
-      </div>
+    <div className="relative flex flex-1 flex-col items-center justify-center gap-8 overflow-hidden px-6 py-8">
+      {children}
     </div>
   );
 }
 
-export function ScannerOverlay({ state }: { state: ScannerState }) {
+/**
+ * The camera picture lives inside the frame only: the video is clipped to the
+ * rounded box, so the rest of the screen stays the calm Sláinte green.
+ */
+export function ScannerOverlay({
+  state,
+  videoRef,
+}: {
+  state: ScannerState;
+  videoRef?: RefObject<HTMLVideoElement | null>;
+}) {
   const detected = state === "detected" || state === "looking_up" || state === "found";
   return (
     <div
-      className={`relative aspect-[4/3] w-full max-w-sm rounded-3xl border-4 transition-colors duration-300 ${
+      className={`relative aspect-[4/3] w-full max-w-sm overflow-hidden rounded-3xl border-4 bg-black/40 transition-colors duration-300 ${
         detected ? "border-primary" : "border-white/70"
       }`}
     >
+      {videoRef ? (
+        <video
+          ref={videoRef}
+          className="absolute inset-0 h-full w-full object-cover"
+          playsInline
+          muted
+        />
+      ) : null}
       {state === "scanning" && (
-        <span className="absolute left-4 right-4 top-1/2 h-1 -translate-y-1/2 rounded-full bg-primary/80 nura-scan-sweep" />
+        <span className="absolute left-4 right-4 top-1/2 z-10 h-1 -translate-y-1/2 rounded-full bg-primary/80 nura-scan-sweep" />
       )}
     </div>
   );
 }
+
 
 export function ScannerStatus({ children }: { children: ReactNode }) {
   return (

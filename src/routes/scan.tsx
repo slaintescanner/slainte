@@ -153,10 +153,14 @@ function ScannerScreen() {
         }}
       />
 
-      <BarcodeScannerView videoRef={videoRef}>
-        <ScannerOverlay state={state} />
+      <BarcodeScannerView>
+        <ScannerOverlay state={state} videoRef={videoRef} />
 
-        {state !== "scanning" && <ScannerStatus>{statusLine()}</ScannerStatus>}
+        {state === "scanning" ? (
+          <ScannerStatus>Position the barcode inside the frame</ScannerStatus>
+        ) : (
+          <ScannerStatus>{statusLine()}</ScannerStatus>
+        )}
 
         {showRetry && (
           <Button
@@ -170,25 +174,13 @@ function ScannerScreen() {
           </Button>
         )}
 
-        {state !== "scanning" && (
-          <>
-            {torchAvailable && state !== "requesting_permission" && state !== "idle" && (
-              <ScannerControls onTorch={toggleTorch} torchOn={torchOn} />
-            )}
-            <ManualBarcodeEntry onSubmit={submitManual} disabled={state === "looking_up"} />
-          </>
+        {torchAvailable && state !== "requesting_permission" && state !== "idle" && (
+          <ScannerControls onTorch={toggleTorch} torchOn={torchOn} />
         )}
 
-        {state === "scanning" && (
-          <button
-            type="button"
-            onClick={() => void reset()}
-            className="absolute bottom-6 text-sm font-bold text-white/70 underline underline-offset-4 transition-colors hover:text-white"
-          >
-            Enter barcode manually
-          </button>
-        )}
+        <ManualBarcodeEntry onSubmit={submitManual} disabled={state === "looking_up"} />
       </BarcodeScannerView>
+
     </main>
   );
 }
