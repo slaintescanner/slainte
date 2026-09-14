@@ -269,7 +269,13 @@ export async function findProductOnWeb(input: {
 
     const ingredientsText = text(json["ingredientsText"]);
     const productName = text(json["productName"]);
-    if (!ingredientsText || ingredientsText.length < 8) continue;
+    // A real ingredient list is a long, comma separated run. Anything shorter is
+    // marketing copy ("Thyme, Tea Tree") and must not be saved as ingredients.
+    const listParts = (ingredientsText ?? "")
+      .split(/[,;]/)
+      .map((part) => part.trim())
+      .filter(Boolean);
+    if (!ingredientsText || ingredientsText.length < 30 || listParts.length < 3) continue;
     // Guard against landing on a listing page for a different product.
     if (productName && relevance(terms, productName) < 0.4) continue;
 

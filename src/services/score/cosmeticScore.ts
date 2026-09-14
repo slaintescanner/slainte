@@ -124,12 +124,18 @@ export function isCosmeticProduct(product: Product): boolean {
 
 
 
+/** The shortest real INCI list on a wash still runs to several entries. */
+const MIN_INCI_ENTRIES = 4;
+
 export function calculateCosmeticScore(product: Product): CosmeticScoreResult | null {
   const text = product.ingredientsText?.trim();
   if (!text) return null;
 
   const ingredients = assessCosmeticIngredients(text);
-  if (ingredients.length === 0) return null;
+  // A two-word marketing line ("Thyme, Tea Tree") is not an ingredient list:
+  // scoring it would hand out a perfect score for missing information.
+  if (ingredients.length < MIN_INCI_ENTRIES) return null;
+  if (!ingredients.some((entry) => entry.known)) return null;
 
   const counts: Record<Concern, number> = { high: 0, moderate: 0, low: 0, none: 0 };
   let deduction = 0;
