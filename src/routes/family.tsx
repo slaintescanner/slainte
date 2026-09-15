@@ -9,6 +9,7 @@ import { IrelandShape } from "@/components/nura/ireland-shape";
 import fulfilImage from "@/assets/fulfil-brownie.jpg.asset.json";
 import oreoImage from "@/assets/oreo-original.jpg.asset.json";
 import oatsImage from "@/assets/flahavans-multiseed.jpg.asset.json";
+import dylanGrandadImage from "@/assets/dylan-grandad.jpg.asset.json";
 
 const title = "Our Story — why Sláinte exists";
 const description =
