@@ -21,9 +21,6 @@ All copy drafted by me in the existing voice; you review before it ships. Nothin
 
 The browser tab and share preview still read "Scan food and supplements. Get a simple 0 to 100 Sláinte Score…" — the old tagline. Update to match the current page copy ("Scan barcodes for free. Understand what's actually in the products you consume.") and refresh the four new pages' metadata at the same time.
 
-### 3. Footer links
-
-The footer only links to Privacy / Terms / Cookies. Add the four new pages (How to use, Story, Sovereignty, Media) so visitors can actually reach them.
 
 ## Out of scope
 
