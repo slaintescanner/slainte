@@ -209,7 +209,9 @@ The more I read, the more I realised the food system wasn't designed to help any
                 The long-term vision is simple: a world where every product has a transparent, independent health score that can't be bought, hidden, or gamed.
               </p>
               <p>
-                We want Sláinte to cover every aisle — food, supplements, cosmetics, household products — and to do it without taking money from the brands it scores. If the score can be influenced by an advertiser, it's not a score. It's an ad.
+                We want Sláinte to cover every aisle, from food &amp; supplements, to cosmetics and even household products. While doing it without taking money from the brands it scores.
+
+                If the score can be influenced by an advertiser, it's not a score. It's an ad.
               </p>
               <p>
                 Short term, that means making the scanner smarter, expanding the Irish product database, and giving you tools to understand your own habits over time.
