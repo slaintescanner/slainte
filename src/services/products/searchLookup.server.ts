@@ -118,17 +118,25 @@ export function extractIngredients(markdown: string): string | undefined {
   let tail = markdown.slice(match.index + match[0].length);
   const end = SECTION_END.exec(tail);
   if (end) tail = tail.slice(0, end.index);
-  tail = tail.split("\n\n")[0] ?? tail; // first paragraph after the heading
 
-  const list = cleanList(tail);
-  const parts = list
-    .split(/[,;]/)
-    .map((part) => part.trim())
-    .filter(Boolean);
-  if (list.length < 30 || parts.length < 3) return undefined;
-  // A real list is mostly words, not sentences about the company.
-  if (/\b(we |our |please|contact|www\.|http)/i.test(list)) return undefined;
-  return list;
+  // Look at each paragraph after the heading; the first one that reads like a
+  // genuine list wins. Pages often separate the heading from the list with
+  // bold markers or "* * *" rules, so blank and decoration-only paragraphs are
+  // skipped.
+  for (const paragraph of tail.split(/\n\s*\n/)) {
+    const list = cleanList(paragraph);
+    if (list.length < 30) continue;
+    if (!/[,;]/.test(list)) continue;
+    const parts = list
+      .split(/[,;]/)
+      .map((part) => part.trim())
+      .filter(Boolean);
+    if (parts.length < 3) continue;
+    // A real list is mostly words, not sentences about the company.
+    if (/\b(we |our |please|contact|www\.|http)/i.test(list)) return undefined;
+    return list;
+  }
+  return undefined;
 }
 
 /** "Astonish Bathroom Cleaner Jasmine & Basil 750ml | Tesco Groceries" → name, without the site. */
