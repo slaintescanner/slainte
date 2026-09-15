@@ -4,11 +4,12 @@ import { Section, Reveal } from "@/components/nura/section";
 import { Button } from "@/components/ui/button";
 import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
 import { Heart, MapPin, Scale, Rocket, CheckCircle, ArrowRight } from "lucide-react";
-import { StoryScorePhone, StoryIngredientsPhone } from "@/components/nura/story-phone";
+import { StoryScorePhone, StoryIngredientsPhone, StoryCosmeticPhone } from "@/components/nura/story-phone";
 import { IrelandShape } from "@/components/nura/ireland-shape";
 import fulfilImage from "@/assets/fulfil-brownie.jpg.asset.json";
-import oreoImage from "@/assets/oreo-original.jpg.asset.json";
 import oatsImage from "@/assets/flahavans-multiseed.jpg.asset.json";
+import cleanclearImage from "@/assets/clean-clear-scrub.jpg.asset.json";
+import lorealImage from "@/assets/loreal-elvive-oil.jpg.asset.json";
 import dylanGrandadImage from "@/assets/dylan-grandad.jpg.asset.json";
 
 const title = "Our Story — why Sláinte exists";
