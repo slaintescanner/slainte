@@ -27,9 +27,7 @@ function FloatFrame({ children, className }: { children: React.ReactNode; classN
         className="absolute inset-x-6 bottom-2 h-10 rounded-[50%] bg-primary/15 blur-xl"
         aria-hidden
       />
-      <div className="slainte-mascot-float">
-        <PhoneMockup className="max-w-[260px]">{children}</PhoneMockup>
-      </div>
+      <PhoneMockup className="max-w-[260px]">{children}</PhoneMockup>
     </div>
   );
 }
