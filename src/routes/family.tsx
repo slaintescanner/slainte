@@ -1,29 +1,178 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/nura/page-shell";
-import { pageHead } from "@/lib/seo";
+import { Section, Reveal } from "@/components/nura/section";
+import { Button } from "@/components/ui/button";
+import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
+import { Heart, MapPin, Scale, Rocket, CheckCircle, ArrowRight } from "lucide-react";
 
-const title = "Family | Sláinte";
-const description = "Sláinte for families.";
+const title = "Our Story — why Sláinte exists";
+const description =
+  "Sláinte was started in Ireland by Dylan O'Farrell after watching family health slip through the gaps of confusing food labels.";
 const crumbs = [
   { label: "Home", to: "/" },
-  { label: "STORY", to: "/family" },
+  { label: "Story", to: "/family" },
+];
+
+const sections = [
+  { id: "moment", label: "The moment it clicked" },
+  { id: "ireland", label: "Why Ireland" },
+  { id: "goldilocks", label: "The Goldilocks problem" },
+  { id: "moonshot", label: "Our moonshot" },
+  { id: "believe", label: "What we believe" },
 ];
 
 export const Route = createFileRoute("/family")({
   head: () => ({
     ...pageHead({ title, description, path: "/family" }),
+    scripts: [breadcrumbJsonLd(crumbs)],
   }),
-  component: FamilyPage,
+  component: StoryPage,
 });
 
-function FamilyPage() {
+function StoryPage() {
   return (
     <PageShell>
       <PageHero
         crumbs={crumbs}
-        h1="Story"
-        intro={<p>Coming soon.</p>}
+        h1="Our Story"
+        lead="Built because reading labels shouldn't feel like a part-time job."
+        intro={
+          <>
+            <p>
+              Sláinte was started by Dylan O'Farrell, a 30-year-old from Ireland who got serious about fitness and then watched people he loved struggle with preventable health problems. The more he read, the more he realised the food system wasn't designed to help anyone understand what they were actually eating.
+            </p>
+            <p>
+              This is the story of why we built a scanner that tells the truth.
+            </p>
+          </>
+        }
       />
+
+      <Section className="pt-0">
+        <div className="grid gap-12 lg:grid-cols-[240px_1fr]">
+          <aside className="hidden lg:block">
+            <nav className="sticky top-28 rounded-2xl border border-border bg-card p-6">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">On this page</p>
+              <ul className="mt-4 space-y-3">
+                {sections.map((s) => (
+                  <li key={s.id}>
+                    <a
+                      href={`#${s.id}`}
+                      className="text-sm font-bold text-primary underline-offset-4 transition-colors hover:text-accent-foreground hover:underline"
+                    >
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </aside>
+
+          <div className="space-y-20">
+            <StorySection id="moment" icon={<Heart className="h-6 w-6" />} title="The moment it clicked">
+              <p>
+                It started in a supermarket aisle. Dylan picked up a protein bar that looked healthy — dark packaging, bold claims, a picture of almonds. The ingredients list told a different story: four kinds of sugar, emulsifiers, and additives he couldn't pronounce.
+              </p>
+              <p>
+                A few weeks later, a family member was told their blood pressure and energy levels were heading in the wrong direction. The advice was simple on paper: eat better. In practice, it meant decoding dozens of labels every week. That felt backwards.
+              </p>
+              <p>
+                Sláinte was born from the frustration that the information exists, but it's buried, distorted, or written in a language most people don't speak.
+              </p>
+            </StorySection>
+
+            <StorySection id="ireland" icon={<MapPin className="h-6 w-6" />} title="Why Ireland">
+              <p>
+                Irish shoppers have a particular problem. Our supermarkets are dominated by a handful of retailers and global brands, many of which ship the same products sold elsewhere with different labels, languages, and ingredient quirks.
+              </p>
+              <p>
+                We wanted Sláinte to feel local first. That means prioritising Irish and UK product data, recognising own-brand lines from SuperValu, Tesco, Dunnes and Lidl, and treating "made in Ireland" as more than a marketing line.
+              </p>
+              <p>
+                The goal isn't nationalism — it's accuracy. A scanner that works in Dublin should understand what's actually on the shelves in Dublin.
+              </p>
+            </StorySection>
+
+            <StorySection id="goldilocks" icon={<Scale className="h-6 w-6" />} title="The Goldilocks problem">
+              <p>
+                Existing apps fall into two traps. Some are too soft: they give everything a green tick and ignore the additives hiding in plain sight. Others are too hardline: they demonise every E-number and leave you afraid to eat a loaf of bread.
+              </p>
+              <p>
+                We think the answer sits in the middle. Sláinte is honest without being preachy. A food can be "okay in moderation." A cosmetic can be "fine for most people, but not if you have sensitive skin." Context matters.
+              </p>
+              <p>
+                That's the Goldilocks problem: scoring products in a way that respects nuance, but still gives you a clear answer when you're standing in a hurry.
+              </p>
+            </StorySection>
+
+            <StorySection id="moonshot" icon={<Rocket className="h-6 w-6" />} title="Our moonshot">
+              <p>
+                The long-term vision is simple: a world where every product has a transparent, independent health score that can't be bought, hidden, or gamed.
+              </p>
+              <p>
+                We want Sláinte to cover every aisle — food, supplements, cosmetics, household products — and to do it without taking money from the brands it scores. If the score can be influenced by an advertiser, it's not a score. It's an ad.
+              </p>
+              <p>
+                Short term, that means making the scanner smarter, expanding the Irish product database, and giving you tools to understand your own habits over time.
+              </p>
+            </StorySection>
+
+            <StorySection id="believe" icon={<CheckCircle className="h-6 w-6" />} title="What we believe">
+              <ul className="space-y-4">
+                <Belief text="People deserve to know what's in the stuff they use every day." />
+                <Belief text="Independence matters. No brand should pay for a better score." />
+                <Belief text="Health advice should be plain, honest, and free of shame." />
+                <Belief text="Small choices add up. A better swap once a day is worth celebrating." />
+                <Belief text="Irish consumers shouldn't be an afterthought in global product data." />
+              </ul>
+            </StorySection>
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="card">
+        <div className="mx-auto max-w-3xl text-center">
+          <Reveal>
+            <h2 className="text-3xl font-extrabold text-primary sm:text-4xl">Want to be part of it?</h2>
+            <p className="mt-5 text-base leading-snug text-muted-foreground sm:text-lg">
+              Sláinte is built in public. Scan your first product, share what you find, and help us make Irish labels easier to read for everyone.
+            </p>
+          </Reveal>
+          <div className="mt-10 flex flex-col items-center gap-4">
+            <Button asChild className="h-14 rounded-full px-9 text-base font-bold">
+              <Link to="/auth">Create your free account</Link>
+            </Button>
+            <Link to="/sovereignty" className="inline-flex items-center gap-2 text-sm font-bold text-muted-foreground underline transition-colors hover:text-primary">
+              Read about our independence <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </div>
+        </div>
+      </Section>
     </PageShell>
+  );
+}
+
+function StorySection({ id, icon, title, children }: { id: string; icon: React.ReactNode; title: string; children: React.ReactNode }) {
+  return (
+    <section id={id} className="scroll-mt-28">
+      <Reveal>
+        <div className="flex items-center gap-4">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent-foreground">{icon}</div>
+          <h2 className="text-2xl font-extrabold leading-tight text-primary sm:text-3xl">{title}</h2>
+        </div>
+        <div className="mt-5 space-y-4 text-base leading-snug text-muted-foreground sm:text-lg">
+          {children}
+        </div>
+      </Reveal>
+    </section>
+  );
+}
+
+function Belief({ text }: { text: string }) {
+  return (
+    <li className="flex items-start gap-3 rounded-2xl border border-border bg-card px-5 py-4 text-left text-base font-bold text-primary sm:text-lg">
+      <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent-foreground" aria-hidden />
+      {text}
+    </li>
   );
 }
