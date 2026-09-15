@@ -226,7 +226,7 @@ export function StepWizard() {
       {/* Active step content */}
       <div
         key={active}
-        className="animate-in fade-in slide-in-from-right-4 duration-300 sm:grid sm:min-h-[540px] sm:grid-cols-[440px_280px] sm:items-center sm:justify-center sm:gap-8"
+        className="animate-in fade-in slide-in-from-right-4 duration-300 sm:grid sm:min-h-[540px] sm:grid-cols-[400px_280px] sm:items-center sm:justify-center sm:gap-4"
       >
         <div>
           <span className="inline-block rounded-full bg-card/10 px-4 py-1 text-sm font-bold uppercase tracking-wider text-card">
