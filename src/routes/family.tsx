@@ -145,7 +145,27 @@ The more I read, the more I realised the food system wasn't designed to help any
               </p>
             </StorySection>
 
-            <StorySection id="goldilocks" icon={<Scale className="h-6 w-6" />} title="The Problem" image={{ src: problemImg, alt: "Illustration of a phone showing a product with a red 23 Bad score" }}>
+            <StorySection
+              id="goldilocks"
+              icon={<Scale className="h-6 w-6" />}
+              title="The Problem"
+              visual={
+                <StoryScorePhone
+                  image={oreoImage.url}
+                  alt="Oreo Original biscuits"
+                  product="Oreo Original"
+                  brand="Oreo"
+                  score={24}
+                  verdict="Bad"
+                  band="high"
+                  reasons={[
+                    "High in sugars at 35g per 100g.",
+                    "Weak nutritional profile for its category.",
+                    "Ingredient list shows signs of heavy processing.",
+                  ]}
+                />
+              }
+            >
               <p>
                 Existing apps fall into two traps. Some are too soft: they give everything a green tick and ignore the additives hiding in plain sight. Others are too hardline: they demonise every E-number and leave you afraid to eat a loaf of bread.
               </p>
