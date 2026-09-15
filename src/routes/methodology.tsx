@@ -125,7 +125,6 @@ function MethodologyPage() {
           { label: "Sláinte Score", to: "/slainte-score" },
           { label: "Sláinte Score Explained", to: "/slainte-score/explained" },
           { label: "How Sláinte Works", to: "/how-slainte-works" },
-          { label: "About Sláinte", to: "/about" },
         ]}
       />
 
