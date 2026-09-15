@@ -6,6 +6,7 @@ import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
 import { Heart, MapPin, Scale, Rocket, CheckCircle, ArrowRight } from "lucide-react";
 import { StoryScorePhone, StoryIngredientsPhone, StoryCosmeticPhone } from "@/components/nura/story-phone";
 import { IrelandShape } from "@/components/nura/ireland-shape";
+import { CurlyArrow } from "@/components/nura/curly-arrow";
 import fulfilImage from "@/assets/fulfil-brownie.jpg.asset.json";
 import oatsImage from "@/assets/flahavans-multiseed.jpg.asset.json";
 import cleanclearImage from "@/assets/clean-clear-scrub.jpg.asset.json";
@@ -88,6 +89,13 @@ function StoryPage() {
   return (
     <PageShell>
       <StoryHero />
+
+      <div className="mx-auto max-w-4xl px-6">
+        <div className="-mt-6 flex justify-center sm:justify-start sm:pl-56 lg:pl-72">
+          <CurlyArrow className="h-20 w-auto text-[#8CCF3F] sm:h-28" />
+        </div>
+      </div>
+
 
       <Section className="pt-0">
         <div className="grid gap-12 lg:grid-cols-[240px_1fr]">
