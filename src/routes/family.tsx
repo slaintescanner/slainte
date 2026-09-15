@@ -16,8 +16,8 @@ const crumbs = [
 const sections = [
   { id: "moment", label: "The moment it clicked" },
   { id: "ireland", label: "Why Ireland" },
-  { id: "goldilocks", label: "The Goldilocks problem" },
-  { id: "moonshot", label: "Our moonshot" },
+  { id: "goldilocks", label: "The Problem" },
+  { id: "moonshot", label: "Our Solution" },
   { id: "believe", label: "What we believe" },
 ];
 
@@ -92,7 +92,7 @@ function StoryPage() {
               </p>
             </StorySection>
 
-            <StorySection id="goldilocks" icon={<Scale className="h-6 w-6" />} title="The Goldilocks problem">
+            <StorySection id="goldilocks" icon={<Scale className="h-6 w-6" />} title="The Problem">
               <p>
                 Existing apps fall into two traps. Some are too soft: they give everything a green tick and ignore the additives hiding in plain sight. Others are too hardline: they demonise every E-number and leave you afraid to eat a loaf of bread.
               </p>
@@ -104,7 +104,7 @@ function StoryPage() {
               </p>
             </StorySection>
 
-            <StorySection id="moonshot" icon={<Rocket className="h-6 w-6" />} title="Our moonshot">
+            <StorySection id="moonshot" icon={<Rocket className="h-6 w-6" />} title="Our Solution">
               <p>
                 The long-term vision is simple: a world where every product has a transparent, independent health score that can't be bought, hidden, or gamed.
               </p>
