@@ -21,9 +21,11 @@ export function CosmeticsSection() {
               This everyday body wash scores 15 out of 100.
             </p>
             <p className="text-sm leading-snug text-muted-foreground sm:text-base">
-              Two of its preservatives are high risk, including a formaldehyde releaser and a
-              preservative the EU has restricted for causing skin allergy. Four synthetic colours do
-              nothing for your skin.
+              2 of its preservatives are high risk, including a formaldehyde releaser and a
+              preservative the EU has restricted for causing skin allergy.
+            </p>
+            <p className="text-sm leading-snug text-muted-foreground sm:text-base">
+              4 synthetic colours do nothing for your skin.
             </p>
             <p className="text-sm leading-snug text-muted-foreground sm:text-base">
               Every ingredient is listed with its own risk level, and you can tap any one of them to
