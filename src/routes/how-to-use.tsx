@@ -161,10 +161,54 @@ function ScoreBadge({ band, range, colour, text }: { band: string; range: string
   );
 }
 
-function Feature({ icon, title, body }: { icon: React.ReactNode; title: string; body: string }) {
+function PremiumCarousel() {
+  const [api, setApi] = React.useState<CarouselApi>();
+  const [selected, setSelected] = React.useState(0);
+
+  React.useEffect(() => {
+    if (!api) return;
+    setSelected(api.selectedScrollSnap());
+    const onSelect = () => setSelected(api.selectedScrollSnap());
+    api.on("select", onSelect);
+    return () => {
+      api.off("select", onSelect);
+    };
+  }, [api]);
+
   return (
-    <div className="flex flex-col items-center rounded-2xl border border-border bg-background px-5 py-6 text-center">
-      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/10 text-accent-foreground">{icon}</div>
+    <div className="mt-10">
+      <Carousel setApi={setApi} opts={{ align: "start", loop: true }} className="w-full">
+        <CarouselContent className="-ml-4">
+          {PREMIUM_FEATURES.map((feature) => (
+            <CarouselItem key={feature.title} className="basis-full pl-4 sm:basis-1/2 lg:basis-1/3">
+              <Feature image={feature.image} title={feature.title} body={feature.body} />
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious className="-left-3 sm:-left-5" />
+        <CarouselNext className="-right-3 sm:-right-5" />
+      </Carousel>
+      <div className="mt-6 flex items-center justify-center gap-2">
+        {PREMIUM_FEATURES.map((feature, index) => (
+          <button
+            key={feature.title}
+            type="button"
+            aria-label={`Show ${feature.title}`}
+            onClick={() => api?.scrollTo(index)}
+            className={`h-2 rounded-full transition-all ${
+              index === selected ? "w-6 bg-primary" : "w-2 bg-border hover:bg-muted-foreground/40"
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Feature({ image, title, body }: { image: string; title: string; body: string }) {
+  return (
+    <div className="flex h-full flex-col items-center rounded-2xl border border-border bg-background px-5 py-7 text-center">
+      <img src={image} alt="" aria-hidden loading="lazy" width={816} height={816} className="h-24 w-24 object-contain" />
       <h3 className="mt-4 text-lg font-extrabold text-primary">{title}</h3>
       <p className="mt-2 text-sm leading-snug text-muted-foreground">{body}</p>
     </div>
