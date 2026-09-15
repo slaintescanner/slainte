@@ -19,21 +19,18 @@ export function PageShell({ children }: { children: ReactNode }) {
 
 
 
-/** Page hero: breadcrumb, single H1, and the direct 80 to 120 word answer. */
+/** Page hero: single H1 and the direct 80 to 120 word answer. */
 export function PageHero({
-  crumbs,
   h1,
   lead,
   intro,
 }: {
-  crumbs: Crumb[];
   h1: string;
   lead?: string;
   intro: ReactNode;
 }) {
   return (
     <Section className="pt-14 sm:pt-20">
-      <Breadcrumbs crumbs={crumbs} />
       <Reveal className="mx-auto max-w-4xl text-center">
         <h1 className="text-4xl font-extrabold leading-[1.02] text-primary sm:text-5xl">{h1}</h1>
         {lead ? (
