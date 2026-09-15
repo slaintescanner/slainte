@@ -61,7 +61,17 @@ Point your camera at a barcode and you get a 0–100 score, a clear breakdown of
               {
                 label: "03",
                 title: "Read your score",
-                body: "Get your Sláinte Score.\n\n75–100 is excellent\n50–74 good\n25–49 poor\n0–24 bad",
+                body: (
+                  <>
+                    Get your Sláinte Score.
+                    <span className="mt-4 flex flex-col items-start gap-2 text-left">
+                      <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full bg-risk-free" />75–100 is excellent</span>
+                      <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full bg-risk-low" />50–74 good</span>
+                      <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full bg-risk-moderate" />25–49 poor</span>
+                      <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full bg-risk-high" />0–24 bad</span>
+                    </span>
+                  </>
+                ),
               },
               {
                 label: "04",
