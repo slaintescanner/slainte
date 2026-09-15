@@ -34,7 +34,13 @@ const STEPS: Step[] = [
     label: "02",
     short: "Point",
     title: "Point at the barcode",
-    body: "Hold the barcode inside the frame. Sláinte reads it automatically.",
+    body: (
+      <>
+        Hold the barcode inside the frame.
+        <br />
+        Sláinte reads it automatically.
+      </>
+    ),
   },
   {
     label: "03",
