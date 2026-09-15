@@ -23,10 +23,6 @@ const bandStyles: Record<Band, { ring: string; text: string; dot: string }> = {
 function FloatFrame({ children, className }: { children: React.ReactNode; className?: string | undefined }) {
   return (
     <div className={cn("relative mx-auto w-full max-w-[260px]", className)}>
-      <div
-        className="absolute inset-x-6 bottom-2 h-10 rounded-[50%] bg-primary/15 blur-xl"
-        aria-hidden
-      />
       <PhoneMockup className="max-w-[260px]">{children}</PhoneMockup>
     </div>
   );

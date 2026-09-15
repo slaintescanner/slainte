@@ -163,14 +163,6 @@ function StoryPage() {
               title="Why Ireland"
               visual={
                 <div className="relative flex justify-center py-6">
-                  <div
-                    className="absolute left-1/2 top-1/2 -z-10 size-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/25 blur-3xl"
-                    aria-hidden
-                  />
-                  <div
-                    className="absolute left-1/2 top-1/2 -z-10 size-56 -translate-x-[70%] -translate-y-[65%] rounded-full border-[6px] border-accent/40"
-                    aria-hidden
-                  />
                   <IrelandShape className="h-52 w-auto text-accent" />
                 </div>
               }
