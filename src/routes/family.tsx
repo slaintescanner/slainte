@@ -177,7 +177,27 @@ The more I read, the more I realised the food system wasn't designed to help any
               </p>
             </StorySection>
 
-            <StorySection id="moonshot" icon={<Rocket className="h-6 w-6" />} title="Our Solution" image={{ src: solutionImg, alt: "Illustration of a phone scanning a barcode with a green 84 Excellent score" }}>
+            <StorySection
+              id="moonshot"
+              icon={<Rocket className="h-6 w-6" />}
+              title="Our Solution"
+              visual={
+                <StoryScorePhone
+                  image={oatsImage.url}
+                  alt="Flahavan's Irish Multi-Seed Porridge Oats"
+                  product="Irish Multi-Seed Porridge Oats"
+                  brand="Flahavan's"
+                  score={75}
+                  verdict="Excellent"
+                  band="free"
+                  reasons={[
+                    "Low in sugars at 1.2g per 100g.",
+                    "Good source of fibre at 9g per 100g.",
+                    "No additives of concern found in the listed ingredients.",
+                  ]}
+                />
+              }
+            >
               <p>
                 The long-term vision is simple: a world where every product has a transparent, independent health score that can't be bought, hidden, or gamed.
               </p>
