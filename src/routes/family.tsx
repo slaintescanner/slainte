@@ -4,11 +4,11 @@ import { Section, Reveal } from "@/components/nura/section";
 import { Button } from "@/components/ui/button";
 import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
 import { Heart, MapPin, Scale, Rocket, CheckCircle, ArrowRight } from "lucide-react";
-import momentImg from "@/assets/story/moment.jpg";
-import irelandImg from "@/assets/story/ireland.jpg";
-import problemImg from "@/assets/story/problem.jpg";
-import solutionImg from "@/assets/story/solution.jpg";
-import believeImg from "@/assets/story/believe.jpg";
+import { StoryScorePhone, StoryIngredientsPhone } from "@/components/nura/story-phone";
+import { IrelandShape } from "@/components/nura/ireland-shape";
+import fulfilImage from "@/assets/fulfil-brownie.jpg.asset.json";
+import oreoImage from "@/assets/oreo-original.jpg.asset.json";
+import oatsImage from "@/assets/flahavans-multiseed.jpg.asset.json";
 
 const title = "Our Story — why Sláinte exists";
 const description =
@@ -174,7 +174,7 @@ The more I read, the more I realised the food system wasn't designed to help any
   );
 }
 
-function StorySection({ id, icon, title, image, children }: { id: string; icon: React.ReactNode; title: string; image?: { src: string; alt: string }; children: React.ReactNode }) {
+function StorySection({ id, icon, title, visual, children }: { id: string; icon: React.ReactNode; title: string; visual?: React.ReactNode; children: React.ReactNode }) {
   return (
     <section id={id} className="scroll-mt-28">
       <Reveal>
@@ -182,16 +182,7 @@ function StorySection({ id, icon, title, image, children }: { id: string; icon: 
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent-foreground">{icon}</div>
           <h2 className="text-2xl font-extrabold leading-tight text-primary sm:text-3xl">{title}</h2>
         </div>
-        {image ? (
-          <img
-            src={image.src}
-            alt={image.alt}
-            loading="lazy"
-            width={1200}
-            height={640}
-            className="mt-6 w-full rounded-3xl border border-border object-cover sm:max-h-80"
-          />
-        ) : null}
+        {visual ? <div className="mt-8 mb-2">{visual}</div> : null}
         <div className="mt-5 space-y-4 text-base leading-snug text-muted-foreground sm:text-lg">
           {children}
         </div>
