@@ -64,7 +64,22 @@ const STEPS: Step[] = [
     label: "04",
     short: "Inside",
     title: "Check what’s inside",
-    body: "Swipe through the positives, what to watch out for, the additives, and the nutrition / ingredients. No formulation degree required to understand what you're putting on your skin. No food science degree required to understand what you're putting in your body.",
+    body: (
+      <>
+        Swipe through to see:
+        <br />
+        The positives
+        <br />
+        What to watch out for.
+        <br />
+        The additives,
+        <br />
+        Nutrition / ingredients.
+        <br />
+        <br />
+        No formulation degree required to understand what you're putting on your skin, and no food science degree required to understand what you're eating.
+      </>
+    ),
   },
 ];
 
