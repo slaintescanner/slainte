@@ -82,10 +82,10 @@ function HowToUsePage() {
               <h2 className="mt-3 text-3xl font-extrabold text-primary sm:text-4xl">A score you can trust at a glance</h2>
             </Reveal>
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
-              <ScoreBadge band="Excellent" range="75 – 100" colour="bg-emerald-500" text="Great nutritional profile, minimal additives, whole-food ingredients." />
-              <ScoreBadge band="Good" range="50 – 74" colour="bg-lime-500" text="Solid choice, but a few ingredients or nutrients worth watching." />
-              <ScoreBadge band="Poor" range="25 – 49" colour="bg-amber-500" text="Heavy processing, salt, sugar or additives. Eat sparingly." />
-              <ScoreBadge band="Bad" range="0 – 24" colour="bg-rose-500" text="Ultra-processed, high in unwanted ingredients, or poor nutritional value." />
+              <ScoreBadge band="Excellent" range="75 – 100" colour="bg-risk-free" text="Great nutritional profile, minimal additives, whole-food ingredients." />
+              <ScoreBadge band="Good" range="50 – 74" colour="bg-risk-low" text="Solid choice, but a few ingredients or nutrients worth watching." />
+              <ScoreBadge band="Poor" range="25 – 49" colour="bg-risk-moderate" text="Heavy processing, salt, sugar or additives. Eat sparingly." />
+              <ScoreBadge band="Bad" range="0 – 24" colour="bg-risk-high" text="Ultra-processed, high in unwanted ingredients, or poor nutritional value." />
             </div>
           </div>
         </div>
