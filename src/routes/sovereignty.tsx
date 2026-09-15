@@ -91,8 +91,8 @@ function SovereigntyPage() {
 
       <Section>
         <div className="relative overflow-hidden rounded-[2.5rem] border border-border bg-card px-6 py-14 sm:px-10 sm:py-20">
-          <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-rose-500/10 blur-3xl" />
-          <div className="absolute -bottom-16 -left-16 h-56 w-56 rounded-full bg-emerald-500/10 blur-3xl" />
+          <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-risk-high/10 blur-3xl" />
+          <div className="absolute -bottom-16 -left-16 h-56 w-56 rounded-full bg-risk-free/10 blur-3xl" />
           <div className="relative mx-auto max-w-4xl text-center">
             <Reveal>
               <Scale className="mx-auto h-10 w-10 text-accent-foreground" aria-hidden />
