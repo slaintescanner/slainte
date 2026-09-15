@@ -155,10 +155,14 @@ The more I read, the more I realised the food system wasn't designed to help any
               }
             >
               <p>
-                Irish shoppers have a particular problem. Our supermarkets are dominated by a handful of retailers and global brands, many of which ship the same products sold elsewhere with different labels, languages, and ingredient quirks.
+                Irish shoppers have a particular problem.
+
+                Our supermarkets are dominated by a handful of retailers and global brands, many of which ship the same products sold elsewhere with different labels, languages, and ingredient quirks.
               </p>
               <p>
-                We wanted Sláinte to feel local first. That means prioritising Irish and UK product data, recognising own-brand lines from SuperValu, Tesco, Dunnes and Lidl, and treating "made in Ireland" as more than a marketing line.
+                We wanted Sláinte to feel local first.
+
+                That means prioritising Irish and UK product data, recognising own-brand lines from SuperValu, Tesco, Dunnes and Lidl, and treating "made in Ireland" as more than a marketing line.
               </p>
               <p>{"\n"}</p>
             </StorySection>
