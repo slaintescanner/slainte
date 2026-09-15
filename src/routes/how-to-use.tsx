@@ -18,7 +18,7 @@ import offlineApple from "@/assets/premium/offline-apple.png";
 import aiBroccoli from "@/assets/premium/ai-broccoli.png";
 import insightsCarrot from "@/assets/premium/insights-carrot.png";
 import lifetimeJar from "@/assets/premium/lifetime-jar.png";
-import plusApple from "@/assets/premium/plus-apple.png";
+import plusApple from "@/assets/steps/plus-apple-green.png";
 
 const PREMIUM_FEATURES = [
   {
