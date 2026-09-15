@@ -4,11 +4,12 @@ import { Section, Reveal } from "@/components/nura/section";
 import { Button } from "@/components/ui/button";
 import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
 import { Heart, MapPin, Scale, Rocket, CheckCircle, ArrowRight } from "lucide-react";
-import { StoryScorePhone, StoryIngredientsPhone } from "@/components/nura/story-phone";
+import { StoryScorePhone, StoryIngredientsPhone, StoryCosmeticPhone } from "@/components/nura/story-phone";
 import { IrelandShape } from "@/components/nura/ireland-shape";
 import fulfilImage from "@/assets/fulfil-brownie.jpg.asset.json";
-import oreoImage from "@/assets/oreo-original.jpg.asset.json";
 import oatsImage from "@/assets/flahavans-multiseed.jpg.asset.json";
+import cleanclearImage from "@/assets/clean-clear-scrub.jpg.asset.json";
+import lorealImage from "@/assets/loreal-elvive-oil.jpg.asset.json";
 import dylanGrandadImage from "@/assets/dylan-grandad.jpg.asset.json";
 
 const title = "Our Story — why Sláinte exists";
@@ -161,20 +162,38 @@ The more I read, the more I realised the food system wasn't designed to help any
               icon={<Scale className="h-6 w-6" />}
               title="The Problem"
               visual={
-                <StoryScorePhone
-                  image={oreoImage.url}
-                  alt="Oreo Original biscuits"
-                  product="Oreo Original"
-                  brand="Oreo"
-                  score={24}
-                  verdict="Bad"
-                  band="high"
-                  reasons={[
-                    "High in sugars at 35g per 100g.",
-                    "Weak nutritional profile for its category.",
-                    "Ingredient list shows signs of heavy processing.",
-                  ]}
-                />
+                <div className="grid gap-10 sm:grid-cols-2 sm:gap-6">
+                  <StoryCosmeticPhone
+                    image={cleanclearImage.url}
+                    alt="Clean & Clear Blackhead Clearing Daily Scrub"
+                    product="Blackhead Clearing Daily Scrub"
+                    brand="Clean & Clear"
+                    score={49}
+                    verdict="Poor"
+                    band="moderate"
+                    rows={[
+                      { name: "BHT", role: "Synthetic antioxidant", band: "high" },
+                      { name: "Parfum", role: "Undeclared fragrance mix", band: "moderate" },
+                      { name: "Disodium EDTA", role: "Stabiliser", band: "low" },
+                      { name: "Glycerin", role: "Texture adjustment", band: "free" },
+                    ]}
+                  />
+                  <StoryCosmeticPhone
+                    image={lorealImage.url}
+                    alt="L'Oréal Paris Elvive Extraordinary Oil"
+                    product="Elvive Extraordinary Oil"
+                    brand="L'Oréal Paris"
+                    score={49}
+                    verdict="Poor"
+                    band="moderate"
+                    rows={[
+                      { name: "BHT", role: "Synthetic antioxidant", band: "high" },
+                      { name: "Parfum", role: "Undeclared fragrance mix", band: "moderate" },
+                      { name: "Cyclopentasiloxane", role: "Smoothing agent", band: "low" },
+                      { name: "Tocopherol", role: "Vitamin E", band: "free" },
+                    ]}
+                  />
+                </div>
               }
             >
               <p>
