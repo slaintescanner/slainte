@@ -192,8 +192,8 @@ export function StepWizard() {
   return (
     <div className="rounded-[1.5rem] bg-primary p-4 shadow-2xl sm:rounded-[2rem] sm:p-8">
       {/* Progress indicators */}
-      <div className="relative mb-9 flex items-center justify-between px-1 sm:mb-10 sm:px-2">
-        <div className="absolute left-0 top-1/2 h-0.5 w-full -translate-y-1/2 bg-card/20" aria-hidden />
+      <div className="relative mb-9 flex items-center justify-between px-3 sm:mb-10 sm:px-8">
+        <div className="absolute left-8 right-8 top-1/2 hidden h-0.5 -translate-y-1/2 bg-card/20 sm:block" aria-hidden />
         {STEPS.map((s, i) => (
           <button
             key={s.label}
@@ -226,7 +226,7 @@ export function StepWizard() {
       {/* Active step content */}
       <div
         key={active}
-        className="animate-in fade-in slide-in-from-right-4 duration-300 sm:grid sm:min-h-[420px] sm:grid-cols-[minmax(0,440px)_240px] sm:items-center sm:justify-center sm:gap-4"
+        className="animate-in fade-in slide-in-from-right-4 duration-300 sm:grid sm:min-h-[420px] sm:grid-cols-[minmax(0,400px)_auto] sm:items-center sm:justify-center sm:gap-6"
       >
         <div className="min-w-0">
           <span className="inline-block rounded-full bg-card/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-card sm:px-4 sm:text-sm">
@@ -239,7 +239,7 @@ export function StepWizard() {
             {step.body}
           </div>
         </div>
-        <div className="mt-6 flex justify-center sm:mt-0 sm:w-[240px]">{step.image}</div>
+        <div className="mt-6 flex justify-center sm:mt-0 sm:w-[230px]">{step.image}</div>
       </div>
 
       {/* Navigation */}
