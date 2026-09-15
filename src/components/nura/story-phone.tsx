@@ -185,7 +185,7 @@ export function StoryCosmeticPhone({
   score: number;
   verdict: string;
   band: Band;
-  rows: Array<{ name: string; role: string; band: Band }>;
+  rows: Array<{ name: string; role: string; band: Band; detail?: string }>;
 }) {
   const { ref, value } = useCountUp(score, 900);
   const style = bandStyles[band];
