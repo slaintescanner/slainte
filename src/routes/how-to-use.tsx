@@ -18,6 +18,7 @@ import offlineApple from "@/assets/premium/offline-apple.png";
 import aiBroccoli from "@/assets/premium/ai-broccoli.png";
 import insightsCarrot from "@/assets/premium/insights-carrot.png";
 import lifetimeJar from "@/assets/premium/lifetime-jar.png";
+import plusApple from "@/assets/premium/plus-apple.png";
 
 const PREMIUM_FEATURES = [
   {
@@ -123,7 +124,7 @@ function HowToUsePage() {
       <Section tone="card">
         <div className="relative mx-auto max-w-4xl text-center">
           <Reveal>
-            <Sparkles className="mx-auto h-10 w-10 text-accent-foreground" aria-hidden />
+            <img src={plusApple} alt="" aria-hidden loading="lazy" width={816} height={816} className="mx-auto h-24 w-24 object-contain" />
             <h2 className="mt-5 text-3xl font-extrabold text-primary sm:text-4xl">Go further with Sláinte+</h2>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-snug text-muted-foreground sm:text-lg">
               A free account keeps your full scan history, shows trends over time, and unlocks personalised better-choice suggestions.
