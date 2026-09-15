@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      contact_messages: {
+        Row: {
+          brand: string | null
+          created_at: string
+          email: string
+          id: string
+          message: string
+          product_name: string | null
+          topic: string
+          user_id: string | null
+        }
+        Insert: {
+          brand?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          message: string
+          product_name?: string | null
+          topic: string
+          user_id?: string | null
+        }
+        Update: {
+          brand?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          message?: string
+          product_name?: string | null
+          topic?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       dietary_tags: {
         Row: {
           created_at: string
