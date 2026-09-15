@@ -34,8 +34,8 @@ export function Steps() {
         {steps.map((step, index) => (
           <Reveal key={step.number} delay={index * 90} className="h-full">
             <div className="flex h-full flex-col items-center rounded-3xl bg-surface p-7 text-center">
-              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent/12 text-accent-foreground">
-                <step.icon className="h-7 w-7" strokeWidth={2.2} />
+              <span className="flex h-20 w-20 items-center justify-center">
+                <img src={step.image} alt="" aria-hidden loading="lazy" width={816} height={816} className="h-20 w-20 object-contain" />
               </span>
               <span className="mt-4 text-sm font-extrabold tracking-[0.2em] text-accent-foreground/70">
                 {step.number}
