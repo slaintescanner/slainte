@@ -90,7 +90,7 @@ export function CardGrid({
   cards,
   columns = 2,
 }: {
-  cards: { title: string; body: string; label?: string }[];
+  cards: { title: string; body: React.ReactNode; label?: string }[];
   columns?: 2 | 3 | 4;
 }) {
   const cols = {
