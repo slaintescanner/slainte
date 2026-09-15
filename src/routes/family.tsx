@@ -58,6 +58,16 @@ The more I read, the more I realised the food system wasn't designed to help any
       />
 
       <Section className="pt-0">
+        <div className="mx-auto -mt-2 max-w-2xl pb-4">
+          <Reveal>
+            <img
+              src={dylanGrandadImage.url}
+              alt="A young Dylan with his grandad"
+              loading="lazy"
+              className="mx-auto w-full max-w-sm rounded-2xl border border-border shadow-lg"
+            />
+          </Reveal>
+        </div>
         <div className="grid gap-12 lg:grid-cols-[240px_1fr]">
           <aside className="hidden lg:block">
             <nav className="sticky top-28 rounded-2xl border border-border bg-card p-6">
