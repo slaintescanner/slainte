@@ -4,11 +4,11 @@ import { Section, Reveal } from "@/components/nura/section";
 import { Button } from "@/components/ui/button";
 import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
 import { Heart, MapPin, Scale, Rocket, CheckCircle, ArrowRight } from "lucide-react";
-import momentImg from "@/assets/story/moment.jpg";
-import irelandImg from "@/assets/story/ireland.jpg";
-import problemImg from "@/assets/story/problem.jpg";
-import solutionImg from "@/assets/story/solution.jpg";
-import believeImg from "@/assets/story/believe.jpg";
+import { StoryScorePhone, StoryIngredientsPhone } from "@/components/nura/story-phone";
+import { IrelandShape } from "@/components/nura/ireland-shape";
+import fulfilImage from "@/assets/fulfil-brownie.jpg.asset.json";
+import oreoImage from "@/assets/oreo-original.jpg.asset.json";
+import oatsImage from "@/assets/flahavans-multiseed.jpg.asset.json";
 
 const title = "Our Story — why Sláinte exists";
 const description =
@@ -77,7 +77,28 @@ The more I read, the more I realised the food system wasn't designed to help any
           </aside>
 
           <div className="space-y-20">
-            <StorySection id="moment" icon={<Heart className="h-6 w-6" />} title="The moment it clicked" image={{ src: momentImg, alt: "Illustration of a protein bar turned around to reveal a long ingredient list" }}>
+            <StorySection
+              id="moment"
+              icon={<Heart className="h-6 w-6" />}
+              title="The moment it clicked"
+              visual={
+                <StoryIngredientsPhone
+                  image={fulfilImage.url}
+                  alt="Fulfil Chocolate Brownie Flavour Vitamin & Protein Bar"
+                  product="Chocolate Brownie Vitamin & Protein Bar"
+                  brand="Fulfil"
+                  rows={[
+                    { name: "Maltitol", role: "Sweetener · E965", band: "low" },
+                    { name: "Sucralose", role: "Sweetener · E955", band: "low" },
+                    { name: "Soy lecithin", role: "Emulsifier · E322", band: "low" },
+                    { name: "Riboflavin", role: "Colour · E101", band: "low" },
+                    { name: "Glycerol", role: "Humectant · E422", band: "free" },
+                    { name: "Flavourings", role: "Flavouring", band: "free" },
+                    { name: "Hydrolyzed collagen", role: "Protein source", band: "free" },
+                  ]}
+                />
+              }
+            >
               <p>It started with my grandad.</p>
               <p>
                 He developed a severe intolerance to gluten, followed by serious gut problems that left him unable to eat properly. At his worst, he had dropped from around 15 stone to 9. He ended up in hospital. He was desperately unwell. And for a while, we genuinely thought we could lose him.
@@ -103,7 +124,16 @@ The more I read, the more I realised the food system wasn't designed to help any
               <p>So we built Sláinte.</p>
             </StorySection>
 
-            <StorySection id="ireland" icon={<MapPin className="h-6 w-6" />} title="Why Ireland" image={{ src: irelandImg, alt: "Illustration of a green map of Ireland surrounded by local shops and produce" }}>
+            <StorySection
+              id="ireland"
+              icon={<MapPin className="h-6 w-6" />}
+              title="Why Ireland"
+              visual={
+                <div className="flex justify-center">
+                  <IrelandShape className="slainte-mascot-float h-52 w-auto text-accent" />
+                </div>
+              }
+            >
               <p>
                 Irish shoppers have a particular problem. Our supermarkets are dominated by a handful of retailers and global brands, many of which ship the same products sold elsewhere with different labels, languages, and ingredient quirks.
               </p>
@@ -115,7 +145,27 @@ The more I read, the more I realised the food system wasn't designed to help any
               </p>
             </StorySection>
 
-            <StorySection id="goldilocks" icon={<Scale className="h-6 w-6" />} title="The Problem" image={{ src: problemImg, alt: "Illustration of a phone showing a product with a red 23 Bad score" }}>
+            <StorySection
+              id="goldilocks"
+              icon={<Scale className="h-6 w-6" />}
+              title="The Problem"
+              visual={
+                <StoryScorePhone
+                  image={oreoImage.url}
+                  alt="Oreo Original biscuits"
+                  product="Oreo Original"
+                  brand="Oreo"
+                  score={24}
+                  verdict="Bad"
+                  band="high"
+                  reasons={[
+                    "High in sugars at 35g per 100g.",
+                    "Weak nutritional profile for its category.",
+                    "Ingredient list shows signs of heavy processing.",
+                  ]}
+                />
+              }
+            >
               <p>
                 Existing apps fall into two traps. Some are too soft: they give everything a green tick and ignore the additives hiding in plain sight. Others are too hardline: they demonise every E-number and leave you afraid to eat a loaf of bread.
               </p>
@@ -127,7 +177,27 @@ The more I read, the more I realised the food system wasn't designed to help any
               </p>
             </StorySection>
 
-            <StorySection id="moonshot" icon={<Rocket className="h-6 w-6" />} title="Our Solution" image={{ src: solutionImg, alt: "Illustration of a phone scanning a barcode with a green 84 Excellent score" }}>
+            <StorySection
+              id="moonshot"
+              icon={<Rocket className="h-6 w-6" />}
+              title="Our Solution"
+              visual={
+                <StoryScorePhone
+                  image={oatsImage.url}
+                  alt="Flahavan's Irish Multi-Seed Porridge Oats"
+                  product="Irish Multi-Seed Porridge Oats"
+                  brand="Flahavan's"
+                  score={75}
+                  verdict="Excellent"
+                  band="free"
+                  reasons={[
+                    "Low in sugars at 1.2g per 100g.",
+                    "Good source of fibre at 9g per 100g.",
+                    "No additives of concern found in the listed ingredients.",
+                  ]}
+                />
+              }
+            >
               <p>
                 The long-term vision is simple: a world where every product has a transparent, independent health score that can't be bought, hidden, or gamed.
               </p>
@@ -139,7 +209,7 @@ The more I read, the more I realised the food system wasn't designed to help any
               </p>
             </StorySection>
 
-            <StorySection id="believe" icon={<CheckCircle className="h-6 w-6" />} title="What we believe" image={{ src: believeImg, alt: "Illustration of a checklist with five green checkmarks beside an apple" }}>
+            <StorySection id="believe" icon={<CheckCircle className="h-6 w-6" />} title="What we believe">
               <ul className="space-y-4">
                 <Belief text="People deserve to know what's in the stuff they use every day." />
                 <Belief text="Independence matters. No brand should pay for a better score." />
@@ -174,7 +244,7 @@ The more I read, the more I realised the food system wasn't designed to help any
   );
 }
 
-function StorySection({ id, icon, title, image, children }: { id: string; icon: React.ReactNode; title: string; image?: { src: string; alt: string }; children: React.ReactNode }) {
+function StorySection({ id, icon, title, visual, children }: { id: string; icon: React.ReactNode; title: string; visual?: React.ReactNode; children: React.ReactNode }) {
   return (
     <section id={id} className="scroll-mt-28">
       <Reveal>
@@ -182,16 +252,7 @@ function StorySection({ id, icon, title, image, children }: { id: string; icon: 
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent-foreground">{icon}</div>
           <h2 className="text-2xl font-extrabold leading-tight text-primary sm:text-3xl">{title}</h2>
         </div>
-        {image ? (
-          <img
-            src={image.src}
-            alt={image.alt}
-            loading="lazy"
-            width={1200}
-            height={640}
-            className="mt-6 w-full rounded-3xl border border-border object-cover sm:max-h-80"
-          />
-        ) : null}
+        {visual ? <div className="mt-8 mb-2">{visual}</div> : null}
         <div className="mt-5 space-y-4 text-base leading-snug text-muted-foreground sm:text-lg">
           {children}
         </div>
