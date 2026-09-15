@@ -20,38 +20,9 @@ const bandStyles: Record<Band, { ring: string; text: string; dot: string }> = {
   free: { ring: "border-risk-free", text: "text-risk-free", dot: "bg-risk-free" },
 };
 
-const bandTints: Record<Band, { blob: string; ring: string }> = {
-  high: { blob: "bg-risk-high/15", ring: "border-risk-high/25" },
-  moderate: { blob: "bg-risk-moderate/15", ring: "border-risk-moderate/25" },
-  low: { blob: "bg-risk-low/15", ring: "border-risk-low/25" },
-  free: { blob: "bg-risk-free/15", ring: "border-risk-free/25" },
-};
-
-function FloatFrame({
-  children,
-  className,
-  band,
-}: {
-  children: React.ReactNode;
-  className?: string | undefined;
-  band?: Band | undefined;
-}) {
-  const tint = band ? bandTints[band] : { blob: "bg-accent/30", ring: "border-accent/50" };
+function FloatFrame({ children, className }: { children: React.ReactNode; className?: string | undefined }) {
   return (
     <div className={cn("relative mx-auto w-full max-w-[260px]", className)}>
-      {/* layered depth shapes behind the phone */}
-      <div
-        className={cn("absolute -inset-12 -z-10 rounded-full blur-3xl", tint.blob)}
-        aria-hidden
-      />
-      <div
-        className={cn("absolute -right-14 -top-14 -z-10 size-44 rounded-full border-[6px]", tint.ring)}
-        aria-hidden
-      />
-      <div
-        className={cn("absolute -bottom-16 -left-16 -z-10 size-52 rounded-full", tint.blob)}
-        aria-hidden
-      />
       <div
         className="absolute inset-x-6 bottom-2 h-10 rounded-[50%] bg-primary/15 blur-xl"
         aria-hidden
@@ -84,7 +55,7 @@ export function StoryScorePhone({
   const style = bandStyles[band];
 
   return (
-    <FloatFrame band={band}>
+    <FloatFrame>
       <div className="flex h-full flex-col items-center bg-background px-3 pb-3 pt-4 text-center">
         <div className="flex h-[104px] w-[86px] items-center justify-center overflow-hidden rounded-[1.6rem] border border-border bg-card">
           <img src={image} alt={alt} loading="lazy" className="h-full w-full object-contain p-1" />
@@ -191,7 +162,7 @@ export function StoryCosmeticPhone({
   const style = bandStyles[band];
 
   return (
-    <FloatFrame band={band}>
+    <FloatFrame>
       <div className="h-full overflow-hidden bg-background px-3 pb-3 pt-4 text-left">
         <div className="flex items-center gap-3">
           <div className="flex h-[70px] w-[56px] shrink-0 items-center justify-center overflow-hidden rounded-[1.1rem] border border-border bg-card">
