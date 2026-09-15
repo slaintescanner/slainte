@@ -269,7 +269,7 @@ export async function findProductByBarcode(barcode: string): Promise<BarcodeFind
       ...(brand ? { brand } : {}),
       ingredientsText,
       ...(imageMatch?.[1] ? { imageUrl: imageMatch[1] } : {}),
-      sourceUrl: candidate.url,
+      sourceUrl: cleanUrl(candidate.url),
       ...(candidate.title ? { sourceTitle: candidate.title } : {}),
     };
   }
