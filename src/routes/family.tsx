@@ -77,7 +77,28 @@ The more I read, the more I realised the food system wasn't designed to help any
           </aside>
 
           <div className="space-y-20">
-            <StorySection id="moment" icon={<Heart className="h-6 w-6" />} title="The moment it clicked" image={{ src: momentImg, alt: "Illustration of a protein bar turned around to reveal a long ingredient list" }}>
+            <StorySection
+              id="moment"
+              icon={<Heart className="h-6 w-6" />}
+              title="The moment it clicked"
+              visual={
+                <StoryIngredientsPhone
+                  image={fulfilImage.url}
+                  alt="Fulfil Chocolate Brownie Flavour Vitamin & Protein Bar"
+                  product="Chocolate Brownie Vitamin & Protein Bar"
+                  brand="Fulfil"
+                  rows={[
+                    { name: "Maltitol", role: "Sweetener · E965", band: "low" },
+                    { name: "Sucralose", role: "Sweetener · E955", band: "low" },
+                    { name: "Soy lecithin", role: "Emulsifier · E322", band: "low" },
+                    { name: "Riboflavin", role: "Colour · E101", band: "low" },
+                    { name: "Glycerol", role: "Humectant · E422", band: "free" },
+                    { name: "Flavourings", role: "Flavouring", band: "free" },
+                    { name: "Hydrolyzed collagen", role: "Protein source", band: "free" },
+                  ]}
+                />
+              }
+            >
               <p>It started with my grandad.</p>
               <p>
                 He developed a severe intolerance to gluten, followed by serious gut problems that left him unable to eat properly. At his worst, he had dropped from around 15 stone to 9. He ended up in hospital. He was desperately unwell. And for a while, we genuinely thought we could lose him.
