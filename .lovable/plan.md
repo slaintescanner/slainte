@@ -13,7 +13,7 @@ The header links **How to use**, **Story**, **Sovereignty**, **Media** — every
 - **How to use** (`/how-to-use`) — short step-by-step: open the scanner, point at a barcode, read the score, check "What's inside", see a better option. Written for a first-time visitor.
 - **Story** (`/family`) — why Sláinte exists: Irish-made, frustration with labels nobody can read, "you deserve to know what's in the stuff you use."
 - **Sovereignty** (`/sovereignty`) — independence page: no brand money, no paid scores, how scoring decisions are made and published (links to `/methodology`).
-- **Media** (`/together`) — press/brand assets: logo, short company description, contact email.
+- **Media** (`/together`) — blog index: latest posts on ingredients, decoding labels, Irish products, and what's coming next. First posts drafted by me; you review before they ship.
 
 All copy drafted by me in the existing voice; you review before it ships. Nothing on these pages will invent facts (no fake press logos, no fake founder names — I'll ask you for the contact email and any real names first).
 
