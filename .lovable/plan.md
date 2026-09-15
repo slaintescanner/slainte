@@ -1,22 +1,17 @@
-# Hand-drawn arrow + note beside the Dylan & grandad photo
-
-Add a playful, scrapbook-style annotation around the childhood photo on the Story page: a hand-drawn dashed swirl arrow pointing at the boy (Dylan, on the left of the photo), labelled "that's me, with my uncle".
+# Story page — expand BHT and Parfum on the Elvive phone
 
 ## What changes
 
-- `src/routes/family.tsx` — the photo block (`Section` under the page hero, lines ~61-71) becomes a relative container:
-  - The photo stays exactly as it is (rounded, bordered, shadow, centred).
-  - Beside/above the photo, a note reads: **that's me, with my uncle** — set in a casual, slightly rotated handwritten style (italic, small, accent-toned text in a token colour), like a margin note in a photo album.
-  - Between note and photo, a hand-drawn curved arrow rendered as an inline SVG: a squiggly/dashed (broken-line) path with a small arrowhead, pointing at the left side of the photo where Dylan stands. Uses `currentColor` / accent token, no hardcoded colours, with a gentle draw-in feel (simple CSS, static and subtle — no float).
-- On mobile the note + arrow stack neatly (note above, short arrow down to the photo) so nothing overflows the small viewport.
+On the Story page ("The Problem" section), the L'Oréal Elvive Extraordinary Oil phone keeps its four ingredient rows, but the **BHT** and **Parfum** rows are expanded by default, showing underneath each one the same explanation the app displays when a row expands on a product page — verbatim from the app's own ingredient data, nothing invented:
 
-## Guardrails
+- **BHT** — "A synthetic antioxidant flagged as a suspected endocrine disruptor and reviewed by the EU for its safety in cosmetics. There are gentler alternatives, so its presence pulls the score down."
+- **Parfum** — "\"Fragrance\" can hide dozens of undeclared components, including known allergens. There is no way to tell from the label what is actually in it."
 
-- No changes to the photo itself, its asset, or any other section.
-- No float/motion beyond a subtle static style, consistent with the earlier "stop the motion" decision.
-- Everything in presentation code only; no data, scoring, or route changes.
+The Clean & Clear phone beside it stays exactly as it is (rows collapsed).
 
-## Verification
+## How
 
-- Playwright screenshot of the photo section on desktop and mobile widths to confirm the arrow points at the left figure and nothing overlaps.
-- Build clean before handing back.
+- `src/components/nura/story-phone.tsx` — `StoryCosmeticPhone` rows gain an optional `detail` string. When present, the row renders the detail text under the role line, small, muted, aligned with the name. Row height is otherwise unchanged; the phone layout still fits.
+- `src/routes/family.tsx` — add the two `detail` strings (copied verbatim from `src/services/score/cosmeticIngredients.ts`, the app's real ingredient data) to the Elvive phone's BHT and Parfum rows only.
+
+No scoring, database, or other page changes. Build check afterwards.
