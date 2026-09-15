@@ -160,9 +160,7 @@ The more I read, the more I realised the food system wasn't designed to help any
               <p>
                 We wanted Sláinte to feel local first. That means prioritising Irish and UK product data, recognising own-brand lines from SuperValu, Tesco, Dunnes and Lidl, and treating "made in Ireland" as more than a marketing line.
               </p>
-              <p>
-                The goal isn't nationalism — it's accuracy. A scanner that works in Dublin should understand what's actually on the shelves in Dublin.
-              </p>
+              <p>{"\n"}</p>
             </StorySection>
 
             <StorySection
