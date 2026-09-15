@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { queryOptions, useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { useState } from "react";
-import { ArrowLeft } from "lucide-react";
+import { queryOptions, useMutation, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
+import { ArrowLeft, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { getProductByBarcode, submitProduct } from "@/services/products/products.functions";
+import { lookupByBarcode } from "@/services/products/identify.functions";
 import type { Product } from "@/services/products/types";
 import { shortProductName } from "@/services/products/displayName";
 import { calculateFoodScore } from "@/services/score/foodScore";
