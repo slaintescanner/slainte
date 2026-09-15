@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
+import { cn } from "@/lib/utils";
 import { Header } from "./header";
 import { Footer } from "./footer";
 import { Reveal, Section } from "./section";
@@ -24,13 +25,15 @@ export function PageHero({
   h1,
   lead,
   intro,
+  className,
 }: {
   h1: string;
   lead?: string;
   intro: ReactNode;
+  className?: string;
 }) {
   return (
-    <Section className="pt-14 sm:pt-20">
+    <Section className={cn("pt-14 sm:pt-20", className)}>
       <Reveal className="mx-auto max-w-4xl text-center">
         <h1 className="text-4xl font-extrabold leading-[1.02] text-primary sm:text-5xl">{h1}</h1>
         {lead ? (
