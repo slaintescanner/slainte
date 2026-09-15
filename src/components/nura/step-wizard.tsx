@@ -64,29 +64,26 @@ function CameraScreen({ withBarcode }: { withBarcode?: boolean }) {
 
 function WhatsInsideScreen() {
   return (
-    <div className="flex h-full flex-col gap-3 bg-background p-4">
-      <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+    <div className="flex h-full flex-col gap-2 bg-background p-3">
+      <div className="flex items-center justify-between text-[9px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
         <span>What's inside</span>
         <span>Scanned</span>
       </div>
-      <p className="text-sm font-bold text-primary">Everyday Porridge Oats</p>
-      <ul className="space-y-2">
+      <p className="text-xs font-bold text-primary">Everyday Porridge Oats</p>
+      <ul className="space-y-1.5">
         {INSIDE_ROWS.map((row) => (
           <li
             key={row.name}
-            className="flex items-start gap-2.5 rounded-xl bg-card px-3 py-2.5 shadow-soft"
+            className="flex items-start gap-2 rounded-lg bg-card px-2.5 py-2 shadow-soft"
           >
-            <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${row.colour}`} />
+            <span className={`mt-1 h-2 w-2 shrink-0 rounded-full ${row.colour}`} />
             <span>
-              <span className="block text-sm font-semibold text-primary">{row.name}</span>
-              <span className="block text-xs text-muted-foreground">{row.note}</span>
+              <span className="block text-xs font-semibold leading-tight text-primary">{row.name}</span>
+              <span className="block text-[10px] leading-tight text-muted-foreground">{row.note}</span>
             </span>
           </li>
         ))}
       </ul>
-      <p className="mt-auto text-center text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
-        Colours match the score
-      </p>
     </div>
   );
 }
@@ -198,7 +195,7 @@ export function StepWizard() {
   return (
     <div className="rounded-[2rem] bg-primary p-6 shadow-2xl sm:p-10">
       {/* Progress indicators */}
-      <div className="relative mb-14 flex items-center justify-between px-2">
+      <div className="relative mb-12 flex items-center justify-between px-2">
         <div className="absolute left-0 top-1/2 h-0.5 w-full -translate-y-1/2 bg-card/20" aria-hidden />
         {STEPS.map((s, i) => (
           <button
@@ -232,7 +229,7 @@ export function StepWizard() {
       {/* Active step content */}
       <div
         key={active}
-        className="animate-in fade-in slide-in-from-right-4 duration-300 sm:grid sm:grid-cols-[1fr_auto] sm:items-center sm:gap-10"
+        className="animate-in fade-in slide-in-from-right-4 duration-300 sm:grid sm:min-h-[380px] sm:grid-cols-[1fr_auto] sm:items-center sm:gap-10"
       >
         <div>
           <span className="inline-block rounded-full bg-card/10 px-4 py-1 text-sm font-bold uppercase tracking-wider text-card">
