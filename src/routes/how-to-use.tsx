@@ -38,7 +38,7 @@ function HowToUsePage() {
         }
       />
 
-      <Section className="pt-0">
+      <Section className="pt-0 sm:pt-0">
         <SectionHeading
           eyebrow="It takes four seconds"
           title="Sign up for free."
