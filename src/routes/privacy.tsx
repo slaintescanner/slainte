@@ -45,10 +45,10 @@ function PrivacyPage() {
         <div>
           <h2 className="text-base font-extrabold text-primary sm:text-lg">Removing your details</h2>
           <p className="mt-2">
-            Email{" "}
-            <a className="font-bold text-primary underline" href="mailto:hello@nura.app">
-              hello@nura.app
-            </a>{" "}
+            Send us a message through the{" "}
+            <Link className="font-bold text-primary underline" to="/contact">
+              contact form
+            </Link>{" "}
             at any time and we will remove your account and data.
           </p>
         </div>

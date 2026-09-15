@@ -48,7 +48,7 @@ function CookiesPage() {
           You can clear or block cookies in your browser settings. Blocking essential storage may stop
           parts of the site from working.
         </p>
-        <p>Questions about this policy can be sent to hello@nura.app.</p>
+        <p>Questions about this policy can be sent through our contact form.</p>
       </Block>
 
       <RelatedLinks
