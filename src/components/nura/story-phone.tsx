@@ -213,15 +213,19 @@ export function StoryCosmeticPhone({
         <h4 className="mt-2 text-[10px] font-extrabold text-primary">What's inside</h4>
         <div className="mt-1">
           {rows.map((row) => (
-            <div
-              key={row.name}
-              className="grid grid-cols-[1fr_10px] items-center gap-2 border-b border-border py-[7px] last:border-0"
-            >
-              <div className="min-w-0">
-                <p className="truncate text-[10px] font-extrabold leading-tight text-primary">{row.name}</p>
-                <p className={cn("mt-0.5 text-[8px] font-bold", bandStyles[row.band].text)}>{row.role}</p>
+            <div key={row.name} className="border-b border-border py-[7px] last:border-0">
+              <div className="grid grid-cols-[1fr_10px] items-center gap-2">
+                <div className="min-w-0">
+                  <p className="truncate text-[10px] font-extrabold leading-tight text-primary">{row.name}</p>
+                  <p className={cn("mt-0.5 text-[8px] font-bold", bandStyles[row.band].text)}>{row.role}</p>
+                </div>
+                <span className={cn("size-2 rounded-full", bandStyles[row.band].dot)} aria-hidden />
               </div>
-              <span className={cn("size-2 rounded-full", bandStyles[row.band].dot)} aria-hidden />
+              {row.detail ? (
+                <p className="mt-1 pr-3 text-[7px] font-medium leading-[1.5] text-muted-foreground">
+                  {row.detail}
+                </p>
+              ) : null}
             </div>
           ))}
         </div>
