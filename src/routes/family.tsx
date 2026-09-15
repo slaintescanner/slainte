@@ -92,7 +92,7 @@ function StoryPage() {
 
       <div className="mx-auto max-w-4xl px-6">
         <div className="-mt-6 flex justify-center sm:justify-start sm:pl-56 lg:pl-72">
-          <CurlyArrow className="h-20 w-auto rotate-180 text-[#8CCF3F] sm:h-28" />
+          <CurlyArrow className="h-20 w-auto -scale-x-100 text-[#8CCF3F] sm:h-28" />
         </div>
       </div>
 
