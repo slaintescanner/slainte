@@ -105,7 +105,7 @@ const STEPS: Step[] = [
     ),
     image: (
       <StepPhone>
-        <CameraScreen />
+        <CameraScreen caption="Starting the camera" />
       </StepPhone>
     ),
   },
@@ -122,7 +122,7 @@ const STEPS: Step[] = [
     ),
     image: (
       <StepPhone>
-        <CameraScreen caption="Reading barcode…" />
+        <CameraScreen photo caption="Position the barcode inside the frame" />
       </StepPhone>
     ),
   },
