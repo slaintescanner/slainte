@@ -84,7 +84,7 @@ export function StoryScorePhone({
   const style = bandStyles[band];
 
   return (
-    <FloatFrame>
+    <FloatFrame band={band}>
       <div className="flex h-full flex-col items-center bg-background px-3 pb-3 pt-4 text-center">
         <div className="flex h-[104px] w-[86px] items-center justify-center overflow-hidden rounded-[1.6rem] border border-border bg-card">
           <img src={image} alt={alt} loading="lazy" className="h-full w-full object-contain p-1" />
@@ -191,7 +191,7 @@ export function StoryCosmeticPhone({
   const style = bandStyles[band];
 
   return (
-    <FloatFrame>
+    <FloatFrame band={band}>
       <div className="h-full overflow-hidden bg-background px-3 pb-3 pt-4 text-left">
         <div className="flex items-center gap-3">
           <div className="flex h-[70px] w-[56px] shrink-0 items-center justify-center overflow-hidden rounded-[1.1rem] border border-border bg-card">
