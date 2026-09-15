@@ -222,9 +222,9 @@ export async function findProductByBarcode(barcode: string): Promise<BarcodeFind
       markdown: entry.markdown ?? "",
     }))
     .map((entry) => ({ ...entry, score: candidateScore(entry.url, entry.title, entry.description, barcode) }))
-    .filter((entry) => entry.score >= 2)
+    .filter((entry) => entry.score >= 1)
     .sort((a, b) => b.score - a.score)
-    .slice(0, 4);
+    .slice(0, 6);
 
   if (candidates.length === 0) {
     const extra = await apifyCandidateUrls(barcode);
