@@ -87,7 +87,7 @@ function WhatsInsideScreen() {
 
 function StepPhone({ children }: { children: ReactNode }) {
   return (
-    <PhoneMockup className="max-w-[280px] border-card/20 shadow-2xl">{children}</PhoneMockup>
+    <PhoneMockup className="max-w-[200px] border-card/20 shadow-2xl sm:max-w-[240px]">{children}</PhoneMockup>
   );
 }
 
@@ -190,9 +190,9 @@ export function StepWizard() {
   const isLast = active === STEPS.length - 1;
 
   return (
-    <div className="rounded-[2rem] bg-primary p-6 shadow-2xl sm:p-10">
+    <div className="rounded-[1.5rem] bg-primary p-4 shadow-2xl sm:rounded-[2rem] sm:p-8">
       {/* Progress indicators */}
-      <div className="relative mb-12 flex items-center justify-between px-2">
+      <div className="relative mb-9 flex items-center justify-between px-1 sm:mb-10 sm:px-2">
         <div className="absolute left-0 top-1/2 h-0.5 w-full -translate-y-1/2 bg-card/20" aria-hidden />
         {STEPS.map((s, i) => (
           <button
@@ -204,7 +204,7 @@ export function StepWizard() {
             className="group relative z-10 flex flex-col items-center"
           >
             <span
-              className={`flex h-10 w-10 items-center justify-center rounded-full text-lg font-extrabold transition-all ${
+              className={`flex h-9 w-9 items-center justify-center rounded-full text-base font-extrabold transition-all sm:h-10 sm:w-10 sm:text-lg ${
                 i === active
                   ? "border-4 border-primary bg-card text-primary"
                   : "bg-card/15 text-card/60 group-hover:bg-card/30 group-hover:text-card"
@@ -213,7 +213,7 @@ export function StepWizard() {
               {s.label}
             </span>
             <span
-              className={`absolute -bottom-7 whitespace-nowrap text-xs font-bold ${
+              className={`absolute -bottom-6 whitespace-nowrap text-[11px] font-bold sm:-bottom-7 sm:text-xs ${
                 i === active ? "text-card" : "text-card/40 group-hover:text-card/70"
               }`}
             >
@@ -226,39 +226,39 @@ export function StepWizard() {
       {/* Active step content */}
       <div
         key={active}
-        className="animate-in fade-in slide-in-from-right-4 duration-300 sm:grid sm:min-h-[540px] sm:grid-cols-[400px_280px] sm:items-center sm:justify-center sm:gap-1"
+        className="animate-in fade-in slide-in-from-right-4 duration-300 sm:grid sm:min-h-[440px] sm:grid-cols-[minmax(0,1fr)_260px] sm:items-center sm:justify-center sm:gap-2"
       >
-        <div>
-          <span className="inline-block rounded-full bg-card/10 px-4 py-1 text-sm font-bold uppercase tracking-wider text-card">
+        <div className="min-w-0">
+          <span className="inline-block rounded-full bg-card/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-card sm:px-4 sm:text-sm">
             Step {step.label}
           </span>
-          <h3 className="mt-4 text-3xl font-extrabold leading-tight text-card sm:text-4xl">
+          <h3 className="mt-3 text-2xl font-extrabold leading-tight text-card sm:mt-4 sm:text-3xl">
             {step.title}
           </h3>
-          <div className="mt-4 max-w-xl text-base leading-relaxed text-card/80 sm:text-lg">
+          <div className="mt-3 max-w-xl text-sm leading-relaxed text-card/80 sm:mt-4 sm:text-base">
             {step.body}
           </div>
         </div>
-        <div className="mt-8 flex justify-center sm:mt-0 sm:w-[280px]">{step.image}</div>
+        <div className="mt-6 flex justify-center sm:mt-0 sm:w-[260px]">{step.image}</div>
       </div>
 
       {/* Navigation */}
-      <div className="mt-10 flex items-center justify-between border-t border-card/15 pt-6">
+      <div className="mt-8 flex items-center justify-between border-t border-card/15 pt-5 sm:mt-10 sm:pt-6">
         <button
           type="button"
           onClick={() => setActive((a) => Math.max(0, a - 1))}
           disabled={isFirst}
-          className={`flex items-center gap-2 font-bold transition-colors ${
+          className={`flex items-center gap-1.5 text-sm font-bold transition-colors sm:gap-2 sm:text-base ${
             isFirst ? "cursor-default text-card/30" : "text-card/60 hover:text-card"
           }`}
         >
-          <ArrowLeft className="h-5 w-5" aria-hidden />
+          <ArrowLeft className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden />
           Previous
         </button>
         {isLast ? (
           <Button
             asChild
-            className="h-12 rounded-full bg-card px-8 font-extrabold text-primary shadow-lg transition-transform hover:scale-105 hover:bg-card"
+            className="h-11 rounded-full bg-card px-6 text-sm font-extrabold text-primary shadow-lg transition-transform hover:scale-105 hover:bg-card sm:h-12 sm:px-8 sm:text-base"
           >
             <Link to="/auth">Create free account</Link>
           </Button>
@@ -266,10 +266,10 @@ export function StepWizard() {
           <button
             type="button"
             onClick={() => setActive((a) => Math.min(STEPS.length - 1, a + 1))}
-            className="flex items-center gap-2 rounded-full bg-card px-8 py-3.5 font-extrabold text-primary shadow-lg transition-transform hover:scale-105"
+            className="flex items-center gap-1.5 rounded-full bg-card px-6 py-2.5 text-sm font-extrabold text-primary shadow-lg transition-transform hover:scale-105 sm:gap-2 sm:px-8 sm:py-3.5 sm:text-base"
           >
             Next step
-            <ArrowRight className="h-5 w-5" aria-hidden />
+            <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden />
           </button>
         )}
       </div>
