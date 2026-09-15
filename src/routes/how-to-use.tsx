@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { cn } from "@/lib/utils";
 import { PageShell, PageHero } from "@/components/nura/page-shell";
 import { StepWizard } from "@/components/nura/step-wizard";
 import { Section, SectionHeading, Reveal } from "@/components/nura/section";
@@ -39,7 +38,7 @@ function HowToUsePage() {
         }
       />
 
-      <Section>
+      <Section className="pt-0">
         <SectionHeading
           eyebrow="It takes four seconds"
           title="Sign up for free."
