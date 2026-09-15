@@ -168,7 +168,7 @@ function StoryPage() {
             <StorySection
               id="ireland"
               icon={<MapPin className="h-6 w-6" />}
-              title="Why Ireland"
+              title="Why Ireland?... because its home."
               visual={
                 <div className="relative flex justify-center py-6">
                   <IrelandShape className="h-52 w-auto text-accent" />
