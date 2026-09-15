@@ -1,3 +1,16 @@
+/** Strips click-through tracking (?srsltid, utm_*) off a source link. */
+function cleanUrl(url: string): string {
+  try {
+    const parsed = new URL(url);
+    for (const param of [...parsed.searchParams.keys()]) {
+      if (param === "srsltid" || param === "gclid" || param.startsWith("utm_")) parsed.searchParams.delete(param);
+    }
+    return parsed.toString();
+  } catch {
+    return url;
+  }
+}
+
 /**
  * Barcode-first web lookup, for barcodes no database carries. The barcode
  * itself is searched on the open web through Firecrawl, candidate pages are
