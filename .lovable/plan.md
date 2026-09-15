@@ -21,9 +21,6 @@ All copy drafted by me in the existing voice; you review before it ships. Nothin
 
 The browser tab and share preview still read "Scan food and supplements. Get a simple 0 to 100 Sláinte Score…" — the old tagline. Update to match the current page copy ("Scan barcodes for free. Understand what's actually in the products you consume.") and refresh the four new pages' metadata at the same time.
 
-### 3. Footer links
-
-The footer only links to Privacy / Terms / Cookies. Add the four new pages (How to use, Story, Sovereignty, Media) so visitors can actually reach them.
 
 ## Out of scope
 
@@ -32,5 +29,5 @@ No changes to the scanner, scoring, product pages, or any homepage section layou
 ## Technical details
 
 - Edit: `src/routes/how-to-use.tsx`, `family.tsx`, `sovereignty.tsx`, `together.tsx` (replace "Coming soon" bodies with real sections using the existing `PageShell`/`PageHero`)
-- Edit: `src/routes/index.tsx` head metadata; `src/components/nura/footer.tsx` links
+- Edit: `src/routes/index.tsx` head metadata
 - No database, no scoring changes
