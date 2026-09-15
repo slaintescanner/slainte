@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageShell, PageHero } from "@/components/nura/page-shell";
+import { PageShell } from "@/components/nura/page-shell";
 import { Section, Reveal } from "@/components/nura/section";
 import { Button } from "@/components/ui/button";
 import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
@@ -36,39 +36,60 @@ export const Route = createFileRoute("/family")({
   component: StoryPage,
 });
 
-function StoryPage() {
+function StoryHero() {
   return (
-    <PageShell>
-      <PageHero
-        h1="Our Story"
-        lead="Built because reading labels shouldn't feel like a part-time job."
-        intro={
-          <>
-            <p>
-              Sláinte was started by me, Dylan O'Farrell, a 30 year old from Ireland.
+    <Section className="pt-14 sm:pt-20">
+      <Reveal className="mx-auto max-w-4xl">
+        <div className="grid items-center gap-10 sm:grid-cols-[260px_1fr]">
+          <div className="relative mx-auto w-full max-w-[240px]">
+            <div
+              aria-hidden
+              className="absolute -inset-8 -z-10 rounded-full bg-accent/25 blur-3xl"
+            />
+            <div
+              aria-hidden
+              className="absolute inset-0 -z-[5] translate-x-3 translate-y-3 rotate-3 rounded-2xl border border-border bg-card shadow"
+            />
+            <div className="-rotate-2 rounded-2xl bg-card p-2 shadow-lg">
+              <img
+                src={dylanGrandadImage.url}
+                alt="A young Dylan with his grandad"
+                className="w-full rounded-xl"
+              />
+            </div>
+          </div>
+          <div className="text-center sm:text-left">
+            <h1 className="text-4xl font-extrabold leading-[1.02] text-primary sm:text-5xl">
+              Our Story
+            </h1>
+            <p className="mt-6 text-lg font-extrabold leading-tight text-accent-foreground sm:text-xl">
+              Built because reading labels shouldn't feel like a part-time job.
+            </p>
+            <div className="mt-6 space-y-5 text-base leading-snug text-muted-foreground sm:text-lg">
+              <p>
+                Sláinte was started by me, Dylan O'Farrell, a 30 year old from Ireland.
 
 I got serious about fitness and health when I started watching the people I love struggle with preventable health problems.
 
 The more I read, the more I realised the food system wasn't designed to help anyone understand what they were actually eating, and ingredients in simple everyday products have stuff in them that sound like they could fuel a rocket to mars.
-            </p>
-            <p>
-              This is the story of why we built a scanner that tells the truth.
-            </p>
-          </>
-        }
-      />
+              </p>
+              <p>
+                This is the story of why we built a scanner that tells the truth.
+              </p>
+            </div>
+          </div>
+        </div>
+      </Reveal>
+    </Section>
+  );
+}
+
+function StoryPage() {
+  return (
+    <PageShell>
+      <StoryHero />
 
       <Section className="pt-0">
-        <div className="mx-auto -mt-2 max-w-2xl pb-4">
-          <Reveal>
-            <img
-              src={dylanGrandadImage.url}
-              alt="A young Dylan with his grandad"
-              loading="lazy"
-              className="mx-auto w-full max-w-sm rounded-2xl border border-border shadow-lg"
-            />
-          </Reveal>
-        </div>
         <div className="grid gap-12 lg:grid-cols-[240px_1fr]">
           <aside className="hidden lg:block">
             <nav className="sticky top-28 rounded-2xl border border-border bg-card p-6">
