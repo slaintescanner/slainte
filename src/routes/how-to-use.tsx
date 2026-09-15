@@ -31,9 +31,7 @@ function HowToUsePage() {
         intro={
           <>
             <p>
-              We turn print on the back of a packet into easy to understand language.
-
-Point your camera at a barcode and you get a 0–100 score, a clear breakdown of what’s inside, and a better option when one exists.
+              Point your camera at a barcode and you get a 0–100 score, a clear breakdown of what’s inside, and a better option when one exists.
             </p>
           </>
         }
