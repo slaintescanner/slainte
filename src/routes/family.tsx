@@ -73,15 +73,29 @@ The more I read, the more I realised the food system wasn't designed to help any
 
           <div className="space-y-20">
             <StorySection id="moment" icon={<Heart className="h-6 w-6" />} title="The moment it clicked">
+              <p>It started with my grandad.</p>
               <p>
-                It started in a supermarket aisle. Dylan picked up a protein bar that looked healthy — dark packaging, bold claims, a picture of almonds. The ingredients list told a different story: four kinds of sugar, emulsifiers, and additives he couldn't pronounce.
+                He developed a severe intolerance to gluten, followed by serious gut problems that left him unable to eat properly. At his worst, he had dropped from around 15 stone to 9. He ended up in hospital. He was desperately unwell. And for a while, we genuinely thought we could lose him.
               </p>
+              <p>Thankfully, he gradually got better as he learned to balance his diet again.</p>
+              <p>But watching someone you love become that sick changes the way you look at food.</p>
+              <p>You start reading labels.</p>
+              <p>You start questioning ingredients.</p>
+              <p>You start wondering what's actually in the things you buy every week.</p>
               <p>
-                A few weeks later, a family member was told their blood pressure and energy levels were heading in the wrong direction. The advice was simple on paper: eat better. In practice, it meant decoding dozens of labels every week. That felt backwards.
+                Then one day, I picked up a Fulfil protein bar. Dark packaging. Nuts. High in protein. It looked like a decent choice. But I turned it around.
               </p>
+              <p>Multiple types of sugar. Flavourings. Emulsifiers. Additives I'd never even heard of.</p>
+              <p>And I remember thinking:</p>
+              <p>How are we supposed to know what's actually good for us?</p>
               <p>
-                Sláinte was born from the frustration that the information exists, but it's buried, distorted, or written in a language most people don't speak.
+                We're constantly told to eat better. But we're given tiny ingredient lists, complicated names and front of pack claims designed to make products look appealing.
               </p>
+              <p>It's like being given the answers, but written in a language you don't speak.</p>
+              <p>The information is there.</p>
+              <p>It's just broken.</p>
+              <p>And after everything we'd been through with my grandad, that didn't feel good enough.</p>
+              <p>So we built Sláinte.</p>
             </StorySection>
 
             <StorySection id="ireland" icon={<MapPin className="h-6 w-6" />} title="Why Ireland">
