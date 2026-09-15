@@ -40,7 +40,7 @@ function CameraScreen({
         <span>Scanner</span>
         <span>Sláinte</span>
       </div>
-      <div className="relative mx-auto my-auto w-full max-w-[190px]">
+      <div className="relative mx-auto my-auto w-full max-w-[210px]">
         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border-2 border-card/80">
           {photo ? (
             <img
@@ -87,7 +87,7 @@ function WhatsInsideScreen() {
 
 function StepPhone({ children }: { children: ReactNode }) {
   return (
-    <PhoneMockup className="max-w-[200px] border-card/20 shadow-2xl">{children}</PhoneMockup>
+    <PhoneMockup className="max-w-[280px] border-card/20 shadow-2xl">{children}</PhoneMockup>
   );
 }
 
@@ -226,7 +226,7 @@ export function StepWizard() {
       {/* Active step content */}
       <div
         key={active}
-        className="animate-in fade-in slide-in-from-right-4 duration-300 sm:grid sm:min-h-[380px] sm:grid-cols-[1fr_auto] sm:items-center sm:gap-10"
+        className="animate-in fade-in slide-in-from-right-4 duration-300 sm:grid sm:min-h-[520px] sm:grid-cols-[1.4fr_auto] sm:items-center sm:gap-6 lg:gap-8"
       >
         <div>
           <span className="inline-block rounded-full bg-card/10 px-4 py-1 text-sm font-bold uppercase tracking-wider text-card">
