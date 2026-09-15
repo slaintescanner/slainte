@@ -13,7 +13,7 @@ import { FinalCta } from "@/components/nura/final-cta";
 import { Footer } from "@/components/nura/footer";
 import { pageHead } from "@/lib/seo";
 
-const title = "Sláinte — Scan barcodes for free";
+const title = "Sláinte: Scan barcodes for free";
 const description =
   "Scan barcodes for free. Understand what's actually in the food, supplements and cosmetics you consume. One simple 0–100 Sláinte Score.";
 

@@ -12,7 +12,7 @@ import cleanclearImage from "@/assets/clean-clear-scrub.jpg.asset.json";
 import lorealImage from "@/assets/loreal-elvive-oil.jpg.asset.json";
 import dylanGrandadImage from "@/assets/dylan-grandad.jpg.asset.json";
 
-const title = "Our Story — why Sláinte exists";
+const title = "Our Story: why Sláinte exists";
 const description =
   "Sláinte was started in Ireland by Dylan O'Farrell after watching family health slip through the gaps of confusing food labels.";
 const crumbs = [

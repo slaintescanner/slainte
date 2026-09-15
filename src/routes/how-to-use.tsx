@@ -43,7 +43,7 @@ const PREMIUM_FEATURES = [
   },
 ];
 
-const title = "How to use Sláinte — scan any barcode in seconds";
+const title = "How to use Sláinte: scan any barcode in seconds";
 const description =
   "Point your phone at a barcode. Sláinte gives you a simple 0–100 score, breaks down the ingredients, and suggests better choices.";
 const crumbs = [

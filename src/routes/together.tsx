@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
 import { BookOpen, ArrowRight, Tag, Mail } from "lucide-react";
 
-const title = "Media — the Sláinte Journal";
+const title = "Media: the Sláinte Journal";
 const description =
   "Latest posts on ingredients, decoding labels, Irish products, and what's coming next from Sláinte.";
 const crumbs = [
