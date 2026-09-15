@@ -124,7 +124,16 @@ The more I read, the more I realised the food system wasn't designed to help any
               <p>So we built Sláinte.</p>
             </StorySection>
 
-            <StorySection id="ireland" icon={<MapPin className="h-6 w-6" />} title="Why Ireland" image={{ src: irelandImg, alt: "Illustration of a green map of Ireland surrounded by local shops and produce" }}>
+            <StorySection
+              id="ireland"
+              icon={<MapPin className="h-6 w-6" />}
+              title="Why Ireland"
+              visual={
+                <div className="flex justify-center">
+                  <IrelandShape className="slainte-mascot-float h-52 w-auto text-accent" />
+                </div>
+              }
+            >
               <p>
                 Irish shoppers have a particular problem. Our supermarkets are dominated by a handful of retailers and global brands, many of which ship the same products sold elsewhere with different labels, languages, and ingredient quirks.
               </p>
