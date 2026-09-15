@@ -131,11 +131,7 @@ function HowToUsePage() {
               Premium features are built for people who want to take control of what they put in their body.
             </p>
           </Reveal>
-          <div className="mt-10 grid gap-5 sm:grid-cols-3">
-            <Feature icon={<ListChecks className="h-6 w-6" />} title="Offline Scanning" body="Scan when you are not connected to the internet." />
-            <Feature icon={<Zap className="h-6 w-6" />} title="AI Shopping Assistance" body="Set up meal plans, workout plans and become your personal assitant." />
-            <Feature icon={<ShieldCheck className="h-6 w-6" />} title="Deeper Insights" body="Be productive with the data from the food or products you consume." />
-          </div>
+          <PremiumCarousel />
           <div className="mt-12 flex flex-col items-center gap-4">
             <Button asChild className="h-14 rounded-full px-9 text-base font-bold">
               <Link to="/auth">Create your free account</Link>
