@@ -89,6 +89,13 @@ function StoryPage() {
     <PageShell>
       <StoryHero />
 
+      <div className="mx-auto max-w-4xl px-6">
+        <div className="flex justify-center sm:justify-start sm:pl-24">
+          <CurlyArrow className="h-20 w-auto text-[#8CCF3F] sm:h-28" />
+        </div>
+      </div>
+
+
       <Section className="pt-0">
         <div className="grid gap-12 lg:grid-cols-[240px_1fr]">
           <aside className="hidden lg:block">
