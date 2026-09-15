@@ -1,12 +1,13 @@
-import { Barcode, Gauge, Lightbulb } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import scanApple from "@/assets/steps/scan-apple.png";
+import scoreApple from "@/assets/steps/score-apple.png";
+import understandApple from "@/assets/steps/understand-apple.png";
 import { SCORE_BANDS } from "@/services/score/thresholds";
 import { Reveal, Section } from "./section";
 
-const steps: Array<{ number: string; title: string; copy: string; icon: LucideIcon }> = [
-  { number: "01", title: "Scan", copy: "Point your phone at a product.", icon: Barcode },
-  { number: "02", title: "Score", copy: "Sláinte gives it a score from 0 to 100.", icon: Gauge },
-  { number: "03", title: "Understand", copy: "See what matters and why.", icon: Lightbulb },
+const steps: Array<{ number: string; title: string; copy: string; image: string }> = [
+  { number: "01", title: "Scan", copy: "Point your phone at a product.", image: scanApple },
+  { number: "02", title: "Score", copy: "Sláinte gives it a score from 0 to 100.", image: scoreApple },
+  { number: "03", title: "Understand", copy: "See what matters and why.", image: understandApple },
 ];
 
 const widths = ["100%", "72%", "48%", "26%"];
