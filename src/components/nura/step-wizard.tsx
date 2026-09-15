@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PhoneMockup, ScoreScreen } from "@/components/nura/phone-mockup";
+import scannerPhoto from "@/assets/scanner-olive-oil.jpg.asset.json";
 
 type Step = {
   label: string;
@@ -26,60 +27,13 @@ const INSIDE_ROWS = [
   { name: "E300 (ascorbic acid)", note: "Common and low concern.", colour: "bg-risk-free" },
 ];
 
-// Standard EAN-13 encoding tables
-const EAN_L = ["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"];
-const EAN_G = ["0100111","0110011","0011011","0100001","0011101","0111001","0000101","0010001","0001001","0010111"];
-const EAN_R = ["1110010","1100110","1101100","1000010","1011100","1001110","1010000","1000100","1001000","1110100"];
-const EAN_PARITY = ["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"];
-
-/** A genuine, scannable EAN-13 barcode drawn as SVG from the official spec. */
-function Ean13({ code, className }: { code: string; className?: string }) {
-  const digits = code.split("").map(Number);
-  const first = digits[0]!;
-  const parity = EAN_PARITY[first]!;
-  let bits = "101";
-  for (let i = 1; i <= 6; i++) bits += parity[i - 1] === "L" ? EAN_L[digits[i]!] : EAN_G[digits[i]!];
-  bits += "01010";
-  for (let i = 7; i <= 12; i++) bits += EAN_R[digits[i]!];
-  bits += "101";
-
-  const quiet = 6;
-  const module = 2;
-  const barTop = 4;
-  const barH = 46;
-  const guardH = 52;
-  const total = bits.length + quiet * 2;
-  const w = total * module;
-  const h = guardH + barTop + 14;
-  const isGuard = (i: number) => i < 3 || (i >= 45 && i < 50) || i >= 92;
-
-  return (
-    <svg viewBox={`0 0 ${w} ${h}`} className={className} role="img" aria-label={`Barcode ${code}`}>
-      <rect width={w} height={h} fill="white" />
-      {bits.split("").map((b, i) =>
-        b === "1" ? (
-          <rect
-            key={i}
-            x={(quiet + i) * module}
-            y={barTop}
-            width={module}
-            height={isGuard(i) ? guardH : barH}
-            fill="black"
-          />
-        ) : null,
-      )}
-      <text x={quiet} y={h - 2} fontSize="11" fontFamily="monospace" fill="black">{first}</text>
-      <text x={(quiet + 3 + 21) * module} y={h - 2} fontSize="11" fontFamily="monospace" textAnchor="middle" fill="black">
-        {code.slice(1, 7)}
-      </text>
-      <text x={(quiet + 50 + 21) * module} y={h - 2} fontSize="11" fontFamily="monospace" textAnchor="middle" fill="black">
-        {code.slice(7)}
-      </text>
-    </svg>
-  );
-}
-
-function CameraScreen({ caption = "Point at any barcode" }: { caption?: string }) {
+function CameraScreen({
+  caption,
+  photo = false,
+}: {
+  caption: string;
+  photo?: boolean;
+}) {
   return (
     <div className="relative flex h-full flex-col bg-primary/90">
       <div className="flex items-center justify-between p-4 text-[8px] font-bold uppercase tracking-[0.08em] text-card/70">
@@ -88,12 +42,16 @@ function CameraScreen({ caption = "Point at any barcode" }: { caption?: string }
       </div>
       <div className="relative mx-auto my-auto w-full max-w-[190px]">
         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border-2 border-card/80">
-          <div className="flex h-full items-center justify-center bg-primary/60 p-4">
-            <div className="rounded-lg bg-card p-2">
-              <Ean13 code="5099801006316" className="h-14 w-auto" />
-            </div>
-          </div>
-          <div className="absolute inset-x-4 top-1/2 h-0.5 -translate-y-1/2 rounded bg-accent" />
+          {photo ? (
+            <img
+              src={scannerPhoto.url}
+              alt="Scanner viewfinder showing a bottle of olive oil"
+              className="h-full w-full object-cover"
+              loading="lazy"
+            />
+          ) : (
+            <div className="h-full w-full bg-[#0a1a12]" />
+          )}
         </div>
       </div>
       <p className="pb-8 text-center text-xs font-semibold text-card/80">{caption}</p>
@@ -147,7 +105,7 @@ const STEPS: Step[] = [
     ),
     image: (
       <StepPhone>
-        <CameraScreen />
+        <CameraScreen caption="Starting the camera" />
       </StepPhone>
     ),
   },
@@ -164,7 +122,7 @@ const STEPS: Step[] = [
     ),
     image: (
       <StepPhone>
-        <CameraScreen caption="Reading barcode…" />
+        <CameraScreen photo caption="Position the barcode inside the frame" />
       </StepPhone>
     ),
   },
