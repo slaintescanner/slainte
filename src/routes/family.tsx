@@ -4,6 +4,11 @@ import { Section, Reveal } from "@/components/nura/section";
 import { Button } from "@/components/ui/button";
 import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
 import { Heart, MapPin, Scale, Rocket, CheckCircle, ArrowRight } from "lucide-react";
+import momentImg from "@/assets/story/moment.jpg";
+import irelandImg from "@/assets/story/ireland.jpg";
+import problemImg from "@/assets/story/problem.jpg";
+import solutionImg from "@/assets/story/solution.jpg";
+import believeImg from "@/assets/story/believe.jpg";
 
 const title = "Our Story — why Sláinte exists";
 const description =
@@ -72,7 +77,7 @@ The more I read, the more I realised the food system wasn't designed to help any
           </aside>
 
           <div className="space-y-20">
-            <StorySection id="moment" icon={<Heart className="h-6 w-6" />} title="The moment it clicked">
+            <StorySection id="moment" icon={<Heart className="h-6 w-6" />} title="The moment it clicked" image={{ src: momentImg, alt: "Illustration of a protein bar turned around to reveal a long ingredient list" }}>
               <p>It started with my grandad.</p>
               <p>
                 He developed a severe intolerance to gluten, followed by serious gut problems that left him unable to eat properly. At his worst, he had dropped from around 15 stone to 9. He ended up in hospital. He was desperately unwell. And for a while, we genuinely thought we could lose him.
@@ -98,7 +103,7 @@ The more I read, the more I realised the food system wasn't designed to help any
               <p>So we built Sláinte.</p>
             </StorySection>
 
-            <StorySection id="ireland" icon={<MapPin className="h-6 w-6" />} title="Why Ireland">
+            <StorySection id="ireland" icon={<MapPin className="h-6 w-6" />} title="Why Ireland" image={{ src: irelandImg, alt: "Illustration of a green map of Ireland surrounded by local shops and produce" }}>
               <p>
                 Irish shoppers have a particular problem. Our supermarkets are dominated by a handful of retailers and global brands, many of which ship the same products sold elsewhere with different labels, languages, and ingredient quirks.
               </p>
@@ -110,7 +115,7 @@ The more I read, the more I realised the food system wasn't designed to help any
               </p>
             </StorySection>
 
-            <StorySection id="goldilocks" icon={<Scale className="h-6 w-6" />} title="The Problem">
+            <StorySection id="goldilocks" icon={<Scale className="h-6 w-6" />} title="The Problem" image={{ src: problemImg, alt: "Illustration of a phone showing a product with a red 23 Bad score" }}>
               <p>
                 Existing apps fall into two traps. Some are too soft: they give everything a green tick and ignore the additives hiding in plain sight. Others are too hardline: they demonise every E-number and leave you afraid to eat a loaf of bread.
               </p>
@@ -122,7 +127,7 @@ The more I read, the more I realised the food system wasn't designed to help any
               </p>
             </StorySection>
 
-            <StorySection id="moonshot" icon={<Rocket className="h-6 w-6" />} title="Our Solution">
+            <StorySection id="moonshot" icon={<Rocket className="h-6 w-6" />} title="Our Solution" image={{ src: solutionImg, alt: "Illustration of a phone scanning a barcode with a green 84 Excellent score" }}>
               <p>
                 The long-term vision is simple: a world where every product has a transparent, independent health score that can't be bought, hidden, or gamed.
               </p>
@@ -134,7 +139,7 @@ The more I read, the more I realised the food system wasn't designed to help any
               </p>
             </StorySection>
 
-            <StorySection id="believe" icon={<CheckCircle className="h-6 w-6" />} title="What we believe">
+            <StorySection id="believe" icon={<CheckCircle className="h-6 w-6" />} title="What we believe" image={{ src: believeImg, alt: "Illustration of a checklist with five green checkmarks beside an apple" }}>
               <ul className="space-y-4">
                 <Belief text="People deserve to know what's in the stuff they use every day." />
                 <Belief text="Independence matters. No brand should pay for a better score." />
@@ -169,7 +174,7 @@ The more I read, the more I realised the food system wasn't designed to help any
   );
 }
 
-function StorySection({ id, icon, title, children }: { id: string; icon: React.ReactNode; title: string; children: React.ReactNode }) {
+function StorySection({ id, icon, title, image, children }: { id: string; icon: React.ReactNode; title: string; image?: { src: string; alt: string }; children: React.ReactNode }) {
   return (
     <section id={id} className="scroll-mt-28">
       <Reveal>
@@ -177,6 +182,16 @@ function StorySection({ id, icon, title, children }: { id: string; icon: React.R
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent-foreground">{icon}</div>
           <h2 className="text-2xl font-extrabold leading-tight text-primary sm:text-3xl">{title}</h2>
         </div>
+        {image ? (
+          <img
+            src={image.src}
+            alt={image.alt}
+            loading="lazy"
+            width={1200}
+            height={640}
+            className="mt-6 w-full rounded-3xl border border-border object-cover sm:max-h-80"
+          />
+        ) : null}
         <div className="mt-5 space-y-4 text-base leading-snug text-muted-foreground sm:text-lg">
           {children}
         </div>
