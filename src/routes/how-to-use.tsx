@@ -27,7 +27,7 @@ function HowToUsePage() {
     <PageShell>
       <PageHero
         h1="How to use Sláinte"
-        lead="One scan. One score. No chemistry degree required."
+        lead="No chemistry degree required."
         intro={
           <>
             <p>
