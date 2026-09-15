@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
 import { Shield, Coins, Eye, Lock, Scale, ArrowRight } from "lucide-react";
 
-const title = "Sovereignty — how Sláinte stays independent";
+const title = "Sovereignty: how Sláinte stays independent";
 const description =
   "No brand pays for a better score. No advertiser decides what you see. Read how Sláinte makes money and keeps scoring transparent.";
 const crumbs = [
