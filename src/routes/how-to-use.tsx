@@ -4,7 +4,43 @@ import { StepWizard } from "@/components/nura/step-wizard";
 import { Section, Reveal } from "@/components/nura/section";
 import { Button } from "@/components/ui/button";
 import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
-import { ScanLine, Barcode, Gauge, ListChecks, Sparkles, ArrowRight, ShieldCheck, Zap } from "lucide-react";
+import { ScanLine, Barcode, Gauge, Sparkles, ArrowRight } from "lucide-react";
+import * as React from "react";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  type CarouselApi,
+} from "@/components/ui/carousel";
+import offlineApple from "@/assets/premium/offline-apple.png";
+import aiBroccoli from "@/assets/premium/ai-broccoli.png";
+import insightsCarrot from "@/assets/premium/insights-carrot.png";
+import lifetimeJar from "@/assets/premium/lifetime-jar.png";
+
+const PREMIUM_FEATURES = [
+  {
+    image: offlineApple,
+    title: "Offline Scanning",
+    body: "Scan when you are not connected to the internet.",
+  },
+  {
+    image: aiBroccoli,
+    title: "AI Shopping Assistance",
+    body: "Set up meal plans, workout plans and become your personal assitant.",
+  },
+  {
+    image: insightsCarrot,
+    title: "Deeper Insights",
+    body: "Be productive with the data from the food or products you consume.",
+  },
+  {
+    image: lifetimeJar,
+    title: "Lifetime Launch Membership",
+    body: "Once off, for life. Early supporters get extra goodies.",
+  },
+];
 
 const title = "How to use Sláinte — scan any barcode in seconds";
 const description =
@@ -95,11 +131,7 @@ function HowToUsePage() {
               Premium features are built for people who want to take control of what they put in their body.
             </p>
           </Reveal>
-          <div className="mt-10 grid gap-5 sm:grid-cols-3">
-            <Feature icon={<ListChecks className="h-6 w-6" />} title="Offline Scanning" body="Scan when you are not connected to the internet." />
-            <Feature icon={<Zap className="h-6 w-6" />} title="AI Shopping Assistance" body="Set up meal plans, workout plans and become your personal assitant." />
-            <Feature icon={<ShieldCheck className="h-6 w-6" />} title="Deeper Insights" body="Be productive with the data from the food or products you consume." />
-          </div>
+          <PremiumCarousel />
           <div className="mt-12 flex flex-col items-center gap-4">
             <Button asChild className="h-14 rounded-full px-9 text-base font-bold">
               <Link to="/auth">Create your free account</Link>
@@ -129,10 +161,54 @@ function ScoreBadge({ band, range, colour, text }: { band: string; range: string
   );
 }
 
-function Feature({ icon, title, body }: { icon: React.ReactNode; title: string; body: string }) {
+function PremiumCarousel() {
+  const [api, setApi] = React.useState<CarouselApi>();
+  const [selected, setSelected] = React.useState(0);
+
+  React.useEffect(() => {
+    if (!api) return;
+    setSelected(api.selectedScrollSnap());
+    const onSelect = () => setSelected(api.selectedScrollSnap());
+    api.on("select", onSelect);
+    return () => {
+      api.off("select", onSelect);
+    };
+  }, [api]);
+
   return (
-    <div className="flex flex-col items-center rounded-2xl border border-border bg-background px-5 py-6 text-center">
-      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/10 text-accent-foreground">{icon}</div>
+    <div className="mt-10">
+      <Carousel setApi={setApi} opts={{ align: "start", loop: true }} className="w-full">
+        <CarouselContent className="-ml-4">
+          {PREMIUM_FEATURES.map((feature) => (
+            <CarouselItem key={feature.title} className="basis-full pl-4 sm:basis-1/2 lg:basis-1/3">
+              <Feature image={feature.image} title={feature.title} body={feature.body} />
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious className="-left-3 sm:-left-5" />
+        <CarouselNext className="-right-3 sm:-right-5" />
+      </Carousel>
+      <div className="mt-6 flex items-center justify-center gap-2">
+        {PREMIUM_FEATURES.map((feature, index) => (
+          <button
+            key={feature.title}
+            type="button"
+            aria-label={`Show ${feature.title}`}
+            onClick={() => api?.scrollTo(index)}
+            className={`h-2 rounded-full transition-all ${
+              index === selected ? "w-6 bg-primary" : "w-2 bg-border hover:bg-muted-foreground/40"
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Feature({ image, title, body }: { image: string; title: string; body: string }) {
+  return (
+    <div className="flex h-full flex-col items-center rounded-2xl border border-border bg-background px-5 py-7 text-center">
+      <img src={image} alt="" aria-hidden loading="lazy" width={816} height={816} className="h-24 w-24 object-contain" />
       <h3 className="mt-4 text-lg font-extrabold text-primary">{title}</h3>
       <p className="mt-2 text-sm leading-snug text-muted-foreground">{body}</p>
     </div>
