@@ -77,15 +77,24 @@ function MediaPage() {
           title="Start reading"
           copy="Deep dives you can finish in five minutes."
         />
-        <div className="mt-14">
-          <CardGrid
-            columns={2}
-            cards={posts.map((p) => ({
-              label: p.label,
-              title: p.title,
-              body: p.body,
-            }))}
-          />
+        <div className="mt-14 grid gap-6 sm:grid-cols-2">
+          {posts.map((post, index) => (
+            <Reveal key={post.to} delay={index * 60}>
+              <Link
+                to={post.to}
+                className="group flex h-full flex-col rounded-[2rem] border border-border bg-card px-8 py-10 text-center transition-colors hover:border-accent-foreground/50 hover:bg-surface"
+              >
+                <p className="text-xs font-extrabold uppercase tracking-[0.3em] text-accent-foreground/70">{post.label}</p>
+                <h3 className="mt-3 text-xl font-extrabold leading-tight text-primary group-hover:text-accent-foreground sm:text-2xl">
+                  {post.title}
+                </h3>
+                <p className="mt-4 text-sm leading-snug text-muted-foreground sm:text-base">{post.body}</p>
+                <span className="mt-6 inline-flex items-center justify-center gap-2 text-sm font-bold text-primary group-hover:text-accent-foreground">
+                  Read post <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                </span>
+              </Link>
+            </Reveal>
+          ))}
         </div>
         <div className="mt-10 flex justify-center">
           <Button asChild variant="outline" className="h-12 rounded-full px-7 text-sm font-bold">
