@@ -25,25 +25,41 @@ export const Route = createFileRoute("/how-to-use")({
 function HowToUsePage() {
   return (
     <PageShell>
-      <PageHero
-        className="pb-0 sm:pb-0"
-        h1="How to use Sláinte"
-        lead="No chemistry degree required."
-        intro={
-          <>
-            <p>
-              Point your camera at a barcode and you get a 0–100 score, a clear breakdown of what’s inside, and a better option when one exists.
-            </p>
-          </>
-        }
-      />
-
-      <Section className="pt-0 sm:pt-0">
-        <SectionHeading
-          eyebrow="It takes four seconds"
-          title="Sign up for free."
-          copy="You can also join premium to unlock deeper insights, AI powered shopping assitance, offline scanning and more..."
-        />
+      <Section>
+        <div className="relative overflow-hidden rounded-[2.5rem] border border-border bg-card px-6 py-16 text-center shadow-soft sm:px-12 sm:py-24">
+          <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/10 blur-3xl" aria-hidden />
+          <div className="absolute -bottom-28 -left-28 h-80 w-80 rounded-full bg-primary/10 blur-3xl" aria-hidden />
+          <Reveal>
+            <div className="relative mx-auto max-w-3xl">
+              <span className="inline-block rounded-full bg-accent/15 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.2em] text-accent-foreground">
+                It takes four seconds
+              </span>
+              <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-primary sm:text-6xl">
+                How to use Sláinte
+              </h1>
+              <p className="mt-4 text-xl font-bold text-accent-foreground sm:text-2xl">
+                No chemistry degree required.
+              </p>
+              <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Point your camera at a barcode and you get a 0–100 score, a clear breakdown of what’s inside, and a better option when one exists.
+              </p>
+              <div className="mt-7 flex items-center justify-center gap-2.5" aria-hidden>
+                <span className="h-3 w-3 rounded-full bg-risk-free" />
+                <span className="h-3 w-3 rounded-full bg-risk-low" />
+                <span className="h-3 w-3 rounded-full bg-risk-moderate" />
+                <span className="h-3 w-3 rounded-full bg-risk-high" />
+              </div>
+              <div className="mt-10 flex flex-col items-center gap-4">
+                <Button asChild className="h-14 rounded-full px-10 text-base font-bold shadow-lift transition-transform hover:scale-105">
+                  <Link to="/auth">Sign up for free</Link>
+                </Button>
+                <p className="max-w-md text-sm leading-snug text-muted-foreground">
+                  You can also join premium to unlock deeper insights, AI powered shopping assitance, offline scanning and more...
+                </p>
+              </div>
+            </div>
+          </Reveal>
+        </div>
         <div className="mx-auto mt-14 max-w-4xl">
           <StepWizard />
         </div>
