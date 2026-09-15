@@ -11,20 +11,14 @@ import { Comparison } from "@/components/nura/comparison";
 
 import { FinalCta } from "@/components/nura/final-cta";
 import { Footer } from "@/components/nura/footer";
+import { pageHead } from "@/lib/seo";
 
-const title = "Sláinte: Scan food and supplements";
+const title = "Sláinte — Scan barcodes for free";
 const description =
-  "Scan food and supplements. Get a simple 0 to 100 Sláinte Score. Understand what's actually in the products you consume.";
+  "Scan barcodes for free. Understand what's actually in the food, supplements and cosmetics you consume. One simple 0–100 Sláinte Score.";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-    ],
-  }),
+  head: () => pageHead({ title, description, path: "/" }),
   component: Index,
 });
 
