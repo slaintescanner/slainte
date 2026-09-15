@@ -30,7 +30,9 @@ function HowToUsePage() {
         intro={
           <>
             <p>
-              Sláinte turns the tiny print on the back of a packet into plain English. Point your camera at a barcode and you get a 0–100 score, a clear breakdown of what’s inside, and a better option when one exists.
+              We turn print on the back of a packet into easy to understand language.
+
+Point your camera at a barcode and you get a 0–100 score, a clear breakdown of what’s inside, and a better option when one exists.
             </p>
           </>
         }
@@ -39,8 +41,8 @@ function HowToUsePage() {
       <Section>
         <SectionHeading
           eyebrow="It takes four seconds"
-          title="Scan. Read. Decide."
-          copy="No sign-up needed for your first scan. Create a free account to save your history and unlock deeper insights."
+          title="Sign up for free."
+          copy="You can also join premium to unlock deeper insights, AI powered shopping assitance, offline scanning and more to be announced."
         />
         <div className="mt-14">
           <CardGrid
@@ -49,22 +51,22 @@ function HowToUsePage() {
               {
                 label: "01",
                 title: "Open the scanner",
-                body: "Tap the scan button on the dashboard. The camera wakes up instantly — no forms, no onboarding quiz.",
+                body: "Tap the scan button on the dashboard.\nThe camera wakes up instantly ",
               },
               {
                 label: "02",
                 title: "Point at the barcode",
-                body: "Hold the barcode inside the frame. Sláinte reads it automatically, even on crinkled wrappers and curved bottles.",
+                body: "Hold the barcode inside the frame.\nSláinte reads it automatically.",
               },
               {
                 label: "03",
                 title: "Read your score",
-                body: "The Sláinte Score sums up the whole product in one number: 75–100 is excellent, 50–74 good, 25–49 poor, 0–24 bad.",
+                body: "Get your Sláinte Score.\n\n75–100 is excellent\n50–74 good\n25–49 poor\n0–24 bad",
               },
               {
                 label: "04",
                 title: "Check what’s inside",
-                body: "Swipe through the positives, the watch-outs, the additives, and the nutrition. Everything is explained in plain language.",
+                body: "Swipe through the positives, what to watch out for, the additives, and the nutrition/ ingredients.\n\nNo formulation degree required to understand what you're putting on your skin. \n\nNo food science degree required to understand what you're putting in your body.",
               },
             ]}
           />
