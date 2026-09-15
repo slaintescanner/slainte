@@ -307,3 +307,73 @@ export const identifyFromPhoto = createServerFn({ method: "POST" })
       message: `We read this as "${readAs}" but couldn't find its ingredients anywhere. Photograph the ingredients panel instead and Sláinte will score it straight away.`,
     };
   });
+
+const barcodeOnlySchema = identifySchema.pick({ barcode: true });
+
+/** Briefly remember barcodes the web lookup already failed, per server instance. */
+const missCache = new Map<string, number>();
+const MISS_TTL_MS = 15 * 60 * 1000;
+
+export const lookupByBarcode = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => barcodeOnlySchema.parse(input))
+  .handler(async ({ data }): Promise<IdentifyResult> => {
+    const barcode = normalizeBarcode(data.barcode);
+
+    const missAt = missCache.get(barcode);
+    if (missAt && Date.now() - missAt < MISS_TTL_MS) {
+      return { ok: false, message: "We searched the web for this barcode just now and found nothing we can trust." };
+    }
+
+    try {
+      const { findProductByBarcode, barcodeLookupAvailable } = await import("./searchLookup.server");
+      if (!barcodeLookupAvailable()) {
+        return { ok: false, message: "Web lookup is not configured yet." };
+      }
+
+      const finding = await findProductByBarcode(barcode);
+      if (!finding) {
+        missCache.set(barcode, Date.now());
+        return { ok: false, message: "" };
+      }
+
+      const raw: Record<string, unknown> = {
+        code: barcode,
+        product_name: finding.productName,
+        brands: finding.brand ?? null,
+        ingredients_text: finding.ingredientsText,
+        image_front_url: finding.imageUrl ?? null,
+        countries_tags: ["en:ireland"],
+        last_modified_t: Math.floor(Date.now() / 1000),
+      };
+
+      const { mapOffProduct } = await import("./openFoodFactsAdapter");
+      const mapped = mapOffProduct(barcode, raw as never);
+      if (!mapped) {
+        missCache.set(barcode, Date.now());
+        return { ok: false, message: "" };
+      }
+
+      const product: Product = { ...mapped, source: "web_lookup" };
+      await store({
+        barcode,
+        product,
+        raw,
+        source: "web_lookup",
+        sourceName: finding.sourceTitle ?? "Web page",
+        sourceUrl: finding.sourceUrl,
+        fieldSources: { name: "web_lookup", ingredients: "web_lookup" },
+      });
+
+      return {
+        ok: true,
+        product,
+        sourceName: new URL(finding.sourceUrl).hostname.replace(/^www\./, ""),
+        sourceUrl: finding.sourceUrl,
+        readAs: [finding.brand, finding.productName].filter(Boolean).join(" "),
+      };
+    } catch (error) {
+      console.error("[slainte] barcode lookup failed", error);
+      return { ok: false, message: "The web search didn't work just now. Try again in a moment." };
+    }
+  });
