@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PhoneMockup, ScoreScreen } from "@/components/nura/phone-mockup";
+import scannerPhoto from "@/assets/scanner-olive-oil.jpg.asset.json";
 
 type Step = {
   label: string;
