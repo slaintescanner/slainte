@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
+import { cn } from "@/lib/utils";
 import { Header } from "./header";
 import { Footer } from "./footer";
 import { Reveal, Section } from "./section";
