@@ -197,8 +197,20 @@ The more I read, the more I realised the food system wasn't designed to help any
                     verdict="Poor"
                     band="moderate"
                     rows={[
-                      { name: "BHT", role: "Synthetic antioxidant", band: "high" },
-                      { name: "Parfum", role: "Undeclared fragrance mix", band: "moderate" },
+                      {
+                        name: "BHT",
+                        role: "Synthetic antioxidant",
+                        band: "high",
+                        detail:
+                          "Keeps the oils in the formula from going off. In animal studies, high doses interfered with hormones, the thyroid and reproduction, so it's treated as a suspected hormone disruptor and the EU is still reviewing it for cosmetics. Effects in people aren't proven, and gentler alternatives exist.",
+                      },
+                      {
+                        name: "Parfum",
+                        role: "Undeclared fragrance mix",
+                        band: "moderate",
+                        detail:
+                          "One word that can stand for dozens of undeclared scent chemicals, including known allergens — the label doesn't have to say which. Undeclared fragrance is one of the most common causes of cosmetic rashes and skin allergy.",
+                      },
                       { name: "Cyclopentasiloxane", role: "Smoothing agent", band: "low" },
                       { name: "Tocopherol", role: "Vitamin E", band: "free" },
                     ]}
