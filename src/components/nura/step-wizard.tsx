@@ -41,7 +41,7 @@ function Barcode() {
 function CameraScreen({ withBarcode }: { withBarcode?: boolean }) {
   return (
     <div className="relative flex h-full flex-col bg-primary/90">
-      <div className="flex items-center justify-between p-4 text-[9px] font-bold uppercase tracking-[0.14em] text-card/70">
+      <div className="flex items-center justify-between p-4 text-[8px] font-bold uppercase tracking-[0.08em] text-card/70">
         <span>Scanner</span>
         <span>Sláinte</span>
       </div>
