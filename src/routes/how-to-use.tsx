@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, PageHero, CardGrid } from "@/components/nura/page-shell";
+import { StepWizard } from "@/components/nura/step-wizard";
 import { Section, SectionHeading, Reveal } from "@/components/nura/section";
 import { Button } from "@/components/ui/button";
 import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
@@ -44,42 +45,8 @@ Point your camera at a barcode and you get a 0–100 score, a clear breakdown of
           title="Sign up for free."
           copy="You can also join premium to unlock deeper insights, AI powered shopping assitance, offline scanning and more to be announced."
         />
-        <div className="mt-14">
-          <CardGrid
-            columns={2}
-            cards={[
-              {
-                label: "01",
-                title: "Open the scanner",
-                body: "Tap the scan button on the dashboard.\nThe camera wakes up instantly ",
-              },
-              {
-                label: "02",
-                title: "Point at the barcode",
-                body: "Hold the barcode inside the frame.\nSláinte reads it automatically.",
-              },
-              {
-                label: "03",
-                title: "Read your score",
-                body: (
-                  <>
-                    Get your Sláinte Score.
-                    <span className="mt-4 flex flex-col items-start gap-2 text-left">
-                      <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full bg-risk-free" />75–100 is excellent</span>
-                      <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full bg-risk-low" />50–74 good</span>
-                      <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full bg-risk-moderate" />25–49 poor</span>
-                      <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full bg-risk-high" />0–24 bad</span>
-                    </span>
-                  </>
-                ),
-              },
-              {
-                label: "04",
-                title: "Check what’s inside",
-                body: "Swipe through the positives, what to watch out for, the additives, and the nutrition/ ingredients.\n\nNo formulation degree required to understand what you're putting on your skin. \n\nNo food science degree required to understand what you're putting in your body.",
-              },
-            ]}
-          />
+        <div className="mx-auto mt-14 max-w-4xl">
+          <StepWizard />
         </div>
       </Section>
 
