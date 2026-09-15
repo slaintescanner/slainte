@@ -29,5 +29,5 @@ No changes to the scanner, scoring, product pages, or any homepage section layou
 ## Technical details
 
 - Edit: `src/routes/how-to-use.tsx`, `family.tsx`, `sovereignty.tsx`, `together.tsx` (replace "Coming soon" bodies with real sections using the existing `PageShell`/`PageHero`)
-- Edit: `src/routes/index.tsx` head metadata; `src/components/nura/footer.tsx` links
+- Edit: `src/routes/index.tsx` head metadata
 - No database, no scoring changes
