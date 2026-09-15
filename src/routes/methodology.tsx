@@ -9,6 +9,7 @@ import {
   RelatedLinks,
   Sources,
 } from "@/components/nura/page-shell";
+import { Scale } from "lucide-react";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
 const title = "Sláinte Score Methodology | How Sláinte Scores Food and Supplements";
@@ -88,6 +89,19 @@ function MethodologyPage() {
               },
             ]}
           />
+        </div>
+      </Block>
+
+      <Block tone="card" title="Methodology in the open">
+        <div className="relative overflow-hidden rounded-[2.5rem] border border-border bg-background px-6 py-14 sm:px-10 sm:py-20">
+          <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-risk-high/10 blur-3xl" />
+          <div className="absolute -bottom-16 -left-16 h-56 w-56 rounded-full bg-risk-free/10 blur-3xl" />
+          <div className="relative mx-auto max-w-4xl text-center">
+            <Scale className="mx-auto h-10 w-10 text-accent-foreground" aria-hidden />
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-snug text-muted-foreground sm:text-lg">
+              We don't hide the formula. Our scoring combines nutritional quality, ingredient risk, processing indicators, and category-specific guardrails. If you think we've got something wrong, we want to know.
+            </p>
+          </div>
         </div>
       </Block>
 
