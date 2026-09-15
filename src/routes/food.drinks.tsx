@@ -34,7 +34,6 @@ function DrinksPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Drinks"
         lead="Drinks can look simple. Their labels are not always."
         intro={

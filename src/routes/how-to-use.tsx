@@ -25,7 +25,6 @@ function HowToUsePage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="How to use Sláinte"
         lead="One scan. One score. No chemistry degree required."
         intro={

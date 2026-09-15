@@ -31,7 +31,6 @@ function HowSláinteWorksPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="How Sláinte Works"
         lead="One scan. One score. A clearer answer."
         intro={

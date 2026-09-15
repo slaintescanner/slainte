@@ -29,7 +29,6 @@ function AboutPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="About Sláinte"
         lead="Know what's inside."
         intro={

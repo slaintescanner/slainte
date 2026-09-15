@@ -35,7 +35,6 @@ function CreatinePage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Creatine"
         lead="Creatine is one of the most studied sports supplements."
         intro={

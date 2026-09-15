@@ -34,7 +34,6 @@ function ProteinPowderPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Protein Powder"
         lead="Protein powder is not one product category."
         intro={

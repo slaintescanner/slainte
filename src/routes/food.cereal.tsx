@@ -34,7 +34,6 @@ function CerealPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Breakfast Cereal"
         lead="The front of the box is not the whole story."
         intro={

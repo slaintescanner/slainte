@@ -22,7 +22,6 @@ function CookiesPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Cookie Policy"
         lead="Placeholder policy pending legal review."
         intro={

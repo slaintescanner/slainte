@@ -33,7 +33,6 @@ function CompareProteinBarsPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Protein Bar Comparison"
         lead="Which protein bar is better?"
         intro={

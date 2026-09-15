@@ -33,7 +33,6 @@ function StoryPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Our Story"
         lead="Built because reading labels shouldn't feel like a part-time job."
         intro={

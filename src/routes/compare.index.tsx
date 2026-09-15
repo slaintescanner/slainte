@@ -30,7 +30,6 @@ function ComparePage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Compare Products"
         lead="Better choices, made simpler."
         intro={

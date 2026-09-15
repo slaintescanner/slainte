@@ -25,7 +25,6 @@ function SovereigntyPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Sovereignty"
         lead="No brand pays to be scored. No advertiser decides what you see."
         intro={

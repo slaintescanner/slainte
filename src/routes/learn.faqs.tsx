@@ -69,7 +69,6 @@ function NutritionFaqsPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Nutrition FAQs"
         lead="Straight answers, no scare tactics."
         intro={

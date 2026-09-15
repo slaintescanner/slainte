@@ -35,7 +35,6 @@ function SupplementGuidePage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Supplement Guide"
         lead="Supplements are products, not shortcuts."
         intro={

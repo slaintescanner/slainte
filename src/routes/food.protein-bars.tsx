@@ -34,7 +34,6 @@ function ProteinBarsPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Protein Bars"
         lead="Protein bars are not all the same."
         intro={

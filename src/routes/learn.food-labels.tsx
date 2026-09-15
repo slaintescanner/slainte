@@ -34,7 +34,6 @@ function FoodLabelGuidePage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="How to Read a Food Label"
         lead="The label tells you more than the front of the pack."
         intro={

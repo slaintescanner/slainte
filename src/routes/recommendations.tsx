@@ -31,7 +31,6 @@ function RecommendationsPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Sláinte Recommendations"
         lead="More than a score."
         intro={

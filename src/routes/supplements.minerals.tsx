@@ -35,7 +35,6 @@ function MineralsPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Minerals"
         lead="Minerals are part of everyday nutrition."
         intro={

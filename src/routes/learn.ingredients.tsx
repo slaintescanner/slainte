@@ -34,7 +34,6 @@ function IngredientGuidePage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Ingredient Guide"
         lead="Ingredients should be understandable."
         intro={
