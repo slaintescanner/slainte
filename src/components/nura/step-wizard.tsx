@@ -22,7 +22,13 @@ const STEPS: Step[] = [
     label: "01",
     short: "Open",
     title: "Open the scanner",
-    body: "Tap the scan button on the dashboard. The camera wakes up instantly.",
+    body: (
+      <>
+        Tap the scan button on the dashboard.
+        <br />
+        The camera wakes up instantly.
+      </>
+    ),
   },
   {
     label: "02",
