@@ -1,13 +1,13 @@
-import scanApple from "@/assets/steps/scan-apple.png";
-import scoreApple from "@/assets/steps/score-apple.png";
-import understandApple from "@/assets/steps/understand-apple.png";
+import milkCarton from "@/assets/steps/milk-carton.png";
+import carrotScore from "@/assets/steps/carrot-score.png";
+import potatoMagnify from "@/assets/steps/potato-magnify.png";
 import { SCORE_BANDS } from "@/services/score/thresholds";
 import { Reveal, Section } from "./section";
 
 const steps: Array<{ number: string; title: string; copy: string; image: string }> = [
-  { number: "01", title: "Scan", copy: "Point your phone at a product.", image: scanApple },
-  { number: "02", title: "Score", copy: "Sláinte gives it a score from 0 to 100.", image: scoreApple },
-  { number: "03", title: "Understand", copy: "See what matters and why.", image: understandApple },
+  { number: "01", title: "Scan", copy: "Point your phone at a product.", image: milkCarton },
+  { number: "02", title: "Score", copy: "Sláinte gives it a score from 0 to 100.", image: carrotScore },
+  { number: "03", title: "Understand", copy: "See what matters and why.", image: potatoMagnify },
 ];
 
 const widths = ["100%", "72%", "48%", "26%"];
