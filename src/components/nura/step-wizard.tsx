@@ -62,7 +62,7 @@ const STEPS: Step[] = [
   },
   {
     label: "04",
-    short: "Inside",
+     short: "Alternatives\n",
     title: "Check what’s inside",
     body: (
       <>
