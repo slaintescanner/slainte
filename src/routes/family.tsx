@@ -167,13 +167,20 @@ The more I read, the more I realised the food system wasn't designed to help any
               }
             >
               <p>
-                Existing apps fall into two traps. Some are too soft: they give everything a green tick and ignore the additives hiding in plain sight. Others are too hardline: they demonise every E-number and leave you afraid to eat a loaf of bread.
+                Existing apps fall into two traps.
+
+                Some are too soft: they give everything a green tick and ignore the additives hiding in plain sight.
+                Others are too hardline: they demonise every E-number and leave you afraid to eat a loaf of bread.
               </p>
               <p>
-                We think the answer sits in the middle. Sláinte is honest without being preachy. A food can be "okay in moderation." A cosmetic can be "fine for most people, but not if you have sensitive skin." Context matters.
+                We think the answer sits in the middle. Sláinte is honest without being preachy.
+
+                A food can be "okay in moderation."
+
+                A cosmetic can be "fine for most people, but not if you have sensitive skin." Context matters.
               </p>
               <p>
-                That's the Goldilocks problem: scoring products in a way that respects nuance, but still gives you a clear answer when you're standing in a hurry.
+                
               </p>
             </StorySection>
 
