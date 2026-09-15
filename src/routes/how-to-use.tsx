@@ -41,7 +41,7 @@ function HowToUsePage() {
         <SectionHeading
           eyebrow="It takes four seconds"
           title="Sign up for free."
-          copy="You can also join premium to unlock deeper insights, AI powered shopping assitance, offline scanning and more to be announced."
+          copy="You can also join premium to unlock deeper insights, AI powered shopping assitance, offline scanning and more..."
         />
         <div className="mx-auto mt-14 max-w-4xl">
           <StepWizard />
