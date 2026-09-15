@@ -62,7 +62,6 @@ function FaqPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Sláinte FAQ"
         lead="Everything you might want to ask."
         intro={

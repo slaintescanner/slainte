@@ -35,7 +35,6 @@ function CompareSupplementsPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Supplement Comparison"
         lead="Compare supplements with the label in front of you."
         intro={

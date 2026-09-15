@@ -35,7 +35,6 @@ function VitaminsPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Vitamins"
         lead="Vitamins are nutrients. Supplements are products."
         intro={

@@ -34,7 +34,6 @@ function CompareVitaminsPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Vitamin Comparison"
         lead="Two vitamin products can look similar and contain very different formulations."
         intro={

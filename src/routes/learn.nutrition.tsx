@@ -35,7 +35,6 @@ function NutritionGuidePage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Nutrition Guide"
         lead="Nutrition without the noise."
         intro={

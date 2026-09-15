@@ -34,7 +34,6 @@ function CompareCerealPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Cereal Comparison"
         lead="Compare breakfast cereals without the guesswork."
         intro={

@@ -34,7 +34,6 @@ function MethodologyPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Sláinte Score Methodology"
         lead="How Sláinte turns product information into a score."
         intro={

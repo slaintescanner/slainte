@@ -29,7 +29,6 @@ function FoodPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Food"
         lead="Food is more than a label."
         intro={

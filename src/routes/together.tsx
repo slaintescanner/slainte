@@ -59,7 +59,6 @@ function MediaPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="The Sláinte Journal"
         lead="Plain-language guides to the stuff on your shelves."
         intro={

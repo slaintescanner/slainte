@@ -30,7 +30,6 @@ function SupplementsPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Supplements"
         lead="Supplements deserve a closer look."
         intro={

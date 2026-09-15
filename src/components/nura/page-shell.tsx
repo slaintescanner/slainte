@@ -4,7 +4,7 @@ import { Header } from "./header";
 import { Footer } from "./footer";
 import { Reveal, Section } from "./section";
 import { Button } from "@/components/ui/button";
-import type { Crumb } from "@/lib/seo";
+
 
 export function PageShell({ children }: { children: ReactNode }) {
   return (
@@ -16,42 +16,21 @@ export function PageShell({ children }: { children: ReactNode }) {
   );
 }
 
-export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
-  return (
-    <nav aria-label="Breadcrumb" className="mb-10">
-      <ol className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground sm:text-sm">
-        {crumbs.map((crumb, index) => (
-          <li key={crumb.to} className="flex items-center gap-3">
-            {index > 0 ? <span aria-hidden>/</span> : null}
-            {index === crumbs.length - 1 ? (
-              <span className="text-accent-foreground">{crumb.label}</span>
-            ) : (
-              <a href={crumb.to} className="transition-colors hover:text-primary">
-                {crumb.label}
-              </a>
-            )}
-          </li>
-        ))}
-      </ol>
-    </nav>
-  );
-}
 
-/** Page hero: breadcrumb, single H1, and the direct 80 to 120 word answer. */
+
+
+/** Page hero: single H1 and the direct 80 to 120 word answer. */
 export function PageHero({
-  crumbs,
   h1,
   lead,
   intro,
 }: {
-  crumbs: Crumb[];
   h1: string;
   lead?: string;
   intro: ReactNode;
 }) {
   return (
     <Section className="pt-14 sm:pt-20">
-      <Breadcrumbs crumbs={crumbs} />
       <Reveal className="mx-auto max-w-4xl text-center">
         <h1 className="text-4xl font-extrabold leading-[1.02] text-primary sm:text-5xl">{h1}</h1>
         {lead ? (

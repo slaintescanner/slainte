@@ -30,7 +30,6 @@ function SláinteScorePage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Sláinte Score"
         lead="A score you can understand."
         intro={

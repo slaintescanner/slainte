@@ -35,7 +35,6 @@ function ScoreExplainedPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Sláinte Score Explained"
         lead="What does 92 mean?"
         intro={

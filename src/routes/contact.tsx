@@ -29,7 +29,6 @@ function ContactPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Contact Sláinte"
         lead="Have a question?"
         intro={

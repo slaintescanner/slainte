@@ -34,7 +34,6 @@ function CompareProteinPowderPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={crumbs}
         h1="Protein Powder Comparison"
         lead="Compare protein powders by what is actually in the tub."
         intro={
