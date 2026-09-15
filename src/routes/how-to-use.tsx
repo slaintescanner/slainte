@@ -1,9 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { PageShell, PageHero } from "@/components/nura/page-shell";
-import { pageHead } from "@/lib/seo";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { PageShell, PageHero, CardGrid } from "@/components/nura/page-shell";
+import { Section, SectionHeading, Reveal } from "@/components/nura/section";
+import { Button } from "@/components/ui/button";
+import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
+import { ScanLine, Barcode, Gauge, ListChecks, Sparkles, ArrowRight, ShieldCheck, Zap } from "lucide-react";
 
-const title = "How to use Sláinte";
-const description = "Learn how to scan food and supplements with Sláinte.";
+const title = "How to use Sláinte — scan any barcode in seconds";
+const description =
+  "Point your phone at a barcode. Sláinte gives you a simple 0–100 score, breaks down the ingredients, and suggests better choices.";
 const crumbs = [
   { label: "Home", to: "/" },
   { label: "How to use", to: "/how-to-use" },
@@ -12,6 +16,7 @@ const crumbs = [
 export const Route = createFileRoute("/how-to-use")({
   head: () => ({
     ...pageHead({ title, description, path: "/how-to-use" }),
+    scripts: [breadcrumbJsonLd(crumbs)],
   }),
   component: HowToUsePage,
 });
@@ -22,8 +27,119 @@ function HowToUsePage() {
       <PageHero
         crumbs={crumbs}
         h1="How to use Sláinte"
-        intro={<p>Coming soon.</p>}
+        lead="One scan. One score. No chemistry degree required."
+        intro={
+          <>
+            <p>
+              Sláinte turns the tiny print on the back of a packet into plain English. Point your camera at a barcode and you get a 0–100 score, a clear breakdown of what’s inside, and a better option when one exists.
+            </p>
+          </>
+        }
       />
+
+      <Section>
+        <SectionHeading
+          eyebrow="It takes four seconds"
+          title="Scan. Read. Decide."
+          copy="No sign-up needed for your first scan. Create a free account to save your history and unlock deeper insights."
+        />
+        <div className="mt-14">
+          <CardGrid
+            columns={2}
+            cards={[
+              {
+                label: "01",
+                title: "Open the scanner",
+                body: "Tap the scan button on the dashboard. The camera wakes up instantly — no forms, no onboarding quiz.",
+              },
+              {
+                label: "02",
+                title: "Point at the barcode",
+                body: "Hold the barcode inside the frame. Sláinte reads it automatically, even on crinkled wrappers and curved bottles.",
+              },
+              {
+                label: "03",
+                title: "Read your score",
+                body: "The Sláinte Score sums up the whole product in one number: 75–100 is excellent, 50–74 good, 25–49 poor, 0–24 bad.",
+              },
+              {
+                label: "04",
+                title: "Check what’s inside",
+                body: "Swipe through the positives, the watch-outs, the additives, and the nutrition. Everything is explained in plain language.",
+              },
+            ]}
+          />
+        </div>
+      </Section>
+
+      <Section tone="surface">
+        <div className="relative overflow-hidden rounded-[2.5rem] border border-border bg-card px-6 py-14 sm:px-10 sm:py-20">
+          <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-accent/10 blur-3xl" />
+          <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
+          <div className="relative mx-auto max-w-4xl text-center">
+            <Reveal>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent-foreground/70">What the colours mean</p>
+              <h2 className="mt-3 text-3xl font-extrabold text-primary sm:text-4xl">A score you can trust at a glance</h2>
+            </Reveal>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2">
+              <ScoreBadge band="Excellent" range="75 – 100" colour="bg-emerald-500" text="Great nutritional profile, minimal additives, whole-food ingredients." />
+              <ScoreBadge band="Good" range="50 – 74" colour="bg-lime-500" text="Solid choice, but a few ingredients or nutrients worth watching." />
+              <ScoreBadge band="Poor" range="25 – 49" colour="bg-amber-500" text="Heavy processing, salt, sugar or additives. Eat sparingly." />
+              <ScoreBadge band="Bad" range="0 – 24" colour="bg-rose-500" text="Ultra-processed, high in unwanted ingredients, or poor nutritional value." />
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="card">
+        <div className="relative mx-auto max-w-4xl text-center">
+          <Reveal>
+            <Sparkles className="mx-auto h-10 w-10 text-accent-foreground" aria-hidden />
+            <h2 className="mt-5 text-3xl font-extrabold text-primary sm:text-4xl">Go further with Sláinte</h2>
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-snug text-muted-foreground sm:text-lg">
+              A free account keeps your full scan history, shows trends over time, and unlocks personalised better-choice suggestions. Premium features are built for people who want to take control of what they put in their body.
+            </p>
+          </Reveal>
+          <div className="mt-10 grid gap-5 sm:grid-cols-3">
+            <Feature icon={<ListChecks className="h-6 w-6" />} title="History" body="Every scan saved, searchable, and deletable." />
+            <Feature icon={<Zap className="h-6 w-6" />} title="Insights" body="See which brands and categories score best for you." />
+            <Feature icon={<ShieldCheck className="h-6 w-6" />} title="Better choices" body="Swap to higher-scoring alternatives in the same aisle." />
+          </div>
+          <div className="mt-12 flex flex-col items-center gap-4">
+            <Button asChild className="h-14 rounded-full px-9 text-base font-bold">
+              <Link to="/auth">Create your free account</Link>
+            </Button>
+            <Link to="/" className="text-sm font-bold text-muted-foreground underline transition-colors hover:text-primary">
+              Back to home
+            </Link>
+          </div>
+        </div>
+      </Section>
     </PageShell>
+  );
+}
+
+function ScoreBadge({ band, range, colour, text }: { band: string; range: string; colour: string; text: string }) {
+  return (
+    <Reveal>
+      <div className="flex h-full flex-col items-start rounded-2xl border border-border bg-background px-6 py-6 text-left">
+        <div className="flex items-center gap-3">
+          <span className={`h-4 w-4 rounded-full ${colour}`} aria-hidden />
+          <p className="text-lg font-extrabold text-primary">{band}</p>
+        </div>
+        <p className="mt-1 text-sm font-bold text-muted-foreground">{range}</p>
+        <p className="mt-3 text-sm leading-snug text-muted-foreground">{text}</p>
+      </div>
+    </Reveal>
+  );
+}
+
+function Feature({ icon, title, body }: { icon: React.ReactNode; title: string; body: string }) {
+  return (
+    <div className="flex flex-col items-center rounded-2xl border border-border bg-background px-5 py-6 text-center">
+      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/10 text-accent-foreground">{icon}</div>
+      <h3 className="mt-4 text-lg font-extrabold text-primary">{title}</h3>
+      <p className="mt-2 text-sm leading-snug text-muted-foreground">{body}</p>
+    </div>
   );
 }
