@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
-  Block,
   Disclaimer,
   PageCta,
   PageHero,
   PageShell,
-  Points,
   RelatedLinks,
 } from "@/components/nura/page-shell";
+import { Section } from "@/components/nura/section";
+import { ContactForm } from "@/components/nura/contact-form";
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
 const title = "Contact Sláinte";
