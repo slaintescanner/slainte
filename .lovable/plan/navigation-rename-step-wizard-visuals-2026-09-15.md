@@ -1,6 +1,6 @@
 # Navigation rename + step wizard visuals
 
-## 1. Delete the About page, rename "Story" to "Our Story"
+## 1. Delete the About page, rename "Story" to "Our Story" on the footer, it says samily still just change there.
 
 - Delete `src/routes/about.tsx` and every link to it:
   - Footer: remove the "About" link; rename the "Family" link to "Our Story".

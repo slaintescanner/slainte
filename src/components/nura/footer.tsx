@@ -7,7 +7,7 @@ const columns: { heading: string; links: { label: string; to: string }[] }[] = [
     heading: "SLÁINTE",
     links: [
       { label: "How to use", to: "/how-to-use" },
-      { label: "Family", to: "/family" },
+      { label: "Our Story", to: "/family" },
       { label: "Sovereignty", to: "/sovereignty" },
       { label: "Media", to: "/together" },
     ],
@@ -15,7 +15,6 @@ const columns: { heading: string; links: { label: string; to: string }[] }[] = [
   {
     heading: "LEARN MORE",
     links: [
-      { label: "About", to: "/about" },
       { label: "Methodology", to: "/methodology" },
       { label: "FAQ", to: "/faq" },
       { label: "Contact", to: "/contact" },

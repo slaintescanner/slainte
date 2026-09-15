@@ -53,7 +53,6 @@ function ContactPage() {
 
       <RelatedLinks
         links={[
-          { label: "About Sláinte", to: "/about" },
           { label: "Sláinte FAQ", to: "/faq" },
           { label: "Methodology", to: "/methodology" },
         ]}

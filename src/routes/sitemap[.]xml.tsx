@@ -28,7 +28,7 @@ const paths = [
   "/learn/supplements",
   "/learn/ingredients",
   "/learn/faqs",
-  "/about",
+  
   "/faq",
   "/contact",
   "/privacy",
