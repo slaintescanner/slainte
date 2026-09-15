@@ -162,7 +162,7 @@ export function StoryCosmeticPhone({
   const style = bandStyles[band];
 
   return (
-    <FloatFrame band={band}>
+    <FloatFrame>
       <div className="h-full overflow-hidden bg-background px-3 pb-3 pt-4 text-left">
         <div className="flex items-center gap-3">
           <div className="flex h-[70px] w-[56px] shrink-0 items-center justify-center overflow-hidden rounded-[1.1rem] border border-border bg-card">
