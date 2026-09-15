@@ -130,7 +130,7 @@ The more I read, the more I realised the food system wasn't designed to help any
               title="Why Ireland"
               visual={
                 <div className="flex justify-center">
-                  <IrelandShape className="slainte-mascot-float h-52 w-auto text-accent" />
+                  <IrelandShape className="h-52 w-auto text-accent" />
                 </div>
               }
             >
@@ -252,10 +252,10 @@ function StorySection({ id, icon, title, visual, children }: { id: string; icon:
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent-foreground">{icon}</div>
           <h2 className="text-2xl font-extrabold leading-tight text-primary sm:text-3xl">{title}</h2>
         </div>
-        {visual ? <div className="mt-8 mb-2">{visual}</div> : null}
         <div className="mt-5 space-y-4 text-base leading-snug text-muted-foreground sm:text-lg">
           {children}
         </div>
+        {visual ? <div className="mt-8">{visual}</div> : null}
       </Reveal>
     </section>
   );
