@@ -134,3 +134,69 @@ export function StoryIngredientsPhone({
     </FloatFrame>
   );
 }
+
+/**
+ * Cosmetic phone: score circle plus the ingredient breakdown with the same
+ * coloured risk dots the app uses in its "Watch out for" list.
+ */
+export function StoryCosmeticPhone({
+  image,
+  alt,
+  product,
+  brand,
+  score,
+  verdict,
+  band,
+  rows,
+}: {
+  image: string;
+  alt: string;
+  product: string;
+  brand: string;
+  score: number;
+  verdict: string;
+  band: Band;
+  rows: Array<{ name: string; role: string; band: Band }>;
+}) {
+  const { ref, value } = useCountUp(score, 900);
+  const style = bandStyles[band];
+
+  return (
+    <FloatFrame>
+      <div className="h-full overflow-hidden bg-background px-3 pb-3 pt-4 text-left">
+        <div className="flex items-center gap-3">
+          <div className="flex h-[70px] w-[56px] shrink-0 items-center justify-center overflow-hidden rounded-[1.1rem] border border-border bg-card">
+            <img src={image} alt={alt} loading="lazy" className="h-full w-full object-contain p-0.5" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-[11px] font-extrabold leading-tight text-primary">{product}</p>
+            <p className="text-[9px] font-bold text-muted-foreground">{brand}</p>
+          </div>
+          <div className={cn("flex size-[64px] shrink-0 flex-col items-center justify-center rounded-full border-4 bg-background", style.ring)}>
+            <span ref={ref} className={cn("text-xl font-extrabold leading-none tabular-nums", style.text)}>
+              {value}
+            </span>
+            <span className="mt-0.5 text-[8px] font-bold text-primary">/100</span>
+          </div>
+        </div>
+        <p className={cn("mt-2 text-center text-sm font-extrabold", style.text)}>{verdict}</p>
+
+        <h4 className="mt-2 text-[10px] font-extrabold text-primary">What's inside</h4>
+        <div className="mt-1">
+          {rows.map((row) => (
+            <div
+              key={row.name}
+              className="grid grid-cols-[1fr_10px] items-center gap-2 border-b border-border py-[7px] last:border-0"
+            >
+              <div className="min-w-0">
+                <p className="truncate text-[10px] font-extrabold leading-tight text-primary">{row.name}</p>
+                <p className={cn("mt-0.5 text-[8px] font-bold", bandStyles[row.band].text)}>{row.role}</p>
+              </div>
+              <span className={cn("size-2 rounded-full", bandStyles[row.band].dot)} aria-hidden />
+            </div>
+          ))}
+        </div>
+      </div>
+    </FloatFrame>
+  );
+}
