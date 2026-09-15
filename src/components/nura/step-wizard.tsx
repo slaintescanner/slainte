@@ -239,7 +239,7 @@ export function StepWizard() {
             {step.body}
           </div>
         </div>
-        <div className="mt-8 sm:mt-0">{step.image}</div>
+        <div className="mt-8 flex justify-center sm:mt-0 sm:w-[280px]">{step.image}</div>
       </div>
 
       {/* Navigation */}
