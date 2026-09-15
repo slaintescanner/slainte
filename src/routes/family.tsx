@@ -209,7 +209,7 @@ The more I read, the more I realised the food system wasn't designed to help any
               </p>
             </StorySection>
 
-            <StorySection id="believe" icon={<CheckCircle className="h-6 w-6" />} title="What we believe" image={{ src: believeImg, alt: "Illustration of a checklist with five green checkmarks beside an apple" }}>
+            <StorySection id="believe" icon={<CheckCircle className="h-6 w-6" />} title="What we believe">
               <ul className="space-y-4">
                 <Belief text="People deserve to know what's in the stuff they use every day." />
                 <Belief text="Independence matters. No brand should pay for a better score." />
