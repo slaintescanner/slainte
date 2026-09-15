@@ -87,7 +87,7 @@ function WhatsInsideScreen() {
 
 function StepPhone({ children }: { children: ReactNode }) {
   return (
-    <PhoneMockup className="max-w-[200px] border-card/20 shadow-2xl sm:max-w-[240px]">{children}</PhoneMockup>
+    <PhoneMockup className="max-w-[170px] border-card/20 shadow-2xl sm:max-w-[230px]">{children}</PhoneMockup>
   );
 }
 
@@ -213,7 +213,7 @@ export function StepWizard() {
               {s.label}
             </span>
             <span
-              className={`absolute -bottom-6 whitespace-nowrap text-[11px] font-bold sm:-bottom-7 sm:text-xs ${
+              className={`absolute -bottom-6 hidden whitespace-nowrap text-[11px] font-bold sm:-bottom-7 sm:block sm:text-xs ${
                 i === active ? "text-card" : "text-card/40 group-hover:text-card/70"
               }`}
             >
@@ -226,7 +226,7 @@ export function StepWizard() {
       {/* Active step content */}
       <div
         key={active}
-        className="animate-in fade-in slide-in-from-right-4 duration-300 sm:grid sm:min-h-[440px] sm:grid-cols-[minmax(0,1fr)_260px] sm:items-center sm:justify-center sm:gap-2"
+        className="animate-in fade-in slide-in-from-right-4 duration-300 sm:grid sm:min-h-[420px] sm:grid-cols-[minmax(0,440px)_240px] sm:items-center sm:justify-center sm:gap-4"
       >
         <div className="min-w-0">
           <span className="inline-block rounded-full bg-card/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-card sm:px-4 sm:text-sm">
@@ -239,7 +239,7 @@ export function StepWizard() {
             {step.body}
           </div>
         </div>
-        <div className="mt-6 flex justify-center sm:mt-0 sm:w-[260px]">{step.image}</div>
+        <div className="mt-6 flex justify-center sm:mt-0 sm:w-[240px]">{step.image}</div>
       </div>
 
       {/* Navigation */}
