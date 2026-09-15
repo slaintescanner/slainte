@@ -88,15 +88,17 @@ function HowToUsePage() {
         <div className="relative mx-auto max-w-4xl text-center">
           <Reveal>
             <Sparkles className="mx-auto h-10 w-10 text-accent-foreground" aria-hidden />
-            <h2 className="mt-5 text-3xl font-extrabold text-primary sm:text-4xl">Go further with Sláinte</h2>
+            <h2 className="mt-5 text-3xl font-extrabold text-primary sm:text-4xl">Go further with Sláinte+</h2>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-snug text-muted-foreground sm:text-lg">
-              A free account keeps your full scan history, shows trends over time, and unlocks personalised better-choice suggestions. Premium features are built for people who want to take control of what they put in their body.
+              A free account keeps your full scan history, shows trends over time, and unlocks personalised better-choice suggestions.
+              <br /><br />
+              Premium features are built for people who want to take control of what they put in their body.
             </p>
           </Reveal>
           <div className="mt-10 grid gap-5 sm:grid-cols-3">
-            <Feature icon={<ListChecks className="h-6 w-6" />} title="History" body="Every scan saved, searchable, and deletable." />
-            <Feature icon={<Zap className="h-6 w-6" />} title="Insights" body="See which brands and categories score best for you." />
-            <Feature icon={<ShieldCheck className="h-6 w-6" />} title="Better choices" body="Swap to higher-scoring alternatives in the same aisle." />
+            <Feature icon={<ListChecks className="h-6 w-6" />} title="Offline Scanning" body="Scan when you are not connected to the internet." />
+            <Feature icon={<Zap className="h-6 w-6" />} title="AI Shopping Assistance" body="Set up meal plans, workout plans and become your personal assitant." />
+            <Feature icon={<ShieldCheck className="h-6 w-6" />} title="Deeper Insights" body="Be productive with the data from the food or products you consume." />
           </div>
           <div className="mt-12 flex flex-col items-center gap-4">
             <Button asChild className="h-14 rounded-full px-9 text-base font-bold">
