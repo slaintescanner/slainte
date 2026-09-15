@@ -36,48 +36,16 @@ function ContactPage() {
           <>
             <p>We want Sláinte to be useful, accurate and easy to understand.</p>
             <p>
-              Email{" "}
-              <a
-                href="mailto:hello@nura.app"
-                className="font-bold text-primary underline underline-offset-4"
-              >
-                hello@nura.app
-              </a>{" "}
-              with product corrections, ingredient questions, feedback, product requests, partnership
-              enquiries, press enquiries or anything else.
+              Answer three quick questions below and it lands straight with us — product corrections,
+              ingredient questions, feedback, partnership or press enquiries.
             </p>
           </>
         }
       />
 
-      <Block tone="card" title="What to get in touch about">
-        <Points
-          items={[
-            "Product corrections",
-            "Ingredient questions",
-            "Feedback",
-            "Product requests",
-            "Partnership enquiries",
-            "Press enquiries",
-            "General questions",
-          ]}
-        />
-      </Block>
-
-      <Block title="Product corrections">
-        <p>If a product label has changed, tell us. Include:</p>
-        <div className="pt-4">
-          <Points
-            items={[
-              "Product name",
-              "Brand",
-              "Country",
-              "What changed",
-              "Photograph of the current label if possible",
-            ]}
-          />
-        </div>
-      </Block>
+      <Section tone="card">
+        <ContactForm />
+      </Section>
 
       <Disclaimer>
         Please do not send medical records, sensitive health information or private medical details. For
