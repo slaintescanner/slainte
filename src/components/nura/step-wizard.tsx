@@ -93,7 +93,7 @@ function WhatsInsideScreen() {
 
 function StepPhone({ children }: { children: ReactNode }) {
   return (
-    <PhoneMockup className="max-w-[220px] border-card/20 shadow-2xl">{children}</PhoneMockup>
+    <PhoneMockup className="max-w-[200px] border-card/20 shadow-2xl">{children}</PhoneMockup>
   );
 }
 
