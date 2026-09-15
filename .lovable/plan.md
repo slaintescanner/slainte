@@ -4,8 +4,8 @@
 
 On the Story page ("The Problem" section), the L'Oréal Elvive Extraordinary Oil phone keeps its four ingredient rows, but the **BHT** and **Parfum** rows are expanded by default, showing underneath each one the same explanation the app displays when a row expands on a product page — verbatim from the app's own ingredient data, nothing invented:
 
-- **BHT** — "A synthetic antioxidant flagged as a suspected endocrine disruptor and reviewed by the EU for its safety in cosmetics. There are gentler alternatives, so its presence pulls the score down."
-- **Parfum** — "\"Fragrance\" can hide dozens of undeclared components, including known allergens. There is no way to tell from the label what is actually in it."
+- **BHT** — "Keeps the oils in the formula from going off. In animal studies, high doses interfered with hormones, the thyroid and reproduction, so it's treated as a suspected hormone disruptor and the EU is still reviewing it for cosmetics. Effects in people aren't proven, and gentler alternatives exist."
+- **Parfum** — "One word that can stand for dozens of undeclared scent chemicals, including known allergens — the label doesn't have to say which. Undeclared fragrance is one of the most common causes of cosmetic rashes and skin allergy."
 
 The Clean & Clear phone beside it stays exactly as it is (rows collapsed).
 
