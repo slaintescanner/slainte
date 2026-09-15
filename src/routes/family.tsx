@@ -38,7 +38,11 @@ function StoryPage() {
         intro={
           <>
             <p>
-              Sláinte was started by Dylan O'Farrell, a 30-year-old from Ireland who got serious about fitness and then watched people he loved struggle with preventable health problems. The more he read, the more he realised the food system wasn't designed to help anyone understand what they were actually eating.
+              Sláinte was started by me, Dylan O'Farrell, a 30 year old from Ireland.
+
+I got serious about fitness and health when I started watching the people I love struggle with preventable health problems.
+
+The more I read, the more I realised the food system wasn't designed to help anyone understand what they were actually eating, and ingredients in simple everyday products have stuff in them that sound like they could fuel a rocket to mars.
             </p>
             <p>
               This is the story of why we built a scanner that tells the truth.
