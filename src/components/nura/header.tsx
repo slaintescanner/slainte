@@ -72,12 +72,6 @@ export function Header() {
                 Our Story
               </Link>
               <Link
-                to="/sovereignty"
-                className="hidden text-sm font-bold text-foreground underline-offset-8 hover:underline sm:inline"
-              >
-                Sovereignty
-              </Link>
-              <Link
                 to="/together"
                 className="hidden text-sm font-bold text-foreground underline-offset-8 hover:underline sm:inline"
               >
