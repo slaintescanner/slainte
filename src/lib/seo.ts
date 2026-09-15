@@ -1,3 +1,5 @@
+const SITE_ORIGIN = "https://slainte.lovable.app";
+
 export type MetaEntry = Record<string, string>;
 
 export function pageHead({
@@ -11,6 +13,7 @@ export function pageHead({
   path: string;
   type?: string;
 }) {
+  const url = `${SITE_ORIGIN}${path}`;
   return {
     meta: [
       { title },
@@ -18,10 +21,10 @@ export function pageHead({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: type },
-      { property: "og:url", content: path },
+      { property: "og:url", content: url },
       { name: "twitter:card", content: "summary_large_image" },
     ] as MetaEntry[],
-    links: [{ rel: "canonical", href: path }],
+    links: [{ rel: "canonical", href: url }],
   };
 }
 
