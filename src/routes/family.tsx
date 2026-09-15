@@ -4,6 +4,11 @@ import { Section, Reveal } from "@/components/nura/section";
 import { Button } from "@/components/ui/button";
 import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
 import { Heart, MapPin, Scale, Rocket, CheckCircle, ArrowRight } from "lucide-react";
+import momentImg from "@/assets/story/moment.jpg";
+import irelandImg from "@/assets/story/ireland.jpg";
+import problemImg from "@/assets/story/problem.jpg";
+import solutionImg from "@/assets/story/solution.jpg";
+import believeImg from "@/assets/story/believe.jpg";
 
 const title = "Our Story — why Sláinte exists";
 const description =
@@ -72,7 +77,7 @@ The more I read, the more I realised the food system wasn't designed to help any
           </aside>
 
           <div className="space-y-20">
-            <StorySection id="moment" icon={<Heart className="h-6 w-6" />} title="The moment it clicked">
+            <StorySection id="moment" icon={<Heart className="h-6 w-6" />} title="The moment it clicked" image={{ src: momentImg, alt: "Illustration of a protein bar turned around to reveal a long ingredient list" }}>
               <p>It started with my grandad.</p>
               <p>
                 He developed a severe intolerance to gluten, followed by serious gut problems that left him unable to eat properly. At his worst, he had dropped from around 15 stone to 9. He ended up in hospital. He was desperately unwell. And for a while, we genuinely thought we could lose him.
