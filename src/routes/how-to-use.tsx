@@ -26,7 +26,7 @@ function HowToUsePage() {
   return (
     <PageShell>
       <PageHero
-        className="pb-0"
+        className="pb-0 sm:pb-0"
         h1="How to use Sláinte"
         lead="No chemistry degree required."
         intro={
