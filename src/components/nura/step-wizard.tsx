@@ -58,7 +58,7 @@ const STEPS: Step[] = [
 
 export function StepWizard() {
   const [active, setActive] = useState(0);
-  const step = STEPS[active];
+  const step = STEPS[active]!;
   const isFirst = active === 0;
   const isLast = active === STEPS.length - 1;
 
