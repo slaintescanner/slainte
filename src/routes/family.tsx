@@ -6,6 +6,7 @@ import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
 import { Heart, MapPin, Scale, Rocket, CheckCircle, ArrowRight } from "lucide-react";
 import { StoryScorePhone, StoryIngredientsPhone, StoryCosmeticPhone } from "@/components/nura/story-phone";
 import { IrelandShape } from "@/components/nura/ireland-shape";
+import { CurlyArrow } from "@/components/nura/curly-arrow";
 import fulfilImage from "@/assets/fulfil-brownie.jpg.asset.json";
 import oatsImage from "@/assets/flahavans-multiseed.jpg.asset.json";
 import cleanclearImage from "@/assets/clean-clear-scrub.jpg.asset.json";
