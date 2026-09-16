@@ -110,6 +110,159 @@ const KNOWN: KnownIngredient[] = [
     evidence: "strong",
   },
   {
+    match: /cocoa (?:butter|mass|solids|liquor|powder)|fat[- ]reduced cocoa|\bcacao\b|shea butter|beurre de (?:cacao|karit[eé])/i,
+    name: "Cocoa ingredient",
+    concern: "none",
+    role: "Chocolate base",
+    explanation:
+      "The cocoa part of chocolate. No attention flags of its own; the sugar and saturated fat around it are what the nutrition score reflects.",
+    evidence: "strong",
+  },
+  {
+    match: /peanut butter|almond butter|cashew butter|nut butter/i,
+    name: "Nut butter",
+    concern: "none",
+    role: "Ground nut paste",
+    explanation:
+      "Ground nuts, so it brings protein, fibre and unsaturated fat. A common allergen worth checking if nuts are an issue for you.",
+    evidence: "strong",
+  },
+  {
+    match:
+      /\bniacin\b|\bthiamin\b|riboflavin|folic acid|pantothenic acid|\bvitamins?\b|vitamin [abcdek]\d?\b|\bcalcium carbonate\b|ferrous (?:fumarate|sulphate|sulfate)|\biron\b|\bzinc oxide\b|\bpotassium iodide\b/i,
+    name: "Added vitamin or mineral",
+    concern: "none",
+    role: "Fortification",
+    explanation:
+      "A nutrient added back into the food, often because law or custom requires it. No attention flags at the levels used.",
+    evidence: "strong",
+  },
+  {
+    match: /^(?:water|carbonated water|spring water|filtered water|eau|acqua|wasser|agua)$/i,
+    name: "Water",
+    concern: "none",
+    role: "Base liquid",
+    explanation: "Plain water. It dilutes everything else and carries no attention flags.",
+    evidence: "strong",
+  },
+  {
+    match:
+      /wheat ?_? ?flour|wholemeal|wholegrain|whole grain|rye flour|rice flour|oat flour|spelt|semolina|malted barley|barley malt|\bbarley\b|\bwheat\b|\bgluten\b|soya? flour|\bmaize\b|corn ?flour|\boats?\b|\brice\b|\brye\b|\bquinoa\b|\bbuckwheat\b|\bfarine\b|\bharina\b/i,
+    name: "Cereal or flour",
+    concern: "none",
+    role: "Cereal base",
+    explanation:
+      "A grain or flour making up the body of the food. Wholegrain versions bring more fibre; several of these are gluten sources.",
+    evidence: "strong",
+  },
+  {
+    match: /modified (?:maize|corn|potato|tapioca|wheat)? ?starch|modified starch/i,
+    name: "Modified starch",
+    concern: "low",
+    role: "Thickener and texture",
+    explanation:
+      "Starch treated so it thickens reliably. A sign of processing rather than a health flag in itself.",
+    evidence: "moderate",
+  },
+  {
+    match: /\b(?:potato|maize|corn|tapioca|wheat|rice|pea) starch\b|^starch$|\bamidon\b/i,
+    name: "Starch",
+    concern: "none",
+    role: "Thickener and texture",
+    explanation: "A plain starch used to bind or thicken. No attention flags.",
+    evidence: "strong",
+  },
+  {
+    match:
+      /rapeseed|sunflower oil|\bsunflower\b|olive oil|\bolive\b|coconut oil|\bcoconut\b|vegetable oils?|vegetable fats?|shea (?:oil|fat)|\brice bran oil\b|\bhuile\b/i,
+    name: "Vegetable oil or fat",
+    concern: "none",
+    role: "Fat for texture and cooking",
+    explanation:
+      "A plant oil or fat. Mostly unsaturated, apart from coconut, so the amount matters more than the ingredient itself.",
+    evidence: "strong",
+  },
+  {
+    match: /\bpeanuts?\b|\balmonds?\b|\bhazelnuts?\b|\bcashews?\b|\bwalnuts?\b|\bpistachios?\b|\bpecans?\b|seeds?\b|\bsesame\b|\btahini\b/i,
+    name: "Nuts or seeds",
+    concern: "none",
+    role: "Whole food ingredient",
+    explanation:
+      "Whole nuts or seeds, bringing protein, fibre and unsaturated fat. Also a declared allergen group.",
+    evidence: "strong",
+  },
+  {
+    match:
+      /\bspices?\b|\bherbs?\b|black pepper|\bpepper\b|\bturmeric\b|\bpaprika\b|\bbasil\b|\bparsley\b|\boregano\b|\bcumin\b|\bcinnamon\b|\bginger\b|\bcoriander\b|\bchilli\b|\bthyme\b|\brosemary\b|garlic(?: powder| pur[eé]e)?|onions?(?: powder)?|\bcelery\b|\bmustard\b/i,
+    name: "Herb, spice or aromatic",
+    concern: "none",
+    role: "Flavour",
+    explanation:
+      "A culinary herb, spice or aromatic used for flavour. No attention flags; celery and mustard are declared allergens.",
+    evidence: "strong",
+  },
+  {
+    match:
+      /\btomato(?:es)?\b|\bcarrots?\b|\bpotatoes?\b|\bapples?\b|\bdates?\b|\braisins?\b|\bsultanas?\b|\bbananas?\b|\bstrawberr\w+|\bblueberr\w+|\bpeas\b|\bspinach\b|\bpeppers\b|\bcourgette\b|\bmushrooms?\b|\bchickpeas?\b|\blentils?\b|\bbeans?\b|fruit pur[eé]e|vegetable pur[eé]e/i,
+    name: "Fruit, vegetable or pulse",
+    concern: "none",
+    role: "Whole food ingredient",
+    explanation: "A whole fruit, vegetable or pulse. These are the ingredients the score rewards.",
+    evidence: "strong",
+  },
+  {
+    match: /yeast extract|\byeast\b|\blevure\b/i,
+    name: "Yeast or yeast extract",
+    concern: "none",
+    role: "Raising agent or savoury flavour",
+    explanation:
+      "Baker's yeast raises dough; yeast extract adds a savoury, salty taste through naturally occurring glutamates. No attention flags.",
+    evidence: "strong",
+  },
+  {
+    match: /spirit vinegar|\bvinegar\b|\bvinaigre\b|lemon juice|lime juice|citrus juice/i,
+    name: "Vinegar or citrus juice",
+    concern: "none",
+    role: "Acid for taste and keeping quality",
+    explanation: "A kitchen acid used for tang and shelf life. No attention flags.",
+    evidence: "strong",
+  },
+  {
+    match: /\bhoney\b|\bmolasses\b|\bmiel\b|invert sugar syrup|\bagave\b|fruit juice concentrate|rice syrup|golden syrup|\btreacle\b/i,
+    name: "Free sugar syrup",
+    concern: "low",
+    role: "Sweetener",
+    explanation:
+      "Counts as free sugars just like table sugar, whatever the source. The nutrition part of the score already reflects the amount.",
+    evidence: "strong",
+  },
+  {
+    match: /mono ?- ?and diglycerides|mono- and di-glycerides|diglycerides of fatty acids/i,
+    name: "Mono- and diglycerides of fatty acids",
+    concern: "low",
+    role: "Emulsifier",
+    explanation:
+      "A fat-based emulsifier that keeps oil and water mixed. Authorised in the EU; mainly a marker of an industrial recipe.",
+    evidence: "moderate",
+  },
+  {
+    match: /\bpectin\b|gellan gum|guar gum|locust bean gum|xanthan gum|\bcarrageenan\b|\bagar\b|\binulin\b|chicory root fibre|\bpsyllium\b/i,
+    name: "Plant fibre or gum",
+    concern: "none",
+    role: "Thickener or added fibre",
+    explanation:
+      "A plant fibre or gum used to thicken or set. Well tolerated, though large amounts of gums can unsettle some stomachs.",
+    evidence: "moderate",
+  },
+  {
+    match: /raising agents?|sodium bicarbonate|bicarbonate of soda|baking powder|\bcream of tartar\b/i,
+    name: "Raising agent",
+    concern: "none",
+    role: "Makes baked goods rise",
+    explanation: "A baking salt that lifts dough. No attention flags at the levels used.",
+    evidence: "strong",
+  },
+  {
     match: /whey|lactoserum|lactos[eé]rum|\bmilk\b|\blait\b|leche|milch|cream|cr[eè]me|butter|beurre/i,
     name: "Dairy ingredient",
     concern: "none",
