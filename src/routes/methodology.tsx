@@ -5,7 +5,6 @@ import {
   PageCta,
   PageHero,
   PageShell,
-  Points,
   RelatedLinks,
   Sources,
 } from "@/components/nura/page-shell";
