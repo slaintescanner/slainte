@@ -5,13 +5,15 @@
  */
 
 import { useRef, useState } from "react";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Camera, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { readLabelPhoto, type LabelData } from "@/services/products/label.functions";
+import { saveScan, submitProduct } from "@/services/products/products.functions";
 import type { Product } from "@/services/products/types";
 import { ProductScoreView } from "@/components/nura/product-score-view";
+
 
 const MAX_EDGE = 1280;
 
@@ -61,6 +63,9 @@ export function PersonalLabelScan({ barcode }: { barcode: string }) {
   const [error, setError] = useState<string | null>(null);
   const [product, setProduct] = useState<Product | null>(null);
   const read = useServerFn(readLabelPhoto);
+  const submit = useServerFn(submitProduct);
+  const recordScan = useServerFn(saveScan);
+  const queryClient = useQueryClient();
 
   const readMutation = useMutation({
     mutationFn: async (files: File[]) => {
@@ -78,6 +83,28 @@ export function PersonalLabelScan({ barcode }: { barcode: string }) {
     onError: () => setError("Could not read that label. Please try again."),
   });
 
+  // Only what the photo actually showed is written, and only when asked.
+  const save = useMutation({
+    mutationFn: async () => {
+      if (!product) return;
+      await submit({
+        data: {
+          barcode,
+          name: product.name,
+          ...(product.brand ? { brand: product.brand } : {}),
+          ...(product.ingredientsText ? { ingredientsText: product.ingredientsText } : {}),
+          nutriments: product.nutriments,
+          source: "label_photo" as const,
+        },
+      });
+      await recordScan({ data: { barcode } });
+    },
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["product", barcode] });
+      void queryClient.invalidateQueries({ queryKey: ["scans"] });
+    },
+  });
+
   if (product) {
     return (
       <div className="space-y-4">
@@ -91,7 +118,23 @@ export function PersonalLabelScan({ barcode }: { barcode: string }) {
           </p>
         </div>
         <ProductScoreView product={product} />
-        <div className="flex justify-center">
+        <div className="flex flex-col items-center gap-2">
+          <Button
+            type="button"
+            disabled={save.isPending || save.isSuccess}
+            onClick={() => save.mutate()}
+            className="h-12 rounded-full px-7 text-base font-bold"
+          >
+            {save.isPending ? "Saving…" : save.isSuccess ? "Saved" : "Save this product"}
+          </Button>
+          {save.isSuccess ? (
+            <p className="text-xs text-muted-foreground">Saved to your scans.</p>
+          ) : null}
+          {save.isError ? (
+            <p className="text-xs text-muted-foreground">
+              That didn't save. Please try again in a moment.
+            </p>
+          ) : null}
           <Button
             type="button"
             variant="ghost"
@@ -99,6 +142,7 @@ export function PersonalLabelScan({ barcode }: { barcode: string }) {
             onClick={() => {
               setProduct(null);
               setError(null);
+              save.reset();
             }}
           >
             Take another photo
@@ -107,6 +151,7 @@ export function PersonalLabelScan({ barcode }: { barcode: string }) {
       </div>
     );
   }
+
 
   return (
     <section className="space-y-4 rounded-2xl border border-border bg-card p-6 text-center">

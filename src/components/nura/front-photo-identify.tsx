@@ -5,11 +5,13 @@
  */
 
 import { useRef, useState } from "react";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Loader2, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { identifyFromPhoto, type IdentifyFound } from "@/services/products/identify.functions";
+import { saveScan } from "@/services/products/products.functions";
+
 import { ProductScoreView } from "@/components/nura/product-score-view";
 import { ProductImage } from "@/components/nura/product-image";
 import { shortProductName } from "@/services/products/displayName";
@@ -33,6 +35,8 @@ export function FrontPhotoIdentify({ barcode }: { barcode: string }) {
   const [error, setError] = useState<string | null>(null);
   const [found, setFound] = useState<IdentifyFound | null>(null);
   const identify = useServerFn(identifyFromPhoto);
+  const recordScan = useServerFn(saveScan);
+  const queryClient = useQueryClient();
 
   const mutation = useMutation({
     mutationFn: async (file: File) => {
@@ -49,6 +53,14 @@ export function FrontPhotoIdentify({ barcode }: { barcode: string }) {
       }
     },
     onError: () => setError("That lookup didn't work. Please try again."),
+  });
+
+  const save = useMutation({
+    mutationFn: () => recordScan({ data: { barcode } }),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["product", barcode] });
+      void queryClient.invalidateQueries({ queryKey: ["scans"] });
+    },
   });
 
   if (found) {
@@ -73,7 +85,23 @@ export function FrontPhotoIdentify({ barcode }: { barcode: string }) {
 
         <ProductScoreView product={product} />
 
-        <div className="flex justify-center">
+        <div className="flex flex-col items-center gap-2">
+          <Button
+            type="button"
+            disabled={save.isPending || save.isSuccess}
+            onClick={() => save.mutate()}
+            className="h-12 rounded-full px-7 text-base font-bold"
+          >
+            {save.isPending ? "Saving…" : save.isSuccess ? "Saved" : "Save this product"}
+          </Button>
+          {save.isSuccess ? (
+            <p className="text-xs text-muted-foreground">Saved to your scans.</p>
+          ) : null}
+          {save.isError ? (
+            <p className="text-xs text-muted-foreground">
+              That didn't save. Please try again in a moment.
+            </p>
+          ) : null}
           <Button
             type="button"
             variant="ghost"
@@ -81,6 +109,7 @@ export function FrontPhotoIdentify({ barcode }: { barcode: string }) {
             onClick={() => {
               setFound(null);
               setError(null);
+              save.reset();
             }}
           >
             Not this one?
@@ -89,6 +118,7 @@ export function FrontPhotoIdentify({ barcode }: { barcode: string }) {
       </div>
     );
   }
+
 
   return (
     <section className="space-y-4 rounded-2xl border border-border bg-card p-6 text-center">

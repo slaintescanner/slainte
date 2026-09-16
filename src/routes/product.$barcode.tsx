@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useMutation, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Search } from "lucide-react";
+import { ArrowLeft, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { getProductByBarcode, submitProduct } from "@/services/products/products.functions";
@@ -195,13 +195,21 @@ function AddProduct({ barcode }: { barcode: string }) {
   const [brand, setBrand] = useState("");
   const [ingredientsText, setIngredients] = useState("");
 
-  // As soon as the databases miss, Sláinte goes looking for the barcode itself.
+  // A miss quietly goes looking for the barcode. This is never shown as a step
+  // of its own, and it gives up after 8 seconds so nobody is left waiting.
   const lookup = useQuery({
     queryKey: ["barcode-lookup", barcode],
-    queryFn: () => lookupByBarcode({ data: { barcode } }),
+    queryFn: () =>
+      Promise.race([
+        lookupByBarcode({ data: { barcode } }).catch(() => ({ ok: false as const, message: "" })),
+        new Promise<{ ok: false; message: string }>((resolve) =>
+          setTimeout(() => resolve({ ok: false, message: "" }), 8000),
+        ),
+      ]),
     retry: false,
     staleTime: 1000 * 60 * 15,
   });
+
 
   useEffect(() => {
     if (lookup.data?.ok) {
@@ -227,16 +235,11 @@ function AddProduct({ barcode }: { barcode: string }) {
   if (lookup.isPending) {
     return (
       <div className="space-y-6 text-center">
-        <Search className="mx-auto h-8 w-8 animate-pulse text-primary" aria-hidden />
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Looking this up…</h1>
-        <p className="text-base text-muted-foreground">
-          Barcode {barcode} isn't in the usual databases, so Sláinte is searching the web for it.
-        </p>
+        <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary" aria-hidden />
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Checking this product</h1>
       </div>
     );
   }
-
-  const lookupNote = lookup.data && !lookup.data.ok && lookup.data.message ? lookup.data.message : null;
 
   return (
     <div className="space-y-8">
@@ -245,12 +248,11 @@ function AddProduct({ barcode }: { barcode: string }) {
           We don't have this product yet.
         </h1>
         <p className="text-base text-muted-foreground">
-          Barcode {barcode} is not in any of the databases Sláinte reads, and the web search found
-          nothing we can trust. Imported skincare, own brand groceries and supplements are the
-          usual gaps.
+          Barcode {barcode} is not in any of the databases Sláinte reads. Imported skincare, own
+          brand groceries and supplements are the usual gaps.
         </p>
-        {lookupNote ? <p className="text-sm text-muted-foreground">{lookupNote}</p> : null}
       </div>
+
 
       <FrontPhotoIdentify barcode={barcode} />
 
