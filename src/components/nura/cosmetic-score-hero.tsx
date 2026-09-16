@@ -1,10 +1,26 @@
 import { CircleCheck } from "lucide-react";
 import { bandFor } from "@/services/score/thresholds";
 import type { CosmeticScoreResult } from "@/services/score/cosmeticScore";
+import type { ScoreBand } from "@/services/score/types";
 
-/** Score panel for personal-care products, scored on the label alone. */
-export function CosmeticScoreHero({ result }: { result: CosmeticScoreResult }) {
+/** Cleaning products are not eaten or left on skin, so they get their own line. */
+const HOUSEHOLD_VERDICT: Record<ScoreBand, string> = {
+  Excellent: "Few ingredients of concern for a cleaning product.",
+  Good: "A reasonable choice, with a couple of ingredients to note.",
+  Poor: "Several ingredients here are worth handling with care.",
+  Bad: "Harsh ingredients. Use gloves and ventilate the room.",
+};
+
+/** Score panel for personal-care and household products, scored on the label alone. */
+export function CosmeticScoreHero({
+  result,
+  household = false,
+}: {
+  result: CosmeticScoreResult;
+  household?: boolean;
+}) {
   const tier = bandFor(result.score);
+  const verdict = household ? HOUSEHOLD_VERDICT[tier.band] : tier.verdict;
 
   return (
     <section className="rounded-3xl border border-border bg-card px-5 py-6 sm:px-7">
@@ -23,7 +39,7 @@ export function CosmeticScoreHero({ result }: { result: CosmeticScoreResult }) {
           <p className={`pt-1 text-2xl font-bold tracking-tight ${tier.text}`}>{tier.band}</p>
           <p className="flex items-center justify-center gap-2 pt-1 text-sm text-muted-foreground sm:justify-start">
             <CircleCheck className={`h-4 w-4 shrink-0 ${tier.text}`} aria-hidden />
-            {tier.verdict}
+            {verdict}
           </p>
           <ul className="space-y-1 pt-3 text-sm text-muted-foreground">
             {result.reasons.map((reason) => (
@@ -31,8 +47,9 @@ export function CosmeticScoreHero({ result }: { result: CosmeticScoreResult }) {
             ))}
           </ul>
           <p className="pt-3 text-xs text-muted-foreground">
-            Scored on the ingredient list, the way personal-care products are judged. There is no
-            nutrition panel on a wash.
+            {household
+              ? "Scored on the ingredient list, the way cleaning products are judged. There is no nutrition panel on a cleaner."
+              : "Scored on the ingredient list, the way personal-care products are judged. There is no nutrition panel on a wash."}
           </p>
         </div>
       </div>
