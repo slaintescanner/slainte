@@ -1,7 +1,6 @@
 import { useCountUp } from "@/hooks/use-reveal";
 import { Reveal, Section } from "./section";
 import { ScoreBadge } from "./phone-mockup";
-import { Mascot } from "./mascot";
 
 const attributes = [
   { label: "Protein", value: "High" },

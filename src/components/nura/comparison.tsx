@@ -136,7 +136,6 @@ const pairs: { id: string; label: string; lower: Item; better: Item }[] = [
 
 function ProductCard({ item, recommended }: { item: Item; recommended: boolean }) {
   const tier = bandFor(item.score);
-  const isRecommended = recommended && item.score >= 50;
   return (
     <div
       className={
@@ -178,9 +177,7 @@ function ProductCard({ item, recommended }: { item: Item; recommended: boolean }
       <p className="mt-5 flex items-center justify-center gap-2 rounded-full bg-surface px-4 py-2.5 text-sm font-extrabold text-primary">
         <AppleMark className="h-5 w-5 shrink-0" />
         {recommended
-          ? isRecommended
-            ? "Sláinte recommends this one"
-            : "Better of the two"
+          ? "Sláinte recommends this one"
           : "Lower scoring option"}
       </p>
     </div>
@@ -207,7 +204,6 @@ export function Comparison() {
     <Section>
       <SectionHeading
         title="Product Alternatives."
-        copy="."
       />
       <Reveal className="mx-auto mt-6 max-w-3xl">
         <Carousel setApi={setApi} opts={{ loop: true, align: "start" }}>

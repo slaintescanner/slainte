@@ -73,8 +73,8 @@ export function Categories() {
   return (
     <Section className="relative overflow-hidden">
       <SectionHeading
-        title="With more coming soon!"
-        copy="You deserve to know what's in the stuff you use. Everday products contain additives that are still being evaluated for their potential effects."
+        title="More categories coming soon."
+        copy="You deserve to know what's in the stuff you use. Everyday products contain additives that are still being evaluated for their potential effects."
       />
       <div className="mt-12 grid gap-4 lg:grid-cols-2">
         {groups.map((group, index) => (
