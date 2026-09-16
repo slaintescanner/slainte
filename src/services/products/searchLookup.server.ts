@@ -59,6 +59,7 @@ async function call<T>(path: string, body: unknown, attempt = 0): Promise<T | nu
     method: "POST",
     headers: request.headers,
     body: JSON.stringify(body),
+    signal: AbortSignal.timeout(8_000),
   });
   if (!response.ok) {
     // Only rate limits and server faults are worth a single retry.
