@@ -3,8 +3,8 @@
 ## A. Homepage corrections (approved earlier, never implemented)
 
 1. **Route renames** — `/family` → `/story`, `/together` → `/media`.
-   - New route files hold the page content; `family.tsx` and `together.tsx` become redirect stubs (same pattern as `about.tsx` → now redirects to `/story`).
-   - Header, footer, and all in-page links updated to the new paths; sitemap adds `/story` and `/media`, drops `/family` and `/together`.
+  - New route files hold the page content; `family.tsx` and `together.tsx` become redirect stubs (same pattern as `about.tsx` → now redirects to `/story`).
+  - Header, footer, and all in-page links updated to the new paths; sitemap adds `/story` and `/media`, drops `/family` and `/together`.
 2. **Single H1 on the homepage** — keep "Make better choices for your health." as the only H1; the visually-hidden "Sláinte: scan food and supplements" becomes an H2.
 3. **Logo asset rename** — `nura-apple.png` → `slainte-apple.png` (registered fresh, all references updated, old asset deleted).
 4. **Share image (og:image)** — add a permanently hosted share card from project assets so link previews don't depend on the platform auto-screenshot; wire it into `pageHead`.
@@ -25,6 +25,8 @@
 - Junk/placeholder product names from lookups — clean up how?
 - Sugary-drink caps — make full-sugar fizzy drinks score harsher?
 - The carousel "Offline Scanning" apple is still red (not logo green) — recolour too?
+
+The scanner currently doesn't work or takes way to long to look up stuff, we need a plan to get a larger database.
 
 ## Verification
 
