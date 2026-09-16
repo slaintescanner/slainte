@@ -131,7 +131,11 @@ const CLAIM_RULES: Rule[] = [
   },
   {
     when: (f) =>
-      /\bveg|salad|garden|vegetable|\bsoup\b|beans/.test(f.text) && at(f.salt, saltHigh),
+      /baked beans|\bsoup\b|tinned vegetable|canned vegetable|pickle|\bolives\b|sauerkraut/.test(
+        f.text,
+      ) &&
+      !/spread|margarine|\boil\b|dressing|cheese|butter|bouillon|stock|gravy/.test(f.text) &&
+      at(f.salt, saltHigh),
     line: () => "Vegetables carrying a salt load.",
   },
   {
@@ -232,6 +236,14 @@ export function productOneLiner(product: Product, score: SláinteScoreResult): s
   return score.criticalFlag ? CRITICAL_VERDICT : tier.verdict;
 }
 
+/** The reference name of a finding, only when it is clean enough to print. */
+function findingName(entry: { known: boolean; group?: string | undefined } | undefined) {
+  if (!entry?.known) return null;
+  const group = entry.group?.trim();
+  if (!group || group.length > 30 || group.split(/\s+/).length > 4) return null;
+  return group;
+}
+
 /** The headline sentence for a personal-care or cleaning product. */
 export function cosmeticOneLiner(
   result: CosmeticScoreResult,
@@ -240,6 +252,7 @@ export function cosmeticOneLiner(
 ): string {
   const { counts, unratedCount, ingredients } = result;
   const worst = ingredients.find((entry) => entry.known && entry.concern === "high");
+  const worstName = findingName(worst);
   const total = ingredients.length;
 
   if (counts.high >= 2) {
@@ -249,7 +262,9 @@ export function cosmeticOneLiner(
   }
 
   if (worst) {
-    return `${worst.displayName} alone decides this score.`;
+    return worstName
+      ? `${worstName} is what caps this score.`
+      : "One high-risk ingredient caps this score.";
   }
 
   if (counts.moderate >= 3) {
@@ -260,7 +275,10 @@ export function cosmeticOneLiner(
 
   if (counts.moderate > 0) {
     const note = ingredients.find((entry) => entry.known && entry.concern === "moderate");
-    return note ? `${note.displayName} is the main thing to note.` : fallback;
+    const noteName = findingName(note);
+    return noteName
+      ? `${noteName} is the main thing to note.`
+      : "One ingredient here is worth watching.";
   }
 
   if (total > 0 && total <= 8 && unratedCount === 0) {
