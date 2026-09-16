@@ -1,0 +1,275 @@
+/**
+ * One-line verdicts. Every line is picked by an ordered rule list that reads
+ * only values the scoring engine already produced for that exact product plus
+ * the words printed on the product's own name and category. Nothing here is
+ * estimated, invented or generated: the same product always gets the same line,
+ * and when no rule fits with confidence the existing band verdict is used.
+ */
+
+import type { Product } from "@/services/products/types";
+import type { CosmeticScoreResult } from "./cosmeticScore";
+import { NUTRIENT_CUTOFFS, CRITICAL_VERDICT, bandFor } from "./thresholds";
+import type { SláinteScoreResult } from "./types";
+
+/** Everything the pack calls itself, lowercased, for the claim rules. */
+function claimText(product: Product): string {
+  return [
+    product.name,
+    product.brand ?? "",
+    product.category ?? "",
+    ...(product.nutriments.categoryTags ?? []),
+    ...(product.nutriments.labels ?? []),
+  ]
+    .join(" ")
+    .toLowerCase();
+}
+
+function ingredientCount(product: Product): number {
+  if (!product.ingredientsText) return 0;
+  return product.ingredientsText.split(/[,;]/).filter((part) => part.trim().length > 1).length;
+}
+
+interface Facts {
+  text: string;
+  sugars: number | undefined;
+  satFat: number | undefined;
+  salt: number | undefined;
+  fibre: number | undefined;
+  protein: number | undefined;
+  additives: number;
+  sweeteners: number;
+  nova: number | undefined;
+  ingredients: number;
+  score: number;
+  critical: boolean;
+}
+
+function factsFor(product: Product, score: SláinteScoreResult): Facts {
+  const n = product.nutriments;
+  return {
+    text: claimText(product),
+    sugars: n.sugars100g,
+    satFat: n.saturatedFat100g,
+    salt: n.salt100g,
+    fibre: n.fibre100g,
+    protein: n.protein100g,
+    additives: score.additives.length,
+    sweeteners: score.sweetenerCount,
+    nova: product.novaGroup,
+    ingredients: ingredientCount(product),
+    score: score.score,
+    critical: score.criticalFlag,
+  };
+}
+
+const at = (value: number | undefined, min: number): boolean =>
+  typeof value === "number" && value >= min;
+const under = (value: number | undefined, max: number): boolean =>
+  typeof value === "number" && value < max;
+
+const { sugarsHigh, sugarsLow, saltHigh, fibreGood } = NUTRIENT_CUTOFFS;
+/** Drinks carry their sugar in a larger serving, so the bar sits lower. */
+const DRINK_SUGARS_HIGH = 9;
+
+interface Rule {
+  when: (f: Facts) => boolean;
+  line: (f: Facts) => string;
+}
+
+/**
+ * Claim versus reality. Each rule needs the claim word on the pack itself and
+ * the contradicting figure over a cutoff the scoring engine already uses.
+ */
+const CLAIM_RULES: Rule[] = [
+  {
+    when: (f) => /protein/.test(f.text) && at(f.sugars, sugarsHigh) && /\bbar\b/.test(f.text),
+    line: () => "A chocolate bar in protein clothing.",
+  },
+  {
+    when: (f) => /protein/.test(f.text) && at(f.sugars, sugarsHigh),
+    line: () => "Protein on the front, dessert-level sugar on the back.",
+  },
+  {
+    when: (f) =>
+      /sugar ?free|no added sugar|zero sugar|sugarfree|\bzero\b|\bdiet\b/.test(f.text) &&
+      f.sweeteners > 0,
+    line: () => "The sugar left, the sweeteners moved in.",
+  },
+  {
+    when: (f) =>
+      /\blight\b|low fat|reduced fat|fat free|\bslim/.test(f.text) && at(f.sugars, sugarsHigh),
+    line: () => "Fat came out, sugar went in.",
+  },
+  {
+    when: (f) =>
+      /natural|no nasties|nothing artificial|\bpure\b|\bhonest\b|clean label/.test(f.text) &&
+      f.additives >= 3,
+    line: () => "Natural on the front, a lab list on the back.",
+  },
+  {
+    when: (f) =>
+      /\bkids?\b|junior|children|toddler|\bmini(?:s)?\b/.test(f.text) && at(f.sugars, sugarsHigh),
+    line: () => "Sold for children, sweetened like a dessert.",
+  },
+  {
+    when: (f) =>
+      /juice|smoothie|fruit drink|nectar|cordial|squash/.test(f.text) &&
+      at(f.sugars, DRINK_SUGARS_HIGH) &&
+      under(f.fibre, 2),
+    line: () => "Fruit without the fruit's brakes.",
+  },
+  {
+    when: (f) =>
+      /wholegrain|wholemeal|granola|muesli|\boats?\b|cereal|porridge|breakfast/.test(f.text) &&
+      at(f.sugars, sugarsHigh),
+    line: () => "Breakfast with a dessert's sugar load.",
+  },
+  {
+    when: (f) =>
+      /yog(?:h)?urt|\bskyr\b|fromage frais/.test(f.text) && at(f.sugars, sugarsHigh),
+    line: () => "Yogurt with the sugar of a pudding.",
+  },
+  {
+    when: (f) =>
+      /\bveg|salad|garden|vegetable|\bsoup\b|beans/.test(f.text) && at(f.salt, saltHigh),
+    line: () => "Vegetables carrying a salt load.",
+  },
+  {
+    when: (f) =>
+      /health|wellness|wellbeing|balance|goodness|nutri|vital|super ?food/.test(f.text) &&
+      f.score < 50,
+    line: () => "Wellness wording, weak numbers.",
+  },
+  {
+    when: (f) => /energy|boost|sport|isotonic|recovery/.test(f.text) && at(f.sugars, DRINK_SUGARS_HIGH),
+    line: () => "Sold as fuel, built on sugar.",
+  },
+];
+
+/** One number, or one ingredient, decides the score. */
+const DRIVER_RULES: Rule[] = [
+  {
+    when: (f) => f.critical,
+    line: () => "One high-concern ingredient decides this whole score.",
+  },
+  {
+    when: (f) => f.sweeteners >= 2,
+    line: () => "Built on sweeteners rather than food.",
+  },
+  {
+    when: (f) => at(f.salt, saltHigh * 2),
+    line: () => "Salt is the whole story here.",
+  },
+  {
+    when: (f) => at(f.sugars, sugarsHigh * 2),
+    line: () => "Sugar is doing all the damage.",
+  },
+  {
+    when: (f) => at(f.satFat, 10),
+    line: () => "Saturated fat is what pulls this down.",
+  },
+  {
+    when: (f) => f.additives >= 5 && f.score < 50,
+    line: (f) => `${f.additives} additives on one short label.`,
+  },
+  {
+    when: (f) => f.nova === 4 && f.score < 50,
+    line: () => "Heavily processed, however the front of the pack reads.",
+  },
+  {
+    when: (f) => at(f.salt, saltHigh),
+    line: () => "Salt is the main thing holding this back.",
+  },
+  {
+    when: (f) => at(f.sugars, sugarsHigh),
+    line: () => "Sugar is the main thing holding this back.",
+  },
+  {
+    when: (f) => at(f.satFat, 5),
+    line: () => "Saturated fat is the main thing holding this back.",
+  },
+];
+
+/** Nothing to warn about, so the line says what is actually good. */
+const GOOD_RULES: Rule[] = [
+  {
+    when: (f) => f.ingredients > 0 && f.ingredients <= 5 && f.additives === 0,
+    line: () => "Short list, real food, nothing hiding.",
+  },
+  {
+    when: (f) => at(f.fibre, fibreGood) && under(f.sugars, sugarsLow),
+    line: () => "High in fibre and low in everything that counts against it.",
+  },
+  {
+    when: (f) => at(f.protein, 10) && under(f.sugars, sugarsLow) && under(f.satFat, 1.5),
+    line: () => "Real protein, without the sugar.",
+  },
+  {
+    when: (f) => f.additives === 0,
+    line: () => "Nothing on this label needs a second look.",
+  },
+];
+
+/** The headline sentence for a food or drink product. */
+export function productOneLiner(product: Product, score: SláinteScoreResult): string {
+  const facts = factsFor(product, score);
+  const tier = bandFor(score.score);
+
+  for (const rule of CLAIM_RULES) {
+    if (rule.when(facts)) return rule.line(facts);
+  }
+
+  if (score.score < 75) {
+    for (const rule of DRIVER_RULES) {
+      if (rule.when(facts)) return rule.line(facts);
+    }
+  } else {
+    for (const rule of GOOD_RULES) {
+      if (rule.when(facts)) return rule.line(facts);
+    }
+  }
+
+  return score.criticalFlag ? CRITICAL_VERDICT : tier.verdict;
+}
+
+/** The headline sentence for a personal-care or cleaning product. */
+export function cosmeticOneLiner(
+  result: CosmeticScoreResult,
+  household: boolean,
+  fallback: string,
+): string {
+  const { counts, unratedCount, ingredients } = result;
+  const worst = ingredients.find((entry) => entry.known && entry.concern === "high");
+  const total = ingredients.length;
+
+  if (counts.high >= 2) {
+    return household
+      ? `${counts.high} harsh ingredients on one label.`
+      : `${counts.high} ingredients here carry a high-risk flag.`;
+  }
+
+  if (worst) {
+    return `${worst.displayName} alone decides this score.`;
+  }
+
+  if (counts.moderate >= 3) {
+    return household
+      ? "No single harsh ingredient, but plenty worth handling with care."
+      : "No single bad actor, just a lot of ingredients worth watching.";
+  }
+
+  if (counts.moderate > 0) {
+    const note = ingredients.find((entry) => entry.known && entry.concern === "moderate");
+    return note ? `${note.displayName} is the main thing to note.` : fallback;
+  }
+
+  if (total > 0 && total <= 8 && unratedCount === 0) {
+    return "A short, mild list.";
+  }
+
+  if (counts.high === 0 && counts.moderate === 0 && total > 0) {
+    return "Nothing on this label needs a second look.";
+  }
+
+  return fallback;
+}
