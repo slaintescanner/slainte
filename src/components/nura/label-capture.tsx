@@ -75,8 +75,16 @@ export function LabelCapture({ barcode, missing }: { barcode: string; missing: s
   });
 
   const saveMutation = useMutation({
-    mutationFn: (confirmed: LabelData) => save({ data: { barcode, label: confirmed } }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["product", barcode] }),
+    mutationFn: async (confirmed: LabelData) => {
+      const result = await save({ data: { barcode, label: confirmed } });
+      // The pack has just been read, so this belongs in the person's scans too.
+      await recordScan({ data: { barcode } });
+      return result;
+    },
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["product", barcode] });
+      void queryClient.invalidateQueries({ queryKey: ["scans"] });
+    },
     onError: () => setError("Could not save this label. Please try again."),
   });
 
