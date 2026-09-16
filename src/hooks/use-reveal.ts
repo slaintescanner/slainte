@@ -12,6 +12,8 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>() {
       setShown(true);
       return;
     }
+    // Threshold 0: fire as soon as any part enters. A fixed fraction (e.g. 0.15)
+    // can exceed the viewport height on very tall sections, so they never reveal.
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -21,7 +23,7 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>() {
           }
         }
       },
-      { threshold: 0.15, rootMargin: "0px 0px -60px 0px" },
+      { threshold: 0, rootMargin: "0px 0px -60px 0px" },
     );
     observer.observe(node);
     return () => observer.disconnect();
