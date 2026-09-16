@@ -17,8 +17,6 @@ const barcodeSchema = z.object({
   forceRefresh: z.boolean().optional(),
 });
 
-/** Cached product rows older than this are re-read from the sources on lookup. */
-const PRODUCT_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 
 type ProductRow = {
@@ -177,12 +175,11 @@ export const getProductByBarcode = createServerFn({ method: "POST" })
       }
 
 
-      // Cached rows go stale: source databases get corrected and Sláinte's own
-      // lookup keeps improving, so re-read once past the TTL, or on request.
-      const cachedAt = new Date(row.updated_at).getTime();
-      const isStale = Number.isFinite(cachedAt) && Date.now() - cachedAt > PRODUCT_CACHE_TTL_MS;
+      // The cache answers immediately, every time. Records are refreshed only
+      // when the person on the product page asks for a fresh read — a scan
+      // never waits on the live sources for a product Sláinte already knows.
       const userWritten = row.source === "community" || row.source === "label_photo";
-      if ((data.forceRefresh || isStale) && !userWritten) {
+      if (data.forceRefresh && !userWritten) {
         try {
           const fresh = await resolveProduct(barcode);
           if (fresh) return await storeResolved(barcode, fresh);
@@ -192,76 +189,7 @@ export const getProductByBarcode = createServerFn({ method: "POST" })
         }
       }
 
-      // Older cache rows were written before we widened the photo lookup, so
-      // backfill the real product photo once instead of leaving a blank tile.
-      if (!row.image_url && row.source !== "community") {
-        try {
-          const fresh = await lookupProduct(barcode);
-          if (fresh?.imageUrl) {
-            await supabaseAdmin
-              .from("products")
-              .update({ image_url: fresh.imageUrl, updated_at: new Date().toISOString() })
-              .eq("barcode", barcode);
-            return {
-              found: true,
-              product: { ...rowToProduct(row), imageUrl: fresh.imageUrl },
-              dataLayer: await safeReadLayer(barcode),
-            };
-          }
-        } catch (error) {
-          console.error("[nura] image backfill failed", error);
-        }
-      }
-
-      // Thin cached rows, common for Irish own-label packs, are refreshed once
-      // so a brand or ingredient list Sláinte can now fill does not stay blank.
-      let row2 = row;
-      if ((!row.brand || !row.ingredients_text) && row.source !== "community" && row.source !== "label_photo") {
-        try {
-          const fresh = await resolveProduct(barcode);
-          if (fresh && (fresh.product.brand || fresh.product.ingredientsText)) {
-            const patch = {
-              name: fresh.product.name || row.name,
-              brand: fresh.product.brand ?? row.brand,
-              ingredients_text: fresh.product.ingredientsText ?? row.ingredients_text,
-              updated_at: new Date().toISOString(),
-            };
-            await supabaseAdmin.from("products").update(patch).eq("barcode", barcode);
-            row2 = { ...row, ...patch } as ProductRow;
-          }
-        } catch (error) {
-          console.error("[nura] thin cache refresh failed", error);
-        }
-      }
-
-      let dataLayer = await safeReadLayer(barcode);
-
-      // A product cached before the richer layer existed gets backfilled once.
-      if (!dataLayer && row.source !== "community") {
-        try {
-          const fresh = await resolveProduct(barcode);
-          if (fresh) {
-            const { ingestProductRecord } = await import("./ingest.server");
-            dataLayer =
-              (await ingestProductRecord({
-                scannedCode: barcode,
-                raw: fresh.raw,
-                source: fresh.source,
-                sourceUrl: fresh.url,
-                apiVersion: fresh.apiVersion,
-                fallbackName: fresh.product.name,
-                fallbackImage: fresh.product.imageUrl ?? null,
-                additiveTags: fresh.product.additives,
-                fieldSources: fresh.fieldSources,
-                sourcesUsed: fresh.sourcesUsed,
-              })) ?? undefined;
-          }
-        } catch (error) {
-          console.error("[nura] product layer backfill failed", error);
-        }
-      }
-
-      return { found: true, product: rowToProduct(row2), dataLayer };
+      return { found: true, product: rowToProduct(row), dataLayer: await safeReadLayer(barcode) };
     }
 
     let found: Awaited<ReturnType<typeof resolveProduct>> = null;
