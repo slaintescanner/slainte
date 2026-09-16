@@ -15,7 +15,7 @@ import { pageHead } from "@/lib/seo";
 
 const title = "Sláinte: Scan barcodes for free";
 const description =
-  "Scan barcodes for free. Understand what's actually in the food, supplements and cosmetics you consume. One simple 0–100 Sláinte Score.";
+  "Scan barcodes for free. Understand what's actually in the food, supplements and cosmetics you buy in Ireland. One simple 0–100 Sláinte Score.";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead({ title, description, path: "/" }),
@@ -27,7 +27,7 @@ function Index() {
     <>
       <Header />
       <main>
-        <h1 className="sr-only">Sláinte: scan food and supplements</h1>
+        <h2 className="sr-only">Sláinte: scan food and supplements</h2>
         <Hero />
         <Steps />
         <ScoreDemo />

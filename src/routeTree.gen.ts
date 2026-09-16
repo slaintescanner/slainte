@@ -19,6 +19,7 @@ import { Route as FamilyRouteImport } from './routes/family'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as HowSlainteWorksRouteImport } from './routes/how-slainte-works'
 import { Route as HowToUseRouteImport } from './routes/how-to-use'
+import { Route as MediaRouteImport } from './routes/media'
 import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RecommendationsRouteImport } from './routes/recommendations'
@@ -26,6 +27,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ScanRouteImport } from './routes/scan'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SovereigntyRouteImport } from './routes/sovereignty'
+import { Route as StoryRouteImport } from './routes/story'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TogetherRouteImport } from './routes/together'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
@@ -104,6 +106,11 @@ const HowToUseRoute = HowToUseRouteImport.update({
   path: '/how-to-use',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MediaRoute = MediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MethodologyRoute = MethodologyRouteImport.update({
   id: '/methodology',
   path: '/methodology',
@@ -137,6 +144,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const SovereigntyRoute = SovereigntyRouteImport.update({
   id: '/sovereignty',
   path: '/sovereignty',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoryRoute = StoryRouteImport.update({
+  id: '/story',
+  path: '/story',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -291,6 +303,7 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRoute
   '/how-slainte-works': typeof HowSlainteWorksRoute
   '/how-to-use': typeof HowToUseRoute
+  '/media': typeof MediaRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
@@ -298,6 +311,7 @@ export interface FileRoutesByFullPath {
   '/scan': typeof ScanRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sovereignty': typeof SovereigntyRoute
+  '/story': typeof StoryRoute
   '/terms': typeof TermsRoute
   '/together': typeof TogetherRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -337,6 +351,7 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/how-slainte-works': typeof HowSlainteWorksRoute
   '/how-to-use': typeof HowToUseRoute
+  '/media': typeof MediaRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
@@ -344,6 +359,7 @@ export interface FileRoutesByTo {
   '/scan': typeof ScanRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sovereignty': typeof SovereigntyRoute
+  '/story': typeof StoryRoute
   '/terms': typeof TermsRoute
   '/together': typeof TogetherRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -385,6 +401,7 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/how-slainte-works': typeof HowSlainteWorksRoute
   '/how-to-use': typeof HowToUseRoute
+  '/media': typeof MediaRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
@@ -392,6 +409,7 @@ export interface FileRoutesById {
   '/scan': typeof ScanRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sovereignty': typeof SovereigntyRoute
+  '/story': typeof StoryRoute
   '/terms': typeof TermsRoute
   '/together': typeof TogetherRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
@@ -433,6 +451,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/how-slainte-works'
     | '/how-to-use'
+    | '/media'
     | '/methodology'
     | '/privacy'
     | '/recommendations'
@@ -440,6 +459,7 @@ export interface FileRouteTypes {
     | '/scan'
     | '/sitemap.xml'
     | '/sovereignty'
+    | '/story'
     | '/terms'
     | '/together'
     | '/dashboard'
@@ -479,6 +499,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/how-slainte-works'
     | '/how-to-use'
+    | '/media'
     | '/methodology'
     | '/privacy'
     | '/recommendations'
@@ -486,6 +507,7 @@ export interface FileRouteTypes {
     | '/scan'
     | '/sitemap.xml'
     | '/sovereignty'
+    | '/story'
     | '/terms'
     | '/together'
     | '/dashboard'
@@ -526,6 +548,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/how-slainte-works'
     | '/how-to-use'
+    | '/media'
     | '/methodology'
     | '/privacy'
     | '/recommendations'
@@ -533,6 +556,7 @@ export interface FileRouteTypes {
     | '/scan'
     | '/sitemap.xml'
     | '/sovereignty'
+    | '/story'
     | '/terms'
     | '/together'
     | '/_authenticated/dashboard'
@@ -574,6 +598,7 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   HowSlainteWorksRoute: typeof HowSlainteWorksRoute
   HowToUseRoute: typeof HowToUseRoute
+  MediaRoute: typeof MediaRoute
   MethodologyRoute: typeof MethodologyRoute
   PrivacyRoute: typeof PrivacyRoute
   RecommendationsRoute: typeof RecommendationsRoute
@@ -581,6 +606,7 @@ export interface RootRouteChildren {
   ScanRoute: typeof ScanRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SovereigntyRoute: typeof SovereigntyRoute
+  StoryRoute: typeof StoryRoute
   TermsRoute: typeof TermsRoute
   TogetherRoute: typeof TogetherRoute
   CompareCerealRoute: typeof CompareCerealRoute
@@ -680,6 +706,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HowToUseRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/media': {
+      id: '/media'
+      path: '/media'
+      fullPath: '/media'
+      preLoaderRoute: typeof MediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/methodology': {
       id: '/methodology'
       path: '/methodology'
@@ -727,6 +760,13 @@ declare module '@tanstack/react-router' {
       path: '/sovereignty'
       fullPath: '/sovereignty'
       preLoaderRoute: typeof SovereigntyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/story': {
+      id: '/story'
+      path: '/story'
+      fullPath: '/story'
+      preLoaderRoute: typeof StoryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -962,6 +1002,7 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   HowSlainteWorksRoute: HowSlainteWorksRoute,
   HowToUseRoute: HowToUseRoute,
+  MediaRoute: MediaRoute,
   MethodologyRoute: MethodologyRoute,
   PrivacyRoute: PrivacyRoute,
   RecommendationsRoute: RecommendationsRoute,
@@ -969,6 +1010,7 @@ const rootRouteChildren: RootRouteChildren = {
   ScanRoute: ScanRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SovereigntyRoute: SovereigntyRoute,
+  StoryRoute: StoryRoute,
   TermsRoute: TermsRoute,
   TogetherRoute: TogetherRoute,
   CompareCerealRoute: CompareCerealRoute,

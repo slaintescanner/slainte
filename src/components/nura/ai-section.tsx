@@ -1,7 +1,6 @@
 import { PhoneMockup } from "./phone-mockup";
 import { AiPhoneDemo } from "./ai-phone-demo";
 import { Reveal, Section, SectionHeading } from "./section";
-import { Mascot } from "./mascot";
 
 
 const conversation = [
@@ -41,11 +40,14 @@ export function AiSection() {
             ))}
             <div className="flex items-center gap-4 rounded-3xl border border-border bg-background px-6 py-5 text-left">
               <span className="text-4xl font-extrabold leading-none text-primary tabular-nums">
-                91
+                82
               </span>
               <div>
-                <p className="text-xs font-bold text-muted-foreground">/ 100</p>
-                <p className="text-sm font-extrabold uppercase tracking-[0.16em] text-accent-foreground">
+                <p className="text-xs font-bold text-muted-foreground">/ 100 · Excellent</p>
+                <p className="text-sm font-extrabold text-primary">
+                  Flahavan's Organic Porridge Oats
+                </p>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent-foreground">
                   Sláinte recommendation
                 </p>
               </div>
@@ -53,9 +55,6 @@ export function AiSection() {
 
           </div>
         </Reveal>
-      </div>
-      <div className="relative z-10 -mb-24 mt-6 flex justify-center sm:-mb-28 sm:mt-8">
-        <Mascot character="broccoli" bubble="Better picks below" connector size={76} />
       </div>
     </Section>
 

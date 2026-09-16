@@ -3,7 +3,7 @@ import { PageShell, PageHero, CardGrid, Points } from "@/components/nura/page-sh
 import { Section, Reveal, SectionHeading } from "@/components/nura/section";
 import { Button } from "@/components/ui/button";
 import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
-import { Shield, Coins, Eye, Lock, Scale, ArrowRight } from "lucide-react";
+import { Shield, Coins, Eye, Lock, ArrowRight } from "lucide-react";
 
 const title = "Sovereignty: how Sláinte stays independent";
 const description =

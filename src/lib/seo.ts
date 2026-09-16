@@ -1,4 +1,7 @@
+import shareCard from "@/assets/slainte-og-card.png.asset.json";
+
 const SITE_ORIGIN = "https://slainte.lovable.app";
+const SHARE_IMAGE = `${SITE_ORIGIN}${shareCard.url}`;
 
 export type MetaEntry = Record<string, string>;
 
@@ -22,7 +25,9 @@ export function pageHead({
       { property: "og:description", content: description },
       { property: "og:type", content: type },
       { property: "og:url", content: url },
+      { property: "og:image", content: SHARE_IMAGE },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: SHARE_IMAGE },
     ] as MetaEntry[],
     links: [{ rel: "canonical", href: url }],
   };

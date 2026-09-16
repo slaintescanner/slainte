@@ -1,4 +1,4 @@
-import appleAsset from "@/assets/nura-apple.png.asset.json";
+import appleAsset from "@/assets/slainte-apple.png.asset.json";
 import { cn } from "@/lib/utils";
 
 export function AppleMark({ className }: { className?: string | undefined }) {

@@ -6,8 +6,8 @@ const columns: { heading: string; links: { label: string; to: string }[] }[] = [
     heading: "SLÁINTE",
     links: [
       { label: "How to use", to: "/how-to-use" },
-      { label: "Our Story", to: "/family" },
-      { label: "Media", to: "/together" },
+      { label: "Our Story", to: "/story" },
+      { label: "Media", to: "/media" },
 
     ],
   },
