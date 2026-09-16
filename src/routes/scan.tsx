@@ -81,7 +81,17 @@ function ScannerScreen() {
         const result = await lookupProduct({ data: { barcode } });
         if (!result.found) {
           if (result.reason === "not_found") {
-            // Send them to the product page, where they can add the missing product.
+            // The extra search happens here, while the scanner still says it is
+            // finding the product. It is never presented as its own step.
+            const searched = await Promise.race([
+              searchBarcode({ data: { barcode } }).catch(() => null),
+              new Promise<null>((resolve) => setTimeout(() => resolve(null), 8000)),
+            ]);
+            if (searched?.ok) {
+              await recordScan({ data: { barcode } }).catch(() => {});
+              void navigate({ to: "/product/$barcode", params: { barcode } });
+              return "found" as const;
+            }
             void navigate({ to: "/product/$barcode", params: { barcode } });
             return "not_found" as const;
           }
@@ -94,8 +104,9 @@ function ScannerScreen() {
         return "error" as const;
       }
     },
-    [lookupProduct, navigate, recordScan],
+    [lookupProduct, navigate, recordScan, searchBarcode],
   );
+
 
   const {
     state,
