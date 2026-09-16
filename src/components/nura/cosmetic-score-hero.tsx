@@ -15,12 +15,15 @@ const HOUSEHOLD_VERDICT: Record<ScoreBand, string> = {
 export function CosmeticScoreHero({
   result,
   household = false,
+  oneLiner,
 }: {
   result: CosmeticScoreResult;
   household?: boolean;
+  /** Product-specific headline sentence; falls back to the band verdict. */
+  oneLiner?: string | undefined;
 }) {
   const tier = bandFor(result.score);
-  const verdict = household ? HOUSEHOLD_VERDICT[tier.band] : tier.verdict;
+  const verdict = oneLiner ?? (household ? HOUSEHOLD_VERDICT[tier.band] : tier.verdict);
 
   return (
     <section className="rounded-3xl border border-border bg-card px-5 py-6 sm:px-7">
@@ -39,7 +42,7 @@ export function CosmeticScoreHero({
           <p className={`pt-1 text-2xl font-bold tracking-tight ${tier.text}`}>{tier.band}</p>
           <p className="flex items-center justify-center gap-2 pt-1 text-sm text-muted-foreground sm:justify-start">
             <CircleCheck className={`h-4 w-4 shrink-0 ${tier.text}`} aria-hidden />
-            {verdict}
+            <span className="font-semibold text-foreground">{verdict}</span>
           </p>
           <ul className="space-y-1 pt-3 text-sm text-muted-foreground">
             {result.reasons.map((reason) => (
