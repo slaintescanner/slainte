@@ -15,6 +15,8 @@ import {
   ScannerStatus,
 } from "@/features/scanner/components/ScannerParts";
 import { getProductByBarcode, saveScan } from "@/services/products/products.functions";
+import { lookupByBarcode } from "@/services/products/identify.functions";
+
 
 const title = "Scan a product";
 const description =
@@ -74,6 +76,8 @@ function ScannerScreen() {
   const navigate = useNavigate();
   const lookupProduct = useServerFn(getProductByBarcode);
   const recordScan = useServerFn(saveScan);
+  const searchBarcode = useServerFn(lookupByBarcode);
+
 
   const lookup = useCallback(
     async (barcode: string) => {
