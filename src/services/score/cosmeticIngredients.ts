@@ -816,6 +816,90 @@ const KNOWN: KnownCosmeticIngredient[] = [
     explanation:
       "A named scent molecule or specialist ingredient. Naming it is better than a blanket fragrance listing, though scent molecules can irritate sensitive skin.",
   },
+
+  // --- Second pass: broad families that cover the long tail of INCI names ---
+  {
+    match:
+      /\b(?:valine|isoleucine|leucine|lysine|methionine|cysteine|cystine|tyrosine|tryptophan|asparagine|glutamine|aspartic acid|\w*hydroxyproline)\b/i,
+    name: "Skin-identical or nutrient ingredient",
+    concern: "none",
+    role: "Amino acid that supports the skin or hair protein",
+    explanation: "An amino acid, the same building block skin and hair are made from. No attention flags.",
+  },
+  {
+    match:
+      /\b(?:sucrose|rhamnose|xylitol|sorbitol|glyceryl glucoside|saccharide isomerate|sodium hyaluronate|glucomannan|betaine)\b/i,
+    name: "Sugar-based moisture binder",
+    concern: "none",
+    role: "Draws water into skin or hair",
+    explanation: "A sugar or sugar-alcohol humectant that holds moisture. Well tolerated with no attention flags.",
+  },
+  {
+    match:
+      /\b(?:coconut alkanes|c\d+-\d+ alkane|undecane|tridecane|coconut oil|hydrogenated coconut oil|cetearyl ethylhexanoate|caprylyl methicone|decylene glycol|caprylyl glycol|ethylhexyl (?:palmitate|stearate)|coco-caprylate)\b/i,
+    name: "Light oil or wax base",
+    concern: "none",
+    role: "Spreads the product and softens skin",
+    explanation:
+      "A light emollient that gives the product its slip. No health flags on skin; heavier ones can block pores on acne-prone skin.",
+  },
+  {
+    match: /\b(?:arachidyl|myristyl|cetearyl|stearyl) glucoside\b|arachidyl alcohol|\bpolyglycerin-\d+\b/i,
+    name: "Sugar-derived emulsifier",
+    concern: "none",
+    role: "Keeps oil and water blended",
+    explanation: "A mild plant-sugar emulsifier. No attention flags.",
+  },
+  {
+    match:
+      /chromium (?:oxide greens|hydroxide green)|\bultramarines?\b|manganese violet|ferric ferrocyanide|magnesium aluminum silicate|\bbarium sulfate\b|\bbismuth oxychloride\b|tetrasodium pyrophosphate|tetrapotassium pyrophosphate|\bsodium silicate\b/i,
+    name: "Mineral pigment or mineral salt",
+    concern: "none",
+    role: "Colour, texture or scale control",
+    explanation:
+      "A mineral pigment or salt. Low concern on skin; the usual caution with loose mineral powders is about breathing them in.",
+  },
+  {
+    match:
+      /\bnitrocellulose\b|adipic acid\/neopentyl glycol\/trimellitic anhydride copolymer|ammonium acryloyldimethyltaurate\/vp copolymer|acrylates? copolymer|acrylates\/\w+ copolymer|\bstyrene\/acrylates\b|\bpolyurethane-\d+\b|tosylamide\/formaldehyde resin/i,
+    name: "Synthetic film former or texturiser",
+    concern: "low",
+    role: "Forms the film that makes the product last",
+    explanation:
+      "A synthetic resin or polymer used for hold and wear. No health flags on skin, though these are plastics, so the concern is environmental.",
+  },
+  {
+    match: /\bdistearyldimonium chloride\b|\bdicetyldimonium chloride\b|\bstearamide amp\b|\bethanolamine\b|\btriethanolamine\b|\baminomethyl propanediol\b/i,
+    name: "Conditioning or pH adjusting agent",
+    concern: "low",
+    role: "Conditions hair or sets the pH",
+    explanation:
+      "A conditioning agent or pH adjuster. Low concern at the levels used, though the amine types can irritate if the pH is off.",
+  },
+  {
+    match: /disodium cocoamphodiacetate|\bsodium oleate\b|\bpotassium (?:oleate|cocoate|palmate)\b|\bsodium tallowate\b|\bammonium lauryl sulfate\b/i,
+    name: "Cleansing surfactant or soap base",
+    concern: "low",
+    role: "Lifts dirt and oil, or forms the soap base",
+    explanation: "A washing agent or soap base. It cleans well, though the stronger ones can leave skin dry.",
+  },
+  {
+    match: /\bzinc gluconate\b|\bcopper gluconate\b|\bmanganese gluconate\b|\bmagnesium gluconate\b/i,
+    name: "Trace mineral",
+    concern: "none",
+    role: "Trace mineral or deodorising agent",
+    explanation: "A trace mineral salt, often used to control odour or support the skin barrier. No attention flags.",
+  },
+  {
+    // Latin (INCI botanical) names: "Vitis vinifera seed oil", "Avena sativa kernel extract".
+    match:
+      /\b[a-z]{4,}(?:us|um|a|is|ii|ae|ica|ata|osa|ensis|ifera|inalis|ina|ans)\b[a-z\s]*\b(?:oil|extract|butter|water|juice|powder|wax|resin|gum|leaf|seed|root|flower|fruit|kernel|sap|milk|distillate|ferment)\b/i,
+    name: "Plant oil or extract",
+    concern: "none",
+    role: "Plant-derived oil, butter or extract",
+    explanation:
+      "A plant oil, butter or extract, listed by its botanical name. No attention flags; plant extracts can carry natural scent allergens.",
+  },
 ];
 
 /** Splits an INCI list the way it is printed on the pack. */
