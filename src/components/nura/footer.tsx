@@ -58,22 +58,9 @@ export function Footer() {
             ))}
           </div>
 
-          <div className="flex flex-col items-center gap-3 sm:items-end">
-            <nav className="flex flex-wrap justify-center gap-5 text-sm font-bold text-primary">
-              <Link to="/privacy" className="transition-colors hover:text-accent-foreground">
-                Privacy
-              </Link>
-              <Link to="/terms" className="transition-colors hover:text-accent-foreground">
-                Terms
-              </Link>
-              <Link to="/cookies" className="transition-colors hover:text-accent-foreground">
-                Cookies
-              </Link>
-            </nav>
-            <p className="text-xs font-semibold text-muted-foreground">
-              &copy; 2026 Sláinte
-            </p>
-          </div>
+          <p className="text-xs font-semibold text-muted-foreground">
+            &copy; 2026 Sláinte
+          </p>
         </div>
       </div>
     </footer>
