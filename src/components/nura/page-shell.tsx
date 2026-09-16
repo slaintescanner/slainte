@@ -93,7 +93,7 @@ export function CardGrid({
   cards,
   columns = 2,
 }: {
-  cards: { title: string; body: ReactNode; label?: string }[];
+  cards: { title: string; body: ReactNode; label?: string; icon?: ReactNode }[];
   columns?: 2 | 3 | 4;
 }) {
   const cols = {
@@ -106,8 +106,9 @@ export function CardGrid({
       {cards.map((card, index) => (
         <Reveal key={card.title} delay={index * 60}>
           <article className="flex h-full flex-col items-center rounded-[2rem] border border-border bg-card px-8 py-10 text-center">
+            {card.icon}
             {card.label ? (
-              <p className="text-xs font-extrabold uppercase tracking-[0.3em] text-accent-foreground/70 sm:text-sm">
+              <p className={`${card.icon ? "mt-2" : ""} text-xs font-extrabold uppercase tracking-[0.3em] text-accent-foreground/70 sm:text-sm`}>
                 {card.label}
               </p>
             ) : null}
