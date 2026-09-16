@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+
 import {
   CRITICAL_VERDICT,
   SCORE_BANDS,
@@ -378,22 +378,6 @@ export function ScoreAnatomy() {
         </div>
       </section>
 
-      <ul className="flex flex-wrap justify-center gap-4">
-        {[
-          { label: "Sláinte Score explained", to: "/slainte-score/explained" },
-          { label: "See the score bands", to: "/slainte-score" },
-          { label: "Scan a product", to: "/scan" },
-        ].map((link) => (
-          <li key={link.to}>
-            <Link
-              to={link.to}
-              className="inline-block rounded-full border border-border bg-card px-7 py-4 text-sm font-bold text-primary transition-colors hover:border-accent-foreground hover:text-accent-foreground sm:text-base"
-            >
-              {link.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

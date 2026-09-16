@@ -5,7 +5,7 @@ import {
   PageCta,
   PageHero,
   PageShell,
-  RelatedLinks,
+  
   Sources,
 } from "@/components/nura/page-shell";
 import { Scale } from "lucide-react";
@@ -122,14 +122,6 @@ function MethodologyPage() {
           <ScoreAnatomy />
         </div>
       </Block>
-
-      <RelatedLinks
-        links={[
-          { label: "Sláinte Score", to: "/slainte-score" },
-          { label: "Sláinte Score Explained", to: "/slainte-score/explained" },
-          { label: "How Sláinte Works", to: "/how-slainte-works" },
-        ]}
-      />
 
       <Sources
         reviewed="August 2026"
