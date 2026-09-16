@@ -263,6 +263,150 @@ const KNOWN: KnownIngredient[] = [
     evidence: "strong",
   },
   {
+    match:
+      /\bpalm\b|\bshea\b|\bpalmfett\b/i,
+    name: "Palm oil",
+    concern: "moderate",
+    role: "Fat for texture and shelf life",
+    explanation:
+      "High in saturated fat, and refining can create process contaminants. Fine occasionally, less so as a daily staple.",
+    evidence: "moderate",
+  },
+  {
+    match: /\bsoya?\b|\bsoja\b|soya protein|soy protein|\btofu\b|\bedamame\b/i,
+    name: "Soya ingredient",
+    concern: "none",
+    role: "Plant protein or emulsifier source",
+    explanation:
+      "A soya-based ingredient bringing plant protein. No attention flags, and it is a declared allergen.",
+    evidence: "strong",
+  },
+  {
+    match:
+      /\bcalcium\b|tricalcium phosphate|\bmagnesium\b|\bpotassium\b|\bthiamine\b|\bbiotin\b|\bselenium\b|\biodine\b|\bzinc\b|with calcium/i,
+    name: "Added vitamin or mineral",
+    concern: "none",
+    role: "Fortification",
+    explanation:
+      "A mineral or vitamin added to the recipe, often to meet a legal standard. No attention flags at the levels used.",
+    evidence: "strong",
+  },
+  {
+    match:
+      /\blactose\b|\byogh?urts?\b|\bcheese\b|\bmozzarella\b|\bcheddar\b|\bquark\b|\bcultures?\b|\bstreptococcus\b|\blactobacillus\b|\bbifidobacterium\b|\bthermophilus\b|\bbulgaricus\b|\bfromage\b/i,
+    name: "Dairy or live culture",
+    concern: "none",
+    role: "Dairy base or fermentation culture",
+    explanation:
+      "Milk sugar, cheese or the live cultures that ferment yogurt. No attention flags; relevant if you avoid dairy or lactose.",
+    evidence: "strong",
+  },
+  {
+    match: /\beggs?\b|\begg white\b|\begg yolk\b|\boeufs?\b|\bhuevo\b|\bfish\b|\bsalmon\b|\btuna\b|\bchicken\b|\bpork\b|\bbeef\b|\bturkey\b/i,
+    name: "Egg, fish or meat ingredient",
+    concern: "none",
+    role: "Protein ingredient",
+    explanation:
+      "An animal protein ingredient. No attention flags of its own; egg and fish are declared allergens, and processed meats are scored more strictly.",
+    evidence: "strong",
+  },
+  {
+    match:
+      /ammonium bicarbonate|sodium hydrogen carbonate|disodium diphosphate|sodium acid pyrophosphate|calcium phosphate|potassium bicarbonate/i,
+    name: "Raising agent",
+    concern: "none",
+    role: "Makes baked goods rise",
+    explanation: "A baking salt that lifts dough. No attention flags at the levels used.",
+    evidence: "strong",
+  },
+  {
+    match:
+      /\bfructose\b|brown sugar|caramelised sugar(?: syrup)?|caramelized sugar|partially inverted sugar syrup|sirop de glucose|\bsucrose\b|\bsyrup\b|\bcandy\b/i,
+    name: "Free sugar syrup",
+    concern: "low",
+    role: "Sweetener",
+    explanation:
+      "Counts as free sugars whatever the source. The nutrition part of the score already reflects how much is in this product.",
+    evidence: "strong",
+  },
+  {
+    match: /\bspeisesalz\b|\bmeersalz\b/i,
+    name: "Salt",
+    concern: "low",
+    role: "Flavour and preservation",
+    explanation:
+      "Common and useful in small amounts. The nutrition part of the score already accounts for the level here.",
+    evidence: "strong",
+  },
+  {
+    match: /\bweizenmehl\b|\bdinkelmehl\b|\bhaferflocken\b|\bharina de trigo\b|\bfarine de bl[eé]\b/i,
+    name: "Cereal or flour",
+    concern: "none",
+    role: "Cereal base",
+    explanation:
+      "A grain or flour making up the body of the food. Wholegrain versions bring more fibre; this one is a gluten source.",
+    evidence: "strong",
+  },
+  {
+    match: /\bsonnenblumen[oö]l\b|\brapsöl\b|\bolivenöl\b|\baceite de girasol\b|\bhuile de tournesol\b/i,
+    name: "Vegetable oil or fat",
+    concern: "none",
+    role: "Fat for texture and cooking",
+    explanation: "A plant oil, mostly unsaturated. The amount matters more than the ingredient itself.",
+    evidence: "strong",
+  },
+  {
+    match:
+      /\bpotatoes?\b|\bvegetables?\b|\bcorn\b|\bleek\b|\bcranberr\w+|\braspberr\w+|\bblackcurrant\w*|\bcherr\w+|\bmango\b|\bpineapple\b|\borange\b|\blemon\b|\bcabbage\b|\bbroccoli\b|\bcauliflower\b|\bpumpkin\b|\bsweetcorn\b|\bcucumber\b|\bbeetroot\b|\bavocado\b/i,
+    name: "Fruit, vegetable or pulse",
+    concern: "none",
+    role: "Whole food ingredient",
+    explanation: "A whole fruit or vegetable. These are the ingredients the score rewards.",
+    evidence: "strong",
+  },
+  {
+    match: /\bpine nuts?\b|\bcoconuts?\b|\bnuts?\b|\bwalnut\b/i,
+    name: "Nuts or seeds",
+    concern: "none",
+    role: "Whole food ingredient",
+    explanation:
+      "Whole nuts or seeds, bringing protein, fibre and unsaturated fat. Also a declared allergen group.",
+    evidence: "strong",
+  },
+  {
+    match: /vanilla extract|\bvanilla\b|\bcocoa\b|\bcoffee\b|\bseasoning\b|\bnutmeg\b|\bcloves?\b|\bcardamom\b|\bmint\b|\bcitrus peel\b/i,
+    name: "Natural flavour ingredient",
+    concern: "none",
+    role: "Flavour",
+    explanation: "A real food used for flavour rather than an unnamed flavouring. No attention flags.",
+    evidence: "strong",
+  },
+  {
+    match: /tocopherol[- ]rich extract|\btocopherols?\b|\bascorbic acid\b|\brosemary extract\b/i,
+    name: "Natural antioxidant",
+    concern: "none",
+    role: "Stops fats going rancid",
+    explanation: "A vitamin-based antioxidant that keeps fats fresh. No attention flags.",
+    evidence: "strong",
+  },
+  {
+    match: /oligofructose|citrus fibre|citrus fiber|\bfibre\b|\bfiber\b|\bbran\b|\bpea protein\b|\brice protein\b|\bmilk protein\b/i,
+    name: "Added fibre or protein",
+    concern: "none",
+    role: "Boosts fibre or protein",
+    explanation: "An isolated fibre or protein used to lift the nutrition of the recipe. No attention flags.",
+    evidence: "moderate",
+  },
+  {
+    match: /\bglycerine\b|\bglycerol\b|\bglyc[eé]rine\b/i,
+    name: "Glycerine",
+    concern: "low",
+    role: "Keeps food moist",
+    explanation:
+      "A sugar alcohol that holds moisture in bars and baked goods. Large amounts can loosen the stomach.",
+    evidence: "moderate",
+  },
+  {
     match: /whey|lactoserum|lactos[eé]rum|\bmilk\b|\blait\b|leche|milch|cream|cr[eè]me|butter|beurre/i,
     name: "Dairy ingredient",
     concern: "none",
