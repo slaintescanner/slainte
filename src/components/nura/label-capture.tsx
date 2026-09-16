@@ -56,6 +56,7 @@ export function LabelCapture({ barcode, missing }: { barcode: string; missing: s
   const queryClient = useQueryClient();
   const read = useServerFn(readLabelPhoto);
   const save = useServerFn(saveLabelData);
+  const recordScan = useServerFn(saveScan);
 
   const readMutation = useMutation({
     mutationFn: async (files: File[]) => {
