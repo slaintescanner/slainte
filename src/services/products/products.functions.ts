@@ -215,7 +215,22 @@ const submitSchema = z.object({
     .refine((value) => value.length >= 6 && value.length <= 14, "Barcode must be 6 to 14 digits"),
   name: z.string().trim().min(2, "Please add a product name").max(120),
   brand: z.string().trim().max(80).optional(),
-  ingredientsText: z.string().trim().max(2000).optional(),
+  ingredientsText: z.string().trim().max(4000).optional(),
+  imageUrl: z.string().url().max(2000).optional(),
+  /** Only values printed on the pack, per 100 g or 100 ml. Never estimates. */
+  nutriments: z
+    .object({
+      energyKcal100g: z.number().optional(),
+      fat100g: z.number().optional(),
+      saturatedFat100g: z.number().optional(),
+      carbohydrates100g: z.number().optional(),
+      sugars100g: z.number().optional(),
+      fibre100g: z.number().optional(),
+      protein100g: z.number().optional(),
+      salt100g: z.number().optional(),
+    })
+    .optional(),
+  source: z.enum(["community", "label_photo"]).optional(),
 });
 
 /** Lets a signed in person add a product the open databases do not carry yet. */
@@ -226,16 +241,19 @@ export const submitProduct = createServerFn({ method: "POST" })
     const barcode = normalizeBarcode(data.barcode);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
+    const nutriments = data.nutriments ?? {};
+
     const product: Product = {
       id: barcode,
       barcode,
       name: data.name,
       brand: data.brand || undefined,
       ingredientsText: data.ingredientsText || undefined,
+      imageUrl: data.imageUrl || undefined,
       additives: [],
-      nutriments: {},
+      nutriments,
       organic: false,
-      source: "community",
+      source: data.source ?? "community",
     };
 
     const { error } = await supabaseAdmin.from("products").upsert(
@@ -243,10 +261,10 @@ export const submitProduct = createServerFn({ method: "POST" })
         barcode,
         name: product.name,
         brand: product.brand ?? null,
-        image_url: null,
+        image_url: product.imageUrl ?? null,
         category: null,
         ingredients_text: product.ingredientsText ?? null,
-        nutriments: {} as never,
+        nutriments: nutriments as never,
         additives: [],
         nova_group: null,
         source: product.source,
@@ -258,6 +276,7 @@ export const submitProduct = createServerFn({ method: "POST" })
 
     return { found: true, product };
   });
+
 
 export const saveScan = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
