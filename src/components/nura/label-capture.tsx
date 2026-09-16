@@ -93,7 +93,7 @@ export function LabelCapture({ barcode, missing }: { barcode: string; missing: s
       <section className="space-y-2 rounded-2xl border border-border bg-card p-6">
         <p className="flex items-center gap-2 text-sm font-bold text-primary">
           <Check className="h-4 w-4" aria-hidden />
-          Saved. This product now uses the label you photographed.
+          Saved. This product now uses the label you photographed, and it is in your recent scans.
         </p>
       </section>
     );
