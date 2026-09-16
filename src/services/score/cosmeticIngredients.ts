@@ -675,6 +675,149 @@ const KNOWN: KnownCosmeticIngredient[] = [
     role: "Carrier, buffer or bulking agent",
     explanation: "A neutral helper ingredient with no attention flags.",
   },
+
+  // --- Added coverage: the ingredients that were previously shown as unrated ---
+  {
+    match: /^(?:eau|acqua|wasser|agua|aqua|water|maris sal|sea salt|sodium chloride)$/i,
+    name: "Water or salt",
+    concern: "none",
+    role: "Base liquid or thickener",
+    explanation: "Water, or plain salt used to thicken a wash. No attention flags.",
+    effect: undefined,
+    // eslint-disable-next-line
+  },
+  {
+    match: /\bprofumo\b|\bfragranza\b|\bduft\b|\baroma\b|\bflavou?r\b|\bperfum\b/i,
+    name: "Undisclosed fragrance or preservative",
+    concern: "moderate",
+    role: "Scent or taste",
+    effect: "The exact substances are not named, so anyone with a fragrance allergy cannot check the label.",
+    explanation:
+      "The same catch-all fragrance listing in another language. It hides the substances used, so Sláinte counts it against the score.",
+  },
+  {
+    match:
+      /caprylhydroxamic acid|\bchlorphenesin\b|sodium dehydroacetate|sodium (?:anisate|levulinate|benzoate)|benzoato di sodio|potassium sorbate|sorbato de potasio|\bsodium metabisulfite\b|\bgluconolactone\b|\bpentylene glycol\b/i,
+    name: "Milder preservative",
+    concern: "low",
+    role: "Preservative",
+    explanation:
+      "A gentler preservative used in place of parabens or isothiazolinones. Low concern, though sulphites can irritate sensitive skin.",
+  },
+  {
+    match: /iodopropynyl butylcarbamate|\bIPBC\b|methylpropanediol\b/i,
+    name: "Restricted preservative",
+    concern: "moderate",
+    role: "Preservative",
+    effect: "A recognised skin sensitiser, which is why the EU caps how much can be used and where.",
+    explanation:
+      "Effective but restricted in the EU because it can sensitise skin. Fine in a rinse-off, less ideal in something left on all day.",
+  },
+  {
+    match: /cetylpyridinium chloride|\bchlorhexidine\b|\bbenzalkonium chloride\b/i,
+    name: "Antiseptic agent",
+    concern: "low",
+    role: "Kills bacteria in the mouth or on skin",
+    explanation:
+      "An antiseptic used in mouthwash and cleansers. Works well, though long spells of use can stain teeth or alter taste.",
+  },
+  {
+    match: /benzophenone-\d|\bbenzotriazolyl dodecyl p-cresol\b|butyloctyl salicylate|\bamyl salicylate\b/i,
+    name: "UV filter or light stabiliser",
+    concern: "moderate",
+    role: "Protects the formula or skin from light",
+    effect:
+      "Some benzophenones have shown hormone activity in laboratory tests, and the EU has tightened the levels allowed.",
+    explanation:
+      "A light-absorbing filter under ongoing EU review for hormone activity. Modern filters do the same job with fewer questions.",
+  },
+  {
+    match: /diethylhexyl butamido triazone|diethylhexyl syringylidenemalonate|\bbemotrizinol\b|\bbisoctrizole\b/i,
+    name: "Modern UV filter",
+    concern: "none",
+    role: "Sun protection",
+    explanation:
+      "A large, stable UV filter that stays on the surface of skin. Assessed as safe at the levels the EU allows.",
+  },
+  {
+    match: /retinyl palmitate|\bretinol\b|\bretinal\b|\bretinyl\b/i,
+    name: "Retinoid",
+    concern: "low",
+    role: "Anti-ageing active",
+    effect: "It can redden and flake skin while it adjusts, and the EU now caps how much may be used.",
+    explanation:
+      "An effective vitamin A active, newly capped in the EU because of total vitamin A intake. Introduce it slowly and use sunscreen.",
+  },
+  {
+    match:
+      /sodium c\d+-\d+ olefin sulfonate|sodium coco-sulfate|sodium xylenesulfonate|tea-dodecylbenzenesulfonate|\bsodium isethionate\b|sodium cocoamphoacetate|sodium lauroyl lactylate|\bsodium laurate\b|\bsodium stearate\b|\bsodium palmate\b|\bpotassium hydroxide\b|\bsodium hydroxide\b/i,
+    name: "Cleansing surfactant or soap base",
+    concern: "low",
+    role: "Lifts dirt and oil, or forms the soap base",
+    explanation:
+      "A washing agent or soap base. It works, but stronger ones can leave skin tight and dry with daily use.",
+  },
+  {
+    match: /stearamidopropyl dimethylamine|\bbehentrimonium\b|\bcetrimonium\b|\bquaternium-\d+\b(?! ?-15)|\bpolyquaternium-\d+\b/i,
+    name: "Hair conditioning agent",
+    concern: "low",
+    role: "Smooths and detangles hair",
+    explanation:
+      "A positively charged conditioner that clings to hair. Low concern, though it can build up on fine hair.",
+  },
+  {
+    match:
+      /\boleic acid\b|\barachidic acid\b|\bstearic acid\b|\bpalmitic acid\b|\blauric acid\b|\bmyristyl myristate\b|\bmagnesium stearate\b|\btribehenin\b|hydrogenated (?:coco-glycerides|vegetable oil|rapeseed oil|palm glycerides citrate)|cetearyl isononanoate|\bhexyl laurate\b|isoamyl laurate|diisopropyl adipate|pentaerythrityl tetraisostearate|tridecyl trimellitate|acetyl tributyl citrate|\blanolin\b|\bcholesterol\b/i,
+    name: "Fatty emollient or wax",
+    concern: "none",
+    role: "Softens skin and gives the product its feel",
+    explanation:
+      "A fatty acid, ester or wax used for texture and moisture. No health flags; heavy ones can block pores on acne-prone skin.",
+  },
+  {
+    match:
+      /\bpvp\b|vp\/(?:eicosene|hexadecene) copolymer|hydroxyethyl acrylate\/sodium acryloyldimethyl taurate copolymer|ammonium polyacryloyldimethyl taurate|polyacrylate crosspolymer-\d+|methyl methacrylate crosspolymer|hydrogenated styrene\/methylstyrene\/indene copolymer|\bpolyethylene\b|\bpolymethylsilsesquioxane\b|trimethylsiloxysilicate|\bpullulan\b|hydroxypropyl starch phosphate|aluminum starch octenylsuccinate|\bnylon-\d+\b/i,
+    name: "Synthetic film former or texturiser",
+    concern: "low",
+    role: "Holds the formula together and helps it stay put",
+    explanation:
+      "A synthetic polymer used for hold and texture. No health flags on skin; these are plastics, so the concern is environmental.",
+  },
+  {
+    match:
+      /calcium (?:aluminum|sodium) borosilicate|calcium sodium borosilicate|\bboron nitride\b|\bsilica\b|\bmica\b|\bkaolin\b|\bbentonite\b|\bzeolite\b|\bcalcium chloride\b|\bzinc chloride\b|\bcalcium gluconate\b|\bsodium phosphate\b|\btrisodium phosphate\b|hydroxyethylpiperazine ethane sulfonic acid|aminomethyl propanol|\bcitric acid\b|\bacido citrico\b|\bglicerina\b|\bglycerin\b/i,
+    name: "Mineral, buffer or humectant",
+    concern: "none",
+    role: "Texture, pH balance or moisture",
+    explanation:
+      "A mineral, pH buffer or moisture-binder doing background work in the formula. No attention flags.",
+  },
+  {
+    match:
+      /\bhistidine\b|\balanine\b|\bproline\b|\bserine\b|\bthreonine\b|\bphenylalanine\b|\bglycine\b|\barginine\b|\bglutamic acid\b|\bbiotin\b|\bubiquinone\b|\bpanthenol\b|\bpantolactone\b|\bzinc pca\b|\bzinc citrate\b|\bpca\b|phytosphingosine|ceramide [a-z]{2,3}\b|sodium acetylated hyaluronate|\btrehalose\b|\bmannitol\b|\bglucose\b|\bfructose\b|fructooligosaccharides|leuconostoc\/radish root ferment filtrate/i,
+    name: "Skin-identical or nutrient ingredient",
+    concern: "none",
+    role: "Supports the skin, hair or oral surface",
+    explanation:
+      "An amino acid, sugar, vitamin or skin-identical lipid. Well tolerated with no attention flags.",
+  },
+  {
+    match:
+      /acacia senegal gum|\bgellan gum\b|\bcellulose\b|microcrystalline cellulose|tapioca starch|zea mays ?\s*starch|\bcorn starch\b|\bcaramel\b/i,
+    name: "Plant thickener or colour",
+    concern: "none",
+    role: "Thickens or colours the product",
+    explanation: "A plant gum, starch or caramel colour. No attention flags.",
+  },
+  {
+    match:
+      /\bcamphor\b|acetyl cedrene\b|geranyl acetate|dimethyl phenethyl acetate|beta-caryophyllene|pogostemon cablin oil|juniperus virginiana oil|eucalyptus globulus oil|\bethyl acetate\b|\bbutyl acetate\b|lauroyl lysine|bis-behenyl\/isostearyl\/phytosteryl dimer dilinoleyl dimer dilinoleate|trideceth-\d+|\bmethylpropanediol\b/i,
+    name: "Scent molecule or specialist ingredient",
+    concern: "low",
+    role: "Adds scent or fine-tunes the formula",
+    explanation:
+      "A named scent molecule or specialist ingredient. Naming it is better than a blanket fragrance listing, though scent molecules can irritate sensitive skin.",
+  },
 ];
 
 /** Splits an INCI list the way it is printed on the pack. */
