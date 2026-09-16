@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { getProductByBarcode, submitProduct } from "@/services/products/products.functions";
+import { useServerFn } from "@tanstack/react-start";
+import { getProductByBarcode, saveScan, submitProduct } from "@/services/products/products.functions";
 import { lookupByBarcode } from "@/services/products/identify.functions";
 import type { Product } from "@/services/products/types";
 import { shortProductName } from "@/services/products/displayName";
@@ -217,17 +218,24 @@ function AddProduct({ barcode }: { barcode: string }) {
     }
   }, [lookup.data, queryClient, barcode]);
 
+  const recordScan = useServerFn(saveScan);
   const mutation = useMutation({
-    mutationFn: () =>
-      submitProduct({
+    mutationFn: async () => {
+      const result = await submitProduct({
         data: {
           barcode,
           name,
           ...(brand.trim() ? { brand } : {}),
           ...(ingredientsText.trim() ? { ingredientsText } : {}),
         },
-      }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["product", barcode] }),
+      });
+      await recordScan({ data: { barcode } });
+      return result;
+    },
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["product", barcode] });
+      void queryClient.invalidateQueries({ queryKey: ["scans"] });
+    },
   });
 
   const [showForm, setShowForm] = useState(false);
