@@ -64,31 +64,37 @@ function MethodologyPage() {
             cards={[
               {
                 label: "01",
+                icon: <img src={productInfoIcon} alt="" aria-hidden loading="lazy" width={1024} height={1024} className="h-20 w-20 object-contain sm:h-24 sm:w-24" />,
                 title: "Use product information",
                 body: "Sláinte scores information that can be traced to the product label or another clearly identified data source.",
               },
               {
                 label: "02",
+                icon: <img src={compareProductsIcon} alt="" aria-hidden loading="lazy" width={1024} height={1024} className="h-20 w-20 object-contain sm:h-24 sm:w-24" />,
                 title: "Compare appropriate products",
                 body: "A protein bar and a breakfast cereal do not serve the same role, so category specific logic matters.",
               },
               {
                 label: "03",
+                icon: <img src={multipleFactorsIcon} alt="" aria-hidden loading="lazy" width={1024} height={1024} className="h-20 w-20 object-contain sm:h-24 sm:w-24" />,
                 title: "Consider multiple factors",
                 body: "The score is not driven by a single nutrient. Protein, fibre, sugar, saturated fat, salt, energy and ingredient characteristics all contribute.",
               },
               {
                 label: "04",
+                icon: <img src={explainResultIcon} alt="" aria-hidden loading="lazy" width={1024} height={1024} className="h-20 w-20 object-contain sm:h-24 sm:w-24" />,
                 title: "Explain the result",
                 body: "Every score is accompanied by a human readable explanation of why the product scored the way it did.",
               },
               {
                 label: "05",
+                icon: <img src={avoidFalsePrecisionIcon} alt="" aria-hidden loading="lazy" width={1024} height={1024} className="h-20 w-20 object-contain sm:h-24 sm:w-24" />,
                 title: "Avoid false precision",
                 body: "A score of 81 versus 82 can imply more precision than the data supports, so small differences are not presented as meaningful.",
               },
               {
                 label: "06",
+                icon: <img src={publishWeightingIcon} alt="" aria-hidden loading="lazy" width={1024} height={1024} className="h-20 w-20 object-contain sm:h-24 sm:w-24" />,
                 title: "Publish the weighting",
                 body: "The exact weighting is published on this page once the methodology is final.",
               },
