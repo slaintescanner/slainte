@@ -145,6 +145,7 @@ const SOURCE_LABELS: Record<string, string> = {
   nih_dsld: "from the NIH supplement label database",
   label_photo: "read from a label photo",
   community: "added by a Sláinte user",
+  brand_published: "from the brand's own published pack data",
 };
 
 const FIELDS = [
