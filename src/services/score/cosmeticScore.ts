@@ -111,6 +111,19 @@ function hasNutritionPanel(product: Product): boolean {
 }
 
 
+/** A cleaning or laundry pack, so the page can drop skin and diet wording. */
+export function isHouseholdProduct(product: Product): boolean {
+  const haystack = [
+    product.category ?? "",
+    ...(product.nutriments.categoryTags ?? []),
+    product.brand ?? "",
+    product.name,
+  ]
+    .join(" ")
+    .toLowerCase();
+  return HOUSEHOLD_PATTERN.test(haystack);
+}
+
 /** Personal-care products get the ingredient-only path; food scoring is untouched. */
 export function isCosmeticProduct(product: Product): boolean {
   if (COSMETIC_SOURCES.includes(product.source)) return true;
