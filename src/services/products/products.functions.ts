@@ -324,9 +324,11 @@ export const listScans = createServerFn({ method: "GET" })
     }
 
     const { calculateFoodScore } = await import("@/services/score/foodScore");
-    const { calculateCosmeticScore, isCosmeticProduct } = await import(
+    const { calculateCosmeticScore, isCosmeticProduct, isHouseholdProduct } = await import(
       "@/services/score/cosmeticScore"
     );
+    const { cosmeticOneLiner, productOneLiner } = await import("@/services/score/oneLiner");
+    const { bandFor } = await import("@/services/score/thresholds");
 
     return rows.map((row) => {
       const product = cached.get(row.barcode);
