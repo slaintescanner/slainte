@@ -83,6 +83,8 @@ export interface ScanRecord {
   /** Sláinte Score, absent when the record has no nutrition to score. */
   score?: number | undefined;
   band?: ScoreBand | undefined;
+  /** One-line verdict for this exact product, absent when it could not be scored. */
+  oneLiner?: string | undefined;
 }
 
 

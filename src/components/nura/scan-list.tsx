@@ -62,7 +62,10 @@ export function ScanList({
               {brandShown && (
                 <p className="truncate text-sm font-semibold text-muted-foreground">{brandShown}</p>
               )}
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">
+              {scan.oneLiner && (
+                <p className="truncate pt-0.5 text-sm text-muted-foreground">{scan.oneLiner}</p>
+              )}
+              <p className="pt-1 text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">
                 {new Date(scan.createdAt).toLocaleDateString()}
               </p>
             </Link>

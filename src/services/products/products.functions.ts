@@ -340,7 +340,17 @@ export const listScans = createServerFn({ method: "GET" })
           nutriments.salt100g,
         ].some((value) => typeof value === "number");
       const cosmetic = product && isCosmeticProduct(product) ? calculateCosmeticScore(product) : null;
-      const scored = cosmetic ?? (scorable && product ? calculateFoodScore(product) : null);
+      const foodScore = !cosmetic && scorable && product ? calculateFoodScore(product) : null;
+      const scored = cosmetic ?? foodScore;
+      const oneLiner = cosmetic
+        ? cosmeticOneLiner(
+            cosmetic,
+            product ? isHouseholdProduct(product) : false,
+            bandFor(cosmetic.score).verdict,
+          )
+        : foodScore && product
+          ? productOneLiner(product, foodScore)
+          : null;
 
 
       const imageUrl =
@@ -355,6 +365,7 @@ export const listScans = createServerFn({ method: "GET" })
         ...(imageUrl ? { imageUrl } : {}),
         createdAt: row.created_at,
         ...(scored ? { score: scored.score, band: scored.band } : {}),
+        ...(oneLiner ? { oneLiner } : {}),
       } satisfies ScanRecord;
     });
   });
