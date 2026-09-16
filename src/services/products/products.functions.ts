@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { lookupProduct } from "./openFoodFactsAdapter";
+
 import { resolveProduct } from "./sources/resolver";
 import { checkNutriments } from "@/services/score/plausibility";
 import { normalizeBarcode, type Product, type ProductDataLayer, type ProductLookupResult, type ScanRecord } from "./types";
@@ -136,8 +136,9 @@ async function storeResolved(barcode: string, found: ResolvedProduct): Promise<P
 }
 
 /**
- * Public lookup: shared product cache first, Open Food Facts second.
- * The browser never talks to Open Food Facts directly.
+ * Public lookup: the shared product cache answers instantly; only a barcode the
+ * cache has never seen goes to the live sources. The browser never talks to the
+ * open product databases directly.
  */
 export const getProductByBarcode = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => barcodeSchema.parse(input))
