@@ -147,7 +147,7 @@ const KNOWN: KnownIngredient[] = [
   },
   {
     match:
-      /wheat ?_? ?flour|\bflour\b|\bwholewheat\b|\bsourdough\b|wholemeal|wholegrain|whole grain|rye flour|rice flour|oat flour|spelt|semolina|malted barley|barley malt|\bbarley\b|\bwheat\b|\bgluten\b|soya? flour|\bmaize\b|corn ?flour|\boats?\b|\brice\b|\brye\b|\bquinoa\b|\bbuckwheat\b|\bfarine\b|\bharina\b/i,
+      /wheat ?_? ?flour|\bflour\b|\bwholewheat\b|\bsourdough\b|\bsour dough\b|\bmillet\b|wholemeal|wholegrain|whole grain|rye flour|rice flour|oat flour|spelt|semolina|malted barley|barley malt|\bbarley\b|\bwheat\b|\bgluten\b|soya? flour|\bmaize\b|corn ?flour|\boats?\b|\brice\b|\brye\b|\bquinoa\b|\bbuckwheat\b|\bfarine\b|\bharina\b/i,
     name: "Cereal or flour",
     concern: "none",
     role: "Cereal base",
@@ -174,7 +174,7 @@ const KNOWN: KnownIngredient[] = [
   },
   {
     match:
-      /rapeseed|sunflower oil|\bsunflower\b|olive oil|\bolive\b|coconut oil|\bcoconut\b|vegetable oils?|vegetable fats?|shea (?:oil|fat)|\brice bran oil\b|\bhuile\b/i,
+      /rapeseed|sunflower oil|\bsunflower\b|olive oil|\bolive\b|coconut oil|\bcoconut\b|vegetable oils?|vegetable fats?|huiles? v[eé]g[eé]tales?|\bpflanzen[oö]l\b|shea (?:oil|fat)|\brice bran oil\b|\bhuile\b/i,
     name: "Vegetable oil or fat",
     concern: "none",
     role: "Fat for texture and cooking",
@@ -203,7 +203,7 @@ const KNOWN: KnownIngredient[] = [
   },
   {
     match:
-      /\btomato(?:es)?\b|\bcarrots?\b|\bpotato(?:es)?\b|\bapples?\b|\bdates?\b|\braisins?\b|\bsultanas?\b|\bbananas?\b|\bstrawberr\w+|\bblueberr\w+|\bpeas\b|\bspinach\b|\bpeppers\b|\bcourgette\b|\bmushrooms?\b|\bchickpeas?\b|\blentils?\b|\bbeans?\b|fruit pur[eé]e|vegetable pur[eé]e/i,
+      /\btomato(?:es)?\b|\bcarrots?\b|\bpotato(?:es)?\b|\bapples?\b|\bdates?\b|\braisins?\b|dried fruit|\bsalvia hispanica\b|\bchia\b|\blovage\b|\bsultanas?\b|\bbananas?\b|\bstrawberr\w+|\bblueberr\w+|\bpeas\b|\bspinach\b|\bpeppers\b|\bcourgette\b|\bmushrooms?\b|\bchickpeas?\b|\blentils?\b|\bbeans?\b|fruit pur[eé]e|vegetable pur[eé]e/i,
     name: "Fruit, vegetable or pulse",
     concern: "none",
     role: "Whole food ingredient",
@@ -211,7 +211,7 @@ const KNOWN: KnownIngredient[] = [
     evidence: "strong",
   },
   {
-    match: /yeast extract|\byeast\b|\blevure\b/i,
+    match: /yeast extract|\byeast\b|\blevure\b|\bhefe\b|\blievito\b/i,
     name: "Yeast or yeast extract",
     concern: "none",
     role: "Raising agent or savoury flavour",
@@ -220,7 +220,7 @@ const KNOWN: KnownIngredient[] = [
     evidence: "strong",
   },
   {
-    match: /spirit vinegar|\bvinegar\b|\bvinaigre\b|lemon juice|lime juice|citrus juice/i,
+    match: /spirit vinegar|\bvinegar\b|\bvinaigre\b|branntweinessig|\bessig\b|lemon juice|lime juice|citrus juice/i,
     name: "Vinegar or citrus juice",
     concern: "none",
     role: "Acid for taste and keeping quality",
@@ -228,7 +228,7 @@ const KNOWN: KnownIngredient[] = [
     evidence: "strong",
   },
   {
-    match: /\bhoney\b|\bmolasses\b|\bmiel\b|invert sugar syrup|\bagave\b|fruit juice concentrate|rice syrup|golden syrup|\btreacle\b/i,
+    match: /\bhoney\b|\bmolasses\b|demerara sugar|muscovado|\bhonig\b|\bmiel\b|invert sugar syrup|\bagave\b|fruit juice concentrate|rice syrup|golden syrup|\btreacle\b/i,
     name: "Free sugar syrup",
     concern: "low",
     role: "Sweetener",
@@ -264,7 +264,7 @@ const KNOWN: KnownIngredient[] = [
   },
   {
     match:
-      /\bpalm\b|\bshea\b|\bpalmfett\b/i,
+      /\bpalm\b|\bshea\b|\bpalmfett\b|\bpalme\b/i,
     name: "Palm oil",
     concern: "moderate",
     role: "Fat for texture and shelf life",
@@ -283,7 +283,7 @@ const KNOWN: KnownIngredient[] = [
   },
   {
     match:
-      /\bcalcium\b|tricalcium phosphate|\bmagnesium\b|\bpotassium\b|\bthiamine\b|\bbiotin\b|\bselenium\b|\biodine\b|\bzinc\b|with calcium/i,
+      /\bcalcium\b|tricalcium phosphate|\bmagnesium\b|\bpotassium\b|\bthiamine\b|\bcyanocobalamin\b|\bfolate\b|\bbiotin\b|\bselenium\b|\biodine\b|\bzinc\b|with calcium/i,
     name: "Added vitamin or mineral",
     concern: "none",
     role: "Fortification",
@@ -312,7 +312,7 @@ const KNOWN: KnownIngredient[] = [
   },
   {
     match:
-      /ammonium bicarbonate|sodium hydrogen carbonate|disodium diphosphate|sodium acid pyrophosphate|calcium phosphate|potassium bicarbonate/i,
+      /ammonium bicarbonate|sodium hydrogen carbonate|sodium acid carbonate|dipotassium phosphate|disodium diphosphate|sodium acid pyrophosphate|calcium phosphate|potassium bicarbonate/i,
     name: "Raising agent",
     concern: "none",
     role: "Makes baked goods rise",
@@ -442,7 +442,7 @@ const KNOWN: KnownIngredient[] = [
     evidence: "strong",
   },
   {
-    match: /sodium carbonate|sodium citrate|potassium citrate|calcium citrate|citrons[aä]ure|\bacide citrique\b|\bacido citrico\b/i,
+    match: /sodium carbonate|sodium citrate|potassium citrate|calcium citrate|citronens[aä]ure|\bacide citrique\b|\bacido citrico\b/i,
     name: "Acidity regulator",
     concern: "none",
     role: "Balances acidity or acts as a melting salt",
@@ -462,7 +462,7 @@ const KNOWN: KnownIngredient[] = [
 
 // Label wording and ingredient class names, which are not ingredients in themselves.
 const NOISE =
-  /^(?:contains?|may contain|of which|ingredients?|ingr[eé]dients?|and|or|traces of|sans .*|without .*|free from .*|peut contenir.*|emulsifiants?|[eé]mulsifiants?|emulsifiers?|conservateurs?|preservatives?|antioxydants?|antioxidants?|colorants?|colours?|colors?|stabilisers?|stabilisants?|thickeners?|[eé]paississants?|acids?|acidity regulators?|flour treatment agents?|humectants?|gelling agents?|firming agents?|anti[- ]caking agents?|raising agents?|sweeteners?|flavour enhancers?|glazing agents?|allergy advice.*|for allergens.*|see ingredients in bold.*|including cereals containing gluten|cereals containing gluten|ee|e|nutrition(?:al)? information.*|storage.*|best before.*|produced in a factory.*|not suitable for.*|suitable for vegetarians?.*|suitable for vegans?.*|dietary advice.*|in varying proportions|bulking agents?|stabili[sz]ers?|emulgator(?:en)?|zutaten|ingredienti|ingredientes|natural flavou?rs?|artificial flavou?rs?|minerals?|acidifiers?|allergen advice.*|contains a source of phenylalanine|sustainable.*|quot)$/i;
+  /^(?:contains?|may contain|of which|ingredients?|ingr[eé]dients?|and|or|traces of|sans .*|without .*|free from .*|peut contenir.*|emulsifiants?|[eé]mulsifiants?|emulsifiers?|conservateurs?|preservatives?|antioxydants?|antioxidants?|colorants?|colours?|colors?|stabilisers?|stabilisants?|thickeners?|[eé]paississants?|acids?|acidity regulators?|flour treatment agents?|humectants?|gelling agents?|firming agents?|anti[- ]caking agents?|raising agents?|sweeteners?|flavour enhancers?|glazing agents?|allergy advice.*|for allergens.*|see ingredients in bold.*|including cereals containing gluten|cereals containing gluten|ee|e|nutrition(?:al)? information.*|storage.*|best before.*|produced in a factory.*|not suitable for.*|suitable for vegetarians?.*|suitable for vegans?.*|dietary advice.*|in varying proportions|bulking agents?|stabili[sz]ers?|emulgator(?:en)?|zutaten|ingredienti|ingredientes|natural flavou?rs?|artificial flavou?rs?|minerals?|acidifiers?|allergen advice.*|contains a source of phenylalanine|sustainable.*|quot|www.*|co|minimum.*|no artificial colours.*|caramel ed)$/i;
 
 /** Splits a label ingredient list into individual ingredients. */
 export function parseIngredients(text: string): string[] {
