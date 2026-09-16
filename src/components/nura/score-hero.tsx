@@ -7,12 +7,15 @@ export type ScoreHighlight = { label: string; concern: "good" | "neutral" };
 export function ScoreHero({
   result,
   highlights,
+  oneLiner,
 }: {
   result: SláinteScoreResult;
   highlights: ScoreHighlight[];
+  /** Product-specific headline sentence; falls back to the band verdict. */
+  oneLiner?: string | undefined;
 }) {
   const tier = bandFor(result.score);
-  const verdict = result.criticalFlag ? CRITICAL_VERDICT : tier.verdict;
+  const verdict = oneLiner ?? (result.criticalFlag ? CRITICAL_VERDICT : tier.verdict);
 
   return (
     <section className="rounded-3xl border border-border bg-card px-5 py-6 sm:px-7">
@@ -31,7 +34,7 @@ export function ScoreHero({
           <p className={`pt-1 text-2xl font-bold tracking-tight ${tier.text}`}>{tier.band}</p>
           <p className="flex items-center justify-center gap-2 pt-1 text-sm text-muted-foreground sm:justify-start">
             <CircleCheck className={`h-4 w-4 shrink-0 ${tier.text}`} aria-hidden />
-            {verdict}
+            <span className="font-semibold text-foreground">{verdict}</span>
           </p>
 
           {highlights.length > 0 ? (
