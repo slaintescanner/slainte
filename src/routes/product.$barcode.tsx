@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useMutation, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Search } from "lucide-react";
+import { ArrowLeft, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { getProductByBarcode, submitProduct } from "@/services/products/products.functions";
@@ -195,13 +195,21 @@ function AddProduct({ barcode }: { barcode: string }) {
   const [brand, setBrand] = useState("");
   const [ingredientsText, setIngredients] = useState("");
 
-  // As soon as the databases miss, Sláinte goes looking for the barcode itself.
+  // A miss quietly goes looking for the barcode. This is never shown as a step
+  // of its own, and it gives up after 8 seconds so nobody is left waiting.
   const lookup = useQuery({
     queryKey: ["barcode-lookup", barcode],
-    queryFn: () => lookupByBarcode({ data: { barcode } }),
+    queryFn: () =>
+      Promise.race([
+        lookupByBarcode({ data: { barcode } }).catch(() => ({ ok: false as const, message: "" })),
+        new Promise<{ ok: false; message: string }>((resolve) =>
+          setTimeout(() => resolve({ ok: false, message: "" }), 8000),
+        ),
+      ]),
     retry: false,
     staleTime: 1000 * 60 * 15,
   });
+
 
   useEffect(() => {
     if (lookup.data?.ok) {
