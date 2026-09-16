@@ -9,6 +9,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { Camera, Check, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { readLabelPhoto, saveLabelData, type LabelData } from "@/services/products/label.functions";
+import { saveScan } from "@/services/products/products.functions";
 
 const MAX_EDGE = 1280;
 
