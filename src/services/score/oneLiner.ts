@@ -31,6 +31,8 @@ function ingredientCount(product: Product): number {
 
 interface Facts {
   text: string;
+  /** Chocolate or cocoa genuinely declared on the pack or in the ingredients. */
+  chocolate: boolean;
   sugars: number | undefined;
   satFat: number | undefined;
   salt: number | undefined;
@@ -46,8 +48,10 @@ interface Facts {
 
 function factsFor(product: Product, score: SláinteScoreResult): Facts {
   const n = product.nutriments;
+  const text = claimText(product);
   return {
-    text: claimText(product),
+    text,
+    chocolate: /chocolate|cocoa|cacao/i.test(`${text} ${product.ingredientsText ?? ""}`),
     sugars: n.sugars100g,
     satFat: n.saturatedFat100g,
     salt: n.salt100g,
@@ -82,7 +86,8 @@ interface Rule {
  */
 const CLAIM_RULES: Rule[] = [
   {
-    when: (f) => /protein/.test(f.text) && at(f.sugars, sugarsHigh) && /\bbar\b/.test(f.text),
+    when: (f) =>
+      /protein/.test(f.text) && at(f.sugars, sugarsHigh) && /\bbar\b/.test(f.text) && f.chocolate,
     line: () => "A chocolate bar in protein clothing.",
   },
   {
