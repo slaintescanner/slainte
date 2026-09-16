@@ -147,7 +147,7 @@ const KNOWN: KnownIngredient[] = [
   },
   {
     match:
-      /wheat ?_? ?flour|wholemeal|wholegrain|whole grain|rye flour|rice flour|oat flour|spelt|semolina|malted barley|barley malt|\bbarley\b|\bwheat\b|\bgluten\b|soya? flour|\bmaize\b|corn ?flour|\boats?\b|\brice\b|\brye\b|\bquinoa\b|\bbuckwheat\b|\bfarine\b|\bharina\b/i,
+      /wheat ?_? ?flour|\bflour\b|\bwholewheat\b|\bsourdough\b|wholemeal|wholegrain|whole grain|rye flour|rice flour|oat flour|spelt|semolina|malted barley|barley malt|\bbarley\b|\bwheat\b|\bgluten\b|soya? flour|\bmaize\b|corn ?flour|\boats?\b|\brice\b|\brye\b|\bquinoa\b|\bbuckwheat\b|\bfarine\b|\bharina\b/i,
     name: "Cereal or flour",
     concern: "none",
     role: "Cereal base",
@@ -203,7 +203,7 @@ const KNOWN: KnownIngredient[] = [
   },
   {
     match:
-      /\btomato(?:es)?\b|\bcarrots?\b|\bpotatoes?\b|\bapples?\b|\bdates?\b|\braisins?\b|\bsultanas?\b|\bbananas?\b|\bstrawberr\w+|\bblueberr\w+|\bpeas\b|\bspinach\b|\bpeppers\b|\bcourgette\b|\bmushrooms?\b|\bchickpeas?\b|\blentils?\b|\bbeans?\b|fruit pur[eé]e|vegetable pur[eé]e/i,
+      /\btomato(?:es)?\b|\bcarrots?\b|\bpotato(?:es)?\b|\bapples?\b|\bdates?\b|\braisins?\b|\bsultanas?\b|\bbananas?\b|\bstrawberr\w+|\bblueberr\w+|\bpeas\b|\bspinach\b|\bpeppers\b|\bcourgette\b|\bmushrooms?\b|\bchickpeas?\b|\blentils?\b|\bbeans?\b|fruit pur[eé]e|vegetable pur[eé]e/i,
     name: "Fruit, vegetable or pulse",
     concern: "none",
     role: "Whole food ingredient",
@@ -357,7 +357,7 @@ const KNOWN: KnownIngredient[] = [
   },
   {
     match:
-      /\bpotatoes?\b|\bvegetables?\b|\bcorn\b|\bleek\b|\bcranberr\w+|\braspberr\w+|\bblackcurrant\w*|\bcherr\w+|\bmango\b|\bpineapple\b|\borange\b|\blemon\b|\bcabbage\b|\bbroccoli\b|\bcauliflower\b|\bpumpkin\b|\bsweetcorn\b|\bcucumber\b|\bbeetroot\b|\bavocado\b/i,
+      /\bpotato(?:es)?\b|\bvegetables?\b|\bcorn\b|\bleek\b|\bcranberr\w+|\braspberr\w+|\bblackcurrant\w*|\bcherr\w+|\bmango\b|\bpineapple\b|\borange\b|\blemon\b|\bcabbage\b|\bbroccoli\b|\bcauliflower\b|\bpumpkin\b|\bsweetcorn\b|\bcucumber\b|\bbeetroot\b|\bavocado\b/i,
     name: "Fruit, vegetable or pulse",
     concern: "none",
     role: "Whole food ingredient",
@@ -398,7 +398,7 @@ const KNOWN: KnownIngredient[] = [
     evidence: "moderate",
   },
   {
-    match: /\bglycerine\b|\bglycerol\b|\bglyc[eé]rine\b/i,
+    match: /\bglycerine?\b|\bglycerol\b|\bglyc[eé]rine\b/i,
     name: "Glycerine",
     concern: "low",
     role: "Keeps food moist",
@@ -418,7 +418,7 @@ const KNOWN: KnownIngredient[] = [
 
 // Label wording and ingredient class names, which are not ingredients in themselves.
 const NOISE =
-  /^(?:contains?|may contain|of which|ingredients?|ingr[eé]dients?|and|or|traces of|sans .*|without .*|free from .*|peut contenir.*|emulsifiants?|[eé]mulsifiants?|emulsifiers?|conservateurs?|preservatives?|antioxydants?|antioxidants?|colorants?|colours?|colors?|stabilisers?|stabilisants?|thickeners?|[eé]paississants?|acids?|acidity regulators?|flour treatment agents?|humectants?|gelling agents?|firming agents?|anti[- ]caking agents?|raising agents?|sweeteners?|flavour enhancers?|glazing agents?|allergy advice.*|for allergens.*|see ingredients in bold.*|including cereals containing gluten|cereals containing gluten|ee|e|nutrition(?:al)? information.*|storage.*|best before.*|produced in a factory.*|not suitable for.*|suitable for vegetarians?.*|suitable for vegans?.*|dietary advice.*|in varying proportions|bulking agents?|stabili[sz]ers?|emulgator(?:en)?|zutaten|ingredienti|ingredientes|natural flavou?rs?|artificial flavou?rs?)$/i;
+  /^(?:contains?|may contain|of which|ingredients?|ingr[eé]dients?|and|or|traces of|sans .*|without .*|free from .*|peut contenir.*|emulsifiants?|[eé]mulsifiants?|emulsifiers?|conservateurs?|preservatives?|antioxydants?|antioxidants?|colorants?|colours?|colors?|stabilisers?|stabilisants?|thickeners?|[eé]paississants?|acids?|acidity regulators?|flour treatment agents?|humectants?|gelling agents?|firming agents?|anti[- ]caking agents?|raising agents?|sweeteners?|flavour enhancers?|glazing agents?|allergy advice.*|for allergens.*|see ingredients in bold.*|including cereals containing gluten|cereals containing gluten|ee|e|nutrition(?:al)? information.*|storage.*|best before.*|produced in a factory.*|not suitable for.*|suitable for vegetarians?.*|suitable for vegans?.*|dietary advice.*|in varying proportions|bulking agents?|stabili[sz]ers?|emulgator(?:en)?|zutaten|ingredienti|ingredientes|natural flavou?rs?|artificial flavou?rs?|minerals?|acidifiers?|allergen advice.*|contains a source of phenylalanine|sustainable.*|quot)$/i;
 
 /** Splits a label ingredient list into individual ingredients. */
 export function parseIngredients(text: string): string[] {
@@ -426,7 +426,8 @@ export function parseIngredients(text: string): string[] {
     // Strip quantities first so decimal commas like "7,4%" do not split an ingredient.
     .replace(/\d+(?:[.,]\d+)?\s?%/g, " ")
     .replace(/[()\[\]{}]/g, ",")
-    .replace(/\*|\u00a0/g, " ")
+    .replace(/\*|\u00a0|_/g, " ")
+    .replace(/&quot;?|&amp;?/gi, " ")
     .replace(/\s+/g, " ");
 
   const seen = new Set<string>();
