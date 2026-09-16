@@ -6,7 +6,11 @@
 
 import type { Product } from "@/services/products/types";
 import { calculateFoodScore } from "@/services/score/foodScore";
-import { calculateCosmeticScore, isCosmeticProduct } from "@/services/score/cosmeticScore";
+import {
+  calculateCosmeticScore,
+  isCosmeticProduct,
+  isHouseholdProduct,
+} from "@/services/score/cosmeticScore";
 import { buildNutrientPanel } from "@/services/score/nutrientPanel";
 import { buildDietContext } from "@/services/score/dailyReference";
 import { scoreHighlights, whyThisScore } from "@/services/score/summary";
@@ -34,7 +38,7 @@ export function ProductScoreView({ product }: { product: Product }) {
   if (cosmetic) {
     return (
       <div className="space-y-4">
-        <CosmeticScoreHero result={cosmetic} />
+        <CosmeticScoreHero result={cosmetic} household={isHouseholdProduct(product)} />>
         <CosmeticWhatsInside result={cosmetic} />
         <CosmeticIngredients items={cosmetic.ingredients} />
         <MethodologyLink />
