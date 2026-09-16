@@ -214,6 +214,30 @@ const GOOD_RULES: Rule[] = [
   },
 ];
 
+/** Neither a warning nor a standout, so the line states the plain profile. */
+const MILD_RULES: Rule[] = [
+  {
+    when: (f) => under(f.sugars, sugarsLow) && under(f.salt, 0.3) && under(f.satFat, 1.5),
+    line: () => "Low in sugar, salt and saturated fat.",
+  },
+  {
+    when: (f) => at(f.fibre, 3) && under(f.sugars, sugarsHigh),
+    line: () => "Decent fibre, and nothing here stands out as a problem.",
+  },
+  {
+    when: (f) => f.additives <= 1 && f.ingredients > 0 && f.ingredients <= 8,
+    line: () => "A simple label with little to flag.",
+  },
+  {
+    when: (f) => f.additives >= 2 && f.additives <= 4,
+    line: (f) => `${f.additives} additives, and nothing worse than that.`,
+  },
+  {
+    when: (f) => at(f.protein, 10),
+    line: () => "Good protein, with the rest sitting mid-table.",
+  },
+];
+
 /** The headline sentence for a food or drink product. */
 export function productOneLiner(product: Product, score: SláinteScoreResult): string {
   const facts = factsFor(product, score);
@@ -231,6 +255,10 @@ export function productOneLiner(product: Product, score: SláinteScoreResult): s
     for (const rule of GOOD_RULES) {
       if (rule.when(facts)) return rule.line(facts);
     }
+  }
+
+  for (const rule of MILD_RULES) {
+    if (rule.when(facts)) return rule.line(facts);
   }
 
   return score.criticalFlag ? CRITICAL_VERDICT : tier.verdict;
