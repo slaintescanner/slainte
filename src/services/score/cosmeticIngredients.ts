@@ -683,8 +683,6 @@ const KNOWN: KnownCosmeticIngredient[] = [
     concern: "none",
     role: "Base liquid or thickener",
     explanation: "Water, or plain salt used to thicken a wash. No attention flags.",
-    effect: undefined,
-    // eslint-disable-next-line
   },
   {
     match: /\bprofumo\b|\bfragranza\b|\bduft\b|\baroma\b|\bflavou?r\b|\bperfum\b/i,
