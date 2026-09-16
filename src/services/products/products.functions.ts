@@ -223,7 +223,7 @@ const submitSchema = z.object({
       energyKcal100g: z.number().optional(),
       fat100g: z.number().optional(),
       saturatedFat100g: z.number().optional(),
-      carbohydrates100g: z.number().optional(),
+      
       sugars100g: z.number().optional(),
       fibre100g: z.number().optional(),
       protein100g: z.number().optional(),
