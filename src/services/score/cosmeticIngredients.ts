@@ -900,6 +900,64 @@ const KNOWN: KnownCosmeticIngredient[] = [
     explanation:
       "A plant oil, butter or extract, listed by its botanical name. No attention flags; plant extracts can carry natural scent allergens.",
   },
+
+  // --- Third pass: peptides, natural colours, remaining esters and acids ---
+  {
+    match: /\b(?:palmitoyl|acetyl|myristoyl) (?:tri|tetra|hexa|penta|di|oligo)?peptide[- ]?\d*\b|\bcopper tripeptide\b|hydrolyzed (?:silk|elastin|pea protein|oat protein)|hydroxypropyltrimonium hyaluronate/i,
+    name: "Peptide or protein active",
+    concern: "none",
+    role: "Supports skin firmness or hair repair",
+    explanation: "A short protein fragment used as an active. Well tolerated with no attention flags.",
+  },
+  {
+    match: /\bbeta-carotene\b|\bcarmine\b|\bmel\b|\bhoney\b|\bbeta-glucan\b|\binositol\b|\binulin\b|calcium pantothenate|\btocoferolo\b|\btocopherol\b|\bcharcoal powder\b|\bcharcoal\b|\bspirulina\b/i,
+    name: "Natural colour, nutrient or plant extract",
+    concern: "none",
+    role: "Colour, antioxidant or nutrient",
+    explanation:
+      "A naturally sourced colour, antioxidant or nutrient. No attention flags; carmine and honey come from animals, if that matters to you.",
+  },
+  {
+    match: /\btartaric acid\b|\bmalic acid\b|\bacetic acid\b|\bphosphoric acid\b|\bpotassium (?:citrate|nitrate|chloride|sorbate)\b|\bsodium citrate\b|\bammonium chloride\b/i,
+    name: "Mineral, buffer or humectant",
+    concern: "none",
+    role: "pH balance or sensitivity relief",
+    explanation:
+      "A food-grade acid or salt used to balance pH; potassium nitrate is the standard active for sensitive teeth. No attention flags.",
+  },
+  {
+    match: /polysilicone-\d+|\bvp\/va copolymer\b|\bpolyisobutene\b|\bpolyquaternium\b|\bpvm\/ma copolymer\b/i,
+    name: "Synthetic film former or texturiser",
+    concern: "low",
+    role: "Holds the formula together and helps it stay put",
+    explanation:
+      "A synthetic polymer or silicone resin used for wear. No health flags on skin; the concern with this family is environmental.",
+  },
+  {
+    match:
+      /\bglyceryl behenate\b|\bdecyl oleate\b|hydrogenated palm oil|\bolive fruit oil\b|\bcocamide (?:mipa|dea|mea)\b|\bcetyl ricinoleate\b|\bisopropyl (?:myristate|palmitate)\b|\bcaprylic\/capric triglyceride\b/i,
+    name: "Fatty emollient or wax",
+    concern: "low",
+    role: "Softens skin or thickens the wash",
+    explanation:
+      "A fatty ester, oil or foam booster. No health flags on skin, though cocamide types are made from palm or coconut oil and can be mildly irritating.",
+  },
+  {
+    match: /\balpha-isomethyl l?onone\b|\bbenzaldehyde\b|\bmethyl ionone\b|\bhydroxyisohexyl 3-cyclohexene carboxaldehyde\b/i,
+    name: "Declared fragrance allergen",
+    concern: "low",
+    role: "Scent",
+    effect: "One of the 26 scents the EU makes brands name because they set off contact allergy in some people.",
+    explanation:
+      "A named fragrance allergen. Most people never react, but naming it means anyone with a known allergy can avoid it.",
+  },
+  {
+    match: /methylene bis-benzotriazolyl tetramethylbutylphenol|\btris-biphenyl triazine\b|\bdrometrizole trisiloxane\b/i,
+    name: "Modern UV filter",
+    concern: "none",
+    role: "Sun protection",
+    explanation: "A large, stable UV filter that stays on the skin's surface. Assessed as safe at EU levels.",
+  },
 ];
 
 /** Splits an INCI list the way it is printed on the pack. */
