@@ -227,16 +227,11 @@ function AddProduct({ barcode }: { barcode: string }) {
   if (lookup.isPending) {
     return (
       <div className="space-y-6 text-center">
-        <Search className="mx-auto h-8 w-8 animate-pulse text-primary" aria-hidden />
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Looking this up…</h1>
-        <p className="text-base text-muted-foreground">
-          Barcode {barcode} isn't in the usual databases, so Sláinte is searching the web for it.
-        </p>
+        <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary" aria-hidden />
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Checking this product</h1>
       </div>
     );
   }
-
-  const lookupNote = lookup.data && !lookup.data.ok && lookup.data.message ? lookup.data.message : null;
 
   return (
     <div className="space-y-8">
@@ -245,12 +240,11 @@ function AddProduct({ barcode }: { barcode: string }) {
           We don't have this product yet.
         </h1>
         <p className="text-base text-muted-foreground">
-          Barcode {barcode} is not in any of the databases Sláinte reads, and the web search found
-          nothing we can trust. Imported skincare, own brand groceries and supplements are the
-          usual gaps.
+          Barcode {barcode} is not in any of the databases Sláinte reads. Imported skincare, own
+          brand groceries and supplements are the usual gaps.
         </p>
-        {lookupNote ? <p className="text-sm text-muted-foreground">{lookupNote}</p> : null}
       </div>
+
 
       <FrontPhotoIdentify barcode={barcode} />
 
