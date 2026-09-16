@@ -83,7 +83,7 @@ const KNOWN: KnownIngredient[] = [
     evidence: "strong",
   },
   {
-    match: /\bsalt\b|sodium chloride|^sel\b|^sal\b|^salz\b/i,
+    match: /\bsalt\b|sodium chloride|^sel\b|^sal\b|^sale\b|^salz\b|\bsale marino\b|\bsel marin\b/i,
     name: "Salt",
     concern: "low",
     role: "Flavour and preservation",
