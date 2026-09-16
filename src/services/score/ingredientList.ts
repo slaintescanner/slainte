@@ -407,6 +407,50 @@ const KNOWN: KnownIngredient[] = [
     evidence: "moderate",
   },
   {
+    match: /\bsulphites?\b|\bsulfites?\b|sodium metabisulphite|sodium metabisulfite/i,
+    name: "Sulphites",
+    concern: "moderate",
+    role: "Preservative",
+    explanation:
+      "Sulphites keep colour and freshness but must be declared because they trigger reactions in some people, especially with asthma.",
+    evidence: "strong",
+  },
+  {
+    match: /annatto(?: norbixin| bixin)?|\bnorbixin\b|\bpaprika extract\b|\bbeetroot red\b|\bcarotenes?\b|\bchlorophyll\b|\bcurcumin\b|\bcaramel(?:ised)? colour\b/i,
+    name: "Natural colour",
+    concern: "none",
+    role: "Colour",
+    explanation:
+      "A colour taken from a plant or spice source. No attention flags at the levels used in food.",
+    evidence: "moderate",
+  },
+  {
+    match: /\bdark chocolate\b|\bmilk chocolate\b|\bwhite chocolate\b|chocolate chips?|\bchocolate\b/i,
+    name: "Chocolate",
+    concern: "low",
+    role: "Confectionery ingredient",
+    explanation:
+      "Chocolate brings cocoa along with sugar and saturated fat, which the nutrition part of the score already counts.",
+    evidence: "strong",
+  },
+  {
+    match: /\bparsnips?\b|\bfenugreek\b|\bsoybeans?\b|\bpotato flakes?\b|\bcelery salt\b|\bkale\b|\bswede\b|\bturnip\b|\bsquash\b/i,
+    name: "Fruit, vegetable or pulse",
+    concern: "none",
+    role: "Whole food ingredient",
+    explanation: "A whole vegetable, pulse or spice seed. These are the ingredients the score rewards.",
+    evidence: "strong",
+  },
+  {
+    match: /sodium carbonate|sodium citrate|potassium citrate|calcium citrate|citrons[aä]ure|\bacide citrique\b|\bacido citrico\b/i,
+    name: "Acidity regulator",
+    concern: "none",
+    role: "Balances acidity or acts as a melting salt",
+    explanation:
+      "A food-grade salt that sets the acidity of the recipe. No attention flags at the levels used.",
+    evidence: "strong",
+  },
+  {
     match: /whey|lactoserum|lactos[eé]rum|\bmilk\b|\blait\b|leche|milch|cream|cr[eè]me|butter|beurre/i,
     name: "Dairy ingredient",
     concern: "none",
