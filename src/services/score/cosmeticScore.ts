@@ -121,6 +121,7 @@ export function isHouseholdProduct(product: Product): boolean {
   ]
     .join(" ")
     .toLowerCase();
+  if (NON_FOOD_SOURCES.includes(product.source)) return true;
   return HOUSEHOLD_PATTERN.test(haystack);
 }
 
