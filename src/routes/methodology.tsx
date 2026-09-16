@@ -105,35 +105,6 @@ function MethodologyPage() {
         </div>
       </Block>
 
-      <Block title="What the score does not mean">
-        <Points
-          items={[
-            "Not a medical assessment",
-            "Not a diagnosis",
-            "Not a personalised diet plan",
-            "Not a guarantee of healthfulness",
-            "Not a substitute for professional nutrition advice",
-            "Not a statement that a food is universally good or bad",
-          ]}
-        />
-      </Block>
-
-      <Block tone="surface" title="Methodology versioning">
-        <p>Every scoring methodology update carries a version, a published date and a last updated date.</p>
-        <p>
-          If a scoring change materially changes existing scores, historical methodology information is
-          retained where practical.
-        </p>
-        <p>Methodology version: 0.9. Published August 2026. Last updated August 2026.</p>
-      </Block>
-
-      <Block title="Transparency">
-        <p>
-          Sláinte publishes a clear explanation of its data sources, category rules and scoring logic, and
-          updates it as the methodology develops.
-        </p>
-      </Block>
-
       <RelatedLinks
         links={[
           { label: "Sláinte Score", to: "/slainte-score" },
