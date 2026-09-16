@@ -38,7 +38,7 @@ export function ProductScoreView({ product }: { product: Product }) {
   if (cosmetic) {
     return (
       <div className="space-y-4">
-        <CosmeticScoreHero result={cosmetic} household={isHouseholdProduct(product)} />>
+        <CosmeticScoreHero result={cosmetic} household={isHouseholdProduct(product)} />
         <CosmeticWhatsInside result={cosmetic} />
         <CosmeticIngredients items={cosmetic.ingredients} />
         <MethodologyLink />
