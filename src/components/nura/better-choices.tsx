@@ -39,7 +39,7 @@ export function BetterChoices({ score }: { score: number }) {
 export function MethodologyLink() {
   return (
     <Link
-      to="/slainte-score"
+      to="/methodology"
       className="flex items-center gap-3 rounded-3xl border border-border bg-card px-5 py-4 hover:bg-muted/40 sm:px-7"
     >
       <ShieldCheck className="h-5 w-5 shrink-0 text-risk-free" aria-hidden />
