@@ -39,6 +39,13 @@ const MULTI_HIGH_RISK_CAP = 24;
 
 const COSMETIC_SOURCES = ["open_beauty_facts"];
 
+/** Catalogues that only carry non-food packs, so their labels take the ingredient path. */
+const NON_FOOD_SOURCES = ["open_products_facts"];
+
+/** Wording that only ever describes a household cleaning or laundry pack. */
+const HOUSEHOLD_PATTERN =
+  /washing[- ]up liquid|dish ?(?:wash|washer|washing)|laundry|detergent|fabric (?:softener|conditioner)|bleach|limescale|descal|multi[- ]?surface|surface cleaner|floor cleaner|bathroom cleaner|kitchen cleaner|toilet (?:cleaner|gel|duck)|oven cleaner|glass cleaner|disinfect|antibacterial spray|stain remover|liquitab|washing powder|dishwasher tablets?|air freshener|lessive|liquide vaisselle|nettoyant|détergent|javel/i;
+
 /**
  * Words that only ever describe a personal-care pack. Ambiguous food words
  * ("cream", "lotion", "serum", "soap", "foundation") are deliberately absent:
@@ -104,11 +111,27 @@ function hasNutritionPanel(product: Product): boolean {
 }
 
 
+/** A cleaning or laundry pack, so the page can drop skin and diet wording. */
+export function isHouseholdProduct(product: Product): boolean {
+  const haystack = [
+    product.category ?? "",
+    ...(product.nutriments.categoryTags ?? []),
+    product.brand ?? "",
+    product.name,
+  ]
+    .join(" ")
+    .toLowerCase();
+  if (NON_FOOD_SOURCES.includes(product.source)) return true;
+  return HOUSEHOLD_PATTERN.test(haystack);
+}
+
 /** Personal-care products get the ingredient-only path; food scoring is untouched. */
 export function isCosmeticProduct(product: Product): boolean {
   if (COSMETIC_SOURCES.includes(product.source)) return true;
   // A nutrition panel means food, whatever the name says.
   if (hasNutritionPanel(product)) return false;
+  // Household-only catalogues never list a food, so their labels are read as ingredients.
+  if (NON_FOOD_SOURCES.includes(product.source)) return true;
   const haystack = [
     product.category ?? "",
     ...(product.nutriments.categoryTags ?? []),
@@ -118,6 +141,7 @@ export function isCosmeticProduct(product: Product): boolean {
     .join(" ")
     .toLowerCase();
   if (COSMETIC_PATTERN.test(haystack)) return true;
+  if (HOUSEHOLD_PATTERN.test(haystack)) return true;
   if (FOOD_PATTERN.test(haystack)) return false;
   return looksLikeCosmeticLabel(product);
 }
@@ -139,11 +163,18 @@ export function calculateCosmeticScore(product: Product): CosmeticScoreResult | 
 
   const counts: Record<Concern, number> = { high: 0, moderate: 0, low: 0, none: 0 };
   let deduction = 0;
+  // A label that names eleven fragrance allergens still has one fragrance problem,
+  // so repeats of the same finding count once at full weight and little after that.
+  const seenGroups = new Map<string, number>();
 
   ingredients.forEach((entry, index) => {
     if (!entry.known) return;
     counts[entry.concern] += 1;
-    deduction += BASE_DEDUCTION[entry.concern] * positionWeight(index);
+    const group = entry.group ?? entry.name;
+    const repeats = seenGroups.get(group) ?? 0;
+    seenGroups.set(group, repeats + 1);
+    const repeatWeight = repeats === 0 ? 1 : repeats < 3 ? 0.3 : 0.1;
+    deduction += BASE_DEDUCTION[entry.concern] * positionWeight(index) * repeatWeight;
   });
 
   const unratedCount = ingredients.filter((entry) => !entry.known).length;

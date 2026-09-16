@@ -13,6 +13,8 @@ export interface CosmeticIngredientEntry {
   concern: Concern;
   /** Whether the ingredient is in our reference at all. */
   known: boolean;
+  /** Canonical reference name of the finding, used to group repeats of one issue. */
+  group?: string | undefined;
   /** What it does in the product. */
   role?: string | undefined;
   /** One plain line on what the concern means for a person. Flagged ingredients only. */
@@ -328,6 +330,351 @@ const KNOWN: KnownCosmeticIngredient[] = [
       "A synthetic colour added only for appearance. It does nothing for your skin, and some cosmetic dyes are linked to irritation, so Sláinte counts it against the score.",
   },
 
+  // ---- Declared fragrance allergens (EU Annex III, must be listed by name) ----
+  {
+    match:
+      /\blimonene\b|\blinalool\b|linalyl acetate|\bcitronellol\b|\bgeraniol\b|hexyl cinnamal|benzyl salicylate|benzyl benzoate|benzyl cinnamate|alpha-isomethyl ionone|\bcitral\b|\beugenol\b|isoeugenol|\bcoumarin\b|hydroxycitronellal|cinnamal\b|cinnamyl alcohol|amyl cinnamal|butylphenyl methylpropional|farnesol|\bterpineol\b|\bpinene\b|\banethole\b|methyl salicylate/i,
+    name: "Declared fragrance allergen",
+    concern: "moderate",
+    role: "Scent component",
+    effect:
+      "One of the fragrance substances the EU makes brands name on the label because it can set off itchy, red contact allergy in people who react to it.",
+    explanation:
+      "The EU requires this scent substance to be named on the pack because it is a recognised contact allergen. It adds smell, not skin benefit, so Sláinte counts it against the score.",
+  },
+  {
+    match:
+      /tetramethyl acetyloctahydronaphthalenes|hexamethylindanopyran|\bgalaxolide\b|\btonalide\b|ethylene brassylate|hexyl salicylate|\bcashmeran\b|methyl ionone/i,
+    name: "Synthetic musk or fragrance chemical",
+    concern: "moderate",
+    role: "Scent component",
+    effect:
+      "Purely for smell, and several of this family build up in rivers and in the body over time.",
+    explanation:
+      "A synthetic fragrance chemical with no skin benefit. Some of this family persist in the environment, so it counts against the score.",
+  },
+
+  // ---- Sun filters ----
+  {
+    match: /\bhomosalate\b|octocrylene|ethylhexyl methoxycinnamate|octinoxate|benzophenone-3|oxybenzone|4-methylbenzylidene camphor/i,
+    name: "Sun filter under review",
+    concern: "high",
+    role: "UV filter",
+    effect:
+      "These filters absorb through skin and are flagged as suspected hormone disruptors; the EU has cut the levels allowed.",
+    explanation:
+      "A chemical UV filter that the EU has restricted over hormone-disruption concerns. Mineral filters do the same job without that question mark.",
+  },
+  {
+    match:
+      /ethylhexyl triazone|bis-ethylhexyloxyphenol methoxyphenyl triazine|butyl methoxydibenzoylmethane|diethylamino hydroxybenzoyl hexyl benzoate|ethylhexyl salicylate|\bavobenzone\b|tris-biphenyl triazine|phenylbenzimidazole sulfonic acid/i,
+    name: "UV filter",
+    concern: "low",
+    role: "Protects skin from UV",
+    explanation:
+      "A UV filter approved for use in the EU with no current restriction flags. It is doing the protective work of the product.",
+  },
+  {
+    match: /titanium dioxide|\bzinc oxide\b/i,
+    name: "Mineral UV filter",
+    concern: "low",
+    role: "Reflects UV light, or whitens the formula",
+    explanation:
+      "A mineral filter or whitener considered safe on intact skin. Loose powder versions carry an inhalation caution, not a skin one.",
+  },
+
+  // ---- Surfactants and cleaning agents ----
+  {
+    match:
+      /coco-glucoside|lauryl glucoside|decyl glucoside|caprylyl\/capryl glucoside|\bcoco glucoside\b|sodium (?:lauroyl|cocoyl) (?:glutamate|isethionate|sarcosinate|glycinate)|disodium cocoyl glutamate|sodium methyl cocoyl taurate/i,
+    name: "Mild sugar-based surfactant",
+    concern: "none",
+    role: "Cleansing agent",
+    explanation: "A gentle plant-sugar cleanser, widely used as the kinder alternative to harsh sulfates.",
+  },
+  {
+    match:
+      /sodium dodecylbenzenesulfonate|mea dodecylbenzenesulfonate|linear alkylbenzene sulfonate|sodium (?:c\d+-\d+ )?alkyl sulfate|anionic surfactants?|agents de surface anioniques/i,
+    name: "Anionic surfactant",
+    concern: "moderate",
+    role: "Main cleaning agent in detergents",
+    effect: "Strips grease well but irritates skin and eyes on direct contact, which is why gloves are advised.",
+    explanation:
+      "The workhorse detergent in washing-up liquids and laundry products. Effective, but irritating to skin and eyes, so it counts slightly against the score.",
+  },
+  {
+    match:
+      /non-?ionic surfactants?|agents de surface non ioniques|amphoteric surfactants?|agents de surface amphotères|cationic surfactants?|agents de surface cationiques|alcohol ethoxylate|\bc\d+-\d+ pareth\b/i,
+    name: "Surfactant blend",
+    concern: "low",
+    role: "Cleaning agent",
+    explanation:
+      "A general surfactant group listed without naming the exact substance, so Sláinte can only rate it broadly. Low concern in a rinse-off cleaner.",
+  },
+  {
+    match: /\bsavon\b|sodium palmate|sodium palm kernelate|sodium tallowate|sodium cocoate|potassium cocoate|\bsoap\b/i,
+    name: "Soap base",
+    concern: "none",
+    role: "Cleansing base made from oils and alkali",
+    explanation: "Traditional soap made by saponifying oils. No attention flags.",
+  },
+  {
+    match: /benzisothiazolinone|octylisothiazolinone|butylbenzisothiazolinone/i,
+    name: "Isothiazolinone preservative",
+    concern: "high",
+    role: "Preservative in cleaning products",
+    effect: "A strong skin sensitiser; once you react to it, hand contact keeps triggering flare-ups.",
+    explanation:
+      "Part of the isothiazolinone family, a leading cause of contact allergy from household cleaners. Wearing gloves matters with this one.",
+  },
+  {
+    match: /sodium hypochlorite|hypochlorite de sodium|\bchlore actif\b|active chlorine|\bbleach\b/i,
+    name: "Sodium hypochlorite",
+    concern: "high",
+    role: "Bleach and disinfectant",
+    effect:
+      "Burns skin and eyes at use strength and gives off harmful gas if it is ever mixed with acid or ammonia cleaners.",
+    explanation:
+      "Household bleach. It disinfects effectively but is corrosive and must never be mixed with other cleaners, so it weighs heavily against the score.",
+  },
+  {
+    match: /\bphosphonates?\b|\bpolycarboxylates?\b|\bedta\b|tetrasodium glutamate diacetate|sodium diethylenetriamine pentamethylene phosphonate|trisodium (?:nta|nitrilotriacetate)/i,
+    name: "Water softener or chelator",
+    concern: "low",
+    role: "Stops hard-water minerals blocking the cleaner",
+    explanation:
+      "Binds minerals in hard water so the detergent works. Poorly biodegradable, which is an environmental rather than a skin concern.",
+  },
+  {
+    match: /azurants optiques|optical brighteners?|\bstilbene\b disulfonate|fluorescent whitening/i,
+    name: "Optical brightener",
+    concern: "low",
+    role: "Makes fabric look whiter",
+    explanation:
+      "A dye that makes whites appear brighter under light without cleaning anything. Cosmetic to the wash, and slow to break down in water.",
+  },
+  {
+    match: /\benzymes?\b|\bprotease\b|\bamylase\b|\bmannanase\b|\blipase\b|\bcellulase\b|subtilisin/i,
+    name: "Detergent enzyme",
+    concern: "low",
+    role: "Breaks down protein, starch or grease stains",
+    explanation:
+      "Enzymes let a wash work at lower temperatures. They can irritate airways in powder form, so liquids and capsules are the safer format.",
+  },
+  {
+    match: /sodium (?:carbonate|percarbonate|bicarbonate|metasilicate|silicate|sesquicarbonate)|\bsoda ash\b/i,
+    name: "Alkaline cleaning salt",
+    concern: "low",
+    role: "Raises pH so grease lifts",
+    explanation:
+      "A simple mineral alkali that boosts cleaning. Safe in the product, though the concentrate is drying on bare hands.",
+  },
+  {
+    match: /\bammonia\b|ammonium hydroxide|\bacide chlorhydrique\b|hydrochloric acid|phosphoric acid|sulfamic acid|formic acid/i,
+    name: "Strong acid or alkali",
+    concern: "high",
+    role: "Dissolves limescale or heavy soiling",
+    effect: "Corrosive at use strength: it burns skin, eyes and airways, and the fumes are harmful in a closed room.",
+    explanation:
+      "A corrosive cleaning agent. It works, but it needs gloves, ventilation and separation from bleach, so Sláinte marks it down.",
+  },
+  {
+    match: /\bbutane\b|\bpropane\b|\bisobutane\b|\bisopentane\b/i,
+    name: "Aerosol propellant",
+    concern: "low",
+    role: "Pushes the product out of the can",
+    explanation:
+      "A pressurised gas used only to spray the product. Flammable, and it needs a ventilated room, but it does not stay on the surface.",
+  },
+  {
+    match: /triethanolamine|\bdiethanolamine\b|\bmea\b\b|monoethanolamine/i,
+    name: "Ethanolamine pH adjuster",
+    concern: "moderate",
+    role: "Balances the pH of the formula",
+    effect: "Irritating to skin and eyes, and it can form nitrosamine by-products if the formula also contains certain preservatives.",
+    explanation:
+      "Used to set the pH. It is an irritant, and the nitrosamine question in mixed formulas is why Sláinte gives it some attention.",
+  },
+  {
+    match: /guar hydroxypropyltrimonium chloride|cetrimonium chloride|behentrimonium|\bpolyquaternium/i,
+    name: "Conditioning agent",
+    concern: "low",
+    role: "Coats hair so it detangles",
+    explanation:
+      "A positively charged conditioner that clings to hair. Low concern in a rinse-off product.",
+  },
+
+  // ---- Fatty alcohols, emollients, emulsifiers ----
+  {
+    match:
+      /cetearyl alcohol|\bcetyl alcohol\b|stearyl alcohol|behenyl alcohol|myristyl alcohol|cetyl esters|cetearyl (?:glucoside|olivate)|glyceryl (?:oleate|distearate|caprylate)|glycol (?:stearate|distearate)|\bsteareth-\d+|\bceteareth-\d+/i,
+    name: "Fatty alcohol or emulsifier",
+    concern: "none",
+    role: "Thickens the formula and keeps oil and water mixed",
+    explanation:
+      "A waxy plant-derived alcohol, nothing like drying denatured alcohol. It gives the product its creamy texture.",
+  },
+  {
+    match:
+      /caprylic\/capric triglyceride|c1[0-9]-1[0-9] alkyl benzoate|isopropyl (?:myristate|palmitate)|octyldodecanol|isononyl isononanoate|ethylhexyl (?:palmitate|stearate)|dicaprylyl (?:ether|carbonate)|coco-caprylate|bis-diglyceryl polyacyladipate-2/i,
+    name: "Emollient",
+    concern: "none",
+    role: "Softens skin and spreads the formula",
+    explanation: "A light emollient oil used for feel and spread. No attention flags.",
+  },
+  {
+    match:
+      /butyrospermum parkii|shea butter|helianthus annuus|cocos nucifera|\bolea europaea\b|prunus amygdalus|simmondsia chinensis|jojoba|argania spinosa|persea gratissima|ricinus communis|hydrogenated castor oil|theobroma cacao|macadamia|\btriticum vulgare\b|citrus [a-z]+ (?:peel )?oil|\bmentha\b|melaleuca alternifolia|lavandula|rosmarinus/i,
+    name: "Plant oil or butter",
+    concern: "none",
+    role: "Nourishing plant fat or essential oil",
+    explanation:
+      "A plant-derived oil or butter. Well tolerated by most people, though strongly scented essential oils can irritate sensitive skin.",
+  },
+  {
+    match: /tocopheryl acetate|tocopheryl linoleate|ascorbyl (?:palmitate|glucoside)|pentaerythrityl tetra-di-t-butyl hydroxyhydrocinnamate|ascorbic acid/i,
+    name: "Vitamin antioxidant",
+    concern: "none",
+    role: "Protects the formula and the skin barrier",
+    explanation: "A vitamin-based antioxidant, the gentler alternative to synthetic BHT or BHA.",
+  },
+  {
+    match: /\bsorbitol\b|\bxylitol\b|\bmaltitol\b|\bglycerol\b|sodium (?:pca|lactate)|\barginine\b|\bpanthenol\b|\bmagnesium chloride\b|magnesium nitrate|\bdihydrate\b/i,
+    name: "Humectant or mineral",
+    concern: "none",
+    role: "Holds moisture or stabilises the formula",
+    explanation: "A simple moisture-holding or mineral ingredient with no attention flags.",
+  },
+  {
+    match:
+      /cellulose gum|hydroxyethylcellulose|hydroxypropyl methylcellulose|sodium polyacrylate|acrylates\/c10-30 alkyl acrylate crosspolymer|\bcarrageenan\b|sclerotium gum|\bhectorite\b|disteardimonium hectorite|\bbentonite\b|synthetic wax|copernicia cerifera|triethoxycaprylylsilane|\bpolysorbate ?\d+|\bsucrose\b stearate/i,
+    name: "Thickener or stabiliser",
+    concern: "none",
+    role: "Gives the product its texture and keeps it from separating",
+    explanation: "A texture ingredient with no known health flags. It is there for feel and stability.",
+  },
+  {
+    match: /\bmica\b|\btin oxide\b|synthetic fluorphlogopite|\biron oxides?\b|aluminum hydroxide|aluminium hydroxide|calcium carbonate|\btalc\b/i,
+    name: "Mineral filler or shimmer",
+    concern: "low",
+    role: "Colour, shimmer or bulking",
+    explanation:
+      "A ground mineral used for colour or texture. Low concern on skin; the caution with these powders is about breathing them in.",
+  },
+  {
+    match: /sodium (?:fluoride|monofluorophosphate)|stannous fluoride|\bamine fluoride\b/i,
+    name: "Fluoride",
+    concern: "none",
+    role: "Strengthens tooth enamel",
+    explanation:
+      "The active decay-prevention ingredient in toothpaste, recommended by dentists at the levels used in the EU.",
+  },
+  {
+    match: /sodium saccharin|\bsaccharin\b|sodium cyclamate|\bsucralose\b|\bstevia\b|steviol/i,
+    name: "Sweetener",
+    concern: "none",
+    role: "Makes toothpaste or mouthwash palatable",
+    explanation: "A sweetener used for taste only. It is not swallowed in any meaningful amount from a toothpaste.",
+  },
+  {
+    match: /\bmenthol\b|\bmenthyl lactate\b|\beucalyptol\b|\bcarvone\b|\bthymol\b/i,
+    name: "Cooling flavour agent",
+    concern: "low",
+    role: "Gives the fresh, cooling sensation",
+    explanation:
+      "Provides the cold, minty feel. Well tolerated, though it can sting sensitive mouths or skin.",
+  },
+  {
+    match: /salicylic acid|\bglycolic acid\b|\blactic acid\b|acide l- - lactique|\bmandelic acid\b|\bazelaic acid\b/i,
+    name: "Exfoliating acid",
+    concern: "low",
+    role: "Loosens dead skin cells or descales surfaces",
+    explanation:
+      "An active acid. Effective, but it can irritate if it is layered with other acids or used on broken skin.",
+  },
+  {
+    match: /dehydroacetic acid|\bbenzyl alcohol\b|sodium levulinate|\bp-anisic acid\b|\blevulinic acid\b/i,
+    name: "Mild preservative system",
+    concern: "low",
+    role: "Preservative",
+    explanation:
+      "A milder preservative pair used instead of parabens or isothiazolinones. Benzyl alcohol is also a declared fragrance allergen at higher levels.",
+  },
+  {
+    match: /\bparfums?\b|\bperfumes?\b|\bfragrances?\b|\bconservateurs?\b|\bconservateur\b/i,
+    name: "Undisclosed fragrance or preservative",
+    concern: "moderate",
+    role: "Scent or shelf life",
+    effect: "The exact substances are not named, so anyone with a fragrance allergy cannot check the label.",
+    explanation:
+      "A catch-all listing that hides the actual substances used. Sláinte cannot assess what it cannot see, so it counts against the score.",
+  },
+  {
+    match: /^(?:moins de |mais moins de )?\d+ ?(?:%|,\d+ ?%)(?: ou plus)?$|^&lt|^\d+ ?% ?(?:ou plus|et plus)$/i,
+    name: "Concentration note",
+    concern: "none",
+    role: "Label wording, not an ingredient",
+    explanation: "This line states how much of a group is present rather than naming an ingredient.",
+  },
+  {
+    match: /\bpropylene carbonate\b|\bpropylene glycol\b|\bbutylene glycol\b|\b2-hexanediol\b|\bhexylene glycol\b|\bdipropylene glycol\b|isopropyl alcohol|triethyl citrate|\bdimethiconol\b|\balcohol\b/i,
+    name: "Solvent",
+    concern: "low",
+    role: "Dissolves and carries the other ingredients",
+    explanation:
+      "A common cosmetic solvent. Low concern, though it can be drying or mildly irritating high in the list.",
+  },
+
+  {
+    match: /aluminum chlorohydrate|aluminium chlorohydrate|aluminum zirconium|aluminum sesquichlorohydrate/i,
+    name: "Aluminium antiperspirant salt",
+    concern: "moderate",
+    role: "Blocks sweat ducts",
+    effect:
+      "EU safety reviews accept it at the levels used, but they advise against applying it to broken or just-shaved skin.",
+    explanation:
+      "The active in antiperspirants. Assessed as safe on intact skin at the levels allowed, though a deodorant without it avoids the question entirely.",
+  },
+  {
+    match: /piroctone olamine|zinc pyrithione|climbazole|\bketoconazole\b|selenium disulfide/i,
+    name: "Anti-dandruff active",
+    concern: "low",
+    role: "Controls the yeast behind flaking",
+    explanation: "The working active in an anti-dandruff wash, used at controlled levels in the EU.",
+  },
+  {
+    match:
+      /\bceramide [a-z]{2}\b|\bbisabolol\b|\bmadecassoside\b|\bcentella\b|sodium ascorbyl phosphate|\badenosine\b|\bcarnitine\b|\bcaffeine\b|\btaurine\b|hydrolyzed (?:wheat|soy|rice|keratin|collagen)/i,
+    name: "Skin or hair active",
+    concern: "none",
+    role: "Supports the skin barrier or hair fibre",
+    explanation: "A well-tolerated active with no attention flags.",
+  },
+  {
+    match:
+      /\bisododecane\b|\bisohexadecane\b|hydrogenated polyisobutene|\bparaffin\b|\bcera microcristallina\b|\bsqualene\b|dibutyl adipate|diisostearyl malate|cetyl palmitate|\bpolybutene\b|phenyl trimethicone|\bhydrogenated polydecene\b/i,
+    name: "Light oil or wax base",
+    concern: "low",
+    role: "Spreads the product and locks in moisture",
+    explanation:
+      "A refined oil or wax used for feel and staying power. No health flags on skin; most of this family are petroleum-derived.",
+  },
+  {
+    match:
+      /potassium cetyl phosphate|sodium (?:stearoyl glutamate|cetearyl sulfate|gluconate|phytate|carboxymethyl)|sorbitan (?:isostearate|olivate|stearate|oleate)|\bpolyglyceryl-\d+/i,
+    name: "Emulsifier",
+    concern: "none",
+    role: "Keeps oil and water blended",
+    explanation: "A standard emulsifier that holds the formula together. No attention flags.",
+  },
+  {
+    match:
+      /trisodium ethylenediamine disuccinate|\bmaltodextrin\b|microcrystalline cellulose|disodium phosphate|potassium phosphate|trisodium citrate|\btriethylene glycol\b|\balumina\b|\bvanillin\b|sodium starch octenylsuccinate/i,
+    name: "Neutral formulation aid",
+    concern: "none",
+    role: "Carrier, buffer or bulking agent",
+    explanation: "A neutral helper ingredient with no attention flags.",
+  },
 ];
 
 /** Splits an INCI list the way it is printed on the pack. */
@@ -361,6 +708,7 @@ export function assessCosmeticIngredients(text: string): CosmeticIngredientEntry
         displayName: titleCase(raw),
         concern: hit.concern,
         known: true,
+        group: hit.name,
         role: hit.role,
         effect: hit.effect,
         explanation: hit.explanation,
