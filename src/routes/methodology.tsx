@@ -10,6 +10,12 @@ import {
 } from "@/components/nura/page-shell";
 import { Scale } from "lucide-react";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
+import productInfoIcon from "@/assets/principles/product-info.png";
+import compareProductsIcon from "@/assets/principles/compare-products.png";
+import multipleFactorsIcon from "@/assets/principles/multiple-factors.png";
+import explainResultIcon from "@/assets/principles/explain-result.png";
+import avoidFalsePrecisionIcon from "@/assets/principles/avoid-false-precision.png";
+import publishWeightingIcon from "@/assets/principles/publish-weighting.png";
 
 const title = "Sláinte Score Methodology | How Sláinte Scores Food and Supplements";
 const description =
