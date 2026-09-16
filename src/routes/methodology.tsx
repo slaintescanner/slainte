@@ -9,6 +9,7 @@ import {
   Sources,
 } from "@/components/nura/page-shell";
 import { Scale } from "lucide-react";
+import { ScoreAnatomy } from "@/components/nura/score-anatomy";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
 import productInfoIcon from "@/assets/principles/product-info.png";
 import compareProductsIcon from "@/assets/principles/compare-products.png";
@@ -113,6 +114,12 @@ function MethodologyPage() {
               We don't hide the formula. Our scoring combines nutritional quality, ingredient risk, processing indicators, and category-specific guardrails. If you think we've got something wrong, we want to know.
             </p>
           </div>
+        </div>
+      </Block>
+
+      <Block tone="background" title="How we score, and why">
+        <div className="pt-6">
+          <ScoreAnatomy />
         </div>
       </Block>
 
