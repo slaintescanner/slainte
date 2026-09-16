@@ -198,6 +198,9 @@ export interface RawLookup {
   apiVersion: "v3" | "v2";
 }
 
+/** One open database request may take at most this long before it is dropped. */
+const REQUEST_TIMEOUT_MS = 4_000;
+
 async function fetchRawFromHost(
   barcode: string,
   host: string,
@@ -212,6 +215,7 @@ async function fetchRawFromHost(
 
   const response = await fetch(url, {
     headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
 
   if (response.status === 404) return null;

@@ -136,50 +136,60 @@ function fragmentToLookup(barcode: string, fragment: SourceFragment): ResolvedLo
   };
 }
 
+/** How long one external source may hold a scan before it is skipped. */
+const SOURCE_TIMEOUT_MS = 4_000;
+/** The open product databases walk several hosts, so they get a little longer. */
+const OPEN_DATABASE_TIMEOUT_MS = 6_000;
+
 /**
- * Looks a barcode up across every source Sláinte knows, newest gaps last.
+ * Runs a source against the clock. A source that does not answer in time is
+ * skipped — a slow source must never hold up the scan, and a failed one is
+ * logged and treated as a miss.
+ */
+async function attempt<T>(
+  label: string,
+  limitMs: number,
+  work: () => Promise<T>,
+): Promise<T | null> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const clock = new Promise<null>((resolve) => {
+    timer = setTimeout(() => resolve(null), limitMs);
+  });
+  try {
+    return await Promise.race([work(), clock]);
+  } catch (error) {
+    console.error(`[nura] ${label} failed`, error);
+    return null;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+/**
+ * Looks a barcode up across every source Sláinte knows. Sláinte's own catalogues
+ * and the open databases are read at the same time, each against the clock, so
+ * the scan waits for the fastest complete answer rather than for every source.
  * Returns null only when no source carries the product at all.
  */
 export async function resolveProduct(barcode: string): Promise<ResolvedLookup | null> {
-  let base: RawLookup | null = null;
-  let networkError: unknown = null;
-
-  // Sláinte's Irish catalogue first: Irish own-label records elsewhere are thin.
-  let irishFragment: SourceFragment | null = null;
-  try {
-    irishFragment = await lookupIrishCatalogue(barcode);
-  } catch (error) {
-    console.error("[nura] Irish catalogue lookup failed", error);
-  }
-
-  try {
-    base = await lookupProductRaw(barcode);
-  } catch (error) {
-    networkError = error;
-  }
-
+  const [irishFragment, base] = await Promise.all([
+    attempt("Irish catalogue lookup", SOURCE_TIMEOUT_MS, () => lookupIrishCatalogue(barcode)),
+    attempt("open database lookup", OPEN_DATABASE_TIMEOUT_MS, () => lookupProductRaw(barcode)),
+  ]);
   const verifiedFragment = lookupVerifiedCatalogue(barcode);
-
-  const fallbacks: Array<() => Promise<SourceFragment | null>> = [
-    ...(irishFragment ? [async () => irishFragment] : []),
-    ...(verifiedFragment ? [async () => verifiedFragment] : []),
-    () => lookupUsda(barcode),
-    () => lookupDsld(barcode),
-  ];
 
   if (!base) {
     if (irishFragment) return applyIrishIdentity(fragmentToLookup(barcode, irishFragment));
     if (verifiedFragment) return applyIrishIdentity(fragmentToLookup(barcode, verifiedFragment));
 
-    for (const run of fallbacks) {
-      try {
-        const fragment = await run();
-        if (fragment) return applyIrishIdentity(fragmentToLookup(barcode, fragment));
-      } catch (error) {
-        networkError = error;
-      }
+    // Nothing carries the barcode yet: try the long-tail sources together.
+    const fragments = await Promise.all([
+      attempt("USDA lookup", SOURCE_TIMEOUT_MS, () => lookupUsda(barcode)),
+      attempt("NIH supplement lookup", SOURCE_TIMEOUT_MS, () => lookupDsld(barcode)),
+    ]);
+    for (const fragment of fragments) {
+      if (fragment) return applyIrishIdentity(fragmentToLookup(barcode, fragment));
     }
-    if (networkError) throw networkError;
     return null;
   }
 
@@ -213,17 +223,27 @@ export async function resolveProduct(barcode: string): Promise<ResolvedLookup | 
   const needsMore = !hasIngredients(raw) || !hasNutrition(raw);
 
   if (needsMore) {
-    for (const run of fallbacks) {
+    // The gap-filling sources run together; the merge keeps the original
+    // preference order no matter which answers first.
+    const fragments = await Promise.all([
+      attempt("USDA lookup", SOURCE_TIMEOUT_MS, () => lookupUsda(barcode)),
+      attempt("NIH supplement lookup", SOURCE_TIMEOUT_MS, () => lookupDsld(barcode)),
+      attempt("open database search", SOURCE_TIMEOUT_MS, () =>
+        searchOpenFoodFacts({
+          barcode,
+          terms: `${hasText(raw, "brands") ? (raw["brands"] as string) : ""} ${
+            hasText(raw, "product_name") ? (raw["product_name"] as string) : ""
+          }`,
+        }),
+      ),
+    ]);
+
+    for (const fragment of fragments) {
+      if (!fragment) continue;
       if (hasIngredients(raw) && hasNutrition(raw)) break;
-      try {
-        const fragment = await run();
-        if (!fragment) continue;
-        const before = JSON.stringify(fieldSources);
-        merge(base, fragment, fieldSources);
-        if (JSON.stringify(fieldSources) !== before) sourcesUsed.push(fragment.source);
-      } catch (error) {
-        console.error("[nura] fallback source failed", error);
-      }
+      const before = JSON.stringify(fieldSources);
+      merge(base, fragment, fieldSources);
+      if (JSON.stringify(fieldSources) !== before) sourcesUsed.push(fragment.source);
     }
   }
 
@@ -235,21 +255,6 @@ export async function resolveProduct(barcode: string): Promise<ResolvedLookup | 
       ? { ingredientsText: mergedIngredients }
       : {}),
   };
-
-  if (!hasIngredients(raw) || !hasNutrition(raw)) {
-    try {
-      const brands = hasText(raw, "brands") ? (raw["brands"] as string) : "";
-      const name = hasText(raw, "product_name") ? (raw["product_name"] as string) : "";
-      const fragment = await searchOpenFoodFacts({ barcode, terms: `${brands} ${name}` });
-      if (fragment) {
-        const before = JSON.stringify(fieldSources);
-        merge(base, fragment, fieldSources);
-        if (JSON.stringify(fieldSources) !== before) sourcesUsed.push(fragment.source);
-      }
-    } catch (error) {
-      console.error("[nura] Irish search fallback failed", error);
-    }
-  }
 
   const mergedText = raw["ingredients_text"];
   const finalProduct = {

@@ -59,13 +59,14 @@ async function call<T>(path: string, body: unknown, attempt = 0): Promise<T | nu
     method: "POST",
     headers: request.headers,
     body: JSON.stringify(body),
+    signal: AbortSignal.timeout(8_000),
   });
   if (!response.ok) {
     // Only rate limits and server faults are worth a single retry.
     if ((response.status === 429 || response.status >= 500) && attempt < 1) {
       const retryAfter = Number(response.headers.get("retry-after"));
-      const wait = Number.isFinite(retryAfter) ? retryAfter * 1000 : 3000;
-      await new Promise((resolve) => setTimeout(resolve, Math.min(wait, 10000)));
+      const wait = Number.isFinite(retryAfter) ? retryAfter * 1000 : 2000;
+      await new Promise((resolve) => setTimeout(resolve, Math.min(wait, 2000)));
       return call<T>(path, body, attempt + 1);
     }
     const text = await response.text();
@@ -212,12 +213,18 @@ function candidateScore(url: string, title: string, description: string, barcode
   return score;
 }
 
+/** The whole web search is capped so a miss is reported quickly, never hung on. */
+const WEB_LOOKUP_BUDGET_MS = 10_000;
+
 /**
  * Searches the web for a barcode and returns the product only when a genuine
  * ingredient list is found on a page. Otherwise null — the caller falls back
- * to the photo path.
+ * to the photo path. The search stays inside a fixed time budget: whatever has
+ * not been read by then is left for a later visit.
  */
 export async function findProductByBarcode(barcode: string): Promise<BarcodeFinding | null> {
+  const deadline = Date.now() + WEB_LOOKUP_BUDGET_MS;
+
   const search = await call<SearchResponse>("/search", {
     query: `"${barcode}" product ingredients`,
     limit: 8,
@@ -239,14 +246,15 @@ export async function findProductByBarcode(barcode: string): Promise<BarcodeFind
     .sort((a, b) => b.score - a.score)
     .slice(0, 6);
 
-  if (candidates.length === 0) {
+  if (candidates.length === 0 && Date.now() < deadline) {
     const extra = await apifyCandidateUrls(barcode);
     candidates = extra.map((url) => ({ url, title: "", description: "", markdown: "", score: 2 })).slice(0, 4);
   }
 
   for (const candidate of candidates) {
+    if (Date.now() > deadline) break;
     let pageText = candidate.markdown;
-    if (pageText.length < 300) {
+    if (pageText.length < 300 && Date.now() < deadline) {
       const scraped = await call<ScrapeResponse>("/scrape", {
         url: candidate.url,
         onlyMainContent: true,
