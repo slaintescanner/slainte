@@ -15,7 +15,6 @@ const columns: { heading: string; links: { label: string; to: string }[] }[] = [
     heading: "LEARN MORE",
     links: [
       { label: "Methodology", to: "/methodology" },
-      { label: "FAQ", to: "/faq" },
       { label: "Contact", to: "/contact" },
     ],
   },
