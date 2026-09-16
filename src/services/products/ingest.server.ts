@@ -18,6 +18,7 @@ const SOURCE_NAMES: Record<string, string> = {
   nih_dsld: "NIH Dietary Supplement Label Database",
   label_photo: "Label photo added in Sláinte",
   community: "Sláinte community",
+  brand_published: "Brand's own published pack data",
 };
 
 export async function ingestProductRecord(input: {
