@@ -272,8 +272,9 @@ const KNOWN: KnownIngredient[] = [
   },
 ];
 
+// Label wording and ingredient class names, which are not ingredients in themselves.
 const NOISE =
-  /^(?:contains?|may contain|of which|ingredients?|ingr[eé]dients?|and|or|traces of|sans .*|without .*|free from .*|peut contenir.*|emulsifiants?|[eé]mulsifiants?|emulsifiers?|conservateurs?|preservatives?|antioxydants?|antioxidants?|colorants?|colours?|colors?|stabilisers?|stabilisants?|thickeners?|[eé]paississants?)$/i;
+  /^(?:contains?|may contain|of which|ingredients?|ingr[eé]dients?|and|or|traces of|sans .*|without .*|free from .*|peut contenir.*|emulsifiants?|[eé]mulsifiants?|emulsifiers?|conservateurs?|preservatives?|antioxydants?|antioxidants?|colorants?|colours?|colors?|stabilisers?|stabilisants?|thickeners?|[eé]paississants?|acids?|acidity regulators?|flour treatment agents?|humectants?|gelling agents?|firming agents?|anti[- ]caking agents?|raising agents?|sweeteners?|flavour enhancers?|glazing agents?|allergy advice.*|for allergens.*|see ingredients in bold.*|including cereals containing gluten|cereals containing gluten|ee|e|nutrition(?:al)? information.*|storage.*|best before.*|produced in a factory.*|not suitable for.*|suitable for vegetarians?.*|suitable for vegans?.*)$/i;
 
 /** Splits a label ingredient list into individual ingredients. */
 export function parseIngredients(text: string): string[] {
