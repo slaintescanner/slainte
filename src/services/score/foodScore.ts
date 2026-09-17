@@ -8,10 +8,13 @@ import {
 } from "./additives";
 import { nutriScore2023, resolveFoodCategory } from "./nutriScore2023";
 import {
+  BEVERAGE_NAME_PATTERN,
+  BREADED_PATTERN,
   CONDIMENT_DENSITY,
   CONDIMENT_PATTERN,
   EXTREME_NUTRIENTS,
   NUTRIENT_CUTOFFS,
+  PLAIN_WHOLE_FOOD_PATTERN,
   SCORE_CAPS,
   SCORE_FLOORS,
   SCORE_WEIGHTS,
@@ -23,6 +26,7 @@ import {
   UNKNOWN_INGREDIENTS_SCORE,
   bandFor,
 } from "./thresholds";
+
 
 
 
@@ -105,6 +109,27 @@ function isDenseSweetBakery(product: Product): boolean {
   );
 }
 
+/** True for breaded, battered or crumbed products such as kievs and goujons. */
+function isBreaded(product: Product): boolean {
+  return BREADED_PATTERN.test(classificationText(product));
+}
+
+/**
+ * True for a plain fresh food such as a chicken breast, a salmon fillet or a
+ * carrot, where an empty ingredient list means there is nothing to list rather
+ * than a record with data missing.
+ */
+function isPlainWholeFood(product: Product): boolean {
+  if (isBreaded(product) || isCondiment(product) || isSeasoning(product)) return false;
+  if (isSavourySnack(product) || isSweetBakery(product)) return false;
+  return PLAIN_WHOLE_FOOD_PATTERN.test(classificationText(product));
+}
+
+/** Beverage detection for records that arrive with no category of their own. */
+function looksLikeBeverage(product: Product): boolean {
+  return BEVERAGE_NAME_PATTERN.test([product.name, product.brand].filter(Boolean).join(" "));
+}
+
 
 /**
  * True for an unprocessed, additive-free food with a single ingredient, such as
@@ -118,8 +143,10 @@ function isWholeFood(product: Product, additiveTags: string[]): boolean {
     isCondiment(product) ||
     isSeasoning(product) ||
     isSavourySnack(product) ||
-    isSweetBakery(product)
+    isSweetBakery(product) ||
+    isBreaded(product)
   ) {
+
     return false;
   }
 
@@ -251,7 +278,11 @@ function buildReasons(
 
 /** Deterministic Sláinte Food Score. No AI involved in the calculation. */
 export function calculateFoodScore(product: Product): SláinteScoreResult {
-  const category = resolveFoodCategory(product.category, product.nutriments.categoryTags);
+  const resolved = resolveFoodCategory(product.category, product.nutriments.categoryTags);
+  // A drink with no stored category was being read on the general food scale,
+  // where its sugar looks unremarkable. The name settles it instead.
+  const category = resolved === "general" && looksLikeBeverage(product) ? "beverage" : resolved;
+
   const nutrition = nutriScore2023(
     {
       energyKcal100g: product.nutriments.energyKcal100g,
@@ -274,9 +305,12 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
   ];
   const flagged = assessAdditives(additiveTags);
   // An unknown label is neutral, not clean: with no ingredient list and no
-  // additive tags there is nothing to award full marks to.
-  const unknownLabel = !product.ingredientsText && additiveTags.length === 0;
+  // additive tags there is nothing to award full marks to. A plain fresh food is
+  // the exception, since a chicken breast or a carrot has nothing to list.
+  const unknownLabel =
+    !product.ingredientsText && additiveTags.length === 0 && !isPlainWholeFood(product);
   const ingredients = unknownLabel ? UNKNOWN_INGREDIENTS_SCORE : ingredientScore(flagged);
+
   const sweeteners = sweetenerCodes(additiveTags);
   const penalty = sweetenerPenalty(sweeteners.length);
   const quality = qualitySignals(product);
@@ -295,7 +329,8 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     isSeasoning(product) ||
     isCondiment(product) ||
     isSavourySnack(product) ||
-    isSweetBakery(product);
+    isSweetBakery(product) ||
+    isBreaded(product);
 
   const ceilings = [
     100,
@@ -305,6 +340,8 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
   if (isDenseCondiment(product)) ceilings.push(SCORE_CAPS.condimentMax);
   if (isDenseSnack(product)) ceilings.push(SCORE_CAPS.snackMax);
   if (isDenseSweetBakery(product)) ceilings.push(SCORE_CAPS.sweetBakeryMax);
+  if (isBreaded(product)) ceilings.push(SCORE_CAPS.breadedMax);
+
 
 
   const capped = Math.max(0, Math.min(...ceilings, Math.round(weighted - penalty)));
