@@ -11,6 +11,7 @@ import {
 import { Scale } from "lucide-react";
 import { ScoreAnatomy } from "@/components/nura/score-anatomy";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
+import journalMethod from "@/assets/journal-method.jpg";
 import productInfoIcon from "@/assets/principles/product-info.png";
 import compareProductsIcon from "@/assets/principles/compare-products.png";
 import multipleFactorsIcon from "@/assets/principles/multiple-factors.png";
@@ -57,6 +58,17 @@ function MethodologyPage() {
           </>
         }
       />
+
+      <div className="mx-auto max-w-4xl px-2 pb-4">
+        <img
+          src={journalMethod}
+          alt="Illustration of a score dial with bar chart shapes and an apple"
+          loading="eager"
+          width={1024}
+          height={640}
+          className="aspect-[16/9] w-full rounded-[2rem] border border-border object-cover"
+        />
+      </div>
 
       <Block tone="card" title="The principles">
         <div className="pt-6">

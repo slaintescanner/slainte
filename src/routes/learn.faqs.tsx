@@ -8,6 +8,7 @@ import {
 } from "@/components/nura/page-shell";
 import { Reveal, Section } from "@/components/nura/section";
 import { breadcrumbJsonLd, faqJsonLd, pageHead } from "@/lib/seo";
+import journalIrish from "@/assets/journal-irish.jpg";
 
 const title = "Nutrition FAQs | Food and Supplement Questions Answered | Sláinte";
 const description =
@@ -80,6 +81,17 @@ function NutritionFaqsPage() {
           </p>
         }
       />
+
+      <div className="mx-auto max-w-4xl px-2 pb-4">
+        <img
+          src={journalIrish}
+          alt="Illustration of a supermarket shelf of grocery staples"
+          loading="eager"
+          width={1024}
+          height={640}
+          className="aspect-[16/9] w-full rounded-[2rem] border border-border object-cover"
+        />
+      </div>
 
       <Section tone="card">
         <div className="mx-auto max-w-4xl space-y-6">

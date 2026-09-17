@@ -9,6 +9,7 @@ import {
   Sources,
 } from "@/components/nura/page-shell";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
+import journalLabels from "@/assets/journal-labels.jpg";
 
 const title = "How to Read a Food Label | Sláinte";
 const description =
@@ -50,6 +51,17 @@ function FoodLabelGuidePage() {
           </>
         }
       />
+
+      <div className="mx-auto max-w-4xl px-2 pb-4">
+        <img
+          src={journalLabels}
+          alt="Illustration of a food packet's nutrition label under a magnifying glass"
+          loading="eager"
+          width={1024}
+          height={640}
+          className="aspect-[16/9] w-full rounded-[2rem] border border-border object-cover"
+        />
+      </div>
 
       <Block tone="card" title="Start with the serving information">
         <p>First check whether the numbers are given per 100 g, per 100 ml, per serving, or both.</p>
