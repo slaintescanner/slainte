@@ -91,8 +91,8 @@ function FoodLabelGuidePage() {
           <li>Salt</li>
         </ul>
         <p>
-          These figures must be given per 100 g or per 100 ml. Anything else — a per-portion
-          column, fibre, individual vitamins and minerals, mono-unsaturates, polyols, starch —
+          These figures must be given per 100 g or per 100 ml. Anything else (a per-portion
+          column, fibre, individual vitamins and minerals, mono-unsaturates, polyols, starch)
           is voluntary. Manufacturers add those lines when they help sell the product, which is
           a useful signal in itself. Fibre is the clearest example: it is optional, so a product
           that declares its fibre content usually has fibre worth declaring.
@@ -213,7 +213,7 @@ function FoodLabelGuidePage() {
           An ingredient made of several ingredients is broken open in brackets. A chocolate chip
           becomes "sugar, cocoa mass, cocoa butter, emulsifier (soy lecithin), flavouring". This
           is where sugar frequently appears two or three times on one label under different
-          names — sugar, glucose syrup, invert sugar syrup, dextrose, molasses — each separately
+          names (sugar, glucose syrup, invert sugar syrup, dextrose, molasses) each separately
           ranked, each individually smaller than it would be if combined.
         </p>
       </Prose>
@@ -295,7 +295,7 @@ function FoodLabelGuidePage() {
           ["No added sugars", "No added sugars or sweetening ingredients", "Naturally present sugars can still be high"],
           ["Low salt", "0.3 g salt or less per 100 g", "Nothing about how much of it you eat"],
           ["Source of fibre", "At least 3 g per 100 g", "Fibre can be added rather than intrinsic"],
-          ["High fibre", "At least 6 g per 100 g", "Same again — added fibre also qualifies"],
+          ["High fibre", "At least 6 g per 100 g", "Same again: added fibre also qualifies"],
           ["Source of protein", "At least 12% of energy from protein", "Nothing about saturates or sugar alongside it"],
           ["High protein", "At least 20% of energy from protein", "The most over-read claim in the shop"],
           ["Light or lite", "At least 30% less of a nutrient than the reference product", "The reference product may itself be poor"],
@@ -326,7 +326,7 @@ function FoodLabelGuidePage() {
           "Ingredients: 100% organic wholegrain rolled oats",
           "No additives, no fortification, no compound ingredients",
         ]}
-        note="The label is one line long, so every number on it is attributable to a single whole grain. High fibre by the legal definition, low sugars, low salt — all three earned by the ingredient rather than by reformulation."
+        note="The label is one line long, so every number on it is attributable to a single whole grain. High fibre by the legal definition, low sugars, low salt, all three earned by the ingredient rather than by reformulation."
       />
 
       <Prose title="How to read a label in about twenty seconds">
