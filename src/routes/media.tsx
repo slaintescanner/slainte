@@ -128,10 +128,10 @@ function MediaPage() {
                   className="aspect-[16/10] w-full object-cover"
                 />
                 <p className="mt-8 px-8 text-xs font-extrabold uppercase tracking-[0.3em] text-accent-foreground/70">{post.label}</p>
-                <h3 className="mt-3 text-xl font-extrabold leading-tight text-primary group-hover:text-accent-foreground sm:text-2xl">
+                <h3 className="mt-3 px-8 text-xl font-extrabold leading-tight text-primary group-hover:text-accent-foreground sm:text-2xl">
                   {post.title}
                 </h3>
-                <p className="mt-4 text-sm leading-snug text-muted-foreground sm:text-base">{post.body}</p>
+                <p className="mt-4 px-8 text-sm leading-snug text-muted-foreground sm:text-base">{post.body}</p>
                 <span className="mt-6 inline-flex items-center justify-center gap-2 text-sm font-bold text-primary group-hover:text-accent-foreground">
                   Read post <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
                 </span>
