@@ -77,8 +77,30 @@ function MediaPage() {
       />
 
       <Section className="pt-4 sm:pt-6">
+        <div className="mb-8 border-b border-border">
+          <div className="-mb-px flex flex-wrap items-center gap-x-7 gap-y-3">
+            {filters.map((filter) => {
+              const isActive = filter === active;
+              return (
+                <button
+                  key={filter}
+                  type="button"
+                  onClick={() => setActive(filter)}
+                  aria-pressed={isActive}
+                  className={`border-b-2 pb-3 text-xs font-extrabold uppercase tracking-[0.2em] transition-colors ${
+                    isActive
+                      ? "border-accent-foreground text-accent-foreground"
+                      : "border-transparent text-muted-foreground hover:text-primary"
+                  }`}
+                >
+                  {filter}
+                </button>
+              );
+            })}
+          </div>
+        </div>
         <div className="grid gap-6 sm:grid-cols-2">
-          {posts.map((post, index) => (
+          {visible.map((post, index) => (
             <Reveal key={post.to} delay={index * 60}>
               <Link
                 to={post.to}
