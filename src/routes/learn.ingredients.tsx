@@ -50,6 +50,17 @@ function IngredientGuidePage() {
         }
       />
 
+      <div className="mx-auto max-w-4xl px-2 pb-4">
+        <img
+          src={journalIngredients}
+          alt="Illustration of flasks and droppers beside a food jar"
+          loading="eager"
+          width={1024}
+          height={640}
+          className="aspect-[16/9] w-full rounded-[2rem] border border-border object-cover"
+        />
+      </div>
+
       <Block tone="card" title="How Sláinte approaches ingredients">
         <p>An unfamiliar chemical name is not automatically a bad ingredient.</p>
         <p>Likewise, a familiar ingredient is not automatically beneficial.</p>
