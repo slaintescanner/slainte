@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/nura/page-shell";
-import { Section, SectionHeading, Reveal } from "@/components/nura/section";
+import { Section, Reveal } from "@/components/nura/section";
 import { Button } from "@/components/ui/button";
 import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
 import { BookOpen, ArrowRight, Tag, Mail } from "lucide-react";
