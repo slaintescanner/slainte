@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageHero, PageShell, Sources } from "@/components/nura/page-shell";
+import { PageHero, PageShell } from "@/components/nura/page-shell";
 import { Reveal, Section } from "@/components/nura/section";
 import {
   ArticleImage,
@@ -79,7 +79,7 @@ const faqs = [
   },
   {
     q: "Does a score tell me what I should eat?",
-    a: "No. A score compares products within the reality of a shop: this pack against that pack, on the same shelf, on the same basis. It knows nothing about your medical history, your budget, your training, your religion or your appetite, and it is not a medical tool. It is most useful as a swap engine — the same purchase, a better version — rather than as instruction.",
+    a: "No. A score compares products within the reality of a shop: this pack against that pack, on the same shelf, on the same basis. It knows nothing about your medical history, your budget, your training, your religion or your appetite, and it is not a medical tool. It is most useful as a swap engine, the same purchase made better, rather than as instruction.",
   },
 ];
 
@@ -107,7 +107,7 @@ function NutritionFaqsPage() {
             </p>
             <p>
               These answers are longer than usual on purpose, with the Irish context included
-              where it changes the advice — vitamin D through the winter, salt targets, and the
+              where it changes the advice: vitamin D through the winter, salt targets, and the
               staples that make up most of a weekly shop here.
             </p>
           </>
@@ -228,37 +228,11 @@ function NutritionFaqsPage() {
 
       <Takeaways
         items={[
-          "The sugars line cannot separate added sugars from natural ones — the ingredient list can.",
+          "The sugars line cannot separate added sugars from natural ones; the ingredient list can.",
           "Salt on an EU label is sodium × 2.5, and 6 g a day is the Irish adult target.",
           "High protein is a 20%-of-energy threshold, not a health verdict.",
           "Ultra-processed describes how a food was made, not how much of any nutrient it holds.",
           "In Ireland, vitamin D through the winter and folic acid before pregnancy are the supplement cases with the clearest public-health advice behind them.",
-        ]}
-      />
-
-      <Sources
-        reviewed="September 2026"
-        sources={[
-          {
-            label: "Regulation (EU) No 1169/2011 on food information to consumers",
-            href: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32011R1169",
-          },
-          {
-            label: "EU register of nutrition and health claims",
-            href: "https://ec.europa.eu/food/food-feed-portal/screen/health-claims/eu-register",
-          },
-          {
-            label: "Food Safety Authority of Ireland: salt and healthy eating",
-            href: "https://www.fsai.ie/food-safety/food-safety-topics/salt",
-          },
-          {
-            label: "HSE advice on vitamin D",
-            href: "https://www2.hse.ie/conditions/vitamin-d/",
-          },
-          {
-            label: "HSE advice on folic acid before and during pregnancy",
-            href: "https://www2.hse.ie/pregnancy-birth/keeping-well/folic-acid/",
-          },
         ]}
       />
     </PageShell>

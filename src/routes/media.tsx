@@ -38,7 +38,7 @@ const posts = [
   {
     label: "Irish products",
     title: "The Irish supermarket brands worth knowing",
-    body: "From own-brand staples to smaller Irish producers, the products that consistently score well on Sláinte — and a few that don't.",
+    body: "From own-brand staples to smaller Irish producers, the products that consistently score well on Sláinte, and a few that don't.",
     to: "/learn/faqs",
     image: journalIrish,
     alt: "Illustration of a supermarket shelf of grocery staples",

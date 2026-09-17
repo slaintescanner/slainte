@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageHero, PageShell, Sources } from "@/components/nura/page-shell";
+import { PageHero, PageShell } from "@/components/nura/page-shell";
 import {
   ArticleImage,
   DataTable,
@@ -55,8 +55,8 @@ function IngredientGuidePage() {
               carry a flavour, thicken a sauce. Almost nothing is on a label by accident.
             </p>
             <p>
-              This guide explains how the two ingredient systems you meet every day work — E
-              numbers on food, INCI names on cosmetics — what the main families of additives do,
+              This guide explains how the two ingredient systems you meet every day work: E
+              numbers on food, INCI names on cosmetics, and what the main families of additives do,
               and how Sláinte decides whether an ingredient counts against a product.
             </p>
           </>
@@ -163,7 +163,7 @@ function IngredientGuidePage() {
           declares seven ingredients, and each one has a job: sugar for sweetness and bulk, palm
           oil for a solid-at-room-temperature texture that does not separate, hazelnuts and cocoa
           for flavour, milk powder for creaminess, lecithin to hold the whole thing together, and
-          vanillin — a single flavour compound rather than vanilla extract — for aroma.
+          vanillin, a single flavour compound rather than vanilla extract, for aroma.
         </p>
       </Prose>
 
@@ -217,8 +217,8 @@ function IngredientGuidePage() {
           </li>
           <li>
             <strong>Parfum</strong> is a single word covering a mixture that is not disclosed.
-            The twenty-six fragrance allergens that must be named individually — limonene,
-            linalool, citronellol, geraniol, coumarin, hexyl cinnamal and the rest — are the only
+            The twenty-six fragrance allergens that must be named individually: limonene,
+            linalool, citronellol, geraniol, coumarin, hexyl cinnamal and the rest are the only
             part of a fragrance you get to see.
           </li>
         </ul>
@@ -270,7 +270,7 @@ function IngredientGuidePage() {
         score={45}
         facts={[
           "Aqua, cetyl alcohol, PPG-15 stearyl ether, cellulose, glycerin, polysorbate 60, salicylic acid, steareth-21, cera microcristallina, menthyl lactate, potassium cetyl phosphate, xanthan gum, disodium EDTA, BHT, parfum, CI 77510",
-          "One declared active — salicylic acid — plus a mild abrasive (cellulose) and an antioxidant (BHT)",
+          "One declared active, salicylic acid, plus a mild abrasive (cellulose) and an antioxidant (BHT)",
         ]}
         note="A middling score for an understandable reason: nothing here is severe, but undisclosed parfum and a restricted antioxidant sit alongside an active that some skin tolerates poorly. The list is short enough to assess almost completely, which is more than most cosmetics allow."
       />
@@ -281,12 +281,12 @@ function IngredientGuidePage() {
           order, and the answer is written down before it can affect a score:
         </p>
         <ul>
-          <li><strong>What it is</strong> — chemical or botanical identity, and its E number or INCI name.</li>
-          <li><strong>Why it is used</strong> — the technical function it performs in that product.</li>
-          <li><strong>Where it appears</strong> — the categories it is typically found in.</li>
-          <li><strong>What the evidence says</strong> — regulatory status, restrictions, and documented effects.</li>
-          <li><strong>What is uncertain</strong> — the limits of the evidence, stated plainly.</li>
-          <li><strong>How it affects the assessment</strong> — none, minor, moderate or high concern.</li>
+          <li><strong>What it is</strong>: chemical or botanical identity, and its E number or INCI name.</li>
+          <li><strong>Why it is used</strong>: the technical function it performs in that product.</li>
+          <li><strong>Where it appears</strong>: the categories it is typically found in.</li>
+          <li><strong>What the evidence says</strong>: regulatory status, restrictions, and documented effects.</li>
+          <li><strong>What is uncertain</strong>: the limits of the evidence, stated plainly.</li>
+          <li><strong>How it affects the assessment</strong>: none, minor, moderate or high concern.</li>
         </ul>
         <h3>Three rules that keep it honest</h3>
         <p>
@@ -316,32 +316,6 @@ function IngredientGuidePage() {
           "Parfum hides its composition; only the twenty-six declarable fragrance allergens are visible.",
           "Restrictions set by regulators are the strongest evidence on a label, and unfamiliar chemical names are no evidence at all.",
         ]}
-      />
-
-      <Sources
-        sources={[
-          {
-            label: "Regulation (EC) No 1333/2008 on food additives",
-            href: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32008R1333",
-          },
-          {
-            label: "EU food additives database",
-            href: "https://ec.europa.eu/food/food-feed-portal/screen/food-additives/search",
-          },
-          {
-            label: "Regulation (EC) No 1223/2009 on cosmetic products",
-            href: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32009R1223",
-          },
-          {
-            label: "CosIng, the European Commission cosmetic ingredient database",
-            href: "https://ec.europa.eu/growth/tools-databases/cosing/",
-          },
-          {
-            label: "EFSA opinions on food additive re-evaluations",
-            href: "https://www.efsa.europa.eu/en/topics/topic/food-additives",
-          },
-        ]}
-        reviewed="September 2026"
       />
     </PageShell>
   );

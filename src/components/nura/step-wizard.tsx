@@ -21,7 +21,7 @@ const SCORE_ROWS = [
 ];
 
 const INSIDE_ROWS = [
-  { name: "Wholegrain oats", note: "A positive — high in fibre.", colour: "bg-risk-free" },
+  { name: "Wholegrain oats", note: "A positive: high in fibre.", colour: "bg-risk-free" },
   { name: "Sea salt", note: "Keep an eye on this one.", colour: "bg-risk-moderate" },
   { name: "Vitamin E", note: "A positive antioxidant.", colour: "bg-risk-low" },
   { name: "E300 (ascorbic acid)", note: "Common and low concern.", colour: "bg-risk-free" },

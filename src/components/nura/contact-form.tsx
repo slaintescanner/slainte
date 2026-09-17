@@ -25,7 +25,7 @@ const schema = z.object({
   topic: z.string().trim().min(1).max(60),
   productName: z.string().trim().max(120),
   brand: z.string().trim().max(120),
-  message: z.string().trim().min(10, { message: "Add a little more detail — at least 10 characters." }).max(2000),
+  message: z.string().trim().min(10, { message: "Add a little more detail: at least 10 characters." }).max(2000),
   email: z.string().trim().email({ message: "That email doesn't look right." }).max(255),
 });
 
@@ -55,7 +55,7 @@ export function ContactForm() {
     }
     const detailStep = showProduct ? 2 : 1;
     if (step === detailStep && message.trim().length < 10) {
-      setError("Add a little more detail — at least 10 characters.");
+      setError("Add a little more detail: at least 10 characters.");
       return;
     }
     setStep((s) => Math.min(s + 1, steps.length - 1));

@@ -78,7 +78,7 @@ const shakeAdditives = [
   {
     name: "E471 Mono- and diglycerides",
     kind: "emulsifier",
-    copy: "Made from processed fats. Widely used in chocolate coatings — flagged so you know it is there.",
+    copy: "Made from processed fats. Widely used in chocolate coatings, flagged so you know it is there.",
   },
   {
     name: "E476 Polyglycerol polyricinoleate",
