@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import {
   Block,
   CardGrid,
-  PageCta,
   PageHero,
   PageShell,
   
@@ -149,7 +148,6 @@ function MethodologyPage() {
         ]}
       />
 
-      <PageCta title="Know what's inside." />
     </PageShell>
   );
 }
