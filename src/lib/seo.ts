@@ -1,4 +1,4 @@
-import shareCard from "@/assets/slainte-og-card.png.asset.json";
+import shareCard from "@/assets/slainte-social-preview.png.asset.json";
 
 const SITE_ORIGIN = "https://slainte.lovable.app";
 const SHARE_IMAGE = `${SITE_ORIGIN}${shareCard.url}`;
