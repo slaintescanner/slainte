@@ -55,7 +55,12 @@ export const Route = createFileRoute("/media")({
   component: MediaPage,
 });
 
+const filters = ["All", ...Array.from(new Set(posts.map((post) => post.label)))];
+
 function MediaPage() {
+  const [active, setActive] = useState("All");
+  const visible = active === "All" ? posts : posts.filter((post) => post.label === active);
+
   return (
     <PageShell>
       <PageHero
