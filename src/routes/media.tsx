@@ -4,7 +4,7 @@ import { PageShell, PageHero } from "@/components/nura/page-shell";
 import { Section, Reveal } from "@/components/nura/section";
 import { Button } from "@/components/ui/button";
 import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
-import { BookOpen, ArrowRight, Tag, Mail } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import journalLabels from "@/assets/journal-labels.jpg";
 import journalIngredients from "@/assets/journal-ingredients.jpg";
 import journalIrish from "@/assets/journal-irish.jpg";
@@ -53,12 +53,8 @@ const posts = [
   },
 ];
 
-const coming = [
-  "Supplements: when a multivitamin is worth it",
-  "Cosmetics: what BHT, parabens and phenoxyethanol actually do",
-  "The truth about 'high protein' snacks",
-  "How we verify products that aren't in any database",
-];
+
+
 
 export const Route = createFileRoute("/media")({
   head: () => ({
