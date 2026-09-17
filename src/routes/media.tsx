@@ -5,6 +5,10 @@ import { Section, Reveal } from "@/components/nura/section";
 import { Button } from "@/components/ui/button";
 import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
 import { BookOpen, ArrowRight, Tag, Mail } from "lucide-react";
+import journalLabels from "@/assets/journal-labels.jpg";
+import journalIngredients from "@/assets/journal-ingredients.jpg";
+import journalIrish from "@/assets/journal-irish.jpg";
+import journalMethod from "@/assets/journal-method.jpg";
 
 const title = "Media: the Sláinte Journal";
 const description =
