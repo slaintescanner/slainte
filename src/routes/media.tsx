@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/nura/page-shell";
-import { Section, SectionHeading, Reveal } from "@/components/nura/section";
+import { Section, Reveal } from "@/components/nura/section";
 import { Button } from "@/components/ui/button";
 import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
 import { BookOpen, ArrowRight, Tag, Mail } from "lucide-react";
@@ -71,12 +71,7 @@ function MediaPage() {
       />
 
       <Section>
-        <SectionHeading
-          eyebrow="Latest posts"
-          title="Start reading"
-          copy="Deep dives you can finish in five minutes."
-        />
-        <div className="mt-14 grid gap-6 sm:grid-cols-2">
+        <div className="grid gap-6 sm:grid-cols-2">
           {posts.map((post, index) => (
             <Reveal key={post.to} delay={index * 60}>
               <Link
