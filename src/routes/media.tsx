@@ -117,9 +117,17 @@ function MediaPage() {
             <Reveal key={post.to} delay={index * 60}>
               <Link
                 to={post.to}
-                className="group flex h-full flex-col rounded-[2rem] border border-border bg-card px-8 py-10 text-center transition-colors hover:border-accent-foreground/50 hover:bg-surface"
+                className="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-border bg-card pb-10 text-center transition-colors hover:border-accent-foreground/50 hover:bg-surface"
               >
-                <p className="text-xs font-extrabold uppercase tracking-[0.3em] text-accent-foreground/70">{post.label}</p>
+                <img
+                  src={post.image}
+                  alt={post.alt}
+                  loading="lazy"
+                  width={1024}
+                  height={640}
+                  className="aspect-[16/10] w-full object-cover"
+                />
+                <p className="mt-8 px-8 text-xs font-extrabold uppercase tracking-[0.3em] text-accent-foreground/70">{post.label}</p>
                 <h3 className="mt-3 text-xl font-extrabold leading-tight text-primary group-hover:text-accent-foreground sm:text-2xl">
                   {post.title}
                 </h3>
