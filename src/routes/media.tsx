@@ -59,6 +59,7 @@ function MediaPage() {
   return (
     <PageShell>
       <PageHero
+        className="pb-10 sm:pb-12"
         h1="The Sláinte Journal"
         lead="Plain-language guides to the stuff on your shelves."
         intro={
@@ -70,7 +71,7 @@ function MediaPage() {
         }
       />
 
-      <Section>
+      <Section className="pt-4 sm:pt-6">
         <div className="grid gap-6 sm:grid-cols-2">
           {posts.map((post, index) => (
             <Reveal key={post.to} delay={index * 60}>
