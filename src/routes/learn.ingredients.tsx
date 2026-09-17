@@ -9,6 +9,7 @@ import {
   Sources,
 } from "@/components/nura/page-shell";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
+import journalIngredients from "@/assets/journal-ingredients.jpg";
 
 const title = "Ingredient Guide | Understand Food and Supplement Ingredients | Sláinte";
 const description =

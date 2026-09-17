@@ -11,6 +11,7 @@ import {
 import { Scale } from "lucide-react";
 import { ScoreAnatomy } from "@/components/nura/score-anatomy";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
+import journalMethod from "@/assets/journal-method.jpg";
 import productInfoIcon from "@/assets/principles/product-info.png";
 import compareProductsIcon from "@/assets/principles/compare-products.png";
 import multipleFactorsIcon from "@/assets/principles/multiple-factors.png";

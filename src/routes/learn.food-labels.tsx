@@ -9,6 +9,7 @@ import {
   Sources,
 } from "@/components/nura/page-shell";
 import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
+import journalLabels from "@/assets/journal-labels.jpg";
 
 const title = "How to Read a Food Label | Sláinte";
 const description =

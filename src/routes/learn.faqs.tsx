@@ -8,6 +8,7 @@ import {
 } from "@/components/nura/page-shell";
 import { Reveal, Section } from "@/components/nura/section";
 import { breadcrumbJsonLd, faqJsonLd, pageHead } from "@/lib/seo";
+import journalIrish from "@/assets/journal-irish.jpg";
 
 const title = "Nutrition FAQs | Food and Supplement Questions Answered | Sláinte";
 const description =
