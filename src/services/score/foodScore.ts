@@ -303,9 +303,12 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
   ];
   const flagged = assessAdditives(additiveTags);
   // An unknown label is neutral, not clean: with no ingredient list and no
-  // additive tags there is nothing to award full marks to.
-  const unknownLabel = !product.ingredientsText && additiveTags.length === 0;
+  // additive tags there is nothing to award full marks to. A plain fresh food is
+  // the exception, since a chicken breast or a carrot has nothing to list.
+  const unknownLabel =
+    !product.ingredientsText && additiveTags.length === 0 && !isPlainWholeFood(product);
   const ingredients = unknownLabel ? UNKNOWN_INGREDIENTS_SCORE : ingredientScore(flagged);
+
   const sweeteners = sweetenerCodes(additiveTags);
   const penalty = sweetenerPenalty(sweeteners.length);
   const quality = qualitySignals(product);
