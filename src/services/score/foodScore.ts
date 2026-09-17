@@ -327,7 +327,8 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     isSeasoning(product) ||
     isCondiment(product) ||
     isSavourySnack(product) ||
-    isSweetBakery(product);
+    isSweetBakery(product) ||
+    isBreaded(product);
 
   const ceilings = [
     100,
@@ -337,6 +338,8 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
   if (isDenseCondiment(product)) ceilings.push(SCORE_CAPS.condimentMax);
   if (isDenseSnack(product)) ceilings.push(SCORE_CAPS.snackMax);
   if (isDenseSweetBakery(product)) ceilings.push(SCORE_CAPS.sweetBakeryMax);
+  if (isBreaded(product)) ceilings.push(SCORE_CAPS.breadedMax);
+
 
 
   const capped = Math.max(0, Math.min(...ceilings, Math.round(weighted - penalty)));
