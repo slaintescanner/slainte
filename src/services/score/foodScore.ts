@@ -109,6 +109,27 @@ function isDenseSweetBakery(product: Product): boolean {
   );
 }
 
+/** True for breaded, battered or crumbed products such as kievs and goujons. */
+function isBreaded(product: Product): boolean {
+  return BREADED_PATTERN.test(classificationText(product));
+}
+
+/**
+ * True for a plain fresh food such as a chicken breast, a salmon fillet or a
+ * carrot, where an empty ingredient list means there is nothing to list rather
+ * than a record with data missing.
+ */
+function isPlainWholeFood(product: Product): boolean {
+  if (isBreaded(product) || isCondiment(product) || isSeasoning(product)) return false;
+  if (isSavourySnack(product) || isSweetBakery(product)) return false;
+  return PLAIN_WHOLE_FOOD_PATTERN.test(classificationText(product));
+}
+
+/** Beverage detection for records that arrive with no category of their own. */
+function looksLikeBeverage(product: Product): boolean {
+  return BEVERAGE_NAME_PATTERN.test([product.name, product.brand].filter(Boolean).join(" "));
+}
+
 
 /**
  * True for an unprocessed, additive-free food with a single ingredient, such as
