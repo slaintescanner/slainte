@@ -24,24 +24,32 @@ const posts = [
     title: "How to read a food label without a chemistry degree",
     body: "Serving sizes, % RI, ingredient order, and the additives hiding behind friendly names. A five-minute guide to decoding the back of any packet.",
     to: "/learn/food-labels",
+    image: journalLabels,
+    alt: "Illustration of a food packet's nutrition label under a magnifying glass",
   },
   {
     label: "Ingredients",
     title: "Additives: what 'natural flavouring' really means",
     body: "Why 'natural' doesn't always mean harmless, how E-numbers are classified, and which additives regularly show up in Irish supermarket products.",
     to: "/learn/ingredients",
+    image: journalIngredients,
+    alt: "Illustration of flasks and droppers beside a food jar",
   },
   {
     label: "Irish products",
     title: "The Irish supermarket brands worth knowing",
     body: "From own-brand staples to smaller Irish producers, the products that consistently score well on Sláinte — and a few that don't.",
     to: "/learn/faqs",
+    image: journalIrish,
+    alt: "Illustration of a supermarket shelf of grocery staples",
   },
   {
     label: "Methodology",
     title: "How the Sláinte Score is calculated",
     body: "The full breakdown of nutrition, ingredients, processing, category guardrails, and why a donut will almost never be 'good' for you.",
     to: "/methodology",
+    image: journalMethod,
+    alt: "Illustration of a score dial with bar chart shapes and an apple",
   },
 ];
 
