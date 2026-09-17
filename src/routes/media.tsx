@@ -5,6 +5,10 @@ import { Section, Reveal } from "@/components/nura/section";
 import { Button } from "@/components/ui/button";
 import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
 import { BookOpen, ArrowRight, Tag, Mail } from "lucide-react";
+import journalLabels from "@/assets/journal-labels.jpg";
+import journalIngredients from "@/assets/journal-ingredients.jpg";
+import journalIrish from "@/assets/journal-irish.jpg";
+import journalMethod from "@/assets/journal-method.jpg";
 
 const title = "Media: the Sláinte Journal";
 const description =
@@ -20,24 +24,32 @@ const posts = [
     title: "How to read a food label without a chemistry degree",
     body: "Serving sizes, % RI, ingredient order, and the additives hiding behind friendly names. A five-minute guide to decoding the back of any packet.",
     to: "/learn/food-labels",
+    image: journalLabels,
+    alt: "Illustration of a food packet's nutrition label under a magnifying glass",
   },
   {
     label: "Ingredients",
     title: "Additives: what 'natural flavouring' really means",
     body: "Why 'natural' doesn't always mean harmless, how E-numbers are classified, and which additives regularly show up in Irish supermarket products.",
     to: "/learn/ingredients",
+    image: journalIngredients,
+    alt: "Illustration of flasks and droppers beside a food jar",
   },
   {
     label: "Irish products",
     title: "The Irish supermarket brands worth knowing",
     body: "From own-brand staples to smaller Irish producers, the products that consistently score well on Sláinte — and a few that don't.",
     to: "/learn/faqs",
+    image: journalIrish,
+    alt: "Illustration of a supermarket shelf of grocery staples",
   },
   {
     label: "Methodology",
     title: "How the Sláinte Score is calculated",
     body: "The full breakdown of nutrition, ingredients, processing, category guardrails, and why a donut will almost never be 'good' for you.",
     to: "/methodology",
+    image: journalMethod,
+    alt: "Illustration of a score dial with bar chart shapes and an apple",
   },
 ];
 
@@ -105,13 +117,21 @@ function MediaPage() {
             <Reveal key={post.to} delay={index * 60}>
               <Link
                 to={post.to}
-                className="group flex h-full flex-col rounded-[2rem] border border-border bg-card px-8 py-10 text-center transition-colors hover:border-accent-foreground/50 hover:bg-surface"
+                className="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-border bg-card pb-10 text-center transition-colors hover:border-accent-foreground/50 hover:bg-surface"
               >
-                <p className="text-xs font-extrabold uppercase tracking-[0.3em] text-accent-foreground/70">{post.label}</p>
-                <h3 className="mt-3 text-xl font-extrabold leading-tight text-primary group-hover:text-accent-foreground sm:text-2xl">
+                <img
+                  src={post.image}
+                  alt={post.alt}
+                  loading="lazy"
+                  width={1024}
+                  height={640}
+                  className="aspect-[16/10] w-full object-cover"
+                />
+                <p className="mt-8 px-8 text-xs font-extrabold uppercase tracking-[0.3em] text-accent-foreground/70">{post.label}</p>
+                <h3 className="mt-3 px-8 text-xl font-extrabold leading-tight text-primary group-hover:text-accent-foreground sm:text-2xl">
                   {post.title}
                 </h3>
-                <p className="mt-4 text-sm leading-snug text-muted-foreground sm:text-base">{post.body}</p>
+                <p className="mt-4 px-8 text-sm leading-snug text-muted-foreground sm:text-base">{post.body}</p>
                 <span className="mt-6 inline-flex items-center justify-center gap-2 text-sm font-bold text-primary group-hover:text-accent-foreground">
                   Read post <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
                 </span>
