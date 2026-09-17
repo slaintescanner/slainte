@@ -141,7 +141,10 @@ export const SCORE_CAPS = {
   snackMax: 49,
   /** A dense donut, cake, pastry or confection is presented as Bad. */
   sweetBakeryMax: 24,
+  /** A breaded, battered or crumbed product is never presented as Excellent. */
+  breadedMax: 74,
 } as const;
+
 
 /**
  * Additive component used when a product has no ingredient list and no additive
@@ -231,6 +234,32 @@ export const SWEET_BAKERY_DENSITY = {
   sugars100g: 10,
   saturatedFat100g: 3,
 } as const;
+
+/**
+ * Drinks whose stored record carries no category at all. Beverages are scored on
+ * the beverage thresholds, where 11 g of sugar per 100 ml is a lot; read as a
+ * general food the same figures look unremarkable, which flattered energy drinks.
+ */
+export const BEVERAGE_NAME_PATTERN =
+  /energy drink|red bull|monster energy|\bcola\b|coca.?cola|\bpepsi\b|\bfanta\b|\bsprite\b|\b7.?up\b|lucozade|club orange|\bcider\b|\blager\b|\bbeer\b|\bale\b|\bstout\b|\bwine\b|lemonade|\bsoda\b|\bsquash\b|\bcordial\b|iced tea|kombucha|\bsmoothie\b|\bjuice\b|sparkling water|still water|mineral water|milkshake|\bcappuccino\b|\blatte\b|\bkefir\b|drinking yogh?urt|\btonic\b|\bmixer\b|isotonic|sports drink/i;
+
+/**
+ * Breaded, battered and crumbed products. The coating adds refined flour, oil
+ * and salt to what is otherwise a plain piece of meat or fish, so these are
+ * never presented as Excellent and get no clean-label headroom.
+ */
+export const BREADED_PATTERN =
+  /\bbreaded\b|\bbread.?crumbed\b|\bcrumbed\b|\bbattered\b|\bbatter\b|\bgoujons?\b|\bnuggets?\b|\bkievs?\b|\bdippers?\b|\bstrips? in crumb\b|southern fried|\btempura\b|\bschnitzel\b|\bcordon bleu\b|\bfritters?\b|\bcrispy coated\b|\bcoated chicken\b|\bfish fingers?\b|\bpopcorn chicken\b/i;
+
+/**
+ * Plain, single-ingredient fresh foods: raw or simply cooked meat, fish, eggs,
+ * fruit and vegetables. These often reach us with no ingredient list at all
+ * because there is nothing to list, so the unknown-label penalty is not applied
+ * to them, as long as nothing on the record suggests a coating or a recipe.
+ */
+export const PLAIN_WHOLE_FOOD_PATTERN =
+  /\bchicken (breasts?|fillets?|thighs?|mince|wings?|drumsticks?)\b|\bturkey (breasts?|mince)\b|\bbeef (mince|steaks?)\b|\bsteaks?\b|\blamb (chops?|liver|mince)\b|\bpork (chops?|steaks?|loin)\b|\bsalmon fillets?\b|\bcod fillets?\b|\bhaddock fillets?\b|\bwhite fish fillets?\b|\bprawns?\b|\bfree range eggs?\b|\beggs?\b|\bbananas?\b|\bapples?\b|\boranges?\b|\bcarrots?\b|\bbroccoli\b|\bpotatoes\b|\bonions?\b|\btomatoes\b|\bspinach\b|\bblueberries\b|\bstrawberries\b/i;
+
 
 
 
