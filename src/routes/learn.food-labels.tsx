@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageHero, PageShell, Sources } from "@/components/nura/page-shell";
+import { PageHero, PageShell } from "@/components/nura/page-shell";
 import {
   ArticleImage,
   DataTable,
@@ -369,24 +369,6 @@ function FoodLabelGuidePage() {
           "Salt on an EU label is sodium × 2.5, so it includes sodium that never came from table salt.",
           "Every nutrition claim has a fixed numerical condition behind it, and meeting one condition says nothing about the rest of the label.",
         ]}
-      />
-
-      <Sources
-        sources={[
-          {
-            label: "Regulation (EU) No 1169/2011 on food information to consumers",
-            href: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32011R1169",
-          },
-          {
-            label: "Regulation (EC) No 1924/2006 on nutrition and health claims",
-            href: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32006R1924",
-          },
-          {
-            label: "FSAI guidance on food labelling and nutrition declarations",
-            href: "https://www.fsai.ie/business-advice/labelling",
-          },
-        ]}
-        reviewed="September 2026"
       />
     </PageShell>
   );

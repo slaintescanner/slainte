@@ -4,8 +4,6 @@ import {
   CardGrid,
   PageHero,
   PageShell,
-  
-  Sources,
 } from "@/components/nura/page-shell";
 import { Scale } from "lucide-react";
 import { ScoreAnatomy } from "@/components/nura/score-anatomy";
@@ -133,20 +131,6 @@ function MethodologyPage() {
           <ScoreAnatomy />
         </div>
       </Block>
-
-      <Sources
-        reviewed="August 2026"
-        sources={[
-          {
-            label: "Regulation (EU) No 1169/2011 on food information to consumers",
-            href: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32011R1169",
-          },
-          {
-            label: "EFSA dietary reference values",
-            href: "https://www.efsa.europa.eu/en/topics/topic/dietary-reference-values",
-          },
-        ]}
-      />
 
     </PageShell>
   );

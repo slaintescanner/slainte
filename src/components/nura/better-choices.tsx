@@ -20,7 +20,7 @@ export function BetterChoices({ score }: { score: number }) {
         </h2>
         <p className="pt-1 text-sm text-muted-foreground">
           {strong
-            ? "You're all set — this is already a great choice."
+            ? "You're all set. This is already a great choice."
             : "No clear upgrade yet. We couldn't find a comparable product that Sláinte considers meaningfully better."}
         </p>
       </div>

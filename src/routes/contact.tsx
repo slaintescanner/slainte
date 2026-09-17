@@ -35,7 +35,7 @@ function ContactPage() {
           <>
             <p>We want Sláinte to be useful, accurate and easy to understand.</p>
             <p>
-              Answer three quick questions below and it lands straight with us — product corrections,
+              Answer three quick questions below and it lands straight with us: product corrections,
               ingredient questions, feedback, partnership or press enquiries.
             </p>
           </>
