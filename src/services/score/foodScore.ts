@@ -143,8 +143,10 @@ function isWholeFood(product: Product, additiveTags: string[]): boolean {
     isCondiment(product) ||
     isSeasoning(product) ||
     isSavourySnack(product) ||
-    isSweetBakery(product)
+    isSweetBakery(product) ||
+    isBreaded(product)
   ) {
+
     return false;
   }
 
