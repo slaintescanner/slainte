@@ -276,7 +276,11 @@ function buildReasons(
 
 /** Deterministic Sláinte Food Score. No AI involved in the calculation. */
 export function calculateFoodScore(product: Product): SláinteScoreResult {
-  const category = resolveFoodCategory(product.category, product.nutriments.categoryTags);
+  const resolved = resolveFoodCategory(product.category, product.nutriments.categoryTags);
+  // A drink with no stored category was being read on the general food scale,
+  // where its sugar looks unremarkable. The name settles it instead.
+  const category = resolved === "general" && looksLikeBeverage(product) ? "beverage" : resolved;
+
   const nutrition = nutriScore2023(
     {
       energyKcal100g: product.nutriments.energyKcal100g,
