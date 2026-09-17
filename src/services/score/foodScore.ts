@@ -8,10 +8,13 @@ import {
 } from "./additives";
 import { nutriScore2023, resolveFoodCategory } from "./nutriScore2023";
 import {
+  BEVERAGE_NAME_PATTERN,
+  BREADED_PATTERN,
   CONDIMENT_DENSITY,
   CONDIMENT_PATTERN,
   EXTREME_NUTRIENTS,
   NUTRIENT_CUTOFFS,
+  PLAIN_WHOLE_FOOD_PATTERN,
   SCORE_CAPS,
   SCORE_FLOORS,
   SCORE_WEIGHTS,
@@ -23,6 +26,7 @@ import {
   UNKNOWN_INGREDIENTS_SCORE,
   bandFor,
 } from "./thresholds";
+
 
 
 
