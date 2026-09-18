@@ -27,6 +27,11 @@ export function dailyLine(percent: number, what: string): string {
   return `A 100 g portion is ${percent} percent of an adult's daily ${what}.`;
 }
 
+/** Same daily line for the per-serving view of the panel. */
+export function servingLine(percent: number, what: string): string {
+  return `One serving is ${percent} percent of an adult's daily ${what}.`;
+}
+
 /**
  * Share of the day at which 100 g of a food is worth calling out. A quarter of
  * a day's allowance in a single 100 g portion is the shared trigger.

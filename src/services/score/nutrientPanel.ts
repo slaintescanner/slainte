@@ -1,6 +1,6 @@
 import type { Product } from "@/services/products/types";
 import { NUTRIENT_CUTOFFS, NUTRIENT_SCALES } from "./thresholds";
-import { REFERENCE_INTAKE, dailyLine, percentOfDay } from "./dailyReference";
+import { REFERENCE_INTAKE, dailyLine, percentOfDay, servingLine } from "./dailyReference";
 import type { Concern, SláinteScoreResult } from "./types";
 
 export type NutrientIcon =
@@ -66,7 +66,7 @@ function round2(value: number): number {
  * "30 g", "250ml" or "1 biscuit (11.5 g)". Undefined when the pack gives no
  * usable size, in which case no per-serving figure is shown.
  */
-function parseServingGrams(servingSize?: string): number | undefined {
+export function parseServingGrams(servingSize?: string): number | undefined {
   if (!servingSize) return undefined;
   const match = servingSize.match(/(\d+(?:[.,]\d+)?)\s*(g|ml)\b/i);
   if (!match) return undefined;
@@ -316,4 +316,46 @@ export function buildNutrientPanel(
   positives.sort((a, b) => POSITIVE_ORDER.indexOf(a.concern) - POSITIVE_ORDER.indexOf(b.concern));
 
   return { negatives, positives };
+}
+
+/** Which nutriment feeds each row, and the wording used for its daily line. */
+const SERVING_ROWS: Record<
+  string,
+  { nutriment: "energyKcal100g" | "sugars100g" | "saturatedFat100g" | "salt100g" | "fibre100g" | "protein100g"; reference: keyof typeof REFERENCE_INTAKE; wording: string }
+> = {
+  energy: { nutriment: "energyKcal100g", reference: "energyKcal", wording: "energy" },
+  sugars: { nutriment: "sugars100g", reference: "sugars", wording: "sugar intake" },
+  saturatedFat: { nutriment: "saturatedFat100g", reference: "saturatedFat", wording: "saturated fat limit" },
+  salt: { nutriment: "salt100g", reference: "salt", wording: "salt limit" },
+  fibre: { nutriment: "fibre100g", reference: "fibre", wording: "fibre target" },
+  protein: { nutriment: "protein100g", reference: "protein", wording: "protein needs" },
+};
+
+/**
+ * The same panel with every number scaled to one serving. Verdicts and
+ * concern colours stay as they are (they describe the food itself, not the
+ * portion), and the per-100 g scale bars are dropped because their
+ * breakpoints only make sense per 100 g.
+ */
+export function panelForServing(
+  panel: NutrientPanel,
+  product: Product,
+  servingGrams: number,
+): NutrientPanel {
+  const scaleRows = (rows: NutrientPanelRow[]): NutrientPanelRow[] =>
+    rows.map((row) => {
+      const config = SERVING_ROWS[row.key];
+      // Scale bars are per-100 g breakpoints, so they are dropped here.
+      const { scale: _dropped, ...base } = row;
+      if (!config) return base;
+      const per100 = product.nutriments[config.nutriment];
+      if (typeof per100 !== "number") return base;
+      const perServing = (per100 * servingGrams) / 100;
+      return {
+        ...base,
+        value: row.key === "energy" ? `${Math.round(perServing)} kcal` : `${round2(perServing)} g`,
+        daily: servingLine(percentOfDay(perServing, REFERENCE_INTAKE[config.reference]), config.wording),
+      };
+    });
+  return { negatives: scaleRows(panel.negatives), positives: scaleRows(panel.positives) };
 }

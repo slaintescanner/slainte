@@ -4,6 +4,7 @@
  * page and by a label photographed on the spot, so both look identical.
  */
 
+import { useState } from "react";
 import type { Product } from "@/services/products/types";
 import { calculateFoodScore } from "@/services/score/foodScore";
 import {
@@ -11,7 +12,11 @@ import {
   isCosmeticProduct,
   isHouseholdProduct,
 } from "@/services/score/cosmeticScore";
-import { buildNutrientPanel } from "@/services/score/nutrientPanel";
+import {
+  buildNutrientPanel,
+  panelForServing,
+  parseServingGrams,
+} from "@/services/score/nutrientPanel";
 import { buildDietContext } from "@/services/score/dailyReference";
 import { bandFor } from "@/services/score/thresholds";
 import { scoreHighlights, whyThisScore } from "@/services/score/summary";
@@ -40,6 +45,7 @@ export function ProductScoreView({
   /** Pack-stated serving (e.g. "30 g"), shown as per-serving calories when known. */
   servingSize?: string | undefined;
 }) {
+  const [panelMode, setPanelMode] = useState<"100g" | "serving">("100g");
   const cosmetic = isCosmeticProduct(product) ? calculateCosmeticScore(product) : null;
   const score = !cosmetic && hasNutritionData(product) ? calculateFoodScore(product) : null;
   const panel = score ? buildNutrientPanel(product, score, servingSize) : null;
@@ -61,6 +67,11 @@ export function ProductScoreView({
   }
 
   if (score && panel) {
+    const servingGrams = parseServingGrams(servingSize);
+    const activePanel =
+      panelMode === "serving" && servingGrams !== undefined
+        ? panelForServing(panel, product, servingGrams)
+        : panel;
     return (
       <div className="space-y-4">
         <ScoreHero
@@ -76,7 +87,13 @@ export function ProductScoreView({
           </p>
         ) : null}
         <DietContextChips context={buildDietContext(product, score)} />
-        <WhatsInside {...panel} additives={score.additives} />
+        <WhatsInside
+          {...activePanel}
+          additives={score.additives}
+          mode={servingGrams !== undefined ? panelMode : undefined}
+          onModeChange={servingGrams !== undefined ? setPanelMode : undefined}
+          servingLabel={servingSize}
+        />
         <WhyThisScore score={score.score} reasons={whyThisScore(score.reasons)} />
         <BetterChoices score={score.score} />
         <MethodologyLink />
