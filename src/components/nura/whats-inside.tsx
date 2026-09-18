@@ -173,16 +173,25 @@ function Column({
 /**
  * "What's inside": strengths and weaknesses side by side, with the additive
  * count as a full-width row underneath. Grouping, wording and colours all come
- * from the existing scoring output.
+ * from the existing scoring output. When the pack states a serving size, a
+ * Per 100 g / Per serving switch sits in the header.
  */
 export function WhatsInside({
   negatives,
   positives,
   additives = [],
+  mode,
+  onModeChange,
+  servingLabel,
 }: {
   negatives: NutrientPanelRow[];
   positives: NutrientPanelRow[];
   additives?: IngredientAssessment[];
+  /** Serving switch state; omit both to hide the switch. */
+  mode?: "100g" | "serving" | undefined;
+  onModeChange?: ((mode: "100g" | "serving") => void) | undefined;
+  /** Pack-stated serving text, e.g. "1 portion (30 g)". */
+  servingLabel?: string | undefined;
 }) {
   const isAdditive = (row: NutrientPanelRow) => row.key === "additives";
   const additiveRow = [...positives, ...negatives].find(isAdditive);
@@ -190,12 +199,48 @@ export function WhatsInside({
   const watch = negatives.filter((row) => !isAdditive(row));
   if (good.length === 0 && watch.length === 0 && !additiveRow) return null;
 
+  const showSwitch = mode !== undefined && onModeChange !== undefined;
+
   return (
     <section className="rounded-3xl border border-border bg-card px-5 py-6 sm:px-7">
-      <h2 className="pb-4 text-lg font-bold tracking-tight">
-        What&apos;s inside{" "}
-        <span className="text-sm font-normal text-muted-foreground">(per 100 g)</span>
-      </h2>
+      <div className="flex flex-wrap items-start justify-between gap-3 pb-4">
+        <h2 className="text-lg font-bold tracking-tight">
+          What&apos;s inside{" "}
+          <span className="text-sm font-normal text-muted-foreground">
+            {mode === "serving" && servingLabel
+              ? `(per serving: ${servingLabel})`
+              : "(per 100 g)"}
+          </span>
+        </h2>
+        {showSwitch ? (
+          <div
+            className="flex shrink-0 rounded-full border border-border bg-background p-0.5"
+            role="group"
+            aria-label="Show nutrition per 100 g or per serving"
+          >
+            {(
+              [
+                { key: "100g", label: "Per 100 g" },
+                { key: "serving", label: "Per serving" },
+              ] as const
+            ).map((option) => (
+              <button
+                key={option.key}
+                type="button"
+                onClick={() => onModeChange(option.key)}
+                aria-pressed={mode === option.key}
+                className={`rounded-full px-3 py-1 text-xs font-bold transition-colors ${
+                  mode === option.key
+                    ? "bg-foreground text-background"
+                    : "text-muted-foreground"
+                }`}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        ) : null}
+      </div>
       <div className="grid gap-4 md:grid-cols-2">
         <Column
           heading="The Good Stuff"
