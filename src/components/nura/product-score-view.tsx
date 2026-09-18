@@ -32,10 +32,17 @@ export function hasNutritionData(product: Product): boolean {
   );
 }
 
-export function ProductScoreView({ product }: { product: Product }) {
+export function ProductScoreView({
+  product,
+  servingSize,
+}: {
+  product: Product;
+  /** Pack-stated serving (e.g. "30 g"), shown as per-serving calories when known. */
+  servingSize?: string | undefined;
+}) {
   const cosmetic = isCosmeticProduct(product) ? calculateCosmeticScore(product) : null;
   const score = !cosmetic && hasNutritionData(product) ? calculateFoodScore(product) : null;
-  const panel = score ? buildNutrientPanel(product, score) : null;
+  const panel = score ? buildNutrientPanel(product, score, servingSize) : null;
 
   if (cosmetic) {
     const household = isHouseholdProduct(product);

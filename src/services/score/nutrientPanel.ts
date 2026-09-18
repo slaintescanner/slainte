@@ -62,6 +62,19 @@ function round2(value: number): number {
 }
 
 /**
+ * Grams (or ml, treated the same) in one serving, parsed from pack text like
+ * "30 g", "250ml" or "1 biscuit (11.5 g)". Undefined when the pack gives no
+ * usable size, in which case no per-serving figure is shown.
+ */
+function parseServingGrams(servingSize?: string): number | undefined {
+  if (!servingSize) return undefined;
+  const match = servingSize.match(/(\d+(?:[.,]\d+)?)\s*(g|ml)\b/i);
+  if (!match) return undefined;
+  const grams = Number(match[1]!.replace(",", "."));
+  return Number.isFinite(grams) && grams > 0 ? grams : undefined;
+}
+
+/**
  * Index (0-3) of the scale segment a value falls in, so the dot and the bar
  * underneath it always tell the same story.
  */
@@ -120,6 +133,7 @@ export function isGlutenFree(product: Product): boolean {
 export function buildNutrientPanel(
   product: Product,
   result: SláinteScoreResult,
+  servingSize?: string,
 ): NutrientPanel {
   const n = product.nutriments;
   const negatives: NutrientPanelRow[] = [];
@@ -146,19 +160,28 @@ export function buildNutrientPanel(
 
 
   if (typeof n.energyKcal100g === "number") {
+    // Energy and calories are the same thing; the pack's serving size lets us
+    // show what one portion actually delivers alongside the per 100 g figure.
+    const servingGrams = parseServingGrams(servingSize);
+    const servingKcal =
+      servingGrams !== undefined ? Math.round((n.energyKcal100g * servingGrams) / 100) : undefined;
+    const perDay = dailyLine(percentOfDay(n.energyKcal100g, REFERENCE_INTAKE.energyKcal), "energy");
     place({
       key: "energy",
-      label: "Energy",
+      label: "Calories",
       icon: "energy",
       value: `${Math.round(n.energyKcal100g)} kcal`,
       verdict: segmentVerdict("energy", n.energyKcal100g, [
-        "Light in energy",
-        "A moderate amount of energy",
-        "Fairly energy dense",
-        "Energy dense for its category",
+        "Light in calories",
+        "A moderate amount of calories",
+        "Fairly high in calories",
+        "High in calories for its category",
       ]),
       concern: segmentConcern("energy", n.energyKcal100g),
-      daily: dailyLine(percentOfDay(n.energyKcal100g, REFERENCE_INTAKE.energyKcal), "energy"),
+      daily:
+        servingKcal !== undefined && servingSize
+          ? `${servingKcal} kcal per serving (${servingSize}). ${perDay}`
+          : perDay,
       scale: scaleFor("energy", n.energyKcal100g),
     });
   }
