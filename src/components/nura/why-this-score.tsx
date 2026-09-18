@@ -12,7 +12,7 @@ export function WhyThisScore({ score, reasons }: { score: number; reasons: strin
       </span>
       <div className="min-w-0">
         <h2 className="text-base font-bold tracking-tight">Why this score is {band}</h2>
-        <ul className="space-y-1 pt-2">
+        <ul className="space-y-3 pt-2">
           {reasons.map((reason) => (
             <li key={reason} className="text-sm text-muted-foreground">
               {reason}
