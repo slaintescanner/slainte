@@ -66,6 +66,11 @@ export function ProductScoreView({
   }
 
   if (score && panel) {
+    const servingGrams = parseServingGrams(servingSize);
+    const activePanel =
+      panelMode === "serving" && servingGrams !== undefined
+        ? panelForServing(panel, product, servingGrams)
+        : panel;
     return (
       <div className="space-y-4">
         <ScoreHero
@@ -81,7 +86,13 @@ export function ProductScoreView({
           </p>
         ) : null}
         <DietContextChips context={buildDietContext(product, score)} />
-        <WhatsInside {...panel} additives={score.additives} />
+        <WhatsInside
+          {...activePanel}
+          additives={score.additives}
+          mode={servingGrams !== undefined ? panelMode : undefined}
+          onModeChange={servingGrams !== undefined ? setPanelMode : undefined}
+          servingLabel={servingSize}
+        />
         <WhyThisScore score={score.score} reasons={whyThisScore(score.reasons)} />
         <BetterChoices score={score.score} />
         <MethodologyLink />
