@@ -66,7 +66,7 @@ function round2(value: number): number {
  * "30 g", "250ml" or "1 biscuit (11.5 g)". Undefined when the pack gives no
  * usable size, in which case no per-serving figure is shown.
  */
-function parseServingGrams(servingSize?: string): number | undefined {
+export function parseServingGrams(servingSize?: string): number | undefined {
   if (!servingSize) return undefined;
   const match = servingSize.match(/(\d+(?:[.,]\d+)?)\s*(g|ml)\b/i);
   if (!match) return undefined;
