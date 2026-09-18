@@ -161,7 +161,7 @@ export function buildNutrientPanel(
   if (typeof n.energyKcal100g === "number") {
     // Energy and calories are the same thing; the pack's serving size lets us
     // show what one portion actually delivers alongside the per 100 g figure.
-    const servingGrams = parseServingGrams(n.servingSize);
+    const servingGrams = parseServingGrams(product.servingSize);
     const servingKcal =
       servingGrams !== undefined ? Math.round((n.energyKcal100g * servingGrams) / 100) : undefined;
     const perDay = dailyLine(percentOfDay(n.energyKcal100g, REFERENCE_INTAKE.energyKcal), "energy");
@@ -178,8 +178,8 @@ export function buildNutrientPanel(
       ]),
       concern: segmentConcern("energy", n.energyKcal100g),
       daily:
-        servingKcal !== undefined && n.servingSize
-          ? `${servingKcal} kcal per serving (${n.servingSize}). ${perDay}`
+        servingKcal !== undefined && product.servingSize
+          ? `${servingKcal} kcal per serving (${product.servingSize}). ${perDay}`
           : perDay,
       scale: scaleFor("energy", n.energyKcal100g),
     });
