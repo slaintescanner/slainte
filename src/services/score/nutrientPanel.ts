@@ -133,6 +133,7 @@ export function isGlutenFree(product: Product): boolean {
 export function buildNutrientPanel(
   product: Product,
   result: SláinteScoreResult,
+  servingSize?: string,
 ): NutrientPanel {
   const n = product.nutriments;
   const negatives: NutrientPanelRow[] = [];
