@@ -317,3 +317,44 @@ export function buildNutrientPanel(
 
   return { negatives, positives };
 }
+
+/** Which nutriment feeds each row, and the wording used for its daily line. */
+const SERVING_ROWS: Record<
+  string,
+  { nutriment: "energyKcal100g" | "sugars100g" | "saturatedFat100g" | "salt100g" | "fibre100g" | "protein100g"; reference: keyof typeof REFERENCE_INTAKE; wording: string }
+> = {
+  energy: { nutriment: "energyKcal100g", reference: "energyKcal", wording: "energy" },
+  sugars: { nutriment: "sugars100g", reference: "sugars", wording: "sugar intake" },
+  saturatedFat: { nutriment: "saturatedFat100g", reference: "saturatedFat", wording: "saturated fat limit" },
+  salt: { nutriment: "salt100g", reference: "salt", wording: "salt limit" },
+  fibre: { nutriment: "fibre100g", reference: "fibre", wording: "fibre target" },
+  protein: { nutriment: "protein100g", reference: "protein", wording: "protein needs" },
+};
+
+/**
+ * The same panel with every number scaled to one serving. Verdicts and
+ * concern colours stay as they are (they describe the food itself, not the
+ * portion), and the per-100 g scale bars are dropped because their
+ * breakpoints only make sense per 100 g.
+ */
+export function panelForServing(
+  panel: NutrientPanel,
+  product: Product,
+  servingGrams: number,
+): NutrientPanel {
+  const scaleRows = (rows: NutrientPanelRow[]): NutrientPanelRow[] =>
+    rows.map((row) => {
+      const config = SERVING_ROWS[row.key];
+      if (!config) return { ...row, scale: undefined };
+      const per100 = product.nutriments[config.nutriment];
+      if (typeof per100 !== "number") return { ...row, scale: undefined };
+      const perServing = (per100 * servingGrams) / 100;
+      return {
+        ...row,
+        value: row.key === "energy" ? `${Math.round(perServing)} kcal` : `${round2(perServing)} g`,
+        daily: dailyLine(percentOfDay(perServing, REFERENCE_INTAKE[config.reference]), config.wording),
+        scale: undefined,
+      };
+    });
+  return { negatives: scaleRows(panel.negatives), positives: scaleRows(panel.positives) };
+}
