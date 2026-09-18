@@ -9,7 +9,7 @@ import {
   TriangleAlert,
   type LucideIcon,
 } from "lucide-react";
-import kineticaMilkshake from "@/assets/kinetica-chocolate.webp.asset.json";
+import kineticaMilkshake from "@/assets/kinetica-strawberry.webp.asset.json";
 import marsProteinImage from "@/assets/mars-protein.jpg.asset.json";
 import { useCountUp } from "@/hooks/use-reveal";
 
@@ -25,10 +25,10 @@ type NutrientRow = {
 const positiveRows: NutrientRow[] = [
   {
     icon: Flame,
-    label: "Energy",
-    verdict: "Light in energy",
+    label: "Calories",
+    verdict: "Light in calories",
     context: "3% of daily energy.",
-    value: "59 kcal",
+    value: "50 kcal",
     status: "free",
   },
   {
@@ -43,8 +43,8 @@ const positiveRows: NutrientRow[] = [
     icon: Droplet,
     label: "Saturated fat",
     verdict: "Low in saturated fat",
-    context: "2% of the daily limit.",
-    value: "0.3 g",
+    context: "1% of the daily limit.",
+    value: "0.1 g",
     status: "free",
   },
   {
@@ -126,12 +126,12 @@ function ResultScreen() {
       <div className="flex h-[110px] w-[108px] items-center justify-center overflow-hidden rounded-[1.8rem] border border-border bg-card">
         <img
           src={kineticaMilkshake.url}
-          alt="Kinetica High Protein Milkshake – Chocolate"
-          className="h-full w-full scale-[1.3] object-contain object-center"
+          alt="Kinetica High Protein Milkshake, Strawberry"
+          className="h-full w-full scale-[2.2] object-contain object-center"
         />
       </div>
       <p className="mt-3 max-w-[210px] text-base font-extrabold leading-tight text-primary">
-        Kinetica High Protein Milkshake
+        Kinetica Strawberry High Protein Milkshake
       </p>
       <p className="mt-1 text-[10px] font-bold text-primary/80">Kinetica Sports</p>
 
@@ -149,7 +149,7 @@ function ResultScreen() {
           A solid everyday choice.
         </p>
         <div className="mt-3 flex flex-wrap justify-center gap-1.5">
-          {['Light in energy', 'Low in sugars', 'Low in salt'].map((item) => (
+          {['Light in calories', 'Low in sugars', 'Low in salt'].map((item) => (
             <span key={item} className="rounded-full border border-border bg-surface px-2.5 py-1 text-[8px] font-bold text-primary">
               {item}
             </span>
@@ -181,7 +181,7 @@ function InsideScreen() {
             <p className="text-[10px] font-extrabold text-primary">Additives</p>
             <p className="truncate text-[8px] text-muted-foreground">No attention flags</p>
           </div>
-          <span className="text-[10px] font-extrabold text-primary">4</span>
+          <span className="text-[10px] font-extrabold text-primary">5</span>
           <StatusDot status="low" />
         </div>
       </section>
