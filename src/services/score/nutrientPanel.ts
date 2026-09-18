@@ -354,7 +354,7 @@ export function panelForServing(
       return {
         ...base,
         value: row.key === "energy" ? `${Math.round(perServing)} kcal` : `${round2(perServing)} g`,
-        daily: dailyLine(percentOfDay(perServing, REFERENCE_INTAKE[config.reference]), config.wording),
+        daily: servingLine(percentOfDay(perServing, REFERENCE_INTAKE[config.reference]), config.wording),
       };
     });
   return { negatives: scaleRows(panel.negatives), positives: scaleRows(panel.positives) };
