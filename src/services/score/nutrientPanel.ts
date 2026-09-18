@@ -62,6 +62,19 @@ function round2(value: number): number {
 }
 
 /**
+ * Grams (or ml, treated the same) in one serving, parsed from pack text like
+ * "30 g", "250ml" or "1 biscuit (11.5 g)". Undefined when the pack gives no
+ * usable size, in which case no per-serving figure is shown.
+ */
+function parseServingGrams(servingSize?: string): number | undefined {
+  if (!servingSize) return undefined;
+  const match = servingSize.match(/(\d+(?:[.,]\d+)?)\s*(g|ml)\b/i);
+  if (!match) return undefined;
+  const grams = Number(match[1]!.replace(",", "."));
+  return Number.isFinite(grams) && grams > 0 ? grams : undefined;
+}
+
+/**
  * Index (0-3) of the scale segment a value falls in, so the dot and the bar
  * underneath it always tell the same story.
  */
