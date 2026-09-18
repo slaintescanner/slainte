@@ -1,6 +1,6 @@
 import type { Product } from "@/services/products/types";
 import { NUTRIENT_CUTOFFS, NUTRIENT_SCALES } from "./thresholds";
-import { REFERENCE_INTAKE, dailyLine, percentOfDay } from "./dailyReference";
+import { REFERENCE_INTAKE, dailyLine, percentOfDay, servingLine } from "./dailyReference";
 import type { Concern, SláinteScoreResult } from "./types";
 
 export type NutrientIcon =
