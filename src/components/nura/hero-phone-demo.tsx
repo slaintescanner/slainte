@@ -9,7 +9,7 @@ import {
   TriangleAlert,
   type LucideIcon,
 } from "lucide-react";
-import kineticaMilkshake from "@/assets/kinetica-chocolate.webp.asset.json";
+import kineticaMilkshake from "@/assets/kinetica-strawberry.webp.asset.json";
 import marsProteinImage from "@/assets/mars-protein.jpg.asset.json";
 import { useCountUp } from "@/hooks/use-reveal";
 
@@ -28,7 +28,7 @@ const positiveRows: NutrientRow[] = [
     label: "Energy",
     verdict: "Light in energy",
     context: "3% of daily energy.",
-    value: "59 kcal",
+    value: "50 kcal",
     status: "free",
   },
   {
@@ -44,7 +44,7 @@ const positiveRows: NutrientRow[] = [
     label: "Saturated fat",
     verdict: "Low in saturated fat",
     context: "2% of the daily limit.",
-    value: "0.3 g",
+    value: "0.1 g",
     status: "free",
   },
   {
@@ -126,12 +126,12 @@ function ResultScreen() {
       <div className="flex h-[110px] w-[108px] items-center justify-center overflow-hidden rounded-[1.8rem] border border-border bg-card">
         <img
           src={kineticaMilkshake.url}
-          alt="Kinetica High Protein Milkshake – Chocolate"
+          alt="Kinetica High Protein Milkshake, Strawberry"
           className="h-full w-full scale-[1.3] object-contain object-center"
         />
       </div>
       <p className="mt-3 max-w-[210px] text-base font-extrabold leading-tight text-primary">
-        Kinetica High Protein Milkshake
+        Kinetica Strawberry High Protein Milkshake
       </p>
       <p className="mt-1 text-[10px] font-bold text-primary/80">Kinetica Sports</p>
 
@@ -181,7 +181,7 @@ function InsideScreen() {
             <p className="text-[10px] font-extrabold text-primary">Additives</p>
             <p className="truncate text-[8px] text-muted-foreground">No attention flags</p>
           </div>
-          <span className="text-[10px] font-extrabold text-primary">4</span>
+          <span className="text-[10px] font-extrabold text-primary">5</span>
           <StatusDot status="low" />
         </div>
       </section>
