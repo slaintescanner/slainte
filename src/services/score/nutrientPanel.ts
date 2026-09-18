@@ -146,19 +146,28 @@ export function buildNutrientPanel(
 
 
   if (typeof n.energyKcal100g === "number") {
+    // Energy and calories are the same thing; the pack's serving size lets us
+    // show what one portion actually delivers alongside the per 100 g figure.
+    const servingGrams = parseServingGrams(n.servingSize);
+    const servingKcal =
+      servingGrams !== undefined ? Math.round((n.energyKcal100g * servingGrams) / 100) : undefined;
+    const perDay = dailyLine(percentOfDay(n.energyKcal100g, REFERENCE_INTAKE.energyKcal), "energy");
     place({
       key: "energy",
-      label: "Energy",
+      label: "Calories",
       icon: "energy",
       value: `${Math.round(n.energyKcal100g)} kcal`,
       verdict: segmentVerdict("energy", n.energyKcal100g, [
-        "Light in energy",
-        "A moderate amount of energy",
-        "Fairly energy dense",
-        "Energy dense for its category",
+        "Light in calories",
+        "A moderate amount of calories",
+        "Fairly high in calories",
+        "High in calories for its category",
       ]),
       concern: segmentConcern("energy", n.energyKcal100g),
-      daily: dailyLine(percentOfDay(n.energyKcal100g, REFERENCE_INTAKE.energyKcal), "energy"),
+      daily:
+        servingKcal !== undefined && n.servingSize
+          ? `${servingKcal} kcal per serving (${n.servingSize}). ${perDay}`
+          : perDay,
       scale: scaleFor("energy", n.energyKcal100g),
     });
   }
