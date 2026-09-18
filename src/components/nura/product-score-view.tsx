@@ -4,6 +4,7 @@
  * page and by a label photographed on the spot, so both look identical.
  */
 
+import { useState } from "react";
 import type { Product } from "@/services/products/types";
 import { calculateFoodScore } from "@/services/score/foodScore";
 import {
@@ -11,7 +12,11 @@ import {
   isCosmeticProduct,
   isHouseholdProduct,
 } from "@/services/score/cosmeticScore";
-import { buildNutrientPanel } from "@/services/score/nutrientPanel";
+import {
+  buildNutrientPanel,
+  panelForServing,
+  parseServingGrams,
+} from "@/services/score/nutrientPanel";
 import { buildDietContext } from "@/services/score/dailyReference";
 import { bandFor } from "@/services/score/thresholds";
 import { scoreHighlights, whyThisScore } from "@/services/score/summary";
