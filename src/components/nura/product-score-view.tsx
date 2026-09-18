@@ -45,6 +45,7 @@ export function ProductScoreView({
   /** Pack-stated serving (e.g. "30 g"), shown as per-serving calories when known. */
   servingSize?: string | undefined;
 }) {
+  const [panelMode, setPanelMode] = useState<"100g" | "serving">("100g");
   const cosmetic = isCosmeticProduct(product) ? calculateCosmeticScore(product) : null;
   const score = !cosmetic && hasNutritionData(product) ? calculateFoodScore(product) : null;
   const panel = score ? buildNutrientPanel(product, score, servingSize) : null;
