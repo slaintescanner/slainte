@@ -345,15 +345,16 @@ export function panelForServing(
   const scaleRows = (rows: NutrientPanelRow[]): NutrientPanelRow[] =>
     rows.map((row) => {
       const config = SERVING_ROWS[row.key];
-      if (!config) return { ...row, scale: undefined };
+      // Scale bars are per-100 g breakpoints, so they are dropped here.
+      const { scale: _dropped, ...base } = row;
+      if (!config) return base;
       const per100 = product.nutriments[config.nutriment];
-      if (typeof per100 !== "number") return { ...row, scale: undefined };
+      if (typeof per100 !== "number") return base;
       const perServing = (per100 * servingGrams) / 100;
       return {
-        ...row,
+        ...base,
         value: row.key === "energy" ? `${Math.round(perServing)} kcal` : `${round2(perServing)} g`,
         daily: dailyLine(percentOfDay(perServing, REFERENCE_INTAKE[config.reference]), config.wording),
-        scale: undefined,
       };
     });
   return { negatives: scaleRows(panel.negatives), positives: scaleRows(panel.positives) };
