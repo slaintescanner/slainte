@@ -25,8 +25,8 @@ type NutrientRow = {
 const positiveRows: NutrientRow[] = [
   {
     icon: Flame,
-    label: "Energy",
-    verdict: "Light in energy",
+    label: "Calories",
+    verdict: "Light in calories",
     context: "3% of daily energy.",
     value: "50 kcal",
     status: "free",
@@ -43,7 +43,7 @@ const positiveRows: NutrientRow[] = [
     icon: Droplet,
     label: "Saturated fat",
     verdict: "Low in saturated fat",
-    context: "2% of the daily limit.",
+    context: "1% of the daily limit.",
     value: "0.1 g",
     status: "free",
   },
@@ -127,7 +127,7 @@ function ResultScreen() {
         <img
           src={kineticaMilkshake.url}
           alt="Kinetica High Protein Milkshake, Strawberry"
-          className="h-full w-full scale-[1.3] object-contain object-center"
+          className="h-full w-full scale-[2.2] object-contain object-center"
         />
       </div>
       <p className="mt-3 max-w-[210px] text-base font-extrabold leading-tight text-primary">
@@ -149,7 +149,7 @@ function ResultScreen() {
           A solid everyday choice.
         </p>
         <div className="mt-3 flex flex-wrap justify-center gap-1.5">
-          {['Light in energy', 'Low in sugars', 'Low in salt'].map((item) => (
+          {['Light in calories', 'Low in sugars', 'Low in salt'].map((item) => (
             <span key={item} className="rounded-full border border-border bg-surface px-2.5 py-1 text-[8px] font-bold text-primary">
               {item}
             </span>
