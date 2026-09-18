@@ -125,7 +125,7 @@ function ProductPage() {
           </div>
         </header>
 
-        <ProductScoreView product={product} />
+        <ProductScoreView product={product} servingSize={data.dataLayer?.servingSize} />
 
         {!cosmetic &&
           (!score ||
