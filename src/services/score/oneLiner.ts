@@ -8,7 +8,13 @@
 
 import type { Product } from "@/services/products/types";
 import type { CosmeticScoreResult } from "./cosmeticScore";
-import { NUTRIENT_CUTOFFS, CRITICAL_VERDICT, bandFor } from "./thresholds";
+import {
+  ALCOHOL_FREE_PATTERN,
+  ALCOHOL_PATTERN,
+  NUTRIENT_CUTOFFS,
+  CRITICAL_VERDICT,
+  bandFor,
+} from "./thresholds";
 import type { SláinteScoreResult } from "./types";
 
 /** Everything the pack calls itself, lowercased, for the claim rules. */
@@ -85,6 +91,10 @@ interface Rule {
  * the contradicting figure over a cutoff the scoring engine already uses.
  */
 const CLAIM_RULES: Rule[] = [
+  {
+    when: (f) => !ALCOHOL_FREE_PATTERN.test(f.text) && ALCOHOL_PATTERN.test(f.text),
+    line: () => "Alcohol is the whole health story here.",
+  },
   {
     when: (f) =>
       /protein/.test(f.text) && at(f.sugars, sugarsHigh) && /\bbar\b/.test(f.text) && f.chocolate,
