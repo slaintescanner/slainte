@@ -143,6 +143,8 @@ export const SCORE_CAPS = {
   sweetBakeryMax: 24,
   /** A breaded, battered or crumbed product is never presented as Excellent. */
   breadedMax: 74,
+  /** An alcoholic drink is never presented as anything but Bad. */
+  alcoholMax: 20,
 } as const;
 
 
