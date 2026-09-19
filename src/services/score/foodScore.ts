@@ -8,6 +8,8 @@ import {
 } from "./additives";
 import { nutriScore2023, resolveFoodCategory } from "./nutriScore2023";
 import {
+  ALCOHOL_FREE_PATTERN,
+  ALCOHOL_PATTERN,
   BEVERAGE_NAME_PATTERN,
   BREADED_PATTERN,
   CONDIMENT_DENSITY,
@@ -125,6 +127,16 @@ function isPlainWholeFood(product: Product): boolean {
   return PLAIN_WHOLE_FOOD_PATTERN.test(classificationText(product));
 }
 
+/**
+ * True for wine, beer, cider and spirits. Alcohol free versions are excluded, so
+ * a 0.0% cider is still scored on its own label.
+ */
+function isAlcoholic(product: Product): boolean {
+  const text = classificationText(product);
+  if (ALCOHOL_FREE_PATTERN.test(text)) return false;
+  return ALCOHOL_PATTERN.test(text);
+}
+
 /** Beverage detection for records that arrive with no category of their own. */
 function looksLikeBeverage(product: Product): boolean {
   return BEVERAGE_NAME_PATTERN.test([product.name, product.brand].filter(Boolean).join(" "));
@@ -144,7 +156,8 @@ function isWholeFood(product: Product, additiveTags: string[]): boolean {
     isSeasoning(product) ||
     isSavourySnack(product) ||
     isSweetBakery(product) ||
-    isBreaded(product)
+    isBreaded(product) ||
+    isAlcoholic(product)
   ) {
 
     return false;
@@ -330,7 +343,8 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     isCondiment(product) ||
     isSavourySnack(product) ||
     isSweetBakery(product) ||
-    isBreaded(product);
+    isBreaded(product) ||
+    isAlcoholic(product);
 
   const ceilings = [
     100,
@@ -341,6 +355,7 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
   if (isDenseSnack(product)) ceilings.push(SCORE_CAPS.snackMax);
   if (isDenseSweetBakery(product)) ceilings.push(SCORE_CAPS.sweetBakeryMax);
   if (isBreaded(product)) ceilings.push(SCORE_CAPS.breadedMax);
+  if (isAlcoholic(product)) ceilings.push(SCORE_CAPS.alcoholMax);
 
 
 
