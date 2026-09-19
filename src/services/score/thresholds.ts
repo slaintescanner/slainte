@@ -143,6 +143,8 @@ export const SCORE_CAPS = {
   sweetBakeryMax: 24,
   /** A breaded, battered or crumbed product is never presented as Excellent. */
   breadedMax: 74,
+  /** An alcoholic drink is never presented as anything but Bad. */
+  alcoholMax: 20,
 } as const;
 
 
@@ -257,6 +259,19 @@ export const BREADED_PATTERN =
  * because there is nothing to list, so the unknown-label penalty is not applied
  * to them, as long as nothing on the record suggests a coating or a recipe.
  */
+/**
+ * Alcoholic drinks. A wine or spirit record usually arrives with almost no
+ * nutrition data, which used to read as a clean, simple label and let a bottle
+ * of wine finish in the Excellent band. Alcohol itself is the health story, so
+ * these are always capped in the Bad band.
+ */
+export const ALCOHOL_PATTERN =
+  /\bwine\b|\bwines\b|\bchianti\b|\bmerlot\b|\bshiraz\b|\bsyrah\b|\bcabernet\b|sauvignon|\bpinot\b|\brioja\b|\bmalbec\b|\bprosecco\b|\bchampagne\b|\bcava\b|\bsangria\b|\bport\b(?:\s|$)|\bsherry\b|\bvermouth\b|\bbeer\b|\blager\b|\bstout\b|\bale\b|\bipa\b|\bcider\b|\bvodka\b|\bgin\b|\bwhiske?y\b|\bbourbon\b|\brum\b|\btequila\b|\bbrandy\b|\bcognac\b|\bliqueur\b|\bspirit drink\b|\bschnapps\b|\bsake\b|\bmead\b|\balcoholic\b|\d+(?:[.,]\d+)?\s*%\s*vol|\bvol\.?\s*\d+(?:[.,]\d+)?\s*%/i;
+
+/** Wording that marks a drink as alcohol free, so the alcohol cap is skipped. */
+export const ALCOHOL_FREE_PATTERN =
+  /alcohol.?free|non.?alcoholic|\b0[.,]0\s*%|\b0\s*%\s*(?:abv|vol)|de.?alcoholi|\bzero alcohol\b/i;
+
 export const PLAIN_WHOLE_FOOD_PATTERN =
   /\bchicken (breasts?|fillets?|thighs?|mince|wings?|drumsticks?)\b|\bturkey (breasts?|mince)\b|\bbeef (mince|steaks?)\b|\bsteaks?\b|\blamb (chops?|liver|mince)\b|\bpork (chops?|steaks?|loin)\b|\bsalmon fillets?\b|\bcod fillets?\b|\bhaddock fillets?\b|\bwhite fish fillets?\b|\bprawns?\b|\bfree range eggs?\b|\beggs?\b|\bbananas?\b|\bapples?\b|\boranges?\b|\bcarrots?\b|\bbroccoli\b|\bpotatoes\b|\bonions?\b|\btomatoes\b|\bspinach\b|\bblueberries\b|\bstrawberries\b/i;
 
