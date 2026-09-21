@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CircleHelp } from "lucide-react";
 import { Reveal, Section } from "./section";
 import { bandFor } from "@/services/score/thresholds";
 
@@ -207,6 +208,69 @@ export function Takeaways({ items }: { items: string[] }) {
             </li>
           ))}
         </ul>
+      </Reveal>
+    </Section>
+  );
+}
+
+/** A colourful, numbered summary for practical sequences inside an article. */
+export function QuickSteps({
+  title,
+  items,
+}: {
+  title: string;
+  items: { title: string; body: string }[];
+}) {
+  const tones = [
+    "bg-risk-free/10 text-risk-free",
+    "bg-risk-low/15 text-risk-low",
+    "bg-risk-moderate/10 text-risk-moderate",
+    "bg-risk-high/10 text-risk-high",
+  ];
+
+  return (
+    <Section tone="surface">
+      <Reveal className="mx-auto max-w-5xl">
+        <h2 className="text-center text-3xl font-extrabold leading-tight text-primary sm:text-4xl">
+          {title}
+        </h2>
+        <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((item, index) => (
+            <article key={item.title} className="rounded-[2rem] border border-border bg-card p-6">
+              <span
+                className={`flex h-11 w-11 items-center justify-center rounded-full text-sm font-extrabold ${tones[index % tones.length]}`}
+              >
+                {index + 1}
+              </span>
+              <h3 className="mt-5 text-xl font-extrabold leading-tight text-primary">{item.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">{item.body}</p>
+            </article>
+          ))}
+        </div>
+      </Reveal>
+    </Section>
+  );
+}
+
+/** Visible questions and answers paired with matching FAQ structured data at route level. */
+export function ArticleFaq({ items }: { items: { q: string; a: string }[] }) {
+  return (
+    <Section tone="card">
+      <Reveal className="mx-auto max-w-3xl">
+        <div className="flex items-center gap-3">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent/20 text-accent-foreground">
+            <CircleHelp className="h-5 w-5" aria-hidden />
+          </span>
+          <h2 className="text-3xl font-extrabold text-primary sm:text-4xl">Frequently asked questions</h2>
+        </div>
+        <div className="mt-8 divide-y divide-border border-y border-border">
+          {items.map((item) => (
+            <article key={item.q} className="py-7">
+              <h3 className="text-lg font-extrabold leading-tight text-primary sm:text-xl">{item.q}</h3>
+              <p className="mt-3 text-base leading-relaxed text-muted-foreground">{item.a}</p>
+            </article>
+          ))}
+        </div>
       </Reveal>
     </Section>
   );
