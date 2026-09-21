@@ -9,6 +9,7 @@ import journalLabels from "@/assets/journal-labels.jpg";
 import journalIngredients from "@/assets/journal-ingredients.jpg";
 import journalIrish from "@/assets/journal-irish.jpg";
 import journalMethod from "@/assets/journal-method.jpg";
+import journalScanners from "@/assets/journal/food-scanner-apps-ireland.jpg";
 
 const title = "Media: the Sláinte Journal";
 const description =
@@ -19,6 +20,14 @@ const crumbs = [
 ];
 
 const posts = [
+  {
+    label: "Food scanners",
+    title: "Best Food Scanner Apps in Ireland: A 2026 Guide",
+    body: "Yuka, Open Food Facts, Fooducate and Sláinte compared by coverage, transparency and usefulness for an Irish supermarket shop.",
+    to: "/learn/food-scanner-apps-ireland",
+    image: journalScanners,
+    alt: "Illustration of a phone scanning barcodes on a group of everyday groceries",
+  },
   {
     label: "Labels",
     title: "How to read a food label without a chemistry degree",
