@@ -56,6 +56,7 @@ import { Route as SupplementsCreatineRouteImport } from './routes/supplements.cr
 import { Route as SupplementsMineralsRouteImport } from './routes/supplements.minerals'
 import { Route as SupplementsProteinPowderRouteImport } from './routes/supplements.protein-powder'
 import { Route as SupplementsVitaminsRouteImport } from './routes/supplements.vitamins'
+import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -292,6 +293,12 @@ const SupplementsVitaminsRoute = SupplementsVitaminsRouteImport.update({
   path: '/supplements/vitamins',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPaymentsWebhookRoute =
+  ApiPublicPaymentsWebhookRouteImport.update({
+    id: '/api/public/payments/webhook',
+    path: '/api/public/payments/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -340,6 +347,7 @@ export interface FileRoutesByFullPath {
   '/food/': typeof FoodIndexRoute
   '/slainte-score/': typeof SlainteScoreIndexRoute
   '/supplements/': typeof SupplementsIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -388,6 +396,7 @@ export interface FileRoutesByTo {
   '/food': typeof FoodIndexRoute
   '/slainte-score': typeof SlainteScoreIndexRoute
   '/supplements': typeof SupplementsIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -438,6 +447,7 @@ export interface FileRoutesById {
   '/food/': typeof FoodIndexRoute
   '/slainte-score/': typeof SlainteScoreIndexRoute
   '/supplements/': typeof SupplementsIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -488,6 +498,7 @@ export interface FileRouteTypes {
     | '/food/'
     | '/slainte-score/'
     | '/supplements/'
+    | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -536,6 +547,7 @@ export interface FileRouteTypes {
     | '/food'
     | '/slainte-score'
     | '/supplements'
+    | '/api/public/payments/webhook'
   id:
     | '__root__'
     | '/'
@@ -585,6 +597,7 @@ export interface FileRouteTypes {
     | '/food/'
     | '/slainte-score/'
     | '/supplements/'
+    | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -632,6 +645,7 @@ export interface RootRouteChildren {
   FoodIndexRoute: typeof FoodIndexRoute
   SlainteScoreIndexRoute: typeof SlainteScoreIndexRoute
   SupplementsIndexRoute: typeof SupplementsIndexRoute
+  ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -965,6 +979,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SupplementsVitaminsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/payments/webhook': {
+      id: '/api/public/payments/webhook'
+      path: '/api/public/payments/webhook'
+      fullPath: '/api/public/payments/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1036,6 +1057,7 @@ const rootRouteChildren: RootRouteChildren = {
   FoodIndexRoute: FoodIndexRoute,
   SlainteScoreIndexRoute: SlainteScoreIndexRoute,
   SupplementsIndexRoute: SupplementsIndexRoute,
+  ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
