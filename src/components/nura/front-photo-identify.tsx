@@ -47,6 +47,8 @@ export function FrontPhotoIdentify({ barcode }: { barcode: string }) {
       if (result.ok) {
         setFound(result);
         setError(null);
+        // A confirmed match goes straight into the user's history.
+        save.mutate();
       } else {
         setFound(null);
         setError(result.message);
@@ -86,21 +88,20 @@ export function FrontPhotoIdentify({ barcode }: { barcode: string }) {
         <ProductScoreView product={product} />
 
         <div className="flex flex-col items-center gap-2">
-          <Button
-            type="button"
-            disabled={save.isPending || save.isSuccess}
-            onClick={() => save.mutate()}
-            className="h-12 rounded-full px-7 text-base font-bold"
-          >
-            {save.isPending ? "Saving…" : save.isSuccess ? "Saved" : "Save this product"}
-          </Button>
+          {save.isPending ? (
+            <p className="text-xs text-muted-foreground">Saving to your scans…</p>
+          ) : null}
           {save.isSuccess ? (
-            <p className="text-xs text-muted-foreground">Saved to your scans.</p>
+            <p className="text-xs font-semibold text-muted-foreground">Saved to your scans.</p>
           ) : null}
           {save.isError ? (
-            <p className="text-xs text-muted-foreground">
-              That didn't save. Please try again in a moment.
-            </p>
+            <Button
+              type="button"
+              onClick={() => save.mutate()}
+              className="h-12 rounded-full px-7 text-base font-bold"
+            >
+              Save this product
+            </Button>
           ) : null}
           <Button
             type="button"
