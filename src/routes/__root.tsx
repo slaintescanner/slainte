@@ -125,10 +125,21 @@ function RootComponent() {
   const router = useRouter();
 
   useEffect(() => {
+    void initPostHog();
+  }, []);
+
+  useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
       void router.invalidate();
       if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
+      if (event === "SIGNED_OUT") {
+        resetPostHog();
+      } else {
+        void supabase.auth.getUser().then(({ data: userData }) => {
+          if (userData.user) identifyPostHog(userData.user.id);
+        });
+      }
     });
     return () => data.subscription.unsubscribe();
   }, [queryClient, router]);
