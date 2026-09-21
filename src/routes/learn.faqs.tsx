@@ -8,7 +8,7 @@ import {
   Prose,
   Takeaways,
 } from "@/components/nura/article";
-import { breadcrumbJsonLd, faqJsonLd, pageHead } from "@/lib/seo";
+import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, pageHead } from "@/lib/seo";
 import journalIrish from "@/assets/journal-irish.jpg";
 import irishBasket from "@/assets/journal/irish-basket.jpg";
 import oatsImage from "@/assets/flahavans-oats.jpg.asset.json";
@@ -20,7 +20,7 @@ const description =
   "Long-form answers to the nutrition questions Irish shoppers actually ask: sugar versus free sugars, salt targets, protein claims, ultra-processed food, vitamin D and folic acid advice, organic versus conventional, and how to compare two packs fairly.";
 const crumbs = [
   { label: "Home", to: "/" },
-  { label: "Learn", to: "/learn/faqs" },
+  { label: "Journal", to: "/media" },
   { label: "Nutrition Questions", to: "/learn/faqs" },
 ];
 
@@ -59,7 +59,7 @@ const faqs = [
   },
   {
     q: "Do I need a vitamin D supplement in Ireland?",
-    a: "Ireland's northern latitude means skin synthesis of vitamin D from sunlight is effectively negligible through the winter months. Irish public-health advice recommends a daily 15 µg vitamin D supplement for adults aged 65 and over, and a daily 5 µg supplement for infants under one year, with wider winter supplementation advised for people who cover their skin, have darker skin, or spend little time outdoors. Food sources are limited, mainly oily fish, eggs and fortified products. If in doubt, ask a pharmacist or GP rather than guessing at a dose.",
+    a: "Ireland's northern latitude means skin synthesis of vitamin D from sunlight is effectively negligible through the winter months. Irish public-health advice recommends a daily 15 µg vitamin D supplement all year for adults aged 65 and over. Babies under one need 5 µg daily when breastfed or when taking less than 300 ml of infant formula a day; babies taking more fortified formula than that do not need the supplement. Wider winter supplementation is advised for people who cover their skin, have darker skin, or spend little time outdoors. Food sources are limited, mainly oily fish, eggs and fortified products. If in doubt, ask a pharmacist or GP rather than guessing at a dose.",
   },
   {
     q: "What about folic acid?",
@@ -86,7 +86,15 @@ const faqs = [
 export const Route = createFileRoute("/learn/faqs")({
   head: () => ({
     ...pageHead({ title, description, path: "/learn/faqs", type: "article" }),
-    scripts: [breadcrumbJsonLd(crumbs), faqJsonLd(faqs)],
+    scripts: [
+      breadcrumbJsonLd(crumbs),
+      articleJsonLd({
+        headline: "Nutrition Questions Answered: Labels, Sugar, Salt and Supplements in Ireland",
+        description,
+        reviewed: "2026-09-21",
+      }),
+      faqJsonLd(faqs),
+    ],
   }),
   component: NutritionFaqsPage,
 });
@@ -150,22 +158,29 @@ function NutritionFaqsPage() {
         caption="Most of an Irish weekly shop is made of a small number of staples, which is where label reading pays off fastest."
       />
 
-      <Section tone="card">
-        <div className="mx-auto max-w-4xl space-y-6">
-          {faqs.map((faq, index) => (
-            <Reveal key={faq.q} delay={index * 30}>
-              <article className="rounded-[2rem] border border-border bg-background px-7 py-9 sm:px-9">
-                <h2 className="text-2xl font-extrabold leading-tight text-primary sm:text-3xl">
-                  {faq.q}
-                </h2>
-                <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                  {faq.a}
-                </p>
-              </article>
+      {[
+        { title: "Reading labels and nutrients", items: faqs.slice(0, 5), tone: "card" as const },
+        { title: "Processing, ingredients and claims", items: faqs.slice(5, 9), tone: "surface" as const },
+        { title: "Supplements and individual needs", items: faqs.slice(9), tone: "card" as const },
+      ].map((group) => (
+        <Section key={group.title} tone={group.tone}>
+          <div className="mx-auto max-w-4xl">
+            <Reveal>
+              <h2 className="text-3xl font-extrabold leading-tight text-primary sm:text-4xl">{group.title}</h2>
             </Reveal>
-          ))}
-        </div>
-      </Section>
+            <div className="mt-8 grid gap-6 lg:grid-cols-2">
+              {group.items.map((faq, index) => (
+                <Reveal key={faq.q} delay={index * 40}>
+                  <article className="h-full rounded-[2rem] border border-border bg-background px-7 py-9 sm:px-9">
+                    <h3 className="text-xl font-extrabold leading-tight text-primary sm:text-2xl">{faq.q}</h3>
+                    <p className="mt-4 text-base leading-relaxed text-muted-foreground">{faq.a}</p>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </Section>
+      ))}
 
       <Prose title="What the answers look like on real Irish shelves" tone="surface">
         <p>
