@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { resolvePostSignIn } from "@/lib/app-origin";
 import { SláinteLogo } from "@/components/nura/logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -32,7 +33,12 @@ function ResetPasswordPage() {
       const { error } = await supabase.auth.updateUser({ password });
       if (error) throw error;
       toast.success("Your password is updated.");
-      void navigate({ to: "/dashboard", replace: true });
+      const dest = await resolvePostSignIn("/dashboard");
+      if (dest.externalUrl) {
+        window.location.href = dest.externalUrl;
+      } else {
+        void navigate({ to: dest.to, replace: true });
+      }
     } catch (error) {
       toast.error(
         error instanceof Error ? error.message : "That link may have expired. Request a new one.",
