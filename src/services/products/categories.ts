@@ -1,7 +1,20 @@
 /**
  * Sláinte's own category layer. Source categories are messy and multilingual, so
  * we map them onto a small, stable list and record how sure we are.
+ *
+ * Non-food packs are settled first, sharing the very patterns the cosmetic and
+ * household scoring uses, so a body wash called "Shower Milk" can never be
+ * filed as a dairy product.
  */
+
+import {
+  COSMETIC_PATTERN,
+  HOUSEHOLD_PATTERN,
+  HOUSEHOLD_BRAND_PATTERN,
+  NON_FOOD_NAME_PATTERN,
+  looksLikeInciList,
+} from "@/services/score/cosmeticScore";
+
 
 export const SLÁINTE_CATEGORIES = [
   "soft_drinks",
@@ -37,8 +50,19 @@ export const SLÁINTE_CATEGORIES = [
   "coffee",
   "tea",
   "supplements",
+  "personal_care",
+  "household_cleaning",
+  "non_food_other",
+  "butter",
+  "cheese",
+  "cream",
+  "eggs",
+  "potatoes",
+  "deli_meats",
   "other",
   "unknown",
+
+
 ] as const;
 
 export type SláinteCategory = (typeof SLÁINTE_CATEGORIES)[number];
@@ -52,16 +76,25 @@ const RULES: Array<{ category: SláinteCategory; keywords: string[]; confidence:
   { category: "protein_drinks", keywords: ["protein drink", "protein shake"], confidence: "high" },
   { category: "supplements", keywords: ["supplement", "vitamin", "mineral", "creatine", "omega", "capsule", "tablet", "cod liver"], confidence: "high" },
   { category: "breakfast_cereal", keywords: ["breakfast cereal", "muesli", "granola", "porridge", "oat flake"], confidence: "high" },
-  { category: "cereal", keywords: ["cereal", "oats"], confidence: "medium" },
+  { category: "cereal", keywords: ["cereal", "oats", "oatlet", "oatmeal"], confidence: "medium" },
   { category: "plant_milk", keywords: ["oat drink", "soy drink", "almond drink", "plant milk", "plant-based milk", "oat milk", "soy milk", "almond milk"], confidence: "high" },
   { category: "milk", keywords: ["milk", "dairy drink"], confidence: "medium" },
   { category: "yogurt", keywords: ["yogurt", "yoghurt", "yaourt"], confidence: "high" },
+  { category: "nuts", keywords: ["peanut butter", "nut butter", "almond butter", "cashew butter"], confidence: "high" },
+  { category: "butter", keywords: ["butter", "spreadable", "dairy spread", "margarine"], confidence: "medium" },
+  { category: "cheese", keywords: ["cheese", "cheddar", "mozzarella", "feta", "brie", "parmesan"], confidence: "high" },
+  { category: "eggs", keywords: ["free range eggs", "eggs"], confidence: "medium" },
+  { category: "deli_meats", keywords: ["ham", "rasher", "bacon", "sausage", "black pudding", "white pudding", "salami", "chorizo", "deli slice"], confidence: "high" },
+  { category: "potatoes", keywords: ["potato", "rooster", "maris piper", "mash"], confidence: "medium" },
+
   { category: "chocolate", keywords: ["chocolate", "cocoa", "chocolat", "hazelnut spread"], confidence: "high" },
   { category: "biscuits", keywords: ["biscuit", "cookie", "cracker"], confidence: "high" },
   { category: "sweets", keywords: ["candy", "sweets", "confectionery", "gum", "jelly"], confidence: "high" },
   { category: "crisps", keywords: ["crisp", "chips", "tortilla"], confidence: "high" },
   { category: "ice_cream", keywords: ["ice cream", "gelato", "frozen dessert"], confidence: "high" },
-  { category: "bread", keywords: ["bread", "loaf", "baguette", "roll"], confidence: "high" },
+  { category: "cream", keywords: ["double cream", "single cream", "whipping cream", "fresh cream", "sour cream", "creme fraiche"], confidence: "high" },
+
+  { category: "bread", keywords: ["bread", "loaf", "baguette", "bread roll", "bap"], confidence: "high" },
   { category: "wraps", keywords: ["wrap", "tortilla wrap", "pita"], confidence: "high" },
   { category: "ready_meals", keywords: ["ready meal", "prepared dish", "microwave meal", "pizza"], confidence: "medium" },
   { category: "sauces", keywords: ["sauce", "ketchup", "mayonnaise", "dressing"], confidence: "high" },
@@ -87,19 +120,53 @@ export interface CategoryMatch {
   matchedSource: string | null;
 }
 
+/** Catalogues that only ever carry non-food packs. */
+const BEAUTY_SOURCES = ["open_beauty_facts"];
+const HOUSEHOLD_SOURCES = ["open_products_facts"];
+
 /**
- * Classifies from the source category tags plus the product name. Nothing is
- * forced: an unmatched product stays unknown rather than being guessed into a
- * bucket it may not belong to.
+ * Classifies from the source category tags plus the product name. Non-food packs
+ * are settled first, so food words borrowed by washes and cleaners cannot pull
+ * them into a food bucket. Nothing is forced: an unmatched product stays unknown
+ * rather than being guessed into a bucket it may not belong to.
  */
 export function classifyCategory(input: {
   categoryTags?: string[] | undefined;
   productName?: string | undefined;
+  brand?: string | null | undefined;
+  source?: string | null | undefined;
+  ingredientsText?: string | null | undefined;
+  hasNutrition?: boolean | undefined;
 }): CategoryMatch {
   const haystacks = [
     ...(input.categoryTags ?? []).map((tag) => tag.toLowerCase().replace(/-/g, " ")),
     ...(input.productName ? [input.productName.toLowerCase()] : []),
+    ...(input.brand ? [input.brand.toLowerCase()] : []),
   ];
+  const joined = haystacks.join(" ");
+
+  // 1. Wording that only ever describes a cleaner or a personal-care pack. This
+  //    runs before every food keyword, so "milk", "butter", "cream" or "sugar"
+  //    on a wash or a cleaner cannot pull it onto the food path.
+  const cosmeticWording = COSMETIC_PATTERN.test(joined) || NON_FOOD_NAME_PATTERN.test(joined);
+  if (HOUSEHOLD_PATTERN.test(joined) || (!cosmeticWording && HOUSEHOLD_BRAND_PATTERN.test(joined))) {
+    return { category: "household_cleaning", confidence: "high", matchedSource: joined };
+  }
+  if (cosmeticWording) {
+    return { category: "personal_care", confidence: "high", matchedSource: joined };
+  }
+
+  // 2. The catalogue itself only carries non-food packs. With no wording or
+  //    ingredient signal the shelf stays deliberately vague, never guessed.
+  if (input.source && BEAUTY_SOURCES.includes(input.source)) {
+    return { category: "personal_care", confidence: "medium", matchedSource: input.source };
+  }
+
+  // 3. A cosmetics or cleaning ingredient list with no nutrition panel settles it
+  //    even when the name reads like a food ("Shower Milk", "Body Butter").
+  if (!input.hasNutrition && looksLikeInciList(input.ingredientsText)) {
+    return { category: "personal_care", confidence: "medium", matchedSource: "ingredient list" };
+  }
 
   for (const rule of RULES) {
     for (const keyword of rule.keywords) {
@@ -110,5 +177,13 @@ export function classifyCategory(input: {
     }
   }
 
+  // The general product catalogue mixes shelves, so an unmatched pack from it is
+  // recorded as non-food without claiming which shelf it belongs to.
+  if (input.source && HOUSEHOLD_SOURCES.includes(input.source) && !input.hasNutrition) {
+    return { category: "non_food_other", confidence: "low", matchedSource: input.source };
+  }
+
   return { category: "unknown", confidence: "none", matchedSource: null };
+
+
 }

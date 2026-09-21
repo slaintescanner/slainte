@@ -43,20 +43,37 @@ const COSMETIC_SOURCES = ["open_beauty_facts"];
 const NON_FOOD_SOURCES = ["open_products_facts"];
 
 /** Wording that only ever describes a household cleaning or laundry pack. */
-const HOUSEHOLD_PATTERN =
-  /washing[- ]up liquid|dish ?(?:wash|washer|washing)|laundry|detergent|fabric (?:softener|conditioner)|bleach|limescale|descal|multi[- ]?surface|surface cleaner|floor cleaner|bathroom cleaner|kitchen cleaner|toilet (?:cleaner|gel|duck)|oven cleaner|glass cleaner|disinfect|antibacterial spray|stain remover|liquitab|washing powder|dishwasher tablets?|air freshener|lessive|liquide vaisselle|nettoyant|détergent|javel/i;
+export const HOUSEHOLD_PATTERN =
+  /washing[- ]up liquid|dish ?(?:wash|washer|washing)|laundry|detergent|fabric (?:softener|conditioner)|bleach|limescale|descal|multi[- ]?surface|surface (?:cleaner|spray)|floor cleaner|bathroom cleaner|kitchen cleaner|toilet (?:cleaner|gel|duck)|oven cleaner|glass cleaner|disinfect|antibacterial spray|stain remover|liquitab|washing powder|dishwasher tablets?|air freshener|lessive|liquide vaisselle|lave[ -]?vaisselle|d[ée]tartrant|adoucissant|\blavages?\b|gel wc|nettoyant|détergent|javel/i;
+
+/**
+ * Cleaning brands that carry no food or personal-care line, used only when no
+ * personal-care wording is present so "Dettol Hand Wash" stays personal care.
+ */
+export const HOUSEHOLD_BRAND_PATTERN =
+  /\b(?:persil|ariel|domestos|cif|finish powerball|vanish|lenor|comfort|cajoline|skip|astonish|the pink stuff|flash|viakal|harpic|mr ?muscle|bold|surf|daz|fairy non ?bio)\b/i;
+
 
 /**
  * Words that only ever describe a personal-care pack. Ambiguous food words
  * ("cream", "lotion", "serum", "soap", "foundation") are deliberately absent:
  * "Sour Cream & Chive" is not a body wash.
  */
-const COSMETIC_PATTERN =
-  /hand ?(?:wash|soap)|body ?wash|bath ?soak|shower ?(?:gel|milk|cream|foam|oil|scrub)|body ?milk|cleansing milk|shampoo|conditioner|bar of soap|hand sanitiser|deodorant|antiperspirant|toothpaste|mouthwash|moisturis|moisturiz|body ?lotion|face ?(?:wash|cream|serum)|cleanser|micellar|sunscreen|sun cream|after ?sun|\bspf\b|makeup|make-up|lipstick|mascara|cosmetic|shaving|razor|hair ?(?:gel|spray|dye|oil|mask)|\bperfume\b|eau de/i;
+export const COSMETIC_PATTERN =
+  /hand ?(?:wash|soap)|body ?wash|bath ?soak|shower ?(?:gel|milk|cream|foam|oil|scrub)|body ?milk|cleansing milk|shampoo|conditioner|bar of soap|hand sanitiser|deodorant|antiperspirant|toothpaste|mouthwash|moisturis|moisturiz|body ?lotion|face ?(?:wash|cream|serum)|cleanser|micellar|sunscreen|sun cream|after ?sun|\bspf\b|makeup|make-up|lipstick|mascara|cosmetic|shaving|razor|hair ?(?:gel|spray|dye|oil|mask|food)|\bperfume\b|eau de/i;
+
+/**
+ * Packs whose names borrow food words but describe personal care or cleaning:
+ * body butter, lip butter, milk bath, sugar scrub, coconut milk shampoo.
+ * Checked before any food keyword so a wash can never take the food path.
+ */
+export const NON_FOOD_NAME_PATTERN =
+  /(?:body|hair|lip|foot|hand|cuticle|whipped|cleansing|shea|cocoa|mango|murumuru) ?butter|(?:body|hand|foot|face|night|day|eye|shaving|shave|bleach|barrier|nappy|hair) ?cream|(?:milk|bubble|bath) ?(?:bath|soak|bomb)|(?:sugar|salt|coffee|body|face) ?(?:scrub|polish)|cream (?:cleanser|wash|bath|shower)|(?:coconut|almond|oat|rice|soy|goat) ?milk (?:shampoo|conditioner|shower|wash|soap|lotion|cream)|(?:honey|oat|coconut|milk|cocoa|almond|avocado|olive|argan|shea) (?:soap|body wash|shower gel|hand wash|shampoo|conditioner|scrub|mask)|talcum|baby ?(?:wipes?|oil|powder|lotion)|nail (?:polish|varnish)|lip ?(?:balm|gloss)|hair ?food|intimate wash|wet ?wipes?|nappies|nappy|toilet (?:roll|tissue|paper)|kitchen (?:roll|towel)|cat litter|washing ?machine|candle|light ?bulb|batter(?:y|ies)\b/i;
 
 /** Clear food or drink wording keeps a product on the food path no matter what. */
-const FOOD_PATTERN =
+export const FOOD_PATTERN =
   /\bcakes?\b|crisps|biscuit|cookie|yog(?:h)?urt|chocolate|cheese|ice ?cream|coffee|\btea\b|snack|cereal|crackers?|bread|butter|milk|sauce|dressing|mayonnaise|ketchup|crema|drink|juice|water\b|beer|wine|soda|protein bar|sweets|candy|popcorn|nuts|rice|pasta|noodle|soup|meat|chicken|beef|pork|fish|salmon|egg|fruit|vegetable|flavour|flavor/i;
+
 
 
 /**
@@ -86,16 +103,26 @@ const INCI_MARKERS = [
   /\bpeg-\d/i,
 ];
 
+/**
+ * True when an ingredient list reads as a cosmetics or cleaning label rather
+ * than a food one. Used by scoring and by categorisation, so the two can never
+ * disagree about what a pack is.
+ */
+export function looksLikeInciList(ingredientsText: string | null | undefined): boolean {
+  const text = ingredientsText ?? "";
+  if (text.trim().length < 10) return false;
+  return INCI_MARKERS.filter((pattern) => pattern.test(text)).length >= 2;
+}
+
 function looksLikeCosmeticLabel(product: Product): boolean {
   const n = product.nutriments;
   const hasNutrition = [n.energyKcal100g, n.sugars100g, n.saturatedFat100g, n.salt100g].some(
     (value) => typeof value === "number",
   );
   if (hasNutrition) return false;
-  const text = product.ingredientsText ?? "";
-  if (text.trim().length < 10) return false;
-  return INCI_MARKERS.filter((pattern) => pattern.test(text)).length >= 2;
+  return looksLikeInciList(product.ingredientsText);
 }
+
 
 function hasNutritionPanel(product: Product): boolean {
   const n = product.nutriments;
@@ -141,7 +168,10 @@ export function isCosmeticProduct(product: Product): boolean {
     .join(" ")
     .toLowerCase();
   if (COSMETIC_PATTERN.test(haystack)) return true;
+  // Food words borrowed by washes and lotions ("Body Butter", "Milk Bath").
+  if (NON_FOOD_NAME_PATTERN.test(haystack)) return true;
   if (HOUSEHOLD_PATTERN.test(haystack)) return true;
+
   // An INCI list with no nutrition panel settles it before a food word in the
   // name ("Shower Milk", "Body Cream") can drag the pack onto the food path.
   if (looksLikeCosmeticLabel(product)) return true;
