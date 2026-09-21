@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageHero, PageShell } from "@/components/nura/page-shell";
+import { BackLink, PageHero, PageShell } from "@/components/nura/page-shell";
 import { Reveal, Section } from "@/components/nura/section";
 import {
   ArticleImage,
@@ -102,6 +102,7 @@ export const Route = createFileRoute("/learn/faqs")({
 function NutritionFaqsPage() {
   return (
     <PageShell>
+      <BackLink />
       <PageHero
         h1="Nutrition Questions, Answered"
         lead="The questions Irish shoppers actually ask, answered at length and without scare tactics."

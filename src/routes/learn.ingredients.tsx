@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageHero, PageShell } from "@/components/nura/page-shell";
+import { BackLink, PageHero, PageShell } from "@/components/nura/page-shell";
 import {
   ArticleFaq,
   ArticleImage,
@@ -68,6 +68,7 @@ export const Route = createFileRoute("/learn/ingredients")({
 function IngredientGuidePage() {
   return (
     <PageShell>
+      <BackLink />
       <PageHero
         h1="Ingredients Explained"
         lead="What the technical names on the back of the pack are actually doing."
