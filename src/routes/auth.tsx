@@ -49,19 +49,31 @@ function AuthPage() {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [confirmSent, setConfirmSent] = useState(false);
+  const bounced = useRef(false);
 
   const destination = safePath(search.redirect);
 
-  if (!loading && user) {
-    void navigate({ to: destination, replace: true });
+  function goTo(dest: { to: string; externalUrl?: string }) {
+    if (dest.externalUrl) {
+      window.location.href = dest.externalUrl;
+      return;
+    }
+    void navigate({ to: dest.to, replace: true });
   }
+
+  // Already signed in: continue to the destination (dashboard subdomain on
+  // the marketing site, the page they came from when deep-linked).
+  useEffect(() => {
+    if (loading || !user || bounced.current) return;
+    bounced.current = true;
+    void resolvePostSignIn(destination).then(goTo);
+  }, [loading, user, destination, navigate]);
 
   async function handleGoogle() {
     setBusy(true);
     try {
-      await lovable.auth.signInWithOAuth("google", {
-        redirect_uri: `${window.location.origin}/auth/callback?next=${encodeURIComponent(destination)}`,
-      });
+      const redirectUri = await authRedirectUri(destination);
+      await lovable.auth.signInWithOAuth("google", { redirect_uri: redirectUri });
     } catch {
       toast.error("Google sign in did not complete. Please try again.");
     } finally {
@@ -84,19 +96,18 @@ function AuthPage() {
       }
 
       if (mode === "signup") {
+        const emailRedirectTo = await authRedirectUri(destination);
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
-          options: {
-            emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(destination)}`,
-          },
+          options: { emailRedirectTo },
         });
         if (error) throw error;
         if (!data.session) {
           setConfirmSent(true);
           return;
         }
-        void navigate({ to: destination, replace: true });
+        goTo(await resolvePostSignIn(destination));
         return;
       }
 
@@ -105,7 +116,7 @@ function AuthPage() {
         password,
       });
       if (error) throw error;
-      void navigate({ to: destination, replace: true });
+      goTo(await resolvePostSignIn(destination));
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Something went wrong.");
     } finally {
