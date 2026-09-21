@@ -47,6 +47,8 @@ export function FrontPhotoIdentify({ barcode }: { barcode: string }) {
       if (result.ok) {
         setFound(result);
         setError(null);
+        // A confirmed match goes straight into the user's history.
+        save.mutate();
       } else {
         setFound(null);
         setError(result.message);
