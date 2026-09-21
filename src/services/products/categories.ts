@@ -76,7 +76,7 @@ const RULES: Array<{ category: SláinteCategory; keywords: string[]; confidence:
   { category: "protein_drinks", keywords: ["protein drink", "protein shake"], confidence: "high" },
   { category: "supplements", keywords: ["supplement", "vitamin", "mineral", "creatine", "omega", "capsule", "tablet", "cod liver"], confidence: "high" },
   { category: "breakfast_cereal", keywords: ["breakfast cereal", "muesli", "granola", "porridge", "oat flake"], confidence: "high" },
-  { category: "cereal", keywords: ["cereal", "oats"], confidence: "medium" },
+  { category: "cereal", keywords: ["cereal", "oats", "oatlet", "oatmeal"], confidence: "medium" },
   { category: "plant_milk", keywords: ["oat drink", "soy drink", "almond drink", "plant milk", "plant-based milk", "oat milk", "soy milk", "almond milk"], confidence: "high" },
   { category: "milk", keywords: ["milk", "dairy drink"], confidence: "medium" },
   { category: "yogurt", keywords: ["yogurt", "yoghurt", "yaourt"], confidence: "high" },
