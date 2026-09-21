@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { z } from "zod";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
+import { resolvePostSignIn, authRedirectUri } from "@/lib/app-origin";
 import { SláinteLogo } from "@/components/nura/logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
