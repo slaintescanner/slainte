@@ -257,8 +257,24 @@ export function normaliseProductRecord(input: {
   const ingredients = normaliseIngredients(raw);
   const allergens = normaliseAllergens(raw);
   const nutrition = normaliseNutrition(raw, source);
-  const category = classifyCategory({ categoryTags, productName: name ?? undefined });
   const ingredientsRaw = text(raw["ingredients_text"]);
+  const hasNutrition = [
+    nutrition.energy_kcal_100g,
+    nutrition.sugars_g_100g,
+    nutrition.saturated_fat_g_100g,
+    nutrition.salt_g_100g,
+    nutrition.protein_g_100g,
+    nutrition.fat_g_100g,
+  ].some((value) => typeof value === "number");
+  const category = classifyCategory({
+    categoryTags,
+    productName: name ?? undefined,
+    brand,
+    source,
+    ingredientsText: ingredientsRaw,
+    hasNutrition,
+  });
+
   const lastModified = num(raw["last_modified_t"]);
   const sourceLastUpdated = lastModified ? new Date(lastModified * 1000).toISOString() : null;
 
@@ -275,7 +291,6 @@ export function normaliseProductRecord(input: {
     }
   }
 
-  const hasNutrition = nutrition.energy_kcal_100g !== null || nutrition.sugars_g_100g !== null;
   const quality = scoreDataQuality({
     barcodeValid: barcode.valid,
     hasName: Boolean(name),

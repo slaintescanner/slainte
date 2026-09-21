@@ -108,11 +108,23 @@ function firstText(raw: OffProduct, keys: string[]): string | undefined {
 }
 
 /** Sláinte's own category label first, so foreign source labels never surface. */
-function displayCategory(tags: string[], name: string): string | undefined {
-  const match = classifyCategory({ categoryTags: tags.map(cleanTag), productName: name });
+function displayCategory(
+  tags: string[],
+  name: string,
+  extra?: { brand?: string | null; source?: string | null; ingredientsText?: string | null; hasNutrition?: boolean },
+): string | undefined {
+  const match = classifyCategory({
+    categoryTags: tags.map(cleanTag),
+    productName: name,
+    brand: extra?.brand,
+    source: extra?.source,
+    ingredientsText: extra?.ingredientsText,
+    hasNutrition: extra?.hasNutrition,
+  });
   if (match.category !== "unknown") return match.category.replace(/_/g, " ");
   return englishCategory(tags);
 }
+
 
 /** Converts an Open Food Facts payload into the normalised Sláinte product. */
 export function mapOffProduct(barcode: string, raw: OffProduct): Product | null {
@@ -157,7 +169,14 @@ export function mapOffProduct(barcode: string, raw: OffProduct): Product | null 
     name,
     brand: brands || undefined,
     imageUrl: image,
-    category: displayCategory(categories, name),
+    category: displayCategory(categories, name, {
+      brand: brands ?? null,
+      ingredientsText: firstText(raw, ["ingredients_text_en", "ingredients_text"]) ?? null,
+      hasNutrition: ["energy-kcal_100g", "sugars_100g", "saturated-fat_100g", "salt_100g", "proteins_100g", "fat_100g"].some(
+        (key) => typeof num(nutrimentsRaw[key]) === "number",
+      ),
+    }),
+
     ingredientsText: firstText(raw, ["ingredients_text_en", "ingredients_text"]),
     additives,
     novaGroup: num(raw["nova_group"]),
