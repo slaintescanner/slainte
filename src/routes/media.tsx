@@ -10,6 +10,7 @@ import journalIngredients from "@/assets/journal-ingredients.jpg";
 import journalIrish from "@/assets/journal-irish.jpg";
 import journalMethod from "@/assets/journal-method.jpg";
 import journalScanners from "@/assets/journal/food-scanner-apps-ireland.jpg";
+import journalNutrition from "@/assets/journal/irish-basket.jpg";
 
 const title = "Media: the Sláinte Journal";
 const description =
@@ -45,12 +46,20 @@ const posts = [
     alt: "Illustration of flasks and droppers beside a food jar",
   },
   {
+    label: "Irish shopping",
+    title: "Irish Supermarkets Worth Knowing",
+    body: "Dunnes Stores, SuperValu, Tesco, Lidl, Aldi and Centra explained, including ownership, own labels, origin marks and fair price comparisons.",
+    to: "/learn/irish-supermarkets",
+    image: journalIrish,
+    alt: "Illustration of a supermarket shelf of grocery staples",
+  },
+  {
     label: "Nutrition",
     title: "Nutrition Questions, Answered",
     body: "Clear Irish answers on sugar, salt, protein claims, processing, vitamin D, folic acid and how to compare two packs fairly.",
     to: "/learn/faqs",
-    image: journalIrish,
-    alt: "Illustration of a supermarket shelf of grocery staples",
+    image: journalNutrition,
+    alt: "Illustration of a basket filled with Irish grocery staples",
   },
   {
     label: "Methodology",
