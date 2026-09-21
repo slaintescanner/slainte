@@ -1,13 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, PageShell } from "@/components/nura/page-shell";
 import {
+  ArticleFaq,
   ArticleImage,
   DataTable,
   ProductExample,
   Prose,
+  QuickSteps,
   Takeaways,
 } from "@/components/nura/article";
-import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
+import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, pageHead } from "@/lib/seo";
 import journalLabels from "@/assets/journal-labels.jpg";
 import labelAnatomy from "@/assets/journal/label-anatomy.jpg";
 import ingredientOrder from "@/assets/journal/ingredient-order.jpg";
@@ -23,8 +25,30 @@ const description =
   "A long-form guide to reading food labels in Ireland and the EU: the mandatory nutrition declaration, per 100 g versus per portion, ingredient order, QUID percentages, allergens, salt and sodium, reference intakes and the legal wording behind claims.";
 const crumbs = [
   { label: "Home", to: "/" },
-  { label: "Learn", to: "/learn/food-labels" },
+  { label: "Journal", to: "/media" },
   { label: "Food Label Guide", to: "/learn/food-labels" },
+];
+const faqs = [
+  {
+    q: "Should I compare products per 100 g or per serving?",
+    a: "Use the per 100 g or 100 ml column when comparing two products. It is standardised across EU labels. A serving can help you understand what one stated portion provides, but the manufacturer chooses that portion and competing brands may choose different ones.",
+  },
+  {
+    q: "Why does a label show salt when the ingredients only mention sodium?",
+    a: "EU labels calculate salt as sodium multiplied by 2.5. Sodium from raising agents, preservatives and other ingredients counts too, so the declared salt does not have to come only from table salt.",
+  },
+  {
+    q: "Why can the same product show different figures on two packs?",
+    a: "Recipes, suppliers and pack sizes change, and declared nutrition values are permitted averages rather than a test of every individual pack. Compare the barcode, ingredient list and date of the information before assuming the products are identical.",
+  },
+  {
+    q: "Why is a percentage shown beside some ingredients?",
+    a: "EU quantitative ingredient declaration rules usually require a percentage when an ingredient appears in the product name, is emphasised in words or pictures, or is essential to distinguish the food. That is why a hazelnut spread states its hazelnut percentage.",
+  },
+  {
+    q: "Does a front-of-pack claim mean the whole product is healthy?",
+    a: "No. Claims such as high protein, low fat and source of fibre each have a precise legal condition, but meeting one condition says nothing about every other nutrient or the full ingredient list.",
+  },
 ];
 
 export const Route = createFileRoute("/learn/food-labels")({
@@ -35,8 +59,9 @@ export const Route = createFileRoute("/learn/food-labels")({
       articleJsonLd({
         headline: "How to Read a Food Label: The Complete Irish and EU Guide",
         description,
-        reviewed: "2026-09-17",
+        reviewed: "2026-09-21",
       }),
+      faqJsonLd(faqs),
     ],
   }),
   component: FoodLabelGuidePage,
@@ -329,37 +354,19 @@ function FoodLabelGuidePage() {
         note="The label is one line long, so every number on it is attributable to a single whole grain. High fibre by the legal definition, low sugars, low salt, all three earned by the ingredient rather than by reformulation."
       />
 
-      <Prose title="How to read a label in about twenty seconds">
-        <p>
-          The order matters more than the effort. On a pack you have never bought before:
-        </p>
-        <ul>
-          <li>
-            <strong>Read the first three ingredients.</strong> That is most of the product by
-            weight. If a sugar or a fat is in there, the numbers will confirm it.
-          </li>
-          <li>
-            <strong>Ignore the per-portion column.</strong> Cover it with your thumb and work
-            from per 100 g so the comparison is fair.
-          </li>
-          <li>
-            <strong>Check sugars and saturates together.</strong> Products rarely score badly on
-            one alone; it is usually both, or one of them plus salt.
-          </li>
-          <li>
-            <strong>Look for fibre and protein.</strong> Fibre is voluntary, so its presence on
-            the label is meaningful.
-          </li>
-          <li>
-            <strong>Count how many times sugar appears under different names.</strong> Two or
-            three entries is common and each one is ranked separately.
-          </li>
-          <li>
-            <strong>Read the front of the pack last.</strong> By then you already know whether
-            the claim is doing any work.
-          </li>
-        </ul>
-      </Prose>
+      <QuickSteps
+        title="How to read a label in about twenty seconds"
+        items={[
+          { title: "Read the first three ingredients", body: "That is most of the product by weight. If a sugar or fat is prominent, the numbers will confirm it." },
+          { title: "Compare per 100 g", body: "Use the standardised column so two brands are judged on the same basis, not on serving sizes they chose themselves." },
+          { title: "Check sugars and saturates", body: "Read them together, then check salt. Products are usually pulled down by a combination rather than one figure alone." },
+          { title: "Look for fibre and protein", body: "Fibre is optional on the EU declaration, so a manufacturer that states it usually has a useful figure to show." },
+          { title: "Spot repeated sugars", body: "Sugar, glucose syrup, dextrose and molasses are ranked separately even when they all contribute sweetness." },
+          { title: "Read the front last", body: "Once you know the recipe and the figures, you can judge whether the headline claim adds meaningful information." },
+        ]}
+      />
+
+      <ArticleFaq items={faqs} />
 
       <Takeaways
         items={[

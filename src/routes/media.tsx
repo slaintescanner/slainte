@@ -13,7 +13,7 @@ import journalScanners from "@/assets/journal/food-scanner-apps-ireland.jpg";
 
 const title = "Media: the Sláinte Journal";
 const description =
-  "Latest posts on ingredients, decoding labels, Irish products, and what's coming next from Sláinte.";
+  "The latest Sláinte guides to food scanners, ingredients, labels, nutrition questions and transparent product scoring.";
 const crumbs = [
   { label: "Home", to: "/" },
   { label: "Media", to: "/media" },
@@ -45,9 +45,9 @@ const posts = [
     alt: "Illustration of flasks and droppers beside a food jar",
   },
   {
-    label: "Irish products",
-    title: "The Irish supermarket brands worth knowing",
-    body: "From own-brand staples to smaller Irish producers, the products that consistently score well on Sláinte, and a few that don't.",
+    label: "Nutrition",
+    title: "Nutrition Questions, Answered",
+    body: "Clear Irish answers on sugar, salt, protein claims, processing, vitamin D, folic acid and how to compare two packs fairly.",
     to: "/learn/faqs",
     image: journalIrish,
     alt: "Illustration of a supermarket shelf of grocery staples",

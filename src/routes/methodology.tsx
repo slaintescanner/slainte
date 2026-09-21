@@ -6,9 +6,14 @@ import {
   PageShell,
 } from "@/components/nura/page-shell";
 import { Scale } from "lucide-react";
+import { ArticleFaq, ArticleImage, ProductExample, Prose } from "@/components/nura/article";
 import { ScoreAnatomy } from "@/components/nura/score-anatomy";
-import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
+import { calculateFoodScore } from "@/services/score/foodScore";
+import type { Product } from "@/services/products/types";
+import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, pageHead } from "@/lib/seo";
 import journalMethod from "@/assets/journal-method.jpg";
+import methodologyFlow from "@/assets/journal/methodology-score-flow.jpg";
+import oatsImage from "@/assets/flahavans-oats.jpg.asset.json";
 import productInfoIcon from "@/assets/principles/product-info.png";
 import compareProductsIcon from "@/assets/principles/compare-products.png";
 import multipleFactorsIcon from "@/assets/principles/multiple-factors.png";
@@ -21,7 +26,54 @@ const description =
   "Learn how the Sláinte Score works, what information it uses, how category differences are handled and why the score includes an explanation.";
 const crumbs = [
   { label: "Home", to: "/" },
+  { label: "Journal", to: "/media" },
   { label: "Methodology", to: "/methodology" },
+];
+
+const exampleProduct: Product = {
+  id: "methodology-flahavans-oats",
+  barcode: "5099801003315",
+  name: "Organic Porridge Oats",
+  brand: "Flahavan's",
+  category: "breakfast_cereal",
+  ingredientsText: "100% Organic Wholegrain Rolled Oats",
+  additives: [],
+  novaGroup: 1,
+  nutriments: {
+    energyKcal100g: 370,
+    sugars100g: 1,
+    saturatedFat100g: 1,
+    fat100g: 5.75,
+    salt100g: 0.125,
+    fibre100g: 8.25,
+    protein100g: 11.25,
+  },
+  organic: true,
+  source: "brand_verified",
+};
+const exampleScore = calculateFoodScore(exampleProduct);
+
+const faqs = [
+  {
+    q: "What happens when product information is missing?",
+    a: "Sláinte does not treat missing information as a clean label. An unknown ingredient list receives a neutral value, confidence falls when core fields are absent, and a product with too little reliable information is left unscored rather than guessed.",
+  },
+  {
+    q: "Why can a product's score change?",
+    a: "A manufacturer may reformulate the product, a more complete label record may replace an older one, or the published method may be updated. Sláinte scores the information attached to the exact barcode and explains the factors used at that time.",
+  },
+  {
+    q: "Why does another scanner give the same product a different score?",
+    a: "There is no universal scanner score. Apps choose different nutrition models, ingredient classifications, processing rules, weights and category limits. The useful test is whether a method is public, consistent and explains its result.",
+  },
+  {
+    q: "Why are some categories capped?",
+    a: "Per 100 g figures and short ingredient lists can flatter products such as condiments, confectionery, alcohol or breaded foods. Published caps stop one favourable part of the label from overwhelming the product's overall purpose and profile.",
+  },
+  {
+    q: "What should I do if a score looks wrong?",
+    a: "Check that the barcode, product name, ingredients and nutrition match the pack in your hand. A different flavour or reformulated recipe can look almost identical. If the record is wrong, report the current label so it can be reviewed against the same published rules.",
+  },
 ];
 
 export const Route = createFileRoute("/methodology")({
@@ -29,7 +81,8 @@ export const Route = createFileRoute("/methodology")({
     ...pageHead({ title, description, path: "/methodology", type: "article" }),
     scripts: [
       breadcrumbJsonLd(crumbs),
-      articleJsonLd({ headline: "Sláinte Score Methodology", description, reviewed: "2026-08-14" }),
+      articleJsonLd({ headline: "Sláinte Score Methodology", description, reviewed: "2026-09-21" }),
+      faqJsonLd(faqs),
     ],
   }),
   component: MethodologyPage,
@@ -106,7 +159,7 @@ function MethodologyPage() {
                 label: "06",
                 icon: <img src={publishWeightingIcon} alt="" aria-hidden loading="lazy" width={1024} height={1024} className="h-20 w-20 object-contain sm:h-24 sm:w-24" />,
                 title: "Publish the weighting",
-                body: "The exact weighting is published on this page once the methodology is final.",
+                 body: "The live weighting is published here: 55% nutrition, 30% ingredients and 15% processing and quality.",
               },
             ]}
           />
@@ -131,6 +184,41 @@ function MethodologyPage() {
           <ScoreAnatomy />
         </div>
       </Block>
+
+      <ArticleImage
+        src={methodologyFlow}
+        alt="Illustration showing nutrition, ingredients and processing flowing into a four-colour score gauge"
+        caption="Three measured parts feed one score, then published category rules are applied."
+      />
+
+      <Prose title="A worked example: Flahavan's Organic Porridge Oats" tone="surface">
+        <p>
+          This example is calculated from the saved label record for barcode 5099801003315 using
+          the same scoring function as the product page. Nothing below is a hand-written estimate.
+        </p>
+        <ul>
+          <li><strong>Nutrition:</strong> {exampleScore.nutrition.normalizedScore}/100, weighted at 55%.</li>
+          <li><strong>Ingredients:</strong> {exampleScore.ingredientScore}/100, weighted at 30%. The list is 100% organic wholegrain rolled oats with no flagged additives.</li>
+          <li><strong>Processing and quality:</strong> {exampleScore.qualityScore}/100, weighted at 15%. The record identifies a NOVA 1 single-ingredient food.</li>
+          <li><strong>Final result:</strong> {exampleScore.score}/100, {exampleScore.band}. There is no sweetener penalty or category cap on this product.</li>
+        </ul>
+        <p>
+          The final number is not a judgement based on the front of the pack. It follows from the
+          declared nutrition, the ingredient list and the processing signals in the verified record.
+        </p>
+      </Prose>
+
+      <ProductExample
+        image={oatsImage}
+        alt="Flahavan's Organic Porridge Oats pack"
+        brand="Flahavan's"
+        name="Organic Porridge Oats"
+        score={exampleScore.score}
+        facts={exampleScore.reasons}
+        note="This worked example is generated from the live scoring engine, so its component values and final band change together if the method changes."
+      />
+
+      <ArticleFaq items={faqs} />
 
     </PageShell>
   );

@@ -1,6 +1,6 @@
 import shareCard from "@/assets/slainte-social-preview.png.asset.json";
 
-const SITE_ORIGIN = "https://slainte.lovable.app";
+const SITE_ORIGIN = "https://tryslainte.com";
 const SHARE_IMAGE = `${SITE_ORIGIN}${shareCard.url}`;
 
 export type MetaEntry = Record<string, string>;
@@ -45,7 +45,7 @@ export function breadcrumbJsonLd(crumbs: Crumb[]) {
         "@type": "ListItem",
         position: index + 1,
         name: crumb.label,
-        item: crumb.to,
+        item: new URL(crumb.to, SITE_ORIGIN).toString(),
       })),
     }),
   };
