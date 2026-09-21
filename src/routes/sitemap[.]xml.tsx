@@ -26,6 +26,7 @@ const paths = [
   "/learn/nutrition",
   "/learn/food-labels",
   "/learn/food-scanner-apps-ireland",
+  "/learn/irish-supermarkets",
   "/learn/supplements",
   "/learn/ingredients",
   "/learn/faqs",

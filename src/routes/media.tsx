@@ -45,6 +45,14 @@ const posts = [
     alt: "Illustration of flasks and droppers beside a food jar",
   },
   {
+    label: "Irish shopping",
+    title: "Irish Supermarkets Worth Knowing",
+    body: "Dunnes Stores, SuperValu, Tesco, Lidl, Aldi and Centra explained, including ownership, own labels, origin marks and fair price comparisons.",
+    to: "/learn/irish-supermarkets",
+    image: journalIrish,
+    alt: "Illustration of a supermarket shelf of grocery staples",
+  },
+  {
     label: "Nutrition",
     title: "Nutrition Questions, Answered",
     body: "Clear Irish answers on sugar, salt, protein claims, processing, vitamin D, folic acid and how to compare two packs fairly.",
