@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { ScanLine } from "lucide-react";
+import { ScanLine, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Header } from "@/components/nura/header";
 import { listScans } from "@/services/products/products.functions";
 import { ScanList } from "@/components/nura/scan-list";
+import { useMembership } from "@/hooks/use-membership";
 
 const scansQuery = queryOptions({
   queryKey: ["scans"],
