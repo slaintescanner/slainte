@@ -1,3 +1,5 @@
+import { initPostHog } from "./posthog";
+
 export type SláinteEvent =
   | "scanner_opened"
   | "camera_permission_requested"
@@ -9,8 +11,6 @@ export type SláinteEvent =
   | "product_not_found"
   | "product_lookup_failed"
   | "scanner_closed";
-
-import { initPostHog } from "./posthog";
 
 /**
  * Provider agnostic event sink. No camera frames, no images, no personal data.
