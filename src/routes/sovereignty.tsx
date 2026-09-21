@@ -86,6 +86,11 @@ function SovereigntyPage() {
             ]}
           />
         </div>
+        <div className="mt-10 text-center">
+          <Button asChild className="h-12 rounded-full px-8 text-base font-bold">
+            <Link to="/premium">See membership and open pricing</Link>
+          </Button>
+        </div>
       </Section>
 
 

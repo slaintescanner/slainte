@@ -21,6 +21,7 @@ import { Route as HowSlainteWorksRouteImport } from './routes/how-slainte-works'
 import { Route as HowToUseRouteImport } from './routes/how-to-use'
 import { Route as MediaRouteImport } from './routes/media'
 import { Route as MethodologyRouteImport } from './routes/methodology'
+import { Route as PremiumRouteImport } from './routes/premium'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RecommendationsRouteImport } from './routes/recommendations'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
@@ -48,6 +49,7 @@ import { Route as LearnFoodLabelsRouteImport } from './routes/learn.food-labels'
 import { Route as LearnIngredientsRouteImport } from './routes/learn.ingredients'
 import { Route as LearnNutritionRouteImport } from './routes/learn.nutrition'
 import { Route as LearnSupplementsRouteImport } from './routes/learn.supplements'
+import { Route as PremiumThanksRouteImport } from './routes/premium.thanks'
 import { Route as ProductBarcodeRouteImport } from './routes/product.$barcode'
 import { Route as SlainteScoreIndexRouteImport } from './routes/slainte-score.index'
 import { Route as SlainteScoreExplainedRouteImport } from './routes/slainte-score.explained'
@@ -56,6 +58,7 @@ import { Route as SupplementsCreatineRouteImport } from './routes/supplements.cr
 import { Route as SupplementsMineralsRouteImport } from './routes/supplements.minerals'
 import { Route as SupplementsProteinPowderRouteImport } from './routes/supplements.protein-powder'
 import { Route as SupplementsVitaminsRouteImport } from './routes/supplements.vitamins'
+import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -114,6 +117,11 @@ const MediaRoute = MediaRouteImport.update({
 const MethodologyRoute = MethodologyRouteImport.update({
   id: '/methodology',
   path: '/methodology',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PremiumRoute = PremiumRouteImport.update({
+  id: '/premium',
+  path: '/premium',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -251,6 +259,11 @@ const LearnSupplementsRoute = LearnSupplementsRouteImport.update({
   path: '/learn/supplements',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PremiumThanksRoute = PremiumThanksRouteImport.update({
+  id: '/thanks',
+  path: '/thanks',
+  getParentRoute: () => PremiumRoute,
+} as any)
 const ProductBarcodeRoute = ProductBarcodeRouteImport.update({
   id: '/product/$barcode',
   path: '/product/$barcode',
@@ -292,6 +305,12 @@ const SupplementsVitaminsRoute = SupplementsVitaminsRouteImport.update({
   path: '/supplements/vitamins',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPaymentsWebhookRoute =
+  ApiPublicPaymentsWebhookRouteImport.update({
+    id: '/api/public/payments/webhook',
+    path: '/api/public/payments/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -305,6 +324,7 @@ export interface FileRoutesByFullPath {
   '/how-to-use': typeof HowToUseRoute
   '/media': typeof MediaRoute
   '/methodology': typeof MethodologyRoute
+  '/premium': typeof PremiumRouteWithChildren
   '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -330,6 +350,7 @@ export interface FileRoutesByFullPath {
   '/learn/ingredients': typeof LearnIngredientsRoute
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/supplements': typeof LearnSupplementsRoute
+  '/premium/thanks': typeof PremiumThanksRoute
   '/product/$barcode': typeof ProductBarcodeRoute
   '/slainte-score/explained': typeof SlainteScoreExplainedRoute
   '/supplements/creatine': typeof SupplementsCreatineRoute
@@ -340,6 +361,7 @@ export interface FileRoutesByFullPath {
   '/food/': typeof FoodIndexRoute
   '/slainte-score/': typeof SlainteScoreIndexRoute
   '/supplements/': typeof SupplementsIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -353,6 +375,7 @@ export interface FileRoutesByTo {
   '/how-to-use': typeof HowToUseRoute
   '/media': typeof MediaRoute
   '/methodology': typeof MethodologyRoute
+  '/premium': typeof PremiumRouteWithChildren
   '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -378,6 +401,7 @@ export interface FileRoutesByTo {
   '/learn/ingredients': typeof LearnIngredientsRoute
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/supplements': typeof LearnSupplementsRoute
+  '/premium/thanks': typeof PremiumThanksRoute
   '/product/$barcode': typeof ProductBarcodeRoute
   '/slainte-score/explained': typeof SlainteScoreExplainedRoute
   '/supplements/creatine': typeof SupplementsCreatineRoute
@@ -388,6 +412,7 @@ export interface FileRoutesByTo {
   '/food': typeof FoodIndexRoute
   '/slainte-score': typeof SlainteScoreIndexRoute
   '/supplements': typeof SupplementsIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -403,6 +428,7 @@ export interface FileRoutesById {
   '/how-to-use': typeof HowToUseRoute
   '/media': typeof MediaRoute
   '/methodology': typeof MethodologyRoute
+  '/premium': typeof PremiumRouteWithChildren
   '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -428,6 +454,7 @@ export interface FileRoutesById {
   '/learn/ingredients': typeof LearnIngredientsRoute
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/supplements': typeof LearnSupplementsRoute
+  '/premium/thanks': typeof PremiumThanksRoute
   '/product/$barcode': typeof ProductBarcodeRoute
   '/slainte-score/explained': typeof SlainteScoreExplainedRoute
   '/supplements/creatine': typeof SupplementsCreatineRoute
@@ -438,6 +465,7 @@ export interface FileRoutesById {
   '/food/': typeof FoodIndexRoute
   '/slainte-score/': typeof SlainteScoreIndexRoute
   '/supplements/': typeof SupplementsIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -453,6 +481,7 @@ export interface FileRouteTypes {
     | '/how-to-use'
     | '/media'
     | '/methodology'
+    | '/premium'
     | '/privacy'
     | '/recommendations'
     | '/reset-password'
@@ -478,6 +507,7 @@ export interface FileRouteTypes {
     | '/learn/ingredients'
     | '/learn/nutrition'
     | '/learn/supplements'
+    | '/premium/thanks'
     | '/product/$barcode'
     | '/slainte-score/explained'
     | '/supplements/creatine'
@@ -488,6 +518,7 @@ export interface FileRouteTypes {
     | '/food/'
     | '/slainte-score/'
     | '/supplements/'
+    | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -501,6 +532,7 @@ export interface FileRouteTypes {
     | '/how-to-use'
     | '/media'
     | '/methodology'
+    | '/premium'
     | '/privacy'
     | '/recommendations'
     | '/reset-password'
@@ -526,6 +558,7 @@ export interface FileRouteTypes {
     | '/learn/ingredients'
     | '/learn/nutrition'
     | '/learn/supplements'
+    | '/premium/thanks'
     | '/product/$barcode'
     | '/slainte-score/explained'
     | '/supplements/creatine'
@@ -536,6 +569,7 @@ export interface FileRouteTypes {
     | '/food'
     | '/slainte-score'
     | '/supplements'
+    | '/api/public/payments/webhook'
   id:
     | '__root__'
     | '/'
@@ -550,6 +584,7 @@ export interface FileRouteTypes {
     | '/how-to-use'
     | '/media'
     | '/methodology'
+    | '/premium'
     | '/privacy'
     | '/recommendations'
     | '/reset-password'
@@ -575,6 +610,7 @@ export interface FileRouteTypes {
     | '/learn/ingredients'
     | '/learn/nutrition'
     | '/learn/supplements'
+    | '/premium/thanks'
     | '/product/$barcode'
     | '/slainte-score/explained'
     | '/supplements/creatine'
@@ -585,6 +621,7 @@ export interface FileRouteTypes {
     | '/food/'
     | '/slainte-score/'
     | '/supplements/'
+    | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -600,6 +637,7 @@ export interface RootRouteChildren {
   HowToUseRoute: typeof HowToUseRoute
   MediaRoute: typeof MediaRoute
   MethodologyRoute: typeof MethodologyRoute
+  PremiumRoute: typeof PremiumRouteWithChildren
   PrivacyRoute: typeof PrivacyRoute
   RecommendationsRoute: typeof RecommendationsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
@@ -632,6 +670,7 @@ export interface RootRouteChildren {
   FoodIndexRoute: typeof FoodIndexRoute
   SlainteScoreIndexRoute: typeof SlainteScoreIndexRoute
   SupplementsIndexRoute: typeof SupplementsIndexRoute
+  ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -718,6 +757,13 @@ declare module '@tanstack/react-router' {
       path: '/methodology'
       fullPath: '/methodology'
       preLoaderRoute: typeof MethodologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/premium': {
+      id: '/premium'
+      path: '/premium'
+      fullPath: '/premium'
+      preLoaderRoute: typeof PremiumRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -909,6 +955,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnSupplementsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/premium/thanks': {
+      id: '/premium/thanks'
+      path: '/thanks'
+      fullPath: '/premium/thanks'
+      preLoaderRoute: typeof PremiumThanksRouteImport
+      parentRoute: typeof PremiumRoute
+    }
     '/product/$barcode': {
       id: '/product/$barcode'
       path: '/product/$barcode'
@@ -965,6 +1018,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SupplementsVitaminsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/payments/webhook': {
+      id: '/api/public/payments/webhook'
+      path: '/api/public/payments/webhook'
+      fullPath: '/api/public/payments/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -991,6 +1051,17 @@ const AuthRouteChildren: AuthRouteChildren = {
 
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
+interface PremiumRouteChildren {
+  PremiumThanksRoute: typeof PremiumThanksRoute
+}
+
+const PremiumRouteChildren: PremiumRouteChildren = {
+  PremiumThanksRoute: PremiumThanksRoute,
+}
+
+const PremiumRouteWithChildren =
+  PremiumRoute._addFileChildren(PremiumRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -1004,6 +1075,7 @@ const rootRouteChildren: RootRouteChildren = {
   HowToUseRoute: HowToUseRoute,
   MediaRoute: MediaRoute,
   MethodologyRoute: MethodologyRoute,
+  PremiumRoute: PremiumRouteWithChildren,
   PrivacyRoute: PrivacyRoute,
   RecommendationsRoute: RecommendationsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
@@ -1036,6 +1108,7 @@ const rootRouteChildren: RootRouteChildren = {
   FoodIndexRoute: FoodIndexRoute,
   SlainteScoreIndexRoute: SlainteScoreIndexRoute,
   SupplementsIndexRoute: SupplementsIndexRoute,
+  ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

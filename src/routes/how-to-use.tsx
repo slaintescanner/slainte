@@ -14,34 +14,8 @@ import {
   CarouselPrevious,
   type CarouselApi,
 } from "@/components/ui/carousel";
-import offlineApple from "@/assets/premium/offline-apple.png";
-import aiBroccoli from "@/assets/premium/ai-broccoli.png";
-import insightsCarrot from "@/assets/premium/insights-carrot.png";
-import lifetimeJar from "@/assets/premium/lifetime-jar.png";
 import plusApple from "@/assets/steps/plus-apple-green.png";
-
-const PREMIUM_FEATURES = [
-  {
-    image: offlineApple,
-    title: "Offline Scanning",
-    body: "Scan when you are not connected to the internet.",
-  },
-  {
-    image: aiBroccoli,
-    title: "AI Shopping Assistance",
-    body: "Set up meal plans, workout plans and become your personal assitant.",
-  },
-  {
-    image: insightsCarrot,
-    title: "Deeper Insights",
-    body: "Be productive with the data from the food or products you consume.",
-  },
-  {
-    image: lifetimeJar,
-    title: "Lifetime Launch Membership",
-    body: "Once off, for life. Early supporters get extra goodies.",
-  },
-];
+import { PREMIUM_FEATURES } from "@/lib/premium";
 
 const title = "How to use Sláinte: scan any barcode in seconds";
 const description =
@@ -135,10 +109,10 @@ function HowToUsePage() {
           <PremiumCarousel />
           <div className="mt-12 flex flex-col items-center gap-4">
             <Button asChild className="h-14 rounded-full px-9 text-base font-bold">
-              <Link to="/auth">Create your free account</Link>
+              <Link to="/premium">Become a member</Link>
             </Button>
-            <Link to="/" className="text-sm font-bold text-muted-foreground underline transition-colors hover:text-primary">
-              Back to home
+            <Link to="/auth" className="text-sm font-bold text-muted-foreground underline transition-colors hover:text-primary">
+              Create your free account
             </Link>
           </div>
         </div>
