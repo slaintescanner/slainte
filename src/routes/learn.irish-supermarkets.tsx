@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageHero, PageShell } from "@/components/nura/page-shell";
+import { BackLink, PageHero, PageShell } from "@/components/nura/page-shell";
 import {
   ArticleFaq,
   ArticleImage,
@@ -63,6 +63,7 @@ export const Route = createFileRoute("/learn/irish-supermarkets")({
 function IrishSupermarketsPage() {
   return (
     <PageShell>
+      <BackLink />
       <PageHero
         h1="Irish Supermarkets Worth Knowing"
         lead="Who owns them, how their ranges differ, and what is actually useful when you compare a weekly shop."

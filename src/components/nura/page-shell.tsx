@@ -1,10 +1,32 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
+import { ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Header } from "./header";
 import { Footer } from "./footer";
 import { Reveal, Section } from "./section";
 import { Button } from "@/components/ui/button";
+
+/** Simple back button shown at the top of Journal articles. */
+export function BackLink({
+  to = "/media",
+  label = "Back to Journal",
+}: {
+  to?: string;
+  label?: string;
+}) {
+  return (
+    <div className="mx-auto max-w-5xl px-4 pt-6 sm:px-6">
+      <Link
+        to={to}
+        className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-bold text-primary transition-colors hover:border-accent-foreground hover:text-accent-foreground"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden />
+        {label}
+      </Link>
+    </div>
+  );
+}
 
 
 export function PageShell({ children }: { children: ReactNode }) {

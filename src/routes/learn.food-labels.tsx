@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageHero, PageShell } from "@/components/nura/page-shell";
+import { BackLink, PageHero, PageShell } from "@/components/nura/page-shell";
 import {
   ArticleFaq,
   ArticleImage,
@@ -70,6 +70,7 @@ export const Route = createFileRoute("/learn/food-labels")({
 function FoodLabelGuidePage() {
   return (
     <PageShell>
+      <BackLink />
       <PageHero
         h1="How to Read a Food Label"
         lead="Everything on the back of the pack, in the order you should read it."

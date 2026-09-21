@@ -8,7 +8,7 @@ import {
   Search,
 } from "lucide-react";
 import { ArticleImage, DataTable, Prose, Takeaways } from "@/components/nura/article";
-import { PageHero, PageShell } from "@/components/nura/page-shell";
+import { BackLink, PageHero, PageShell } from "@/components/nura/page-shell";
 import { Reveal, Section } from "@/components/nura/section";
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, pageHead } from "@/lib/seo";
 import { SCORE_BANDS, SCORE_WEIGHTS } from "@/services/score/thresholds";
@@ -119,6 +119,7 @@ export const Route = createFileRoute("/learn/food-scanner-apps-ireland")({
 function FoodScannerAppsIrelandPage() {
   return (
     <PageShell>
+      <BackLink />
       <PageHero
         h1="Best Food Scanner Apps in Ireland: A 2026 Guide"
         lead="Four popular tools, four different ways of turning a label into an answer."

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
+  BackLink,
   Block,
   CardGrid,
   PageHero,
@@ -91,6 +92,7 @@ export const Route = createFileRoute("/methodology")({
 function MethodologyPage() {
   return (
     <PageShell>
+      <BackLink />
       <PageHero
         h1="Sláinte Score Methodology"
         lead="How Sláinte turns product information into a score."
