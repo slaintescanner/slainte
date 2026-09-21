@@ -30,6 +30,7 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 function Dashboard() {
   const { data: scans } = useSuspenseQuery(scansQuery);
   const recent = scans.slice(0, 6);
+  const { isMember, loading: membershipLoading } = useMembership();
 
   return (
     <>
@@ -42,13 +43,26 @@ function Dashboard() {
           Point your phone at a barcode and Sláinte does the rest.
         </p>
 
-        <div className="flex justify-center pt-8">
+        <div className="flex flex-col items-center gap-4 pt-8">
           <Button asChild className="h-12 rounded-full px-8 text-base font-bold">
             <Link to="/scan">
               <ScanLine className="mr-2 h-5 w-5" aria-hidden />
               Scan a product
             </Link>
           </Button>
+          {membershipLoading ? null : isMember ? (
+            <p className="inline-flex items-center gap-2 rounded-full bg-accent/15 px-4 py-1.5 text-sm font-bold text-accent-foreground">
+              <Sparkles className="h-4 w-4" aria-hidden />
+              Sláinte+ member
+            </p>
+          ) : (
+            <Link
+              to="/premium"
+              className="text-sm font-bold text-muted-foreground underline underline-offset-4 transition-colors hover:text-primary"
+            >
+              Become a Sláinte+ member
+            </Link>
+          )}
         </div>
 
         <section className="pt-16">
