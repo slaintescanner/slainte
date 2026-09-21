@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { useWelcomeEmail } from "@/hooks/use-welcome-email";
 
 function NotFoundComponent() {
   return (
@@ -133,9 +134,16 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <WelcomeEmailTrigger />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <Toaster />
     </QueryClientProvider>
   );
+}
+
+/** Sends the one off welcome email the first time an account has a session. */
+function WelcomeEmailTrigger() {
+  useWelcomeEmail();
+  return null;
 }

@@ -844,6 +844,7 @@ export type Database = {
           display_name: string | null
           id: string
           updated_at: string
+          welcome_email_sent_at: string | null
         }
         Insert: {
           avatar_url?: string | null
@@ -851,6 +852,7 @@ export type Database = {
           display_name?: string | null
           id: string
           updated_at?: string
+          welcome_email_sent_at?: string | null
         }
         Update: {
           avatar_url?: string | null
@@ -858,6 +860,7 @@ export type Database = {
           display_name?: string | null
           id?: string
           updated_at?: string
+          welcome_email_sent_at?: string | null
         }
         Relationships: []
       }
