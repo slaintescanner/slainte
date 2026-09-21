@@ -1,13 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, PageShell } from "@/components/nura/page-shell";
 import {
+  ArticleFaq,
   ArticleImage,
   DataTable,
   ProductExample,
   Prose,
   Takeaways,
 } from "@/components/nura/article";
-import { articleJsonLd, breadcrumbJsonLd, pageHead } from "@/lib/seo";
+import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, pageHead } from "@/lib/seo";
 import journalIngredients from "@/assets/journal-ingredients.jpg";
 import additiveClasses from "@/assets/journal/additive-classes.jpg";
 import inciList from "@/assets/journal/inci-list.jpg";
@@ -22,8 +23,30 @@ const description =
   "A long-form guide to food and cosmetic ingredients: how E numbers are grouped, what emulsifiers, preservatives, sweeteners and antioxidants actually do, how INCI lists work on cosmetics, and how Sláinte assesses each one without fear-based scoring.";
 const crumbs = [
   { label: "Home", to: "/" },
-  { label: "Learn", to: "/learn/ingredients" },
+  { label: "Journal", to: "/media" },
   { label: "Ingredient Guide", to: "/learn/ingredients" },
+];
+const faqs = [
+  {
+    q: "Does an E number mean an ingredient is dangerous?",
+    a: "No. The E number means the additive has been assessed and approved for specified uses in the EU. Some additives have tighter restrictions than others, so the useful questions are what it does, how it is regulated and how much the product may contain.",
+  },
+  {
+    q: "Are natural ingredients always safer than synthetic ones?",
+    a: "No. Origin does not establish safety. Plant extracts can irritate or sensitise, while many synthetic ingredients are stable and well studied. The evidence, permitted concentration and way the product is used matter more than whether a label says natural.",
+  },
+  {
+    q: "Why can cosmetics list parfum without revealing the full recipe?",
+    a: "EU cosmetic rules allow a fragrance composition to appear as parfum or aroma. An expanded list of 81 fragrance allergens must be named individually above the relevant threshold, but the full fragrance formula is still not disclosed.",
+  },
+  {
+    q: "What does may contain traces mean on food?",
+    a: "It is precautionary allergen information about possible unintended cross-contact during production. It is different from an allergen deliberately used as an ingredient, which must be emphasised in the ingredient list.",
+  },
+  {
+    q: "Are cosmetic ingredients always listed from largest to smallest?",
+    a: "Only ingredients above 1% must follow descending weight order. Ingredients at 1% or below may appear in any order after those, and colourants may be listed separately at the end.",
+  },
 ];
 
 export const Route = createFileRoute("/learn/ingredients")({
@@ -34,8 +57,9 @@ export const Route = createFileRoute("/learn/ingredients")({
       articleJsonLd({
         headline: "Ingredients Explained: Additives, E Numbers and INCI Names",
         description,
-        reviewed: "2026-09-17",
+        reviewed: "2026-09-21",
       }),
+      faqJsonLd(faqs),
     ],
   }),
   component: IngredientGuidePage,
@@ -217,9 +241,10 @@ function IngredientGuidePage() {
           </li>
           <li>
             <strong>Parfum</strong> is a single word covering a mixture that is not disclosed.
-            The twenty-six fragrance allergens that must be named individually: limonene,
-            linalool, citronellol, geraniol, coumarin, hexyl cinnamal and the rest are the only
-            part of a fragrance you get to see.
+            An expanded list of 81 fragrance allergens must be named individually above the
+            relevant concentration threshold. Limonene, linalool, citronellol, geraniol,
+            coumarin and hexyl cinnamal are familiar examples. The complete fragrance formula
+            still does not have to be disclosed.
           </li>
         </ul>
       </Prose>
@@ -242,7 +267,7 @@ function IngredientGuidePage() {
           ["Methylisothiazolinone", "Preservative", "Restricted and banned in leave-on cosmetics in the EU"],
           ["DMDM hydantoin", "Preservative", "Releases formaldehyde in use; restricted and must be labelled"],
           ["Parfum", "Fragrance", "Undisclosed mixture; only named allergens are visible"],
-          ["Limonene / Linalool", "Fragrance components", "Declared because they are recognised contact allergens"],
+          ["Limonene / Linalool", "Fragrance components", "Among 81 fragrance allergens individually declarable above EU thresholds"],
           ["BHT", "Antioxidant", "Stabilises fats and fragrance; restricted by concentration"],
           ["Salicylic acid", "Exfoliant / preservative", "Active at low percentages; restricted in the EU"],
           ["CI 77891", "Colourant (titanium dioxide)", "Pigment or opacifier, listed outside the weight order"],
@@ -273,6 +298,19 @@ function IngredientGuidePage() {
           "One declared active, salicylic acid, plus a mild abrasive (cellulose) and an antioxidant (BHT)",
         ]}
         note="A middling score for an understandable reason: nothing here is severe, but undisclosed parfum and a restricted antioxidant sit alongside an active that some skin tolerates poorly. The list is short enough to assess almost completely, which is more than most cosmetics allow."
+      />
+
+      <DataTable
+        caption="Food names and cosmetic names are different systems"
+        headers={["On the pack", "Food", "Cosmetics"]}
+        rows={[
+          ["Naming system", "Common name or regulated additive name and E number", "International Nomenclature of Cosmetic Ingredients (INCI)"],
+          ["Order", "Descending weight when the food is made", "Descending weight until 1%; lower levels can follow in any order"],
+          ["Allergen detail", "Fourteen regulated allergens are emphasised", "Listed fragrance allergens appear above concentration thresholds"],
+          ["Mixtures", "Compound ingredients are normally opened in brackets", "Fragrance may remain grouped as parfum or aroma"],
+          ["Colours", "Named as a colour or E number", "Often shown as CI numbers at the end"],
+        ]}
+        note="A technical name is a naming convention, not a risk rating. Sláinte assesses the evidence attached to the ingredient, not how familiar its name looks."
       />
 
       <Prose title="How Sláinte assesses an ingredient" tone="surface">
@@ -307,6 +345,8 @@ function IngredientGuidePage() {
           intended behaviour.
         </p>
       </Prose>
+
+      <ArticleFaq items={faqs} />
 
       <Takeaways
         items={[
