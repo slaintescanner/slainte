@@ -109,10 +109,10 @@ function HowToUsePage() {
           <PremiumCarousel />
           <div className="mt-12 flex flex-col items-center gap-4">
             <Button asChild className="h-14 rounded-full px-9 text-base font-bold">
-              <Link to="/auth">Create your free account</Link>
+              <Link to="/premium">Become a member</Link>
             </Button>
-            <Link to="/" className="text-sm font-bold text-muted-foreground underline transition-colors hover:text-primary">
-              Back to home
+            <Link to="/auth" className="text-sm font-bold text-muted-foreground underline transition-colors hover:text-primary">
+              Create your free account
             </Link>
           </div>
         </div>
