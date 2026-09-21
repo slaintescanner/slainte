@@ -14,34 +14,8 @@ import {
   CarouselPrevious,
   type CarouselApi,
 } from "@/components/ui/carousel";
-import offlineApple from "@/assets/premium/offline-apple.png";
-import aiBroccoli from "@/assets/premium/ai-broccoli.png";
-import insightsCarrot from "@/assets/premium/insights-carrot.png";
-import lifetimeJar from "@/assets/premium/lifetime-jar.png";
 import plusApple from "@/assets/steps/plus-apple-green.png";
-
-const PREMIUM_FEATURES = [
-  {
-    image: offlineApple,
-    title: "Offline Scanning",
-    body: "Scan when you are not connected to the internet.",
-  },
-  {
-    image: aiBroccoli,
-    title: "AI Shopping Assistance",
-    body: "Set up meal plans, workout plans and become your personal assitant.",
-  },
-  {
-    image: insightsCarrot,
-    title: "Deeper Insights",
-    body: "Be productive with the data from the food or products you consume.",
-  },
-  {
-    image: lifetimeJar,
-    title: "Lifetime Launch Membership",
-    body: "Once off, for life. Early supporters get extra goodies.",
-  },
-];
+import { PREMIUM_FEATURES } from "@/lib/premium";
 
 const title = "How to use Sláinte: scan any barcode in seconds";
 const description =

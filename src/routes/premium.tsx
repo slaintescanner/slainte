@@ -44,7 +44,7 @@ function PremiumPage() {
 
   const start = (next: Choice) => {
     if (!user) {
-      void navigate({ to: "/auth", search: { next: "/premium" } as never });
+      void navigate({ to: "/auth", search: { redirect: "/premium" } });
       return;
     }
     setChoice(next);
