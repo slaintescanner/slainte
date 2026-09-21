@@ -179,7 +179,7 @@ export function classifyCategory(input: {
 
   // The general product catalogue mixes shelves, so an unmatched pack from it is
   // recorded as non-food without claiming which shelf it belongs to.
-  if (input.source && HOUSEHOLD_SOURCES.includes(input.source)) {
+  if (input.source && HOUSEHOLD_SOURCES.includes(input.source) && !input.hasNutrition) {
     return { category: "non_food_other", confidence: "low", matchedSource: input.source };
   }
 
