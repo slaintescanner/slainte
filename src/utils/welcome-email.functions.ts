@@ -45,7 +45,14 @@ export const sendWelcomeEmail = createServerFn({ method: 'POST' })
       })
       return { status: result.sent ? 'sent' : 'suppressed' }
     } catch (sendError) {
+      // Sending can fail while the sender domain is still verifying. Clear the
+      // stamp so the welcome email goes out on a later sign in instead of
+      // being lost for this account.
       console.error('welcome email failed', sendError)
+      await supabase
+        .from('profiles')
+        .update({ welcome_email_sent_at: null })
+        .eq('id', userId)
       return { status: 'failed' }
     }
   })
