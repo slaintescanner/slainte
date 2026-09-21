@@ -145,6 +145,7 @@ export function isCosmeticProduct(product: Product): boolean {
   // An INCI list with no nutrition panel settles it before a food word in the
   // name ("Shower Milk", "Body Cream") can drag the pack onto the food path.
   if (looksLikeCosmeticLabel(product)) return true;
+  if (FOOD_PATTERN.test(haystack)) return false;
   return false;
 }
 
