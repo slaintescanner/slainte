@@ -14,6 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useWelcomeEmail } from "@/hooks/use-welcome-email";
+import { identifyPostHog, initPostHog, resetPostHog } from "@/lib/posthog";
 
 function NotFoundComponent() {
   return (
