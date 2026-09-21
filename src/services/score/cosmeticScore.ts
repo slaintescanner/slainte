@@ -52,7 +52,7 @@ const HOUSEHOLD_PATTERN =
  * "Sour Cream & Chive" is not a body wash.
  */
 const COSMETIC_PATTERN =
-  /hand ?(?:wash|soap)|body ?wash|bath ?soak|shower gel|shampoo|conditioner|bar of soap|hand sanitiser|deodorant|antiperspirant|toothpaste|mouthwash|moisturis|moisturiz|body ?lotion|face ?(?:wash|cream|serum)|cleanser|micellar|sunscreen|sun cream|after ?sun|\bspf\b|makeup|make-up|lipstick|mascara|cosmetic|shaving|razor|hair ?(?:gel|spray|dye|oil|mask)|\bperfume\b|eau de/i;
+  /hand ?(?:wash|soap)|body ?wash|bath ?soak|shower ?(?:gel|milk|cream|foam|oil|scrub)|body ?milk|cleansing milk|shampoo|conditioner|bar of soap|hand sanitiser|deodorant|antiperspirant|toothpaste|mouthwash|moisturis|moisturiz|body ?lotion|face ?(?:wash|cream|serum)|cleanser|micellar|sunscreen|sun cream|after ?sun|\bspf\b|makeup|make-up|lipstick|mascara|cosmetic|shaving|razor|hair ?(?:gel|spray|dye|oil|mask)|\bperfume\b|eau de/i;
 
 /** Clear food or drink wording keeps a product on the food path no matter what. */
 const FOOD_PATTERN =
@@ -142,8 +142,10 @@ export function isCosmeticProduct(product: Product): boolean {
     .toLowerCase();
   if (COSMETIC_PATTERN.test(haystack)) return true;
   if (HOUSEHOLD_PATTERN.test(haystack)) return true;
-  if (FOOD_PATTERN.test(haystack)) return false;
-  return looksLikeCosmeticLabel(product);
+  // An INCI list with no nutrition panel settles it before a food word in the
+  // name ("Shower Milk", "Body Cream") can drag the pack onto the food path.
+  if (looksLikeCosmeticLabel(product)) return true;
+  return false;
 }
 
 
