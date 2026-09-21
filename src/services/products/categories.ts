@@ -94,7 +94,7 @@ const RULES: Array<{ category: SláinteCategory; keywords: string[]; confidence:
   { category: "ice_cream", keywords: ["ice cream", "gelato", "frozen dessert"], confidence: "high" },
   { category: "cream", keywords: ["double cream", "single cream", "whipping cream", "fresh cream", "sour cream", "creme fraiche"], confidence: "high" },
 
-  { category: "bread", keywords: ["bread", "loaf", "baguette", "roll"], confidence: "high" },
+  { category: "bread", keywords: ["bread", "loaf", "baguette", "bread roll", "bap"], confidence: "high" },
   { category: "wraps", keywords: ["wrap", "tortilla wrap", "pita"], confidence: "high" },
   { category: "ready_meals", keywords: ["ready meal", "prepared dish", "microwave meal", "pizza"], confidence: "medium" },
   { category: "sauces", keywords: ["sauce", "ketchup", "mayonnaise", "dressing"], confidence: "high" },

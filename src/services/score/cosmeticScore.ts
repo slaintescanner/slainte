@@ -51,7 +51,7 @@ export const HOUSEHOLD_PATTERN =
  * personal-care wording is present so "Dettol Hand Wash" stays personal care.
  */
 export const HOUSEHOLD_BRAND_PATTERN =
-  /\b(?:persil|ariel|domestos|cif|finish|vanish|lenor|comfort|cajoline|skip|astonish|the pink stuff|flash|viakal|harpic|mr ?muscle|bold|surf|daz|fairy non ?bio)\b/i;
+  /\b(?:persil|ariel|domestos|cif|finish powerball|vanish|lenor|comfort|cajoline|skip|astonish|the pink stuff|flash|viakal|harpic|mr ?muscle|bold|surf|daz|fairy non ?bio)\b/i;
 
 
 /**
