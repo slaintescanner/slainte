@@ -12,6 +12,8 @@ import oatsImage from "@/assets/flahavans-multiseed.jpg.asset.json";
 import cleanclearImage from "@/assets/clean-clear-scrub.jpg.asset.json";
 import lorealImage from "@/assets/loreal-elvive-oil.jpg.asset.json";
 import dylanGrandadImage from "@/assets/dylan-grandad.jpg.asset.json";
+import grandadBirthdayImage from "@/assets/grandad-birthday.jpeg.asset.json";
+import dylanGrandadLaughingImage from "@/assets/dylan-grandad-laughing.jpeg.asset.json";
 
 const title = "Our Story: why Sláinte exists";
 const description =
@@ -41,22 +43,41 @@ function StoryHero() {
   return (
     <Section className="pt-14 sm:pt-20">
       <Reveal className="mx-auto max-w-4xl">
-        <div className="grid items-center gap-10 sm:grid-cols-[260px_1fr]">
-          <div className="relative mx-auto w-full max-w-[240px]">
+        <div className="grid items-center gap-10 sm:grid-cols-[320px_1fr] lg:gap-14">
+          <div className="relative mx-auto h-[294px] w-full max-w-[300px] sm:h-[326px] sm:max-w-[320px]">
             <div
               aria-hidden
-              className="absolute -inset-8 -z-10 rounded-full bg-accent/25 blur-3xl"
+              className="absolute inset-8 -z-10 rounded-full bg-accent/25 blur-3xl"
             />
-            <div
-              aria-hidden
-              className="absolute inset-0 -z-[5] translate-x-3 translate-y-3 rotate-3 rounded-2xl border border-border bg-card shadow"
-            />
-            <div className="-rotate-2 rounded-2xl bg-card p-2 shadow-lg">
-              <img
-                src={dylanGrandadImage.url}
-                alt="A young Dylan with his grandad"
-                className="w-full rounded-xl"
-              />
+
+            <div className="absolute left-[50px] top-[52px] z-10 w-[158px] -rotate-3 sm:left-[60px] sm:top-[62px] sm:w-[174px]">
+              <div className="animate-scale-in rounded-2xl bg-card p-2 shadow-lg motion-reduce:animate-none">
+                <img
+                  src={dylanGrandadImage.url}
+                  alt="A young Dylan with his grandad"
+                  className="aspect-[4/5] w-full rounded-xl object-cover"
+                />
+              </div>
+            </div>
+
+            <div className="absolute right-0 top-0 z-20 w-[138px] rotate-[5deg] sm:w-[152px]">
+              <div className="animate-scale-in rounded-2xl bg-card p-2 shadow-lg [animation-delay:140ms] [animation-fill-mode:backwards] motion-reduce:animate-none">
+                <img
+                  src={grandadBirthdayImage.url}
+                  alt="Dylan's grandad blowing out birthday candles"
+                  className="aspect-[4/5] w-full rounded-xl object-cover object-top"
+                />
+              </div>
+            </div>
+
+            <div className="absolute bottom-0 left-0 z-30 w-[146px] rotate-[-5deg] sm:w-[160px]">
+              <div className="animate-scale-in rounded-2xl bg-card p-2 shadow-lg [animation-delay:280ms] [animation-fill-mode:backwards] motion-reduce:animate-none">
+                <img
+                  src={dylanGrandadLaughingImage.url}
+                  alt="Dylan laughing with his grandad"
+                  className="aspect-square w-full rounded-xl object-cover"
+                />
+              </div>
             </div>
           </div>
           <div className="text-center sm:text-left">
