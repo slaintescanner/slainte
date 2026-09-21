@@ -2,12 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import {
   AlertTriangle,
   ArrowLeftRight,
-  Barcode,
   BookOpenText,
   CircleHelp,
   ListChecks,
   Search,
-  Sparkles,
 } from "lucide-react";
 import { ArticleImage, DataTable, Prose, Takeaways } from "@/components/nura/article";
 import { PageHero, PageShell } from "@/components/nura/page-shell";
