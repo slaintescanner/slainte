@@ -13,18 +13,23 @@ export function onMarketingOrigin(): boolean {
 
 let reachability: Promise<boolean> | null = null;
 
-// True once dashboard.tryslainte.com answers (DNS + certificate live).
+// True once dashboard.tryslainte.com serves the app itself.
 // Cached for the lifetime of the page; no-cors keeps the app's data away from it.
+// `redirect: "manual"` matters: while tryslainte.com is the primary domain the
+// dashboard host 302s everything back to it, which would strip the session
+// handoff from the URL fragment and leave the user signed out. An opaque
+// redirect therefore counts as "not live" and sign-in stays on this origin.
 export function dashboardOriginLive(): Promise<boolean> {
   if (!reachability) {
     reachability = (async () => {
       try {
-        await fetch(`${DASHBOARD_ORIGIN}/robots.txt`, {
+        const res = await fetch(`${DASHBOARD_ORIGIN}/robots.txt`, {
           mode: "no-cors",
+          redirect: "manual",
           cache: "no-store",
           signal: AbortSignal.timeout(3000),
         });
-        return true;
+        return res.type !== "opaqueredirect";
       } catch {
         return false;
       }
