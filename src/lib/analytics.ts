@@ -10,16 +10,14 @@ export type SláinteEvent =
   | "product_lookup_failed"
   | "scanner_closed";
 
+import { initPostHog } from "./posthog";
+
 /**
  * Provider agnostic event sink. No camera frames, no images, no personal data.
- * Swap the body for a real provider later without touching call sites.
+ * Events flow into PostHog when the connector is configured.
  */
 export function track(event: SláinteEvent, props?: Record<string, string | number | boolean>) {
   if (typeof window === "undefined") return;
-  const sink = (window as unknown as { nuraTrack?: (e: string, p?: unknown) => void }).nuraTrack;
-  if (sink) {
-    sink(event, props);
-    return;
-  }
-  if (import.meta.env.DEV) console.info("[nura]", event, props ?? {});
+  void initPostHog().then((ph) => ph?.capture(event, props));
+  if (import.meta.env.DEV) console.info("[slainte]", event, props ?? {});
 }
