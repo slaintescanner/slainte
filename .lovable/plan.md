@@ -3,7 +3,7 @@
 ## What will change
 
 - Keep the existing childhood photo in the Our Story header as the main image.
-- Add the two new family photos above and around it as overlapping keepsake-style prints:
+- Add the two new family photos above and around it as a loose overlapping stack of keepsake-style prints:
   - the birthday photo with your grandad,
   - the black-and-white photo of you together.
 - Use varied sizes, slight rotations, white photo borders and soft shadows so the three images feel naturally layered rather than placed in a grid.
