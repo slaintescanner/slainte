@@ -51,6 +51,7 @@ import { Route as LearnIngredientsRouteImport } from './routes/learn.ingredients
 import { Route as LearnIrishSupermarketsRouteImport } from './routes/learn.irish-supermarkets'
 import { Route as LearnNutritionRouteImport } from './routes/learn.nutrition'
 import { Route as LearnSupplementsRouteImport } from './routes/learn.supplements'
+import { Route as LearnUltraProcessedFoodsIrelandRouteImport } from './routes/learn.ultra-processed-foods-ireland'
 import { Route as PremiumThanksRouteImport } from './routes/premium.thanks'
 import { Route as ProductBarcodeRouteImport } from './routes/product.$barcode'
 import { Route as SlainteScoreIndexRouteImport } from './routes/slainte-score.index'
@@ -273,6 +274,12 @@ const LearnSupplementsRoute = LearnSupplementsRouteImport.update({
   path: '/learn/supplements',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnUltraProcessedFoodsIrelandRoute =
+  LearnUltraProcessedFoodsIrelandRouteImport.update({
+    id: '/learn/ultra-processed-foods-ireland',
+    path: '/learn/ultra-processed-foods-ireland',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PremiumThanksRoute = PremiumThanksRouteImport.update({
   id: '/thanks',
   path: '/thanks',
@@ -372,6 +379,7 @@ export interface FileRoutesByFullPath {
   '/learn/irish-supermarkets': typeof LearnIrishSupermarketsRoute
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/supplements': typeof LearnSupplementsRoute
+  '/learn/ultra-processed-foods-ireland': typeof LearnUltraProcessedFoodsIrelandRoute
   '/premium/thanks': typeof PremiumThanksRoute
   '/product/$barcode': typeof ProductBarcodeRoute
   '/slainte-score/explained': typeof SlainteScoreExplainedRoute
@@ -426,6 +434,7 @@ export interface FileRoutesByTo {
   '/learn/irish-supermarkets': typeof LearnIrishSupermarketsRoute
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/supplements': typeof LearnSupplementsRoute
+  '/learn/ultra-processed-foods-ireland': typeof LearnUltraProcessedFoodsIrelandRoute
   '/premium/thanks': typeof PremiumThanksRoute
   '/product/$barcode': typeof ProductBarcodeRoute
   '/slainte-score/explained': typeof SlainteScoreExplainedRoute
@@ -482,6 +491,7 @@ export interface FileRoutesById {
   '/learn/irish-supermarkets': typeof LearnIrishSupermarketsRoute
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/supplements': typeof LearnSupplementsRoute
+  '/learn/ultra-processed-foods-ireland': typeof LearnUltraProcessedFoodsIrelandRoute
   '/premium/thanks': typeof PremiumThanksRoute
   '/product/$barcode': typeof ProductBarcodeRoute
   '/slainte-score/explained': typeof SlainteScoreExplainedRoute
@@ -538,6 +548,7 @@ export interface FileRouteTypes {
     | '/learn/irish-supermarkets'
     | '/learn/nutrition'
     | '/learn/supplements'
+    | '/learn/ultra-processed-foods-ireland'
     | '/premium/thanks'
     | '/product/$barcode'
     | '/slainte-score/explained'
@@ -592,6 +603,7 @@ export interface FileRouteTypes {
     | '/learn/irish-supermarkets'
     | '/learn/nutrition'
     | '/learn/supplements'
+    | '/learn/ultra-processed-foods-ireland'
     | '/premium/thanks'
     | '/product/$barcode'
     | '/slainte-score/explained'
@@ -647,6 +659,7 @@ export interface FileRouteTypes {
     | '/learn/irish-supermarkets'
     | '/learn/nutrition'
     | '/learn/supplements'
+    | '/learn/ultra-processed-foods-ireland'
     | '/premium/thanks'
     | '/product/$barcode'
     | '/slainte-score/explained'
@@ -700,6 +713,7 @@ export interface RootRouteChildren {
   LearnIrishSupermarketsRoute: typeof LearnIrishSupermarketsRoute
   LearnNutritionRoute: typeof LearnNutritionRoute
   LearnSupplementsRoute: typeof LearnSupplementsRoute
+  LearnUltraProcessedFoodsIrelandRoute: typeof LearnUltraProcessedFoodsIrelandRoute
   ProductBarcodeRoute: typeof ProductBarcodeRoute
   SlainteScoreExplainedRoute: typeof SlainteScoreExplainedRoute
   SupplementsCreatineRoute: typeof SupplementsCreatineRoute
@@ -1010,6 +1024,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnSupplementsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/ultra-processed-foods-ireland': {
+      id: '/learn/ultra-processed-foods-ireland'
+      path: '/learn/ultra-processed-foods-ireland'
+      fullPath: '/learn/ultra-processed-foods-ireland'
+      preLoaderRoute: typeof LearnUltraProcessedFoodsIrelandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/premium/thanks': {
       id: '/premium/thanks'
       path: '/thanks'
@@ -1162,6 +1183,7 @@ const rootRouteChildren: RootRouteChildren = {
   LearnIrishSupermarketsRoute: LearnIrishSupermarketsRoute,
   LearnNutritionRoute: LearnNutritionRoute,
   LearnSupplementsRoute: LearnSupplementsRoute,
+  LearnUltraProcessedFoodsIrelandRoute: LearnUltraProcessedFoodsIrelandRoute,
   ProductBarcodeRoute: ProductBarcodeRoute,
   SlainteScoreExplainedRoute: SlainteScoreExplainedRoute,
   SupplementsCreatineRoute: SupplementsCreatineRoute,
