@@ -293,12 +293,38 @@ export const saveScan = createServerFn({ method: "POST" })
 
     if (!cached.data) return { ok: false as const };
 
-    const { error } = await context.supabase.from("scans").insert({
-      user_id: context.userId,
-      barcode,
+    const details = {
       product_name: cached.data.name,
       brand: cached.data.brand,
       image_url: cached.data.image_url,
+    };
+
+    // Reading the label right after scanning the same pack is one visit, not two,
+    // so refresh the recent entry instead of adding a second history row.
+    const sinceIso = new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString();
+    const recent = await context.supabase
+      .from("scans")
+      .select("id")
+      .eq("user_id", context.userId)
+      .eq("barcode", barcode)
+      .gte("created_at", sinceIso)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (recent.data) {
+      const { error } = await context.supabase
+        .from("scans")
+        .update({ ...details, created_at: new Date().toISOString() })
+        .eq("id", recent.data.id);
+      if (error) throw new Error("Could not save this scan. Please try again.");
+      return { ok: true as const };
+    }
+
+    const { error } = await context.supabase.from("scans").insert({
+      user_id: context.userId,
+      barcode,
+      ...details,
     });
     if (error) throw new Error("Could not save this scan. Please try again.");
 
