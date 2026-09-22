@@ -11,6 +11,7 @@ import journalIrish from "@/assets/journal-irish.jpg";
 import journalMethod from "@/assets/journal-method.jpg";
 import journalScanners from "@/assets/journal/food-scanner-apps-ireland.jpg";
 import journalNutrition from "@/assets/journal/irish-basket.jpg";
+import journalUltraProcessed from "@/assets/journal/ultra-processed-foods-ireland.jpg";
 
 const title = "Media: the Sláinte Journal";
 const description =
@@ -21,6 +22,14 @@ const crumbs = [
 ];
 
 const posts = [
+  {
+    label: "Processing",
+    title: "Ultra-Processed Foods in Ireland: How to Spot Them on a Food Label",
+    body: "The four NOVA groups, the formulation signals worth noticing, and why an E number or long ingredient list is not a verdict on its own.",
+    to: "/learn/ultra-processed-foods-ireland",
+    image: journalUltraProcessed,
+    alt: "Illustration of a supermarket shelf and an enlarged ingredient label with formulation callouts",
+  },
   {
     label: "Food scanners",
     title: "Best Food Scanner Apps in Ireland: A 2026 Guide",
