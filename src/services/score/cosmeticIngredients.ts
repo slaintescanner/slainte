@@ -35,6 +35,67 @@ interface KnownCosmeticIngredient {
 
 /** Ordered: the first match wins, so put specific patterns before general ones. */
 const KNOWN: KnownCosmeticIngredient[] = [
+  // ---- Absorbent hygiene materials: pads, liners, tampons, nappies ----
+  {
+    match: /odour[- ]neutralis|odor[- ]neutraliz|odour control|fragrance layer/i,
+    name: "Undisclosed odour neutraliser",
+    concern: "moderate",
+    role: "Masks or absorbs odour",
+    effect:
+      "The maker does not say what is in it, so anyone prone to irritation or allergy cannot check it against what they react to.",
+    explanation:
+      "An odour treatment whose formulation is not declared. On a product worn against thin, absorbent skin all day, an undisclosed mixture is worth knowing about, and unscented versions are widely sold.",
+  },
+  {
+    match: /polyoxyalkylene[- ]substituted chromophore|\bpigment (?:red|blue|violet|green|yellow) ?\d+|\bpigment blue\b|\bpigment red\b/i,
+    name: "Synthetic pigment",
+    concern: "low",
+    role: "Colours the pad or its wrapper",
+    effect:
+      "A decorative dye on a product held against the skin, an occasional cause of contact irritation in sensitive users.",
+    explanation:
+      "A synthetic colourant used purely for appearance. It does nothing for absorbency or comfort, so it is extra needless contact for anyone with sensitive skin.",
+  },
+  {
+    match:
+      /peg-\d+ glyceryl cocoate|peg-\d+ cocoate|peg[- ]?\d* ?hydrogenated castor oil (?:trilaurate|\w+)|peg sorbitol \w+|peg-\d+ sorbitol/i,
+    name: "Ethoxylated surfactant (PEG)",
+    concern: "low",
+    role: "Helps liquid pass through the top layer instead of sitting on it",
+    effect:
+      "Ethoxylated ingredients can carry trace processing by-products, so purity depends on the manufacturer.",
+    explanation:
+      "A PEG surfactant that makes the surface wick fluid away. Low concern in itself, but this family is made by ethoxylation, which can leave traces of 1,4-dioxane unless the maker purifies it.",
+  },
+  {
+    match: /sodium polyacrylate|\bpolyacrylate\b(?! crosspolymer)|superabsorbent polymer|\bsap\b gel/i,
+    name: "Superabsorbent polymer",
+    concern: "low",
+    role: "Locks absorbed fluid into a gel so it cannot leak back",
+    effect:
+      "Well tolerated in modern pads; loose gel beads can dry the skin if the top layer tears.",
+    explanation:
+      "The gelling polymer that does the actual absorbing. It is not absorbed by the body and has a long safety record in hygiene products, so it sits at low concern rather than none.",
+  },
+  {
+    match:
+      /ethylene[- ]vinyl acetate|\beva copolymer\b|hot[- ]melt adhesive|\bhot melt\b|pressure[- ]sensitive adhesive/i,
+    name: "Construction adhesive or flexible polymer",
+    concern: "low",
+    role: "Bonds the layers together and holds the pad in place",
+    effect: "Sits inside the pad rather than on the skin; rare cases of adhesive irritation are reported.",
+    explanation:
+      "The glue and flexible polymer that hold the layers together. Sealed inside the product with very little skin contact, so concern is low.",
+  },
+  {
+    match:
+      /\bpolypropylene\b|\bpolyester\b|\bpolyethylene terephthalate\b|\bpet film\b|\bviscose\b|\brayon\b|fluff pulp|absorbent core/i,
+    name: "Fibre or film layer",
+    concern: "none",
+    role: "Top sheet, backing film or absorbent fibres",
+    explanation:
+      "An inert plastic or cellulose fibre layer. No health concern on skin, though these are fossil-based and do not break down, which is the real trade-off with disposable products.",
+  },
   {
     match: /\bbht\b|butylated hydroxytoluene/i,
     name: "BHT",
