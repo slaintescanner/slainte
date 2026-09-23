@@ -44,6 +44,7 @@ import { Route as FoodIndexRouteImport } from './routes/food.index'
 import { Route as FoodCerealRouteImport } from './routes/food.cereal'
 import { Route as FoodDrinksRouteImport } from './routes/food.drinks'
 import { Route as FoodProteinBarsRouteImport } from './routes/food.protein-bars'
+import { Route as LearnENumbersIrelandRouteImport } from './routes/learn.e-numbers-ireland'
 import { Route as LearnFaqsRouteImport } from './routes/learn.faqs'
 import { Route as LearnFoodLabelsRouteImport } from './routes/learn.food-labels'
 import { Route as LearnFoodScannerAppsIrelandRouteImport } from './routes/learn.food-scanner-apps-ireland'
@@ -238,6 +239,11 @@ const FoodProteinBarsRoute = FoodProteinBarsRouteImport.update({
   path: '/food/protein-bars',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnENumbersIrelandRoute = LearnENumbersIrelandRouteImport.update({
+  id: '/learn/e-numbers-ireland',
+  path: '/learn/e-numbers-ireland',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnFaqsRoute = LearnFaqsRouteImport.update({
   id: '/learn/faqs',
   path: '/learn/faqs',
@@ -372,6 +378,7 @@ export interface FileRoutesByFullPath {
   '/food/cereal': typeof FoodCerealRoute
   '/food/drinks': typeof FoodDrinksRoute
   '/food/protein-bars': typeof FoodProteinBarsRoute
+  '/learn/e-numbers-ireland': typeof LearnENumbersIrelandRoute
   '/learn/faqs': typeof LearnFaqsRoute
   '/learn/food-labels': typeof LearnFoodLabelsRoute
   '/learn/food-scanner-apps-ireland': typeof LearnFoodScannerAppsIrelandRoute
@@ -427,6 +434,7 @@ export interface FileRoutesByTo {
   '/food/cereal': typeof FoodCerealRoute
   '/food/drinks': typeof FoodDrinksRoute
   '/food/protein-bars': typeof FoodProteinBarsRoute
+  '/learn/e-numbers-ireland': typeof LearnENumbersIrelandRoute
   '/learn/faqs': typeof LearnFaqsRoute
   '/learn/food-labels': typeof LearnFoodLabelsRoute
   '/learn/food-scanner-apps-ireland': typeof LearnFoodScannerAppsIrelandRoute
@@ -484,6 +492,7 @@ export interface FileRoutesById {
   '/food/cereal': typeof FoodCerealRoute
   '/food/drinks': typeof FoodDrinksRoute
   '/food/protein-bars': typeof FoodProteinBarsRoute
+  '/learn/e-numbers-ireland': typeof LearnENumbersIrelandRoute
   '/learn/faqs': typeof LearnFaqsRoute
   '/learn/food-labels': typeof LearnFoodLabelsRoute
   '/learn/food-scanner-apps-ireland': typeof LearnFoodScannerAppsIrelandRoute
@@ -541,6 +550,7 @@ export interface FileRouteTypes {
     | '/food/cereal'
     | '/food/drinks'
     | '/food/protein-bars'
+    | '/learn/e-numbers-ireland'
     | '/learn/faqs'
     | '/learn/food-labels'
     | '/learn/food-scanner-apps-ireland'
@@ -596,6 +606,7 @@ export interface FileRouteTypes {
     | '/food/cereal'
     | '/food/drinks'
     | '/food/protein-bars'
+    | '/learn/e-numbers-ireland'
     | '/learn/faqs'
     | '/learn/food-labels'
     | '/learn/food-scanner-apps-ireland'
@@ -652,6 +663,7 @@ export interface FileRouteTypes {
     | '/food/cereal'
     | '/food/drinks'
     | '/food/protein-bars'
+    | '/learn/e-numbers-ireland'
     | '/learn/faqs'
     | '/learn/food-labels'
     | '/learn/food-scanner-apps-ireland'
@@ -706,6 +718,7 @@ export interface RootRouteChildren {
   FoodCerealRoute: typeof FoodCerealRoute
   FoodDrinksRoute: typeof FoodDrinksRoute
   FoodProteinBarsRoute: typeof FoodProteinBarsRoute
+  LearnENumbersIrelandRoute: typeof LearnENumbersIrelandRoute
   LearnFaqsRoute: typeof LearnFaqsRoute
   LearnFoodLabelsRoute: typeof LearnFoodLabelsRoute
   LearnFoodScannerAppsIrelandRoute: typeof LearnFoodScannerAppsIrelandRoute
@@ -975,6 +988,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FoodProteinBarsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/e-numbers-ireland': {
+      id: '/learn/e-numbers-ireland'
+      path: '/learn/e-numbers-ireland'
+      fullPath: '/learn/e-numbers-ireland'
+      preLoaderRoute: typeof LearnENumbersIrelandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/faqs': {
       id: '/learn/faqs'
       path: '/learn/faqs'
@@ -1176,6 +1196,7 @@ const rootRouteChildren: RootRouteChildren = {
   FoodCerealRoute: FoodCerealRoute,
   FoodDrinksRoute: FoodDrinksRoute,
   FoodProteinBarsRoute: FoodProteinBarsRoute,
+  LearnENumbersIrelandRoute: LearnENumbersIrelandRoute,
   LearnFaqsRoute: LearnFaqsRoute,
   LearnFoodLabelsRoute: LearnFoodLabelsRoute,
   LearnFoodScannerAppsIrelandRoute: LearnFoodScannerAppsIrelandRoute,
