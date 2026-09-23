@@ -28,6 +28,7 @@ const paths = [
   "/learn/food-scanner-apps-ireland",
   "/learn/irish-supermarkets",
   "/learn/ultra-processed-foods-ireland",
+  "/learn/e-numbers-ireland",
   "/learn/supplements",
   "/learn/ingredients",
   "/learn/faqs",

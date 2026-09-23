@@ -12,6 +12,7 @@ import journalMethod from "@/assets/journal-method.jpg";
 import journalScanners from "@/assets/journal/food-scanner-apps-ireland.jpg";
 import journalNutrition from "@/assets/journal/irish-basket.jpg";
 import journalUltraProcessed from "@/assets/journal/ultra-processed-foods-ireland.jpg";
+import journalENumbers from "@/assets/journal/e-numbers-label-guide.jpg";
 
 const title = "Media: the Sláinte Journal";
 const description =
@@ -22,6 +23,14 @@ const crumbs = [
 ];
 
 const posts = [
+  {
+    label: "Ingredients",
+    title: "What Are E Numbers? A Simple Guide for Irish Shoppers",
+    body: "What the E means, why additives are used, how Irish labels identify them and why one unfamiliar number is never the whole verdict.",
+    to: "/learn/e-numbers-ireland",
+    image: journalENumbers,
+    alt: "Illustrated ingredient label highlighting E100, E300, E322 and E950 beside familiar foods",
+  },
   {
     label: "Processing",
     title: "Ultra-Processed Foods in Ireland: How to Spot Them on a Food Label",

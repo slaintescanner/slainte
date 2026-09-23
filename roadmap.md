@@ -9,3 +9,4 @@
 - [x] Catalogue grown to 10,513 products (dairy, bakery, meats/potatoes, poultry/frozen/protein, personal care, cleaning), zero duplicate barcodes, every row with a name, brand and ingredient list
 - [x] Non-food guardrails: cleaning and personal-care wording plus INCI-list detection run before any food keyword, so shower milks, body butters, coconut milk shampoos, milk baths and cleaning sprays can never take the food path; new shelves for butter, cheese, cream, eggs, potatoes, deli meats, personal care, cleaning and other non-food; all 10,513 stored rows re-checked and corrected
 - [x] Added the ultra-processed foods Journal guide with NOVA groups, Irish/EU additive context, live scoring weights, FAQs and two original editorial illustrations
+- [x] Added the E numbers Journal guide with Irish/EU label guidance, eight FAQs, live scoring weights and original visual explainers
