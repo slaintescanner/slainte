@@ -13,6 +13,7 @@ import journalScanners from "@/assets/journal/food-scanner-apps-ireland.jpg";
 import journalNutrition from "@/assets/journal/irish-basket.jpg";
 import journalUltraProcessed from "@/assets/journal/ultra-processed-foods-ireland.jpg";
 import journalENumbers from "@/assets/journal/e-numbers-label-guide.jpg";
+import journalSweeteners from "@/assets/journal/sweeteners-hero.jpg";
 
 const title = "Media: the Sláinte Journal";
 const description =
@@ -23,6 +24,14 @@ const crumbs = [
 ];
 
 const posts = [
+  {
+    label: "Ingredients",
+    title: "Artificial Sweeteners Explained: Aspartame, Sucralose & Acesulfame K",
+    body: "What E950, E951 and E955 are, what an ADI means, how Irish labels show sweeteners and why zero sugar is not a verdict on its own.",
+    to: "/learn/artificial-sweeteners",
+    image: journalSweeteners,
+    alt: "Illustrated zero-sugar drink, protein bar and yoghurt with E950, E951 and E955 tags",
+  },
   {
     label: "Ingredients",
     title: "What Are E Numbers? A Simple Guide for Irish Shoppers",
