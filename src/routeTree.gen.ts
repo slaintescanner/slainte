@@ -44,6 +44,7 @@ import { Route as FoodIndexRouteImport } from './routes/food.index'
 import { Route as FoodCerealRouteImport } from './routes/food.cereal'
 import { Route as FoodDrinksRouteImport } from './routes/food.drinks'
 import { Route as FoodProteinBarsRouteImport } from './routes/food.protein-bars'
+import { Route as LearnArtificialSweetenersRouteImport } from './routes/learn.artificial-sweeteners'
 import { Route as LearnENumbersIrelandRouteImport } from './routes/learn.e-numbers-ireland'
 import { Route as LearnFaqsRouteImport } from './routes/learn.faqs'
 import { Route as LearnFoodLabelsRouteImport } from './routes/learn.food-labels'
@@ -239,6 +240,12 @@ const FoodProteinBarsRoute = FoodProteinBarsRouteImport.update({
   path: '/food/protein-bars',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnArtificialSweetenersRoute =
+  LearnArtificialSweetenersRouteImport.update({
+    id: '/learn/artificial-sweeteners',
+    path: '/learn/artificial-sweeteners',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LearnENumbersIrelandRoute = LearnENumbersIrelandRouteImport.update({
   id: '/learn/e-numbers-ireland',
   path: '/learn/e-numbers-ireland',
@@ -378,6 +385,7 @@ export interface FileRoutesByFullPath {
   '/food/cereal': typeof FoodCerealRoute
   '/food/drinks': typeof FoodDrinksRoute
   '/food/protein-bars': typeof FoodProteinBarsRoute
+  '/learn/artificial-sweeteners': typeof LearnArtificialSweetenersRoute
   '/learn/e-numbers-ireland': typeof LearnENumbersIrelandRoute
   '/learn/faqs': typeof LearnFaqsRoute
   '/learn/food-labels': typeof LearnFoodLabelsRoute
@@ -434,6 +442,7 @@ export interface FileRoutesByTo {
   '/food/cereal': typeof FoodCerealRoute
   '/food/drinks': typeof FoodDrinksRoute
   '/food/protein-bars': typeof FoodProteinBarsRoute
+  '/learn/artificial-sweeteners': typeof LearnArtificialSweetenersRoute
   '/learn/e-numbers-ireland': typeof LearnENumbersIrelandRoute
   '/learn/faqs': typeof LearnFaqsRoute
   '/learn/food-labels': typeof LearnFoodLabelsRoute
@@ -492,6 +501,7 @@ export interface FileRoutesById {
   '/food/cereal': typeof FoodCerealRoute
   '/food/drinks': typeof FoodDrinksRoute
   '/food/protein-bars': typeof FoodProteinBarsRoute
+  '/learn/artificial-sweeteners': typeof LearnArtificialSweetenersRoute
   '/learn/e-numbers-ireland': typeof LearnENumbersIrelandRoute
   '/learn/faqs': typeof LearnFaqsRoute
   '/learn/food-labels': typeof LearnFoodLabelsRoute
@@ -550,6 +560,7 @@ export interface FileRouteTypes {
     | '/food/cereal'
     | '/food/drinks'
     | '/food/protein-bars'
+    | '/learn/artificial-sweeteners'
     | '/learn/e-numbers-ireland'
     | '/learn/faqs'
     | '/learn/food-labels'
@@ -606,6 +617,7 @@ export interface FileRouteTypes {
     | '/food/cereal'
     | '/food/drinks'
     | '/food/protein-bars'
+    | '/learn/artificial-sweeteners'
     | '/learn/e-numbers-ireland'
     | '/learn/faqs'
     | '/learn/food-labels'
@@ -663,6 +675,7 @@ export interface FileRouteTypes {
     | '/food/cereal'
     | '/food/drinks'
     | '/food/protein-bars'
+    | '/learn/artificial-sweeteners'
     | '/learn/e-numbers-ireland'
     | '/learn/faqs'
     | '/learn/food-labels'
@@ -718,6 +731,7 @@ export interface RootRouteChildren {
   FoodCerealRoute: typeof FoodCerealRoute
   FoodDrinksRoute: typeof FoodDrinksRoute
   FoodProteinBarsRoute: typeof FoodProteinBarsRoute
+  LearnArtificialSweetenersRoute: typeof LearnArtificialSweetenersRoute
   LearnENumbersIrelandRoute: typeof LearnENumbersIrelandRoute
   LearnFaqsRoute: typeof LearnFaqsRoute
   LearnFoodLabelsRoute: typeof LearnFoodLabelsRoute
@@ -988,6 +1002,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FoodProteinBarsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/artificial-sweeteners': {
+      id: '/learn/artificial-sweeteners'
+      path: '/learn/artificial-sweeteners'
+      fullPath: '/learn/artificial-sweeteners'
+      preLoaderRoute: typeof LearnArtificialSweetenersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/e-numbers-ireland': {
       id: '/learn/e-numbers-ireland'
       path: '/learn/e-numbers-ireland'
@@ -1196,6 +1217,7 @@ const rootRouteChildren: RootRouteChildren = {
   FoodCerealRoute: FoodCerealRoute,
   FoodDrinksRoute: FoodDrinksRoute,
   FoodProteinBarsRoute: FoodProteinBarsRoute,
+  LearnArtificialSweetenersRoute: LearnArtificialSweetenersRoute,
   LearnENumbersIrelandRoute: LearnENumbersIrelandRoute,
   LearnFaqsRoute: LearnFaqsRoute,
   LearnFoodLabelsRoute: LearnFoodLabelsRoute,
