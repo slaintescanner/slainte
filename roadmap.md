@@ -11,3 +11,4 @@
 - [x] Added the ultra-processed foods Journal guide with NOVA groups, Irish/EU additive context, live scoring weights, FAQs and two original editorial illustrations
 - [x] Added the E numbers Journal guide with Irish/EU label guidance, eight FAQs, live scoring weights and original visual explainers
 - [x] Journal: Artificial Sweeteners Explained (/learn/artificial-sweeteners)
+- [x] Journal: Are Protein Bars Actually Healthy? (/learn/protein-bars)
