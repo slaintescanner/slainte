@@ -13,6 +13,7 @@ import journalScanners from "@/assets/journal/food-scanner-apps-ireland.jpg";
 import journalNutrition from "@/assets/journal/irish-basket.jpg";
 import journalUltraProcessed from "@/assets/journal/ultra-processed-foods-ireland.jpg";
 import journalENumbers from "@/assets/journal/e-numbers-label-guide.jpg";
+import journalProteinBars from "@/assets/journal/protein-bars-hero.jpg";
 import journalSweeteners from "@/assets/journal/sweeteners-hero.jpg";
 
 const title = "Media: the Sláinte Journal";
@@ -24,6 +25,14 @@ const crumbs = [
 ];
 
 const posts = [
+  {
+    label: "Nutrition",
+    title: "Are Protein Bars Actually Healthy? What the Label Tells You",
+    body: "What high protein, low sugar and high fibre claims mean, why polyols turn up in protein bars and how to compare two bars fairly.",
+    to: "/learn/protein-bars",
+    image: journalProteinBars,
+    alt: "Illustrated shelf of generic protein bars with one flipped to show its nutrition table",
+  },
   {
     label: "Ingredients",
     title: "Artificial Sweeteners Explained: Aspartame, Sucralose & Acesulfame K",

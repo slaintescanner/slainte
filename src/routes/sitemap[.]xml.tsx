@@ -30,6 +30,7 @@ const paths = [
   "/learn/ultra-processed-foods-ireland",
   "/learn/e-numbers-ireland",
   "/learn/artificial-sweeteners",
+  "/learn/protein-bars",
   "/learn/supplements",
   "/learn/ingredients",
   "/learn/faqs",
