@@ -12,3 +12,4 @@
 - [x] Added the E numbers Journal guide with Irish/EU label guidance, eight FAQs, live scoring weights and original visual explainers
 - [x] Journal: Artificial Sweeteners Explained (/learn/artificial-sweeteners)
 - [x] Journal: Are Protein Bars Actually Healthy? (/learn/protein-bars)
+- [x] Journal: How to Read an Ingredients List in Ireland (/learn/ingredients-list-ireland)

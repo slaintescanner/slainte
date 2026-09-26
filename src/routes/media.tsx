@@ -13,6 +13,7 @@ import journalScanners from "@/assets/journal/food-scanner-apps-ireland.jpg";
 import journalNutrition from "@/assets/journal/irish-basket.jpg";
 import journalUltraProcessed from "@/assets/journal/ultra-processed-foods-ireland.jpg";
 import journalENumbers from "@/assets/journal/e-numbers-label-guide.jpg";
+import journalIngredientsList from "@/assets/journal/ingredients-list-hero.jpg";
 import journalProteinBars from "@/assets/journal/protein-bars-hero.jpg";
 import journalSweeteners from "@/assets/journal/sweeteners-hero.jpg";
 
@@ -25,6 +26,14 @@ const crumbs = [
 ];
 
 const posts = [
+  {
+    label: "Labels",
+    title: "How to Read an Ingredients List in Ireland",
+    body: "Ingredient order, QUID percentages, bold allergens, may contain warnings, brackets, E numbers and what no added sugar really means.",
+    to: "/learn/ingredients-list-ireland",
+    image: journalIngredientsList,
+    alt: "Illustrated food packet with its ingredients list enlarged and labelled",
+  },
   {
     label: "Nutrition",
     title: "Are Protein Bars Actually Healthy? What the Label Tells You",
