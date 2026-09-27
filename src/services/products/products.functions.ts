@@ -34,8 +34,31 @@ type ProductRow = {
 
 };
 
+/** Some rows were stored with raw Open Food Facts keys; read those too. */
+const RAW_KEY_MAP: Record<string, string> = {
+  "energy-kcal_100g": "energyKcal100g",
+  sugars_100g: "sugars100g",
+  "saturated-fat_100g": "saturatedFat100g",
+  salt_100g: "salt100g",
+  fiber_100g: "fibre100g",
+  fibre_100g: "fibre100g",
+  proteins_100g: "protein100g",
+  protein_100g: "protein100g",
+  fat_100g: "fat100g",
+};
+
+function normaliseNutriments(value: unknown): Product["nutriments"] {
+  const source = (value ?? {}) as Record<string, unknown>;
+  const out: Record<string, unknown> = { ...source };
+  for (const [rawKey, key] of Object.entries(RAW_KEY_MAP)) {
+    const v = source[rawKey];
+    if (out[key] === undefined && typeof v === "number" && Number.isFinite(v)) out[key] = v;
+  }
+  return out as Product["nutriments"];
+}
+
 function rowToProduct(row: ProductRow): Product {
-  const raw = (row.nutriments ?? {}) as Product["nutriments"];
+  const raw = normaliseNutriments(row.nutriments);
   const labels = raw.labels ?? [];
   const checked = checkNutriments({
     name: row.name,
