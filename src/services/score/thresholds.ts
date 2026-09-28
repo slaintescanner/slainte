@@ -268,6 +268,14 @@ export const BREADED_PATTERN =
 export const ALCOHOL_PATTERN =
   /\bwine\b|\bwines\b|\bchianti\b|\bmerlot\b|\bshiraz\b|\bsyrah\b|\bcabernet\b|sauvignon|\bpinot\b|\brioja\b|\bmalbec\b|\bprosecco\b|\bchampagne\b|\bcava\b|\bsangria\b|\bport\b(?:\s|$)|\bsherry\b|\bvermouth\b|\bbeer\b|\blager\b|\bstout\b|\bale\b|\bipa\b|\bcider\b|\bvodka\b|\bgin\b|\bwhiske?y\b|\bbourbon\b|\brum\b|\btequila\b|\bbrandy\b|\bcognac\b|\bliqueur\b|\bspirit drink\b|\bschnapps\b|\bsake\b|\bmead\b|\balcoholic\b|\d+(?:[.,]\d+)?\s*%\s*vol|\bvol\.?\s*\d+(?:[.,]\d+)?\s*%/i;
 
+/** Cider, beer and wine brands whose records often arrive without a category. */
+export const ALCOHOL_BRAND_PATTERN =
+  /\bstonewell\b|\bbulmers\b|\bmagners\b|\bkopparberg\b|\brekorderlig\b|\bstrongbow\b|orchard thieves|\bsomersby\b|\bguinness\b|\bheineken\b|\bcoors\b|\bbudweiser\b|\bcarlsberg\b|\bsmithwick'?s\b|\bhop house\b/i;
+
+/** Ingredient lists that are plainly an alcoholic drink (not cider vinegar). */
+export const ALCOHOL_INGREDIENT_PATTERN =
+  /^(?:\W*)(?:cider|wine|beer|lager|perry)\b(?!\s*vinegar)|chaptali[sz]ation|fermented apple juice|\bmalted barley\b.*\bhops\b/i;
+
 /** Wording that marks a drink as alcohol free, so the alcohol cap is skipped. */
 export const ALCOHOL_FREE_PATTERN =
   /alcohol.?free|non.?alcoholic|\b0[.,]0\s*%|\b0\s*%\s*(?:abv|vol)|de.?alcoholi|\bzero alcohol\b/i;
