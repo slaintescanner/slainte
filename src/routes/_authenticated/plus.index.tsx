@@ -28,7 +28,7 @@ function PlusHome() {
     <MembersOnly title="Sláinte+" lead="Everything that comes with your membership." back={false}>
       {(m) => (
         <>
-          <div className="grid gap-5 sm:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2">
             {features.map((f) => (
               <Link
                 key={f.title}

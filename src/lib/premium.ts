@@ -1,6 +1,7 @@
 import offlineApple from "@/assets/premium/offline-apple.png";
 import aiBroccoli from "@/assets/premium/ai-broccoli.png";
 import insightsCarrot from "@/assets/premium/insights-carrot.png";
+import swapsApple from "@/assets/premium/swaps-apple.png";
 import lifetimeJar from "@/assets/premium/lifetime-jar.png";
 
 export type PremiumFeature = {
@@ -8,7 +9,7 @@ export type PremiumFeature = {
   title: string;
   body: string;
   /** Members-area page for this feature, if it has one. */
-  to?: "/plus/offline" | "/plus/assistant" | "/plus/insights";
+  to?: "/plus/offline" | "/plus/assistant" | "/plus/insights" | "/plus/swaps";
   /** True when the feature works today rather than showing "Coming soon". */
   ready?: boolean;
 };
@@ -32,6 +33,13 @@ export const PREMIUM_FEATURES: PremiumFeature[] = [
     to: "/plus/insights",
     ready: true,
     body: "Be productive with the data from the food or products you consume.",
+  },
+  {
+    image: swapsApple,
+    title: "Better Swaps",
+    to: "/plus/swaps",
+    ready: true,
+    body: "Every better-scoring alternative on every product, with the reasons, plus swaps for your own lowest scorers.",
   },
   {
     image: lifetimeJar,
