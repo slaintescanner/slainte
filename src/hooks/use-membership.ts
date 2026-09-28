@@ -40,8 +40,13 @@ export function useMembership(): Membership {
       const userId = userData.user?.id;
       if (!userId) return done({});
 
-      const { data: isAdmin } = await supabase.rpc("has_role", { _user_id: userId, _role: "admin" });
-      if (isAdmin) return done({ isMember: true, plan: "lifetime", periodEnd: null, isAdmin: true });
+      const { data: adminRow } = await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", userId)
+        .eq("role", "admin")
+        .maybeSingle();
+      if (adminRow) return done({ isMember: true, plan: "lifetime", periodEnd: null, isAdmin: true });
 
       const { data } = await supabase
         .from("subscriptions")
