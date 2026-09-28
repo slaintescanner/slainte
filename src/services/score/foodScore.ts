@@ -9,6 +9,8 @@ import {
 import { nutriScore2023, resolveFoodCategory } from "./nutriScore2023";
 import {
   ALCOHOL_FREE_PATTERN,
+  ALCOHOL_BRAND_PATTERN,
+  ALCOHOL_INGREDIENT_PATTERN,
   ALCOHOL_PATTERN,
   BEVERAGE_NAME_PATTERN,
   BREADED_PATTERN,
@@ -134,7 +136,12 @@ function isPlainWholeFood(product: Product): boolean {
 function isAlcoholic(product: Product): boolean {
   const text = classificationText(product);
   if (ALCOHOL_FREE_PATTERN.test(text)) return false;
-  return ALCOHOL_PATTERN.test(text);
+  if (ALCOHOL_PATTERN.test(text) || ALCOHOL_BRAND_PATTERN.test(text)) return true;
+  // Some records carry a bare brand name ("Stonewell") and only the ingredients
+  // reveal the drink. Cider vinegar in a food must not trigger this.
+  const ingredients = (product.ingredientsText ?? "").trim();
+  if (ALCOHOL_FREE_PATTERN.test(ingredients)) return false;
+  return ALCOHOL_INGREDIENT_PATTERN.test(ingredients);
 }
 
 /** Beverage detection for records that arrive with no category of their own. */
