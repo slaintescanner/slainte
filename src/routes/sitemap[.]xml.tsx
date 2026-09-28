@@ -33,6 +33,7 @@ const paths = [
   "/learn/protein-bars",
   "/learn/ingredients-list-ireland",
   "/learn/emulsifiers",
+  "/learn/high-protein",
   "/learn/supplements",
   "/learn/ingredients",
   "/learn/faqs",
