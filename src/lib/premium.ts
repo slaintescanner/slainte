@@ -7,6 +7,10 @@ export type PremiumFeature = {
   image: string;
   title: string;
   body: string;
+  /** Members-area page for this feature. */
+  to?: "/plus/offline" | "/plus/assistant" | "/plus/insights";
+  /** True when the feature works today. */
+  ready?: boolean;
   /** Members-area page for this feature, if it has one. */
   to?: "/plus/offline" | "/plus/assistant" | "/plus/insights";
   /** True when the feature works today rather than showing "Coming soon". */
