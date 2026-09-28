@@ -16,9 +16,8 @@ export const getScanInsights = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<ScanInsights> => {
     const { supabase, userId } = context;
-    const env = process.env["STRIPE_SECRET_KEY_LIVE"] ? "live" : "sandbox";
     const [{ data: live }, { data: sandbox }] = await Promise.all([
-      supabase.rpc("has_active_subscription", { user_uuid: userId, check_env: env }),
+      supabase.rpc("has_active_subscription", { user_uuid: userId, check_env: "live" }),
       supabase.rpc("has_active_subscription", { user_uuid: userId, check_env: "sandbox" }),
     ]);
     if (!live && !sandbox) throw new Response("Members only", { status: 403 });

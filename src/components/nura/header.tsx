@@ -48,6 +48,9 @@ export function Header() {
                 <DropdownMenuItem asChild className="text-sm font-semibold">
                   <Link to="/history">History</Link>
                 </DropdownMenuItem>
+                <DropdownMenuItem asChild className="text-sm font-semibold">
+                  <Link to="/plus">Sláinte+</Link>
+                </DropdownMenuItem>
                 <DropdownMenuItem onSelect={handleSignOut} className="text-sm font-semibold">
                   Sign out
                 </DropdownMenuItem>
