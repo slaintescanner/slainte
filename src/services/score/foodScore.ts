@@ -9,6 +9,8 @@ import {
 import { nutriScore2023, resolveFoodCategory } from "./nutriScore2023";
 import {
   ALCOHOL_FREE_PATTERN,
+  ALCOHOL_BRAND_PATTERN,
+  ALCOHOL_INGREDIENT_PATTERN,
   ALCOHOL_PATTERN,
   BEVERAGE_NAME_PATTERN,
   BREADED_PATTERN,
