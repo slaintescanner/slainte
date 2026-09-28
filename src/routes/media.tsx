@@ -17,6 +17,7 @@ import journalIngredientsList from "@/assets/journal/ingredients-list-hero.jpg";
 import journalProteinBars from "@/assets/journal/protein-bars-hero.jpg";
 import journalSweeteners from "@/assets/journal/sweeteners-hero.jpg";
 import journalEmulsifiers from "@/assets/journal/emulsifiers-hero.jpg";
+import journalHighProtein from "@/assets/journal/high-protein-hero.jpg";
 
 const title = "Media: the Sláinte Journal";
 const description =
@@ -27,6 +28,14 @@ const crumbs = [
 ];
 
 const posts = [
+  {
+    label: "Nutrition",
+    title: "High Protein Doesn't Always Mean Healthy",
+    body: "What high protein and source of protein legally mean, and the sugar, fibre, salt, ingredient and serving checks that come next.",
+    to: "/learn/high-protein",
+    image: journalHighProtein,
+    alt: "Illustrated supermarket shelf of high-protein products with a magnifying glass over a nutrition table",
+  },
   {
     label: "Ingredients",
     title: "Emulsifiers in Food: What Are They and Should You Care?",

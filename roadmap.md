@@ -14,3 +14,4 @@
 - [x] Journal: Are Protein Bars Actually Healthy? (/learn/protein-bars)
 - [x] Journal: How to Read an Ingredients List in Ireland (/learn/ingredients-list-ireland)
 - [x] Journal: Emulsifiers in Food (/learn/emulsifiers)
+- [x] Journal: High Protein Doesn't Always Mean Healthy (/learn/high-protein)
