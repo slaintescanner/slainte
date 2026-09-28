@@ -57,7 +57,7 @@ function PlusHome() {
               <div className="flex justify-between gap-4">
                 <dt className="text-muted-foreground">Plan</dt>
                 <dd className="font-bold text-primary">
-                  {m.plan === "lifetime" ? "Lifetime launch membership" : "Yearly membership"}
+                  {m.isAdmin ? "Admin (full access)" : m.plan === "lifetime" ? "Lifetime launch membership" : "Yearly membership"}
                 </dd>
               </div>
               <div className="flex justify-between gap-4">
