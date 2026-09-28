@@ -93,7 +93,7 @@ function SwapCard({ swap }: { swap: Swap }) {
         </ul>
         <p className="mt-5 flex items-center justify-center gap-2 rounded-full bg-surface px-4 py-2.5 text-sm font-extrabold text-primary">
           <AppleMark className="h-5 w-5 shrink-0" />
-          Sláinte recommends this one
+          Sláinte pick
         </p>
       </Link>
     </li>
