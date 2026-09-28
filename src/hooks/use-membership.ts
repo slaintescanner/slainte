@@ -8,6 +8,7 @@ export type Membership = {
   plan: "yearly" | "lifetime" | null;
   periodEnd: string | null;
   cancelAtPeriodEnd: boolean;
+  isAdmin: boolean;
 };
 
 /** Reads the signed in user's membership row, scoped to the current payments environment. */
@@ -18,6 +19,7 @@ export function useMembership(): Membership {
     plan: null,
     periodEnd: null,
     cancelAtPeriodEnd: false,
+    isAdmin: false,
   });
 
   useEffect(() => {
@@ -37,6 +39,9 @@ export function useMembership(): Membership {
       const { data: userData } = await supabase.auth.getUser();
       const userId = userData.user?.id;
       if (!userId) return done({});
+
+      const { data: isAdmin } = await supabase.rpc("has_role", { _user_id: userId, _role: "admin" });
+      if (isAdmin) return done({ isMember: true, plan: "lifetime", periodEnd: null, isAdmin: true });
 
       const { data } = await supabase
         .from("subscriptions")
