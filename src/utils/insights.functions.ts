@@ -29,16 +29,6 @@ export const getScanInsights = createServerFn({ method: "GET" })
         (s.status === "canceled" && s.current_period_end && new Date(s.current_period_end).getTime() > now),
     );
     if (!adminRow && !subscribed) throw new Response("Members only", { status: 403 });
-export const getScanInsights = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
-  .handler(async ({ context }): Promise<ScanInsights> => {
-    const { supabase, userId } = context;
-    const [{ data: live }, { data: sandbox }, { data: admin }] = await Promise.all([
-      supabase.rpc("has_active_subscription", { user_uuid: userId, check_env: "live" }),
-      supabase.rpc("has_active_subscription", { user_uuid: userId, check_env: "sandbox" }),
-      supabase.rpc("has_role", { _user_id: userId, _role: "admin" }),
-    ]);
-    if (!live && !sandbox && !admin) throw new Response("Members only", { status: 403 });
 
     const { data: scans, error } = await supabase
       .from("scans")
