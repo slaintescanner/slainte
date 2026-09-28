@@ -13,3 +13,4 @@
 - [x] Journal: Artificial Sweeteners Explained (/learn/artificial-sweeteners)
 - [x] Journal: Are Protein Bars Actually Healthy? (/learn/protein-bars)
 - [x] Journal: How to Read an Ingredients List in Ireland (/learn/ingredients-list-ireland)
+- [x] Journal: Emulsifiers in Food (/learn/emulsifiers)

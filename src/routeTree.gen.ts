@@ -46,6 +46,7 @@ import { Route as FoodDrinksRouteImport } from './routes/food.drinks'
 import { Route as FoodProteinBarsRouteImport } from './routes/food.protein-bars'
 import { Route as LearnArtificialSweetenersRouteImport } from './routes/learn.artificial-sweeteners'
 import { Route as LearnENumbersIrelandRouteImport } from './routes/learn.e-numbers-ireland'
+import { Route as LearnEmulsifiersRouteImport } from './routes/learn.emulsifiers'
 import { Route as LearnFaqsRouteImport } from './routes/learn.faqs'
 import { Route as LearnFoodLabelsRouteImport } from './routes/learn.food-labels'
 import { Route as LearnFoodScannerAppsIrelandRouteImport } from './routes/learn.food-scanner-apps-ireland'
@@ -253,6 +254,11 @@ const LearnENumbersIrelandRoute = LearnENumbersIrelandRouteImport.update({
   path: '/learn/e-numbers-ireland',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnEmulsifiersRoute = LearnEmulsifiersRouteImport.update({
+  id: '/learn/emulsifiers',
+  path: '/learn/emulsifiers',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnFaqsRoute = LearnFaqsRouteImport.update({
   id: '/learn/faqs',
   path: '/learn/faqs',
@@ -400,6 +406,7 @@ export interface FileRoutesByFullPath {
   '/food/protein-bars': typeof FoodProteinBarsRoute
   '/learn/artificial-sweeteners': typeof LearnArtificialSweetenersRoute
   '/learn/e-numbers-ireland': typeof LearnENumbersIrelandRoute
+  '/learn/emulsifiers': typeof LearnEmulsifiersRoute
   '/learn/faqs': typeof LearnFaqsRoute
   '/learn/food-labels': typeof LearnFoodLabelsRoute
   '/learn/food-scanner-apps-ireland': typeof LearnFoodScannerAppsIrelandRoute
@@ -459,6 +466,7 @@ export interface FileRoutesByTo {
   '/food/protein-bars': typeof FoodProteinBarsRoute
   '/learn/artificial-sweeteners': typeof LearnArtificialSweetenersRoute
   '/learn/e-numbers-ireland': typeof LearnENumbersIrelandRoute
+  '/learn/emulsifiers': typeof LearnEmulsifiersRoute
   '/learn/faqs': typeof LearnFaqsRoute
   '/learn/food-labels': typeof LearnFoodLabelsRoute
   '/learn/food-scanner-apps-ireland': typeof LearnFoodScannerAppsIrelandRoute
@@ -520,6 +528,7 @@ export interface FileRoutesById {
   '/food/protein-bars': typeof FoodProteinBarsRoute
   '/learn/artificial-sweeteners': typeof LearnArtificialSweetenersRoute
   '/learn/e-numbers-ireland': typeof LearnENumbersIrelandRoute
+  '/learn/emulsifiers': typeof LearnEmulsifiersRoute
   '/learn/faqs': typeof LearnFaqsRoute
   '/learn/food-labels': typeof LearnFoodLabelsRoute
   '/learn/food-scanner-apps-ireland': typeof LearnFoodScannerAppsIrelandRoute
@@ -581,6 +590,7 @@ export interface FileRouteTypes {
     | '/food/protein-bars'
     | '/learn/artificial-sweeteners'
     | '/learn/e-numbers-ireland'
+    | '/learn/emulsifiers'
     | '/learn/faqs'
     | '/learn/food-labels'
     | '/learn/food-scanner-apps-ireland'
@@ -640,6 +650,7 @@ export interface FileRouteTypes {
     | '/food/protein-bars'
     | '/learn/artificial-sweeteners'
     | '/learn/e-numbers-ireland'
+    | '/learn/emulsifiers'
     | '/learn/faqs'
     | '/learn/food-labels'
     | '/learn/food-scanner-apps-ireland'
@@ -700,6 +711,7 @@ export interface FileRouteTypes {
     | '/food/protein-bars'
     | '/learn/artificial-sweeteners'
     | '/learn/e-numbers-ireland'
+    | '/learn/emulsifiers'
     | '/learn/faqs'
     | '/learn/food-labels'
     | '/learn/food-scanner-apps-ireland'
@@ -758,6 +770,7 @@ export interface RootRouteChildren {
   FoodProteinBarsRoute: typeof FoodProteinBarsRoute
   LearnArtificialSweetenersRoute: typeof LearnArtificialSweetenersRoute
   LearnENumbersIrelandRoute: typeof LearnENumbersIrelandRoute
+  LearnEmulsifiersRoute: typeof LearnEmulsifiersRoute
   LearnFaqsRoute: typeof LearnFaqsRoute
   LearnFoodLabelsRoute: typeof LearnFoodLabelsRoute
   LearnFoodScannerAppsIrelandRoute: typeof LearnFoodScannerAppsIrelandRoute
@@ -1043,6 +1056,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnENumbersIrelandRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/emulsifiers': {
+      id: '/learn/emulsifiers'
+      path: '/learn/emulsifiers'
+      fullPath: '/learn/emulsifiers'
+      preLoaderRoute: typeof LearnEmulsifiersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/faqs': {
       id: '/learn/faqs'
       path: '/learn/faqs'
@@ -1260,6 +1280,7 @@ const rootRouteChildren: RootRouteChildren = {
   FoodProteinBarsRoute: FoodProteinBarsRoute,
   LearnArtificialSweetenersRoute: LearnArtificialSweetenersRoute,
   LearnENumbersIrelandRoute: LearnENumbersIrelandRoute,
+  LearnEmulsifiersRoute: LearnEmulsifiersRoute,
   LearnFaqsRoute: LearnFaqsRoute,
   LearnFoodLabelsRoute: LearnFoodLabelsRoute,
   LearnFoodScannerAppsIrelandRoute: LearnFoodScannerAppsIrelandRoute,

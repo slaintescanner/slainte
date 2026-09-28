@@ -16,6 +16,7 @@ import journalENumbers from "@/assets/journal/e-numbers-label-guide.jpg";
 import journalIngredientsList from "@/assets/journal/ingredients-list-hero.jpg";
 import journalProteinBars from "@/assets/journal/protein-bars-hero.jpg";
 import journalSweeteners from "@/assets/journal/sweeteners-hero.jpg";
+import journalEmulsifiers from "@/assets/journal/emulsifiers-hero.jpg";
 
 const title = "Media: the Sláinte Journal";
 const description =
@@ -26,6 +27,14 @@ const crumbs = [
 ];
 
 const posts = [
+  {
+    label: "Ingredients",
+    title: "Emulsifiers in Food: What Are They and Should You Care?",
+    body: "What E322 lecithins and E471 actually do, how emulsifiers are authorised in Ireland and what the gut health research really shows.",
+    to: "/learn/emulsifiers",
+    image: journalEmulsifiers,
+    alt: "Illustration of oil and water separated in one glass and smoothly mixed in another",
+  },
   {
     label: "Labels",
     title: "How to Read an Ingredients List in Ireland",
