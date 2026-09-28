@@ -14,7 +14,10 @@ export type ProductSwaps = {
   isMember: boolean;
 };
 
-/** Public: one swap for everyone, the full list for members (verified server-side). */
+/** Free users (and visitors) see this many swaps before the paywall. */
+export const FREE_SWAP_LIMIT = 3;
+
+/** Public: three swaps for everyone, the full list for members (verified server-side). */
 export const getSwaps = createServerFn({ method: "GET" })
   .inputValidator((input: unknown) =>
     z.object({ barcode: z.string().trim().regex(/^\d{6,14}$/) }).parse(input),
@@ -36,7 +39,7 @@ export const getSwaps = createServerFn({ method: "GET" })
       status: result.status,
       shelf: result.shelf,
       originalScore: result.original?.score ?? null,
-      swaps: isMember ? result.swaps : result.swaps.slice(0, 1),
+      swaps: isMember ? result.swaps : result.swaps.slice(0, FREE_SWAP_LIMIT),
       total: result.swaps.length,
       isMember,
     };

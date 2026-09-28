@@ -128,7 +128,6 @@ function ProductPage() {
 
         <ProductScoreView product={product} servingSize={data.dataLayer?.servingSize} />
 
-        <BetterSwaps barcode={product.barcode} />
 
         {!cosmetic &&
           (!score ||
@@ -141,6 +140,8 @@ function ProductPage() {
 
 
         <RefreshProduct barcode={product.barcode} />
+
+        <BetterSwaps barcode={product.barcode} />
         <div className="flex justify-center pt-2">
           <Link
             to="/scan"
