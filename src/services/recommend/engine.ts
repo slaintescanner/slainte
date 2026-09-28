@@ -152,7 +152,7 @@ export type Templates = Record<string, string>;
 const fmt = (x: number) => (Math.abs(x) >= 10 ? Math.round(x).toString() : (Math.round(x * 10) / 10).toString());
 
 /** Real, measured differences only, most meaningful first. */
-export function reasonsFor(original: SwapProfile, candidate: SwapProfile, templates: Templates, irish: boolean) {
+export function reasonsFor(original: SwapProfile, candidate: SwapProfile, templates: Templates) {
   const out: { code: string; weight: number; text: string }[] = [];
   const add = (code: string, weight: number, x?: number) => {
     const template = templates[code];
@@ -182,5 +182,5 @@ export function reasonsFor(original: SwapProfile, candidate: SwapProfile, templa
 
   const ranked = out.sort((a, b) => b.weight - a.weight).slice(0, 3).map((r) => r.text);
   const headline = templates["higher_score"]?.replace("{x}", String(candidate.score - original.score));
-  return [...(headline ? [headline] : []), ...ranked, ...(irish && templates["irish_available"] ? [templates["irish_available"]] : [])];
+  return [...(headline ? [headline] : []), ...ranked];
 }
