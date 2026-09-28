@@ -7,22 +7,30 @@ export type PremiumFeature = {
   image: string;
   title: string;
   body: string;
+  /** Members-area page for this feature, if it has one. */
+  to?: "/plus/offline" | "/plus/assistant" | "/plus/insights";
+  /** True when the feature works today rather than showing "Coming soon". */
+  ready?: boolean;
 };
 
 export const PREMIUM_FEATURES: PremiumFeature[] = [
   {
     image: offlineApple,
     title: "Offline Scanning",
+    to: "/plus/offline",
     body: "Scan when you are not connected to the internet.",
   },
   {
     image: aiBroccoli,
     title: "AI Shopping Assistance",
+    to: "/plus/assistant",
     body: "Set up meal plans, workout plans and become your personal assistant.",
   },
   {
     image: insightsCarrot,
     title: "Deeper Insights",
+    to: "/plus/insights",
+    ready: true,
     body: "Be productive with the data from the food or products you consume.",
   },
   {

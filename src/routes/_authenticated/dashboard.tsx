@@ -52,10 +52,13 @@ function Dashboard() {
             </Link>
           </Button>
           {membershipLoading ? null : isMember ? (
-            <p className="inline-flex items-center gap-2 rounded-full bg-accent/15 px-4 py-1.5 text-sm font-bold text-accent-foreground">
+            <Link
+              to="/plus"
+              className="inline-flex items-center gap-2 rounded-full bg-accent/15 px-4 py-1.5 text-sm font-bold text-accent-foreground hover:bg-accent/25"
+            >
               <Sparkles className="h-4 w-4" aria-hidden />
-              Sláinte+ member
-            </p>
+              Open Sláinte+
+            </Link>
           ) : (
             <Link
               to="/premium"

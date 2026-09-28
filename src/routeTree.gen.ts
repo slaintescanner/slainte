@@ -33,6 +33,7 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TogetherRouteImport } from './routes/together'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedHistoryRouteImport } from './routes/_authenticated/history'
+import { Route as AuthenticatedPlusRouteImport } from './routes/_authenticated/plus'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as CompareIndexRouteImport } from './routes/compare.index'
 import { Route as CompareCerealRouteImport } from './routes/compare.cereal'
@@ -67,6 +68,10 @@ import { Route as SupplementsCreatineRouteImport } from './routes/supplements.cr
 import { Route as SupplementsMineralsRouteImport } from './routes/supplements.minerals'
 import { Route as SupplementsProteinPowderRouteImport } from './routes/supplements.protein-powder'
 import { Route as SupplementsVitaminsRouteImport } from './routes/supplements.vitamins'
+import { Route as AuthenticatedPlusIndexRouteImport } from './routes/_authenticated/plus.index'
+import { Route as AuthenticatedPlusAssistantRouteImport } from './routes/_authenticated/plus.assistant'
+import { Route as AuthenticatedPlusInsightsRouteImport } from './routes/_authenticated/plus.insights'
+import { Route as AuthenticatedPlusOfflineRouteImport } from './routes/_authenticated/plus.offline'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
@@ -187,6 +192,11 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
 const AuthenticatedHistoryRoute = AuthenticatedHistoryRouteImport.update({
   id: '/history',
   path: '/history',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPlusRoute = AuthenticatedPlusRouteImport.update({
+  id: '/plus',
+  path: '/plus',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
@@ -364,6 +374,29 @@ const SupplementsVitaminsRoute = SupplementsVitaminsRouteImport.update({
   path: '/supplements/vitamins',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedPlusIndexRoute = AuthenticatedPlusIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedPlusRoute,
+} as any)
+const AuthenticatedPlusAssistantRoute =
+  AuthenticatedPlusAssistantRouteImport.update({
+    id: '/assistant',
+    path: '/assistant',
+    getParentRoute: () => AuthenticatedPlusRoute,
+  } as any)
+const AuthenticatedPlusInsightsRoute =
+  AuthenticatedPlusInsightsRouteImport.update({
+    id: '/insights',
+    path: '/insights',
+    getParentRoute: () => AuthenticatedPlusRoute,
+  } as any)
+const AuthenticatedPlusOfflineRoute =
+  AuthenticatedPlusOfflineRouteImport.update({
+    id: '/offline',
+    path: '/offline',
+    getParentRoute: () => AuthenticatedPlusRoute,
+  } as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -401,6 +434,7 @@ export interface FileRoutesByFullPath {
   '/together': typeof TogetherRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/history': typeof AuthenticatedHistoryRoute
+  '/plus': typeof AuthenticatedPlusRouteWithChildren
   '/auth/callback': typeof AuthCallbackRoute
   '/compare/cereal': typeof CompareCerealRoute
   '/compare/protein-bars': typeof CompareProteinBarsRoute
@@ -435,6 +469,10 @@ export interface FileRoutesByFullPath {
   '/food/': typeof FoodIndexRoute
   '/slainte-score/': typeof SlainteScoreIndexRoute
   '/supplements/': typeof SupplementsIndexRoute
+  '/plus/assistant': typeof AuthenticatedPlusAssistantRoute
+  '/plus/insights': typeof AuthenticatedPlusInsightsRoute
+  '/plus/offline': typeof AuthenticatedPlusOfflineRoute
+  '/plus/': typeof AuthenticatedPlusIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -496,6 +534,10 @@ export interface FileRoutesByTo {
   '/food': typeof FoodIndexRoute
   '/slainte-score': typeof SlainteScoreIndexRoute
   '/supplements': typeof SupplementsIndexRoute
+  '/plus/assistant': typeof AuthenticatedPlusAssistantRoute
+  '/plus/insights': typeof AuthenticatedPlusInsightsRoute
+  '/plus/offline': typeof AuthenticatedPlusOfflineRoute
+  '/plus': typeof AuthenticatedPlusIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -525,6 +567,7 @@ export interface FileRoutesById {
   '/together': typeof TogetherRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/history': typeof AuthenticatedHistoryRoute
+  '/_authenticated/plus': typeof AuthenticatedPlusRouteWithChildren
   '/auth/callback': typeof AuthCallbackRoute
   '/compare/cereal': typeof CompareCerealRoute
   '/compare/protein-bars': typeof CompareProteinBarsRoute
@@ -559,6 +602,10 @@ export interface FileRoutesById {
   '/food/': typeof FoodIndexRoute
   '/slainte-score/': typeof SlainteScoreIndexRoute
   '/supplements/': typeof SupplementsIndexRoute
+  '/_authenticated/plus/assistant': typeof AuthenticatedPlusAssistantRoute
+  '/_authenticated/plus/insights': typeof AuthenticatedPlusInsightsRoute
+  '/_authenticated/plus/offline': typeof AuthenticatedPlusOfflineRoute
+  '/_authenticated/plus/': typeof AuthenticatedPlusIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -588,6 +635,7 @@ export interface FileRouteTypes {
     | '/together'
     | '/dashboard'
     | '/history'
+    | '/plus'
     | '/auth/callback'
     | '/compare/cereal'
     | '/compare/protein-bars'
@@ -622,6 +670,10 @@ export interface FileRouteTypes {
     | '/food/'
     | '/slainte-score/'
     | '/supplements/'
+    | '/plus/assistant'
+    | '/plus/insights'
+    | '/plus/offline'
+    | '/plus/'
     | '/api/public/payments/webhook'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
@@ -683,6 +735,10 @@ export interface FileRouteTypes {
     | '/food'
     | '/slainte-score'
     | '/supplements'
+    | '/plus/assistant'
+    | '/plus/insights'
+    | '/plus/offline'
+    | '/plus'
     | '/api/public/payments/webhook'
     | '/lovable/email/transactional/preview'
   id:
@@ -711,6 +767,7 @@ export interface FileRouteTypes {
     | '/together'
     | '/_authenticated/dashboard'
     | '/_authenticated/history'
+    | '/_authenticated/plus'
     | '/auth/callback'
     | '/compare/cereal'
     | '/compare/protein-bars'
@@ -745,6 +802,10 @@ export interface FileRouteTypes {
     | '/food/'
     | '/slainte-score/'
     | '/supplements/'
+    | '/_authenticated/plus/assistant'
+    | '/_authenticated/plus/insights'
+    | '/_authenticated/plus/offline'
+    | '/_authenticated/plus/'
     | '/api/public/payments/webhook'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
@@ -976,6 +1037,13 @@ declare module '@tanstack/react-router' {
       path: '/history'
       fullPath: '/history'
       preLoaderRoute: typeof AuthenticatedHistoryRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/plus': {
+      id: '/_authenticated/plus'
+      path: '/plus'
+      fullPath: '/plus'
+      preLoaderRoute: typeof AuthenticatedPlusRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/auth/callback': {
@@ -1216,6 +1284,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SupplementsVitaminsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/plus/': {
+      id: '/_authenticated/plus/'
+      path: '/'
+      fullPath: '/plus/'
+      preLoaderRoute: typeof AuthenticatedPlusIndexRouteImport
+      parentRoute: typeof AuthenticatedPlusRoute
+    }
+    '/_authenticated/plus/assistant': {
+      id: '/_authenticated/plus/assistant'
+      path: '/assistant'
+      fullPath: '/plus/assistant'
+      preLoaderRoute: typeof AuthenticatedPlusAssistantRouteImport
+      parentRoute: typeof AuthenticatedPlusRoute
+    }
+    '/_authenticated/plus/insights': {
+      id: '/_authenticated/plus/insights'
+      path: '/insights'
+      fullPath: '/plus/insights'
+      preLoaderRoute: typeof AuthenticatedPlusInsightsRouteImport
+      parentRoute: typeof AuthenticatedPlusRoute
+    }
+    '/_authenticated/plus/offline': {
+      id: '/_authenticated/plus/offline'
+      path: '/offline'
+      fullPath: '/plus/offline'
+      preLoaderRoute: typeof AuthenticatedPlusOfflineRouteImport
+      parentRoute: typeof AuthenticatedPlusRoute
+    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -1233,14 +1329,33 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedPlusRouteChildren {
+  AuthenticatedPlusAssistantRoute: typeof AuthenticatedPlusAssistantRoute
+  AuthenticatedPlusInsightsRoute: typeof AuthenticatedPlusInsightsRoute
+  AuthenticatedPlusOfflineRoute: typeof AuthenticatedPlusOfflineRoute
+  AuthenticatedPlusIndexRoute: typeof AuthenticatedPlusIndexRoute
+}
+
+const AuthenticatedPlusRouteChildren: AuthenticatedPlusRouteChildren = {
+  AuthenticatedPlusAssistantRoute: AuthenticatedPlusAssistantRoute,
+  AuthenticatedPlusInsightsRoute: AuthenticatedPlusInsightsRoute,
+  AuthenticatedPlusOfflineRoute: AuthenticatedPlusOfflineRoute,
+  AuthenticatedPlusIndexRoute: AuthenticatedPlusIndexRoute,
+}
+
+const AuthenticatedPlusRouteWithChildren =
+  AuthenticatedPlusRoute._addFileChildren(AuthenticatedPlusRouteChildren)
+
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedHistoryRoute: typeof AuthenticatedHistoryRoute
+  AuthenticatedPlusRoute: typeof AuthenticatedPlusRouteWithChildren
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedHistoryRoute: AuthenticatedHistoryRoute,
+  AuthenticatedPlusRoute: AuthenticatedPlusRouteWithChildren,
 }
 
 const AuthenticatedRouteRouteWithChildren =
