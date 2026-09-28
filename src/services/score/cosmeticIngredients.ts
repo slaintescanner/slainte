@@ -1339,8 +1339,35 @@ const KNOWN: KnownCosmeticIngredient[] = [
     effect: "Some preservatives are common skin allergens, and this one is not named.",
     explanation: "The preservative is not named, so you cannot check it against what you react to.",
   },
+  {
+    match: /glyc[ée]rine?|glycol\b|glycyrrhiz|glycyrrhetinic|trihydroxystearin|triisostearin|tributyl citrate|triacetin|lauryl laurate|stearyl behenate|butyloctanoic|beheneth|undeceth|coco\s*-?\s*glucoside|glucamide|betain|amphodiacetate|phytosterol|glycosaminoglycan|glycosphingolipid|ferment|lactobacillus|royal jelly|molasses|maltose|dextran|flour|beta carotene|acacia|chamomilla|camosine|lactoglobulin/i,
+    name: "Low-concern conditioning ingredient",
+    concern: "none",
+    role: "Conditions, cleans gently or carries the formula",
+    explanation: "A mild, widely used ingredient with no specific concern at cosmetic levels.",
+  },
+  {
+    match: /z[ée]olites?|copper sulfate|calcium sulfate|^zinc$|^aluminum$|^disodium$|erythorbic|^citric$|antioxidant/i,
+    name: "Mineral salt or antioxidant",
+    concern: "none",
+    role: "Adjusts or stabilises the formula",
+    explanation: "A simple salt or antioxidant used in small amounts. Low concern.",
+  },
+  {
+    match: /citronella|limon[èe]ne|isoeugenyl|rose ketone|trimethylbenzenepropanol|cinnamic acid|duftstoffe|allerg[èe]nes|^benzyl$|benzylalcohol/i,
+    name: "Fragrance component",
+    concern: "low",
+    role: "Scent",
+    explanation: "A scent component. Some are declared EU fragrance allergens and can irritate sensitive skin.",
+  },
+  {
+    match: /terephthalylidene|octadecyl di-t-butyl|trimethoxycaprylylsilane|silsesquioxane|oleamido|hydrofluorocarbon|propellant|disulfonate|hexamethylenediamine/i,
+    name: "Functional synthetic",
+    concern: "low",
+    role: "UV filter, antioxidant, coating or propellant",
+    explanation: "A synthetic ingredient permitted at set limits. Low concern for skin, though several are slow to break down.",
+  },
 ];
-
 /** Label fragments that are not ingredients: percentages, headings, addresses, disclaimers. */
 const NOISE_TOKEN =
   /^(?:\d+\s*%\s*(?:or more|and over)?|less than \d+\s*%|ingredients?|extract|oil|may contain|\+\/-|\d{4,}.*|.*\bmerci\b.*|.*schwalbach.*|cincinnati.*|g\d{5,}.*)$/i;
@@ -1349,10 +1376,9 @@ const NOISE_TOKEN =
 export function splitCosmeticIngredients(text: string): string[] {
   return text
     .replace(/&(?:gt|lt|amp|quot|#39);/g, " ")
-    .replace(/(\d)\s*,\s*(\d)/g, "$1$2")
     .replace(/\bingredients?\s*:/i, "")
     .replace(/\([^)]*\)/g, " ")
-    .split(/[,;•·]|\s\/\s|\n/)
+    .split(/(?<!\d),|,(?!\d)|[;•·]|\s\/\s|\n/)
     .map((part) => part.replace(/[().*]+$/g, "").trim())
     .filter((part) => part.length > 1 && part.length < 90)
     .filter((part) => !NOISE_TOKEN.test(part));
