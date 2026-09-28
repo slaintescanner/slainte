@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight } from "lucide-react";
 import { ProductImage } from "@/components/nura/product-image";
 import { getSwaps } from "@/utils/swaps.functions";
-import type { Swap } from "@/services/recommend/swaps.server";
+import type { Swap } from "@/services/recommend/engine";
 import { bandFor } from "@/services/score/thresholds";
 
 /** Better-scoring comparable products. One for everyone, all for members. */

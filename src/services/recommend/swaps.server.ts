@@ -14,21 +14,13 @@ import {
   type SwapCategory,
   type SwapProfile,
   type Templates,
+  type Swap,
 } from "./engine";
+export type { Swap } from "./engine";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Db = SupabaseClient<any>;
 
-export type Swap = {
-  barcode: string;
-  name: string;
-  brand: string | null;
-  imageUrl: string | null;
-  score: number;
-  band: string;
-  gain: number;
-  reasons: string[];
-};
 
 type Context = {
   categories: SwapCategory[];

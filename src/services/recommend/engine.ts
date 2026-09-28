@@ -184,3 +184,14 @@ export function reasonsFor(original: SwapProfile, candidate: SwapProfile, templa
   const headline = templates["higher_score"]?.replace("{x}", String(candidate.score - original.score));
   return [...(headline ? [headline] : []), ...ranked];
 }
+
+export type Swap = {
+  barcode: string;
+  name: string;
+  brand: string | null;
+  imageUrl: string | null;
+  score: number;
+  band: string;
+  gain: number;
+  reasons: string[];
+};

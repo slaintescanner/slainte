@@ -72,6 +72,7 @@ import { Route as AuthenticatedPlusIndexRouteImport } from './routes/_authentica
 import { Route as AuthenticatedPlusAssistantRouteImport } from './routes/_authenticated/plus.assistant'
 import { Route as AuthenticatedPlusInsightsRouteImport } from './routes/_authenticated/plus.insights'
 import { Route as AuthenticatedPlusOfflineRouteImport } from './routes/_authenticated/plus.offline'
+import { Route as AuthenticatedPlusSwapsRouteImport } from './routes/_authenticated/plus.swaps'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
@@ -397,6 +398,11 @@ const AuthenticatedPlusOfflineRoute =
     path: '/offline',
     getParentRoute: () => AuthenticatedPlusRoute,
   } as any)
+const AuthenticatedPlusSwapsRoute = AuthenticatedPlusSwapsRouteImport.update({
+  id: '/swaps',
+  path: '/swaps',
+  getParentRoute: () => AuthenticatedPlusRoute,
+} as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -472,6 +478,7 @@ export interface FileRoutesByFullPath {
   '/plus/assistant': typeof AuthenticatedPlusAssistantRoute
   '/plus/insights': typeof AuthenticatedPlusInsightsRoute
   '/plus/offline': typeof AuthenticatedPlusOfflineRoute
+  '/plus/swaps': typeof AuthenticatedPlusSwapsRoute
   '/plus/': typeof AuthenticatedPlusIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -537,6 +544,7 @@ export interface FileRoutesByTo {
   '/plus/assistant': typeof AuthenticatedPlusAssistantRoute
   '/plus/insights': typeof AuthenticatedPlusInsightsRoute
   '/plus/offline': typeof AuthenticatedPlusOfflineRoute
+  '/plus/swaps': typeof AuthenticatedPlusSwapsRoute
   '/plus': typeof AuthenticatedPlusIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -605,6 +613,7 @@ export interface FileRoutesById {
   '/_authenticated/plus/assistant': typeof AuthenticatedPlusAssistantRoute
   '/_authenticated/plus/insights': typeof AuthenticatedPlusInsightsRoute
   '/_authenticated/plus/offline': typeof AuthenticatedPlusOfflineRoute
+  '/_authenticated/plus/swaps': typeof AuthenticatedPlusSwapsRoute
   '/_authenticated/plus/': typeof AuthenticatedPlusIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -673,6 +682,7 @@ export interface FileRouteTypes {
     | '/plus/assistant'
     | '/plus/insights'
     | '/plus/offline'
+    | '/plus/swaps'
     | '/plus/'
     | '/api/public/payments/webhook'
     | '/lovable/email/transactional/preview'
@@ -738,6 +748,7 @@ export interface FileRouteTypes {
     | '/plus/assistant'
     | '/plus/insights'
     | '/plus/offline'
+    | '/plus/swaps'
     | '/plus'
     | '/api/public/payments/webhook'
     | '/lovable/email/transactional/preview'
@@ -805,6 +816,7 @@ export interface FileRouteTypes {
     | '/_authenticated/plus/assistant'
     | '/_authenticated/plus/insights'
     | '/_authenticated/plus/offline'
+    | '/_authenticated/plus/swaps'
     | '/_authenticated/plus/'
     | '/api/public/payments/webhook'
     | '/lovable/email/transactional/preview'
@@ -1312,6 +1324,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPlusOfflineRouteImport
       parentRoute: typeof AuthenticatedPlusRoute
     }
+    '/_authenticated/plus/swaps': {
+      id: '/_authenticated/plus/swaps'
+      path: '/swaps'
+      fullPath: '/plus/swaps'
+      preLoaderRoute: typeof AuthenticatedPlusSwapsRouteImport
+      parentRoute: typeof AuthenticatedPlusRoute
+    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -1333,6 +1352,7 @@ interface AuthenticatedPlusRouteChildren {
   AuthenticatedPlusAssistantRoute: typeof AuthenticatedPlusAssistantRoute
   AuthenticatedPlusInsightsRoute: typeof AuthenticatedPlusInsightsRoute
   AuthenticatedPlusOfflineRoute: typeof AuthenticatedPlusOfflineRoute
+  AuthenticatedPlusSwapsRoute: typeof AuthenticatedPlusSwapsRoute
   AuthenticatedPlusIndexRoute: typeof AuthenticatedPlusIndexRoute
 }
 
@@ -1340,6 +1360,7 @@ const AuthenticatedPlusRouteChildren: AuthenticatedPlusRouteChildren = {
   AuthenticatedPlusAssistantRoute: AuthenticatedPlusAssistantRoute,
   AuthenticatedPlusInsightsRoute: AuthenticatedPlusInsightsRoute,
   AuthenticatedPlusOfflineRoute: AuthenticatedPlusOfflineRoute,
+  AuthenticatedPlusSwapsRoute: AuthenticatedPlusSwapsRoute,
   AuthenticatedPlusIndexRoute: AuthenticatedPlusIndexRoute,
 }
 

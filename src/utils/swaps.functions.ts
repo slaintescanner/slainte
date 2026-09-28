@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import type { Swap } from "@/services/recommend/swaps.server";
+import type { Swap } from "@/services/recommend/engine";
 
 export type ProductSwaps = {
   status: "ok" | "no_shelf" | "no_match";
