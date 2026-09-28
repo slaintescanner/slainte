@@ -32,6 +32,7 @@ const paths = [
   "/learn/artificial-sweeteners",
   "/learn/protein-bars",
   "/learn/ingredients-list-ireland",
+  "/learn/emulsifiers",
   "/learn/supplements",
   "/learn/ingredients",
   "/learn/faqs",
