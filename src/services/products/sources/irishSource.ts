@@ -22,7 +22,7 @@ function variants(barcode: string): string[] {
 }
 
 export async function lookupIrishCatalogue(barcode: string): Promise<SourceFragment | null> {
-  const supabase = client();
+  const supabase = await client();
   const { data, error } = await supabase
     .from("nura_irish_products")
     .select("*")
