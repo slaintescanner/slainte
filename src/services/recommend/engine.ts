@@ -74,6 +74,8 @@ export type SwapProfile = {
   additiveCount: number;
   sweetenerCount: number;
   nonFood: boolean;
+  /** Sláinte catalogue category (e.g. "yogurt"), used to keep swaps like-for-like. */
+  baseCategory?: string | null;
 };
 
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
@@ -109,6 +111,7 @@ export function profileOf(product: Product): SwapProfile | null {
     additiveCount: nonFood ? 0 : additives.length,
     sweetenerCount: nonFood ? 0 : sweetenerCodes(additives).length,
     nonFood,
+    baseCategory: product.category?.toLowerCase() ?? null,
   };
 }
 

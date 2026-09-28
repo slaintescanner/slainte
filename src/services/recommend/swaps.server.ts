@@ -160,6 +160,11 @@ export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS): Pro
   const seen = new Set<string>();
   const ranked = ((data ?? []) as Stored[])
     .filter((c) => c.nutrition_profile && c.nutrition_profile.nonFood === origProfile.nonFood)
+    .filter((c) => {
+      const a = origProfile.baseCategory;
+      const b = c.nutrition_profile.baseCategory;
+      return !a || !b || a === b;
+    })
     .filter((c) => passesRules(origProfile, c.nutrition_profile, rules, shelf?.purpose ?? null))
     .filter((c) => {
       const key = `${(c.brand ?? "").toLowerCase()}|${c.product_name.toLowerCase()}`;
