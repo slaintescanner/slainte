@@ -87,12 +87,58 @@ const BY_NAME: Map<string, AdditiveRecord> = (() => {
   return map;
 })();
 
+/**
+ * Codes that appear on labels but sit outside the 308-record master: generic
+ * family numbers, legacy colours and substances printed with an E-style code.
+ */
+const SUPPLEMENT: AdditiveMasterRecord[] = [
+  ["E428", "Gelatine", "thickener", 90, "low_attention", "animal_derived", "Gelling protein from animal collagen. Not an EU additive number, but often printed as one. Low attention, not suitable for vegetarians."],
+  ["E572", "Magnesium stearate", "anti-caking agent", 85, "low_attention", "", "Flow agent that stops powders sticking, common in supplements. Low attention."],
+  ["E342", "Ammonium phosphates", "acidity regulator", 75, "moderate_attention", "phosphate", "Phosphate salt used as a raising agent or yeast food. Moderate attention because phosphate intake adds up across processed foods."],
+  ["E164", "Saffron", "colour", 90, "low_attention", "naturally_sourced_or_naturally_occurring_colour", "Colour and flavour from the saffron crocus. Low attention."],
+  ["E916", "Calcium iodate", "flour treatment", 80, "low_attention", "", "Source of iodine used in some regions. Low attention at permitted levels."],
+  ["E510", "Ammonium chloride", "flour treatment", 78, "moderate_attention", "", "Salty mineral used in liquorice and as a yeast food. Moderate attention in large amounts."],
+  ["E930", "Calcium peroxide", "flour treatment", 70, "moderate_attention", "", "Flour treatment agent. Not listed for EU food use, so its presence usually means an import label."],
+  ["E553", "Talc", "anti-caking agent", 80, "low_attention", "", "Mineral anti-caking agent used in small amounts. Low attention."],
+  ["E443", "Brominated vegetable oil", "emulsifier", 25, "high_attention", "", "Emulsifier once used in citrus drinks. Not authorised for food in the EU."],
+  ["E927", "Carbamide", "flour treatment", 80, "low_attention", "", "Used in chewing gum. Low attention at permitted levels."],
+  ["E329", "Magnesium lactate", "acidity regulator", 90, "low_attention", "", "Mineral salt of lactic acid. Low attention."],
+  ["E233", "Thiabendazole", "preservative", 30, "high_attention", "", "Fungicide once used on citrus skins. No longer authorised as a food additive in the EU."],
+  ["E636", "Maltol", "flavour enhancer", 80, "low_attention", "", "Sweet, caramel-like flavour enhancer. Low attention."],
+  ["E125", "Ponceau SX", "colour", 30, "high_attention", "synthetic_colour", "Synthetic red dye not authorised for food in the EU."],
+  ["E111", "Orange GGN", "colour", 30, "high_attention", "synthetic_colour", "Synthetic orange dye not authorised for food in the EU."],
+  ["E144", "Citrus red 2", "colour", 30, "high_attention", "synthetic_colour", "Synthetic dye not authorised for food in the EU."],
+  ["E145", "Orange B", "colour", 30, "high_attention", "synthetic_colour", "Synthetic dye not authorised for food in the EU."],
+  ["E152", "Black 7984", "colour", 30, "high_attention", "synthetic_colour", "Synthetic black dye not authorised for food in the EU."],
+].map(([e, n, c, s, b, f, x]) => {
+  const unauthorised = (s as number) <= 30 || e === "E930";
+  return {
+    e, n, c, fc: c, s, b, f, x,
+    rl: unauthorised ? "regulatory_attention" : "low",
+    st: unauthorised ? "not_currently_authorised_for_food" : "listed_in_union_framework",
+    rn: unauthorised ? "Not currently authorised as a food additive in the EU." : "",
+    k: String(e).toLowerCase(),
+    a: "",
+  } as unknown as AdditiveMasterRecord;
+});
+
+const SUPPLEMENT_BY_KEY = new Map(SUPPLEMENT.map((row) => [normalizeKey(row.e), toRecord(row)]));
+
+/** Generic family codes, for example E150 or E472, resolve to their first listed member. */
+function familyRecord(key: string): AdditiveRecord | undefined {
+  const row = ADDITIVE_MASTER.find((r) => normalizeKey(r.e).startsWith(key));
+  return row ? toRecord(row) : undefined;
+}
+
 export function additiveByCode(code: string): AdditiveRecord | undefined {
-  const direct = BY_KEY.get(normalizeKey(code));
+  const key = normalizeKey(code);
+  const direct = BY_KEY.get(key) ?? SUPPLEMENT_BY_KEY.get(key) ?? familyRecord(key);
   if (direct) return direct;
   // Fall back to the base number when a lettered variant is not on file.
   const base = code.toUpperCase().match(/E\s?(\d{3})/);
-  return base ? BY_KEY.get(normalizeKey(`e${base[1]}`)) : undefined;
+  if (!base) return undefined;
+  const baseKey = normalizeKey(`e${base[1]}`);
+  return BY_KEY.get(baseKey) ?? SUPPLEMENT_BY_KEY.get(baseKey) ?? familyRecord(baseKey);
 }
 
 /** Finds an additive record from a plain ingredient name, for example "aspartame". */
