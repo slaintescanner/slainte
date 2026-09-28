@@ -81,13 +81,18 @@ export function ContactForm() {
     }
     setSending(true);
     const { data: userData } = await supabase.auth.getUser();
+    if (!userData.user) {
+      setSending(false);
+      setError("Please sign in to send a message.");
+      return;
+    }
     const { error: insertError } = await supabase.from("contact_messages").insert({
       topic: parsed.data.topic,
       product_name: parsed.data.productName || null,
       brand: parsed.data.brand || null,
       message: parsed.data.message,
       email: parsed.data.email,
-      user_id: userData.user?.id ?? null,
+      user_id: userData.user.id,
     });
     setSending(false);
     if (insertError) {
