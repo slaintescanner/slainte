@@ -8,3 +8,4 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+- Sláinte+ features live under src/routes/_authenticated/plus.*, wrapped in MembersOnly (display gate); member-only data server functions must also check has_active_subscription server-side, because the UI gate alone does not protect data.
