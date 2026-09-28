@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSession } from "@/hooks/use-session";
+import { AppleMark } from "@/components/nura/logo";
 import { ProductImage } from "@/components/nura/product-image";
 import { getSwaps } from "@/utils/swaps.functions";
 import type { Swap } from "@/services/recommend/engine";
@@ -38,16 +39,16 @@ export function BetterSwaps({ barcode }: { barcode: string }) {
       {data.shelf ? (
         <p className="mt-1 text-sm text-muted-foreground">Compared with other {data.shelf.toLowerCase()}.</p>
       ) : null}
-      <ul className="-mx-6 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-2 sm:-mx-8 sm:px-8">
+      <ul className="-mx-6 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 sm:-mx-8 sm:px-8">
         {data.swaps.map((swap) => (
           <SwapCard key={swap.barcode} swap={swap} />
         ))}
         {locked ? (
-          <li className="flex w-64 shrink-0 snap-start flex-col items-center justify-center rounded-2xl border border-dashed border-accent-foreground/40 bg-background p-5 text-center">
+          <li className="flex w-[82%] max-w-80 shrink-0 snap-center flex-col items-center justify-center rounded-[2rem] border-2 border-dashed border-accent-foreground/40 bg-background p-5 text-center">
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/20 text-accent-foreground">
               <Lock className="h-4 w-4" aria-hidden />
             </span>
-            <p className="mt-3 text-sm font-extrabold text-primary">
+            <p className="mt-4 text-lg font-extrabold text-primary">
               See all {data.total} better options with Sláinte+
             </p>
             {user ? (
@@ -67,24 +68,33 @@ export function BetterSwaps({ barcode }: { barcode: string }) {
 }
 
 function SwapCard({ swap }: { swap: Swap }) {
+  const tier = bandFor(swap.score);
   return (
-    <li className="w-64 shrink-0 snap-start">
+    <li className="w-[82%] max-w-80 shrink-0 snap-center sm:w-72">
       <Link
         to="/product/$barcode"
         params={{ barcode: swap.barcode }}
-        className="flex h-full flex-col rounded-2xl border border-border bg-background p-4 transition-colors hover:border-accent-foreground/50"
+        className="flex h-full flex-col items-center rounded-[2rem] border-2 border-accent bg-background p-6 text-center shadow-lift transition-transform hover:-translate-y-0.5"
       >
-        <div className="flex items-start justify-between gap-3">
-          <ProductImage src={swap.imageUrl ?? undefined} alt={swap.name} className="h-16 w-16 shrink-0 rounded-xl border border-border p-1" />
-          <span className={`text-2xl font-extrabold tabular-nums ${bandFor(swap.score).text}`}>{swap.score}</span>
+        <div className="flex h-[112px] w-[112px] items-center justify-center overflow-hidden rounded-[1.6rem] border border-border bg-card p-2.5">
+          <ProductImage src={swap.imageUrl ?? undefined} alt={swap.name} className="h-full w-full object-contain" />
         </div>
-        <p className="mt-3 line-clamp-2 font-bold text-primary">{swap.name}</p>
-        {swap.brand ? <p className="truncate text-xs font-bold text-muted-foreground">{swap.brand}</p> : null}
-        <ul className="mt-2 space-y-0.5 text-xs text-muted-foreground">
-          {swap.reasons.slice(0, 2).map((r) => (
-            <li key={r}>{r}</li>
+        <p className="mt-5 line-clamp-2 text-sm font-bold uppercase tracking-[0.14em] text-primary">{swap.name}</p>
+        {swap.brand ? <p className="mt-1 truncate text-xs font-bold text-muted-foreground">{swap.brand}</p> : null}
+        <p className={`mt-4 text-6xl font-extrabold leading-none tabular-nums ${tier.text}`}>{swap.score}</p>
+        <p className="mt-2 text-sm font-bold text-muted-foreground">/ 100</p>
+        <p className={`mt-3 text-sm font-extrabold uppercase tracking-[0.16em] ${tier.text}`}>{tier.band}</p>
+        <ul className="mt-4 flex flex-wrap justify-center gap-2">
+          {swap.reasons.slice(0, 3).map((r) => (
+            <li key={r} className="rounded-full bg-risk-free/12 px-3 py-1.5 text-xs font-bold text-risk-free">
+              {r}
+            </li>
           ))}
         </ul>
+        <p className="mt-5 flex items-center justify-center gap-2 rounded-full bg-surface px-4 py-2.5 text-sm font-extrabold text-primary">
+          <AppleMark className="h-5 w-5 shrink-0" />
+          Sláinte pick
+        </p>
       </Link>
     </li>
   );
