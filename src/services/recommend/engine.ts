@@ -1,0 +1,186 @@
+/**
+ * Sláinte swap engine. Pure functions only: categorise a product into a
+ * comparable shelf, build its comparison profile from the app's own scoring,
+ * and explain the real differences between two products.
+ */
+import type { Product } from "@/services/products/types";
+import { calculateFoodScore } from "@/services/score/foodScore";
+import { calculateCosmeticScore, isCosmeticProduct, isHouseholdProduct } from "@/services/score/cosmeticScore";
+import { additivesFromIngredients, sweetenerCodes } from "@/services/score/additives";
+import { bandFor } from "@/services/score/thresholds";
+
+export const ALGORITHM_VERSION = "v2";
+/** A swap must beat the original by at least this many points. */
+export const MIN_SCORE_GAIN = 8;
+export const MAX_SWAPS = 5;
+
+export type SwapCategory = {
+  id: string;
+  slug: string;
+  name: string;
+  root: string;
+  purpose: string | null;
+  keywords: string[];
+  excludes: string[];
+};
+
+const NON_FOOD_ROOTS = new Set(["personal_care", "household"]);
+
+function normalise(text: string): string {
+  return ` ${text.toLowerCase().replace(/[^a-z0-9%]+/g, " ").trim()} `;
+}
+
+function contains(haystack: string, needle: string): boolean {
+  const n = normalise(needle).trim();
+  return n.length > 0 && haystack.includes(` ${n} `);
+}
+
+/** Longest matching keyword wins; a product never crosses food / non-food. */
+export function categorise(
+  product: Product,
+  categories: SwapCategory[],
+): { category: SwapCategory; confidence: "high" | "medium" } | null {
+  const household = isHouseholdProduct(product);
+  const cosmetic = !household && isCosmeticProduct(product);
+  const wantRoot = household ? "household" : cosmetic ? "personal_care" : null;
+  const name = normalise(`${product.name} ${product.brand ?? ""}`);
+  const extra = normalise(product.category ?? "");
+
+  let best: { category: SwapCategory; len: number; confidence: "high" | "medium" } | null = null;
+  for (const category of categories) {
+    if (wantRoot ? category.root !== wantRoot : NON_FOOD_ROOTS.has(category.root)) continue;
+    if (category.excludes.some((ex) => contains(name, ex))) continue;
+    for (const keyword of category.keywords) {
+      const inName = contains(name, keyword);
+      const inCategory = !inName && contains(extra, keyword);
+      if (!inName && !inCategory) continue;
+      const len = keyword.length + (inName ? 100 : 0);
+      if (!best || len > best.len) best = { category, len, confidence: inName ? "high" : "medium" };
+    }
+  }
+  return best ? { category: best.category, confidence: best.confidence } : null;
+}
+
+export type SwapProfile = {
+  score: number;
+  band: string;
+  protein: number | null;
+  sugar: number | null;
+  fibre: number | null;
+  saturatedFat: number | null;
+  salt: number | null;
+  calories: number | null;
+  ingredientCount: number | null;
+  additiveCount: number;
+  sweetenerCount: number;
+  nonFood: boolean;
+};
+
+const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+
+/** Profile from the same scoring the product page shows. Null when unscoreable. */
+export function profileOf(product: Product): SwapProfile | null {
+  const nonFood = isHouseholdProduct(product) || isCosmeticProduct(product);
+  const n = product.nutriments ?? {};
+  let score: number | null = null;
+  if (nonFood) {
+    score = calculateCosmeticScore(product)?.score ?? null;
+  } else {
+    const hasNutrition = [n.energyKcal100g, n.sugars100g, n.saturatedFat100g, n.salt100g].some(
+      (v) => typeof v === "number",
+    );
+    if (hasNutrition) score = calculateFoodScore(product).score;
+  }
+  if (score === null) return null;
+
+  const text = product.ingredientsText?.trim();
+  const ingredientCount = text ? text.split(/,(?![^()]*\))/).filter((s) => s.trim()).length : null;
+  const additives = [...new Set([...product.additives, ...additivesFromIngredients(text)])];
+  return {
+    score,
+    band: bandFor(score).band,
+    protein: num(n.protein100g),
+    sugar: num(n.sugars100g),
+    fibre: num(n.fibre100g),
+    saturatedFat: num(n.saturatedFat100g),
+    salt: num(n.salt100g),
+    calories: num(n.energyKcal100g),
+    ingredientCount,
+    additiveCount: nonFood ? 0 : additives.length,
+    sweetenerCount: nonFood ? 0 : sweetenerCodes(additives).length,
+    nonFood,
+  };
+}
+
+/** Irish (539) and UK (50) barcode prefixes. */
+export function isIrishOrUk(barcode: string): boolean {
+  const code = barcode.replace(/^0+/, "").padStart(13, "0");
+  return code.startsWith("539") || code.startsWith("50");
+}
+
+export type Rule = { metric: string; operator: string; threshold: number };
+
+const METRIC: Record<string, keyof SwapProfile> = {
+  sugar: "sugar",
+  salt: "salt",
+  saturated_fat: "saturatedFat",
+  protein: "protein",
+  fibre: "fibre",
+  calories: "calories",
+  artificial_sweetener_count: "sweetenerCount",
+  additive_count: "additiveCount",
+};
+
+/** A candidate must not break the shelf's own rules, nor lose the shelf's purpose. */
+export function passesRules(original: SwapProfile, candidate: SwapProfile, rules: Rule[], purpose: string | null) {
+  for (const rule of rules) {
+    const key = METRIC[rule.metric];
+    if (!key) continue;
+    const value = candidate[key];
+    if (typeof value !== "number") continue;
+    if (rule.operator === ">" && value > rule.threshold) return false;
+    if (rule.operator === "<" && value < rule.threshold) return false;
+  }
+  if (purpose === "protein" && original.protein !== null) {
+    if (candidate.protein === null || candidate.protein < original.protein * 0.8) return false;
+  }
+  return true;
+}
+
+export type Templates = Record<string, string>;
+
+const fmt = (x: number) => (Math.abs(x) >= 10 ? Math.round(x).toString() : (Math.round(x * 10) / 10).toString());
+
+/** Real, measured differences only, most meaningful first. */
+export function reasonsFor(original: SwapProfile, candidate: SwapProfile, templates: Templates) {
+  const out: { code: string; weight: number; text: string }[] = [];
+  const add = (code: string, weight: number, x?: number) => {
+    const template = templates[code];
+    if (template) out.push({ code, weight, text: template.replace("{x}", x === undefined ? "" : fmt(x)) });
+  };
+  const drop = (a: number | null, b: number | null) => (a !== null && b !== null ? a - b : 0);
+
+  const sugar = drop(original.sugar, candidate.sugar);
+  if (sugar >= 2) add("lower_sugar", sugar * 2, sugar);
+  const sat = drop(original.saturatedFat, candidate.saturatedFat);
+  if (sat >= 1) add("lower_saturated_fat", sat * 3, sat);
+  const salt = drop(original.salt, candidate.salt);
+  if (salt >= 0.2) add("lower_salt", salt * 20, salt);
+  const protein = -drop(original.protein, candidate.protein);
+  if (protein >= 2) add("higher_protein", protein * 2, protein);
+  const fibre = -drop(original.fibre, candidate.fibre);
+  if (fibre >= 1.5) add("higher_fibre", fibre * 3, fibre);
+  const kcal = drop(original.calories, candidate.calories);
+  if (kcal >= 40) add("fewer_calories", kcal / 10, kcal);
+  if (original.sweetenerCount > 0 && candidate.sweetenerCount === 0) add("no_sweeteners", 12);
+  else if (original.sweetenerCount > candidate.sweetenerCount)
+    add("fewer_sweeteners", 6, original.sweetenerCount - candidate.sweetenerCount);
+  const additives = original.additiveCount - candidate.additiveCount;
+  if (additives >= 2) add("fewer_additives", additives * 2, additives);
+  const simpler = drop(original.ingredientCount, candidate.ingredientCount);
+  if (simpler >= 4) add("simpler_ingredients", simpler, simpler);
+
+  const ranked = out.sort((a, b) => b.weight - a.weight).slice(0, 3).map((r) => r.text);
+  const headline = templates["higher_score"]?.replace("{x}", String(candidate.score - original.score));
+  return [...(headline ? [headline] : []), ...ranked];
+}
