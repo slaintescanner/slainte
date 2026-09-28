@@ -165,6 +165,12 @@ export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS): Pro
       const b = c.nutrition_profile.baseCategory;
       return !a || !b || a === b;
     })
+    // Same kind of thing: a drink never replaces a bar, so energy density must be in range.
+    .filter((c) => {
+      const a = origProfile.calories;
+      const b = c.nutrition_profile.calories;
+      return origProfile.nonFood || a === null || b === null || a < 60 || b >= a * 0.35;
+    })
     .filter((c) => passesRules(origProfile, c.nutrition_profile, rules, shelf?.purpose ?? null))
     .filter((c) => {
       const key = `${(c.brand ?? "").toLowerCase()}|${c.product_name.toLowerCase()}`;
