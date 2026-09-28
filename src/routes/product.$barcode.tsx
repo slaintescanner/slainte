@@ -17,6 +17,7 @@ import { PersonalLabelScan } from "@/components/nura/personal-label-scan";
 import { FrontPhotoIdentify } from "@/components/nura/front-photo-identify";
 
 import { LabelCapture } from "@/components/nura/label-capture";
+import { BetterSwaps } from "@/components/nura/better-swaps";
 
 
 const productQuery = (barcode: string) =>
@@ -126,6 +127,8 @@ function ProductPage() {
         </header>
 
         <ProductScoreView product={product} servingSize={data.dataLayer?.servingSize} />
+
+        <BetterSwaps barcode={product.barcode} />
 
         {!cosmetic &&
           (!score ||

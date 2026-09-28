@@ -3,7 +3,6 @@ import {
   Block,
   CardGrid,
   Disclaimer,
-  PageCta,
   PageHero,
   PageShell,
   Points,
@@ -38,8 +37,9 @@ function RecommendationsPage() {
             <p>A score tells you where a product lands.</p>
             <p>A recommendation helps you decide what to look at next.</p>
             <p>
-              When Sláinte identifies a product with a weaker score, it can show comparable products
-              that score better according to the same methodology.
+              When a product scores Poor or Bad, Sláinte shows a comparable product from the same shelf
+              that scores better using the same method. Sláinte+ members see every better option on
+              every product, and swaps for their own lowest-scoring scans.
             </p>
           </>
         }
@@ -52,7 +52,7 @@ function RecommendationsPage() {
       </Block>
 
       <Block title="Recommendations should be comparable">
-        <p>Sláinte recommendations should prioritise products that are genuinely comparable.</p>
+        <p>Every product is placed on one of more than 150 shelves, from Greek yoghurt and sliced bread to shower gel and washing-up liquid. A swap only ever comes from the same shelf, and food is never swapped for a wash or a cleaner.</p>
         <div className="pt-6">
           <CardGrid
             columns={2}
@@ -67,6 +67,17 @@ function RecommendationsPage() {
                 title: "Protein bar to salad",
                 body: "Different purpose, so the comparison tells you very little.",
               },
+            ]}
+          />
+        </div>
+        <div className="pt-6">
+          <Points
+            items={[
+              "Same shelf, and the same kind of product: a chocolate milk never replaces a chocolate bar",
+              "At least 8 points higher on the Sláinte Score",
+              "No worse on the reason people buy it, so a protein bar swap keeps its protein",
+              "Irish and UK products ranked first",
+              "If nothing qualifies, Sláinte says so rather than suggesting filler",
             ]}
           />
         </div>
@@ -93,7 +104,7 @@ function RecommendationsPage() {
           />
         </div>
         <p className="pt-6">
-          The exact factors shown depend on the category and Sláinte's published methodology.
+          Only real, measured differences per 100 g are listed, such as "7 g less sugar per 100 g" or "No artificial sweeteners detected". Brand never affects the ranking, and there are no paid placements.
         </p>
       </Block>
 
@@ -112,7 +123,6 @@ function RecommendationsPage() {
         circumstances unless Sláinte explicitly introduces a validated personalisation feature.
       </Disclaimer>
 
-      <PageCta title="Find the better option. Understand why." />
     </PageShell>
   );
 }

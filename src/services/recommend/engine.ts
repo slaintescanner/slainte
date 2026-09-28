@@ -74,6 +74,8 @@ export type SwapProfile = {
   additiveCount: number;
   sweetenerCount: number;
   nonFood: boolean;
+  /** Sláinte catalogue category (e.g. "yogurt"), used to keep swaps like-for-like. */
+  baseCategory?: string | null;
 };
 
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
@@ -109,6 +111,7 @@ export function profileOf(product: Product): SwapProfile | null {
     additiveCount: nonFood ? 0 : additives.length,
     sweetenerCount: nonFood ? 0 : sweetenerCodes(additives).length,
     nonFood,
+    baseCategory: product.category?.toLowerCase() ?? null,
   };
 }
 
@@ -184,3 +187,14 @@ export function reasonsFor(original: SwapProfile, candidate: SwapProfile, templa
   const headline = templates["higher_score"]?.replace("{x}", String(candidate.score - original.score));
   return [...(headline ? [headline] : []), ...ranked];
 }
+
+export type Swap = {
+  barcode: string;
+  name: string;
+  brand: string | null;
+  imageUrl: string | null;
+  score: number;
+  band: string;
+  gain: number;
+  reasons: string[];
+};
