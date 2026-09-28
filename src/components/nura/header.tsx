@@ -9,11 +9,13 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useSession } from "@/hooks/use-session";
+import { useMembership } from "@/hooks/use-membership";
 import { supabase } from "@/integrations/supabase/client";
 
 export function Header() {
   const { user, loading } = useSession();
   const navigate = useNavigate();
+  const { isMember } = useMembership();
   const queryClient = useQueryClient();
 
   async function handleSignOut() {
@@ -49,7 +51,7 @@ export function Header() {
                   <Link to="/history">History</Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild className="text-sm font-semibold">
-                  <Link to="/plus">Sláinte+</Link>
+                  {isMember ? <Link to="/plus">Sláinte+</Link> : <Link to="/premium">Become a member</Link>}
                 </DropdownMenuItem>
                 <DropdownMenuItem onSelect={handleSignOut} className="text-sm font-semibold">
                   Sign out

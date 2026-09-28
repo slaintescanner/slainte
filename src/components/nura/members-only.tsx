@@ -1,7 +1,6 @@
-import type { ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
-import { ArrowLeft, Lock } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { useEffect, type ReactNode } from "react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { ArrowLeft } from "lucide-react";
 import { Header } from "@/components/nura/header";
 import { useMembership, type Membership } from "@/hooks/use-membership";
 
@@ -18,6 +17,22 @@ export function MembersOnly({
   children: (membership: Membership) => ReactNode;
 }) {
   const membership = useMembership();
+  const navigate = useNavigate();
+  const blocked = !membership.loading && !membership.isMember;
+
+  // Free users never see member pages; send them to the membership page.
+  useEffect(() => {
+    if (blocked) void navigate({ to: "/premium", replace: true });
+  }, [blocked, navigate]);
+
+  if (!membership.isMember) {
+    return (
+      <>
+        <Header />
+        <main className="mx-auto w-full max-w-4xl px-5 pb-24 pt-10 sm:px-8" />
+      </>
+    );
+  }
 
   return (
     <>
@@ -37,34 +52,9 @@ export function MembersOnly({
         {lead ? (
           <p className="mx-auto max-w-2xl pt-4 text-center text-base text-muted-foreground sm:text-lg">{lead}</p>
         ) : null}
-        <div className="pt-10">
-          {membership.loading ? (
-            <p className="text-center text-sm text-muted-foreground">Checking your membership…</p>
-          ) : membership.isMember ? (
-            children(membership)
-          ) : (
-            <Locked />
-          )}
-        </div>
+        <div className="pt-10">{children(membership)}</div>
       </main>
     </>
-  );
-}
-
-function Locked() {
-  return (
-    <div className="mx-auto max-w-xl rounded-[2rem] border border-border bg-card p-8 text-center">
-      <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-accent/20 text-accent-foreground">
-        <Lock className="h-5 w-5" aria-hidden />
-      </span>
-      <h2 className="mt-5 text-xl font-extrabold text-primary">This is part of Sláinte+</h2>
-      <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-        Members get Deeper Insights, AI Shopping Assistance and Offline Scanning as each one arrives.
-      </p>
-      <Button asChild className="mt-6 h-12 rounded-full px-7 text-sm font-bold">
-        <Link to="/premium">Become a member</Link>
-      </Button>
-    </div>
   );
 }
 
