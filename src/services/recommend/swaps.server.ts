@@ -140,7 +140,8 @@ export type SwapResult = {
 
 export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS): Promise<SwapResult> {
   const original = await ensureProfile(db, barcode);
-  if (!original || !original.subcategory_id || original.slainte_score === null) {
+  // Only offer swaps when we're sure which shelf the product is on.
+  if (!original || !original.subcategory_id || original.slainte_score === null || original.category_confidence !== "high") {
     return { status: "no_shelf", shelf: null, original: null, swaps: [] };
   }
   const ctx = await context(db);
@@ -169,7 +170,7 @@ export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS): Pro
     .filter((c) => {
       const a = origProfile.calories;
       const b = c.nutrition_profile.calories;
-      return origProfile.nonFood || a === null || b === null || a < 60 || b >= a * 0.35;
+      return origProfile.nonFood || a === null || b === null || a < 60 || b >= a * 0.5;
     })
     .filter((c) => passesRules(origProfile, c.nutrition_profile, rules, shelf?.purpose ?? null))
     .filter((c) => {
