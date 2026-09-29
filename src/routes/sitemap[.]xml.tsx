@@ -49,6 +49,53 @@ const paths = [
   "/cookies",
 ];
 
+const lastmod: Record<string, string> = {
+  "/": "2026-09-16",
+  "/how-slainte-works": "2026-09-15",
+  "/slainte-score": "2026-09-15",
+  "/slainte-score/explained": "2026-09-15",
+  "/methodology": "2026-09-21",
+  "/scan": "2026-09-16",
+  "/recommendations": "2026-09-28",
+  "/compare": "2026-09-15",
+  "/compare/protein-bars": "2026-09-15",
+  "/compare/cereal": "2026-09-15",
+  "/compare/protein-powder": "2026-09-15",
+  "/compare/supplements": "2026-09-15",
+  "/compare/vitamins": "2026-09-15",
+  "/food": "2026-09-15",
+  "/food/protein-bars": "2026-09-15",
+  "/food/cereal": "2026-09-15",
+  "/food/drinks": "2026-09-15",
+  "/supplements": "2026-09-15",
+  "/supplements/vitamins": "2026-09-15",
+  "/supplements/minerals": "2026-09-15",
+  "/supplements/protein-powder": "2026-09-15",
+  "/supplements/creatine": "2026-09-15",
+  "/learn/nutrition": "2026-09-15",
+  "/learn/food-labels": "2026-09-21",
+  "/learn/food-scanner-apps-ireland": "2026-09-21",
+  "/learn/irish-supermarkets": "2026-09-21",
+  "/learn/ultra-processed-foods-ireland": "2026-09-22",
+  "/learn/e-numbers-ireland": "2026-09-23",
+  "/learn/artificial-sweeteners": "2026-09-24",
+  "/learn/protein-bars": "2026-09-26",
+  "/learn/ingredients-list-ireland": "2026-09-26",
+  "/learn/emulsifiers": "2026-09-28",
+  "/learn/preservatives": "2026-09-29",
+  "/learn/high-protein": "2026-09-28",
+  "/learn/supplements": "2026-09-15",
+  "/learn/ingredients": "2026-09-21",
+  "/learn/faqs": "2026-09-21",
+  "/story": "2026-09-21",
+  "/media": "2026-09-29",
+  "/faq": "2026-09-15",
+  "/contact": "2026-09-17",
+  "/privacy": "2026-09-15",
+  "/terms": "2026-09-02",
+  "/cookies": "2026-09-15",
+};
+
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
@@ -60,7 +107,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths
-  .map((path) => `  <url><loc>${origin}${path === "/" ? "/" : path}</loc></url>`)
+  .map((path) => `  <url><loc>${origin}${path}</loc>${lastmod[path] ? `<lastmod>${lastmod[path]}</lastmod>` : ""}</url>`)
   .join("\n")}
 </urlset>`;
         return new Response(body, {

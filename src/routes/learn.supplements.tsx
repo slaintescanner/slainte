@@ -25,7 +25,7 @@ export const Route = createFileRoute("/learn/supplements")({
     ...pageHead({ title, description, path: "/learn/supplements", type: "article" }),
     scripts: [
       breadcrumbJsonLd(crumbs),
-      articleJsonLd({ headline: "Supplement Guide", description, reviewed: "2026-08-14" }),
+      articleJsonLd({ headline: "Supplement Guide", description, path: "/learn/supplements", reviewed: "2026-08-14" }),
     ],
   }),
   component: SupplementGuidePage,

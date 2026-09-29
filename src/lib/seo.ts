@@ -1,4 +1,5 @@
 import shareCard from "@/assets/slainte-social-preview.png.asset.json";
+import { JOURNAL } from "@/lib/journal";
 
 const SITE_ORIGIN = "https://tryslainte.com";
 const SHARE_IMAGE = `${SITE_ORIGIN}${shareCard.url}`;
@@ -17,6 +18,8 @@ export function pageHead({
   type?: string;
 }) {
   const url = `${SITE_ORIGIN}${path}`;
+  const hero = JOURNAL[path]?.image;
+  const image = hero ? new URL(hero, SITE_ORIGIN).toString() : SHARE_IMAGE;
   return {
     meta: [
       { title },
@@ -25,9 +28,9 @@ export function pageHead({
       { property: "og:description", content: description },
       { property: "og:type", content: type },
       { property: "og:url", content: url },
-      { property: "og:image", content: SHARE_IMAGE },
+      { property: "og:image", content: image },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: SHARE_IMAGE },
+      { name: "twitter:image", content: image },
     ] as MetaEntry[],
     links: [{ rel: "canonical", href: url }],
   };
@@ -70,11 +73,16 @@ export function articleJsonLd({
   headline,
   description,
   reviewed,
+  path,
 }: {
   headline: string;
   description: string;
   reviewed: string;
+  path?: string;
 }) {
+  const entry = path ? JOURNAL[path] : undefined;
+  const url = path ? `${SITE_ORIGIN}${path}` : undefined;
+  const image = entry?.image ? new URL(entry.image, SITE_ORIGIN).toString() : SHARE_IMAGE;
   return {
     type: "application/ld+json",
     children: JSON.stringify({
@@ -82,8 +90,17 @@ export function articleJsonLd({
       "@type": "Article",
       headline,
       description,
-      dateModified: reviewed,
-      publisher: { "@type": "Organization", name: "Sláinte" },
+      datePublished: entry?.published ?? reviewed,
+      dateModified: entry?.updated ?? reviewed,
+      author: { "@type": "Organization", name: "Sláinte Editorial", url: SITE_ORIGIN },
+      publisher: {
+        "@type": "Organization",
+        name: "Sláinte",
+        url: SITE_ORIGIN,
+        logo: { "@type": "ImageObject", url: `${SITE_ORIGIN}/favicon.png` },
+      },
+      image,
+      ...(url ? { mainEntityOfPage: { "@type": "WebPage", "@id": url } } : {}),
     }),
   };
 }

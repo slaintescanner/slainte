@@ -108,7 +108,7 @@ export const Route = createFileRoute("/learn/food-scanner-apps-ireland")({
       articleJsonLd({
         headline: "Best Food Scanner Apps in Ireland: A 2026 Guide",
         description,
-        reviewed: "2026-09-21",
+        path: "/learn/food-scanner-apps-ireland", reviewed: "2026-09-21",
       }),
       faqJsonLd(faqs),
     ],

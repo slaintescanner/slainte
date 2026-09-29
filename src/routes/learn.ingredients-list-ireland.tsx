@@ -61,7 +61,7 @@ export const Route = createFileRoute("/learn/ingredients-list-ireland")({
     ...pageHead({ title, description, path, type: "article" }),
     scripts: [
       breadcrumbJsonLd(crumbs),
-      articleJsonLd({ headline, description, reviewed: "2026-09-26" }),
+      articleJsonLd({ headline, description, path: "/learn/ingredients-list-ireland", reviewed: "2026-09-26" }),
       faqJsonLd(faqs),
     ],
   }),
