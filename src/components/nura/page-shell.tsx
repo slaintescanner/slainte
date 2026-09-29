@@ -79,8 +79,11 @@ function JournalByline() {
   if (!entry) return null;
   return (
     <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
-      Published <time dateTime={entry.published}>{formatDate(entry.published)}</time> · Updated{" "}
-      <time dateTime={entry.updated}>{formatDate(entry.updated)}</time> · Sláinte Editorial
+      {"Published "}
+      <time dateTime={entry.published}>{formatDate(entry.published)}</time>
+      {" · Updated\u00A0"}
+      <time dateTime={entry.updated}>{formatDate(entry.updated)}</time>
+      {" · Sláinte Editorial"}
     </p>
   );
 }
