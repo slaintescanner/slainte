@@ -81,6 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "google-site-verification", content: "r9BX3Nnw09SIxCEWthCsoQ1eG3wt6UhroHzABW7x1hs" },
       { title: "Sláinte: Make every choice count" },
       {
         name: "description",
