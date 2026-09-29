@@ -91,7 +91,7 @@ export const Route = createFileRoute("/learn/faqs")({
       articleJsonLd({
         headline: "Nutrition Questions Answered: Labels, Sugar, Salt and Supplements in Ireland",
         description,
-        reviewed: "2026-09-21",
+        path: "/learn/faqs", reviewed: "2026-09-21",
       }),
       faqJsonLd(faqs),
     ],

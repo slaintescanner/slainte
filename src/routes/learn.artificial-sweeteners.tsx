@@ -99,7 +99,7 @@ export const Route = createFileRoute("/learn/artificial-sweeteners")({
     ...pageHead({ title, description, path, type: "article" }),
     scripts: [
       breadcrumbJsonLd(crumbs),
-      articleJsonLd({ headline, description, reviewed: "2026-09-24" }),
+      articleJsonLd({ headline, description, path: "/learn/artificial-sweeteners", reviewed: "2026-09-24" }),
       faqJsonLd(faqs),
     ],
   }),

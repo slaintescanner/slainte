@@ -59,7 +59,7 @@ export const Route = createFileRoute("/learn/food-labels")({
       articleJsonLd({
         headline: "How to Read a Food Label: The Complete Irish and EU Guide",
         description,
-        reviewed: "2026-09-21",
+        path: "/learn/food-labels", reviewed: "2026-09-21",
       }),
       faqJsonLd(faqs),
     ],

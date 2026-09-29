@@ -140,7 +140,7 @@ export const Route = createFileRoute("/learn/ultra-processed-foods-ireland")({
       articleJsonLd({
         headline: "Ultra-Processed Foods in Ireland: How to Spot Them on a Food Label",
         description,
-        reviewed: "2026-09-22",
+        path: "/learn/ultra-processed-foods-ireland", reviewed: "2026-09-22",
       }),
       faqJsonLd(faqs),
     ],

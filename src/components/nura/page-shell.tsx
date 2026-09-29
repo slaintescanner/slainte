@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { JOURNAL, formatDate } from "@/lib/journal";
 import { ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Header } from "./header";
@@ -33,7 +34,10 @@ export function PageShell({ children }: { children: ReactNode }) {
   return (
     <>
       <Header />
-      <main>{children}</main>
+      <main>
+        {children}
+        <JournalFooter />
+      </main>
       <Footer />
     </>
   );
@@ -42,7 +46,45 @@ export function PageShell({ children }: { children: ReactNode }) {
 
 
 
+function useJournalEntry() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  return JOURNAL[pathname.replace(/\/$/, "")];
+}
+
+/** Sources and related reading shown at the end of Journal articles. */
+function JournalFooter() {
+  const entry = useJournalEntry();
+  if (!entry || entry.ownFooter) return null;
+  return (
+    <>
+      {entry.related.length ? (
+        <RelatedLinks
+          title="Keep reading"
+          links={entry.related.map((link) => ({
+            label: link.label.charAt(0).toUpperCase() + link.label.slice(1),
+            to: link.to,
+          }))}
+        />
+      ) : null}
+      {entry.sources.length ? (
+        <Sources sources={entry.sources} reviewed={formatDate(entry.updated)} />
+      ) : null}
+    </>
+  );
+}
+
 /** Page hero: single H1 and the direct 80 to 120 word answer. */
+function JournalByline() {
+  const entry = useJournalEntry();
+  if (!entry) return null;
+  return (
+    <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
+      Published <time dateTime={entry.published}>{formatDate(entry.published)}</time> · Updated{" "}
+      <time dateTime={entry.updated}>{formatDate(entry.updated)}</time> · Sláinte Editorial
+    </p>
+  );
+}
+
 export function PageHero({
   h1,
   lead,
@@ -58,6 +100,7 @@ export function PageHero({
     <Section className={cn("pt-14 sm:pt-20", className)}>
       <Reveal className="mx-auto max-w-4xl text-center">
         <h1 className="text-4xl font-extrabold leading-[1.02] text-primary sm:text-5xl">{h1}</h1>
+        <JournalByline />
         {lead ? (
           <p className="mt-6 text-lg font-extrabold leading-tight text-accent-foreground sm:text-xl">
             {lead}

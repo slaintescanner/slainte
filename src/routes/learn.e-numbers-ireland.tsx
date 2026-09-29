@@ -103,7 +103,7 @@ export const Route = createFileRoute("/learn/e-numbers-ireland")({
       articleJsonLd({
         headline: "What Are E Numbers? A Simple Guide for Irish Shoppers",
         description,
-        reviewed: "2026-09-23",
+        path: "/learn/e-numbers-ireland", reviewed: "2026-09-23",
       }),
       faqJsonLd(faqs),
     ],

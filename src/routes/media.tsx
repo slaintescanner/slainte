@@ -20,7 +20,7 @@ import journalEmulsifiers from "@/assets/journal/emulsifiers-hero.jpg";
 import journalPreservatives from "@/assets/journal/preservatives-hero.jpg";
 import journalHighProtein from "@/assets/journal/high-protein-hero.jpg";
 
-const title = "Media: the Sláinte Journal";
+const title = "Irish Food & Nutrition Guides | Sláinte Journal";
 const description =
   "The latest Sláinte guides to food scanners, ingredients, labels, nutrition questions and transparent product scoring.";
 const crumbs = [
@@ -149,7 +149,29 @@ const posts = [
 export const Route = createFileRoute("/media")({
   head: () => ({
     ...pageHead({ title, description, path: "/media" }),
-    scripts: [breadcrumbJsonLd(crumbs)],
+    scripts: [
+      breadcrumbJsonLd(crumbs),
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "The Sláinte Journal",
+          description,
+          url: "https://tryslainte.com/media",
+          mainEntity: {
+            "@type": "ItemList",
+            numberOfItems: posts.length,
+            itemListElement: posts.map((post, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: post.title,
+              url: `https://tryslainte.com${post.to}`,
+            })),
+          },
+        }),
+      },
+    ],
   }),
   component: MediaPage,
 });
@@ -164,8 +186,8 @@ function MediaPage() {
     <PageShell>
       <PageHero
         className="pb-10 sm:pb-12"
-        h1="The Sláinte Journal"
-        lead="Plain-language guides to the stuff on your shelves."
+        h1="Irish Food, Ingredients & Nutrition Guides"
+        lead="The Sláinte Journal: plain-language guides to the stuff on your shelves."
         intro={
           <>
             <p>

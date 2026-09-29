@@ -51,7 +51,7 @@ export const Route = createFileRoute("/learn/protein-bars")({
     ...pageHead({ title, description, path, type: "article" }),
     scripts: [
       breadcrumbJsonLd(crumbs),
-      articleJsonLd({ headline, description, reviewed: "2026-09-25" }),
+      articleJsonLd({ headline, description, path: "/learn/protein-bars", reviewed: "2026-09-25" }),
       faqJsonLd(faqs),
     ],
   }),

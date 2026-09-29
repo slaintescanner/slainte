@@ -47,7 +47,7 @@ export const Route = createFileRoute("/learn/emulsifiers")({
     ...pageHead({ title, description, path, type: "article" }),
     scripts: [
       breadcrumbJsonLd(crumbs),
-      articleJsonLd({ headline, description, reviewed: "2026-09-27" }),
+      articleJsonLd({ headline, description, path: "/learn/emulsifiers", reviewed: "2026-09-27" }),
       faqJsonLd(faqs),
     ],
   }),

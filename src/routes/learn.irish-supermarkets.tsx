@@ -52,7 +52,7 @@ export const Route = createFileRoute("/learn/irish-supermarkets")({
       articleJsonLd({
         headline: "Irish Supermarkets Worth Knowing: A 2026 Shopper's Guide",
         description,
-        reviewed: "2026-09-21",
+        path: "/learn/irish-supermarkets", reviewed: "2026-09-21",
       }),
       faqJsonLd(faqs),
     ],

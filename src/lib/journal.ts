@@ -1,0 +1,148 @@
+import labels from "@/assets/journal-labels.jpg";
+import ingredients from "@/assets/journal-ingredients.jpg";
+import irish from "@/assets/journal-irish.jpg";
+import scanners from "@/assets/journal/food-scanner-apps-ireland.jpg";
+import basket from "@/assets/journal/irish-basket.jpg";
+import upf from "@/assets/journal/ultra-processed-foods-ireland.jpg";
+import eNumbers from "@/assets/journal/e-numbers-label-guide.jpg";
+import ingredientsList from "@/assets/journal/ingredients-list-hero.jpg";
+import proteinBars from "@/assets/journal/protein-bars-hero.jpg";
+import sweeteners from "@/assets/journal/sweeteners-hero.jpg";
+import emulsifiers from "@/assets/journal/emulsifiers-hero.jpg";
+import preservatives from "@/assets/journal/preservatives-hero.jpg";
+import highProtein from "@/assets/journal/high-protein-hero.jpg";
+
+export type Link = { label: string; to: string };
+export type Source = { label: string; href: string };
+
+export type JournalEntry = {
+  /** Hero image shown on the article (and used for sharing / Article schema). */
+  image?: string;
+  /** Real dates from the article's edit history (YYYY-MM-DD). */
+  published: string;
+  updated: string;
+  /** Related reading appended near the bottom of the article. */
+  related: Link[];
+  /** Primary sources for the facts the article already states. */
+  sources: Source[];
+  /** Page already renders its own Sources and related links. */
+  ownFooter?: boolean;
+};
+
+const S = {
+  fic: { label: "Regulation (EU) No 1169/2011 on food information to consumers (EUR-Lex)", href: "https://eur-lex.europa.eu/eli/reg/2011/1169/oj" },
+  additivesReg: { label: "Regulation (EC) No 1333/2008 on food additives (EUR-Lex)", href: "https://eur-lex.europa.eu/eli/reg/2008/1333/oj" },
+  claimsReg: { label: "Regulation (EC) No 1924/2006 on nutrition and health claims (EUR-Lex)", href: "https://eur-lex.europa.eu/eli/reg/2006/1924/oj" },
+  ecAdditives: { label: "European Commission food additives database", href: "https://food.ec.europa.eu/food-safety/food-improvement-agents/additives/database_en" },
+  efsaAdditives: { label: "EFSA: food additives", href: "https://www.efsa.europa.eu/en/topics/topic/food-additives" },
+  efsaSweeteners: { label: "EFSA: sweeteners", href: "https://www.efsa.europa.eu/en/topics/topic/sweeteners" },
+  whoAspartame: { label: "WHO: aspartame hazard and risk assessment results (2023)", href: "https://www.who.int/news/item/14-07-2023-aspartame-hazard-and-risk-assessment-results-released" },
+  fsaiLabelling: { label: "FSAI: food labelling guidance", href: "https://www.fsai.ie/business-advice/labelling" },
+  nova: { label: "Monteiro et al. (2019), Ultra-processed foods: what they are and how to identify them, Public Health Nutrition", href: "https://doi.org/10.1017/S1368980018003762" },
+  efsaDrv: { label: "EFSA dietary reference values", href: "https://www.efsa.europa.eu/en/topics/topic/dietary-reference-values" },
+};
+
+const L = {
+  labels: { label: "how to read a food label", to: "/learn/food-labels" },
+  list: { label: "reading an ingredients list", to: "/learn/ingredients-list-ireland" },
+  eNumbers: { label: "what E numbers are", to: "/learn/e-numbers-ireland" },
+  sweeteners: { label: "artificial sweeteners explained", to: "/learn/artificial-sweeteners" },
+  preservatives: { label: "preservatives in food", to: "/learn/preservatives" },
+  emulsifiers: { label: "emulsifiers in food", to: "/learn/emulsifiers" },
+  upf: { label: "spotting ultra-processed foods", to: "/learn/ultra-processed-foods-ireland" },
+  bars: { label: "are protein bars healthy?", to: "/learn/protein-bars" },
+  highProtein: { label: "what high protein really means", to: "/learn/high-protein" },
+  ingredients: { label: "additives and ingredients explained", to: "/learn/ingredients" },
+  scanners: { label: "food scanner apps in Ireland", to: "/learn/food-scanner-apps-ireland" },
+  supermarkets: { label: "Irish supermarkets worth knowing", to: "/learn/irish-supermarkets" },
+  faqs: { label: "nutrition questions, answered", to: "/learn/faqs" },
+  methodology: { label: "how the Sláinte Score is calculated", to: "/methodology" },
+  score: { label: "the Sláinte Score", to: "/slainte-score" },
+  scan: { label: "scan a product", to: "/scan" },
+  compare: { label: "compare products side by side", to: "/compare" },
+  compareBars: { label: "compare protein bars", to: "/compare/protein-bars" },
+  food: { label: "browse food categories", to: "/food" },
+};
+
+export const JOURNAL: Record<string, JournalEntry> = {
+  "/learn/preservatives": {
+    image: preservatives, published: "2026-09-29", updated: "2026-09-29",
+    related: [L.eNumbers, L.list, L.emulsifiers, L.upf, L.scan],
+    sources: [S.additivesReg, S.ecAdditives, S.efsaAdditives, S.fic],
+  },
+  "/learn/high-protein": {
+    image: highProtein, published: "2026-09-28", updated: "2026-09-28",
+    related: [L.bars, L.sweeteners, L.list, L.labels, L.compareBars],
+    sources: [S.claimsReg, S.fic, S.efsaDrv],
+  },
+  "/learn/emulsifiers": {
+    image: emulsifiers, published: "2026-09-28", updated: "2026-09-28",
+    related: [L.eNumbers, L.preservatives, L.upf, L.list, L.scan],
+    sources: [S.additivesReg, S.ecAdditives, S.efsaAdditives],
+  },
+  "/learn/ingredients-list-ireland": {
+    image: ingredientsList, published: "2026-09-26", updated: "2026-09-26",
+    related: [L.eNumbers, L.sweeteners, L.preservatives, L.emulsifiers, L.scan],
+    sources: [S.fic, S.fsaiLabelling, S.additivesReg],
+  },
+  "/learn/protein-bars": {
+    image: proteinBars, published: "2026-09-26", updated: "2026-09-26",
+    related: [L.highProtein, L.sweeteners, L.list, L.upf, L.compareBars],
+    sources: [S.claimsReg, S.fic, S.efsaSweeteners],
+  },
+  "/learn/artificial-sweeteners": {
+    image: sweeteners, published: "2026-09-24", updated: "2026-09-24",
+    related: [L.eNumbers, L.bars, L.list, L.preservatives, L.scan],
+    sources: [S.efsaSweeteners, S.whoAspartame, S.additivesReg, S.fic],
+  },
+  "/learn/e-numbers-ireland": {
+    image: eNumbers, published: "2026-09-23", updated: "2026-09-23",
+    related: [L.preservatives, L.emulsifiers, L.sweeteners, L.list, L.scan],
+    sources: [S.additivesReg, S.ecAdditives, S.efsaAdditives, S.fic],
+  },
+  "/learn/ultra-processed-foods-ireland": {
+    image: upf, published: "2026-09-22", updated: "2026-09-22",
+    related: [L.ingredients, L.list, L.bars, L.eNumbers, L.food],
+    sources: [S.nova, S.fic],
+  },
+  "/learn/food-scanner-apps-ireland": {
+    image: scanners, published: "2026-09-21", updated: "2026-09-21",
+    related: [L.methodology, L.labels, L.score, L.list, L.scan],
+    sources: [],
+  },
+  "/learn/irish-supermarkets": {
+    image: irish, published: "2026-09-21", updated: "2026-09-21",
+    related: [L.labels, L.list, L.scanners, L.compare],
+    sources: [],
+  },
+  "/learn/food-labels": {
+    image: labels, published: "2026-08-16", updated: "2026-09-21",
+    related: [L.list, L.eNumbers, L.highProtein, L.scanners, L.scan],
+    sources: [S.fic, S.fsaiLabelling, S.claimsReg],
+  },
+  "/learn/ingredients": {
+    image: ingredients, published: "2026-08-16", updated: "2026-09-21",
+    related: [L.eNumbers, L.list, L.sweeteners, L.upf, L.scan],
+    sources: [S.additivesReg, S.ecAdditives, S.efsaAdditives],
+  },
+  "/learn/faqs": {
+    image: basket, published: "2026-08-16", updated: "2026-09-21",
+    related: [L.labels, L.highProtein, L.upf, L.list, L.compare],
+    sources: [S.fic, S.claimsReg, S.efsaDrv],
+  },
+  "/learn/nutrition": {
+    published: "2026-08-15", updated: "2026-09-15", related: [], sources: [], ownFooter: true,
+  },
+  "/learn/supplements": {
+    published: "2026-08-15", updated: "2026-09-15", related: [], sources: [], ownFooter: true,
+  },
+};
+
+export function formatDate(iso: string) {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-IE", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}

@@ -57,7 +57,7 @@ export const Route = createFileRoute("/learn/ingredients")({
       articleJsonLd({
         headline: "Ingredients Explained: Additives, E Numbers and INCI Names",
         description,
-        reviewed: "2026-09-21",
+        path: "/learn/ingredients", reviewed: "2026-09-21",
       }),
       faqJsonLd(faqs),
     ],
