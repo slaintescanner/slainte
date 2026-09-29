@@ -17,6 +17,7 @@ import journalIngredientsList from "@/assets/journal/ingredients-list-hero.jpg";
 import journalProteinBars from "@/assets/journal/protein-bars-hero.jpg";
 import journalSweeteners from "@/assets/journal/sweeteners-hero.jpg";
 import journalEmulsifiers from "@/assets/journal/emulsifiers-hero.jpg";
+import journalPreservatives from "@/assets/journal/preservatives-hero.jpg";
 import journalHighProtein from "@/assets/journal/high-protein-hero.jpg";
 
 const title = "Media: the Sláinte Journal";
@@ -28,6 +29,14 @@ const crumbs = [
 ];
 
 const posts = [
+  {
+    label: "Ingredients",
+    title: "Preservatives in Food: What They Do and Why They're Used",
+    body: "What E250 sodium nitrite, E202 potassium sorbate and E211 sodium benzoate actually do, and why one preservative never tells you the whole story.",
+    to: "/learn/preservatives",
+    image: journalPreservatives,
+    alt: "Illustration of jam, sliced ham, juice and bread behind a large blank ingredients label",
+  },
   {
     label: "Nutrition",
     title: "High Protein Doesn't Always Mean Healthy",
