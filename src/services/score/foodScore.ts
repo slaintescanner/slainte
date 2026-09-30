@@ -376,7 +376,14 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
   if (isAlcoholic(product)) ceilings.push(SCORE_CAPS.alcoholMax);
   const processedMeat = isProcessedMeat(product);
   const meatPreservatives = processedMeat
-    ? [...new Set(flagged.map((item) => item.code.toUpperCase()).filter((code) => MEAT_PRESERVATIVE_CODES.test(code)))]
+    ? [
+        ...new Set(
+          additiveTags
+            .map((tag) => tag.toUpperCase().replace(/^[A-Z]{2}:/, "").replace(/\s/g, ""))
+            .filter((code) => MEAT_PRESERVATIVE_CODES.test(code))
+            .map((code) => code.match(/^E\d{3}/)![0]),
+        ),
+      ]
     : [];
   if (processedMeat) {
     ceilings.push(meatPreservatives.length > 0 ? SCORE_CAPS.preservedMeatMax : SCORE_CAPS.processedMeatMax);
