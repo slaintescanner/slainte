@@ -18,6 +18,7 @@ import journalProteinBars from "@/assets/journal/protein-bars-hero.jpg";
 import journalSweeteners from "@/assets/journal/sweeteners-hero.jpg";
 import journalEmulsifiers from "@/assets/journal/emulsifiers-hero.jpg";
 import journalPreservatives from "@/assets/journal/preservatives-hero.jpg";
+import journalCommonAdditives from "@/assets/journal/common-additives-hero.jpg";
 import journalHighProtein from "@/assets/journal/high-protein-hero.jpg";
 
 const title = "Irish Food & Nutrition Guides | Sláinte Journal";
@@ -29,6 +30,14 @@ const crumbs = [
 ];
 
 const posts = [
+  {
+    label: "Ingredients",
+    title: "10 Common Food Additives on Irish Food Labels, Explained",
+    body: "What E300, E322, E415, E621, E950 and five more common additives actually are, what they do and how to read them on a label.",
+    to: "/learn/common-food-additives-ireland",
+    image: journalCommonAdditives,
+    alt: "Illustration of an ingredients label surrounded by an orange, a lemon, jam, chocolate, noodles and a soft drink can",
+  },
   {
     label: "Ingredients",
     title: "Preservatives in Food: What They Do and Why They're Used",

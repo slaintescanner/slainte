@@ -11,6 +11,7 @@ import sweeteners from "@/assets/journal/sweeteners-hero.jpg";
 import emulsifiers from "@/assets/journal/emulsifiers-hero.jpg";
 import preservatives from "@/assets/journal/preservatives-hero.jpg";
 import highProtein from "@/assets/journal/high-protein-hero.jpg";
+import commonAdditives from "@/assets/journal/common-additives-hero.jpg";
 
 export type Link = { label: string; to: string };
 export type Source = { label: string; href: string };
@@ -53,6 +54,7 @@ const L = {
   bars: { label: "are protein bars healthy?", to: "/learn/protein-bars" },
   highProtein: { label: "what high protein really means", to: "/learn/high-protein" },
   ingredients: { label: "additives and ingredients explained", to: "/learn/ingredients" },
+  common: { label: "10 common food additives explained", to: "/learn/common-food-additives-ireland" },
   scanners: { label: "food scanner apps in Ireland", to: "/learn/food-scanner-apps-ireland" },
   supermarkets: { label: "Irish supermarkets worth knowing", to: "/learn/irish-supermarkets" },
   faqs: { label: "nutrition questions, answered", to: "/learn/faqs" },
@@ -65,9 +67,22 @@ const L = {
 };
 
 export const JOURNAL: Record<string, JournalEntry> = {
+  "/learn/common-food-additives-ireland": {
+    image: commonAdditives, published: "2026-09-30", updated: "2026-09-30",
+    related: [L.eNumbers, L.list, L.emulsifiers, L.preservatives, L.sweeteners, L.methodology, L.scan],
+    sources: [
+      { label: "European Commission: EU rules on food additives", href: "https://food.ec.europa.eu/food-safety/food-improvement-agents/additives/eu-rules_en" },
+      S.ecAdditives,
+      { label: "FSAI: Food additives", href: "https://www.fsai.ie/business-advice/running-a-food-business/food-safety-and-hygiene/additives" },
+      { label: "FSAI: Labelling requirements for food additives", href: "https://www.fsai.ie/business-advice/running-a-food-business/food-safety-and-hygiene/additives/labelling-requirements" },
+      { label: "FSAI: Nitrates and nitrites", href: "https://www.fsai.ie/business-advice/running-a-food-business/food-safety-and-hygiene/additives/nitrates-and-nitrites" },
+      { label: "EFSA: Re-evaluation of acesulfame K (E 950) as food additive (2025)", href: "https://www.efsa.europa.eu/en/plain-language-summary/re-evaluation-acesulfame-k-e-950-food-additive" },
+      { label: "EFSA: Re-evaluation of salt of aspartame-acesulfame (E 962) as food additive (2026)", href: "https://www.efsa.europa.eu/en/plain-language-summary/re-evaluation-salt-aspartame-acesulfame-e-962-food-additive" },
+    ],
+  },
   "/learn/preservatives": {
     image: preservatives, published: "2026-09-29", updated: "2026-09-29",
-    related: [L.eNumbers, L.list, L.emulsifiers, L.upf, L.scan],
+    related: [L.common, L.eNumbers, L.list, L.emulsifiers, L.upf, L.scan],
     sources: [S.additivesReg, S.ecAdditives, S.efsaAdditives, S.fic],
   },
   "/learn/high-protein": {
@@ -77,7 +92,7 @@ export const JOURNAL: Record<string, JournalEntry> = {
   },
   "/learn/emulsifiers": {
     image: emulsifiers, published: "2026-09-28", updated: "2026-09-28",
-    related: [L.eNumbers, L.preservatives, L.upf, L.list, L.scan],
+    related: [L.common, L.eNumbers, L.preservatives, L.upf, L.list, L.scan],
     sources: [S.additivesReg, S.ecAdditives, S.efsaAdditives],
   },
   "/learn/ingredients-list-ireland": {
@@ -92,12 +107,12 @@ export const JOURNAL: Record<string, JournalEntry> = {
   },
   "/learn/artificial-sweeteners": {
     image: sweeteners, published: "2026-09-24", updated: "2026-09-24",
-    related: [L.eNumbers, L.bars, L.list, L.preservatives, L.scan],
+    related: [L.common, L.eNumbers, L.bars, L.list, L.preservatives, L.scan],
     sources: [S.efsaSweeteners, S.whoAspartame, S.additivesReg, S.fic],
   },
   "/learn/e-numbers-ireland": {
     image: eNumbers, published: "2026-09-23", updated: "2026-09-23",
-    related: [L.preservatives, L.emulsifiers, L.sweeteners, L.list, L.scan],
+    related: [L.common, L.preservatives, L.emulsifiers, L.sweeteners, L.list, L.scan],
     sources: [S.additivesReg, S.ecAdditives, S.efsaAdditives, S.fic],
   },
   "/learn/ultra-processed-foods-ireland": {
