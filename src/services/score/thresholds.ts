@@ -145,7 +145,22 @@ export const SCORE_CAPS = {
   breadedMax: 74,
   /** An alcoholic drink is never presented as anything but Bad. */
   alcoholMax: 20,
+  /** A sausage, ham, bacon or other processed meat is never presented as Excellent. */
+  processedMeatMax: 74,
+  /** A processed meat with sulphites, nitrites or phosphate binders stays in Poor. */
+  preservedMeatMax: 49,
 } as const;
+
+/**
+ * Sausages, cured and reformed meats. Their protein flatters the nutrition
+ * score, so they get no clean-label headroom and are never presented as Excellent.
+ */
+export const PROCESSED_MEAT_PATTERN =
+  /\bsausages?\b|\bchipolatas?\b|\bfrankfurters?\b|\bhot ?dogs?\b|\bwieners?\b|\bbratwurst\b|\bbacon\b|\brashers?\b|\bham\b|\bgammon\b|\bsalami\b|\bpepperoni\b|\bchorizo\b|\bprosciutto\b|\bpancetta\b|\bpastrami\b|\bcorned beef\b|luncheon meat|\bspam\b|\bblack pudding\b|\bwhite pudding\b|\bp[aâ]t[eé]\b|\bdeli (meats?|slices?)\b|\bcooked (chicken|turkey) slices?\b|\bmeatballs?\b|\bburgers?\b|\bprocessed meat|\bcharcuterie\b|\bcured meat|\bsaucisson\b|\bkabanos\b/i;
+
+/** Sulphites E220 to E228, nitrites and nitrates E249 to E252, phosphates E338 to E341 and E450 to E452. */
+export const MEAT_PRESERVATIVE_CODES =
+  /^E(22[0-8]|249|25[0-2]|33[89]|34[01]|45[0-2])/i;
 
 
 /**

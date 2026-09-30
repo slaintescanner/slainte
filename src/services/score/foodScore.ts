@@ -18,7 +18,9 @@ import {
   CONDIMENT_PATTERN,
   EXTREME_NUTRIENTS,
   NUTRIENT_CUTOFFS,
+  MEAT_PRESERVATIVE_CODES,
   PLAIN_WHOLE_FOOD_PATTERN,
+  PROCESSED_MEAT_PATTERN,
   SCORE_CAPS,
   SCORE_FLOORS,
   SCORE_WEIGHTS,
@@ -118,6 +120,13 @@ function isBreaded(product: Product): boolean {
   return BREADED_PATTERN.test(classificationText(product));
 }
 
+/** True for sausages, bacon, ham, salami and other processed meats. */
+function isProcessedMeat(product: Product): boolean {
+  const text = classificationText(product);
+  if (/\b(vegan|vegetarian|meat.?free|plant.?based|meatless)\b/i.test(text)) return false;
+  return PROCESSED_MEAT_PATTERN.test(text);
+}
+
 /**
  * True for a plain fresh food such as a chicken breast, a salmon fillet or a
  * carrot, where an empty ingredient list means there is nothing to list rather
@@ -126,6 +135,7 @@ function isBreaded(product: Product): boolean {
 function isPlainWholeFood(product: Product): boolean {
   if (isBreaded(product) || isCondiment(product) || isSeasoning(product)) return false;
   if (isSavourySnack(product) || isSweetBakery(product)) return false;
+  if (isProcessedMeat(product)) return false;
   return PLAIN_WHOLE_FOOD_PATTERN.test(classificationText(product));
 }
 
@@ -351,7 +361,8 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     isSavourySnack(product) ||
     isSweetBakery(product) ||
     isBreaded(product) ||
-    isAlcoholic(product);
+    isAlcoholic(product) ||
+    isProcessedMeat(product);
 
   const ceilings = [
     100,
@@ -363,6 +374,20 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
   if (isDenseSweetBakery(product)) ceilings.push(SCORE_CAPS.sweetBakeryMax);
   if (isBreaded(product)) ceilings.push(SCORE_CAPS.breadedMax);
   if (isAlcoholic(product)) ceilings.push(SCORE_CAPS.alcoholMax);
+  const processedMeat = isProcessedMeat(product);
+  const meatPreservatives = processedMeat
+    ? [
+        ...new Set(
+          additiveTags
+            .map((tag) => tag.toUpperCase().replace(/^[A-Z]{2}:/, "").replace(/\s/g, ""))
+            .filter((code) => MEAT_PRESERVATIVE_CODES.test(code))
+            .map((code) => code.match(/^E\d{3}/)![0]),
+        ),
+      ]
+    : [];
+  if (processedMeat) {
+    ceilings.push(meatPreservatives.length > 0 ? SCORE_CAPS.preservedMeatMax : SCORE_CAPS.processedMeatMax);
+  }
 
 
 
@@ -409,6 +434,14 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
       quality,
       flagged,
       sweeteners.length,
+    ).concat(
+      meatPreservatives.length > 0
+        ? [
+            `Processed meat with ${meatPreservatives.join(", ")}: sulphites, nitrites or phosphate binders common in industrial meat processing.`,
+          ]
+        : processedMeat
+          ? ["Processed meat, so it is held below Excellent however much protein it has."]
+          : [],
     ),
     organic: product.organic,
   };
