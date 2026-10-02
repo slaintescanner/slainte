@@ -9,4 +9,4 @@ for (const r of JSON.parse(readFileSync("/tmp/s/rows.json","utf8"))) { const p=r
  const u=s.ingredients.filter((e:any)=>!e.known); if(u.length) affected++;
  for(const e of u){const k=(sup?"S:":"C:")+e.displayName.toLowerCase(); c.set(k,(c.get(k)??0)+1);} }
 console.log("products",prods,"affected",affected,"distinct",c.size);
-console.log([...c].sort((a,b)=>b[1]-a[1]).slice(0,80).map(([k,v])=>v+" "+k).join("\n"));
+console.log([...c].sort((a,b)=>b[1]-a[1]).map(([k,v])=>v+" "+k).join("\n"));
