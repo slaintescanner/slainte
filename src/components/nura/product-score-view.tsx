@@ -6,7 +6,7 @@
 
 import { useState } from "react";
 import type { Product } from "@/services/products/types";
-import { calculateFoodScore } from "@/services/score/foodScore";
+import { calculateFoodScore, meetsFoodMinimumData } from "@/services/score/foodScore";
 import {
   calculateCosmeticScore,
   isCosmeticProduct,
@@ -32,10 +32,7 @@ import { CosmeticIngredients } from "@/components/nura/cosmetic-ingredients";
 import { calculateSupplementScore, isSupplementProduct } from "@/services/score/supplementScore";
 
 export function hasNutritionData(product: Product): boolean {
-  const n = product.nutriments;
-  return [n.energyKcal100g, n.sugars100g, n.saturatedFat100g, n.salt100g].some(
-    (value) => typeof value === "number",
-  );
+  return meetsFoodMinimumData(product);
 }
 
 export function ProductScoreView({
@@ -124,13 +121,13 @@ export function ProductScoreView({
       <h2 className="text-xs font-bold uppercase tracking-[0.22em] text-muted-foreground">
         Sláinte Score
       </h2>
-      <p className="text-base font-bold">Not enough data to score yet</p>
+      <p className="text-base font-bold">Not enough verified label data to calculate a Sláinte Score.</p>
       <p className="text-sm text-muted-foreground">
         {isCosmeticProduct(product)
           ? "We found this product but the open databases do not list its ingredient list, so we will not guess a score."
           : supplementPath
             ? "We found this supplement but the open databases do not list a readable ingredient list, so we will not guess a score. Snap the back of the pack below and we will read it."
-            : "We found this product but the open databases do not list its nutrition panel, so we will not guess a score. Supplements and own brand products are often missing this."}
+            : "We need energy, sugars, saturated fat and salt per 100 g, plus the ingredient list, and this record is missing some of them. We will not guess. Snap the back of the pack below to add the label."}
       </p>
     </section>
   );

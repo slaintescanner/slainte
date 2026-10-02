@@ -154,7 +154,7 @@ function FoodMethodology() {
         points={[
           { label: "Out of 100.", text: "Every food and drink gets a score from 0 to 100. Higher is better." },
           { label: "Three parts.", text: "Just over half the score (55%) comes from the nutrition panel, about a third (30%) from the ingredients, and the rest (15%) from how processed the food is." },
-          { label: "Nutrition", text: "is rated with Nutri-Score, the system used on packs in France, Belgium and Germany. It weighs sugar, salt, saturated fat and calories against fibre, protein, fruit and vegetables, all per 100 g." },
+          { label: "Nutrition", text: "is derived from the 2023 Nutri-Score nutrient profiling model, with published Sláinte modifications for our 0–100 system and category guardrails. It weighs sugar, salt, saturated fat and calories against fibre, protein, fruit and vegetables, all per 100 g." },
           { label: "Processing", text: "is rated with NOVA, a scale from 1 (plain foods like oats or milk) to 4 (factory-made foods with ingredients you would not cook with at home)." },
           { label: "Some foods have a ceiling.", text: "Alcohol, crisps, cakes and processed meat can never score highly, however good one number on the label looks." },
         ]}

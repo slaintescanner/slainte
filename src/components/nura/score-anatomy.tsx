@@ -34,7 +34,7 @@ const parts = [
     name: "Processing and quality signals",
     share: SCORE_WEIGHTS.quality,
     measures:
-      "Degree of processing, whether fibre and protein are present at all, and organic certification.",
+      "How processed the food is (its NOVA group) and how long the ingredient list runs. Fibre and protein are already counted in the nutrition part, so they are not counted again here.",
     why: "A supporting signal that nudges the result, never a verdict on its own.",
     fill: "bg-risk-moderate",
   },
@@ -81,8 +81,8 @@ const rules = [
     why: "Honey, nuts, plain yoghurt and olive oil are never ranked under an ultra processed snack.",
   },
   {
-    rule: "A high concern ingredient overrides the band entirely",
-    why: `The verdict becomes "${CRITICAL_VERDICT}" no matter what the maths said.`,
+    rule: "A high concern ingredient overrides the headline verdict shown with the score",
+    why: `The verdict becomes "${CRITICAL_VERDICT}" The underlying numerical score and band remain visible so you can see both the overall product profile and the specific ingredient warning.`,
   },
 ];
 
@@ -100,7 +100,7 @@ const cards = [
   {
     icon: nutritionPanelIcon,
     title: "Nutrition from the label",
-    body: "Rated with Nutri-Score, the EU nutrition rating, using the figures printed on the pack.",
+    body: "Derived from the 2023 Nutri-Score nutrient profiling model, with published Sláinte modifications, using the figures printed on the pack.",
   },
   {
     icon: rulebookIcon,
@@ -245,10 +245,13 @@ export function ScoreAnatomy() {
           The nutrition part in detail
         </h3>
         <p className="mt-3 text-sm leading-snug text-muted-foreground sm:text-base">
-          The nutrition part uses the 2023 nutrient profiling model behind Nutri-Score. Points are
-          added for the things worth limiting, taken away for the things worth having, and the total
-          is then mapped onto a 0 to 100 scale. Drinks, fats and oils and cheese each use their own
-          thresholds.
+          Sláinte’s nutrition component is derived from the 2023 Nutri-Score nutrient profiling
+          model, with published Sláinte modifications for our 0–100 system and category guardrails.
+          The published model adds points for the things worth limiting and takes them away for the
+          things worth having, with separate thresholds for drinks, fats and oils and cheese. Our
+          modifications: the salt scale keeps going past 4 g per 100 g, and the raw total is mapped
+          onto 0 to 100. The final Sláinte Score then combines that with ingredients and processing,
+          and applies the caps and floors below.
         </p>
 
         <div className="mt-8 grid gap-10 lg:grid-cols-2">
