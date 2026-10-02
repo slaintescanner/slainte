@@ -23,6 +23,13 @@ export const frootLoops = {
     "en:e321"
   ],
   "nutriments": {
+    "energyKcal100g": 384.6,
+    "sugars100g": 30.8,
+    "saturatedFat100g": 1.28,
+    "fat100g": 3.85,
+    "salt100g": 1.35,
+    "fibre100g": 7.69,
+    "protein100g": 5.13,
     "fat": 3.84615384615385,
     "iron": 0.0115384615384615,
     "salt": 1.34615384615385,
