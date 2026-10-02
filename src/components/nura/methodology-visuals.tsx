@@ -206,3 +206,54 @@ export function LabelBreakdown({
     </Frame>
   );
 }
+
+/** Plain summary at the top of every methodology tab. */
+export function MethodologySummary({
+  points,
+  note,
+}: {
+  points: { label: string; text: string }[];
+  note?: string | undefined;
+}) {
+  return (
+    <section className="mx-auto max-w-4xl px-4 pb-6">
+      <div className="rounded-[2rem] border border-border bg-card p-6 shadow-soft sm:p-8">
+        <h2 className="text-xl font-extrabold text-primary sm:text-2xl">The short version</h2>
+        <ul className="mt-4 space-y-3 text-base leading-relaxed text-foreground">
+          {points.map((p) => (
+            <li key={p.label}>
+              <strong className="text-primary">{p.label}</strong> {p.text}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-sm font-bold text-foreground">What the colours mean</p>
+        <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {[...BANDS].reverse().map((b) => (
+            <div key={b.label} className="flex items-center gap-2 rounded-2xl bg-muted px-3 py-2 text-sm">
+              <span className={`h-4 w-4 shrink-0 rounded-full ${b.fill}`} />
+              <span>
+                <strong>{b.label}</strong> {b.from}–{b.to}
+              </span>
+            </div>
+          ))}
+        </div>
+        {note ? (
+          <p className="mt-5 rounded-2xl bg-muted px-4 py-3 text-sm leading-relaxed text-foreground">{note}</p>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
+/** Tap-to-open wrapper for the detailed tables. */
+export function FullDetail({ children }: { children: React.ReactNode }) {
+  return (
+    <details className="group mx-auto max-w-4xl px-4 py-4">
+      <summary className="cursor-pointer list-none rounded-full border border-border bg-card px-6 py-4 text-center text-sm font-bold text-primary shadow-soft">
+        <span className="group-open:hidden">Show the full detail</span>
+        <span className="hidden group-open:inline">Hide the full detail</span>
+      </summary>
+      <div className="-mx-4">{children}</div>
+    </details>
+  );
+}
