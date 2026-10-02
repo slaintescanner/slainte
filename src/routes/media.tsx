@@ -19,6 +19,7 @@ import journalSweeteners from "@/assets/journal/sweeteners-hero.jpg";
 import journalEmulsifiers from "@/assets/journal/emulsifiers-hero.jpg";
 import journalPreservatives from "@/assets/journal/preservatives-hero.jpg";
 import journalCommonAdditives from "@/assets/journal/common-additives-hero.jpg";
+import journalAspartame from "@/assets/journal/aspartame-hero.jpg";
 import journalHighProtein from "@/assets/journal/high-protein-hero.jpg";
 
 const title = "Irish Food & Nutrition Guides | Sláinte Journal";
@@ -30,6 +31,14 @@ const crumbs = [
 ];
 
 const posts = [
+  {
+    label: "Ingredients",
+    title: "Aspartame (E951): What It Is and What the Evidence Says",
+    body: "What E951 is, why it's used, what the ADI means, why labels mention phenylalanine and how to read the 2023 IARC and JECFA findings.",
+    to: "/learn/aspartame-e951",
+    image: journalAspartame,
+    alt: "Illustration of a zero-sugar drink can beside an ingredients label with aspartame E951 highlighted",
+  },
   {
     label: "Ingredients",
     title: "10 Common Food Additives on Irish Food Labels, Explained",

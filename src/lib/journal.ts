@@ -12,6 +12,7 @@ import emulsifiers from "@/assets/journal/emulsifiers-hero.jpg";
 import preservatives from "@/assets/journal/preservatives-hero.jpg";
 import highProtein from "@/assets/journal/high-protein-hero.jpg";
 import commonAdditives from "@/assets/journal/common-additives-hero.jpg";
+import aspartame from "@/assets/journal/aspartame-hero.jpg";
 
 export type Link = { label: string; to: string };
 export type Source = { label: string; href: string };
@@ -55,6 +56,7 @@ const L = {
   highProtein: { label: "what high protein really means", to: "/learn/high-protein" },
   ingredients: { label: "additives and ingredients explained", to: "/learn/ingredients" },
   common: { label: "10 common food additives explained", to: "/learn/common-food-additives-ireland" },
+  aspartame: { label: "aspartame (E951) and the evidence", to: "/learn/aspartame-e951" },
   scanners: { label: "food scanner apps in Ireland", to: "/learn/food-scanner-apps-ireland" },
   supermarkets: { label: "Irish supermarkets worth knowing", to: "/learn/irish-supermarkets" },
   faqs: { label: "nutrition questions, answered", to: "/learn/faqs" },
@@ -67,9 +69,21 @@ const L = {
 };
 
 export const JOURNAL: Record<string, JournalEntry> = {
+  "/learn/aspartame-e951": {
+    image: aspartame, published: "2026-10-02", updated: "2026-10-02",
+    related: [L.sweeteners, L.eNumbers, L.common, L.list, L.methodology, L.scan],
+    sources: [
+      { label: "European Food Safety Authority: Aspartame", href: "https://www.efsa.europa.eu/en/topics/topic/aspartame" },
+      { label: "EFSA: Re-evaluation of salt of aspartame-acesulfame (E 962) as food additive (2026)", href: "https://www.efsa.europa.eu/en/plain-language-summary/re-evaluation-salt-aspartame-acesulfame-e-962-food-additive" },
+      S.whoAspartame,
+      { label: "WHO JECFA database: Aspartame evaluation (2023)", href: "https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/62" },
+      { label: "FSAI: Labelling requirements for food additives", href: "https://www.fsai.ie/business-advice/running-a-food-business/food-safety-and-hygiene/additives/labelling-requirements" },
+      { label: "FSAI: Food additives", href: "https://www.fsai.ie/business-advice/running-a-food-business/food-safety-and-hygiene/additives" },
+    ],
+  },
   "/learn/common-food-additives-ireland": {
     image: commonAdditives, published: "2026-09-30", updated: "2026-09-30",
-    related: [L.eNumbers, L.list, L.emulsifiers, L.preservatives, L.sweeteners, L.methodology, L.scan],
+    related: [L.aspartame, L.eNumbers, L.list, L.emulsifiers, L.preservatives, L.sweeteners, L.methodology, L.scan],
     sources: [
       { label: "European Commission: EU rules on food additives", href: "https://food.ec.europa.eu/food-safety/food-improvement-agents/additives/eu-rules_en" },
       S.ecAdditives,
@@ -107,12 +121,12 @@ export const JOURNAL: Record<string, JournalEntry> = {
   },
   "/learn/artificial-sweeteners": {
     image: sweeteners, published: "2026-09-24", updated: "2026-09-24",
-    related: [L.common, L.eNumbers, L.bars, L.list, L.preservatives, L.scan],
+    related: [L.aspartame, L.common, L.eNumbers, L.bars, L.list, L.preservatives, L.scan],
     sources: [S.efsaSweeteners, S.whoAspartame, S.additivesReg, S.fic],
   },
   "/learn/e-numbers-ireland": {
     image: eNumbers, published: "2026-09-23", updated: "2026-09-23",
-    related: [L.common, L.preservatives, L.emulsifiers, L.sweeteners, L.list, L.scan],
+    related: [L.aspartame, L.common, L.preservatives, L.emulsifiers, L.sweeteners, L.list, L.scan],
     sources: [S.additivesReg, S.ecAdditives, S.efsaAdditives, S.fic],
   },
   "/learn/ultra-processed-foods-ireland": {

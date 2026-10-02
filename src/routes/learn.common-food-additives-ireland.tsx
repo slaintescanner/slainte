@@ -369,7 +369,7 @@ function CommonAdditivesPage() {
           Again, an ADI is about safety at long-term exposure levels. It does not mean products
           containing aspartame are automatically nutritious. Nor does the presence of aspartame
           alone establish that a product is harmful. The entire formulation still matters. More on{" "}
-          <Link to="/learn/artificial-sweeteners" className={a}>aspartame, sucralose and acesulfame K</Link>.
+          <Link to="/learn/aspartame-e951" className={a}>what the evidence says about E951</Link>.
         </p>
       </Prose>
 

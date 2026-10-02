@@ -46,6 +46,7 @@ import { Route as FoodCerealRouteImport } from './routes/food.cereal'
 import { Route as FoodDrinksRouteImport } from './routes/food.drinks'
 import { Route as FoodProteinBarsRouteImport } from './routes/food.protein-bars'
 import { Route as LearnArtificialSweetenersRouteImport } from './routes/learn.artificial-sweeteners'
+import { Route as LearnAspartameE951RouteImport } from './routes/learn.aspartame-e951'
 import { Route as LearnCommonFoodAdditivesIrelandRouteImport } from './routes/learn.common-food-additives-ireland'
 import { Route as LearnENumbersIrelandRouteImport } from './routes/learn.e-numbers-ireland'
 import { Route as LearnEmulsifiersRouteImport } from './routes/learn.emulsifiers'
@@ -263,6 +264,11 @@ const LearnArtificialSweetenersRoute =
     path: '/learn/artificial-sweeteners',
     getParentRoute: () => rootRouteImport,
   } as any)
+const LearnAspartameE951Route = LearnAspartameE951RouteImport.update({
+  id: '/learn/aspartame-e951',
+  path: '/learn/aspartame-e951',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnCommonFoodAdditivesIrelandRoute =
   LearnCommonFoodAdditivesIrelandRouteImport.update({
     id: '/learn/common-food-additives-ireland',
@@ -464,6 +470,7 @@ export interface FileRoutesByFullPath {
   '/food/drinks': typeof FoodDrinksRoute
   '/food/protein-bars': typeof FoodProteinBarsRoute
   '/learn/artificial-sweeteners': typeof LearnArtificialSweetenersRoute
+  '/learn/aspartame-e951': typeof LearnAspartameE951Route
   '/learn/common-food-additives-ireland': typeof LearnCommonFoodAdditivesIrelandRoute
   '/learn/e-numbers-ireland': typeof LearnENumbersIrelandRoute
   '/learn/emulsifiers': typeof LearnEmulsifiersRoute
@@ -532,6 +539,7 @@ export interface FileRoutesByTo {
   '/food/drinks': typeof FoodDrinksRoute
   '/food/protein-bars': typeof FoodProteinBarsRoute
   '/learn/artificial-sweeteners': typeof LearnArtificialSweetenersRoute
+  '/learn/aspartame-e951': typeof LearnAspartameE951Route
   '/learn/common-food-additives-ireland': typeof LearnCommonFoodAdditivesIrelandRoute
   '/learn/e-numbers-ireland': typeof LearnENumbersIrelandRoute
   '/learn/emulsifiers': typeof LearnEmulsifiersRoute
@@ -603,6 +611,7 @@ export interface FileRoutesById {
   '/food/drinks': typeof FoodDrinksRoute
   '/food/protein-bars': typeof FoodProteinBarsRoute
   '/learn/artificial-sweeteners': typeof LearnArtificialSweetenersRoute
+  '/learn/aspartame-e951': typeof LearnAspartameE951Route
   '/learn/common-food-additives-ireland': typeof LearnCommonFoodAdditivesIrelandRoute
   '/learn/e-numbers-ireland': typeof LearnENumbersIrelandRoute
   '/learn/emulsifiers': typeof LearnEmulsifiersRoute
@@ -674,6 +683,7 @@ export interface FileRouteTypes {
     | '/food/drinks'
     | '/food/protein-bars'
     | '/learn/artificial-sweeteners'
+    | '/learn/aspartame-e951'
     | '/learn/common-food-additives-ireland'
     | '/learn/e-numbers-ireland'
     | '/learn/emulsifiers'
@@ -742,6 +752,7 @@ export interface FileRouteTypes {
     | '/food/drinks'
     | '/food/protein-bars'
     | '/learn/artificial-sweeteners'
+    | '/learn/aspartame-e951'
     | '/learn/common-food-additives-ireland'
     | '/learn/e-numbers-ireland'
     | '/learn/emulsifiers'
@@ -812,6 +823,7 @@ export interface FileRouteTypes {
     | '/food/drinks'
     | '/food/protein-bars'
     | '/learn/artificial-sweeteners'
+    | '/learn/aspartame-e951'
     | '/learn/common-food-additives-ireland'
     | '/learn/e-numbers-ireland'
     | '/learn/emulsifiers'
@@ -879,6 +891,7 @@ export interface RootRouteChildren {
   FoodDrinksRoute: typeof FoodDrinksRoute
   FoodProteinBarsRoute: typeof FoodProteinBarsRoute
   LearnArtificialSweetenersRoute: typeof LearnArtificialSweetenersRoute
+  LearnAspartameE951Route: typeof LearnAspartameE951Route
   LearnCommonFoodAdditivesIrelandRoute: typeof LearnCommonFoodAdditivesIrelandRoute
   LearnENumbersIrelandRoute: typeof LearnENumbersIrelandRoute
   LearnEmulsifiersRoute: typeof LearnEmulsifiersRoute
@@ -1167,6 +1180,13 @@ declare module '@tanstack/react-router' {
       path: '/learn/artificial-sweeteners'
       fullPath: '/learn/artificial-sweeteners'
       preLoaderRoute: typeof LearnArtificialSweetenersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/aspartame-e951': {
+      id: '/learn/aspartame-e951'
+      path: '/learn/aspartame-e951'
+      fullPath: '/learn/aspartame-e951'
+      preLoaderRoute: typeof LearnAspartameE951RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/learn/common-food-additives-ireland': {
@@ -1476,6 +1496,7 @@ const rootRouteChildren: RootRouteChildren = {
   FoodDrinksRoute: FoodDrinksRoute,
   FoodProteinBarsRoute: FoodProteinBarsRoute,
   LearnArtificialSweetenersRoute: LearnArtificialSweetenersRoute,
+  LearnAspartameE951Route: LearnAspartameE951Route,
   LearnCommonFoodAdditivesIrelandRoute: LearnCommonFoodAdditivesIrelandRoute,
   LearnENumbersIrelandRoute: LearnENumbersIrelandRoute,
   LearnEmulsifiersRoute: LearnEmulsifiersRoute,
