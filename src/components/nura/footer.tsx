@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { SláinteLogo } from "./logo";
+import { useSession } from "@/hooks/use-session";
 
 const columns: { heading: string; links: { label: string; to: string }[] }[] = [
   {
@@ -21,6 +22,11 @@ const columns: { heading: string; links: { label: string; to: string }[] }[] = [
 ];
 
 export function Footer() {
+  const { user } = useSession();
+  const visibleColumns = columns.map((c) => ({
+    ...c,
+    links: c.links.filter((l) => l.to !== "/methodology" || user),
+  }));
   return (
     <footer className="relative w-full border-t border-border/70 bg-background">
       {/* Content row */}
@@ -36,7 +42,7 @@ export function Footer() {
         {/* Right: link columns + legal */}
         <div className="flex flex-col items-center gap-6 sm:items-end">
           <div className="flex justify-center gap-12 text-center sm:gap-16">
-            {columns.map((column) => (
+            {visibleColumns.map((column) => (
               <div key={column.heading}>
                 <h2 className="text-xs font-extrabold uppercase tracking-[0.18em] text-accent-foreground sm:text-sm">
                   {column.heading}
