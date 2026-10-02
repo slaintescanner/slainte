@@ -6,8 +6,6 @@ import {
   MethodologyClosing,
   MethodologyTabs,
   SupplementsMethodology,
-  cosmeticsFaqs,
-  supplementsFaqs,
 } from "@/components/nura/methodology-tabs";
 import { ArticleFaq, Prose } from "@/components/nura/article";
 import { FullDetail, GoodVsBad, MethodologySummary, ScoreCapsChart } from "@/components/nura/methodology-visuals";
@@ -23,7 +21,7 @@ import oatsImage from "@/assets/flahavans-oats.jpg.asset.json";
 const title = "Sláinte Score Methodology | How Food, Cosmetics and Supplements Are Scored";
 const description =
   "How the Sláinte Score works for food, cosmetics and supplements: what each one is scored on, the exact weights and caps, and worked examples from real labels.";
-const crumbs = [
+const _crumbs = [
   { label: "Home", to: "/" },
   { label: "Journal", to: "/media" },
   { label: "Methodology", to: "/methodology" },
@@ -82,10 +80,10 @@ const searchSchema = z.object({
 
 export const Route = createFileRoute("/_authenticated/methodology")({
   validateSearch: searchSchema,
-  head: () => ({
-    ...pageHead({ title, description, path: "/methodology", type: "article" }),
-    meta: [{ name: "robots", content: "noindex, nofollow" }],
-  }),
+  head: () => {
+    const h = pageHead({ title, description, path: "/methodology", type: "article" });
+    return { ...h, meta: [...(h.meta ?? []), { name: "robots", content: "noindex, nofollow" }] };
+  },
   component: MethodologyPage,
 });
 
