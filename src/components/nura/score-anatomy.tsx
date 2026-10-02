@@ -100,7 +100,7 @@ const cards = [
   {
     icon: nutritionPanelIcon,
     title: "Nutrition from the label",
-    body: "The 2023 nutrient profiling model, using the figures printed on the pack.",
+    body: "Rated with Nutri-Score, the EU nutrition rating, using the figures printed on the pack.",
   },
   {
     icon: rulebookIcon,
