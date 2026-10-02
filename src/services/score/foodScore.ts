@@ -207,7 +207,19 @@ export function meetsFoodMinimumData(product: Product): boolean {
   if (!hasCategory) return false;
   const text = (product.ingredientsText ?? "").trim();
   const usableIngredients = text.length >= 3 && /[a-z]{3}/i.test(text);
-  return usableIngredients || isPlainWholeFood(product);
+  return usableIngredients || isPlainWholeFood(product) || isSingleIngredientStaple(product);
+}
+
+/**
+ * A pack whose name is the whole ingredient list, such as "Honey", "Olive Oil"
+ * or "Sesame Seeds". The name is matched end to end, so "Honey Nut Cornflakes"
+ * or "Garlic Bread" still need a real ingredient list.
+ */
+const SINGLE_INGREDIENT_NAME =
+  /^(?:(?:pure|raw|clear|set|irish|organic|natural|extra virgin|virgin|light|plain|whole|chopped|dried|roasted|unsalted)\s+)*(?:honey|olive oil|rapeseed oil|sunflower oil|sesame seeds|pumpkin seeds|sunflower seeds|chia seeds|flaxseeds?|linseeds?|garlic|almonds|walnuts|cashews?|hazelnuts|peanuts|porridge oats|rolled oats|oats)$/i;
+
+function isSingleIngredientStaple(product: Product): boolean {
+  return SINGLE_INGREDIENT_NAME.test((product.name ?? "").trim());
 }
 
 export function scoreBand(score: number): ScoreBand {
