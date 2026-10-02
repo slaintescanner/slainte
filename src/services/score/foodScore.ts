@@ -190,6 +190,26 @@ function isWholeFood(product: Product, additiveTags: string[]): boolean {
   return parts.length <= 2;
 }
 
+/**
+ * Minimum label data a food needs before it gets a number: energy, sugars,
+ * saturated fat and salt per 100 g, a usable ingredient list and a category.
+ * Missing values are never read as zero. A plain fresh food (a carrot, a
+ * salmon fillet) has nothing to list, so it only needs the nutrition panel.
+ */
+export function meetsFoodMinimumData(product: Product): boolean {
+  const n = product.nutriments;
+  const panel = [n.energyKcal100g, n.sugars100g, n.saturatedFat100g, n.salt100g].every(
+    (value) => typeof value === "number" && Number.isFinite(value),
+  );
+  if (!panel) return false;
+  const hasCategory =
+    Boolean(product.category?.trim()) || (n.categoryTags?.length ?? 0) > 0;
+  if (!hasCategory) return false;
+  const text = (product.ingredientsText ?? "").trim();
+  const usableIngredients = text.length >= 3 && /[a-z]{3}/i.test(text);
+  return usableIngredients || isPlainWholeFood(product);
+}
+
 export function scoreBand(score: number): ScoreBand {
   return bandFor(score).band;
 }
@@ -214,9 +234,8 @@ function qualitySignals(product: Product): number {
       break;
   }
 
-  const fibre = product.nutriments.fibre100g;
-  if (fibre !== undefined && fibre >= 6) score += 10;
-
+  // Fibre and protein are rewarded inside the nutrition model, so this part
+  // only reads processing level and ingredient-list length.
   const ingredientCount = product.ingredientsText
     ? product.ingredientsText.split(/,|;/).filter((part) => part.trim().length > 1).length
     : undefined;

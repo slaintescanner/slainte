@@ -340,14 +340,7 @@ export const listScans = createServerFn({ method: "GET" })
     return rows.map((row) => {
       const product = cached.get(row.barcode);
       const nutriments = product?.nutriments;
-      const scorable =
-        nutriments !== undefined &&
-        [
-          nutriments.energyKcal100g,
-          nutriments.sugars100g,
-          nutriments.saturatedFat100g,
-          nutriments.salt100g,
-        ].some((value) => typeof value === "number");
+      const scorable = nutriments !== undefined && !!product && meetsFoodMinimumData(product);
       const cosmetic = product && isCosmeticProduct(product) ? calculateCosmeticScore(product) : null;
       const supplementPath = !cosmetic && !!product && isSupplementProduct(product);
       const supplement = supplementPath && product ? calculateSupplementScore(product) : null;
