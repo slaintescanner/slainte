@@ -164,7 +164,7 @@ export function CosmeticsMethodology() {
 
       <RiskCostChart costs={{ high: 30, moderate: 12, low: 4, none: 0 }} />
       <PositionWeightChart />
-      <RepeatDampingChart example="Eleven fragrance allergens from one perfume: the first costs 4 points, the next two about 1 each, and the rest a fraction of a point." />
+      <RepeatDampingChart example="One perfume can contain many similar ingredients. They are really one issue, so the first takes away its full points, the next two take away about a third as much, and any more after that take away almost nothing." />
       <ScoreCapsChart
         caps={[
           { value: 49, label: "one high-risk ingredient, such as BHT or triclosan" },
@@ -216,7 +216,7 @@ export function CosmeticsMethodology() {
             </ul>
           </Prose>
           <LabelBreakdown
-            title="Softsoap's label at a glance"
+            title="What is in Softsoap hand soap, and where it ends up"
             counts={softsoapScore.counts}
             unrated={softsoapScore.unratedCount}
             score={softsoapScore.score}
@@ -336,12 +336,12 @@ export function SupplementsMethodology() {
       />
 
       <RiskCostChart costs={{ high: 30, moderate: 12, low: 4, none: 0 }} />
-      <RepeatDampingChart example="Magnesium stearate, stearic acid and calcium stearate on one label: the first costs 4 points, the next two about 1 each." />
+      <RepeatDampingChart example="Many tablets list two or three similar fillers, such as magnesium stearate and calcium stearate. They are really one issue, so the first takes away its full points, the next two take away about a third as much, and any more take away almost nothing." />
       <ScoreCapsChart
         caps={[
-          { value: SUGAR_LED_CAP, label: "sugar or glucose syrup in the first two places" },
-          { value: SUPPLEMENT_HIGH_CAP, label: "one restricted ingredient, such as titanium dioxide" },
-          { value: SUPPLEMENT_MULTI_HIGH_CAP, label: "two or more restricted ingredients" },
+          { value: SUGAR_LED_CAP, label: "sugar or glucose syrup as one of its first two ingredients" },
+          { value: SUPPLEMENT_HIGH_CAP, label: "one ingredient restricted in EU food, such as titanium dioxide" },
+          { value: SUPPLEMENT_MULTI_HIGH_CAP, label: "two or more of those restricted ingredients" },
         ]}
       />
 
@@ -395,7 +395,7 @@ export function SupplementsMethodology() {
             </ul>
           </Prose>
           <LabelBreakdown
-            title="Kirkland Omega 3's label at a glance"
+            title="What is in Kirkland Omega 3, and where it ends up"
             counts={omegaScore.counts}
             unrated={omegaScore.unratedCount}
             score={omegaScore.score}
