@@ -531,7 +531,7 @@ const KNOWN: KnownCosmeticIngredient[] = [
       "A simple mineral alkali that boosts cleaning. Safe in the product, though the concentrate is drying on bare hands.",
   },
   {
-    match: /\bammonia\b|ammonium hydroxide|\bacide chlorhydrique\b|hydrochloric acid|phosphoric acid|sulfamic acid|formic acid/i,
+    match: /\bammonia\b|ammonium hydroxide|\bacide chlorhydrique\b|hydrochloric acid|sulfamic acid|formic acid/i,
     name: "Strong acid or alkali",
     concern: "high",
     role: "Dissolves limescale or heavy soiling",
