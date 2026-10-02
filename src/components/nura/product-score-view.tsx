@@ -20,7 +20,7 @@ import {
 import { buildDietContext } from "@/services/score/dailyReference";
 import { bandFor } from "@/services/score/thresholds";
 import { scoreHighlights, whyThisScore } from "@/services/score/summary";
-import { cosmeticOneLiner, foodHeadline, supplementOneLiner } from "@/services/score/oneLiner";
+import { cosmeticOneLiner, cosmeticTypeLine, foodHeadline, supplementOneLiner } from "@/services/score/oneLiner";
 import { ScoreHero } from "@/components/nura/score-hero";
 import { WhatsInside } from "@/components/nura/whats-inside";
 import { WhyThisScore } from "@/components/nura/why-this-score";
@@ -63,7 +63,7 @@ export function ProductScoreView({
         <CosmeticScoreHero
           result={cosmetic}
           household={household}
-          oneLiner={cosmeticOneLiner(cosmetic, household, bandFor(cosmetic.score).verdict)}
+          oneLiner={cosmeticTypeLine(cosmetic, product) ?? cosmeticOneLiner(cosmetic, household, bandFor(cosmetic.score).verdict)}
         />
         <CosmeticWhatsInside result={cosmetic} />
         {preview ? null : <CosmeticIngredients items={cosmetic.ingredients} />}
@@ -73,7 +73,7 @@ export function ProductScoreView({
   }
 
   if (supplement) {
-    const oneLiner = supplementOneLiner(supplement);
+    const oneLiner = supplementOneLiner(supplement, product);
     return (
       <div className="space-y-4">
         <CosmeticScoreHero result={supplement} oneLiner={oneLiner} supplement />
