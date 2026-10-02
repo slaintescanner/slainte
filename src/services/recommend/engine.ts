@@ -6,6 +6,7 @@
 import type { Product } from "@/services/products/types";
 import { calculateFoodScore } from "@/services/score/foodScore";
 import { calculateCosmeticScore, isCosmeticProduct, isHouseholdProduct } from "@/services/score/cosmeticScore";
+import { calculateSupplementScore, isSupplementProduct } from "@/services/score/supplementScore";
 import { additivesFromIngredients, sweetenerCodes } from "@/services/score/additives";
 import { bandFor } from "@/services/score/thresholds";
 
@@ -87,6 +88,8 @@ export function profileOf(product: Product): SwapProfile | null {
   let score: number | null = null;
   if (nonFood) {
     score = calculateCosmeticScore(product)?.score ?? null;
+  } else if (isSupplementProduct(product)) {
+    score = calculateSupplementScore(product)?.score ?? null;
   } else {
     const hasNutrition = [n.energyKcal100g, n.sugars100g, n.saturatedFat100g, n.salt100g].some(
       (v) => typeof v === "number",

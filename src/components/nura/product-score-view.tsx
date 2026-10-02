@@ -29,6 +29,7 @@ import { BetterChoices, MethodologyLink } from "@/components/nura/better-choices
 import { CosmeticScoreHero } from "@/components/nura/cosmetic-score-hero";
 import { CosmeticWhatsInside } from "@/components/nura/cosmetic-whats-inside";
 import { CosmeticIngredients } from "@/components/nura/cosmetic-ingredients";
+import { calculateSupplementScore, isSupplementProduct } from "@/services/score/supplementScore";
 
 export function hasNutritionData(product: Product): boolean {
   const n = product.nutriments;
@@ -47,7 +48,9 @@ export function ProductScoreView({
 }) {
   const [panelMode, setPanelMode] = useState<"100g" | "serving">("100g");
   const cosmetic = isCosmeticProduct(product) ? calculateCosmeticScore(product) : null;
-  const score = !cosmetic && hasNutritionData(product) ? calculateFoodScore(product) : null;
+  const supplementPath = !cosmetic && isSupplementProduct(product);
+  const supplement = supplementPath ? calculateSupplementScore(product) : null;
+  const score = !cosmetic && !supplementPath && hasNutritionData(product) ? calculateFoodScore(product) : null;
   const panel = score ? buildNutrientPanel(product, score, servingSize) : null;
 
   if (cosmetic) {
@@ -61,6 +64,23 @@ export function ProductScoreView({
         />
         <CosmeticWhatsInside result={cosmetic} />
         <CosmeticIngredients items={cosmetic.ingredients} />
+        <MethodologyLink />
+      </div>
+    );
+  }
+
+  if (supplement) {
+    const worst = supplement.ingredients.find((entry) => entry.known && entry.concern === "high");
+    const oneLiner = worst
+      ? `${worst.group ?? worst.displayName} is what caps this score.`
+      : supplement.counts.moderate > 0
+        ? "Nothing restricted, but some of what surrounds the active is worth a look."
+        : "A clean list around the active ingredient.";
+    return (
+      <div className="space-y-4">
+        <CosmeticScoreHero result={supplement} oneLiner={oneLiner} />
+        <CosmeticWhatsInside result={supplement} />
+        <CosmeticIngredients items={supplement.ingredients} />
         <MethodologyLink />
       </div>
     );
@@ -110,7 +130,9 @@ export function ProductScoreView({
       <p className="text-sm text-muted-foreground">
         {isCosmeticProduct(product)
           ? "We found this product but the open databases do not list its ingredient list, so we will not guess a score."
-          : "We found this product but the open databases do not list its nutrition panel, so we will not guess a score. Supplements and own brand products are often missing this."}
+          : supplementPath
+            ? "We found this supplement but the open databases do not list a readable ingredient list, so we will not guess a score. Snap the back of the pack below and we will read it."
+            : "We found this product but the open databases do not list its nutrition panel, so we will not guess a score. Supplements and own brand products are often missing this."}
       </p>
     </section>
   );

@@ -61,7 +61,9 @@ export const getScanInsights = createServerFn({ method: "GET" })
           [n.energyKcal100g, n.sugars100g, n.saturatedFat100g, n.salt100g].some((v) => typeof v === "number");
         const result = isCosmeticProduct(product)
           ? calculateCosmeticScore(product)
-          : hasNutrition
+          : isSupplementProduct(product)
+            ? calculateSupplementScore(product)
+            : hasNutrition
             ? calculateFoodScore(product)
             : null;
         if (result && typeof result.score === "number") liveScores.set(row.barcode, result.score);
