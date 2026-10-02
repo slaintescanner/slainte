@@ -16,8 +16,9 @@ import {
   supplementsFaqs,
 } from "@/components/nura/methodology-tabs";
 import { ArticleFaq, ArticleImage, ProductExample, Prose } from "@/components/nura/article";
-import { FullDetail, MethodologySummary, ScoreCapsChart } from "@/components/nura/methodology-visuals";
+import { FullDetail, GoodVsBad, MethodologySummary, ScoreCapsChart } from "@/components/nura/methodology-visuals";
 import { SCORE_CAPS } from "@/services/score/thresholds";
+import { frootLoops } from "@/components/nura/methodology-examples";
 import { ScoreAnatomy } from "@/components/nura/score-anatomy";
 import { calculateFoodScore } from "@/services/score/foodScore";
 import type { Product } from "@/services/products/types";
@@ -60,6 +61,7 @@ const exampleProduct: Product = {
   source: "brand_verified",
 };
 const exampleScore = calculateFoodScore(exampleProduct);
+const frootLoopsScore = calculateFoodScore(frootLoops);
 
 const faqs = [
   {
@@ -185,6 +187,15 @@ function FoodMethodology() {
           { value: SCORE_CAPS.alcoholMax, label: "alcohol" },
         ]}
       />
+
+      {frootLoopsScore ? (
+        <GoodVsBad
+          title="Two breakfast cereals, side by side"
+          intro="Both sit on the cereal shelf. One is plain oats. The other is mostly sugar, with added colourings."
+          good={{ brand: "Flahavan's", name: "Organic Porridge Oats", imageUrl: oatsImage.url, score: exampleScore.score, reasons: exampleScore.reasons }}
+          bad={{ brand: "Kellogg's", name: "Froot Loops", imageUrl: frootLoops.imageUrl, score: frootLoopsScore.score, reasons: frootLoopsScore.reasons }}
+        />
+      ) : null}
 
       <Block tone="card" title="Methodology in the open">
         <div className="relative overflow-hidden rounded-[2.5rem] border border-border bg-background px-6 py-14 sm:px-10 sm:py-20">
