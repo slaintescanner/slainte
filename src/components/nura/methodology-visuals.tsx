@@ -27,11 +27,11 @@ function Frame({ title, note, children }: { title: string; note?: string; childr
 }
 
 /** Horizontal bars: how many points each risk level costs. */
-export function RiskCostChart({ costs, title = "Points off per ingredient" }: { costs: Record<Concern, number>; title?: string }) {
+export function RiskCostChart({ costs, title = "Every product starts at 100. Each flagged ingredient takes points away" }: { costs: Record<Concern, number>; title?: string }) {
   const max = Math.max(...Object.values(costs), 1);
   const order: Concern[] = ["high", "moderate", "low", "none"];
   return (
-    <Frame title={title} note="These are the full costs. Position on the label and repeats can make them smaller.">
+    <Frame title={title} note="The worse the ingredient, the more points it takes away. A red one takes away 30, a green one takes away nothing. The final score is whatever is left.">
       <ul className="space-y-3">
         {order.map((c) => (
           <li key={c} className="grid grid-cols-[6.5rem_1fr_2.5rem] items-center gap-3 text-sm">
@@ -59,8 +59,8 @@ export function PositionWeightChart() {
   ];
   return (
     <Frame
-      title="Where an ingredient sits on the label"
-      note="A moderate ingredient in third place costs 12 points. The same ingredient in fifteenth place costs about 8."
+      title="Ingredients near the top of the list count more"
+      note="Labels list ingredients from most to least. Something in the top five makes up a big part of the bottle, so it takes away its full points. Further down there is less of it, so it takes away less. For example, an orange ingredient takes away 12 points near the top but only about 8 near the bottom."
     >
       <div className="flex h-44 items-end justify-around gap-4">
         {cols.map((col) => (
@@ -79,11 +79,11 @@ export function PositionWeightChart() {
 export function RepeatDampingChart({ example }: { example: string }) {
   const steps = [100, 30, 30, 10, 10];
   return (
-    <Frame title="Repeats of the same kind count for less" note={example}>
+    <Frame title="Similar ingredients are not punished over and over" note={example}>
       <div className="flex items-end gap-3">
         {steps.map((w, i) => (
           <div key={i} className="flex flex-1 flex-col items-center gap-2">
-            <span className="text-xs font-bold tabular-nums text-muted-foreground">{w}%</span>
+            <span className="text-xs font-bold tabular-nums text-muted-foreground">{w === 100 ? "Full" : `${w}%`}</span>
             <span className="h-24 w-full max-w-16 overflow-hidden rounded-2xl bg-muted flex items-end">
               <span className="block w-full bg-risk-low" style={{ height: `${w}%` }} />
             </span>
@@ -106,8 +106,8 @@ const BANDS = [
 export function ScoreCapsChart({ caps }: { caps: { value: number; label: string }[] }) {
   return (
     <Frame
-      title="Limits a score cannot pass"
-      note="However clean the rest of the label is, a product that hits one of these rules stays at or below the line."
+      title="Some ingredients put a ceiling on the score"
+      note="Each dark bar shows the highest score a product can get if it breaks that rule. Even if everything else on the label is fine, it cannot go past that number."
     >
       <div className="relative pt-2">
         <div className="flex h-5 overflow-hidden rounded-full">
@@ -129,7 +129,7 @@ export function ScoreCapsChart({ caps }: { caps: { value: number; label: string 
                 <span className="absolute inset-y-0 left-0 rounded-full bg-primary" style={{ width: `${cap.value}%` }} />
               </div>
               <p className="mt-1.5 text-foreground">
-                <strong className="tabular-nums text-primary">{cap.value} max:</strong> {cap.label}
+                Highest possible score <strong className="tabular-nums text-primary">{cap.value}</strong>, if it has {cap.label}
               </p>
             </li>
           ))}
@@ -157,6 +157,7 @@ export function LabelBreakdown({
   const total = order.reduce((n, c) => n + counts[c], 0) + unrated;
   return (
     <Frame title={title}>
+      <p className="mb-3 text-sm text-muted-foreground">Each coloured block is a share of the ingredients on this label, grouped by how worrying they are.</p>
       <div className="flex h-6 overflow-hidden rounded-full bg-muted">
         {order.map((c) =>
           counts[c] > 0 ? (
@@ -199,8 +200,8 @@ export function LabelBreakdown({
         </span>
       </div>
       <p className="mt-6 text-sm text-muted-foreground">
-        {cap !== undefined ? `The black line is the ${cap} limit this label hits. ` : ""}
-        The circle is the final score, from the same code the product page uses.
+        {cap !== undefined ? `The black line shows the ceiling of ${cap} this product hit. ` : ""}
+        The circle shows where its final score of {score} lands: red is Bad, orange Poor, yellow Good, green Excellent.
       </p>
     </Frame>
   );
