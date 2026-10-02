@@ -334,7 +334,7 @@ export const listScans = createServerFn({ method: "GET" })
     const { calculateSupplementScore, isSupplementProduct } = await import(
       "@/services/score/supplementScore"
     );
-    const { cosmeticOneLiner, productOneLiner } = await import("@/services/score/oneLiner");
+    const { cosmeticOneLiner, foodHeadline, supplementOneLiner } = await import("@/services/score/oneLiner");
     const { bandFor } = await import("@/services/score/thresholds");
 
     return rows.map((row) => {
@@ -360,9 +360,11 @@ export const listScans = createServerFn({ method: "GET" })
             product ? isHouseholdProduct(product) : false,
             bandFor(cosmetic.score).verdict,
           )
-        : foodScore && product
-          ? productOneLiner(product, foodScore)
-          : null;
+        : supplement
+          ? supplementOneLiner(supplement)
+          : foodScore && product
+            ? foodHeadline(product, foodScore)
+            : null;
 
 
       const imageUrl =

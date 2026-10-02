@@ -20,7 +20,7 @@ import {
 import { buildDietContext } from "@/services/score/dailyReference";
 import { bandFor } from "@/services/score/thresholds";
 import { scoreHighlights, whyThisScore } from "@/services/score/summary";
-import { cosmeticOneLiner, productOneLiner } from "@/services/score/oneLiner";
+import { cosmeticOneLiner, foodHeadline, supplementOneLiner } from "@/services/score/oneLiner";
 import { ScoreHero } from "@/components/nura/score-hero";
 import { WhatsInside } from "@/components/nura/whats-inside";
 import { WhyThisScore } from "@/components/nura/why-this-score";
@@ -73,12 +73,7 @@ export function ProductScoreView({
   }
 
   if (supplement) {
-    const worst = supplement.ingredients.find((entry) => entry.known && entry.concern === "high");
-    const oneLiner = worst
-      ? `${worst.group ?? worst.displayName} is what caps this score.`
-      : supplement.counts.moderate > 0
-        ? "Nothing restricted, but some of what surrounds the active is worth a look."
-        : "A clean list around the active ingredient.";
+    const oneLiner = supplementOneLiner(supplement);
     return (
       <div className="space-y-4">
         <CosmeticScoreHero result={supplement} oneLiner={oneLiner} supplement />
@@ -100,7 +95,7 @@ export function ProductScoreView({
         <ScoreHero
           result={score}
           highlights={scoreHighlights(panel)}
-          oneLiner={productOneLiner(product, score)}
+          oneLiner={foodHeadline(product, score)}
         />
         {product.dataWarnings?.length ? (
           <p className="rounded-2xl border border-border bg-muted px-4 py-3 text-sm text-muted-foreground">
