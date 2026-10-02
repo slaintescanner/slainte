@@ -1,3 +1,4 @@
+import { COSMETIC_LABEL_NOISE, EXTRA_COSMETIC_GROUPS } from "./cosmeticExtraRatings";
 import type { Concern } from "./types";
 
 /**
@@ -313,6 +314,55 @@ const KNOWN: KnownCosmeticIngredient[] = [
     concern: "none",
     role: "Conditioning or protective",
     explanation: "A mild, well-tolerated ingredient with no attention flags.",
+  },
+  {
+    match: /pent?a?[ée]?ryth?rityl tetra|tetra-?di-?t?-?butyl hydroxy/i,
+    name: "Synthetic antioxidant",
+    concern: "low",
+    role: "Stops oils in the formula going off",
+    explanation: "A large antioxidant molecule that barely gets into skin. Safe at the tiny amounts used.",
+  },
+  {
+    match: /\baziridine\b/i,
+    name: "Reactive monomer",
+    concern: "high",
+    role: "Cross-linker in nail or hair products",
+    explanation: "A reactive chemical that can damage DNA. It should not be in a product that touches skin.",
+  },
+  {
+    match: /\bpermethrin\b/i,
+    name: "Insecticide active",
+    concern: "moderate",
+    role: "Kills head lice or mites",
+    explanation: "An insecticide that works well on lice. Fine used as directed, but not something for daily use.",
+  },
+  {
+    match: /walnut (?:beads|shell)|apricot (?:scrub|kernel powder|seed powder)/i,
+    name: "Plant abrasive",
+    concern: "low",
+    role: "Scrubs the skin",
+    explanation: "Ground shells or seeds. Biodegradable, but the sharp edges can scratch sensitive skin.",
+  },
+  {
+    match: /\balcloxa\b/i,
+    name: "Astringent active",
+    concern: "low",
+    role: "Tightens and soothes the skin",
+    explanation: "An aluminium-allantoin compound used in small amounts to calm the skin.",
+  },
+  {
+    match: /^bleaching agents?$/i,
+    name: "Bleaching agent",
+    concern: "moderate",
+    role: "Removes stains",
+    explanation: "Oxygen or chlorine bleach. Works well on stains, but irritating to skin and eyes.",
+  },
+  {
+    match: /^opacifier$|^anti-?fog(?:ging)? agent$|^mn catalyst$/i,
+    name: "Formula helper",
+    concern: "low",
+    role: "Changes the look or performance of the product",
+    explanation: "A named job rather than a named ingredient. Usually mild at the amounts used.",
   },
   {
     match: /methyli?chloro-?isothiazolinone|methyli?-?isothiazolinone/i,
@@ -1452,7 +1502,8 @@ export function splitCosmeticIngredients(text: string): string[] {
     .split(/(?<!\d),|,(?!\d)|[;•·]|\s\/\s|\n/)
     .map((part) => part.replace(/[().*]+$/g, "").trim())
     .filter((part) => part.length > 1 && part.length < 90)
-    .filter((part) => !NOISE_TOKEN.test(part));
+    .filter((part) => !NOISE_TOKEN.test(part))
+    .filter((part) => !COSMETIC_LABEL_NOISE.has(part.trim().toLowerCase()));
 }
 
 function titleCase(value: string): string {
@@ -1469,7 +1520,10 @@ export function assessCosmeticIngredients(text: string): CosmeticIngredientEntry
     if (seen.has(key)) continue;
     seen.add(key);
 
-    const hit = KNOWN.find((entry) => entry.match.test(raw));
+    const extraGroup = EXTRA_COSMETIC_GROUPS[key.trim()];
+    const hit =
+      KNOWN.find((entry) => entry.match.test(raw)) ??
+      (extraGroup ? KNOWN.find((entry) => entry.name === extraGroup) : undefined);
     if (hit) {
       entries.push({
         name: titleCase(raw),
