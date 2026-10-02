@@ -20,7 +20,7 @@ import { ScoreAnatomy } from "@/components/nura/score-anatomy";
 import { calculateFoodScore } from "@/services/score/foodScore";
 import type { Product } from "@/services/products/types";
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, pageHead } from "@/lib/seo";
-import journalMethod from "@/assets/journal-method.jpg";
+import journalMethod from "@/assets/methodology/food-hero.jpg";
 import methodologyFlow from "@/assets/journal/methodology-score-flow.jpg";
 import oatsImage from "@/assets/flahavans-oats.jpg.asset.json";
 import productInfoIcon from "@/assets/principles/product-info.png";
@@ -161,7 +161,7 @@ function FoodMethodology() {
       <div className="mx-auto max-w-4xl px-2 pb-4">
         <img
           src={journalMethod}
-          alt="Illustration of a score dial with bar chart shapes and an apple"
+          alt="Illustration of oats, bread, milk, apples and crisps, with a magnifying glass over a nutrition panel"
           loading="eager"
           width={1024}
           height={640}
