@@ -1370,7 +1370,7 @@ const KNOWN: KnownCosmeticIngredient[] = [
 ];
 /** Label fragments that are not ingredients: percentages, headings, addresses, disclaimers. */
 const NOISE_TOKEN =
-  /^(?:\d+\s*%\s*(?:or more|and over)?|less than \d+\s*%|ingredients?|extract|oil|may contain|\+\/-|\d{4,}.*|.*\bmerci\b.*|.*schwalbach.*|cincinnati.*|g\d{5,}.*)$/i;
+  /^(?:\d+\s*%\s*(?:or more|and over)?|less than \d+\s*%|ingredients?|extract|oil|may contain|\*.*|.*certified organic.*|.*organically grown.*|balsamic additives\*?|\+\/-|\d{4,}.*|.*\bmerci\b.*|.*schwalbach.*|cincinnati.*|g\d{5,}.*)$/i;
 
 /** Splits an INCI list the way it is printed on the pack. */
 export function splitCosmeticIngredients(text: string): string[] {
