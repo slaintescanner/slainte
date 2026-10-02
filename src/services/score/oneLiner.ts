@@ -334,3 +334,43 @@ export function cosmeticOneLiner(
 
   return fallback;
 }
+
+/** Pure wheat, barley, rye or spelt on the label, and no gluten-free claim. */
+function glutenGrain(product: Product): string | null {
+  const text = `${product.name} ${product.ingredientsText ?? ""} ${(product.nutriments.labels ?? []).join(" ")}`.toLowerCase();
+  if (/gluten[- ]?free|sans gluten/.test(text)) return null;
+  const match = (product.ingredientsText ?? "").toLowerCase().match(/\b(wheat|barley|rye|spelt)\b/);
+  return match?.[1] ?? null;
+}
+
+/**
+ * Food headline with an allergy note on top: a well-scoring product built on
+ * a gluten grain says so in the same breath, because the score stays universal.
+ */
+export function foodHeadline(product: Product, score: SláinteScoreResult): string {
+  const grain = glutenGrain(product);
+  if (grain && score.score >= 70) {
+    return `Grand for most of us, but it's ${grain} through and through, so steer clear if you're coeliac.`;
+  }
+  return productOneLiner(product, score);
+}
+
+/** The headline sentence for a supplement, in plain words. */
+export function supplementOneLiner(result: CosmeticScoreResult): string {
+  const { counts, ingredients } = result;
+  const worst = ingredients.find((entry) => entry.known && entry.concern === "high");
+  const worstName = findingName(worst) ?? worst?.displayName;
+  const fillers = counts.low;
+
+  if (counts.high >= 2) return `${counts.high} ingredients in here we'd rather not swallow daily.`;
+  if (worst) return `The vitamins are fine. The ${worstName?.toLowerCase()} is the problem.`;
+  if (counts.moderate >= 2) return "The vitamins are fine, but there's a fair bit of padding riding along with them.";
+  if (fillers >= 6) return `The vitamins are fine, but there are ${fillers} fillers and binders padding out the pill.`;
+  if (counts.moderate === 1) {
+    const note = ingredients.find((entry) => entry.known && entry.concern === "moderate");
+    const name = findingName(note);
+    return name ? `Decent pill, with ${name.toLowerCase()} the only thing worth a look.` : "Decent pill, with one ingredient worth a look.";
+  }
+  if (fillers >= 3) return "Good stuff inside, with a few fillers to hold it together.";
+  return "Does what it says, without padding.";
+}
