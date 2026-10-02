@@ -80,7 +80,7 @@ const searchSchema = z.object({
   category: z.enum(["food", "cosmetics", "supplements"]).catch("food").default("food"),
 });
 
-export const Route = createFileRoute("/methodology")({
+export const Route = createFileRoute("/_authenticated/methodology")({
   validateSearch: searchSchema,
   head: () => ({
     ...pageHead({ title, description, path: "/methodology", type: "article" }),
