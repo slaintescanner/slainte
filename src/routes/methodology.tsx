@@ -16,6 +16,8 @@ import {
   supplementsFaqs,
 } from "@/components/nura/methodology-tabs";
 import { ArticleFaq, ArticleImage, ProductExample, Prose } from "@/components/nura/article";
+import { FullDetail, MethodologySummary, ScoreCapsChart } from "@/components/nura/methodology-visuals";
+import { SCORE_CAPS } from "@/services/score/thresholds";
 import { ScoreAnatomy } from "@/components/nura/score-anatomy";
 import { calculateFoodScore } from "@/services/score/foodScore";
 import type { Product } from "@/services/products/types";
@@ -25,10 +27,7 @@ import methodologyFlow from "@/assets/journal/methodology-score-flow.jpg";
 import oatsImage from "@/assets/flahavans-oats.jpg.asset.json";
 import productInfoIcon from "@/assets/principles/product-info.png";
 import compareProductsIcon from "@/assets/principles/compare-products.png";
-import multipleFactorsIcon from "@/assets/principles/multiple-factors.png";
 import explainResultIcon from "@/assets/principles/explain-result.png";
-import avoidFalsePrecisionIcon from "@/assets/principles/avoid-false-precision.png";
-import publishWeightingIcon from "@/assets/principles/publish-weighting.png";
 
 const title = "Sláinte Score Methodology | How Food, Cosmetics and Supplements Are Scored";
 const description =
@@ -132,13 +131,9 @@ function MethodologyPage() {
           ) : (
           <>
             <p>
-              The Sláinte Score summarises product information in a way that is easy to understand and
-              compare. The methodology is always published so you can see what the score is built on.
-            </p>
-            <p>
-              Sláinte scores information traceable to the label, applies category specific logic, weighs
-              multiple factors rather than one nutrient, explains every result, and avoids implying
-              more precision than the data supports.
+              We read three things on the label: the nutrition, the ingredients and how processed the
+              food is. Then we compare it with similar products, so a cereal is judged against
+              cereals and a sauce against sauces.
             </p>
           </>
           )
@@ -169,51 +164,27 @@ function FoodMethodology() {
         />
       </div>
 
-      <Block tone="card" title="The principles">
-        <div className="pt-6">
-          <CardGrid
-            columns={3}
-            cards={[
-              {
-                label: "01",
-                icon: <img src={productInfoIcon} alt="" aria-hidden loading="lazy" width={1024} height={1024} className="h-20 w-20 object-contain sm:h-24 sm:w-24" />,
-                title: "Use product information",
-                body: "Sláinte scores information that can be traced to the product label or another clearly identified data source.",
-              },
-              {
-                label: "02",
-                icon: <img src={compareProductsIcon} alt="" aria-hidden loading="lazy" width={1024} height={1024} className="h-20 w-20 object-contain sm:h-24 sm:w-24" />,
-                title: "Compare appropriate products",
-                body: "A protein bar and a breakfast cereal do not serve the same role, so category specific logic matters.",
-              },
-              {
-                label: "03",
-                icon: <img src={multipleFactorsIcon} alt="" aria-hidden loading="lazy" width={1024} height={1024} className="h-20 w-20 object-contain sm:h-24 sm:w-24" />,
-                title: "Consider multiple factors",
-                body: "The score is not driven by a single nutrient. Protein, fibre, sugar, saturated fat, salt, energy and ingredient characteristics all contribute.",
-              },
-              {
-                label: "04",
-                icon: <img src={explainResultIcon} alt="" aria-hidden loading="lazy" width={1024} height={1024} className="h-20 w-20 object-contain sm:h-24 sm:w-24" />,
-                title: "Explain the result",
-                body: "Every score is accompanied by a human readable explanation of why the product scored the way it did.",
-              },
-              {
-                label: "05",
-                icon: <img src={avoidFalsePrecisionIcon} alt="" aria-hidden loading="lazy" width={1024} height={1024} className="h-20 w-20 object-contain sm:h-24 sm:w-24" />,
-                title: "Avoid false precision",
-                body: "A score of 81 versus 82 can imply more precision than the data supports, so small differences are not presented as meaningful.",
-              },
-              {
-                label: "06",
-                icon: <img src={publishWeightingIcon} alt="" aria-hidden loading="lazy" width={1024} height={1024} className="h-20 w-20 object-contain sm:h-24 sm:w-24" />,
-                title: "Publish the weighting",
-                 body: "The live weighting is published here: 55% nutrition, 30% ingredients and 15% processing and quality.",
-              },
-            ]}
-          />
-        </div>
-      </Block>
+      <MethodologySummary
+        points={[
+          { label: "Out of 100.", text: "Every food and drink gets a score from 0 to 100. Higher is better." },
+          { label: "Three parts.", text: "Just over half the score (55%) comes from the nutrition panel, about a third (30%) from the ingredients, and the rest (15%) from how processed the food is." },
+          { label: "Nutrition", text: "is rated with Nutri-Score, the system used on packs in France, Belgium and Germany. It weighs sugar, salt, saturated fat and calories against fibre, protein, fruit and vegetables, all per 100 g." },
+          { label: "Processing", text: "is rated with NOVA, a scale from 1 (plain foods like oats or milk) to 4 (factory-made foods with ingredients you would not cook with at home)." },
+          { label: "Some foods have a ceiling.", text: "Alcohol, crisps, cakes and processed meat can never score highly, however good one number on the label looks." },
+        ]}
+      />
+
+      <ScoreCapsChart
+        caps={[
+          { value: SCORE_CAPS.sweetenedMax, label: "artificial sweeteners" },
+          { value: SCORE_CAPS.processedMeatMax, label: "processed meat, such as sausages, ham or bacon" },
+          { value: SCORE_CAPS.snackMax, label: "fried savoury snacks, such as crisps" },
+          { value: SCORE_CAPS.condimentMax, label: "dense sauces and condiments, such as mayonnaise" },
+          { value: SCORE_CAPS.preservedMeatMax, label: "processed meat with sulphites, nitrites or phosphates added" },
+          { value: SCORE_CAPS.sweetBakeryMax, label: "cakes, pastries, biscuits or sweets" },
+          { value: SCORE_CAPS.alcoholMax, label: "alcohol" },
+        ]}
+      />
 
       <Block tone="card" title="Methodology in the open">
         <div className="relative overflow-hidden rounded-[2.5rem] border border-border bg-background px-6 py-14 sm:px-10 sm:py-20">
@@ -230,7 +201,9 @@ function FoodMethodology() {
 
       <Block tone="background" title="How we score, and why">
         <div className="pt-6">
-          <ScoreAnatomy />
+          <FullDetail>
+            <ScoreAnatomy />
+          </FullDetail>
         </div>
       </Block>
 
@@ -248,7 +221,7 @@ function FoodMethodology() {
         <ul>
           <li><strong>Nutrition:</strong> {exampleScore.nutrition.normalizedScore}/100, weighted at 55%.</li>
           <li><strong>Ingredients:</strong> {exampleScore.ingredientScore}/100, weighted at 30%. The list is 100% organic wholegrain rolled oats with no flagged additives.</li>
-          <li><strong>Processing and quality:</strong> {exampleScore.qualityScore}/100, weighted at 15%. The record identifies a NOVA 1 single-ingredient food.</li>
+          <li><strong>Processing and quality:</strong> {exampleScore.qualityScore}/100, weighted at 15%. It is NOVA 1, the least processed level: one ingredient, nothing added.</li>
           <li><strong>Final result:</strong> {exampleScore.score}/100, {exampleScore.band}. There is no sweetener penalty or category cap on this product.</li>
         </ul>
         <p>
@@ -266,6 +239,34 @@ function FoodMethodology() {
         facts={exampleScore.reasons}
         note="This worked example is generated from the live scoring engine, so its component values and final band change together if the method changes."
       />
+
+      <Block tone="card" title="Three promises behind every score">
+        <div className="pt-6">
+          <CardGrid
+            columns={3}
+            cards={[
+              {
+                label: "01",
+                icon: <img src={productInfoIcon} alt="" aria-hidden loading="lazy" width={1024} height={1024} className="h-20 w-20 object-contain sm:h-24 sm:w-24" />,
+                title: "Use product information",
+                body: "We only score what is printed on the pack or listed in a named product database. We never guess.",
+              },
+              {
+                label: "02",
+                icon: <img src={compareProductsIcon} alt="" aria-hidden loading="lazy" width={1024} height={1024} className="h-20 w-20 object-contain sm:h-24 sm:w-24" />,
+                title: "Compare appropriate products",
+                body: "A protein bar is compared with protein bars, not with breakfast cereal.",
+              },
+              {
+                label: "03",
+                icon: <img src={explainResultIcon} alt="" aria-hidden loading="lazy" width={1024} height={1024} className="h-20 w-20 object-contain sm:h-24 sm:w-24" />,
+                title: "Explain the result",
+                body: "Every score comes with a few plain lines saying why it landed where it did.",
+              },
+            ]}
+          />
+        </div>
+      </Block>
 
       <ArticleFaq items={faqs} />
 
