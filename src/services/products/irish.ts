@@ -1,12 +1,11 @@
 /**
- * Irish products: barcode registered with GS1 Ireland (539 prefix) or a
- * brand known to be Irish. Decides the shamrock shown next to the brand.
+ * Irish products: brands that actually produce in Ireland. Barcode prefix
+ * (539) is deliberately not used — it only says where the company registered.
+ * Retailer own-label and Irish-owned brands made abroad are left out.
  */
-const IRISH_BRANDS =
-  /\b(tayto|hunky dorys|o'?donnells|keogh'?s|largo|flahavan'?s|kerrygold|avonmore|glenisk|dubliner|brennans|barry'?s tea|lyons|jacob'?s|denny|galtee|clonakilty|superquinn|ballymaloe|cully ?& ?sully|chivers|odlums|siúcra|siucra|kilmeaden|charleville|dairygold|connacht gold|tirlán|tirlan|glanbia|ballygowan|tipperary|cadbury ireland|butlers|lily o'?brien'?s|the happy pear|irish oaty|broderick'?s|kinvara|voya|human\+kind|seavite|ballyfree|green isle|shamrock|mi wadi|batchelors|goodfellas|ballymore|carrolls|brady'?s|mccambridge|pat the baker|irish pride|dunnes stores|supervalu|ballyhoura|boyne valley|wexford|knockanore|cashel blue|gubbeen|achill|ballinwillin|oatfield)\b/i;
+const IRISH_PRODUCED_BRANDS =
+  /\b(tayto|hunky dorys|o'?donnells|keogh'?s|largo|flahavan'?s|kerrygold|avonmore|glenisk|dubliner|brennans|barry'?s tea|denny|galtee|clonakilty|ballymaloe|cully ?(&|and) ?sully|chivers|odlums|kilmeaden|charleville|dairygold|connacht gold|tirlán|tirlan|ballygowan|tipperary water|club orange|butlers|lily o'?brien'?s|the happy pear|broderick'?s|kinvara|voya|seavite|ballyfree|green isle|goodfellas|batchelors|carrolls|brady'?s|mccambridge|pat the baker|irish pride|ballyhoura|boyne valley|knockanore|cashel blue|gubbeen|glenilen|mileeven|oatfield|all real)\b/i;
 
-export function isIrishProduct(product: { barcode: string; brand?: string | undefined; name?: string }): boolean {
-  const code = product.barcode.replace(/\D/g, "").replace(/^0+/, "").padStart(13, "0");
-  if (code.startsWith("539")) return true;
-  return IRISH_BRANDS.test(product.brand ?? "");
+export function isIrishProduct(product: { brand?: string | undefined }): boolean {
+  return IRISH_PRODUCED_BRANDS.test(product.brand ?? "");
 }
