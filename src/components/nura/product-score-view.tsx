@@ -20,7 +20,7 @@ import {
 import { buildDietContext } from "@/services/score/dailyReference";
 import { bandFor } from "@/services/score/thresholds";
 import { scoreHighlights, whyThisScore } from "@/services/score/summary";
-import { cosmeticOneLiner, foodHeadline, supplementOneLiner } from "@/services/score/oneLiner";
+import { cosmeticOneLiner, cosmeticTypeLine, foodHeadline, supplementOneLiner } from "@/services/score/oneLiner";
 import { ScoreHero } from "@/components/nura/score-hero";
 import { WhatsInside } from "@/components/nura/whats-inside";
 import { WhyThisScore } from "@/components/nura/why-this-score";
