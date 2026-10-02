@@ -9,6 +9,13 @@ import {
   SUPPLEMENT_MULTI_HIGH_CAP,
   SUPPLEMENT_MAX_DEDUCTION,
 } from "@/services/score/supplementScore";
+import {
+  LabelBreakdown,
+  PositionWeightChart,
+  RepeatDampingChart,
+  RiskCostChart,
+  ScoreCapsChart,
+} from "@/components/nura/methodology-visuals";
 import type { Product } from "@/services/products/types";
 import cosmeticsHero from "@/assets/methodology/cosmetics-hero.jpg";
 import supplementsHero from "@/assets/methodology/supplements-hero.jpg";
@@ -155,6 +162,16 @@ export function CosmeticsMethodology() {
         note="Ingredients we have not rated yet are shown as unrated. They do not count as safe, and they lower the confidence shown with the score."
       />
 
+      <RiskCostChart costs={{ high: 30, moderate: 12, low: 4, none: 0 }} />
+      <PositionWeightChart />
+      <RepeatDampingChart example="Eleven fragrance allergens from one perfume: the first costs 4 points, the next two about 1 each, and the rest a fraction of a point." />
+      <ScoreCapsChart
+        caps={[
+          { value: 49, label: "one high-risk ingredient, such as BHT or triclosan" },
+          { value: 24, label: "two or more high-risk ingredients" },
+        ]}
+      />
+
       <DataTable
         caption="The rules that adjust the maths"
         headers={["Rule", "What it does", "Why"]}
@@ -198,6 +215,13 @@ export function CosmeticsMethodology() {
               </li>
             </ul>
           </Prose>
+          <LabelBreakdown
+            title="Softsoap's label at a glance"
+            counts={softsoapScore.counts}
+            unrated={softsoapScore.unratedCount}
+            score={softsoapScore.score}
+            cap={softsoapScore.counts.high >= 2 ? 24 : softsoapScore.counts.high === 1 ? 49 : undefined}
+          />
           <ProductExample
             image={{ url: "https://images.openbeautyfacts.org/images/products/007/418/226/8008/front_en.9.400.jpg" }}
             alt="Softsoap liquid hand soap pump"
@@ -311,6 +335,16 @@ export function SupplementsMethodology() {
         note="Unrated ingredients are shown as unrated and lower the confidence. They are never counted as clean."
       />
 
+      <RiskCostChart costs={{ high: 30, moderate: 12, low: 4, none: 0 }} />
+      <RepeatDampingChart example="Magnesium stearate, stearic acid and calcium stearate on one label: the first costs 4 points, the next two about 1 each." />
+      <ScoreCapsChart
+        caps={[
+          { value: SUGAR_LED_CAP, label: "sugar or glucose syrup in the first two places" },
+          { value: SUPPLEMENT_HIGH_CAP, label: "one restricted ingredient, such as titanium dioxide" },
+          { value: SUPPLEMENT_MULTI_HIGH_CAP, label: "two or more restricted ingredients" },
+        ]}
+      />
+
       <DataTable
         caption="The rules that adjust the maths"
         headers={["Rule", "What it does", "Why"]}
@@ -360,6 +394,12 @@ export function SupplementsMethodology() {
               </li>
             </ul>
           </Prose>
+          <LabelBreakdown
+            title="Kirkland Omega 3's label at a glance"
+            counts={omegaScore.counts}
+            unrated={omegaScore.unratedCount}
+            score={omegaScore.score}
+          />
           <ProductExample
             image={{ url: "https://images.openfoodfacts.org/images/products/019/663/396/5301/front_en.31.400.jpg" }}
             alt="Kirkland Omega 3 bottle"
