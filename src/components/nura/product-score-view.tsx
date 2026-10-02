@@ -81,7 +81,7 @@ export function ProductScoreView({
         : "A clean list around the active ingredient.";
     return (
       <div className="space-y-4">
-        <CosmeticScoreHero result={supplement} oneLiner={oneLiner} />
+        <CosmeticScoreHero result={supplement} oneLiner={oneLiner} supplement />
         <CosmeticWhatsInside result={supplement} />
         {preview ? null : <CosmeticIngredients items={supplement.ingredients} />}
         {preview ? null : <MethodologyLink category="supplements" />}
