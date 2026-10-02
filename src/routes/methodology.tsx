@@ -163,8 +163,8 @@ function FoodMethodology() {
           src={journalMethod}
           alt="Illustration of oats, bread, milk, apples and crisps, with a magnifying glass over a nutrition panel"
           loading="eager"
-          width={1024}
-          height={640}
+          width={1536}
+          height={864}
           className="aspect-[16/9] w-full rounded-[2rem] border border-border object-cover"
         />
       </div>
