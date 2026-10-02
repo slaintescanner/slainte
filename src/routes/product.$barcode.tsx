@@ -129,6 +129,7 @@ function ProductPage() {
             {product.brand ? (
               <p className="text-sm font-bold text-muted-foreground">{product.brand}</p>
             ) : null}
+            {isIrishProduct(product) ? <IrishBadge /> : null}
           </div>
         </header>
 
