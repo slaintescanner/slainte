@@ -30,6 +30,7 @@ import { CosmeticScoreHero } from "@/components/nura/cosmetic-score-hero";
 import { CosmeticWhatsInside } from "@/components/nura/cosmetic-whats-inside";
 import { CosmeticIngredients } from "@/components/nura/cosmetic-ingredients";
 import { calculateSupplementScore, isSupplementProduct } from "@/services/score/supplementScore";
+import { isMedicineProduct } from "@/services/score/medicine";
 
 export function hasNutritionData(product: Product): boolean {
   return meetsFoodMinimumData(product);
@@ -47,6 +48,20 @@ export function ProductScoreView({
   servingSize?: string | undefined;
 }) {
   const [panelMode, setPanelMode] = useState<"100g" | "serving">("100g");
+  if (isMedicineProduct(product)) {
+    return (
+      <section className="space-y-3 rounded-2xl border border-border bg-card p-8 text-center">
+        <h2 className="text-xs font-bold uppercase tracking-[0.22em] text-muted-foreground">
+          Medicine – not scored
+        </h2>
+        <p className="text-base font-bold">This is a medicine, so Sláinte doesn't give it a score.</p>
+        <p className="text-sm text-muted-foreground">
+          Its active ingredients are there to treat something, not as everyday ingredients, so a quality
+          score would be misleading. Follow the leaflet, and ask a pharmacist if you're unsure.
+        </p>
+      </section>
+    );
+  }
   const cosmetic = isCosmeticProduct(product) ? calculateCosmeticScore(product) : null;
   const supplementPath = !cosmetic && isSupplementProduct(product);
   const supplement = supplementPath ? calculateSupplementScore(product) : null;
