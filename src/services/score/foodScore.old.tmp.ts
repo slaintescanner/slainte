@@ -234,8 +234,8 @@ function qualitySignals(product: Product): number {
       break;
   }
 
-  // Fibre and protein are rewarded inside the nutrition model, so this part
-  // only reads processing level and ingredient-list length.
+  const fibre = product.nutriments.fibre100g;
+  if (fibre !== undefined && fibre >= 6) score += 10;
   const ingredientCount = product.ingredientsText
     ? product.ingredientsText.split(/,|;/).filter((part) => part.trim().length > 1).length
     : undefined;
