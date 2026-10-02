@@ -382,28 +382,95 @@ function glutenGrain(product: Product): string | null {
  */
 export function foodHeadline(product: Product, score: SláinteScoreResult): string {
   const grain = glutenGrain(product);
-  if (grain && score.score >= 70) {
+  const simpleStaple = score.additives.length < 3 && !/protein|\bbar\b/i.test(product.name);
+  if (grain && simpleStaple && score.score >= 70) {
     return `Grand for most of us, but it's ${grain} through and through, so steer clear if you're coeliac.`;
   }
   return productOneLiner(product, score);
 }
 
+type Entry = CosmeticScoreResult["ingredients"][number];
+const hasGroup = (items: Entry[], pattern: RegExp, concern?: Entry["concern"]) =>
+  items.some((e) => e.known && pattern.test(e.group ?? "") && (!concern || e.concern === concern));
+const countGroup = (items: Entry[], pattern: RegExp) =>
+  items.filter((e) => e.known && pattern.test(e.group ?? "")).length;
+
 /** The headline sentence for a supplement, in plain words. */
-export function supplementOneLiner(result: CosmeticScoreResult): string {
+export function supplementOneLiner(result: CosmeticScoreResult, product?: Product): string {
   const { counts, ingredients } = result;
   const worst = ingredients.find((entry) => entry.known && entry.concern === "high");
   const worstName = findingName(worst) ?? worst?.displayName;
   const fillers = counts.low;
+  const name = `${product?.name ?? ""} ${product?.brand ?? ""}`.toLowerCase();
+  const gummy = /gumm|chew|jelly/.test(name);
+  const kids = /kid|child|flintstone|junior|toddler/.test(name);
+  const sugars = countGroup(ingredients, /added sugar/i);
+  const azo = hasGroup(ingredients, /azo colour/i, "high");
+  const weakMinerals = countGroup(ingredients, /low-absorption mineral/i);
 
+  if (azo && kids) return "Sold to kids, coloured with dyes that need a warning label in Europe.";
+  if (azo) return "The vitamins are fine. The artificial colouring is the problem.";
   if (counts.high >= 2) return `${counts.high} ingredients in here we'd rather not swallow daily.`;
   if (worst) return `The vitamins are fine. The ${worstName?.toLowerCase()} is the problem.`;
+  if (gummy && sugars >= 2 && /hair|skin|nail|biotin|beauty/.test(name))
+    return "Sweets for your hair, basically. The biotin's real, and so is the sugar.";
+  if (gummy && sugars >= 2) return "A sweet with vitamins in it, rather than the other way round.";
+  if (gummy && sugars === 1 && /ashwagandha/.test(name))
+    return "The ashwagandha is the real deal, it just comes wrapped in a sweet.";
+  if (gummy && sugars === 1 && /vinegar/.test(name))
+    return "All the vinegar, none of the wince, and a spoon of sugar to get it down.";
+  if (gummy && sugars === 1) return "Proper actives, wrapped in a sweet.";
+  if (weakMinerals >= 2)
+    return "Covers the basics, but some of the minerals are the cheap kind your body barely absorbs.";
   if (counts.moderate >= 2) return "The vitamins are fine, but there's a fair bit of padding riding along with them.";
   if (fillers >= 6) return `The vitamins are fine, but there are ${fillers} fillers and binders padding out the pill.`;
   if (counts.moderate === 1) {
     const note = ingredients.find((entry) => entry.known && entry.concern === "moderate");
-    const name = findingName(note);
-    return name ? `Decent pill, with ${name.toLowerCase()} the only thing worth a look.` : "Decent pill, with one ingredient worth a look.";
+    const noteName = findingName(note);
+    return noteName ? `Decent pill, with ${noteName.toLowerCase()} the only thing worth a look.` : "Decent pill, with one ingredient worth a look.";
   }
   if (fillers >= 3) return "Good stuff inside, with a few fillers to hold it together.";
+  if (/ashwagandha/.test(name)) return "Ashwagandha in a capsule, and very little else. That's how it should be.";
   return "Does what it says, without padding.";
+}
+
+/**
+ * Product-type lines for personal care: the same findings, said the way you'd
+ * say them about that kind of product. Null when no type rule fits.
+ */
+export function cosmeticTypeLine(result: CosmeticScoreResult, product: Product): string | null {
+  const items = result.ingredients;
+  const text = `${product.name} ${product.category ?? ""}`.toLowerCase();
+  const fragrance = hasGroup(items, /fragrance/i);
+  const allergens = countGroup(items, /fragrance allergen/i);
+  const dye = hasGroup(items, /colourant/i);
+  const paraben = hasGroup(items, /paraben/i, "high");
+  const bht = hasGroup(items, /^bht$/i, "high");
+  const mit = hasGroup(items, /isothiazolinone/i, "high");
+  const sunFilter = hasGroup(items, /sun filter under review/i, "high");
+  const aluminium = hasGroup(items, /aluminium antiperspirant/i);
+
+  if (/intimate|feminine|femfresh|vagisil|v-wash|lactacyd/.test(text) && (fragrance || dye))
+    return dye && fragrance
+      ? "Perfume and dye, on the most sensitive skin you have."
+      : "Perfumed, for skin that really doesn't need perfume.";
+  if (/sun|spf/.test(text) && (sunFilter || paraben))
+    return /kid|child|baby/.test(text)
+      ? "Keeps small skin from burning, with filters we'd rather keep off it."
+      : "Does the sun-blocking job, with filters and preservatives we'd rather skip.";
+  if (/dry shampoo/.test(text) && allergens >= 3)
+    return "Mostly propellant and perfume, sprayed straight onto your scalp.";
+  if (/shampoo|conditioner|wash/.test(text) && mit)
+    return "Nice lather, but the preservative is one the EU bans from leave-on products.";
+  if (/micellar|cleansing water|make-?up remover/.test(text) && bht)
+    return "Takes the make-up off, leaves the BHT on.";
+  if (/wipe/.test(text) && fragrance) return "Handy for a quick clean, but you're wiping perfume across your face.";
+  if (/lotion|moisturi|cream|body milk|balm/.test(text) && paraben)
+    return "Soft skin, with a paraben preservative rubbed in every day.";
+  if (/lotion|moisturi|cream|body milk/.test(text) && bht)
+    return "Soft skin, with BHT rubbed in every day.";
+  if (/deodorant|antiperspirant|anti-perspirant/.test(text) && aluminium && allergens >= 3)
+    return "Stops the sweat with aluminium, then piles on the perfume.";
+  if (/shampoo|conditioner/.test(text) && allergens >= 4) return "Smells gorgeous, which is exactly the problem.";
+  return null;
 }
