@@ -1,3 +1,5 @@
+import { isIrishProduct } from "@/services/products/irish";
+import { IrishBadge } from "@/components/nura/irish-badge";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useMutation, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
