@@ -443,8 +443,8 @@ export function SupplementsMethodology() {
             </p>
             <ul>
               <li><strong>Sugar comes first:</strong> sucrose (table sugar) and glucose syrup are the first two ingredients, so it can't score above {SUGAR_LED_CAP}. Most of each gummy is sugar.</li>
-              <li><strong>Glucose syrup</strong> takes away 12 points, and the flavourings take away a few more.</li>
-              <li><strong>Pectin, citric acid and annatto</strong> (a plant colouring) take nothing away.</li>
+              <li><strong>Sucrose and glucose syrup</strong> take away 12 points each, and the flavourings take away 4.</li>
+              <li><strong>Pectin, citric acid and sodium citrate</strong> take nothing away. Annatto, a plant colouring, is not rated yet.</li>
               <li><strong>Result: {gummiesScore.score}/100, {gummiesScore.band}.</strong> Not harmful, but you are mostly eating a sweet to get your vitamin C.</li>
             </ul>
           </Prose>
