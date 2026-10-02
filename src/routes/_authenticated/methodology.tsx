@@ -16,7 +16,7 @@ import { frootLoops } from "@/components/nura/methodology-examples";
 import { ScoreAnatomy } from "@/components/nura/score-anatomy";
 import { calculateFoodScore } from "@/services/score/foodScore";
 import type { Product } from "@/services/products/types";
-import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, pageHead } from "@/lib/seo";
+import { pageHead } from "@/lib/seo";
 import journalMethod from "@/assets/methodology/food-hero.jpg";
 import oatsImage from "@/assets/flahavans-oats.jpg.asset.json";
 
@@ -84,11 +84,7 @@ export const Route = createFileRoute("/_authenticated/methodology")({
   validateSearch: searchSchema,
   head: () => ({
     ...pageHead({ title, description, path: "/methodology", type: "article" }),
-    scripts: [
-      breadcrumbJsonLd(crumbs),
-      articleJsonLd({ headline: "Sláinte Score Methodology", description, reviewed: "2026-09-21" }),
-      faqJsonLd([...faqs, ...cosmeticsFaqs, ...supplementsFaqs]),
-    ],
+    meta: [{ name: "robots", content: "noindex, nofollow" }],
   }),
   component: MethodologyPage,
 });
