@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArticleFaq, ArticleImage, DataTable, ProductExample, Prose } from "@/components/nura/article";
+import { ArticleFaq, DataTable, ProductExample, Prose } from "@/components/nura/article";
 import { Block } from "@/components/nura/page-shell";
 import { calculateCosmeticScore } from "@/services/score/cosmeticScore";
 import {
@@ -340,12 +340,6 @@ export function SupplementsMethodology() {
           />
         </>
       ) : null}
-
-      <ArticleImage
-        src={supplementsHero}
-        alt="Tablets, softgels and gummies side by side"
-        caption="The same vitamin can come as a softgel, a coated tablet or a gummy. The format decides most of what else goes in."
-      />
 
       <ArticleFaq items={supplementsFaqs} />
     </>
