@@ -215,7 +215,7 @@ export function CosmeticsMethodology() {
           Pads, tampons and liners sit against the body for hours at a time, so we keep a separate
           reference for what they are made from: cotton, fluff pulp, plastic top sheets, adhesives,
           dyes and odour treatments. Always Ultra Day pads, for example, declare 19 materials. With
-          all 19 rated, they score 65 (Good), losing points mainly for the added fragrance.
+          all 19 rated, they score 65 (Good).
         </p>
         <p>
           Washing-up liquid, laundry detergent and surface sprays use the same engine. Because you
