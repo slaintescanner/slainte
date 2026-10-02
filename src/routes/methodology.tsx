@@ -166,6 +166,15 @@ function FoodMethodology() {
         ]}
       />
 
+      {frootLoopsScore ? (
+        <GoodVsBad
+          title="Two breakfast cereals, side by side"
+          intro="Both sit on the cereal shelf. One is plain oats. The other is mostly sugar, with added colourings."
+          good={{ brand: "Flahavan's", name: "Organic Porridge Oats", imageUrl: oatsImage.url, score: exampleScore.score, reasons: exampleScore.reasons }}
+          bad={{ brand: "Kellogg's", name: "Froot Loops", imageUrl: frootLoops.imageUrl, score: frootLoopsScore.score, reasons: frootLoopsScore.reasons }}
+        />
+      ) : null}
+
       <ScoreCapsChart
         caps={[
           { value: SCORE_CAPS.sweetenedMax, label: "artificial sweeteners" },
@@ -177,15 +186,6 @@ function FoodMethodology() {
           { value: SCORE_CAPS.alcoholMax, label: "alcohol" },
         ]}
       />
-
-      {frootLoopsScore ? (
-        <GoodVsBad
-          title="Two breakfast cereals, side by side"
-          intro="Both sit on the cereal shelf. One is plain oats. The other is mostly sugar, with added colourings."
-          good={{ brand: "Flahavan's", name: "Organic Porridge Oats", imageUrl: oatsImage.url, score: exampleScore.score, reasons: exampleScore.reasons }}
-          bad={{ brand: "Kellogg's", name: "Froot Loops", imageUrl: frootLoops.imageUrl, score: frootLoopsScore.score, reasons: frootLoopsScore.reasons }}
-        />
-      ) : null}
 
       <Prose title="A worked example: Flahavan's Organic Porridge Oats" tone="surface">
         <p>
