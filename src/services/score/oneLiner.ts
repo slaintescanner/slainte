@@ -100,7 +100,10 @@ const CLAIM_RULES: Rule[] = [
       f.score < 75 &&
       /flapjack|oat bar|oat slice|oaty bar|\bflahavan.*bar/.test(f.text) &&
       (at(f.sugars, sugarsHigh) || at(f.satFat, 5)),
-    line: () => "Proper Irish oats, but loaded with more sugar and fat than a standard biscuit.",
+    line: (f) =>
+      /irish|flahavan|odlums|kelkin/.test(f.text)
+        ? "Proper Irish oats, but loaded with more sugar and fat than a standard biscuit."
+        : "Proper oats, but loaded with more sugar and fat than a standard biscuit.",
   },
   {
     when: (f) =>
