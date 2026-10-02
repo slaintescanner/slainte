@@ -308,7 +308,7 @@ const KNOWN: KnownCosmeticIngredient[] = [
     explanation: "A standard, well-understood formulation ingredient with no attention flags.",
   },
   {
-    match: /poloxamer|\bpanthenol\b|tocopherol|aloe barbadensis|\bglycine\b|\bbetaine\b/i,
+    match: /pol[oa](?:x|cr)amer|\bpanthenol\b|tocopherol|aloe barbadensis|\bglycine\b|\bbetaine\b/i,
     name: "Skin-friendly ingredient",
     concern: "none",
     role: "Conditioning or protective",

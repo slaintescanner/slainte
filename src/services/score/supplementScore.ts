@@ -367,6 +367,7 @@ export function splitSupplementIngredients(text: string): string[] {
     .map((item) => item.replace(/^[a-z -]{3,30}:\s*/i, ""))
     // Sourcing notes in brackets ("bovine", "RSPO certified") describe, they are not ingredients.
     .filter((item) => !QUALIFIER.test(item))
+    .filter((item) => !LABEL_HEADING.test(item))
     .filter((item) => item.length > 1);
 }
 
