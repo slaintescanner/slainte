@@ -202,7 +202,7 @@ const CLAIM_RULES: Rule[] = [
 const DRIVER_RULES: Rule[] = [
   {
     when: (f) => f.critical,
-    line: () => "One high-concern ingredient decides this whole score.",
+    line: () => "The numbers look fine, but one ingredient here is worth avoiding.",
   },
   {
     when: (f) => f.sweeteners >= 2,
