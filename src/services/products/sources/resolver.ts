@@ -6,7 +6,7 @@
  * it came from, so a merged record stays auditable.
  */
 
-import { lookupProductRaw, type RawLookup } from "../openFoodFactsAdapter";
+import { lookupProductRaw, mapOffProduct, type RawLookup } from "../openFoodFactsAdapter";
 import { lookupUsda, type SourceFragment } from "./usdaFoodData";
 import { lookupDsld } from "./dsld";
 import { lookupIrishCatalogue } from "./irishSource";
@@ -30,7 +30,8 @@ export interface ResolvedLookup extends RawLookup {
  * Fills the brand and retailer Sláinte can work out itself. Never overwrites a
  * brand a real source supplied, and always records itself as the source.
  */
-function applyIrishIdentity(lookup: ResolvedLookup): ResolvedLookup {
+function applyIrishIdentity(input: ResolvedLookup): ResolvedLookup {
+  const lookup = withMappedFields(input);
   const raw = lookup.raw as Record<string, unknown>;
   const identity = identifyIrish({
     barcode: lookup.product.barcode,
@@ -53,6 +54,26 @@ function applyIrishIdentity(lookup: ResolvedLookup): ResolvedLookup {
     product,
     ...(retailer ? { retailer } : {}),
     ...(identity.irish ? { irish: true } : {}),
+  };
+}
+
+/**
+ * Re-reads nutrition, category and additives from the merged raw record, so
+ * figures supplied by a gap-filling source (or the Irish catalogue alone)
+ * reach the product that gets scored and cached.
+ */
+function withMappedFields(lookup: ResolvedLookup): ResolvedLookup {
+  const mapped = mapOffProduct(lookup.product.barcode, lookup.raw as Record<string, unknown>);
+  if (!mapped) return lookup;
+  return {
+    ...lookup,
+    product: {
+      ...lookup.product,
+      nutriments: mapped.nutriments,
+      additives: lookup.product.additives.length ? lookup.product.additives : mapped.additives,
+      ...(mapped.category ? { category: mapped.category } : {}),
+      ...(lookup.product.novaGroup === undefined && mapped.novaGroup !== undefined ? { novaGroup: mapped.novaGroup } : {}),
+    },
   };
 }
 
