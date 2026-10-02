@@ -12,7 +12,7 @@ for (const row of rows) {
   const p = rowToProduct(row);
   let s:any, line:string;
   if (isCosmeticProduct(p)) { s = calculateCosmeticScore(p); line = cosmeticOneLiner(s, isHouseholdProduct(p), bandFor(s.score).verdict); }
-  else if (isSupplementProduct(p)) { s = calculateSupplementScore(p); line = supplementOneLiner(s); }
+  else if (isSupplementProduct(p)) { s = calculateSupplementScore(p); if(!s){console.error("unscored",p.name);continue;} line = supplementOneLiner(s); }
   else { s = calculateFoodScore(p); line = foodHeadline(p, s); }
   console.log(JSON.stringify({b:p.barcode,n:p.name,brand:p.brand,img:p.imageUrl??null,score:s.score,band:s.band,line}));
 }
