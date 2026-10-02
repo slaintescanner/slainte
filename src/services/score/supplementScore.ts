@@ -102,7 +102,7 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
 
   // ---- Low: common flow agents and fillers, and poorly absorbed forms ----
   {
-    match: /magnesium stearate|stearic acid|calcium stearate|\be ?(470b|570)\b/i,
+    match: /magnesium stearate|stearic acid|calcium stearate|^fatty acids$|\be ?(470b|570|1518|1422|1404|466)\b/i,
     name: "Stearate flow agent",
     concern: "low",
     pillar: "excipient",
@@ -129,7 +129,7 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
       "Permitted in food, but it is a mined mineral used only to help tablets slide out of the press. Many brands now leave it out.",
   },
   {
-    match: /maltodextrin|microcrystalline cellulose|dicalcium phosphate|calcium phosphate|croscarmellose|crospovidone|polyvinylpyrrolidone|povidone|shellac|\be ?(460|341|468|1201|904)\b/i,
+    match: /maltodextrin|microcrystalline cellulose|dicalcium phosphate|calcium phosphate|croscarmellose|carboxymethyl ?cellulose|\bstarch\b|triacetin|crospovidone|polyvinylpyrrolidone|povidone|shellac|\be ?(460|341|468|1201|904)\b/i,
     name: "Tablet filler or binder",
     concern: "low",
     pillar: "excipient",
@@ -181,6 +181,33 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
       "The synthetic form is a mix in which only part is the natural RRR form, so it is roughly half as active weight for weight.",
   },
 
+  {
+    match: /\bbht\b|butylated hydroxytoluene|\be ?321\b/i,
+    name: "BHT",
+    concern: "high",
+    pillar: "excipient",
+    role: "Synthetic preservative",
+    effect: "Being studied for effects on hormones; EFSA lowered its safe daily intake in 2012.",
+    explanation:
+      "A synthetic antioxidant. Natural tocopherols do the same job, so there is no need for it in a vitamin.",
+  },
+  {
+    match: /mineral oil|paraffin(?:um)? liquidum|liquid paraffin|\be ?905\b/i,
+    name: "Mineral oil",
+    concern: "moderate",
+    pillar: "excipient",
+    role: "Coating and release aid",
+    effect: "A petroleum oil. EFSA has flagged that some of it builds up in body fat over time.",
+    explanation: "Used to make tablets shiny and stop them sticking. It adds nothing for you.",
+  },
+  {
+    match: /sodium selenite|sodium selenate/i,
+    name: "Selenium salt",
+    concern: "low",
+    pillar: "form",
+    role: "Supplies selenium",
+    explanation: "A cheap inorganic form. The body keeps less of it than selenomethionine or selenium yeast.",
+  },
   // ---- No concern: shells, natural antioxidants, actives ----
   {
     match: /gelatin|gelatine|hydroxypropyl ?methyl ?cellulose|hypromellose|\bhpmc\b|pullulan|vegetable capsule|vegetarian capsule|softgel|capsule shell|\bpectin\b|agar/i,
@@ -199,7 +226,7 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
     explanation: "Protects oils from oxidising, which is a good sign in a fish oil.",
   },
   {
-    match: /^(?:citric acid|carnauba wax|coconut oil|medium chain triglycerides|mct oil|glycerin|glycerol|water|purified water|rice flour|rice bran|cellulose|sunflower oil|olive oil|beeswax|sunflower lecithin|soy lecithin|lecithin)$/i,
+    match: /^(?:citric acid|carnauba wax|coconut oil|medium chain triglycerides|mct oil|glycerin|glycerol|triglycerides|acacia gum|gum arabic|water|purified water|rice flour|rice bran|cellulose|sunflower oil|olive oil|beeswax|sunflower lecithin|soy lecithin|lecithin)$/i,
     name: "Simple carrier",
     concern: "none",
     pillar: "excipient",
@@ -223,7 +250,7 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
     explanation: "The active ingredient. Its quality depends on freshness, which the antioxidant helps protect.",
   },
   {
-    match: /vitamin|thiamin|riboflavin|niacin|pantothen|pyridoxine|biotin|folic acid|folate|cobalamin|retinol|beta[- ]carotene|ascorbic acid|phylloquinone|magnesium|zinc|iron|ferrous|ferric|calcium|selenium|iodine|potassium iodide|copper|manganese|chromium|molybdenum|probiotic|lactobacillus|bifidobacterium|bacillus|collagen|glucosamine|chondroitin|turmeric|curcumin|ashwagandha|coenzyme q10|ubiquinol|lutein|creatine/i,
+    match: /vitamin|thiamin|riboflavin|niacin|pantothen|pyridoxine|biotin|folic acid|folate|cobalamin|retinol|retinyl|beta[- ]carotene|ascorbic acid|ascorbate|phylloquinone|phytomenadione|nicotinamide|pteroylmonoglutamic|magnesium|zinc|iron|ferrous|ferric|calcium|selenium|iodine|potassium iodide|copper|manganese|chromium|molybdenum|probiotic|lactobacillus|bifidobacterium|bacillus|collagen|glucosamine|chondroitin|turmeric|curcumin|ashwagandha|coenzyme q10|ubiquinol|lutein|creatine/i,
     name: "Active nutrient",
     concern: "none",
     pillar: "active",
