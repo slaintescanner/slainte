@@ -17,7 +17,7 @@ export type MethodologyCategory = "food" | "cosmetics" | "supplements";
 
 const TABS: { id: MethodologyCategory; label: string }[] = [
   { id: "food", label: "Food & drink" },
-  { id: "cosmetics", label: "Cosmetics & personal care" },
+  { id: "cosmetics", label: "Personal care & household" },
   { id: "supplements", label: "Supplements" },
 ];
 
@@ -73,7 +73,7 @@ const softsoapScore = calculateCosmeticScore(softsoap);
 export const cosmeticsFaqs = [
   {
     q: "Why is there no nutrition part for a shampoo?",
-    a: "You do not eat it, so calories, sugar and salt tell you nothing. A cosmetic is scored only on what its ingredient list says goes onto your skin or hair.",
+    a: "You do not eat it, so calories, sugar and salt tell you nothing. A shampoo, pad or detergent is scored only on what its ingredient or materials list says it contains.",
   },
   {
     q: "If an ingredient is legal in the EU, why does it lose points?",
@@ -106,10 +106,33 @@ export function CosmeticsMethodology() {
         />
       </div>
 
-      <Prose title="How a cosmetic is scored" tone="card">
+      <Prose title="What this covers" tone="card">
         <p>
-          A hand wash, shampoo or moisturiser has no nutrition panel, so Sláinte scores it on its
-          ingredient list alone. Every product starts at 100. Each ingredient is looked up in our
+          This tab is for everything you use on your body or around the house rather than eat:
+          sanitary pads, tampons and liners, baby wipes, deodorant, toothpaste, sun cream, soap,
+          shampoo and moisturiser, plus washing-up liquid, laundry detergent and surface sprays.
+          Some of these touch the most sensitive skin you have every day for years, so they get the
+          same careful reading as anything on a supermarket shelf.
+        </p>
+      </Prose>
+
+      <DataTable
+        caption="What we look at, by type of product"
+        headers={["Product", "What we read", "What we watch for"]}
+        rows={[
+          ["Pads, tampons and liners", "The declared materials: cover, core, backing, adhesive", "Fragrance and odour treatments, dyes, chlorine bleaching, lotions on the top sheet"],
+          ["Baby wipes and nappies", "Ingredient or materials list", "Fragrance, harsh preservatives such as methylisothiazolinone"],
+          ["Deodorant and toothpaste", "Ingredient list", "Triclosan, undisclosed fragrance, irritating foaming agents"],
+          ["Skin, hair and sun care", "Ingredient list", "Restricted preservatives, suspected hormone activity, fragrance allergens"],
+          ["Cleaning and laundry", "Ingredient list", "Strong irritants and fragrance; the page talks about gloves and ventilation, not skin care"],
+        ]}
+        note="If a pack only lists a couple of words instead of its full materials or ingredients, it stays unscored."
+      />
+
+      <Prose title="How a product is scored" tone="surface">
+        <p>
+          None of these have a nutrition panel, so Sláinte scores them on their ingredient or
+          materials list alone. Every product starts at 100. Each ingredient is looked up in our
           reference, built from the EU Cosmetics Regulation (EC 1223/2009), opinions of the EU
           Scientific Committee on Consumer Safety and the CosIng database, and points come off for
           anything flagged.
@@ -187,11 +210,12 @@ export function CosmeticsMethodology() {
         </>
       ) : null}
 
-      <Block tone="card" title="Pads, tampons and cleaning products">
+      <Block tone="card" title="Period products in more detail">
         <p>
-          Period products are read the same way, with a reference for the materials they are made
-          from: cotton, fluff pulp, adhesives, dyes and odour treatments. A pad with all 19 of its
-          declared materials rated scores on those, just like a body wash.
+          Pads, tampons and liners sit against the body for hours at a time, so we keep a separate
+          reference for what they are made from: cotton, fluff pulp, plastic top sheets, adhesives,
+          dyes and odour treatments. Always Ultra Day pads, for example, declare 19 materials. With
+          all 19 rated, they score 65 (Good).
         </p>
         <p>
           Washing-up liquid, laundry detergent and surface sprays use the same engine. Because you

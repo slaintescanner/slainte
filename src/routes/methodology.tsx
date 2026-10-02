@@ -104,7 +104,7 @@ export const Route = createFileRoute("/methodology")({
 
 const LEADS = {
   food: "How Sláinte turns a food label into a score.",
-  cosmetics: "How Sláinte reads the ingredient list on a wash, cream or shampoo.",
+  cosmetics: "How Sláinte reads the label on pads and tampons, toiletries, skin care and cleaning products.",
   supplements: "How Sláinte scores capsules, tablets and gummies.",
 } as const;
 
