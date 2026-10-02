@@ -1,19 +1,13 @@
-import { Client } from "pg";
+import { readFileSync, writeFileSync } from "fs";
 import { calculateSupplementScore, isSupplementProduct } from "@/services/score/supplementScore";
 import { isCosmeticProduct } from "@/services/score/cosmeticScore";
 import { rowToProduct } from "@/services/products/productRow";
-const c = new Client(); await c.connect();
-const { rows } = await c.query(`select * from products where (category ~* 'supplement|vitamin' or name ~* 'capsule|softgel|tablet|gumm|omega|multivitamin|vitamin|collagen|fish oil') and ingredients_text is not null`);
-const out:any[]=[];
-for (const r of rows) { const p = rowToProduct(r as any); if (isCosmeticProduct(p)||!isSupplementProduct(p)) continue; const s=calculateSupplementScore(p); console.log(r.barcode, r.name, "|", s?.score ?? "unscored"); if(s) out.push({r,s}); }
-if (process.argv[2]==="go") {
-  const me="d91804c1-0187-4036-b233-41004dd44496";
-  for (const {r,s} of out) {
-    await c.query(`insert into scans(user_id,barcode,product_name,brand,image_url,score,score_breakdown) values($1,$2,$3,$4,$5,$6,'{}')`,[me,r.barcode,r.name,r.brand,r.image_url,s.score]);
-    await c.query(`update products set score=$1 where barcode=$2`,[s.score,r.barcode]);
-  }
-  const ss = out.find(o=>o.r.barcode==="8006540687383");
-  if (ss) await c.query(`update scans set score=$1 where barcode='8006540687383'`,[ss.s.score]);
-  console.log("inserted",out.length);
+const rows = JSON.parse(readFileSync("/tmp/rows.json","utf8"));
+const q=(v:any)=>v==null?"null":`'${String(v).replace(/'/g,"''")}'`;
+const me="d91804c1-0187-4036-b233-41004dd44496"; let sql="";
+for (const r of rows) { const p=rowToProduct(r); if(isCosmeticProduct(p)||!isSupplementProduct(p)) continue; const s=calculateSupplementScore(p); console.log(r.barcode,r.name,"|",s?`${s.score} ${s.band}`:"unscored");
+ if(!s) continue;
+ sql+=`insert into scans(user_id,barcode,product_name,brand,image_url,score,score_breakdown) values('${me}',${q(r.barcode)},${q(r.name)},${q(r.brand)},${q(r.image_url)},${s.score},'{}');\nupdate products set score=${s.score} where barcode=${q(r.barcode)};\n`;
+ if(r.barcode==="8006540687383") sql+=`update scans set score=${s.score} where barcode='8006540687383' and user_id<>'${me}';\n`;
 }
-await c.end();
+writeFileSync("/tmp/ins.sql",sql);
