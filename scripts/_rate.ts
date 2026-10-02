@@ -11,7 +11,7 @@ for (const r of rows) {
   if (have.has(r.barcode)) continue;
   const p = rowToProduct(r);
   let kind="", s:any=null, line:string|null=null;
-  if (isCosmeticProduct(p)) { s=calculateCosmeticScore(p); kind="C"; line=cosmeticOneLiner(s,isHouseholdProduct(p),bandFor(s.score).verdict);}
+  if (isCosmeticProduct(p)) { s=calculateCosmeticScore(p); kind="C"; if(!s) continue; line=cosmeticOneLiner(s,isHouseholdProduct(p),bandFor(s.score).verdict);}
   else if (isSupplementProduct(p)) { s=calculateSupplementScore(p); kind="S"; line=s?supplementOneLiner(s):null;}
   else { const n=p.nutriments; if([n.energyKcal100g,n.sugars100g,n.saturatedFat100g,n.salt100g].some(v=>typeof v==="number")){s=calculateFoodScore(p);kind="F";line=foodHeadline(p,s);} }
   if(!s) continue;
