@@ -126,6 +126,14 @@ const CLAIM_RULES: Rule[] = [
     line: () => "A chocolate bar in protein clothing.",
   },
   {
+    when: (f) => /protein/.test(f.text) && f.score < 60 && f.sweeteners >= 2,
+    line: () => "Protein on the label, sweeteners doing the heavy lifting.",
+  },
+  {
+    when: (f) => /protein/.test(f.text) && f.score < 60 && f.additives >= 5,
+    line: (f) => `Plenty of protein, but ${f.additives} additives say it was built in a lab, not a kitchen.`,
+  },
+  {
     when: (f) => /protein/.test(f.text) && at(f.sugars, sugarsHigh),
     line: () => "Protein on the front, dessert-level sugar on the back.",
   },
