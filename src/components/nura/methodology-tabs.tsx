@@ -1,8 +1,10 @@
 import { Link } from "@tanstack/react-router";
+import { useSession } from "@/hooks/use-session";
 import { ArticleFaq, DataTable, Prose } from "@/components/nura/article";
 
 /** Shared closing card on every methodology tab. */
 export function MethodologyClosing() {
+  const { user } = useSession();
   return (
     <section className="mx-auto max-w-4xl px-4 py-8">
       <div className="rounded-[2rem] border border-border bg-card p-6 text-center shadow-soft sm:p-10">
@@ -12,8 +14,8 @@ export function MethodologyClosing() {
           score or a place in the swaps. If you think we got one wrong, tell us and we will check it.
         </p>
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link to="/scan" className="rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground">
-            Scan a product
+          <Link to={user ? "/scan" : "/auth"} className="rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground">
+            {user ? "Scan a product" : "Sign up to scan"}
           </Link>
           <Link to="/contact" className="rounded-full border border-border px-6 py-3 text-sm font-bold text-primary">
             Report a score

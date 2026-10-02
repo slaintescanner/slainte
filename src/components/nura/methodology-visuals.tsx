@@ -1,3 +1,5 @@
+import { useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ProductImage } from "@/components/nura/product-image";
 import { ProductScoreView } from "@/components/nura/product-score-view";
 import { shortProductName } from "@/services/products/displayName";
