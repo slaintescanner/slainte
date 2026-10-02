@@ -147,6 +147,14 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
       "Lower in calories than sugar. Larger amounts can loosen the bowels, which is why packs with over 10% must say so.",
   },
   {
+    match: /carmine|cochineal|\be ?120\b/i,
+    name: "Carmine (E120)",
+    concern: "low",
+    pillar: "excipient",
+    role: "Colours the gummy red",
+    explanation: "A colour made from insects. Safe for most people but a known, if rare, cause of allergic reactions.",
+  },
+  {
     match: /(?:artificial |natural )?flavou?r(?:ing)?s?\b/i,
     name: "Flavouring",
     concern: "low",
@@ -191,7 +199,7 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
     explanation: "Protects oils from oxidising, which is a good sign in a fish oil.",
   },
   {
-    match: /^(?:glycerin|glycerol|water|purified water|rice flour|rice bran|cellulose|sunflower oil|olive oil|beeswax|sunflower lecithin|soy lecithin|lecithin)$/i,
+    match: /^(?:citric acid|carnauba wax|coconut oil|medium chain triglycerides|mct oil|glycerin|glycerol|water|purified water|rice flour|rice bran|cellulose|sunflower oil|olive oil|beeswax|sunflower lecithin|soy lecithin|lecithin)$/i,
     name: "Simple carrier",
     concern: "none",
     pillar: "excipient",
@@ -215,7 +223,7 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
     explanation: "The active ingredient. Its quality depends on freshness, which the antioxidant helps protect.",
   },
   {
-    match: /vitamin|thiamin|riboflavin|niacin|pantothen|pyridoxine|biotin|folic acid|folate|cobalamin|retinol|beta[- ]carotene|ascorbic acid|phylloquinone|magnesium|zinc|iron|calcium|selenium|iodine|potassium iodide|copper|manganese|chromium|molybdenum|probiotic|lactobacillus|bifidobacterium|bacillus|collagen|glucosamine|chondroitin|turmeric|curcumin|ashwagandha|coenzyme q10|ubiquinol|lutein|creatine/i,
+    match: /vitamin|thiamin|riboflavin|niacin|pantothen|pyridoxine|biotin|folic acid|folate|cobalamin|retinol|beta[- ]carotene|ascorbic acid|phylloquinone|magnesium|zinc|iron|ferrous|ferric|calcium|selenium|iodine|potassium iodide|copper|manganese|chromium|molybdenum|probiotic|lactobacillus|bifidobacterium|bacillus|collagen|glucosamine|chondroitin|turmeric|curcumin|ashwagandha|coenzyme q10|ubiquinol|lutein|creatine/i,
     name: "Active nutrient",
     concern: "none",
     pillar: "active",
@@ -223,6 +231,9 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
     explanation: "The declared active ingredient. Sláinte scores what surrounds it, not whether you need it.",
   },
 ];
+
+const QUALIFIER =
+  /^(?:bovine|porcine|fish|marine|halal|kosher|from .*|and\/or .*|or .*|rspo.*|.*certified|palm and palm kernel oils|\d+(?:\.\d+)?\s*%|\d+.*(?:mg|mcg|µg|iu))$/i;
 
 /** Split a label on commas outside brackets, flattening sub-lists such as a capsule shell. */
 export function splitSupplementIngredients(text: string): string[] {
@@ -255,6 +266,10 @@ export function splitSupplementIngredients(text: string): string[] {
   }
   return out
     .map((item) => item.replace(/^[^a-z0-9]+|[^a-z0-9)%]+$/gi, "").replace(/\s+/g, " ").trim())
+    // "Colour: Titanium Dioxide" is scored as titanium dioxide.
+    .map((item) => item.replace(/^[a-z -]{3,30}:\s*/i, ""))
+    // Sourcing notes in brackets ("bovine", "RSPO certified") describe, they are not ingredients.
+    .filter((item) => !QUALIFIER.test(item))
     .filter((item) => item.length > 1);
 }
 
