@@ -36,17 +36,28 @@ export function BetterChoices({ score }: { score: number }) {
 }
 
 /** Quiet pointer to the scoring methodology. */
-export function MethodologyLink() {
+export function MethodologyLink({
+  category = "food",
+}: {
+  category?: "food" | "cosmetics" | "supplements";
+}) {
+  const copy =
+    category === "cosmetics"
+      ? "We read every ingredient on the label against EU safety reviews."
+      : category === "supplements"
+        ? "We look at the coating, fillers, sweeteners and nutrient forms."
+        : "We look at nutrition, ingredients and additives.";
   return (
     <Link
       to="/methodology"
+      search={{ category }}
       className="flex items-center gap-3 rounded-3xl border border-border bg-card px-5 py-4 hover:bg-muted/40 sm:px-7"
     >
       <ShieldCheck className="h-5 w-5 shrink-0 text-risk-free" aria-hidden />
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-bold">Scored using the Sláinte method</span>
         <span className="block text-sm text-muted-foreground">
-          We look at nutrition, ingredients and additives.
+          {copy}
         </span>
       </span>
       <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />

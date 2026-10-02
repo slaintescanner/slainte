@@ -64,7 +64,7 @@ export function ProductScoreView({
         />
         <CosmeticWhatsInside result={cosmetic} />
         <CosmeticIngredients items={cosmetic.ingredients} />
-        <MethodologyLink />
+        <MethodologyLink category="cosmetics" />
       </div>
     );
   }
@@ -81,7 +81,7 @@ export function ProductScoreView({
         <CosmeticScoreHero result={supplement} oneLiner={oneLiner} />
         <CosmeticWhatsInside result={supplement} />
         <CosmeticIngredients items={supplement.ingredients} />
-        <MethodologyLink />
+        <MethodologyLink category="supplements" />
       </div>
     );
   }

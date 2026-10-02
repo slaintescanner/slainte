@@ -65,6 +65,7 @@ const softsoap: Product = {
     "Aqua/Water, Sodium C12-13 Pareth Sulfate, Cocamidopropyl Betaine, Sodium Chloride, Propylene Glycol, Fragrance, Cocamide MEA, Sodium Salicylate, Sodium Benzoate, Citric Acid, Sodium Sulfate, Tetrasodium EDTA, BHT, Polyquaternium-7, PEG-18 Glyceryl Oleate/Cocoate, PEG-7 Glyceryl Cocoate, Poloxamer 124, Ext. Violet 2",
   additives: [],
   nutriments: {},
+  organic: false,
   source: "open_beauty_facts",
 };
 const softsoapScore = calculateCosmeticScore(softsoap);
@@ -214,6 +215,7 @@ const kirklandOmega: Product = {
     "100% Wild Fish Oil Blend (anchovy, sardine, herring, and/or mackerel), Omega-3 Fatty Acids, Eicosapentaenoic Acid (EPA), Docosahexaenoic Acid (DHA), Softgel capsule (gelatin [bovine], glycerin [palm and palm kernel oils (RSPO certified)], purified water, pectin, sorbitol), tocopherols.",
   additives: [],
   nutriments: {},
+  organic: false,
   source: "open_food_facts",
 };
 const omegaScore = calculateSupplementScore(kirklandOmega);
