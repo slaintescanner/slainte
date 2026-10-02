@@ -158,8 +158,8 @@ export function CosmeticsMethodology() {
         <GoodVsBad
           title="Two hand soaps, side by side"
           intro="Both do the same job. One is soap made from plant oils. The other contains BHT and several ingredients that often irritate skin."
-          good={{ brand: "Sonett", name: "Hand Soap Calendula", imageUrl: sonettSoap.imageUrl, score: sonettScore.score, reasons: sonettScore.reasons }}
-          bad={{ brand: "Softsoap", name: "Liquid Hand Soap Pump", imageUrl: "https://images.openbeautyfacts.org/images/products/007/418/226/8008/front_en.9.400.jpg", score: softsoapScore.score, reasons: softsoapScore.reasons }}
+          good={{ product: sonettSoap }}
+          bad={{ product: { ...softsoap, imageUrl: "https://images.openbeautyfacts.org/images/products/007/418/226/8008/front_en.9.400.jpg" } }}
         />
       ) : null}
 
@@ -317,8 +317,8 @@ export function SupplementsMethodology() {
         <GoodVsBad
           title="Two multivitamins, side by side"
           intro="Both are daily multivitamin tablets. One has a few fillers. The other is coated with titanium dioxide and coloured with two colourings that carry a warning in the EU."
-          good={{ brand: "Seven Seas", name: "Omega 3 & Multivitamins Woman", imageUrl: sevenSeas.imageUrl, score: omegaScore.score, reasons: omegaScore.reasons }}
-          bad={{ brand: "Rugby", name: "Daily-Vite Multivitamin Tablets", imageUrl: rugbyImage.url, score: dailyViteScore.score, reasons: dailyViteScore.reasons }}
+          good={{ product: sevenSeas }}
+          bad={{ product: { ...dailyVite, imageUrl: rugbyImage.url } }}
         />
       ) : null}
 

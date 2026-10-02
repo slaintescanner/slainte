@@ -1,3 +1,7 @@
+import { ProductImage } from "@/components/nura/product-image";
+import { ProductScoreView } from "@/components/nura/product-score-view";
+import { shortProductName } from "@/services/products/displayName";
+import type { Product } from "@/services/products/types";
 import type { Concern } from "@/services/score/types";
 
 const RISK_FILL: Record<Concern, string> = {
@@ -259,58 +263,41 @@ export function FullDetail({ children }: { children: React.ReactNode }) {
 }
 
 export interface CompareSide {
-  brand: string;
-  name: string;
-  imageUrl?: string | undefined;
-  score: number;
-  reasons: string[];
+  product: Product;
 }
 
-function sideBand(score: number) {
-  const b = BANDS.find((x) => score >= x.from && score <= x.to) ?? BANDS[0]!;
-  return b;
-}
-
-/** A good and a bad product from the same shelf, side by side. */
+/** A good and a bad product from the same shelf, shown exactly as the app shows a scan. */
 export function GoodVsBad({ title, intro, good, bad }: { title: string; intro: string; good: CompareSide; bad: CompareSide }) {
   return (
-    <section className="mx-auto max-w-4xl px-4 py-6">
+    <section className="mx-auto max-w-5xl px-4 py-6">
       <h2 className="text-2xl font-extrabold text-primary sm:text-3xl">{title}</h2>
       <p className="mt-2 text-base leading-relaxed text-muted-foreground">{intro}</p>
-      <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-5">
+      <div className="mt-5 grid gap-5 md:grid-cols-2">
         {[
           { side: good, tag: "Better choice" },
           { side: bad, tag: "Poor choice" },
-        ].map(({ side, tag }) => {
-          const band = sideBand(side.score);
-          return (
-            <article key={side.name} className="flex flex-col rounded-[1.75rem] border border-border bg-card p-4 shadow-soft sm:p-6">
-              <span className="self-start rounded-full bg-muted px-3 py-1 text-xs font-bold text-primary">{tag}</span>
-              <div className="mt-3 flex h-28 items-center justify-center overflow-hidden rounded-2xl bg-background p-2 sm:h-36">
-                {side.imageUrl ? (
-                  <img src={side.imageUrl} alt={`${side.brand} ${side.name}`} loading="lazy" className="h-full w-full object-contain" />
-                ) : (
-                  <span className="text-center text-xs text-muted-foreground">No pack photo in the open databases</span>
-                )}
+        ].map(({ side, tag }) => (
+          <article key={side.product.id} className="rounded-[2rem] border border-border bg-background p-4 shadow-soft sm:p-5">
+            <span className="inline-block rounded-full bg-muted px-3 py-1 text-xs font-bold text-primary">{tag}</span>
+            <header className="mt-4 space-y-3 text-center">
+              <ProductImage
+                src={side.product.imageUrl}
+                alt={side.product.name}
+                showLabel
+                className="mx-auto h-32 w-32 rounded-2xl border border-border p-3"
+              />
+              <div className="space-y-1">
+                <h3 className="text-xl font-bold tracking-tight">{shortProductName(side.product)}</h3>
+                {side.product.brand ? <p className="text-sm font-bold text-muted-foreground">{side.product.brand}</p> : null}
               </div>
-              <p className="mt-3 text-xs font-extrabold uppercase tracking-[0.18em] text-accent-foreground/70">{side.brand}</p>
-              <h3 className="mt-1 text-sm font-extrabold leading-snug text-primary sm:text-lg">{side.name}</h3>
-              <div className="mt-3 flex items-center gap-2">
-                <span className={`flex h-12 w-12 items-center justify-center rounded-full text-lg font-extrabold tabular-nums text-foreground ${band.fill}`}>
-                  {side.score}
-                </span>
-                <span className="text-sm font-extrabold text-foreground">{band.label}</span>
-              </div>
-              <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                {side.reasons.slice(0, 4).map((r) => (
-                  <li key={r}>{r}</li>
-                ))}
-              </ul>
-            </article>
-          );
-        })}
+            </header>
+            <div className="mt-4">
+              <ProductScoreView product={side.product} preview />
+            </div>
+          </article>
+        ))}
       </div>
-      <p className="mt-3 text-xs text-muted-foreground">Both scores come from the same scoring the app uses, on each product's real label.</p>
+      <p className="mt-3 text-xs text-muted-foreground">This is exactly what you would see after scanning each one. Both are scored on the real label.</p>
     </section>
   );
 }

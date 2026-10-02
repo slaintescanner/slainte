@@ -41,8 +41,11 @@ export function hasNutritionData(product: Product): boolean {
 export function ProductScoreView({
   product,
   servingSize,
+  preview = false,
 }: {
   product: Product;
+  /** Score card and what's inside only, for showing a product as an example. */
+  preview?: boolean;
   /** Pack-stated serving (e.g. "30 g"), shown as per-serving calories when known. */
   servingSize?: string | undefined;
 }) {
@@ -63,8 +66,8 @@ export function ProductScoreView({
           oneLiner={cosmeticOneLiner(cosmetic, household, bandFor(cosmetic.score).verdict)}
         />
         <CosmeticWhatsInside result={cosmetic} />
-        <CosmeticIngredients items={cosmetic.ingredients} />
-        <MethodologyLink category="cosmetics" />
+        {preview ? null : <CosmeticIngredients items={cosmetic.ingredients} />}
+        {preview ? null : <MethodologyLink category="cosmetics" />}
       </div>
     );
   }
@@ -80,8 +83,8 @@ export function ProductScoreView({
       <div className="space-y-4">
         <CosmeticScoreHero result={supplement} oneLiner={oneLiner} />
         <CosmeticWhatsInside result={supplement} />
-        <CosmeticIngredients items={supplement.ingredients} />
-        <MethodologyLink category="supplements" />
+        {preview ? null : <CosmeticIngredients items={supplement.ingredients} />}
+        {preview ? null : <MethodologyLink category="supplements" />}
       </div>
     );
   }
@@ -114,9 +117,9 @@ export function ProductScoreView({
           onModeChange={servingGrams !== undefined ? setPanelMode : undefined}
           servingLabel={servingSize}
         />
-        <WhyThisScore score={score.score} reasons={whyThisScore(score.reasons)} />
-        <BetterChoices score={score.score} />
-        <MethodologyLink />
+        {preview ? null : <WhyThisScore score={score.score} reasons={whyThisScore(score.reasons)} />}
+        {preview ? null : <BetterChoices score={score.score} />}
+        {preview ? null : <MethodologyLink />}
       </div>
     );
   }
