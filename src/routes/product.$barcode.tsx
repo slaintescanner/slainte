@@ -1,3 +1,5 @@
+import { isIrishProduct } from "@/services/products/irish";
+import { IrishBadge } from "@/components/nura/irish-badge";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useMutation, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -129,6 +131,7 @@ function ProductPage() {
             {product.brand ? (
               <p className="text-sm font-bold text-muted-foreground">{product.brand}</p>
             ) : null}
+            {isIrishProduct(product) ? <IrishBadge /> : null}
           </div>
         </header>
 
