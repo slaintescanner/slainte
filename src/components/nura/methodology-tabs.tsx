@@ -291,11 +291,11 @@ export function SupplementsMethodology() {
         caption="The rules that adjust the maths"
         headers={["Rule", "What it does", "Why"]}
         rows={[
-          ["Repeated findings", "The second and third of the same kind count at 30%, later ones at 10%", "Three stearates are one manufacturing choice, not three"],
+          ["Repeated findings", "The second and third of the same kind count at 30%, later ones at 10%", "Three stearates on one label come from the same manufacturing decision"],
           ["Deduction limit", `No label loses more than ${SUPPLEMENT_MAX_DEDUCTION} points from deductions`, "Keeps the bottom of the scale for restricted ingredients"],
           ["Sugar first", `Sugar or glucose syrup in the first two places holds the score at ${SUGAR_LED_CAP}`, "At that point you are mostly buying a sweet"],
           ["One restricted ingredient", `Score held at ${SUPPLEMENT_HIGH_CAP} or below`, "A tidy list should not hide titanium dioxide or a warning colour"],
-          ["Two or more", `Score held at ${SUPPLEMENT_MULTI_HIGH_CAP} or below`, "More than one is a pattern, not an accident"],
+          ["Two or more", `Score held at ${SUPPLEMENT_MULTI_HIGH_CAP} or below`, "Finding several on one label says something about how the product was made"],
           ["Too little to go on", "Fewer than 3 entries, or fewer than 2 we recognise, stays unscored", "A partly read label is not enough to score"],
         ]}
       />
