@@ -129,7 +129,7 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
       "Permitted in food, but it is a mined mineral used only to help tablets slide out of the press. Many brands now leave it out.",
   },
   {
-    match: /maltodextrin|microcrystalline cellulose|dicalcium phosphate|calcium phosphate|croscarmellose|carboxymethyl ?cellulose|\bstarch\b|triacetin|crospovidone|polyvinylpyrrolidone|povidone|shellac|\be ?(460|341|468|1201|904)\b/i,
+    match: /maltodextrin|microcrystalline cellulose|dicalcium phosphate|calcium phosphate|croscarmellose|carboxymethyl ?cellulose|\bstarch\b|triacetin|crospovidone|hydroxypropyl ?cellulose|polyvinylpyrrolidone|povidone|shellac|\be ?(460|341|468|1201|904)\b/i,
     name: "Tablet filler or binder",
     concern: "low",
     pillar: "excipient",
@@ -258,7 +258,7 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
     explanation: "The declared active ingredient. Sláinte scores what surrounds it, not whether you need it.",
   },
   {
-    match: /phosphorus|chloride|potassium|boron|silicon|nickel|vanadium|choline|inositol|lycopene|ferrochel|ksm-66|withania|black pepper extract|piperine|bioperine|apple cider vinegar|herbal extract|proprietary blend|amino acids? blend/i,
+    match: /phosphorus|chloride|potassium|boron|silicon|nickel|vanadium|choline|inositol|lycopene|ferrochel|ksm-66|withania|black pepper extract|piperine|melatonin|passion ?flower|chamomile|lemon balm|valerian|floraglo|superfood|antioxidant (?:powder )?blend|bioperine|apple cider vinegar|herbal extract|proprietary blend|amino acids? blend/i,
     name: "Active nutrient",
     concern: "none",
     pillar: "active",
@@ -343,7 +343,7 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
 ];
 
 /** Label headings such as "Contains less than 2% of" are not ingredients. */
-const LABEL_HEADING = /^(?:contains|may also contain|may contain)\b.*(?:less than|<)\s*2\s*%/i;
+const LABEL_HEADING = /^(?:(?:contains|may also contain|may contain)\b.*)?(?:less than|<)\s*2\s*%/i;
 
 const QUALIFIER =
   /^(?:bovine|porcine|fish|marine|halal|kosher|from .*|and\/or .*|or .*|rspo.*|.*certified|palm and palm kernel oils|\d+(?:\.\d+)?\s*%|\d+.*(?:mg|mcg|µg|iu))$/i;

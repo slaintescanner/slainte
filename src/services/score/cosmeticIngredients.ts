@@ -365,6 +365,20 @@ const KNOWN: KnownCosmeticIngredient[] = [
     explanation: "A named job rather than a named ingredient. Usually mild at the amounts used.",
   },
   {
+    match: /^gold$|^paracetamol$/i,
+    name: "Formula helper",
+    concern: "low",
+    role: "Adds shimmer, or a medicine active in a medicated product",
+    explanation: "Used in small amounts for a specific job. Not a concern at these levels.",
+  },
+  {
+    match: /hexahydro-4,7-methano-1h-indenyl acetate|hydruryhydroimamate/i,
+    name: "Scent molecule or specialist ingredient",
+    concern: "low",
+    role: "Scent or stabiliser",
+    explanation: "A specialist ingredient used in tiny amounts. Mild at these levels.",
+  },
+  {
     match: /methyli?chloro-?isothiazolinone|methyli?-?isothiazolinone/i,
     name: "Isothiazolinone preservative",
     concern: "high",
@@ -1503,7 +1517,8 @@ export function splitCosmeticIngredients(text: string): string[] {
     .map((part) => part.replace(/[().*]+$/g, "").trim())
     .filter((part) => part.length > 1 && part.length < 90)
     .filter((part) => !NOISE_TOKEN.test(part))
-    .filter((part) => !COSMETIC_LABEL_NOISE.has(part.trim().toLowerCase()));
+    .filter((part) => !COSMETIC_LABEL_NOISE.has(part.trim().toLowerCase()))
+    .filter((part) => !/open here|abrir aqu|out of reach of children|when brushing/i.test(part));
 }
 
 function titleCase(value: string): string {
