@@ -27,10 +27,7 @@ import methodologyFlow from "@/assets/journal/methodology-score-flow.jpg";
 import oatsImage from "@/assets/flahavans-oats.jpg.asset.json";
 import productInfoIcon from "@/assets/principles/product-info.png";
 import compareProductsIcon from "@/assets/principles/compare-products.png";
-import multipleFactorsIcon from "@/assets/principles/multiple-factors.png";
 import explainResultIcon from "@/assets/principles/explain-result.png";
-import avoidFalsePrecisionIcon from "@/assets/principles/avoid-false-precision.png";
-import publishWeightingIcon from "@/assets/principles/publish-weighting.png";
 
 const title = "Sláinte Score Methodology | How Food, Cosmetics and Supplements Are Scored";
 const description =
@@ -243,7 +240,7 @@ function FoodMethodology() {
         note="This worked example is generated from the live scoring engine, so its component values and final band change together if the method changes."
       />
 
-      <Block tone="card" title="The principles">
+      <Block tone="card" title="Three promises behind every score">
         <div className="pt-6">
           <CardGrid
             columns={3}
@@ -252,37 +249,19 @@ function FoodMethodology() {
                 label: "01",
                 icon: <img src={productInfoIcon} alt="" aria-hidden loading="lazy" width={1024} height={1024} className="h-20 w-20 object-contain sm:h-24 sm:w-24" />,
                 title: "Use product information",
-                body: "Sláinte scores information that can be traced to the product label or another clearly identified data source.",
+                body: "We only score what is printed on the pack or listed in a named product database. We never guess.",
               },
               {
                 label: "02",
                 icon: <img src={compareProductsIcon} alt="" aria-hidden loading="lazy" width={1024} height={1024} className="h-20 w-20 object-contain sm:h-24 sm:w-24" />,
                 title: "Compare appropriate products",
-                body: "A protein bar and a breakfast cereal do not serve the same role, so category specific logic matters.",
+                body: "A protein bar is compared with protein bars, not with breakfast cereal.",
               },
               {
                 label: "03",
-                icon: <img src={multipleFactorsIcon} alt="" aria-hidden loading="lazy" width={1024} height={1024} className="h-20 w-20 object-contain sm:h-24 sm:w-24" />,
-                title: "Consider multiple factors",
-                body: "The score is not driven by a single nutrient. Protein, fibre, sugar, saturated fat, salt, energy and ingredient characteristics all contribute.",
-              },
-              {
-                label: "04",
                 icon: <img src={explainResultIcon} alt="" aria-hidden loading="lazy" width={1024} height={1024} className="h-20 w-20 object-contain sm:h-24 sm:w-24" />,
                 title: "Explain the result",
-                body: "Every score is accompanied by a human readable explanation of why the product scored the way it did.",
-              },
-              {
-                label: "05",
-                icon: <img src={avoidFalsePrecisionIcon} alt="" aria-hidden loading="lazy" width={1024} height={1024} className="h-20 w-20 object-contain sm:h-24 sm:w-24" />,
-                title: "Avoid false precision",
-                body: "A score of 81 versus 82 can imply more precision than the data supports, so small differences are not presented as meaningful.",
-              },
-              {
-                label: "06",
-                icon: <img src={publishWeightingIcon} alt="" aria-hidden loading="lazy" width={1024} height={1024} className="h-20 w-20 object-contain sm:h-24 sm:w-24" />,
-                title: "Publish the weighting",
-                 body: "The live weighting is published here: 55% nutrition, 30% ingredients and 15% processing and quality.",
+                body: "Every score comes with a few plain lines saying why it landed where it did.",
               },
             ]}
           />
