@@ -269,10 +269,10 @@ export interface CompareSide {
 /** A good and a bad product from the same shelf, shown exactly as the app shows a scan. */
 export function GoodVsBad({ title, intro, good, bad }: { title: string; intro: string; good: CompareSide; bad: CompareSide }) {
   return (
-    <section className="mx-auto max-w-5xl px-4 py-6">
+    <section className="mx-auto max-w-2xl px-4 py-6">
       <h2 className="text-2xl font-extrabold text-primary sm:text-3xl">{title}</h2>
       <p className="mt-2 text-base leading-relaxed text-muted-foreground">{intro}</p>
-      <div className="mt-5 grid gap-5 md:grid-cols-2">
+      <div className="mt-5 grid gap-6">
         {[
           { side: good, tag: "Better choice" },
           { side: bad, tag: "Poor choice" },
