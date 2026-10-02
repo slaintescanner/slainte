@@ -49,7 +49,7 @@ export async function lookupIrishCatalogue(barcode: string): Promise<SourceFragm
   if (data.brand) provides.push("brand");
   if (data.ingredients_text) provides.push("ingredients");
   if (Object.keys(nutriments).length > 0) provides.push("nutrition");
-  if (data.quantity) provides.push("serving");
+  // quantity is the pack size, not a serving, so it is never offered as one.
 
   return {
     raw: {
@@ -59,7 +59,7 @@ export async function lookupIrishCatalogue(barcode: string): Promise<SourceFragm
       ingredients_text: data.ingredients_text ?? undefined,
       nutriments,
       quantity: data.quantity ?? undefined,
-      serving_size: data.quantity ?? undefined,
+
       categories_tags: data.category ? [`en:${data.category}`] : [],
       countries_tags: ["en:ireland"],
       nura_retailer: data.retailer ?? undefined,
