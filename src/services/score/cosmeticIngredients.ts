@@ -1,3 +1,4 @@
+import { COSMETIC_LABEL_NOISE, EXTRA_COSMETIC_GROUPS } from "./cosmeticExtraRatings";
 import type { Concern } from "./types";
 
 /**
@@ -308,10 +309,144 @@ const KNOWN: KnownCosmeticIngredient[] = [
     explanation: "A standard, well-understood formulation ingredient with no attention flags.",
   },
   {
-    match: /poloxamer|\bpanthenol\b|tocopherol|aloe barbadensis|\bglycine\b|\bbetaine\b/i,
+    match: /pol[oa](?:x|cr)amer|\bpanthenol\b|tocopherol|aloe barbadensis|\bglycine\b|\bbetaine\b/i,
     name: "Skin-friendly ingredient",
     concern: "none",
     role: "Conditioning or protective",
+    explanation: "A mild, well-tolerated ingredient with no attention flags.",
+  },
+  {
+    match: /pent?a?[ée]?ryth?rityl tetra|tetra-?di-?t?-?butyl hydroxy/i,
+    name: "Synthetic antioxidant",
+    concern: "low",
+    role: "Stops oils in the formula going off",
+    explanation: "A large antioxidant molecule that barely gets into skin. Safe at the tiny amounts used.",
+  },
+  {
+    match: /\baziridine\b/i,
+    name: "Reactive monomer",
+    concern: "high",
+    role: "Cross-linker in nail or hair products",
+    explanation: "A reactive chemical that can damage DNA. It should not be in a product that touches skin.",
+  },
+  {
+    match: /\bpermethrin\b/i,
+    name: "Insecticide active",
+    concern: "moderate",
+    role: "Kills head lice or mites",
+    explanation: "An insecticide that works well on lice. Fine used as directed, but not something for daily use.",
+  },
+  {
+    match: /walnut (?:beads|shell)|apricot (?:scrub|kernel powder|seed powder)/i,
+    name: "Plant abrasive",
+    concern: "low",
+    role: "Scrubs the skin",
+    explanation: "Ground shells or seeds. Biodegradable, but the sharp edges can scratch sensitive skin.",
+  },
+  {
+    match: /\balcloxa\b/i,
+    name: "Astringent active",
+    concern: "low",
+    role: "Tightens and soothes the skin",
+    explanation: "An aluminium-allantoin compound used in small amounts to calm the skin.",
+  },
+  {
+    match: /^bleaching agents?$/i,
+    name: "Bleaching agent",
+    concern: "moderate",
+    role: "Removes stains",
+    explanation: "Oxygen or chlorine bleach. Works well on stains, but irritating to skin and eyes.",
+  },
+  {
+    match: /^opacifier$|^anti-?fog(?:ging)? agent$|^mn catalyst$/i,
+    name: "Formula helper",
+    concern: "low",
+    role: "Changes the look or performance of the product",
+    explanation: "A named job rather than a named ingredient. Usually mild at the amounts used.",
+  },
+  {
+    match: /^gold$|^paracetamol$/i,
+    name: "Formula helper",
+    concern: "low",
+    role: "Adds shimmer, or a medicine active in a medicated product",
+    explanation: "Used in small amounts for a specific job. Not a concern at these levels.",
+  },
+  {
+    match: /hexahydro-4,7-methano-1h-indenyl acetate|hydruryhydroimamate/i,
+    name: "Scent molecule or specialist ingredient",
+    concern: "low",
+    role: "Scent or stabiliser",
+    explanation: "A specialist ingredient used in tiny amounts. Mild at these levels.",
+  },
+  {
+    match: /methyli?chloro-?isothiazolinone|methyli?-?isothiazolinone/i,
+    name: "Isothiazolinone preservative",
+    concern: "high",
+    role: "Preservative",
+    explanation:
+      "A strong preservative and a common cause of skin allergy. The EU bans it from leave-on products and limits it in rinse-off ones.",
+  },
+  {
+    match: /^c[i1l]\s?\d{5}$/i,
+    name: "Synthetic colourant",
+    concern: "moderate",
+    role: "Colour",
+    explanation: "A colour added for looks. Some synthetic dyes can irritate sensitive skin.",
+  },
+  {
+    match: /^[ax]ylenesulfonate$|^sodium [ax]ylenesulfonate$/i,
+    name: "Cleansing surfactant or soap base",
+    concern: "low",
+    role: "Thins and cleans the formula",
+    explanation: "A helper that keeps a shampoo pourable. Mild at rinse-off levels.",
+  },
+  {
+    match: /^propylene$/i,
+    name: "Glycol humectant",
+    concern: "low",
+    role: "Holds moisture",
+    explanation: "A glycol that keeps the formula from drying out. Mild for most skin.",
+  },
+  {
+    match: /^i?sopropyl palmitate$|triethylhexanoin|^dodecene$/i,
+    name: "Light oil or wax base",
+    concern: "low",
+    role: "Softens the skin and spreads the product",
+    explanation: "A light synthetic oil. Can clog pores on acne-prone skin, otherwise mild.",
+  },
+  {
+    match: /^lauryl peg|^ppg ?- ?\d+$/i,
+    name: "PEG compound",
+    concern: "low",
+    role: "Blends oil and water",
+    explanation: "A synthetic emulsifier. Fine on intact skin, best kept off broken skin.",
+  },
+  {
+    match: /ethyl lauroyl arginate/i,
+    name: "Mild preservative",
+    concern: "low",
+    role: "Preservative",
+    explanation: "A gentle preservative made from an amino acid and coconut fatty acid. Also approved in food.",
+  },
+  {
+    match: /dimethyl stearamine/i,
+    name: "Conditioning agent",
+    concern: "low",
+    role: "Smooths the hair",
+    explanation: "A conditioning ingredient that cuts static and frizz. Mild at rinse-off levels.",
+  },
+  {
+    match: /^rosin$|colophon/i,
+    name: "Rosin (colophony)",
+    concern: "moderate",
+    role: "Gives a lip product grip and shine",
+    explanation: "Pine resin. A well-known contact allergen, so it's worth avoiding if your lips get irritated easily.",
+  },
+  {
+    match: /^calamine$|^polysaccharides$|foeniculum vulgare/i,
+    name: "Skin-friendly ingredient",
+    concern: "none",
+    role: "Soothing or conditioning",
     explanation: "A mild, well-tolerated ingredient with no attention flags.",
   },
   {
@@ -1381,7 +1516,9 @@ export function splitCosmeticIngredients(text: string): string[] {
     .split(/(?<!\d),|,(?!\d)|[;•·]|\s\/\s|\n/)
     .map((part) => part.replace(/[().*]+$/g, "").trim())
     .filter((part) => part.length > 1 && part.length < 90)
-    .filter((part) => !NOISE_TOKEN.test(part));
+    .filter((part) => !NOISE_TOKEN.test(part))
+    .filter((part) => !COSMETIC_LABEL_NOISE.has(part.trim().toLowerCase()))
+    .filter((part) => !/open here|abrir aqu|out of reach of children|when brushing/i.test(part));
 }
 
 function titleCase(value: string): string {
@@ -1398,7 +1535,10 @@ export function assessCosmeticIngredients(text: string): CosmeticIngredientEntry
     if (seen.has(key)) continue;
     seen.add(key);
 
-    const hit = KNOWN.find((entry) => entry.match.test(raw));
+    const extraGroup = EXTRA_COSMETIC_GROUPS[key.trim()];
+    const hit =
+      KNOWN.find((entry) => entry.match.test(raw)) ??
+      (extraGroup ? KNOWN.find((entry) => entry.name === extraGroup) : undefined);
     if (hit) {
       entries.push({
         name: titleCase(raw),
