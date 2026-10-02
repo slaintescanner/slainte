@@ -9,8 +9,10 @@ import {
   SUPPLEMENT_MULTI_HIGH_CAP,
   SUPPLEMENT_MAX_DEDUCTION,
 } from "@/services/score/supplementScore";
+import { dailyVite, sevenSeas, sonettSoap } from "@/components/nura/methodology-examples";
 import {
   FullDetail,
+  GoodVsBad,
   LabelBreakdown,
   MethodologySummary,
   PositionWeightChart,
@@ -78,6 +80,7 @@ const softsoap: Product = {
   source: "open_beauty_facts",
 };
 const softsoapScore = calculateCosmeticScore(softsoap);
+const sonettScore = calculateCosmeticScore(sonettSoap);
 
 export const cosmeticsFaqs = [
   {
@@ -126,6 +129,15 @@ export function CosmeticsMethodology() {
           className="aspect-[16/9] w-full rounded-[2rem] border border-border object-cover"
         />
       </div>
+
+      {softsoapScore && sonettScore ? (
+        <GoodVsBad
+          title="Two hand soaps, side by side"
+          intro="Both do the same job. One is soap made from plant oils. The other contains BHT and several ingredients that often irritate skin."
+          good={{ brand: "Sonett", name: "Hand Soap Calendula", imageUrl: sonettSoap.imageUrl, score: sonettScore.score, reasons: sonettScore.reasons }}
+          bad={{ brand: "Softsoap", name: "Liquid Hand Soap Pump", imageUrl: "https://images.openbeautyfacts.org/images/products/007/418/226/8008/front_en.9.400.jpg", score: softsoapScore.score, reasons: softsoapScore.reasons }}
+        />
+      ) : null}
 
       <Prose title="What this covers" tone="card">
         <p>
@@ -263,21 +275,8 @@ export function CosmeticsMethodology() {
 /* Supplements                                                         */
 /* ------------------------------------------------------------------ */
 
-/** Real label from Open Food Facts, barcode 0196633965301. */
-const kirklandOmega: Product = {
-  id: "methodology-kirkland-omega",
-  barcode: "0196633965301",
-  name: "Omega 3",
-  brand: "Kirkland",
-  category: "Dietary supplements",
-  ingredientsText:
-    "100% Wild Fish Oil Blend (anchovy, sardine, herring, and/or mackerel), Omega-3 Fatty Acids, Eicosapentaenoic Acid (EPA), Docosahexaenoic Acid (DHA), Softgel capsule (gelatin [bovine], glycerin [palm and palm kernel oils (RSPO certified)], purified water, pectin, sorbitol), tocopherols.",
-  additives: [],
-  nutriments: {},
-  organic: false,
-  source: "open_food_facts",
-};
-const omegaScore = calculateSupplementScore(kirklandOmega);
+const omegaScore = calculateSupplementScore(sevenSeas);
+const dailyViteScore = calculateSupplementScore(dailyVite);
 
 /** Real label, barcode 0195515033411 (no pack photo in the open databases). */
 const amazonGummies: Product = {
@@ -402,34 +401,40 @@ export function SupplementsMethodology() {
         />
       </FullDetail>
 
+      {omegaScore && dailyViteScore ? (
+        <GoodVsBad
+          title="Two multivitamins, side by side"
+          intro="Both are daily multivitamin tablets. One has a few fillers. The other is coated with titanium dioxide and coloured with two colourings that carry a warning in the EU."
+          good={{ brand: "Seven Seas", name: "Omega 3 & Multivitamins Woman", imageUrl: sevenSeas.imageUrl, score: omegaScore.score, reasons: omegaScore.reasons }}
+          bad={{ brand: "Rugby", name: "Daily-Vite Multivitamin Tablets", score: dailyViteScore.score, reasons: dailyViteScore.reasons }}
+        />
+      ) : null}
+
       {omegaScore ? (
         <>
-          <Prose title="A worked example that scores well: Kirkland Omega 3" tone="surface">
+          <Prose title="A worked example: Seven Seas Omega 3 & Multivitamins Woman" tone="surface">
             <p>
-              This is the real ingredient list for barcode 0196633965301, run through the same
-              scoring the product page uses.
+              This is the real ingredient list for barcode 8006540687383, the pack a Sláinte user
+              scanned, run through the same scoring the product page uses.
             </p>
             <ul>
-              <li><strong>The oil:</strong> wild fish oil with omega-3 (EPA and DHA). Nothing taken away.</li>
-              <li><strong>The capsule:</strong> gelatin, glycerin, water and pectin. Nothing taken away. Sorbitol keeps the capsule soft and takes away 4.</li>
-              <li><strong>Natural preservative:</strong> vitamin E (tocopherols) stops the oil going off. Nothing taken away.</li>
-              <li><strong>Result: {omegaScore.score}/100, {omegaScore.band}.</strong></li>
+              <li><strong>The fish oil capsule:</strong> fish oil, gelatin, glycerol and vitamin E. Nothing taken away.</li>
+              {omegaScore.ingredients
+                .filter((e) => e.known && e.concern !== "none")
+                .map((e) => (
+                  <li key={e.name}>
+                    <strong>{e.displayName} ({e.concern === "moderate" ? "12 points" : "4 points or less"}):</strong>{" "}
+                    {e.effect ?? e.role ?? "flagged in our reference."}
+                  </li>
+                ))}
+              <li><strong>Result: {omegaScore.score}/100, {omegaScore.band}.</strong> Nothing restricted, but a long list of fillers, a little sugar and some weaker nutrient forms add up.</li>
             </ul>
           </Prose>
           <LabelBreakdown
-            title="What is in Kirkland Omega 3, and where it ends up"
+            title="What is in Seven Seas Omega 3 & Multivitamins, and where it ends up"
             counts={omegaScore.counts}
             unrated={omegaScore.unratedCount}
             score={omegaScore.score}
-          />
-          <ProductExample
-            image={{ url: "https://images.openfoodfacts.org/images/products/019/663/396/5301/front_en.31.400.jpg" }}
-            alt="Kirkland Omega 3 bottle"
-            brand="Kirkland"
-            name="Omega 3"
-            score={omegaScore.score}
-            facts={omegaScore.reasons}
-            note="Worked out by the same scoring the app uses, so this example updates if the method changes."
           />
         </>
       ) : null}
