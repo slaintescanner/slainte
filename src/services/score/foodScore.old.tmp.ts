@@ -1,0 +1,467 @@
+import type { Product } from "@/services/products/types";
+import {
+  additivesFromIngredients,
+  assessAdditives,
+  ingredientScore,
+  sweetenerCodes,
+  sweetenerPenalty,
+} from "./additives";
+import { nutriScore2023, resolveFoodCategory } from "./nutriScore2023";
+import {
+  ALCOHOL_FREE_PATTERN,
+  ALCOHOL_BRAND_PATTERN,
+  ALCOHOL_INGREDIENT_PATTERN,
+  ALCOHOL_PATTERN,
+  BEVERAGE_NAME_PATTERN,
+  BREADED_PATTERN,
+  CONDIMENT_DENSITY,
+  CONDIMENT_PATTERN,
+  EXTREME_NUTRIENTS,
+  NUTRIENT_CUTOFFS,
+  MEAT_PRESERVATIVE_CODES,
+  PLAIN_WHOLE_FOOD_PATTERN,
+  PROCESSED_MEAT_PATTERN,
+  SCORE_CAPS,
+  SCORE_FLOORS,
+  SCORE_WEIGHTS,
+  SEASONING_PATTERN,
+  SNACK_DENSITY,
+  SNACK_PATTERN,
+  SWEET_BAKERY_DENSITY,
+  SWEET_BAKERY_PATTERN,
+  UNKNOWN_INGREDIENTS_SCORE,
+  bandFor,
+} from "./thresholds";
+
+
+
+
+import type { Confidence, ConfidenceCheck, SláinteScoreResult, ScoreBand } from "./types";
+
+/** True when one nutrient is extreme enough to dominate the whole product. */
+function hasExtremeNutrient(product: Product): boolean {
+  const n = product.nutriments;
+  return (
+    (n.salt100g !== undefined && n.salt100g >= EXTREME_NUTRIENTS.salt100g) ||
+    (n.sugars100g !== undefined && n.sugars100g >= EXTREME_NUTRIENTS.sugars100g) ||
+    (n.saturatedFat100g !== undefined &&
+      n.saturatedFat100g >= EXTREME_NUTRIENTS.saturatedFat100g)
+  );
+}
+
+/** Text used to classify a product by name, brand and category tags. */
+
+function classificationText(product: Product): string {
+  return [product.name, product.brand, product.category, ...(product.nutriments.categoryTags ?? [])]
+    .filter(Boolean)
+    .join(" ");
+}
+
+/** True for table salts, seasonings and stock cubes, which are eaten in grams. */
+function isSeasoning(product: Product): boolean {
+  return SEASONING_PATTERN.test(classificationText(product));
+}
+
+/** True for sauces, dressings and condiments, which are eaten by the spoon. */
+function isCondiment(product: Product): boolean {
+  return CONDIMENT_PATTERN.test(classificationText(product));
+}
+
+/** True when a condiment is dense enough per 100 g to be capped at Poor. */
+function isDenseCondiment(product: Product): boolean {
+  if (!isCondiment(product)) return false;
+  const n = product.nutriments;
+  return (
+    (n.fat100g !== undefined && n.fat100g >= CONDIMENT_DENSITY.fat100g) ||
+    (n.salt100g !== undefined && n.salt100g >= CONDIMENT_DENSITY.salt100g) ||
+    (n.sugars100g !== undefined && n.sugars100g >= CONDIMENT_DENSITY.sugars100g)
+  );
+}
+
+
+/** True for crisps and other fried or extruded savoury snacks. */
+function isSavourySnack(product: Product): boolean {
+  return SNACK_PATTERN.test(classificationText(product));
+}
+
+/** True when a savoury snack is dense enough per 100 g to be capped at Poor. */
+function isDenseSnack(product: Product): boolean {
+  if (!isSavourySnack(product)) return false;
+  const n = product.nutriments;
+  return (
+    (n.fat100g !== undefined && n.fat100g >= SNACK_DENSITY.fat100g) ||
+    (n.salt100g !== undefined && n.salt100g >= SNACK_DENSITY.salt100g)
+  );
+}
+
+/** True for donuts, cakes, pastries, biscuits, sweets and chocolate bars. */
+function isSweetBakery(product: Product): boolean {
+  return SWEET_BAKERY_PATTERN.test(classificationText(product));
+}
+
+/**
+ * True when a sweet bakery item is dense enough per 100 g to be capped at Bad.
+ * With no sugar or saturated fat figures at all the item is assumed dense: a
+ * donut with missing nutrition is still a donut.
+ */
+function isDenseSweetBakery(product: Product): boolean {
+  if (!isSweetBakery(product)) return false;
+  const n = product.nutriments;
+  if (n.sugars100g === undefined && n.saturatedFat100g === undefined) return true;
+  return (
+    (n.sugars100g !== undefined && n.sugars100g >= SWEET_BAKERY_DENSITY.sugars100g) ||
+    (n.saturatedFat100g !== undefined &&
+      n.saturatedFat100g >= SWEET_BAKERY_DENSITY.saturatedFat100g)
+  );
+}
+
+/** True for breaded, battered or crumbed products such as kievs and goujons. */
+function isBreaded(product: Product): boolean {
+  return BREADED_PATTERN.test(classificationText(product));
+}
+
+/** True for sausages, bacon, ham, salami and other processed meats. */
+function isProcessedMeat(product: Product): boolean {
+  const text = classificationText(product);
+  if (/\b(vegan|vegetarian|meat.?free|plant.?based|meatless)\b/i.test(text)) return false;
+  return PROCESSED_MEAT_PATTERN.test(text);
+}
+
+/**
+ * True for a plain fresh food such as a chicken breast, a salmon fillet or a
+ * carrot, where an empty ingredient list means there is nothing to list rather
+ * than a record with data missing.
+ */
+function isPlainWholeFood(product: Product): boolean {
+  if (isBreaded(product) || isCondiment(product) || isSeasoning(product)) return false;
+  if (isSavourySnack(product) || isSweetBakery(product)) return false;
+  if (isProcessedMeat(product)) return false;
+  return PLAIN_WHOLE_FOOD_PATTERN.test(classificationText(product));
+}
+
+/**
+ * True for wine, beer, cider and spirits. Alcohol free versions are excluded, so
+ * a 0.0% cider is still scored on its own label.
+ */
+function isAlcoholic(product: Product): boolean {
+  const text = classificationText(product);
+  if (ALCOHOL_FREE_PATTERN.test(text)) return false;
+  if (ALCOHOL_PATTERN.test(text) || ALCOHOL_BRAND_PATTERN.test(text)) return true;
+  // Some records carry a bare brand name ("Stonewell") and only the ingredients
+  // reveal the drink. Cider vinegar in a food must not trigger this.
+  const ingredients = (product.ingredientsText ?? "").trim();
+  if (ALCOHOL_FREE_PATTERN.test(ingredients)) return false;
+  return ALCOHOL_INGREDIENT_PATTERN.test(ingredients);
+}
+
+/** Beverage detection for records that arrive with no category of their own. */
+function looksLikeBeverage(product: Product): boolean {
+  return BEVERAGE_NAME_PATTERN.test([product.name, product.brand].filter(Boolean).join(" "));
+}
+
+
+/**
+ * True for an unprocessed, additive-free food with a single ingredient, such as
+ * honey, nuts, plain yoghurt or olive oil. These are never ranked below an
+ * ultra-processed snack.
+ */
+function isWholeFood(product: Product, additiveTags: string[]): boolean {
+  if (product.novaGroup !== undefined && product.novaGroup > 2) return false;
+  if (additiveTags.length > 0) return false;
+  if (
+    isCondiment(product) ||
+    isSeasoning(product) ||
+    isSavourySnack(product) ||
+    isSweetBakery(product) ||
+    isBreaded(product) ||
+    isAlcoholic(product)
+  ) {
+
+    return false;
+  }
+
+  const text = product.ingredientsText;
+  if (!text) return product.novaGroup === 1 || product.novaGroup === 2;
+
+  const parts = text
+    .split(/,|;|\(|\)/)
+    .map((part) => part.trim())
+    .filter((part) => part.length > 1);
+  return parts.length <= 2;
+}
+
+/**
+ * Minimum label data a food needs before it gets a number: energy, sugars,
+ * saturated fat and salt per 100 g, a usable ingredient list and a category.
+ * Missing values are never read as zero. A plain fresh food (a carrot, a
+ * salmon fillet) has nothing to list, so it only needs the nutrition panel.
+ */
+export function meetsFoodMinimumData(product: Product): boolean {
+  const n = product.nutriments;
+  const panel = [n.energyKcal100g, n.sugars100g, n.saturatedFat100g, n.salt100g].every(
+    (value) => typeof value === "number" && Number.isFinite(value),
+  );
+  if (!panel) return false;
+  const hasCategory =
+    Boolean(product.category?.trim()) || (n.categoryTags?.length ?? 0) > 0;
+  if (!hasCategory) return false;
+  const text = (product.ingredientsText ?? "").trim();
+  const usableIngredients = text.length >= 3 && /[a-z]{3}/i.test(text);
+  return usableIngredients || isPlainWholeFood(product);
+}
+
+export function scoreBand(score: number): ScoreBand {
+  return bandFor(score).band;
+}
+
+
+function qualitySignals(product: Product): number {
+  let score = 60;
+  switch (product.novaGroup) {
+    case 1:
+      score += 40;
+      break;
+    case 2:
+      score += 25;
+      break;
+    case 3:
+      score += 8;
+      break;
+    case 4:
+      score -= 12;
+      break;
+    default:
+      break;
+  }
+
+  // Fibre and protein are rewarded inside the nutrition model, so this part
+  // only reads processing level and ingredient-list length.
+  const ingredientCount = product.ingredientsText
+    ? product.ingredientsText.split(/,|;/).filter((part) => part.trim().length > 1).length
+    : undefined;
+  if (ingredientCount !== undefined) {
+    if (ingredientCount <= 5) score += 10;
+    else if (ingredientCount > 20) score -= 10;
+  }
+
+  // Sweeteners are handled by the dedicated bounded penalty, not counted twice here.
+  return Math.max(0, Math.min(100, Math.round(score)));
+}
+
+function confidenceOf(checks: ConfidenceCheck[]): Confidence {
+  const present = checks.filter((check) => check.present).length;
+  if (present === checks.length) return "High";
+  if (present >= checks.length - 1) return "Moderate";
+  return "Low";
+}
+
+function round2(value: number): number {
+  return Math.round(value * 100) / 100;
+}
+
+function buildReasons(
+  product: Product,
+  nutritionScore: number,
+  ingredients: number,
+  quality: number,
+  flagged: SláinteScoreResult["flaggedIngredients"],
+  sweeteners: number,
+): string[] {
+  const reasons: string[] = [];
+  const n = product.nutriments;
+
+  if (isCondiment(product)) {
+    reasons.push("Scored per 100 g; sauces and dressings are dense for their weight.");
+  }
+
+  if (isSweetBakery(product)) {
+    reasons.push("Sweet bakery items are dense in sugar and fat for their weight.");
+  }
+
+
+  if (nutritionScore >= NUTRIENT_CUTOFFS.nutritionStrong) {
+    reasons.push("Strong nutritional profile for its category.");
+  } else if (nutritionScore >= NUTRIENT_CUTOFFS.nutritionMiddling) {
+    reasons.push("Middling nutritional profile for its category.");
+  } else {
+    reasons.push("Weak nutritional profile for its category.");
+  }
+
+
+  if (n.sugars100g !== undefined && n.sugars100g >= NUTRIENT_CUTOFFS.sugarsHigh) {
+    reasons.push(`High in sugars at ${round2(n.sugars100g)}g per 100g.`);
+  } else if (n.sugars100g !== undefined && n.sugars100g <= NUTRIENT_CUTOFFS.sugarsLow) {
+    reasons.push(`Low in sugars at ${round2(n.sugars100g)}g per 100g.`);
+  }
+
+  if (n.salt100g !== undefined && n.salt100g >= NUTRIENT_CUTOFFS.saltHigh) {
+    reasons.push(`Salt is on the high side at ${round2(n.salt100g)}g per 100g.`);
+  }
+
+  if (n.fibre100g !== undefined && n.fibre100g >= NUTRIENT_CUTOFFS.fibreGood) {
+    reasons.push(`Good source of fibre at ${round2(n.fibre100g)}g per 100g.`);
+  }
+
+  const high = flagged.filter((item) => item.concern === "high");
+  const moderate = flagged.filter((item) => item.concern === "moderate");
+  if (high.length) {
+    reasons.push(`Contains ${high.length} additive Sláinte classifies as high concern.`);
+  } else if (moderate.length) {
+    reasons.push(`Contains ${moderate.length} additive with a moderate level of concern.`);
+  } else if (ingredients >= NUTRIENT_CUTOFFS.noAdditiveConcern) {
+    reasons.push("No additives of concern found in the listed ingredients.");
+  }
+
+  if (sweeteners >= 2) {
+    reasons.push(`Sweetened with ${sweeteners} artificial sweeteners rather than one.`);
+  } else if (sweeteners === 1) {
+    reasons.push("Contains an artificial sweetener in place of sugar.");
+  }
+
+  if (product.novaGroup === 4 && quality < 60) {
+    reasons.push("Ingredient list shows signs of heavy processing, shown here as context.");
+  }
+
+  return reasons.slice(0, 5);
+}
+
+/** Deterministic Sláinte Food Score. No AI involved in the calculation. */
+export function calculateFoodScore(product: Product): SláinteScoreResult {
+  const resolved = resolveFoodCategory(product.category, product.nutriments.categoryTags);
+  // A drink with no stored category was being read on the general food scale,
+  // where its sugar looks unremarkable. The name settles it instead.
+  const category = resolved === "general" && looksLikeBeverage(product) ? "beverage" : resolved;
+
+  const nutrition = nutriScore2023(
+    {
+      energyKcal100g: product.nutriments.energyKcal100g,
+      sugars100g: product.nutriments.sugars100g,
+      saturatedFat100g: product.nutriments.saturatedFat100g,
+      fat100g: product.nutriments.fat100g,
+      salt100g: product.nutriments.salt100g,
+      fibre100g: product.nutriments.fibre100g,
+      protein100g: product.nutriments.protein100g,
+      fruitVegetablePulsePercent: product.nutriments.fruitVegetablePulse100g,
+    },
+    category,
+  );
+
+  // Source additive tags are often thin, so the ingredients text is read as a
+  // fallback for anything the source did not tag.
+  const additiveTags = [
+    ...product.additives,
+    ...additivesFromIngredients(product.ingredientsText),
+  ];
+  const flagged = assessAdditives(additiveTags);
+  // An unknown label is neutral, not clean: with no ingredient list and no
+  // additive tags there is nothing to award full marks to. A plain fresh food is
+  // the exception, since a chicken breast or a carrot has nothing to list.
+  const unknownLabel =
+    !product.ingredientsText && additiveTags.length === 0 && !isPlainWholeFood(product);
+  const ingredients = unknownLabel ? UNKNOWN_INGREDIENTS_SCORE : ingredientScore(flagged);
+
+  const sweeteners = sweetenerCodes(additiveTags);
+  const penalty = sweetenerPenalty(sweeteners.length);
+  const quality = qualitySignals(product);
+
+  const weighted =
+    nutrition.normalizedScore * SCORE_WEIGHTS.nutrition +
+    ingredients * SCORE_WEIGHTS.ingredients +
+    quality * SCORE_WEIGHTS.quality;
+
+  // A clean additive list lifts a product, but only so far above what its own
+  // nutrition supports, and a sweetened product never reaches Excellent. When a
+  // single nutrient is extreme, or the product is a seasoning, condiment,
+  // savoury snack or sweet bakery item, that headroom is suspended entirely.
+  const noHeadroom =
+    hasExtremeNutrient(product) ||
+    isSeasoning(product) ||
+    isCondiment(product) ||
+    isSavourySnack(product) ||
+    isSweetBakery(product) ||
+    isBreaded(product) ||
+    isAlcoholic(product) ||
+    isProcessedMeat(product);
+
+  const ceilings = [
+    100,
+    nutrition.normalizedScore + (noHeadroom ? 0 : SCORE_CAPS.nutritionHeadroom),
+  ];
+  if (sweeteners.length > 0) ceilings.push(SCORE_CAPS.sweetenedMax);
+  if (isDenseCondiment(product)) ceilings.push(SCORE_CAPS.condimentMax);
+  if (isDenseSnack(product)) ceilings.push(SCORE_CAPS.snackMax);
+  if (isDenseSweetBakery(product)) ceilings.push(SCORE_CAPS.sweetBakeryMax);
+  if (isBreaded(product)) ceilings.push(SCORE_CAPS.breadedMax);
+  if (isAlcoholic(product)) ceilings.push(SCORE_CAPS.alcoholMax);
+  const processedMeat = isProcessedMeat(product);
+  const meatPreservatives = processedMeat
+    ? [
+        ...new Set(
+          additiveTags
+            .map((tag) => tag.toUpperCase().replace(/^[A-Z]{2}:/, "").replace(/\s/g, ""))
+            .filter((code) => MEAT_PRESERVATIVE_CODES.test(code))
+            .map((code) => code.match(/^E\d{3}/)![0]),
+        ),
+      ]
+    : [];
+  if (processedMeat) {
+    ceilings.push(meatPreservatives.length > 0 ? SCORE_CAPS.preservedMeatMax : SCORE_CAPS.processedMeatMax);
+  }
+
+
+
+  const capped = Math.max(0, Math.min(...ceilings, Math.round(weighted - penalty)));
+  // An unprocessed, single-ingredient food is never ranked below a processed
+  // snack or sauce, however high one of its natural nutrients runs.
+  const score = isWholeFood(product, additiveTags)
+    ? Math.max(capped, SCORE_FLOORS.wholeFood)
+    : capped;
+
+
+  const n = product.nutriments;
+  const checks: ConfidenceCheck[] = [
+    {
+      label: "Nutrition data",
+      present:
+        n.energyKcal100g !== undefined &&
+        n.sugars100g !== undefined &&
+        n.saturatedFat100g !== undefined &&
+        n.salt100g !== undefined,
+    },
+    { label: "Ingredients", present: Boolean(product.ingredientsText) },
+    { label: "Category", present: Boolean(product.category) },
+    { label: "Product source", present: Boolean(product.source) },
+  ];
+
+  return {
+    score,
+    band: scoreBand(score),
+    confidence: confidenceOf(checks),
+    confidenceChecks: checks,
+    nutrition,
+    ingredientScore: ingredients,
+    qualityScore: quality,
+    sweetenerCount: sweeteners.length,
+    sweetenerPenalty: penalty,
+    additives: flagged,
+    flaggedIngredients: flagged.filter((item) => item.concern !== "none"),
+    criticalFlag: flagged.some((item) => item.concern === "high"),
+    reasons: buildReasons(
+      product,
+      nutrition.normalizedScore,
+      ingredients,
+      quality,
+      flagged,
+      sweeteners.length,
+    ).concat(
+      meatPreservatives.length > 0
+        ? [
+            `Processed meat with ${meatPreservatives.join(", ")}: sulphites, nitrites or phosphate binders common in industrial meat processing.`,
+          ]
+        : processedMeat
+          ? ["Processed meat, so it is held below Excellent however much protein it has."]
+          : [],
+    ),
+    organic: product.organic,
+  };
+}
