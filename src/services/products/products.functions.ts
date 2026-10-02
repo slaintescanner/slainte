@@ -327,7 +327,7 @@ export const listScans = createServerFn({ method: "GET" })
       }
     }
 
-    const { calculateFoodScore } = await import("@/services/score/foodScore");
+    const { calculateFoodScore, meetsFoodMinimumData } = await import("@/services/score/foodScore");
     const { calculateCosmeticScore, isCosmeticProduct, isHouseholdProduct } = await import(
       "@/services/score/cosmeticScore"
     );
