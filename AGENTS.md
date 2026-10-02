@@ -10,3 +10,5 @@
 <!-- LOVABLE:END -->
 - Sláinte+ features live under src/routes/_authenticated/plus.*, wrapped in MembersOnly (display gate); member-only data server functions must also check has_active_subscription server-side, because the UI gate alone does not protect data.
 - Swap engine: pure logic in src/services/recommend/engine.ts, DB access in swaps.server.ts, RPC in src/utils/swaps.functions.ts; profiles precomputed into recommendation_products by `bun scripts/backfill-recommendations.ts` (re-run after catalogue growth) — keeps swaps fast and scored by the same code as product pages.
+- Supplements (capsules, tablets, softgels, gummies) score via src/services/score/supplementScore.ts, checked after cosmetics and before food; bars/shakes with a real nutrition panel stay on food — supplements rarely declare per 100 g nutrition.
+- /methodology switches content with the `?category=food|cosmetics|supplements` search param (src/components/nura/methodology-tabs.tsx); product pages deep-link to their tab, and worked examples are computed live from real labels so copy cannot drift from the code.

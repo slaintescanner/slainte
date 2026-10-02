@@ -12,6 +12,7 @@ import { shortProductName } from "@/services/products/displayName";
 import { calculateFoodScore } from "@/services/score/foodScore";
 import { ProductImage } from "@/components/nura/product-image";
 import { calculateCosmeticScore, isCosmeticProduct } from "@/services/score/cosmeticScore";
+import { calculateSupplementScore, isSupplementProduct } from "@/services/score/supplementScore";
 import { ProductScoreView } from "@/components/nura/product-score-view";
 import { PersonalLabelScan } from "@/components/nura/personal-label-scan";
 import { FrontPhotoIdentify } from "@/components/nura/front-photo-identify";
@@ -104,7 +105,12 @@ function ProductPage() {
 
   const product = data.product;
   const cosmetic = isCosmeticProduct(product) ? calculateCosmeticScore(product) : null;
-  const score = !cosmetic && hasNutrition(product) ? calculateFoodScore(product) : null;
+  const supplement =
+    !cosmetic && isSupplementProduct(product) ? calculateSupplementScore(product) : null;
+  const score =
+    !cosmetic && !isSupplementProduct(product) && hasNutrition(product)
+      ? calculateFoodScore(product)
+      : null;
 
   return (
     <Shell>
@@ -130,6 +136,7 @@ function ProductPage() {
 
 
         {!cosmetic &&
+          !supplement &&
           (!score ||
             (product.dataWarnings?.length ?? 0) > 0 ||
             (data.dataLayer?.missing.length ?? 0) > 0) && (

@@ -331,6 +331,9 @@ export const listScans = createServerFn({ method: "GET" })
     const { calculateCosmeticScore, isCosmeticProduct, isHouseholdProduct } = await import(
       "@/services/score/cosmeticScore"
     );
+    const { calculateSupplementScore, isSupplementProduct } = await import(
+      "@/services/score/supplementScore"
+    );
     const { cosmeticOneLiner, productOneLiner } = await import("@/services/score/oneLiner");
     const { bandFor } = await import("@/services/score/thresholds");
 
@@ -346,8 +349,11 @@ export const listScans = createServerFn({ method: "GET" })
           nutriments.salt100g,
         ].some((value) => typeof value === "number");
       const cosmetic = product && isCosmeticProduct(product) ? calculateCosmeticScore(product) : null;
-      const foodScore = !cosmetic && scorable && product ? calculateFoodScore(product) : null;
-      const scored = cosmetic ?? foodScore;
+      const supplementPath = !cosmetic && !!product && isSupplementProduct(product);
+      const supplement = supplementPath && product ? calculateSupplementScore(product) : null;
+      const foodScore =
+        !cosmetic && !supplementPath && scorable && product ? calculateFoodScore(product) : null;
+      const scored = cosmetic ?? supplement ?? foodScore;
       const oneLiner = cosmetic
         ? cosmeticOneLiner(
             cosmetic,

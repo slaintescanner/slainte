@@ -47,6 +47,7 @@ export const getScanInsights = createServerFn({ method: "GET" })
     const { PRODUCT_COLUMNS, rowToProduct } = await import("@/services/products/products.functions");
     const { calculateFoodScore } = await import("@/services/score/foodScore");
     const { calculateCosmeticScore, isCosmeticProduct } = await import("@/services/score/cosmeticScore");
+    const { calculateSupplementScore, isSupplementProduct } = await import("@/services/score/supplementScore");
     const productRows: { barcode: string; category: string | null }[] = [];
     const liveScores = new Map<string, number>();
     const codes = unique.map((s) => s.barcode);
@@ -61,7 +62,9 @@ export const getScanInsights = createServerFn({ method: "GET" })
           [n.energyKcal100g, n.sugars100g, n.saturatedFat100g, n.salt100g].some((v) => typeof v === "number");
         const result = isCosmeticProduct(product)
           ? calculateCosmeticScore(product)
-          : hasNutrition
+          : isSupplementProduct(product)
+            ? calculateSupplementScore(product)
+            : hasNutrition
             ? calculateFoodScore(product)
             : null;
         if (result && typeof result.score === "number") liveScores.set(row.barcode, result.score);

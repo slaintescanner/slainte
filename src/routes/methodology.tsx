@@ -7,6 +7,14 @@ import {
   PageShell,
 } from "@/components/nura/page-shell";
 import { Scale } from "lucide-react";
+import { z } from "zod";
+import {
+  CosmeticsMethodology,
+  MethodologyTabs,
+  SupplementsMethodology,
+  cosmeticsFaqs,
+  supplementsFaqs,
+} from "@/components/nura/methodology-tabs";
 import { ArticleFaq, ArticleImage, ProductExample, Prose } from "@/components/nura/article";
 import { ScoreAnatomy } from "@/components/nura/score-anatomy";
 import { calculateFoodScore } from "@/services/score/foodScore";
@@ -22,9 +30,9 @@ import explainResultIcon from "@/assets/principles/explain-result.png";
 import avoidFalsePrecisionIcon from "@/assets/principles/avoid-false-precision.png";
 import publishWeightingIcon from "@/assets/principles/publish-weighting.png";
 
-const title = "Sláinte Score Methodology | How Sláinte Scores Food and Supplements";
+const title = "Sláinte Score Methodology | How Food, Cosmetics and Supplements Are Scored";
 const description =
-  "Learn how the Sláinte Score works, what information it uses, how category differences are handled and why the score includes an explanation.";
+  "How the Sláinte Score works for food, cosmetics and supplements: what each one is scored on, the exact weights and caps, and worked examples from real labels.";
 const crumbs = [
   { label: "Home", to: "/" },
   { label: "Journal", to: "/media" },
@@ -77,26 +85,51 @@ const faqs = [
   },
 ];
 
+const searchSchema = z.object({
+  category: z.enum(["food", "cosmetics", "supplements"]).catch("food").default("food"),
+});
+
 export const Route = createFileRoute("/methodology")({
+  validateSearch: searchSchema,
   head: () => ({
     ...pageHead({ title, description, path: "/methodology", type: "article" }),
     scripts: [
       breadcrumbJsonLd(crumbs),
       articleJsonLd({ headline: "Sláinte Score Methodology", description, reviewed: "2026-09-21" }),
-      faqJsonLd(faqs),
+      faqJsonLd([...faqs, ...cosmeticsFaqs, ...supplementsFaqs]),
     ],
   }),
   component: MethodologyPage,
 });
 
+const LEADS = {
+  food: "How Sláinte turns a food label into a score.",
+  cosmetics: "How Sláinte reads the ingredient list on a wash, cream or shampoo.",
+  supplements: "How Sláinte scores capsules, tablets and gummies.",
+} as const;
+
 function MethodologyPage() {
+  const { category } = Route.useSearch();
   return (
     <PageShell>
       <BackLink />
       <PageHero
         h1="Sláinte Score Methodology"
-        lead="How Sláinte turns product information into a score."
+        lead={LEADS[category]}
         intro={
+          category === "cosmetics" ? (
+            <p>
+              Anything you put on your skin or hair is scored on its ingredients only. There are no
+              calories to count, so the question is which ingredients have been flagged by EU
+              safety reviewers and how high up the list they sit.
+            </p>
+          ) : category === "supplements" ? (
+            <p>
+              Supplements rarely carry a nutrition panel, so the score looks at what surrounds the
+              vitamin or oil you are buying: the coating, the fillers, the sweeteners and the form
+              each nutrient comes in.
+            </p>
+          ) : (
           <>
             <p>
               The Sláinte Score summarises product information in a way that is easy to understand and
@@ -108,8 +141,22 @@ function MethodologyPage() {
               more precision than the data supports.
             </p>
           </>
+          )
         }
       />
+
+      <MethodologyTabs active={category} />
+
+      {category === "cosmetics" ? <CosmeticsMethodology /> : null}
+      {category === "supplements" ? <SupplementsMethodology /> : null}
+      {category === "food" ? <FoodMethodology /> : null}
+    </PageShell>
+  );
+}
+
+function FoodMethodology() {
+  return (
+    <>
 
       <div className="mx-auto max-w-4xl px-2 pb-4">
         <img
@@ -222,6 +269,6 @@ function MethodologyPage() {
 
       <ArticleFaq items={faqs} />
 
-    </PageShell>
+    </>
   );
 }
