@@ -42,7 +42,7 @@ export function RiskCostChart({ costs, title = "Points off per ingredient" }: { 
                 style={{ width: `${costs[c] === 0 ? 2 : (costs[c] / max) * 100}%` }}
               />
             </span>
-            <span className="text-right font-extrabold tabular-nums text-primary">−{costs[c]}</span>
+            <span className="text-right font-extrabold tabular-nums text-primary">{costs[c] === 0 ? "0" : `−${costs[c]}`}</span>
           </li>
         ))}
       </ul>
