@@ -39,7 +39,7 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
   },
   {
     match:
-      /tartrazine|sunset yellow|carmoisine|azorubine|ponceau|allura red|quinoline yellow|\be ?(102|104|110|122|124|129)\b/i,
+      /tartrazine|sunset yellow|carmoisine|azorubine|ponceau|allura red|quinoline yellow|(?:fd&c )?(?:red|yellow)\s*(?:no\.?|#)?\s*(?:40|5|6)\b|\be ?(102|104|110|122|124|129)\b/i,
     name: "Azo colour",
     concern: "high",
     pillar: "excipient",
