@@ -293,7 +293,7 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
     explanation: "The label doesn't say which colour, so it can't be checked. Usually a fruit or vegetable colour in US gummies.",
   },
   {
-    match: /vegetable oil|palm oil|coconut oil|sunflower oil|bees ?wax|carnauba/i,
+    match: /vegetable oil|palm oil|coconut oil|sunflower oil|corn oil|bees ?wax|carnauba|glazing agents?/i,
     name: "Coating oil or wax",
     concern: "low",
     pillar: "excipient",
@@ -315,6 +315,22 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
     pillar: "delivery",
     role: "Adds a sour, fruity taste",
     explanation: "The same acids found in fruit and yoghurt. Harmless, there for taste.",
+  },
+  {
+    match: /^(?:bulking agents?|anti-?caking agents?)$/i,
+    name: "Tablet filler or binder",
+    concern: "low",
+    pillar: "excipient",
+    role: "Bulks, binds or breaks up the tablet",
+    explanation: "The label names the job but not the ingredient. Usually cellulose or a phosphate, safe at these amounts.",
+  },
+  {
+    match: /annatto/i,
+    name: "Plant colour",
+    concern: "low",
+    pillar: "excipient",
+    role: "Colours the gummy orange",
+    explanation: "A seed extract used for colour. Safe for most people, a rare cause of allergy.",
   },
   {
     match: /^organic (?:carrot|apple|black ?currant|beet|beetroot|pomegranate|purple carrot|blueberry|cherry)$/i,
