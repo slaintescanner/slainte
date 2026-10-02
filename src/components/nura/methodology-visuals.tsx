@@ -257,3 +257,60 @@ export function FullDetail({ children }: { children: React.ReactNode }) {
     </details>
   );
 }
+
+export interface CompareSide {
+  brand: string;
+  name: string;
+  imageUrl?: string | undefined;
+  score: number;
+  reasons: string[];
+}
+
+function sideBand(score: number) {
+  const b = BANDS.find((x) => score >= x.from && score <= x.to) ?? BANDS[0]!;
+  return b;
+}
+
+/** A good and a bad product from the same shelf, side by side. */
+export function GoodVsBad({ title, intro, good, bad }: { title: string; intro: string; good: CompareSide; bad: CompareSide }) {
+  return (
+    <section className="mx-auto max-w-4xl px-4 py-6">
+      <h2 className="text-2xl font-extrabold text-primary sm:text-3xl">{title}</h2>
+      <p className="mt-2 text-base leading-relaxed text-muted-foreground">{intro}</p>
+      <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-5">
+        {[
+          { side: good, tag: "Better choice" },
+          { side: bad, tag: "Poor choice" },
+        ].map(({ side, tag }) => {
+          const band = sideBand(side.score);
+          return (
+            <article key={side.name} className="flex flex-col rounded-[1.75rem] border border-border bg-card p-4 shadow-soft sm:p-6">
+              <span className="self-start rounded-full bg-muted px-3 py-1 text-xs font-bold text-primary">{tag}</span>
+              <div className="mt-3 flex h-28 items-center justify-center overflow-hidden rounded-2xl bg-background p-2 sm:h-36">
+                {side.imageUrl ? (
+                  <img src={side.imageUrl} alt={`${side.brand} ${side.name}`} loading="lazy" className="h-full w-full object-contain" />
+                ) : (
+                  <span className="text-center text-xs text-muted-foreground">No pack photo in the open databases</span>
+                )}
+              </div>
+              <p className="mt-3 text-xs font-extrabold uppercase tracking-[0.18em] text-accent-foreground/70">{side.brand}</p>
+              <h3 className="mt-1 text-sm font-extrabold leading-snug text-primary sm:text-lg">{side.name}</h3>
+              <div className="mt-3 flex items-center gap-2">
+                <span className={`flex h-12 w-12 items-center justify-center rounded-full text-lg font-extrabold tabular-nums text-foreground ${band.fill}`}>
+                  {side.score}
+                </span>
+                <span className="text-sm font-extrabold text-foreground">{band.label}</span>
+              </div>
+              <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                {side.reasons.slice(0, 4).map((r) => (
+                  <li key={r}>{r}</li>
+                ))}
+              </ul>
+            </article>
+          );
+        })}
+      </div>
+      <p className="mt-3 text-xs text-muted-foreground">Both scores come from the same scoring the app uses, on each product's real label.</p>
+    </section>
+  );
+}
