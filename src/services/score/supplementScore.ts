@@ -257,7 +257,77 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
     role: "What you are buying it for",
     explanation: "The declared active ingredient. Sláinte scores what surrounds it, not whether you need it.",
   },
+  {
+    match: /phosphorus|chloride|potassium|boron|silicon|nickel|vanadium|choline|inositol|lycopene|ferrochel|ksm-66|withania|black pepper extract|piperine|bioperine|apple cider vinegar|herbal extract|proprietary blend|amino acids? blend/i,
+    name: "Active nutrient",
+    concern: "none",
+    pillar: "active",
+    role: "What you are buying it for",
+    explanation: "A declared active, mineral or plant extract. Sláinte scores what surrounds it, not whether you need it.",
+  },
+  {
+    match: /^(?:tapioca syrup|beet sugar|brown rice syrup|rice syrup|fruit and vegetable juice|fruit juice concentrate)$/i,
+    name: "Added sugar",
+    concern: "moderate",
+    pillar: "delivery",
+    role: "Bulks out and sweetens the gummy",
+    effect: "Two gummies a day can add 4 to 6 g of sugar that a capsule would not.",
+    explanation:
+      "Sugar under another name. Near the top of a supplement label, it makes the product closer to a sweet with vitamins added.",
+  },
+  {
+    match: /fd&c blue|blue\s*(?:no\.?|#)?\s*[12]\b|brilliant blue|indigo carmine|\be ?(133|132)\b/i,
+    name: "Synthetic colour",
+    concern: "moderate",
+    pillar: "excipient",
+    role: "Colours the tablet or gummy",
+    explanation:
+      "A synthetic dye approved in the EU without a warning label, but there only for looks. Plant colours do the same job.",
+  },
+  {
+    match: /^(?:colou?rs? added|colou?ring|colou?rs?)$/i,
+    name: "Unnamed colouring",
+    concern: "low",
+    pillar: "excipient",
+    role: "Colours the gummy or capsule",
+    explanation: "The label doesn't say which colour, so it can't be checked. Usually a fruit or vegetable colour in US gummies.",
+  },
+  {
+    match: /vegetable oil|palm oil|coconut oil|sunflower oil|bees ?wax|carnauba/i,
+    name: "Coating oil or wax",
+    concern: "low",
+    pillar: "excipient",
+    role: "Stops gummies sticking together",
+    explanation: "A thin coat of oil or wax. Safe and used in tiny amounts.",
+  },
+  {
+    match: /\bacacia\b|gum arabic|cellulose gum|gellan|pectin|agar|\btapioca\b|beadlets/i,
+    name: "Plant gum or thickener",
+    concern: "low",
+    pillar: "excipient",
+    role: "Sets the gummy or holds the tablet together",
+    explanation: "A plant-based gelling or binding agent. Safe, and the gentler choice next to gelatin or synthetic binders.",
+  },
+  {
+    match: /lactic acid|malic acid|citric acid|tartaric acid|\be ?(270|296|330|334)\b/i,
+    name: "Food acid",
+    concern: "low",
+    pillar: "delivery",
+    role: "Adds a sour, fruity taste",
+    explanation: "The same acids found in fruit and yoghurt. Harmless, there for taste.",
+  },
+  {
+    match: /^organic (?:carrot|apple|black ?currant|beet|beetroot|pomegranate|purple carrot|blueberry|cherry)$/i,
+    name: "Fruit or vegetable colour",
+    concern: "none",
+    pillar: "excipient",
+    role: "Colours the gummy naturally",
+    explanation: "Juice or extract from real fruit and vegetables, used for colour.",
+  },
 ];
+
+/** Label headings such as "Contains less than 2% of" are not ingredients. */
+const LABEL_HEADING = /^(?:contains|may also contain|may contain)\b.*(?:less than|<)\s*2\s*%/i;
 
 const QUALIFIER =
   /^(?:bovine|porcine|fish|marine|halal|kosher|from .*|and\/or .*|or .*|rspo.*|.*certified|palm and palm kernel oils|\d+(?:\.\d+)?\s*%|\d+.*(?:mg|mcg|µg|iu))$/i;
