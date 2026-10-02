@@ -1,6 +1,7 @@
 import type { Product } from "@/services/products/types";
 import { bandFor } from "./thresholds";
 import type { Concern, Confidence, ScoreBand } from "./types";
+import { isSupplementProduct } from "./supplementScore";
 import { assessCosmeticIngredients, type CosmeticIngredientEntry } from "./cosmeticIngredients";
 
 export interface CosmeticScoreResult {
@@ -154,6 +155,8 @@ export function isHouseholdProduct(product: Product): boolean {
 
 /** Personal-care products get the ingredient-only path; food scoring is untouched. */
 export function isCosmeticProduct(product: Product): boolean {
+  // A vitamin listed in a beauty catalogue is still a supplement.
+  if (isSupplementProduct(product)) return false;
   if (COSMETIC_SOURCES.includes(product.source)) return true;
   // A nutrition panel means food, whatever the name says.
   if (hasNutritionPanel(product)) return false;

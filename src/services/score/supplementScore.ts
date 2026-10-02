@@ -323,6 +323,8 @@ const FOOD_FORMAT_WORDS =
   /\bbars?\b|flapjack|\bdrinks?\b|\bwater\b|beverage|lemonade|juice|cereal|granola|muesli|trail mix|\bmix\b|candy|sweets|chocolate|biscuit|fish fingers?|fillets?|\bspread\b|yeast extract|\bshake\b|\bmilk\b|yog(?:h)?urt/i;
 const ACTIVE_NAME_WORDS =
   /multi ?vitamin|vitamin(?:s)?\b|\bomega[- ]?3|fish oil|cod liver|krill|probiotic|collagen|glucosamine|magnesium|\bzinc\b|\biron\b|biotin|folic|\b\d+ ?(?:iu|mcg|µg)\b|supplement/i;
+const TABLET_EXCIPIENTS =
+  /microcrystalline cellulose|magnesium stearate|dicalcium phosphate|softgel|gelatin capsule|capsule shell|hydroxypropyl ?methyl ?cellulose/i;
 const FORMAT_WORDS = /capsules?|softgels?|tablets?|caplets?|gummies|effervescent|lozenges?|\bsachets?\b|drops\b/i;
 
 /**
@@ -339,7 +341,9 @@ export function isSupplementProduct(product: Product): boolean {
   if (FOOD_FORMAT_WORDS.test(name)) return false;
   const supplementCategory = /supplement/i.test(tags) || product.source === "nih_dsld" || product.source === "dsld";
   const activeInName = ACTIVE_NAME_WORDS.test(name);
-  const format = FORMAT_WORDS.test(`${name} ${product.ingredientsText ?? ""}`);
+  const format =
+    FORMAT_WORDS.test(`${name} ${product.ingredientsText ?? ""}`) ||
+    TABLET_EXCIPIENTS.test(product.ingredientsText ?? "");
   if (!(supplementCategory || activeInName)) return false;
   if (format) return true;
   const kcal = product.nutriments.energyKcal100g;
