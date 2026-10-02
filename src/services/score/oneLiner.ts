@@ -364,7 +364,7 @@ export function supplementOneLiner(result: CosmeticScoreResult): string {
 
   if (counts.high >= 2) return `${counts.high} ingredients in here we'd rather not swallow daily.`;
   if (worst) return `The vitamins are fine. The ${worstName?.toLowerCase()} is the problem.`;
-  if (counts.moderate >= 2) return "The vitamins are fine, but there's sweetener and bulk riding along with them.";
+  if (counts.moderate >= 2) return "The vitamins are fine, but there's a fair bit of padding riding along with them.";
   if (fillers >= 6) return `The vitamins are fine, but there are ${fillers} fillers and binders padding out the pill.`;
   if (counts.moderate === 1) {
     const note = ingredients.find((entry) => entry.known && entry.concern === "moderate");
