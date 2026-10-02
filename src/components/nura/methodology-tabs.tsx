@@ -125,8 +125,8 @@ export function CosmeticsMethodology() {
         headers={["Risk level", "Points off", "What lands here", "Examples"]}
         rows={[
           ["High", "30", "Restricted or banned in the EU, suspected hormone activity, formaldehyde releasers", "BHT, DMDM hydantoin, methylisothiazolinone, triclosan"],
-          ["Moderate", "12", "Strong sulfates, PEG compounds, undisclosed fragrance", "Sodium laureth sulfate, PEG-7, parfum"],
-          ["Low", "4", "Known but uncommon allergens, synthetic colours", "Limonene, linalool, CI 19140"],
+          ["Moderate", "12", "Undisclosed fragrance, foaming agents and dyes that commonly irritate", "Parfum, cocamide MEA, Ext. Violet 2"],
+          ["Low", "4", "Sulfates, PEG compounds, mild preservatives, fragrance allergens", "Sodium laureth sulfate, PEG-7, sodium benzoate, limonene"],
           ["No concern", "0", "Water, gentle carriers and skin conditioners", "Aqua, glycerin, panthenol, shea butter"],
         ]}
         note="Ingredients we have not rated yet are shown as unrated. They do not count as safe, and they lower the confidence shown with the score."
@@ -158,15 +158,20 @@ export function CosmeticsMethodology() {
                 antioxidant under review for hormone activity).
               </li>
               <li>
-                <strong>Moderate:</strong> {softsoapScore.counts.moderate}, including the fragrance
-                and the PEG compounds.
+                <strong>Moderate:</strong> {softsoapScore.counts.moderate}:{" "}
+                {softsoapScore.ingredients
+                  .filter((entry) => entry.known && entry.concern === "moderate")
+                  .map((entry) => entry.displayName)
+                  .join(", ")}
+                .
               </li>
               <li>
-                <strong>Low:</strong> {softsoapScore.counts.low}.
+                <strong>Low:</strong> {softsoapScore.counts.low}, mostly the sulfate, PEG compounds
+                and preservatives.
               </li>
               <li>
                 <strong>Result:</strong> {softsoapScore.score}/100, {softsoapScore.band}. BHT on its
-                own is enough to keep it at 49 or below.
+                own would hold it at 49. The other deductions take it lower than that.
               </li>
             </ul>
           </Prose>
