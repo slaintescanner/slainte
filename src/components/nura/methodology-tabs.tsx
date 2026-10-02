@@ -10,7 +10,9 @@ import {
   SUPPLEMENT_MAX_DEDUCTION,
 } from "@/services/score/supplementScore";
 import {
+  FullDetail,
   LabelBreakdown,
+  MethodologySummary,
   PositionWeightChart,
   RepeatDampingChart,
   RiskCostChart,
@@ -101,8 +103,20 @@ export const cosmeticsFaqs = [
 ];
 
 export function CosmeticsMethodology() {
+  const flagged = softsoapScore
+    ? softsoapScore.ingredients.filter((e) => e.known && (e.concern === "high" || e.concern === "moderate"))
+    : [];
   return (
     <>
+      <MethodologySummary
+        points={[
+          { label: "Starts at 100.", text: "Every product starts at 100 and loses points for ingredients that raise concerns. What is left is the score." },
+          { label: "Ingredients only.", text: "You do not eat these, so there is no nutrition part. We look only at what the label or materials list says is inside." },
+          { label: "Worse ingredients take more.", text: "A high-risk ingredient takes away 30 points, a moderate one 12, a low one 4." },
+          { label: "No full list, no score.", text: "If the pack does not list its full ingredients, we do not give it a score." },
+        ]}
+      />
+
       <div className="mx-auto max-w-4xl px-2 pb-4">
         <img
           src={cosmeticsHero}
@@ -115,51 +129,27 @@ export function CosmeticsMethodology() {
 
       <Prose title="What this covers" tone="card">
         <p>
-          This tab is for everything you use on your body or around the house rather than eat:
-          sanitary pads, tampons and liners, baby wipes, deodorant, toothpaste, sun cream, soap,
-          shampoo and moisturiser, plus washing-up liquid, laundry detergent and surface sprays.
+          Everything you use on your body or around the house rather than eat. That means period
+          products (pads, tampons and liners), cleaning products (washing-up liquid, laundry
+          detergent and surface sprays), baby wipes, deodorant, toothpaste, sun cream, soap,
+          shampoo and moisturiser.
+        </p>
+        <p>
           Some of these touch the most sensitive skin you have every day for years, so they get the
           same careful reading as anything on a supermarket shelf.
         </p>
       </Prose>
 
       <DataTable
-        caption="What we look at, by type of product"
+        caption="What we look for, by type of product"
         headers={["Product", "What we read", "What we watch for"]}
         rows={[
-          ["Pads, tampons and liners", "The declared materials: cover, core, backing, adhesive", "Fragrance and odour treatments, dyes, chlorine bleaching, lotions on the top sheet"],
-          ["Baby wipes and nappies", "Ingredient or materials list", "Fragrance, harsh preservatives such as methylisothiazolinone"],
-          ["Deodorant and toothpaste", "Ingredient list", "Triclosan, undisclosed fragrance, irritating foaming agents"],
-          ["Skin, hair and sun care", "Ingredient list", "Restricted preservatives, suspected hormone activity, fragrance allergens"],
-          ["Cleaning and laundry", "Ingredient list", "Strong irritants and fragrance; the page talks about gloves and ventilation, not skin care"],
+          ["Pads, tampons and liners", "What they are made from: top layer, core, backing, glue", "Added scent, dyes, chlorine bleaching, lotions on the surface"],
+          ["Cleaning and laundry", "Ingredient list", "Strong irritants and scent. The product page talks about gloves and fresh air, not skin care"],
+          ["Baby wipes and nappies", "Ingredient or materials list", "Added scent, harsh preservatives such as methylisothiazolinone"],
+          ["Deodorant and toothpaste", "Ingredient list", "Triclosan, unnamed perfume, foaming agents that irritate"],
+          ["Skin, hair and sun care", "Ingredient list", "Restricted preservatives, ingredients being studied for effects on hormones, common perfume allergens"],
         ]}
-        note="If a pack only lists a couple of words instead of its full materials or ingredients, it stays unscored."
-      />
-
-      <Prose title="How a product is scored" tone="surface">
-        <p>
-          None of these have a nutrition panel, so Sláinte scores them on their ingredient or
-          materials list alone. Every product starts at 100. Each ingredient is looked up in our
-          reference, built from the EU Cosmetics Regulation (EC 1223/2009), opinions of the EU
-          Scientific Committee on Consumer Safety and the CosIng database, and points come off for
-          anything flagged.
-        </p>
-        <p>
-          The same four bands apply as for food: Excellent 75 to 100, Good 50 to 74, Poor 25 to 49,
-          Bad 0 to 24.
-        </p>
-      </Prose>
-
-      <DataTable
-        caption="What each risk level costs"
-        headers={["Risk level", "Points off", "What lands here", "Examples"]}
-        rows={[
-          ["High", "30", "Restricted or banned in the EU, suspected hormone activity, formaldehyde releasers", "BHT, DMDM hydantoin, methylisothiazolinone, triclosan"],
-          ["Moderate", "12", "Undisclosed fragrance, foaming agents and dyes that commonly irritate", "Parfum, cocamide MEA, Ext. Violet 2"],
-          ["Low", "4", "Sulfates, PEG compounds, mild preservatives, fragrance allergens", "Sodium laureth sulfate, PEG-7, sodium benzoate, limonene"],
-          ["No concern", "0", "Water, gentle carriers and skin conditioners", "Aqua, glycerin, panthenol, shea butter"],
-        ]}
-        note="Ingredients we have not rated yet are shown as unrated. They do not count as safe, and they lower the confidence shown with the score."
       />
 
       <RiskCostChart costs={{ high: 30, moderate: 12, low: 4, none: 0 }} />
@@ -172,46 +162,62 @@ export function CosmeticsMethodology() {
         ]}
       />
 
-      <DataTable
-        caption="The rules that adjust the maths"
-        headers={["Rule", "What it does", "Why"]}
-        rows={[
-          ["Label position", "Places 1 to 5 count in full, 6 to 10 at 85%, 11 onwards at 70%", "Ingredients are listed by amount, so the top of the list is most of the bottle"],
-          ["Repeated findings", "The second and third of the same kind count at 30%, later ones at 10%", "Eleven fragrance allergens from one perfume are one fragrance problem"],
-          ["Deduction limit", "No label loses more than 85 points from deductions", "Keeps the bottom of the scale for products with high-risk ingredients"],
-          ["One high-risk ingredient", "Score held at 49 or below", "A clean list should not hide one ingredient you may want to avoid"],
-          ["Two or more high-risk", "Score held at 24 or below", "Several restricted ingredients on one label is a pattern"],
-          ["Too little to go on", "Fewer than 4 entries, or none we recognise, stays unscored", "A two-word marketing line is not an ingredient list"],
-        ]}
-      />
+      <FullDetail>
+        <Prose title="Where our ratings come from" tone="surface">
+          <p>
+            Each ingredient is checked against EU cosmetics law (EC 1223/2009), the opinions of the EU
+            scientific committee on consumer safety, and the EU ingredient database CosIng.
+          </p>
+        </Prose>
+        <DataTable
+          caption="Each risk level in detail"
+          headers={["Risk level", "Points taken away", "What lands here", "Examples"]}
+          rows={[
+            ["High", "30", "Restricted or banned in the EU, being studied for effects on hormones, or releases formaldehyde", "BHT, DMDM hydantoin, methylisothiazolinone, triclosan"],
+            ["Moderate", "12", "Unnamed perfume, foaming agents and dyes that often irritate", "Parfum, cocamide MEA, Ext. Violet 2"],
+            ["Low", "4", "Sulfates, PEG compounds, mild preservatives, perfume allergens", "Sodium laureth sulfate, PEG-7, sodium benzoate, limonene"],
+            ["No concern", "0", "Water, gentle bases and skin softeners", "Aqua, glycerin, panthenol, shea butter"],
+          ]}
+          note="Some ingredients are not in our list yet. We show them as 'not rated yet'. They never count as safe, and the score tells you how much of the label we could check."
+        />
+        <DataTable
+          caption="Every rule, in one place"
+          headers={["Rule", "What it does", "Why"]}
+          rows={[
+            ["Top of the list", "Places 1 to 5 count in full, 6 to 10 at 85%, 11 onwards at 70%", "Ingredients are listed by amount, so the top of the list is most of the bottle"],
+            ["Similar ingredients", "The second and third of the same kind count at 30%, later ones at 10%", "Eleven perfume allergens from one perfume are one perfume problem"],
+            ["Floor", "A label can lose at most 85 points", "Keeps the very bottom for products with high-risk ingredients"],
+            ["One high-risk ingredient", "Highest possible score 49", "A clean list should not hide one ingredient you may want to avoid"],
+            ["Two or more high-risk", "Highest possible score 24", "Several restricted ingredients on one label is a pattern"],
+            ["No full list", "Fewer than 4 ingredients, or none we recognise: no score", "A two-word marketing line is not an ingredient list"],
+          ]}
+        />
+      </FullDetail>
 
       {softsoapScore ? (
         <>
           <Prose title="A worked example: Softsoap liquid hand soap" tone="surface">
             <p>
               This is the real ingredient list for barcode 0074182268008, run through the same
-              function the product page uses.
+              scoring the product page uses. These are the ingredients that took the most points
+              away, and why:
             </p>
             <ul>
+              {flagged.map((entry) => (
+                <li key={entry.name}>
+                  <strong>
+                    {entry.displayName} ({entry.concern === "high" ? "high risk, 30 points" : "moderate, 12 points"}):
+                  </strong>{" "}
+                  {entry.effect ?? entry.role ?? "flagged in our reference."}
+                </li>
+              ))}
               <li>
-                <strong>High risk:</strong> {softsoapScore.counts.high} (BHT, a synthetic
-                antioxidant under review for hormone activity).
+                <strong>Plus {softsoapScore.counts.low} low-risk ingredients</strong>, mostly the
+                foaming agent, PEG compounds and preservatives, at 4 points or less each.
               </li>
               <li>
-                <strong>Moderate:</strong> {softsoapScore.counts.moderate}:{" "}
-                {softsoapScore.ingredients
-                  .filter((entry) => entry.known && entry.concern === "moderate")
-                  .map((entry) => entry.displayName)
-                  .join(", ")}
-                .
-              </li>
-              <li>
-                <strong>Low:</strong> {softsoapScore.counts.low}, mostly the sulfate, PEG compounds
-                and preservatives.
-              </li>
-              <li>
-                <strong>Result:</strong> {softsoapScore.score}/100, {softsoapScore.band}. BHT on its
-                own would hold it at 49. The other deductions take it lower than that.
+                <strong>Result: {softsoapScore.score}/100, {softsoapScore.band}.</strong> BHT on its
+                own means it can't go above 49. The other ingredients take it lower still.
               </li>
             </ul>
           </Prose>
@@ -229,21 +235,21 @@ export function CosmeticsMethodology() {
             name="Liquid Hand Soap Pump"
             score={softsoapScore.score}
             facts={softsoapScore.reasons}
-            note="Generated from the live scoring code, so this example changes if the method does."
+            note="Worked out by the same scoring the app uses, so this example updates if the method changes."
           />
         </>
       ) : null}
 
-      <Block tone="card" title="Period products in more detail">
+      <Block tone="card" title="Period and cleaning products in more detail">
         <p>
           Pads, tampons and liners sit against the body for hours at a time, so we keep a separate
-          reference for what they are made from: cotton, fluff pulp, plastic top sheets, adhesives,
-          dyes and odour treatments. Always Ultra Day pads, for example, declare 19 materials. With
-          all 19 rated, they score 65 (Good).
+          list for what they are made from: cotton, wood pulp, plastic top layers, glues, dyes and
+          scent treatments. Always Ultra Day pads, for example, list 19 materials. With all 19
+          rated, they score 65 (Good).
         </p>
         <p>
-          Washing-up liquid, laundry detergent and surface sprays use the same engine. Because you
-          do not leave them on your skin, their product page talks about gloves and ventilation
+          Washing-up liquid, laundry detergent and surface sprays are scored the same way. Because
+          you do not leave them on your skin, their product page talks about gloves and fresh air
           rather than skin care.
         </p>
       </Block>
@@ -273,6 +279,22 @@ const kirklandOmega: Product = {
 };
 const omegaScore = calculateSupplementScore(kirklandOmega);
 
+/** Real label, barcode 0195515033411 (no pack photo in the open databases). */
+const amazonGummies: Product = {
+  id: "methodology-amazon-gummies",
+  barcode: "0195515033411",
+  name: "Vitamin C Gummies",
+  brand: "Amazon Basics",
+  category: "supplements",
+  ingredientsText:
+    "Sucrose, Glucose Syrup, Pectin, Annatto Extract (color), Citric Acid, Natural Flavors, Sodium Citrate",
+  additives: [],
+  nutriments: {},
+  organic: false,
+  source: "open_products_facts",
+};
+const gummiesScore = calculateSupplementScore(amazonGummies);
+
 export const supplementsFaqs = [
   {
     q: "Why not score supplements on nutrition like food?",
@@ -299,6 +321,16 @@ export const supplementsFaqs = [
 export function SupplementsMethodology() {
   return (
     <>
+      <MethodologySummary
+        points={[
+          { label: "Starts at 100.", text: "Every supplement starts at 100 and loses points for what surrounds the vitamin or oil: the coating, fillers, sweeteners and sugar." },
+          { label: "The vitamin itself never loses points.", text: "We score how cleanly it is delivered, not whether it works." },
+          { label: "Form matters a little.", text: "Some forms of a nutrient are taken in by your body better than others. A form that less of reaches you takes away 4 points." },
+          { label: "Some ingredients put a ceiling on the score.", text: "Sugar first on the list, or a colouring removed from EU food, means it cannot score highly." },
+        ]}
+        note="The score is not health advice. It does not tell you whether you need a supplement. That is a question for your GP or pharmacist."
+      />
+
       <div className="mx-auto max-w-4xl px-2 pb-4">
         <img
           src={supplementsHero}
@@ -309,31 +341,18 @@ export function SupplementsMethodology() {
         />
       </div>
 
-      <Prose title="How a supplement is scored" tone="card">
+      <Prose title="Why supplements are scored differently" tone="card">
         <p>
-          Capsules, tablets, softgels and gummies do not have to carry a per 100 g nutrition panel,
-          and most do not. So Sláinte looks at the rest of the label: what holds the tablet
-          together, what form each nutrient is in, and what the format adds, such as sugar in a
-          gummy or sweetener in a fizzy tablet.
+          Capsules, tablets, softgels and gummies do not have to show a nutrition panel per 100 g,
+          and most do not. So we look at the rest of the label: what holds the tablet together,
+          what form each nutrient comes in, and what the format adds, such as sugar in a gummy or
+          sweetener in a fizzy tablet.
         </p>
         <p>
-          Every product starts at 100 and loses points for each flagged ingredient. The active
-          nutrient itself never costs points. Protein bars, shakes and powders that declare a full
-          nutrition panel are scored as food instead, because that is how you eat them.
+          Protein bars, shakes and powders that show a full nutrition panel are scored as food,
+          because that is how you eat them.
         </p>
       </Prose>
-
-      <DataTable
-        caption="What each risk level costs"
-        headers={["Risk level", "Points off", "What lands here", "Examples"]}
-        rows={[
-          ["High", "30", "Removed from EU food, colours that need a warning, trans fat sources", "Titanium dioxide (E171), tartrazine (E102), hydrogenated oil"],
-          ["Moderate", "12", "Sweeteners, sugar-led formats, thickeners still under review", "Sucralose, glucose syrup, carrageenan (E407), PEG"],
-          ["Low", "4", "Fillers and flow agents, forms the body absorbs less well", "Magnesium stearate, silicon dioxide, magnesium oxide, dl-alpha tocopherol"],
-          ["No concern", "0", "The active nutrient, plain capsule shells, natural antioxidants", "Fish oil, vitamin D3, gelatin, HPMC, mixed tocopherols"],
-        ]}
-        note="Unrated ingredients are shown as unrated and lower the confidence. They are never counted as clean."
-      />
 
       <RiskCostChart costs={{ high: 30, moderate: 12, low: 4, none: 0 }} />
       <RepeatDampingChart example="Many tablets list two or three similar fillers, such as magnesium stearate and calcium stearate. They are really one issue, so the first takes away its full points, the next two take away about a third as much, and any more take away almost nothing." />
@@ -346,52 +365,55 @@ export function SupplementsMethodology() {
       />
 
       <DataTable
-        caption="The rules that adjust the maths"
-        headers={["Rule", "What it does", "Why"]}
-        rows={[
-          ["Repeated findings", "The second and third of the same kind count at 30%, later ones at 10%", "Three stearates on one label come from the same manufacturing decision"],
-          ["Deduction limit", `No label loses more than ${SUPPLEMENT_MAX_DEDUCTION} points from deductions`, "Keeps the bottom of the scale for restricted ingredients"],
-          ["Sugar first", `Sugar or glucose syrup in the first two places holds the score at ${SUGAR_LED_CAP}`, "At that point you are mostly buying a sweet"],
-          ["One restricted ingredient", `Score held at ${SUPPLEMENT_HIGH_CAP} or below`, "A tidy list should not hide titanium dioxide or a warning colour"],
-          ["Two or more", `Score held at ${SUPPLEMENT_MULTI_HIGH_CAP} or below`, "Finding several on one label says something about how the product was made"],
-          ["Too little to go on", "Fewer than 3 entries, or fewer than 2 we recognise, stays unscored", "A partly read label is not enough to score"],
-        ]}
-      />
-
-      <DataTable
-        caption="Nutrient forms we look for"
-        headers={["Nutrient", "Better absorbed", "Less well absorbed"]}
+        caption="Forms of a nutrient your body takes in better"
+        headers={["Nutrient", "Your body takes in more of these", "Less of these reaches you"]}
         rows={[
           ["Magnesium", "Citrate, bisglycinate, malate", "Oxide"],
           ["Zinc", "Gluconate, citrate, picolinate", "Oxide"],
-          ["Vitamin E", "d-alpha (natural) tocopherol", "dl-alpha (synthetic) tocopherol"],
-          ["Vitamin D", "D3 (cholecalciferol)", "Both D2 and D3 are accepted"],
+          ["Vitamin E", "d-alpha (natural)", "dl-alpha (made in a lab)"],
+          ["Vitamin D", "D3 (cholecalciferol)", "Both D2 and D3 are fine"],
         ]}
-        note="A less absorbed form costs 4 points. It is not harmful; less of what the label says simply reaches you."
+        note="The weaker form is not harmful. It just means less of what the label promises reaches you, so it takes away 4 points."
       />
+
+      <FullDetail>
+        <DataTable
+          caption="Each risk level in detail"
+          headers={["Risk level", "Points taken away", "What lands here", "Examples"]}
+          rows={[
+            ["High", "30", "Removed from EU food, colourings that need a warning on the pack, sources of trans fat", "Titanium dioxide (E171), tartrazine (E102), hydrogenated oil"],
+            ["Moderate", "12", "Sweeteners, sugar-based formats, thickeners still being reviewed", "Sucralose, glucose syrup, carrageenan (E407), PEG"],
+            ["Low", "4", "Fillers, powders that help tablets run through the machine, weaker nutrient forms", "Magnesium stearate, silicon dioxide, magnesium oxide, dl-alpha tocopherol"],
+            ["No concern", "0", "The vitamin or oil itself, plain capsule shells, natural preservatives", "Fish oil, vitamin D3, gelatin, plant cellulose capsules, mixed tocopherols"],
+          ]}
+          note="Some ingredients are not in our list yet. We show them as 'not rated yet'. They never count as clean, and the score tells you how much of the label we could check."
+        />
+        <DataTable
+          caption="Every rule, in one place"
+          headers={["Rule", "What it does", "Why"]}
+          rows={[
+            ["Similar ingredients", "The second and third of the same kind count at 30%, later ones at 10%", "Three similar fillers on one label come from the same choice at the factory"],
+            ["Floor", `A label can lose at most ${SUPPLEMENT_MAX_DEDUCTION} points`, "Keeps the very bottom for restricted ingredients"],
+            ["Sugar first", `Highest possible score ${SUGAR_LED_CAP} if sugar or glucose syrup is in the first two places`, "At that point you are mostly buying a sweet"],
+            ["One restricted ingredient", `Highest possible score ${SUPPLEMENT_HIGH_CAP}`, "A tidy list should not hide titanium dioxide or a warning colouring"],
+            ["Two or more", `Highest possible score ${SUPPLEMENT_MULTI_HIGH_CAP}`, "Several on one label says something about how it was made"],
+            ["No full list", "Fewer than 3 ingredients, or fewer than 2 we recognise: no score", "A partly read label is not enough to score"],
+          ]}
+        />
+      </FullDetail>
 
       {omegaScore ? (
         <>
-          <Prose title="A worked example: Kirkland Omega 3" tone="surface">
+          <Prose title="A worked example that scores well: Kirkland Omega 3" tone="surface">
             <p>
               This is the real ingredient list for barcode 0196633965301, run through the same
-              function the product page uses.
+              scoring the product page uses.
             </p>
             <ul>
-              <li>
-                <strong>Active:</strong> wild fish oil supplying EPA and DHA, no points off.
-              </li>
-              <li>
-                <strong>Shell:</strong> gelatin, glycerin, water and pectin, no points off. Sorbitol
-                softens the shell and costs 4.
-              </li>
-              <li>
-                <strong>Antioxidant:</strong> tocopherols keep the oil from going rancid, no points
-                off.
-              </li>
-              <li>
-                <strong>Result:</strong> {omegaScore.score}/100, {omegaScore.band}.
-              </li>
+              <li><strong>The oil:</strong> wild fish oil with omega-3 (EPA and DHA). Nothing taken away.</li>
+              <li><strong>The capsule:</strong> gelatin, glycerin, water and pectin. Nothing taken away. Sorbitol keeps the capsule soft and takes away 4.</li>
+              <li><strong>Natural preservative:</strong> vitamin E (tocopherols) stops the oil going off. Nothing taken away.</li>
+              <li><strong>Result: {omegaScore.score}/100, {omegaScore.band}.</strong></li>
             </ul>
           </Prose>
           <LabelBreakdown
@@ -407,7 +429,31 @@ export function SupplementsMethodology() {
             name="Omega 3"
             score={omegaScore.score}
             facts={omegaScore.reasons}
-            note="Generated from the live scoring code, so this example changes if the method does."
+            note="Worked out by the same scoring the app uses, so this example updates if the method changes."
+          />
+        </>
+      ) : null}
+
+      {gummiesScore ? (
+        <>
+          <Prose title="A worked example that scores lower: Amazon Basics Vitamin C Gummies" tone="surface">
+            <p>
+              The real ingredient list for barcode 0195515033411: sucrose, glucose syrup, pectin,
+              annatto extract, citric acid, natural flavours, sodium citrate.
+            </p>
+            <ul>
+              <li><strong>Sugar comes first:</strong> sucrose (table sugar) and glucose syrup are the first two ingredients, so it can't score above {SUGAR_LED_CAP}. Most of each gummy is sugar.</li>
+              <li><strong>Glucose syrup</strong> takes away 12 points, and the flavourings take away a few more.</li>
+              <li><strong>Pectin, citric acid and annatto</strong> (a plant colouring) take nothing away.</li>
+              <li><strong>Result: {gummiesScore.score}/100, {gummiesScore.band}.</strong> Not harmful, but you are mostly eating a sweet to get your vitamin C.</li>
+            </ul>
+          </Prose>
+          <LabelBreakdown
+            title="What is in the vitamin C gummies, and where they end up"
+            counts={gummiesScore.counts}
+            unrated={gummiesScore.unratedCount}
+            score={gummiesScore.score}
+            cap={SUGAR_LED_CAP}
           />
         </>
       ) : null}
