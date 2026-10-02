@@ -317,6 +317,8 @@ export const MIN_SUPPLEMENT_ENTRIES = 3;
 
 const SUPPLEMENT_WORDS =
   /\bsupplements?\b|multivitamin|vitamin|\bomega[- ]?3\b|fish oil|cod liver|krill oil|probiotic|capsules?|softgels?|tablets?|gummies|effervescent|\b\d+ ?(?:iu|mcg|µg)\b|magnesium|zinc|glucosamine|collagen|biotin|folic acid|iron \d/i;
+const MEDICINE_WORDS =
+  /paracetamol|ibuprofen|aspirin|codeine|naproxen|loratadine|cetirizine|antihistamine|antacid|omeprazole|nurofen|panadol|solpadeine|lemsip|strepsils|dishwasher|laundry|toothpaste|mouthwash/i;
 const FORMAT_WORDS = /capsules?|softgels?|tablets?|caplets?|gummies|effervescent|lozenges?|\bsachets?\b|drops\b/i;
 
 /**
@@ -332,6 +334,8 @@ export function isSupplementProduct(product: Product): boolean {
     product.source === "nih_dsld" || product.source === "dsld" ? "supplement" : "",
   ].join(" ");
   if (!SUPPLEMENT_WORDS.test(haystack)) return false;
+  // Medicines are not supplements and are never scored.
+  if (MEDICINE_WORDS.test(haystack)) return false;
   if (FORMAT_WORDS.test(`${product.name} ${product.ingredientsText ?? ""}`)) return true;
   const kcal = product.nutriments.energyKcal100g;
   const hasRealPanel =
