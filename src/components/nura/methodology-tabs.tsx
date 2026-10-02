@@ -10,6 +10,7 @@ import {
   SUPPLEMENT_MAX_DEDUCTION,
 } from "@/services/score/supplementScore";
 import { dailyVite, sevenSeas, sonettSoap } from "@/components/nura/methodology-examples";
+import rugbyImage from "@/assets/products/rugby-multivitamin.webp.asset.json";
 import {
   FullDetail,
   GoodVsBad,
@@ -406,7 +407,7 @@ export function SupplementsMethodology() {
           title="Two multivitamins, side by side"
           intro="Both are daily multivitamin tablets. One has a few fillers. The other is coated with titanium dioxide and coloured with two colourings that carry a warning in the EU."
           good={{ brand: "Seven Seas", name: "Omega 3 & Multivitamins Woman", imageUrl: sevenSeas.imageUrl, score: omegaScore.score, reasons: omegaScore.reasons }}
-          bad={{ brand: "Rugby", name: "Daily-Vite Multivitamin Tablets", score: dailyViteScore.score, reasons: dailyViteScore.reasons }}
+          bad={{ brand: "Rugby", name: "Daily-Vite Multivitamin Tablets", imageUrl: rugbyImage.url, score: dailyViteScore.score, reasons: dailyViteScore.reasons }}
         />
       ) : null}
 
