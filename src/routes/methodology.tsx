@@ -1,21 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  BackLink,
-  Block,
-  CardGrid,
-  PageHero,
-  PageShell,
-} from "@/components/nura/page-shell";
-import { Scale } from "lucide-react";
+import { BackLink, PageHero, PageShell } from "@/components/nura/page-shell";
 import { z } from "zod";
 import {
   CosmeticsMethodology,
+  MethodologyClosing,
   MethodologyTabs,
   SupplementsMethodology,
   cosmeticsFaqs,
   supplementsFaqs,
 } from "@/components/nura/methodology-tabs";
-import { ArticleFaq, ArticleImage, ProductExample, Prose } from "@/components/nura/article";
+import { ArticleFaq, Prose } from "@/components/nura/article";
 import { FullDetail, GoodVsBad, MethodologySummary, ScoreCapsChart } from "@/components/nura/methodology-visuals";
 import { SCORE_CAPS } from "@/services/score/thresholds";
 import { frootLoops } from "@/components/nura/methodology-examples";
@@ -24,11 +18,7 @@ import { calculateFoodScore } from "@/services/score/foodScore";
 import type { Product } from "@/services/products/types";
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, pageHead } from "@/lib/seo";
 import journalMethod from "@/assets/methodology/food-hero.jpg";
-import methodologyFlow from "@/assets/journal/methodology-score-flow.jpg";
 import oatsImage from "@/assets/flahavans-oats.jpg.asset.json";
-import productInfoIcon from "@/assets/principles/product-info.png";
-import compareProductsIcon from "@/assets/principles/compare-products.png";
-import explainResultIcon from "@/assets/principles/explain-result.png";
 
 const title = "Sláinte Score Methodology | How Food, Cosmetics and Supplements Are Scored";
 const description =
@@ -176,6 +166,15 @@ function FoodMethodology() {
         ]}
       />
 
+      {frootLoopsScore ? (
+        <GoodVsBad
+          title="Two breakfast cereals, side by side"
+          intro="Both sit on the cereal shelf. One is plain oats. The other is mostly sugar, with added colourings."
+          good={{ brand: "Flahavan's", name: "Organic Porridge Oats", imageUrl: oatsImage.url, score: exampleScore.score, reasons: exampleScore.reasons }}
+          bad={{ brand: "Kellogg's", name: "Froot Loops", imageUrl: frootLoops.imageUrl, score: frootLoopsScore.score, reasons: frootLoopsScore.reasons }}
+        />
+      ) : null}
+
       <ScoreCapsChart
         caps={[
           { value: SCORE_CAPS.sweetenedMax, label: "artificial sweeteners" },
@@ -186,42 +185,6 @@ function FoodMethodology() {
           { value: SCORE_CAPS.sweetBakeryMax, label: "cakes, pastries, biscuits or sweets" },
           { value: SCORE_CAPS.alcoholMax, label: "alcohol" },
         ]}
-      />
-
-      {frootLoopsScore ? (
-        <GoodVsBad
-          title="Two breakfast cereals, side by side"
-          intro="Both sit on the cereal shelf. One is plain oats. The other is mostly sugar, with added colourings."
-          good={{ brand: "Flahavan's", name: "Organic Porridge Oats", imageUrl: oatsImage.url, score: exampleScore.score, reasons: exampleScore.reasons }}
-          bad={{ brand: "Kellogg's", name: "Froot Loops", imageUrl: frootLoops.imageUrl, score: frootLoopsScore.score, reasons: frootLoopsScore.reasons }}
-        />
-      ) : null}
-
-      <Block tone="card" title="Methodology in the open">
-        <div className="relative overflow-hidden rounded-[2.5rem] border border-border bg-background px-6 py-14 sm:px-10 sm:py-20">
-          <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-risk-high/10 blur-3xl" />
-          <div className="absolute -bottom-16 -left-16 h-56 w-56 rounded-full bg-risk-free/10 blur-3xl" />
-          <div className="relative mx-auto max-w-4xl text-center">
-            <Scale className="mx-auto h-10 w-10 text-accent-foreground" aria-hidden />
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-snug text-muted-foreground sm:text-lg">
-              We don't hide the formula. Our scoring combines nutritional quality, ingredient risk, processing indicators, and category-specific guardrails. If you think we've got something wrong, we want to know.
-            </p>
-          </div>
-        </div>
-      </Block>
-
-      <Block tone="background" title="How we score, and why">
-        <div className="pt-6">
-          <FullDetail>
-            <ScoreAnatomy />
-          </FullDetail>
-        </div>
-      </Block>
-
-      <ArticleImage
-        src={methodologyFlow}
-        alt="Illustration showing nutrition, ingredients and processing flowing into a four-colour score gauge"
-        caption="Three measured parts feed one score, then published category rules are applied."
       />
 
       <Prose title="A worked example: Flahavan's Organic Porridge Oats" tone="surface">
@@ -235,52 +198,14 @@ function FoodMethodology() {
           <li><strong>Processing and quality:</strong> {exampleScore.qualityScore}/100, weighted at 15%. It is NOVA 1, the least processed level: one ingredient, nothing added.</li>
           <li><strong>Final result:</strong> {exampleScore.score}/100, {exampleScore.band}. There is no sweetener penalty or category cap on this product.</li>
         </ul>
-        <p>
-          The final number is not a judgement based on the front of the pack. It follows from the
-          declared nutrition, the ingredient list and the processing signals in the verified record.
-        </p>
       </Prose>
 
-      <ProductExample
-        image={oatsImage}
-        alt="Flahavan's Organic Porridge Oats pack"
-        brand="Flahavan's"
-        name="Organic Porridge Oats"
-        score={exampleScore.score}
-        facts={exampleScore.reasons}
-        note="This worked example is generated from the live scoring engine, so its component values and final band change together if the method changes."
-      />
-
-      <Block tone="card" title="Three promises behind every score">
-        <div className="pt-6">
-          <CardGrid
-            columns={3}
-            cards={[
-              {
-                label: "01",
-                icon: <img src={productInfoIcon} alt="" aria-hidden loading="lazy" width={1024} height={1024} className="h-20 w-20 object-contain sm:h-24 sm:w-24" />,
-                title: "Use product information",
-                body: "We only score what is printed on the pack or listed in a named product database. We never guess.",
-              },
-              {
-                label: "02",
-                icon: <img src={compareProductsIcon} alt="" aria-hidden loading="lazy" width={1024} height={1024} className="h-20 w-20 object-contain sm:h-24 sm:w-24" />,
-                title: "Compare appropriate products",
-                body: "A protein bar is compared with protein bars, not with breakfast cereal.",
-              },
-              {
-                label: "03",
-                icon: <img src={explainResultIcon} alt="" aria-hidden loading="lazy" width={1024} height={1024} className="h-20 w-20 object-contain sm:h-24 sm:w-24" />,
-                title: "Explain the result",
-                body: "Every score comes with a few plain lines saying why it landed where it did.",
-              },
-            ]}
-          />
-        </div>
-      </Block>
+      <FullDetail>
+        <ScoreAnatomy />
+      </FullDetail>
 
       <ArticleFaq items={faqs} />
-
+      <MethodologyClosing />
     </>
   );
 }
