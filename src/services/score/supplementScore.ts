@@ -318,7 +318,7 @@ export const MIN_SUPPLEMENT_ENTRIES = 3;
 const SUPPLEMENT_WORDS =
   /\bsupplements?\b|multivitamin|vitamin|\bomega[- ]?3\b|fish oil|cod liver|krill oil|probiotic|capsules?|softgels?|tablets?|gummies|effervescent|\b\d+ ?(?:iu|mcg|µg)\b|magnesium|zinc|glucosamine|collagen|biotin|folic acid|iron \d/i;
 const MEDICINE_WORDS =
-  /paracetamol|ibuprofen|aspirin|codeine|naproxen|loratadine|cetirizine|antihistamine|antacid|omeprazole|nurofen|panadol|solpadeine|lemsip|strepsils|dishwasher|laundry|toothpaste|mouthwash/i;
+  /paracetamol|ibuprofen|aspirin|codeine|naproxen|loratadine|cetirizine|antihistamine|antacid|omeprazole|nurofen|panadol|solpadeine|lemsip|strepsils|dishwasher|laundry|toothpaste|mouthwash|shampoo|conditioner|serum|cream|lotion|soap|cleanser|sunscreen|\bspf\b|body wash|shower|face wash|toner/i;
 const FOOD_FORMAT_WORDS =
   /\bbars?\b|flapjack|\bdrinks?\b|\bwater\b|beverage|lemonade|juice|cereal|granola|muesli|trail mix|\bmix\b|candy|sweets|chocolate|biscuit|fish fingers?|fillets?|\bspread\b|yeast extract|\bshake\b|\bmilk\b|yog(?:h)?urt/i;
 const ACTIVE_NAME_WORDS =
