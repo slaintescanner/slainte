@@ -53,7 +53,7 @@ function toRecord(row: AdditiveMasterRecord): AdditiveRecord {
     evidenceLevel: evidenceOf(row),
     explanation:
       row.x ||
-      "Sláinte recognises this additive and has no specific attention note on file for it.",
+      "A permitted food additive. No specific notes on file for it.",
   };
 }
 

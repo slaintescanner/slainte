@@ -97,6 +97,31 @@ const CLAIM_RULES: Rule[] = [
   },
   {
     when: (f) =>
+      f.score < 75 &&
+      /flapjack|oat bar|oat slice|oaty bar|\bflahavan.*bar/.test(f.text) &&
+      (at(f.sugars, sugarsHigh) || at(f.satFat, 5)),
+    line: (f) =>
+      /irish|flahavan|odlums|kelkin/.test(f.text)
+        ? "Proper Irish oats, but loaded with more sugar and fat than a standard biscuit."
+        : "Proper oats, but loaded with more sugar and fat than a standard biscuit.",
+  },
+  {
+    when: (f) =>
+      f.score < 75 &&
+      /\bpuff|skips|mighty munch|rancheros|wotsits|monster munch|hula hoops|quavers|frazzles|corn snack|maize snack|extruded|cheese curls/.test(
+        f.text,
+      ),
+    line: () => "Fun to eat, but there's not much real food left after all that processing.",
+  },
+  {
+    when: (f) =>
+      f.score < 75 &&
+      /crisps|\btayto\b|potato chips|keogh|o'donnell|king crisps|walkers/.test(f.text) &&
+      !/popcorn/.test(f.text),
+    line: () => "Tastes great and hits the spot, but it's a salty processed spud at the end of the day.",
+  },
+  {
+    when: (f) =>
       /protein/.test(f.text) && at(f.sugars, sugarsHigh) && /\bbar\b/.test(f.text) && f.chocolate,
     line: () => "A chocolate bar in protein clothing.",
   },
