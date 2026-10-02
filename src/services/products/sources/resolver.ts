@@ -6,7 +6,7 @@
  * it came from, so a merged record stays auditable.
  */
 
-import { lookupProductRaw, mapOffProduct, type OffProduct, type RawLookup } from "../openFoodFactsAdapter";
+import { lookupProductRaw, mapOffProduct, type RawLookup } from "../openFoodFactsAdapter";
 import { lookupUsda, type SourceFragment } from "./usdaFoodData";
 import { lookupDsld } from "./dsld";
 import { lookupIrishCatalogue } from "./irishSource";
@@ -63,7 +63,7 @@ function applyIrishIdentity(input: ResolvedLookup): ResolvedLookup {
  * reach the product that gets scored and cached.
  */
 function withMappedFields(lookup: ResolvedLookup): ResolvedLookup {
-  const mapped = mapOffProduct(lookup.product.barcode, lookup.raw as OffProduct);
+  const mapped = mapOffProduct(lookup.product.barcode, lookup.raw as Record<string, unknown>);
   if (!mapped) return lookup;
   return {
     ...lookup,
