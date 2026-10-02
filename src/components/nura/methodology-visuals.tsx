@@ -268,16 +268,43 @@ export interface CompareSide {
 
 /** A good and a bad product from the same shelf, shown exactly as the app shows a scan. */
 export function GoodVsBad({ title, intro, good, bad }: { title: string; intro: string; good: CompareSide; bad: CompareSide }) {
+  const rail = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  const go = (to: number) => {
+    const el = rail.current;
+    const card = el?.children[to] as HTMLElement | undefined;
+    if (el && card) el.scrollTo({ left: card.offsetLeft - el.offsetLeft, behavior: "smooth" });
+  };
+  const onScroll = () => {
+    const el = rail.current;
+    if (!el) return;
+    setIndex(el.scrollLeft > el.scrollWidth / 4 ? 1 : 0);
+  };
   return (
-    <section className="mx-auto max-w-2xl px-4 py-6">
+    <section className="mx-auto max-w-5xl px-4 py-6">
       <h2 className="text-2xl font-extrabold text-primary sm:text-3xl">{title}</h2>
       <p className="mt-2 text-base leading-relaxed text-muted-foreground">{intro}</p>
-      <div className="mt-5 grid gap-6">
+      <div className="mt-5 flex items-center justify-between gap-3 md:hidden">
+        <p className="text-sm font-bold text-muted-foreground">{index === 0 ? "Better choice" : "Poor choice"} · {index + 1} of 2</p>
+        <div className="flex gap-2">
+          <button type="button" aria-label="Show better choice" onClick={() => go(0)} disabled={index === 0} className="rounded-full border border-border p-2 text-primary disabled:opacity-40">
+            <ChevronLeft className="h-5 w-5" aria-hidden />
+          </button>
+          <button type="button" aria-label="Show poor choice" onClick={() => go(1)} disabled={index === 1} className="rounded-full border border-border p-2 text-primary disabled:opacity-40">
+            <ChevronRight className="h-5 w-5" aria-hidden />
+          </button>
+        </div>
+      </div>
+      <div
+        ref={rail}
+        onScroll={onScroll}
+        className="-mx-4 mt-3 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0"
+      >
         {[
           { side: good, tag: "Better choice" },
           { side: bad, tag: "Poor choice" },
         ].map(({ side, tag }) => (
-          <article key={side.product.id} className="rounded-[2rem] border border-border bg-background p-4 shadow-soft sm:p-5">
+          <article key={side.product.id} className="w-[88%] shrink-0 snap-center rounded-[2rem] border border-border bg-background p-4 shadow-soft sm:p-5 md:w-auto">
             <span className="inline-block rounded-full bg-muted px-3 py-1 text-xs font-bold text-primary">{tag}</span>
             <header className="mt-4 space-y-3 text-center">
               <ProductImage
