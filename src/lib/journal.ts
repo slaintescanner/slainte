@@ -13,6 +13,7 @@ import preservatives from "@/assets/journal/preservatives-hero.jpg";
 import highProtein from "@/assets/journal/high-protein-hero.jpg";
 import commonAdditives from "@/assets/journal/common-additives-hero.jpg";
 import aspartame from "@/assets/journal/aspartame-hero.jpg";
+import sucralose from "@/assets/journal/sucralose-hero.jpg";
 
 export type Link = { label: string; to: string };
 export type Source = { label: string; href: string };
@@ -57,6 +58,7 @@ const L = {
   ingredients: { label: "additives and ingredients explained", to: "/learn/ingredients" },
   common: { label: "10 common food additives explained", to: "/learn/common-food-additives-ireland" },
   aspartame: { label: "aspartame (E951) and the evidence", to: "/learn/aspartame-e951" },
+  sucralose: { label: "sucralose (E955) and EFSA's 2026 review", to: "/learn/sucralose-e955" },
   scanners: { label: "food scanner apps in Ireland", to: "/learn/food-scanner-apps-ireland" },
   supermarkets: { label: "Irish supermarkets worth knowing", to: "/learn/irish-supermarkets" },
   faqs: { label: "nutrition questions, answered", to: "/learn/faqs" },
@@ -69,9 +71,20 @@ const L = {
 };
 
 export const JOURNAL: Record<string, JournalEntry> = {
+  "/learn/sucralose-e955": {
+    image: sucralose, published: "2026-10-03", updated: "2026-10-03",
+    related: [L.sweeteners, L.aspartame, L.eNumbers, L.common, L.list, L.scan],
+    sources: [
+      { label: "EFSA: Re-evaluation of sucralose (E 955) as a food additive (16 February 2026)", href: "https://www.efsa.europa.eu/en/plain-language-summary/re-evaluation-sucralose-e-955-food-additive" },
+      { label: "EFSA: EFSA finds sucralose safe when used as currently authorised; cannot confirm safety of extending its use (17 February 2026)", href: "https://www.efsa.europa.eu/en/news/efsa-finds-sucralose-safe-when-used-currently-authorised-cannot-confirm-safety-extending-its" },
+      { label: "EFSA Journal: Re-evaluation of sucralose (E 955) as a food additive and evaluation of a new application on extension of use in fine bakery wares (2026)", href: "https://doi.org/10.2903/j.efsa.2026.9854" },
+      { label: "FSAI: Labelling requirements for food additives", href: "https://www.fsai.ie/business-advice/running-a-food-business/food-safety-and-hygiene/additives/labelling-requirements" },
+      { label: "FSAI: Food additives", href: "https://www.fsai.ie/business-advice/running-a-food-business/food-safety-and-hygiene/additives" },
+    ],
+  },
   "/learn/aspartame-e951": {
     image: aspartame, published: "2026-10-02", updated: "2026-10-02",
-    related: [L.sweeteners, L.eNumbers, L.common, L.list, L.methodology, L.scan],
+    related: [L.sucralose, L.sweeteners, L.eNumbers, L.common, L.list, L.methodology, L.scan],
     sources: [
       { label: "European Food Safety Authority: Aspartame", href: "https://www.efsa.europa.eu/en/topics/topic/aspartame" },
       { label: "EFSA: Re-evaluation of salt of aspartame-acesulfame (E 962) as food additive (2026)", href: "https://www.efsa.europa.eu/en/plain-language-summary/re-evaluation-salt-aspartame-acesulfame-e-962-food-additive" },
@@ -83,7 +96,7 @@ export const JOURNAL: Record<string, JournalEntry> = {
   },
   "/learn/common-food-additives-ireland": {
     image: commonAdditives, published: "2026-09-30", updated: "2026-09-30",
-    related: [L.aspartame, L.eNumbers, L.list, L.emulsifiers, L.preservatives, L.sweeteners, L.methodology, L.scan],
+    related: [L.sucralose, L.aspartame, L.eNumbers, L.list, L.emulsifiers, L.preservatives, L.sweeteners, L.methodology, L.scan],
     sources: [
       { label: "European Commission: EU rules on food additives", href: "https://food.ec.europa.eu/food-safety/food-improvement-agents/additives/eu-rules_en" },
       S.ecAdditives,
@@ -121,12 +134,12 @@ export const JOURNAL: Record<string, JournalEntry> = {
   },
   "/learn/artificial-sweeteners": {
     image: sweeteners, published: "2026-09-24", updated: "2026-09-24",
-    related: [L.aspartame, L.common, L.eNumbers, L.bars, L.list, L.preservatives, L.scan],
+    related: [L.sucralose, L.aspartame, L.common, L.eNumbers, L.bars, L.list, L.preservatives, L.scan],
     sources: [S.efsaSweeteners, S.whoAspartame, S.additivesReg, S.fic],
   },
   "/learn/e-numbers-ireland": {
     image: eNumbers, published: "2026-09-23", updated: "2026-09-23",
-    related: [L.aspartame, L.common, L.preservatives, L.emulsifiers, L.sweeteners, L.list, L.scan],
+    related: [L.sucralose, L.aspartame, L.common, L.preservatives, L.emulsifiers, L.sweeteners, L.list, L.scan],
     sources: [S.additivesReg, S.ecAdditives, S.efsaAdditives, S.fic],
   },
   "/learn/ultra-processed-foods-ireland": {
