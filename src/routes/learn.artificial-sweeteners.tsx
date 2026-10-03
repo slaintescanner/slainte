@@ -327,7 +327,12 @@ function SweetenersPage() {
           EFSA did, however, identify uncertainty around a proposed extension of its use in certain
           baked products under prolonged high-temperature conditions. It is a good example of how
           food safety is not simply "safe forever" or "dangerous". Evidence gets reviewed,
-          individual uses are assessed, and recommendations can change.
+          individual uses are assessed, and recommendations can change. We go through it in detail
+          in{" "}
+          <Link to="/learn/sucralose-e955" className="font-bold text-primary underline">
+            sucralose (E955) and EFSA's 2026 review
+          </Link>
+          .
         </p>
       </Prose>
 
