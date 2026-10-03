@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArticleFaq, ArticleImage, Prose, QuickSteps, Takeaways } from "@/components/nura/article";
 import { BackLink, PageHero, PageShell } from "@/components/nura/page-shell";
 import { Reveal, Section } from "@/components/nura/section";
