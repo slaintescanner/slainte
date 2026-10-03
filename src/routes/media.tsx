@@ -20,6 +20,7 @@ import journalEmulsifiers from "@/assets/journal/emulsifiers-hero.jpg";
 import journalPreservatives from "@/assets/journal/preservatives-hero.jpg";
 import journalCommonAdditives from "@/assets/journal/common-additives-hero.jpg";
 import journalAspartame from "@/assets/journal/aspartame-hero.jpg";
+import journalSucralose from "@/assets/journal/sucralose-hero.jpg";
 import journalHighProtein from "@/assets/journal/high-protein-hero.jpg";
 
 const title = "Irish Food & Nutrition Guides | Sláinte Journal";
@@ -31,6 +32,14 @@ const crumbs = [
 ];
 
 const posts = [
+  {
+    label: "Ingredients",
+    title: "Sucralose (E955): Is It Safe? What the Evidence Says",
+    body: "What E955 is, what EFSA's February 2026 review found, what the 15 mg/kg ADI means and why heating sucralose is still an open question.",
+    to: "/learn/sucralose-e955",
+    image: journalSucralose,
+    alt: "Illustration of a zero-sugar drink, yoghurt and sweetener beside an ingredients label with sucralose E955 highlighted",
+  },
   {
     label: "Ingredients",
     title: "Aspartame (E951): What It Is and What the Evidence Says",
