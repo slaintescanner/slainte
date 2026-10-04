@@ -332,6 +332,10 @@ function SweetenersPage() {
           <Link to="/learn/sucralose-e955" className="font-bold text-primary underline">
             sucralose (E955) and EFSA's 2026 review
           </Link>
+          . If you want to know whether a zero-sugar drink is actually better for you, see{" "}
+          <Link to="/learn/acesulfame-k-e950" className="font-bold text-primary underline">
+            is sugar-free better? Acesulfame K (E950)
+          </Link>
           .
         </p>
       </Prose>
