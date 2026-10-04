@@ -20,6 +20,7 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as HowSlainteWorksRouteImport } from './routes/how-slainte-works'
 import { Route as HowToUseRouteImport } from './routes/how-to-use'
 import { Route as MediaRouteImport } from './routes/media'
+import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as PremiumRouteImport } from './routes/premium'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RecommendationsRouteImport } from './routes/recommendations'
@@ -32,7 +33,6 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TogetherRouteImport } from './routes/together'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedHistoryRouteImport } from './routes/_authenticated/history'
-import { Route as AuthenticatedMethodologyRouteImport } from './routes/_authenticated/methodology'
 import { Route as AuthenticatedPlusRouteImport } from './routes/_authenticated/plus'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as CompareIndexRouteImport } from './routes/compare.index'
@@ -135,6 +135,11 @@ const MediaRoute = MediaRouteImport.update({
   path: '/media',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MethodologyRoute = MethodologyRouteImport.update({
+  id: '/methodology',
+  path: '/methodology',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PremiumRoute = PremiumRouteImport.update({
   id: '/premium',
   path: '/premium',
@@ -195,12 +200,6 @@ const AuthenticatedHistoryRoute = AuthenticatedHistoryRouteImport.update({
   path: '/history',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedMethodologyRoute =
-  AuthenticatedMethodologyRouteImport.update({
-    id: '/methodology',
-    path: '/methodology',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
 const AuthenticatedPlusRoute = AuthenticatedPlusRouteImport.update({
   id: '/plus',
   path: '/plus',
@@ -459,6 +458,7 @@ export interface FileRoutesByFullPath {
   '/how-slainte-works': typeof HowSlainteWorksRoute
   '/how-to-use': typeof HowToUseRoute
   '/media': typeof MediaRoute
+  '/methodology': typeof MethodologyRoute
   '/premium': typeof PremiumRouteWithChildren
   '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
@@ -471,7 +471,6 @@ export interface FileRoutesByFullPath {
   '/together': typeof TogetherRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/history': typeof AuthenticatedHistoryRoute
-  '/methodology': typeof AuthenticatedMethodologyRoute
   '/plus': typeof AuthenticatedPlusRouteWithChildren
   '/auth/callback': typeof AuthCallbackRoute
   '/compare/cereal': typeof CompareCerealRoute
@@ -531,6 +530,7 @@ export interface FileRoutesByTo {
   '/how-slainte-works': typeof HowSlainteWorksRoute
   '/how-to-use': typeof HowToUseRoute
   '/media': typeof MediaRoute
+  '/methodology': typeof MethodologyRoute
   '/premium': typeof PremiumRouteWithChildren
   '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
@@ -543,7 +543,6 @@ export interface FileRoutesByTo {
   '/together': typeof TogetherRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/history': typeof AuthenticatedHistoryRoute
-  '/methodology': typeof AuthenticatedMethodologyRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/compare/cereal': typeof CompareCerealRoute
   '/compare/protein-bars': typeof CompareProteinBarsRoute
@@ -604,6 +603,7 @@ export interface FileRoutesById {
   '/how-slainte-works': typeof HowSlainteWorksRoute
   '/how-to-use': typeof HowToUseRoute
   '/media': typeof MediaRoute
+  '/methodology': typeof MethodologyRoute
   '/premium': typeof PremiumRouteWithChildren
   '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
@@ -616,7 +616,6 @@ export interface FileRoutesById {
   '/together': typeof TogetherRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/history': typeof AuthenticatedHistoryRoute
-  '/_authenticated/methodology': typeof AuthenticatedMethodologyRoute
   '/_authenticated/plus': typeof AuthenticatedPlusRouteWithChildren
   '/auth/callback': typeof AuthCallbackRoute
   '/compare/cereal': typeof CompareCerealRoute
@@ -678,6 +677,7 @@ export interface FileRouteTypes {
     | '/how-slainte-works'
     | '/how-to-use'
     | '/media'
+    | '/methodology'
     | '/premium'
     | '/privacy'
     | '/recommendations'
@@ -690,7 +690,6 @@ export interface FileRouteTypes {
     | '/together'
     | '/dashboard'
     | '/history'
-    | '/methodology'
     | '/plus'
     | '/auth/callback'
     | '/compare/cereal'
@@ -750,6 +749,7 @@ export interface FileRouteTypes {
     | '/how-slainte-works'
     | '/how-to-use'
     | '/media'
+    | '/methodology'
     | '/premium'
     | '/privacy'
     | '/recommendations'
@@ -762,7 +762,6 @@ export interface FileRouteTypes {
     | '/together'
     | '/dashboard'
     | '/history'
-    | '/methodology'
     | '/auth/callback'
     | '/compare/cereal'
     | '/compare/protein-bars'
@@ -822,6 +821,7 @@ export interface FileRouteTypes {
     | '/how-slainte-works'
     | '/how-to-use'
     | '/media'
+    | '/methodology'
     | '/premium'
     | '/privacy'
     | '/recommendations'
@@ -834,7 +834,6 @@ export interface FileRouteTypes {
     | '/together'
     | '/_authenticated/dashboard'
     | '/_authenticated/history'
-    | '/_authenticated/methodology'
     | '/_authenticated/plus'
     | '/auth/callback'
     | '/compare/cereal'
@@ -896,6 +895,7 @@ export interface RootRouteChildren {
   HowSlainteWorksRoute: typeof HowSlainteWorksRoute
   HowToUseRoute: typeof HowToUseRoute
   MediaRoute: typeof MediaRoute
+  MethodologyRoute: typeof MethodologyRoute
   PremiumRoute: typeof PremiumRouteWithChildren
   PrivacyRoute: typeof PrivacyRoute
   RecommendationsRoute: typeof RecommendationsRoute
@@ -1026,6 +1026,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MediaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/methodology': {
+      id: '/methodology'
+      path: '/methodology'
+      fullPath: '/methodology'
+      preLoaderRoute: typeof MethodologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/premium': {
       id: '/premium'
       path: '/premium'
@@ -1108,13 +1115,6 @@ declare module '@tanstack/react-router' {
       path: '/history'
       fullPath: '/history'
       preLoaderRoute: typeof AuthenticatedHistoryRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/methodology': {
-      id: '/_authenticated/methodology'
-      path: '/methodology'
-      fullPath: '/methodology'
-      preLoaderRoute: typeof AuthenticatedMethodologyRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/plus': {
@@ -1471,14 +1471,12 @@ const AuthenticatedPlusRouteWithChildren =
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedHistoryRoute: typeof AuthenticatedHistoryRoute
-  AuthenticatedMethodologyRoute: typeof AuthenticatedMethodologyRoute
   AuthenticatedPlusRoute: typeof AuthenticatedPlusRouteWithChildren
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedHistoryRoute: AuthenticatedHistoryRoute,
-  AuthenticatedMethodologyRoute: AuthenticatedMethodologyRoute,
   AuthenticatedPlusRoute: AuthenticatedPlusRouteWithChildren,
 }
 
@@ -1518,6 +1516,7 @@ const rootRouteChildren: RootRouteChildren = {
   HowSlainteWorksRoute: HowSlainteWorksRoute,
   HowToUseRoute: HowToUseRoute,
   MediaRoute: MediaRoute,
+  MethodologyRoute: MethodologyRoute,
   PremiumRoute: PremiumRouteWithChildren,
   PrivacyRoute: PrivacyRoute,
   RecommendationsRoute: RecommendationsRoute,

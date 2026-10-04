@@ -35,6 +35,7 @@ const paths = [
   "/learn/preservatives",
   "/learn/common-food-additives-ireland",
   "/learn/acesulfame-k-e950",
+  "/methodology",
   "/learn/sucralose-e955",
   "/learn/aspartame-e951",
   "/learn/high-protein",

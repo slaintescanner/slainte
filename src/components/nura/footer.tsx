@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { SláinteLogo } from "./logo";
-import { useSession } from "@/hooks/use-session";
 
 const columns: { heading: string; links: { label: string; to: string }[] }[] = [
   {
@@ -22,10 +21,9 @@ const columns: { heading: string; links: { label: string; to: string }[] }[] = [
 ];
 
 export function Footer() {
-  const { user } = useSession();
   const visibleColumns = columns.map((c) => ({
     ...c,
-    links: c.links.filter((l) => l.to !== "/methodology" || user),
+    links: c.links,
   }));
   return (
     <footer className="relative w-full border-t border-border/70 bg-background">

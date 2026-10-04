@@ -78,12 +78,9 @@ const searchSchema = z.object({
   category: z.enum(["food", "cosmetics", "supplements"]).catch("food").default("food"),
 });
 
-export const Route = createFileRoute("/_authenticated/methodology")({
+export const Route = createFileRoute("/methodology")({
   validateSearch: searchSchema,
-  head: () => {
-    const h = pageHead({ title, description, path: "/methodology", type: "article" });
-    return { ...h, meta: [...(h.meta ?? []), { name: "robots", content: "noindex, nofollow" }] };
-  },
+  head: () => pageHead({ title, description, path: "/methodology", type: "article" }),
   component: MethodologyPage,
 });
 
