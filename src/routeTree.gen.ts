@@ -45,6 +45,7 @@ import { Route as FoodIndexRouteImport } from './routes/food.index'
 import { Route as FoodCerealRouteImport } from './routes/food.cereal'
 import { Route as FoodDrinksRouteImport } from './routes/food.drinks'
 import { Route as FoodProteinBarsRouteImport } from './routes/food.protein-bars'
+import { Route as LearnAcesulfameKE950RouteImport } from './routes/learn.acesulfame-k-e950'
 import { Route as LearnArtificialSweetenersRouteImport } from './routes/learn.artificial-sweeteners'
 import { Route as LearnAspartameE951RouteImport } from './routes/learn.aspartame-e951'
 import { Route as LearnCommonFoodAdditivesIrelandRouteImport } from './routes/learn.common-food-additives-ireland'
@@ -258,6 +259,11 @@ const FoodDrinksRoute = FoodDrinksRouteImport.update({
 const FoodProteinBarsRoute = FoodProteinBarsRouteImport.update({
   id: '/food/protein-bars',
   path: '/food/protein-bars',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnAcesulfameKE950Route = LearnAcesulfameKE950RouteImport.update({
+  id: '/learn/acesulfame-k-e950',
+  path: '/learn/acesulfame-k-e950',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LearnArtificialSweetenersRoute =
@@ -476,6 +482,7 @@ export interface FileRoutesByFullPath {
   '/food/cereal': typeof FoodCerealRoute
   '/food/drinks': typeof FoodDrinksRoute
   '/food/protein-bars': typeof FoodProteinBarsRoute
+  '/learn/acesulfame-k-e950': typeof LearnAcesulfameKE950Route
   '/learn/artificial-sweeteners': typeof LearnArtificialSweetenersRoute
   '/learn/aspartame-e951': typeof LearnAspartameE951Route
   '/learn/common-food-additives-ireland': typeof LearnCommonFoodAdditivesIrelandRoute
@@ -546,6 +553,7 @@ export interface FileRoutesByTo {
   '/food/cereal': typeof FoodCerealRoute
   '/food/drinks': typeof FoodDrinksRoute
   '/food/protein-bars': typeof FoodProteinBarsRoute
+  '/learn/acesulfame-k-e950': typeof LearnAcesulfameKE950Route
   '/learn/artificial-sweeteners': typeof LearnArtificialSweetenersRoute
   '/learn/aspartame-e951': typeof LearnAspartameE951Route
   '/learn/common-food-additives-ireland': typeof LearnCommonFoodAdditivesIrelandRoute
@@ -619,6 +627,7 @@ export interface FileRoutesById {
   '/food/cereal': typeof FoodCerealRoute
   '/food/drinks': typeof FoodDrinksRoute
   '/food/protein-bars': typeof FoodProteinBarsRoute
+  '/learn/acesulfame-k-e950': typeof LearnAcesulfameKE950Route
   '/learn/artificial-sweeteners': typeof LearnArtificialSweetenersRoute
   '/learn/aspartame-e951': typeof LearnAspartameE951Route
   '/learn/common-food-additives-ireland': typeof LearnCommonFoodAdditivesIrelandRoute
@@ -692,6 +701,7 @@ export interface FileRouteTypes {
     | '/food/cereal'
     | '/food/drinks'
     | '/food/protein-bars'
+    | '/learn/acesulfame-k-e950'
     | '/learn/artificial-sweeteners'
     | '/learn/aspartame-e951'
     | '/learn/common-food-additives-ireland'
@@ -762,6 +772,7 @@ export interface FileRouteTypes {
     | '/food/cereal'
     | '/food/drinks'
     | '/food/protein-bars'
+    | '/learn/acesulfame-k-e950'
     | '/learn/artificial-sweeteners'
     | '/learn/aspartame-e951'
     | '/learn/common-food-additives-ireland'
@@ -834,6 +845,7 @@ export interface FileRouteTypes {
     | '/food/cereal'
     | '/food/drinks'
     | '/food/protein-bars'
+    | '/learn/acesulfame-k-e950'
     | '/learn/artificial-sweeteners'
     | '/learn/aspartame-e951'
     | '/learn/common-food-additives-ireland'
@@ -902,6 +914,7 @@ export interface RootRouteChildren {
   FoodCerealRoute: typeof FoodCerealRoute
   FoodDrinksRoute: typeof FoodDrinksRoute
   FoodProteinBarsRoute: typeof FoodProteinBarsRoute
+  LearnAcesulfameKE950Route: typeof LearnAcesulfameKE950Route
   LearnArtificialSweetenersRoute: typeof LearnArtificialSweetenersRoute
   LearnAspartameE951Route: typeof LearnAspartameE951Route
   LearnCommonFoodAdditivesIrelandRoute: typeof LearnCommonFoodAdditivesIrelandRoute
@@ -1186,6 +1199,13 @@ declare module '@tanstack/react-router' {
       path: '/food/protein-bars'
       fullPath: '/food/protein-bars'
       preLoaderRoute: typeof FoodProteinBarsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/acesulfame-k-e950': {
+      id: '/learn/acesulfame-k-e950'
+      path: '/learn/acesulfame-k-e950'
+      fullPath: '/learn/acesulfame-k-e950'
+      preLoaderRoute: typeof LearnAcesulfameKE950RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/learn/artificial-sweeteners': {
@@ -1516,6 +1536,7 @@ const rootRouteChildren: RootRouteChildren = {
   FoodCerealRoute: FoodCerealRoute,
   FoodDrinksRoute: FoodDrinksRoute,
   FoodProteinBarsRoute: FoodProteinBarsRoute,
+  LearnAcesulfameKE950Route: LearnAcesulfameKE950Route,
   LearnArtificialSweetenersRoute: LearnArtificialSweetenersRoute,
   LearnAspartameE951Route: LearnAspartameE951Route,
   LearnCommonFoodAdditivesIrelandRoute: LearnCommonFoodAdditivesIrelandRoute,
