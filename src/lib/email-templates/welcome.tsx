@@ -54,6 +54,8 @@ const WelcomeEmail = ({ name }: Props) => (
       <Container style={container}>
         <Text style={wordmark}>sl&aacute;inte</Text>
 
+        <Section style={card}>
+        <Text style={eyebrow}>Welcome</Text>
         <Heading style={heading}>
           {name ? `Welcome to Sláinte, ${name}` : 'Welcome to Sláinte'}
         </Heading>
@@ -61,6 +63,7 @@ const WelcomeEmail = ({ name }: Props) => (
           Your account is ready. Sláinte reads the label so you do not have to: scan a barcode, get a
           score out of 100, and understand exactly why it landed there.
         </Text>
+        </Section>
 
         <Section style={{ marginTop: '32px' }}>
           {STEPS.map((step) => (
@@ -84,6 +87,7 @@ const WelcomeEmail = ({ name }: Props) => (
 
         <Hr style={rule} />
 
+        <Section style={card}>
         <Heading as="h2" style={subheading}>
           What the score means
         </Heading>
@@ -104,6 +108,7 @@ const WelcomeEmail = ({ name }: Props) => (
           If a product does not have reliable label data, Sláinte shows no score at all rather than a
           guess.
         </Text>
+        </Section>
 
         <Hr style={rule} />
 
@@ -190,13 +195,16 @@ const cta = {
   display: 'inline-block' as const,
 }
 
+const card = { border: '1px solid #e4ebe6', borderRadius: '24px', padding: '26px 22px', backgroundColor: '#f6f9f7', marginTop: '28px' }
+const eyebrow = { fontSize: '12px', fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase' as const, color: '#3f8a63', margin: '0 0 8px' }
+
 const rule = { borderColor: '#e4ebe6', margin: '36px 0 0' }
 
 const subheading = {
   fontSize: '20px',
   fontWeight: 800,
   color: '#1f4d3a',
-  margin: '28px 0 0',
+  margin: '0',
 }
 
 const bandRow = { marginBottom: '12px' }
