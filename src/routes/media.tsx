@@ -20,6 +20,7 @@ import journalEmulsifiers from "@/assets/journal/emulsifiers-hero.jpg";
 import journalPreservatives from "@/assets/journal/preservatives-hero.jpg";
 import journalCommonAdditives from "@/assets/journal/common-additives-hero.jpg";
 import journalAspartame from "@/assets/journal/aspartame-hero.jpg";
+import journalAcesulfame from "@/assets/journal/acesulfame-hero.jpg";
 import journalSucralose from "@/assets/journal/sucralose-hero.jpg";
 import journalHighProtein from "@/assets/journal/high-protein-hero.jpg";
 
@@ -32,6 +33,14 @@ const crumbs = [
 ];
 
 const posts = [
+  {
+    label: "Ingredients",
+    title: "Is Sugar-Free Really Better for You? What Acesulfame K (E950) Actually Means",
+    body: "What replaces the sugar in zero-sugar drinks, what EFSA's 2025 review of E950 found, why the ADI rose to 15 mg/kg and why safe isn't the same as nutritious.",
+    to: "/learn/acesulfame-k-e950",
+    image: journalAcesulfame,
+    alt: "Illustration of a regular and a zero-sugar drink with an ingredients label highlighting Sweetener: Acesulfame K (E950)",
+  },
   {
     label: "Ingredients",
     title: "Sucralose (E955): Is It Safe? What the Evidence Says",

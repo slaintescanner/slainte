@@ -14,6 +14,7 @@ import highProtein from "@/assets/journal/high-protein-hero.jpg";
 import commonAdditives from "@/assets/journal/common-additives-hero.jpg";
 import aspartame from "@/assets/journal/aspartame-hero.jpg";
 import sucralose from "@/assets/journal/sucralose-hero.jpg";
+import acesulfame from "@/assets/journal/acesulfame-hero.jpg";
 
 export type Link = { label: string; to: string };
 export type Source = { label: string; href: string };
@@ -59,6 +60,7 @@ const L = {
   common: { label: "10 common food additives explained", to: "/learn/common-food-additives-ireland" },
   aspartame: { label: "aspartame (E951) and the evidence", to: "/learn/aspartame-e951" },
   sucralose: { label: "sucralose (E955) and EFSA's 2026 review", to: "/learn/sucralose-e955" },
+  acesulfame: { label: "is sugar-free better? Acesulfame K (E950)", to: "/learn/acesulfame-k-e950" },
   scanners: { label: "food scanner apps in Ireland", to: "/learn/food-scanner-apps-ireland" },
   supermarkets: { label: "Irish supermarkets worth knowing", to: "/learn/irish-supermarkets" },
   faqs: { label: "nutrition questions, answered", to: "/learn/faqs" },
@@ -71,9 +73,20 @@ const L = {
 };
 
 export const JOURNAL: Record<string, JournalEntry> = {
+  "/learn/acesulfame-k-e950": {
+    image: acesulfame, published: "2026-10-04", updated: "2026-10-04",
+    related: [L.sweeteners, L.aspartame, L.sucralose, L.common, L.list, L.scan],
+    sources: [
+      { label: "EFSA: Sweeteners", href: "https://www.efsa.europa.eu/en/topics/topic/sweeteners" },
+      { label: "EFSA: Re-evaluation of salt of aspartame-acesulfame (E 962) as food additive (2026)", href: "https://www.efsa.europa.eu/en/plain-language-summary/re-evaluation-salt-aspartame-acesulfame-e-962-food-additive" },
+      { label: "WHO: Use of non-sugar sweeteners, WHO guideline (2023)", href: "https://www.who.int/publications/i/item/9789240073616" },
+      { label: "Regulation (EC) No 1924/2006 on nutrition and health claims", href: "https://eur-lex.europa.eu/eli/reg/2006/1924/oj" },
+      { label: "FSAI: Labelling requirements for food additives", href: "https://www.fsai.ie/business-advice/running-a-food-business/food-safety-and-hygiene/additives/labelling-requirements" },
+    ],
+  },
   "/learn/sucralose-e955": {
     image: sucralose, published: "2026-10-03", updated: "2026-10-03",
-    related: [L.sweeteners, L.aspartame, L.eNumbers, L.common, L.list, L.scan],
+    related: [L.acesulfame, L.sweeteners, L.aspartame, L.eNumbers, L.common, L.list, L.scan],
     sources: [
       { label: "EFSA: Re-evaluation of sucralose (E 955) as a food additive (16 February 2026)", href: "https://www.efsa.europa.eu/en/plain-language-summary/re-evaluation-sucralose-e-955-food-additive" },
       { label: "EFSA: EFSA finds sucralose safe when used as currently authorised; cannot confirm safety of extending its use (17 February 2026)", href: "https://www.efsa.europa.eu/en/news/efsa-finds-sucralose-safe-when-used-currently-authorised-cannot-confirm-safety-extending-its" },
@@ -84,7 +97,7 @@ export const JOURNAL: Record<string, JournalEntry> = {
   },
   "/learn/aspartame-e951": {
     image: aspartame, published: "2026-10-02", updated: "2026-10-02",
-    related: [L.sucralose, L.sweeteners, L.eNumbers, L.common, L.list, L.methodology, L.scan],
+    related: [L.acesulfame, L.sucralose, L.sweeteners, L.eNumbers, L.common, L.list, L.methodology, L.scan],
     sources: [
       { label: "European Food Safety Authority: Aspartame", href: "https://www.efsa.europa.eu/en/topics/topic/aspartame" },
       { label: "EFSA: Re-evaluation of salt of aspartame-acesulfame (E 962) as food additive (2026)", href: "https://www.efsa.europa.eu/en/plain-language-summary/re-evaluation-salt-aspartame-acesulfame-e-962-food-additive" },
