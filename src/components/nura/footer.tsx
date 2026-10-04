@@ -25,7 +25,7 @@ export function Footer() {
   const { user } = useSession();
   const visibleColumns = columns.map((c) => ({
     ...c,
-    links: c.links.filter((l) => l.to !== "/methodology" || user),
+    links: c.links,
   }));
   return (
     <footer className="relative w-full border-t border-border/70 bg-background">
