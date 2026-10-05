@@ -58,6 +58,7 @@ import { Route as LearnHighProteinRouteImport } from './routes/learn.high-protei
 import { Route as LearnIngredientsRouteImport } from './routes/learn.ingredients'
 import { Route as LearnIngredientsListIrelandRouteImport } from './routes/learn.ingredients-list-ireland'
 import { Route as LearnIrishSupermarketsRouteImport } from './routes/learn.irish-supermarkets'
+import { Route as LearnMsgE621RouteImport } from './routes/learn.msg-e621'
 import { Route as LearnNutritionRouteImport } from './routes/learn.nutrition'
 import { Route as LearnPreservativesRouteImport } from './routes/learn.preservatives'
 import { Route as LearnProteinBarsRouteImport } from './routes/learn.protein-bars'
@@ -331,6 +332,11 @@ const LearnIrishSupermarketsRoute = LearnIrishSupermarketsRouteImport.update({
   path: '/learn/irish-supermarkets',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnMsgE621Route = LearnMsgE621RouteImport.update({
+  id: '/learn/msg-e621',
+  path: '/learn/msg-e621',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnNutritionRoute = LearnNutritionRouteImport.update({
   id: '/learn/nutrition',
   path: '/learn/nutrition',
@@ -506,6 +512,7 @@ export interface FileRoutesByFullPath {
   '/learn/ingredients': typeof LearnIngredientsRoute
   '/learn/ingredients-list-ireland': typeof LearnIngredientsListIrelandRoute
   '/learn/irish-supermarkets': typeof LearnIrishSupermarketsRoute
+  '/learn/msg-e621': typeof LearnMsgE621Route
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/preservatives': typeof LearnPreservativesRoute
   '/learn/protein-bars': typeof LearnProteinBarsRoute
@@ -579,6 +586,7 @@ export interface FileRoutesByTo {
   '/learn/ingredients': typeof LearnIngredientsRoute
   '/learn/ingredients-list-ireland': typeof LearnIngredientsListIrelandRoute
   '/learn/irish-supermarkets': typeof LearnIrishSupermarketsRoute
+  '/learn/msg-e621': typeof LearnMsgE621Route
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/preservatives': typeof LearnPreservativesRoute
   '/learn/protein-bars': typeof LearnProteinBarsRoute
@@ -655,6 +663,7 @@ export interface FileRoutesById {
   '/learn/ingredients': typeof LearnIngredientsRoute
   '/learn/ingredients-list-ireland': typeof LearnIngredientsListIrelandRoute
   '/learn/irish-supermarkets': typeof LearnIrishSupermarketsRoute
+  '/learn/msg-e621': typeof LearnMsgE621Route
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/preservatives': typeof LearnPreservativesRoute
   '/learn/protein-bars': typeof LearnProteinBarsRoute
@@ -731,6 +740,7 @@ export interface FileRouteTypes {
     | '/learn/ingredients'
     | '/learn/ingredients-list-ireland'
     | '/learn/irish-supermarkets'
+    | '/learn/msg-e621'
     | '/learn/nutrition'
     | '/learn/preservatives'
     | '/learn/protein-bars'
@@ -804,6 +814,7 @@ export interface FileRouteTypes {
     | '/learn/ingredients'
     | '/learn/ingredients-list-ireland'
     | '/learn/irish-supermarkets'
+    | '/learn/msg-e621'
     | '/learn/nutrition'
     | '/learn/preservatives'
     | '/learn/protein-bars'
@@ -879,6 +890,7 @@ export interface FileRouteTypes {
     | '/learn/ingredients'
     | '/learn/ingredients-list-ireland'
     | '/learn/irish-supermarkets'
+    | '/learn/msg-e621'
     | '/learn/nutrition'
     | '/learn/preservatives'
     | '/learn/protein-bars'
@@ -951,6 +963,7 @@ export interface RootRouteChildren {
   LearnIngredientsRoute: typeof LearnIngredientsRoute
   LearnIngredientsListIrelandRoute: typeof LearnIngredientsListIrelandRoute
   LearnIrishSupermarketsRoute: typeof LearnIrishSupermarketsRoute
+  LearnMsgE621Route: typeof LearnMsgE621Route
   LearnNutritionRoute: typeof LearnNutritionRoute
   LearnPreservativesRoute: typeof LearnPreservativesRoute
   LearnProteinBarsRoute: typeof LearnProteinBarsRoute
@@ -1318,6 +1331,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnIrishSupermarketsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/msg-e621': {
+      id: '/learn/msg-e621'
+      path: '/learn/msg-e621'
+      fullPath: '/learn/msg-e621'
+      preLoaderRoute: typeof LearnMsgE621RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/nutrition': {
       id: '/learn/nutrition'
       path: '/learn/nutrition'
@@ -1588,6 +1608,7 @@ const rootRouteChildren: RootRouteChildren = {
   LearnIngredientsRoute: LearnIngredientsRoute,
   LearnIngredientsListIrelandRoute: LearnIngredientsListIrelandRoute,
   LearnIrishSupermarketsRoute: LearnIrishSupermarketsRoute,
+  LearnMsgE621Route: LearnMsgE621Route,
   LearnNutritionRoute: LearnNutritionRoute,
   LearnPreservativesRoute: LearnPreservativesRoute,
   LearnProteinBarsRoute: LearnProteinBarsRoute,
