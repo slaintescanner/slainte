@@ -33,7 +33,7 @@ export const BATCH: BatchArticle[] = data as BatchArticle[];
 
 export function batchImage(article: BatchArticle): string {
   const key = Object.keys(images).find((k) => k.endsWith(`/${article.img}.jpg`));
-  return key ? images[key] : "";
+  return key ? (images[key] ?? "") : "";
 }
 
 export const BATCH_BY_SLUG: Record<string, BatchArticle> = Object.fromEntries(

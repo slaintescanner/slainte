@@ -97,7 +97,8 @@ export function BatchArticleView({ article }: { article: BatchArticle }) {
     if (block.t === "h2") groups.push({ title: block.x, blocks: [] });
     else groups[groups.length - 1].blocks.push(block);
   }
-  const [intro, ...sections] = groups;
+  const intro = groups[0]!;
+  const sections = groups.slice(1);
   const introText = intro.blocks.filter((b) => b.t === "p").slice(0, 2);
   const introRest = intro.blocks.slice(introText.length);
   const hero = batchImage(article);
@@ -118,7 +119,7 @@ export function BatchArticleView({ article }: { article: BatchArticle }) {
         </Section>
       ) : null}
       {sections.map((group, i) => (
-        <Section key={group.title} tone={tones[i % tones.length]}>
+        <Section key={group.title} tone={tones[i % tones.length]!}>
           <Reveal className="mx-auto max-w-3xl">
             <h2 className="text-3xl font-extrabold leading-[1.08] text-primary sm:text-4xl">{group.title}</h2>
             <div className={`mt-6 ${prose}`}>{group.blocks.map(renderBlock)}</div>
