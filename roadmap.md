@@ -19,3 +19,6 @@
 - [x] Better Swaps engine: product-page card (1 free on Poor/Bad, all for members), /plus/swaps, backfill script
 - [x] 25-piece pack: 21 new pages built (19 Journal articles + /food-scanner + /food-scanner-ireland) with covers, FAQs, sitemap, Journal cards
 - [ ] 25-piece pack: 4 UPDATE rewrites (food scanner apps, sweeteners, ultra-processed, high protein) waiting on user choice: merge or replace
+- [ ] Redo 21 batch covers in MSG style
+- [ ] Fold UPDATE text into 4 existing articles (merge, don't break)
+- [ ] Verify product figures + Yuka details; add scores where needed
