@@ -37,7 +37,7 @@ function Table({ rows }: { rows: string[][] }) {
       <table className="w-full min-w-[30rem] border-collapse text-left text-sm sm:text-base">
         <thead>
           <tr className="border-b border-border">
-            {head.map((h, i) => (
+            {(head ?? []).map((h, i) => (
               <th key={i} scope="col" className="px-4 py-3 text-xs font-extrabold uppercase tracking-[0.12em] text-accent-foreground/80">
                 {h}
               </th>
@@ -95,7 +95,7 @@ export function BatchArticleView({ article }: { article: BatchArticle }) {
   const groups: Group[] = [{ blocks: [] }];
   for (const block of article.blocks) {
     if (block.t === "h2") groups.push({ title: block.x, blocks: [] });
-    else groups[groups.length - 1].blocks.push(block);
+    else groups[groups.length - 1]!.blocks.push(block);
   }
   const intro = groups[0]!;
   const sections = groups.slice(1);
