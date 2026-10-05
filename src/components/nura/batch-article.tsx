@@ -1,0 +1,132 @@
+import { Fragment, type ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import { ArticleFaq, ArticleImage, Takeaways } from "./article";
+import { BackLink, PageHero, PageShell } from "./page-shell";
+import { Reveal, Section } from "./section";
+import { Button } from "@/components/ui/button";
+import { batchImage, type BatchArticle, type BatchBlock } from "@/lib/journal-batch";
+
+type Group = { title?: string; blocks: BatchBlock[] };
+
+const tones = ["background", "card", "surface"] as const;
+const prose =
+  "space-y-5 text-base leading-relaxed text-muted-foreground sm:text-lg [&_h3]:pt-4 [&_h3]:text-xl [&_h3]:font-extrabold [&_h3]:leading-tight [&_h3]:text-primary [&_h3]:sm:text-2xl [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6";
+
+function Flow({ steps }: { steps: string[] }) {
+  return (
+    <div className="flex flex-col items-stretch gap-2 py-2 sm:flex-row sm:flex-wrap sm:items-center">
+      {steps.map((step, i) => (
+        <Fragment key={step}>
+          <span className="rounded-2xl border border-border bg-background px-4 py-3 text-center text-sm font-bold text-primary">
+            {step}
+          </span>
+          {i < steps.length - 1 ? (
+            <ArrowRight className="mx-auto h-4 w-4 shrink-0 rotate-90 text-accent-foreground sm:mx-0 sm:rotate-0" aria-hidden />
+          ) : null}
+        </Fragment>
+      ))}
+    </div>
+  );
+}
+
+function Table({ rows }: { rows: string[][] }) {
+  const [head, ...body] = rows;
+  return (
+    <div className="overflow-x-auto rounded-[1.5rem] border border-border bg-card">
+      <table className="w-full min-w-[30rem] border-collapse text-left text-sm sm:text-base">
+        <thead>
+          <tr className="border-b border-border">
+            {head.map((h, i) => (
+              <th key={i} scope="col" className="px-4 py-3 text-xs font-extrabold uppercase tracking-[0.12em] text-accent-foreground/80">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {body.map((row, r) => (
+            <tr key={r} className="border-b border-border/60 last:border-0">
+              {row.map((cell, i) => (
+                <td key={i} className={i === 0 ? "px-4 py-3 font-bold text-primary" : "px-4 py-3 text-muted-foreground"}>
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function renderBlock(block: BatchBlock, key: number): ReactNode {
+  switch (block.t) {
+    case "h3":
+      return <h3 key={key}>{block.x}</h3>;
+    case "p":
+      return <p key={key}>{block.x}</p>;
+    case "ul":
+      return (
+        <ul key={key}>
+          {block.items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      );
+    case "table":
+      return <Table key={key} rows={block.rows} />;
+    case "flow":
+      return <Flow key={key} steps={block.steps} />;
+    case "cta":
+      return (
+        <div key={key} className="pt-2">
+          <Button asChild className="h-12 rounded-full px-7 font-bold">
+            <Link to={block.to}>{block.x}</Link>
+          </Button>
+        </div>
+      );
+    default:
+      return null;
+  }
+}
+
+export function BatchArticleView({ article }: { article: BatchArticle }) {
+  const groups: Group[] = [{ blocks: [] }];
+  for (const block of article.blocks) {
+    if (block.t === "h2") groups.push({ title: block.x, blocks: [] });
+    else groups[groups.length - 1].blocks.push(block);
+  }
+  const [intro, ...sections] = groups;
+  const introText = intro.blocks.filter((b) => b.t === "p").slice(0, 2);
+  const introRest = intro.blocks.slice(introText.length);
+  const hero = batchImage(article);
+
+  return (
+    <PageShell>
+      <BackLink />
+      <PageHero
+        h1={article.h1}
+        intro={introText.map((b, i) => (
+          <p key={i}>{"x" in b ? b.x : null}</p>
+        ))}
+      />
+      {hero ? <ArticleImage src={hero} alt={`Illustration for ${article.h1}`} eager /> : null}
+      {introRest.length ? (
+        <Section>
+          <Reveal className={`mx-auto max-w-3xl ${prose}`}>{introRest.map(renderBlock)}</Reveal>
+        </Section>
+      ) : null}
+      {sections.map((group, i) => (
+        <Section key={group.title} tone={tones[i % tones.length]}>
+          <Reveal className="mx-auto max-w-3xl">
+            <h2 className="text-3xl font-extrabold leading-[1.08] text-primary sm:text-4xl">{group.title}</h2>
+            <div className={`mt-6 ${prose}`}>{group.blocks.map(renderBlock)}</div>
+          </Reveal>
+        </Section>
+      ))}
+      {article.faq.length ? <ArticleFaq items={article.faq} /> : null}
+      {article.short.length ? <Takeaways items={article.short} /> : null}
+    </PageShell>
+  );
+}
