@@ -270,7 +270,8 @@ function CommonAdditivesPage() {
           identify it as <strong>Flavour enhancer: monosodium glutamate</strong> or{" "}
           <strong>Flavour enhancer: E621</strong>. Its presence does not tell you the sugar, salt,
           saturated fat, fibre or protein content of the product. For that, you still need the rest
-          of the label.
+          of the label. For the safety evidence and the headache question, see{" "}
+          <Link to="/learn/msg-e621" className="font-bold text-primary underline">whether MSG is bad for you</Link>.
         </p>
       </Prose>
 
