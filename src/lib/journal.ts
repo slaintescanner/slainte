@@ -16,6 +16,7 @@ import aspartame from "@/assets/journal/aspartame-hero.jpg";
 import sucralose from "@/assets/journal/sucralose-hero.jpg";
 import acesulfame from "@/assets/journal/acesulfame-hero.jpg";
 import msg from "@/assets/journal/msg-hero.jpg";
+import { BATCH, BATCH_PUBLISHED, batchImage, linkLabel } from "./journal-batch";
 
 export type Link = { label: string; to: string };
 export type Source = { label: string; href: string };
@@ -214,6 +215,16 @@ export const JOURNAL: Record<string, JournalEntry> = {
     published: "2026-08-15", updated: "2026-09-15", related: [], sources: [], ownFooter: true,
   },
 };
+
+for (const a of BATCH) {
+  JOURNAL[a.slug] = {
+    image: batchImage(a),
+    published: BATCH_PUBLISHED,
+    updated: BATCH_PUBLISHED,
+    related: a.related.map((to) => ({ label: linkLabel(to), to })),
+    sources: a.sources,
+  };
+}
 
 export function formatDate(iso: string) {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-IE", {
