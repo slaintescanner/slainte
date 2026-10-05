@@ -50,6 +50,14 @@ const faqs = [
     q: "Can a food scanner replace medical or dietary advice?",
     a: "No. A scanner is a shopping aid, not a diagnosis or a personalised nutrition plan. Allergies, medical conditions, pregnancy, medication and individual dietary needs should be discussed with an appropriate healthcare professional.",
   },
+  {
+    q: "Is Open Food Facts the same as Yuka?",
+    a: "No. Open Food Facts is an open, collaborative product database that makes records available for reuse. Yuka is a consumer app with its own proprietary scoring method built on top of product data.",
+  },
+  {
+    q: "What happens if a scan doesn't return a result?",
+    a: "A missing or incomplete record usually means the app does not yet have reliable data for that barcode, not that the product is being hidden from you. Treat a blank result as a prompt to check the pack directly.",
+  },
 ];
 
 const questions = [
@@ -108,7 +116,7 @@ export const Route = createFileRoute("/learn/food-scanner-apps-ireland")({
       articleJsonLd({
         headline: "Best Food Scanner Apps in Ireland: A 2026 Guide",
         description,
-        path: "/learn/food-scanner-apps-ireland", reviewed: "2026-09-21",
+        path: "/learn/food-scanner-apps-ireland", reviewed: "2026-10-05",
       }),
       faqJsonLd(faqs),
     ],
@@ -257,6 +265,23 @@ function FoodScannerAppsIrelandPage() {
         note="Catalogue size changes constantly. Whatever app you use, confirm the product name, pack size and ingredient list before relying on the result."
       />
 
+      <Prose title="Which app suits which job?" tone="card">
+        <p>
+          There is no single best answer, but your priority usually points to a particular app.
+        </p>
+        <ul>
+          <li><strong>Irish product context:</strong> Sláinte is built around Irish and UK shopping.</li>
+          <li><strong>Open, inspectable product data:</strong> Open Food Facts publishes its records for reuse.</li>
+          <li><strong>A clearly published scoring method:</strong> Yuka documents how its score is calculated.</li>
+          <li><strong>Food tracking alongside scanning:</strong> Fooducate combines grades with a food diary.</li>
+          <li><strong>Ingredient explanations rather than a single number:</strong> look for an app that shows its reasoning, not only a score.</li>
+        </ul>
+        <p>
+          Do not treat any of these as an overall category winner. Each point reflects a specific,
+          checkable feature rather than a verdict on which app is best in every situation.
+        </p>
+      </Prose>
+
       <Prose title="Why Irish shoppers need local context" tone="surface">
         <p>
           Ireland shares EU food-labelling rules, but its supermarket shelves are a particular mix
@@ -304,6 +329,24 @@ function FoodScannerAppsIrelandPage() {
           method is public, consistent and suited to what you want to know. A transparent score can
           be challenged and understood. A hidden score asks you to trust the result without showing
           the judgement behind it.
+        </p>
+      </Prose>
+
+      <Prose title="Test a scanner on the products you actually buy" tone="surface">
+        <p>
+          A practical way to choose between apps is to try one on your own shopping rather than on
+          an abstract global catalogue. Pick five products you buy regularly and, for each one, ask:
+        </p>
+        <ul>
+          <li>Did it identify the exact product and variant?</li>
+          <li>Did the ingredients match the pack in your hand?</li>
+          <li>Was the nutrition information complete?</li>
+          <li>Did it explain what it was showing, not just display a number?</li>
+          <li>What happened when information was missing?</li>
+        </ul>
+        <p>
+          That tells you more about how useful a scanner will be to you than any claim about overall
+          database size.
         </p>
       </Prose>
 

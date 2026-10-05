@@ -112,7 +112,7 @@ export function BatchArticleView({ article }: { article: BatchArticle }) {
           <p key={i}>{"x" in b ? b.x : null}</p>
         ))}
       />
-      {hero ? <ArticleImage src={hero} alt={`Illustration for ${article.h1}`} eager /> : null}
+      {hero ? <ArticleImage src={hero} alt={`Illustration for ${article.h1}`} eager ratio="aspect-[40/21]" /> : null}
       {introRest.length ? (
         <Section>
           <Reveal className={`mx-auto max-w-3xl ${prose}`}>{introRest.map(renderBlock)}</Reveal>

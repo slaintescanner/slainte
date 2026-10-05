@@ -42,6 +42,7 @@ const faqs = [
   { q: "Is more protein always better?", a: "Not necessarily. The amount of protein appropriate for someone depends on their individual needs and overall diet. When comparing products, more grams of protein alone doesn't establish that one product is nutritionally better overall." },
   { q: "Are high-protein yoghurts healthy?", a: "Different products have different nutritional profiles and formulations. Compare protein alongside sugar, saturated fat, ingredients and portion size rather than judging every high-protein yoghurt as one category." },
   { q: "Are protein bars healthy?", a: "Protein bars vary substantially. Some provide significant protein and fibre, while formulations may also contain sweeteners, polyols, saturated fat or other ingredients. Compare the specific products." },
+  { q: "Does a bigger serving make a product legally high protein?", a: "No. The claim depends on the proportion of energy that comes from protein, not on making the serving larger. A bigger portion can provide more grams of protein without changing whether the product meets the 20% energy threshold." },
 ];
 
 export const Route = createFileRoute("/learn/high-protein")({
@@ -49,7 +50,7 @@ export const Route = createFileRoute("/learn/high-protein")({
     ...pageHead({ title, description, path, type: "article" }),
     scripts: [
       breadcrumbJsonLd(crumbs),
-      articleJsonLd({ headline, description, path: "/learn/high-protein", reviewed: "2026-09-28" }),
+      articleJsonLd({ headline, description, path: "/learn/high-protein", reviewed: "2026-10-05" }),
       faqJsonLd(faqs),
     ],
   }),
@@ -128,6 +129,16 @@ function HighProteinPage() {
           </p>
         </Reveal>
       </Section>
+
+      <Prose title="A quick worked example">
+        <p>
+          Take a hypothetical food with 10 g of protein and 200 kcal of total energy. Using the
+          standard conversion of roughly 4 kcal per gram of protein, that 10 g supplies about 40
+          kcal. 40 kcal out of 200 kcal is 20% of the energy, so this illustrative product would sit
+          right at the high-protein threshold. This is a teaching example, not an audit of a real
+          product, but it shows why the percentage, not the gram figure alone, decides the claim.
+        </p>
+      </Prose>
 
       <Prose title={'20 g of protein and "high protein" aren\'t exactly the same thing'}>
         <p>
