@@ -142,7 +142,7 @@ export const JOURNAL: Record<string, JournalEntry> = {
     sources: [S.additivesReg, S.ecAdditives, S.efsaAdditives, S.fic],
   },
   "/learn/high-protein": {
-    image: highProtein, published: "2026-09-28", updated: "2026-09-28",
+    image: highProtein, published: "2026-09-28", updated: "2026-10-05",
     related: [L.bars, L.sweeteners, L.list, L.labels, L.compareBars],
     sources: [S.claimsReg, S.fic, S.efsaDrv],
   },
@@ -162,7 +162,7 @@ export const JOURNAL: Record<string, JournalEntry> = {
     sources: [S.claimsReg, S.fic, S.efsaSweeteners],
   },
   "/learn/artificial-sweeteners": {
-    image: sweeteners, published: "2026-09-24", updated: "2026-09-24",
+    image: sweeteners, published: "2026-09-24", updated: "2026-10-05",
     related: [L.msg, L.sucralose, L.aspartame, L.common, L.eNumbers, L.bars, L.list, L.preservatives, L.scan],
     sources: [S.efsaSweeteners, S.whoAspartame, S.additivesReg, S.fic],
   },
@@ -172,12 +172,17 @@ export const JOURNAL: Record<string, JournalEntry> = {
     sources: [S.additivesReg, S.ecAdditives, S.efsaAdditives, S.fic],
   },
   "/learn/ultra-processed-foods-ireland": {
-    image: upf, published: "2026-09-22", updated: "2026-09-22",
+    image: upf, published: "2026-09-22", updated: "2026-10-05",
     related: [L.ingredients, L.list, L.bars, L.eNumbers, L.food],
-    sources: [S.nova, S.fic],
+    sources: [
+      S.nova,
+      S.fic,
+      { label: "Hall et al. (2019), Ultra-processed diets cause excess calorie intake, Cell Metabolism", href: "https://pubmed.ncbi.nlm.nih.gov/31105044/" },
+      { label: "Lane et al. (2024), Ultra-processed food exposures and health outcomes, BMJ umbrella review", href: "https://www.bmj.com/content/384/bmj-2023-077310" },
+    ],
   },
   "/learn/food-scanner-apps-ireland": {
-    image: scanners, published: "2026-09-21", updated: "2026-09-21",
+    image: scanners, published: "2026-09-21", updated: "2026-10-05",
     related: [L.methodology, L.labels, L.score, L.list, L.scan],
     sources: [
       { label: "Yuka: how products are scored (official help centre)", href: "https://help.yuka.io/l/en/article/ijzgfvi1jq-how-are-food-products-scored" },

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArticleFaq, ArticleImage, Prose, QuickSteps, Takeaways } from "@/components/nura/article";
+import { ArticleFaq, ArticleImage, DataTable, Prose, QuickSteps, Takeaways } from "@/components/nura/article";
 import { BackLink, PageHero, PageShell } from "@/components/nura/page-shell";
 import { Reveal, Section } from "@/components/nura/section";
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, pageHead } from "@/lib/seo";
@@ -130,6 +130,10 @@ const faqs = [
     q: "Can I tell if food is ultra-processed from the front of the packet?",
     a: "Usually not reliably. Claims such as high protein, natural, low sugar or source of fibre describe specific characteristics, but not the entire formulation. Turn the pack around and inspect the ingredients and nutrition information.",
   },
+  {
+    q: "Can an ingredients list always reveal the manufacturing process?",
+    a: "Not necessarily. A label does not always disclose enough about how a product was manufactured to classify it with complete confidence, so some products are genuinely ambiguous rather than clearly one NOVA group or another.",
+  },
 ];
 
 export const Route = createFileRoute("/learn/ultra-processed-foods-ireland")({
@@ -140,7 +144,7 @@ export const Route = createFileRoute("/learn/ultra-processed-foods-ireland")({
       articleJsonLd({
         headline: "Ultra-Processed Foods in Ireland: How to Spot Them on a Food Label",
         description,
-        path: "/learn/ultra-processed-foods-ireland", reviewed: "2026-09-22",
+        path: "/learn/ultra-processed-foods-ireland", reviewed: "2026-10-05",
       }),
       faqJsonLd(faqs),
     ],
@@ -325,6 +329,34 @@ function UltraProcessedFoodsIrelandPage() {
           at only one of them can be misleading.
         </p>
       </Prose>
+
+      <Prose title="What does controlled trial evidence add?" tone="card">
+        <p>
+          Observational studies show associations, but a small number of controlled feeding trials
+          have tried to test processing more directly. A widely discussed 2019 trial followed 20
+          adults through periods eating ultra-processed and minimally processed diets matched for
+          calories, sugar, fat, fibre and macronutrients. People ate more and gained weight during
+          the ultra-processed phase, and the pattern reversed on the minimally processed diet. It is
+          useful experimental evidence, but it was a small, short trial, so it does not show that
+          every food classified as ultra-processed behaves the same way.
+        </p>
+        <p>
+          A 2025 trial randomised 55 adults to guideline-aligned diets that differed mainly in
+          processing level. Both diets led to weight loss, with a larger loss reported on the
+          minimally processed diet. That adds to the evidence base without establishing that any
+          single ingredient or industrial process is responsible for the difference.
+        </p>
+      </Prose>
+
+      <DataTable
+        caption="Different kinds of evidence answer different questions"
+        headers={["Evidence", "Useful for", "Cannot alone prove"]}
+        rows={[
+          ["NOVA classification papers", "Grouping foods by how they are processed", "The health effect of every individual product"],
+          ["Observational studies", "Spotting population-level associations", "That ultra-processed food itself caused every outcome"],
+          ["Controlled trials", "Short-term causal effects under study conditions", "The lifetime effect of every ultra-processed food"],
+        ]}
+      />
 
       <Prose title="A protein bar is a good example">
         <p>

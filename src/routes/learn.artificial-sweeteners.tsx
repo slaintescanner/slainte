@@ -92,6 +92,10 @@ const faqs = [
     q: "Why do protein bars contain sweeteners?",
     a: "Sweeteners allow manufacturers to make products taste sweet while keeping declared sugar relatively low. Many protein bars therefore use one or several sweeteners alongside protein ingredients and flavourings.",
   },
+  {
+    q: "Did IARC say aspartame causes cancer?",
+    a: "IARC classified aspartame as possibly carcinogenic to humans (Group 2B) based on limited evidence, which is a hazard classification. JECFA reviewed the same evidence as part of a risk assessment, which also considers actual exposure, and retained the existing Acceptable Daily Intake.",
+  },
 ];
 
 export const Route = createFileRoute("/learn/artificial-sweeteners")({
@@ -99,7 +103,7 @@ export const Route = createFileRoute("/learn/artificial-sweeteners")({
     ...pageHead({ title, description, path, type: "article" }),
     scripts: [
       breadcrumbJsonLd(crumbs),
-      articleJsonLd({ headline, description, path: "/learn/artificial-sweeteners", reviewed: "2026-09-24" }),
+      articleJsonLd({ headline, description, path: "/learn/artificial-sweeteners", reviewed: "2026-10-05" }),
       faqJsonLd(faqs),
     ],
   }),
@@ -289,6 +293,15 @@ function SweetenersPage() {
           mixed together: can something potentially cause harm under some circumstances, and what
           level of exposure presents a meaningful risk in normal use? Health authorities assess
           both hazard and actual exposure when setting safety guidance.
+        </p>
+        <p>
+          In 2023, the International Agency for Research on Cancer (IARC) classified aspartame as
+          "possibly carcinogenic to humans" (Group 2B), based on limited evidence. At the same time,
+          the Joint FAO/WHO Expert Committee on Food Additives (JECFA) reviewed the same evidence
+          and retained the existing Acceptable Daily Intake. Those two conclusions are not
+          contradictory: IARC assesses hazard, meaning whether something could cause harm under any
+          circumstances, while JECFA carries out a risk assessment that factors in how much people
+          actually consume.
         </p>
         <p>
           That is why a headline about a substance being studied for a possible effect does not
