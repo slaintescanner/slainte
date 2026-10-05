@@ -15,7 +15,7 @@ import { calculateFoodScore } from "@/services/score/foodScore";
 import { ProductImage } from "@/components/nura/product-image";
 import { calculateCosmeticScore, isCosmeticProduct } from "@/services/score/cosmeticScore";
 import { calculateSupplementScore, isSupplementProduct } from "@/services/score/supplementScore";
-import { ProductScoreView } from "@/components/nura/product-score-view";
+import { ProductScoreView, hasNutritionData } from "@/components/nura/product-score-view";
 import { PersonalLabelScan } from "@/components/nura/personal-label-scan";
 import { FrontPhotoIdentify } from "@/components/nura/front-photo-identify";
 
@@ -110,7 +110,7 @@ function ProductPage() {
   const supplement =
     !cosmetic && isSupplementProduct(product) ? calculateSupplementScore(product) : null;
   const score =
-    !cosmetic && !isSupplementProduct(product) && hasNutrition(product)
+    !cosmetic && !isSupplementProduct(product) && hasNutritionData(product)
       ? calculateFoodScore(product)
       : null;
 
