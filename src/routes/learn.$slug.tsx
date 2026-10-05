@@ -20,7 +20,7 @@ export const Route = createFileRoute("/learn/$slug")({
 
 function BatchRoute() {
   const { slug } = Route.useLoaderData();
-  return <BatchArticleView article={BATCH_BY_SLUG[slug]} />;
+  return <BatchArticleView article={BATCH_BY_SLUG[slug]!} />;
 }
 
 function ArticleNotFound() {
