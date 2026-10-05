@@ -24,6 +24,7 @@ import journalAcesulfame from "@/assets/journal/acesulfame-hero.jpg";
 import journalMsg from "@/assets/journal/msg-hero.jpg";
 import journalSucralose from "@/assets/journal/sucralose-hero.jpg";
 import journalHighProtein from "@/assets/journal/high-protein-hero.jpg";
+import { BATCH, batchImage } from "@/lib/journal-batch";
 
 const title = "Irish Food & Nutrition Guides | Sláinte Journal";
 const description =
@@ -34,6 +35,14 @@ const crumbs = [
 ];
 
 const posts = [
+  ...BATCH.filter((a) => !a.landing).map((a) => ({
+    label: a.category ?? "Journal",
+    title: a.h1,
+    body: a.description,
+    to: a.slug,
+    image: batchImage(a),
+    alt: `Illustration for ${a.h1}`,
+  })),
   {
     label: "Ingredients",
     title: "Is MSG Actually Bad for You? What E621 Really Means",

@@ -17,6 +17,8 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as FamilyRouteImport } from './routes/family'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as FoodScannerRouteImport } from './routes/food-scanner'
+import { Route as FoodScannerIrelandRouteImport } from './routes/food-scanner-ireland'
 import { Route as HowSlainteWorksRouteImport } from './routes/how-slainte-works'
 import { Route as HowToUseRouteImport } from './routes/how-to-use'
 import { Route as MediaRouteImport } from './routes/media'
@@ -45,6 +47,7 @@ import { Route as FoodIndexRouteImport } from './routes/food.index'
 import { Route as FoodCerealRouteImport } from './routes/food.cereal'
 import { Route as FoodDrinksRouteImport } from './routes/food.drinks'
 import { Route as FoodProteinBarsRouteImport } from './routes/food.protein-bars'
+import { Route as LearnSlugRouteImport } from './routes/learn.$slug'
 import { Route as LearnAcesulfameKE950RouteImport } from './routes/learn.acesulfame-k-e950'
 import { Route as LearnArtificialSweetenersRouteImport } from './routes/learn.artificial-sweeteners'
 import { Route as LearnAspartameE951RouteImport } from './routes/learn.aspartame-e951'
@@ -121,6 +124,16 @@ const FamilyRoute = FamilyRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FoodScannerRoute = FoodScannerRouteImport.update({
+  id: '/food-scanner',
+  path: '/food-scanner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FoodScannerIrelandRoute = FoodScannerIrelandRouteImport.update({
+  id: '/food-scanner-ireland',
+  path: '/food-scanner-ireland',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HowSlainteWorksRoute = HowSlainteWorksRouteImport.update({
@@ -261,6 +274,11 @@ const FoodDrinksRoute = FoodDrinksRouteImport.update({
 const FoodProteinBarsRoute = FoodProteinBarsRouteImport.update({
   id: '/food/protein-bars',
   path: '/food/protein-bars',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnSlugRoute = LearnSlugRouteImport.update({
+  id: '/learn/$slug',
+  path: '/learn/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LearnAcesulfameKE950Route = LearnAcesulfameKE950RouteImport.update({
@@ -473,6 +491,8 @@ export interface FileRoutesByFullPath {
   '/cookies': typeof CookiesRoute
   '/family': typeof FamilyRoute
   '/faq': typeof FaqRoute
+  '/food-scanner': typeof FoodScannerRoute
+  '/food-scanner-ireland': typeof FoodScannerIrelandRoute
   '/how-slainte-works': typeof HowSlainteWorksRoute
   '/how-to-use': typeof HowToUseRoute
   '/media': typeof MediaRoute
@@ -499,6 +519,7 @@ export interface FileRoutesByFullPath {
   '/food/cereal': typeof FoodCerealRoute
   '/food/drinks': typeof FoodDrinksRoute
   '/food/protein-bars': typeof FoodProteinBarsRoute
+  '/learn/$slug': typeof LearnSlugRoute
   '/learn/acesulfame-k-e950': typeof LearnAcesulfameKE950Route
   '/learn/artificial-sweeteners': typeof LearnArtificialSweetenersRoute
   '/learn/aspartame-e951': typeof LearnAspartameE951Route
@@ -548,6 +569,8 @@ export interface FileRoutesByTo {
   '/cookies': typeof CookiesRoute
   '/family': typeof FamilyRoute
   '/faq': typeof FaqRoute
+  '/food-scanner': typeof FoodScannerRoute
+  '/food-scanner-ireland': typeof FoodScannerIrelandRoute
   '/how-slainte-works': typeof HowSlainteWorksRoute
   '/how-to-use': typeof HowToUseRoute
   '/media': typeof MediaRoute
@@ -573,6 +596,7 @@ export interface FileRoutesByTo {
   '/food/cereal': typeof FoodCerealRoute
   '/food/drinks': typeof FoodDrinksRoute
   '/food/protein-bars': typeof FoodProteinBarsRoute
+  '/learn/$slug': typeof LearnSlugRoute
   '/learn/acesulfame-k-e950': typeof LearnAcesulfameKE950Route
   '/learn/artificial-sweeteners': typeof LearnArtificialSweetenersRoute
   '/learn/aspartame-e951': typeof LearnAspartameE951Route
@@ -624,6 +648,8 @@ export interface FileRoutesById {
   '/cookies': typeof CookiesRoute
   '/family': typeof FamilyRoute
   '/faq': typeof FaqRoute
+  '/food-scanner': typeof FoodScannerRoute
+  '/food-scanner-ireland': typeof FoodScannerIrelandRoute
   '/how-slainte-works': typeof HowSlainteWorksRoute
   '/how-to-use': typeof HowToUseRoute
   '/media': typeof MediaRoute
@@ -650,6 +676,7 @@ export interface FileRoutesById {
   '/food/cereal': typeof FoodCerealRoute
   '/food/drinks': typeof FoodDrinksRoute
   '/food/protein-bars': typeof FoodProteinBarsRoute
+  '/learn/$slug': typeof LearnSlugRoute
   '/learn/acesulfame-k-e950': typeof LearnAcesulfameKE950Route
   '/learn/artificial-sweeteners': typeof LearnArtificialSweetenersRoute
   '/learn/aspartame-e951': typeof LearnAspartameE951Route
@@ -701,6 +728,8 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/family'
     | '/faq'
+    | '/food-scanner'
+    | '/food-scanner-ireland'
     | '/how-slainte-works'
     | '/how-to-use'
     | '/media'
@@ -727,6 +756,7 @@ export interface FileRouteTypes {
     | '/food/cereal'
     | '/food/drinks'
     | '/food/protein-bars'
+    | '/learn/$slug'
     | '/learn/acesulfame-k-e950'
     | '/learn/artificial-sweeteners'
     | '/learn/aspartame-e951'
@@ -776,6 +806,8 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/family'
     | '/faq'
+    | '/food-scanner'
+    | '/food-scanner-ireland'
     | '/how-slainte-works'
     | '/how-to-use'
     | '/media'
@@ -801,6 +833,7 @@ export interface FileRouteTypes {
     | '/food/cereal'
     | '/food/drinks'
     | '/food/protein-bars'
+    | '/learn/$slug'
     | '/learn/acesulfame-k-e950'
     | '/learn/artificial-sweeteners'
     | '/learn/aspartame-e951'
@@ -851,6 +884,8 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/family'
     | '/faq'
+    | '/food-scanner'
+    | '/food-scanner-ireland'
     | '/how-slainte-works'
     | '/how-to-use'
     | '/media'
@@ -877,6 +912,7 @@ export interface FileRouteTypes {
     | '/food/cereal'
     | '/food/drinks'
     | '/food/protein-bars'
+    | '/learn/$slug'
     | '/learn/acesulfame-k-e950'
     | '/learn/artificial-sweeteners'
     | '/learn/aspartame-e951'
@@ -928,6 +964,8 @@ export interface RootRouteChildren {
   CookiesRoute: typeof CookiesRoute
   FamilyRoute: typeof FamilyRoute
   FaqRoute: typeof FaqRoute
+  FoodScannerRoute: typeof FoodScannerRoute
+  FoodScannerIrelandRoute: typeof FoodScannerIrelandRoute
   HowSlainteWorksRoute: typeof HowSlainteWorksRoute
   HowToUseRoute: typeof HowToUseRoute
   MediaRoute: typeof MediaRoute
@@ -950,6 +988,7 @@ export interface RootRouteChildren {
   FoodCerealRoute: typeof FoodCerealRoute
   FoodDrinksRoute: typeof FoodDrinksRoute
   FoodProteinBarsRoute: typeof FoodProteinBarsRoute
+  LearnSlugRoute: typeof LearnSlugRoute
   LearnAcesulfameKE950Route: typeof LearnAcesulfameKE950Route
   LearnArtificialSweetenersRoute: typeof LearnArtificialSweetenersRoute
   LearnAspartameE951Route: typeof LearnAspartameE951Route
@@ -1042,6 +1081,20 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/food-scanner': {
+      id: '/food-scanner'
+      path: '/food-scanner'
+      fullPath: '/food-scanner'
+      preLoaderRoute: typeof FoodScannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/food-scanner-ireland': {
+      id: '/food-scanner-ireland'
+      path: '/food-scanner-ireland'
+      fullPath: '/food-scanner-ireland'
+      preLoaderRoute: typeof FoodScannerIrelandRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/how-slainte-works': {
@@ -1238,6 +1291,13 @@ declare module '@tanstack/react-router' {
       path: '/food/protein-bars'
       fullPath: '/food/protein-bars'
       preLoaderRoute: typeof FoodProteinBarsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/$slug': {
+      id: '/learn/$slug'
+      path: '/learn/$slug'
+      fullPath: '/learn/$slug'
+      preLoaderRoute: typeof LearnSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/learn/acesulfame-k-e950': {
@@ -1573,6 +1633,8 @@ const rootRouteChildren: RootRouteChildren = {
   CookiesRoute: CookiesRoute,
   FamilyRoute: FamilyRoute,
   FaqRoute: FaqRoute,
+  FoodScannerRoute: FoodScannerRoute,
+  FoodScannerIrelandRoute: FoodScannerIrelandRoute,
   HowSlainteWorksRoute: HowSlainteWorksRoute,
   HowToUseRoute: HowToUseRoute,
   MediaRoute: MediaRoute,
@@ -1595,6 +1657,7 @@ const rootRouteChildren: RootRouteChildren = {
   FoodCerealRoute: FoodCerealRoute,
   FoodDrinksRoute: FoodDrinksRoute,
   FoodProteinBarsRoute: FoodProteinBarsRoute,
+  LearnSlugRoute: LearnSlugRoute,
   LearnAcesulfameKE950Route: LearnAcesulfameKE950Route,
   LearnArtificialSweetenersRoute: LearnArtificialSweetenersRoute,
   LearnAspartameE951Route: LearnAspartameE951Route,
