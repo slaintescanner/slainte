@@ -196,12 +196,6 @@ function RefreshProduct({ barcode }: { barcode: string }) {
   );
 }
 
-function hasNutrition(product: Product): boolean {
-  const n = product.nutriments;
-  return [n.energyKcal100g, n.sugars100g, n.saturatedFat100g, n.salt100g].some(
-    (value) => typeof value === "number",
-  );
-}
 
 
 function AddProduct({ barcode }: { barcode: string }) {
