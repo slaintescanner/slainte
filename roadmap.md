@@ -17,3 +17,5 @@
 - [x] Journal: High Protein Doesn't Always Mean Healthy (/learn/high-protein)
 - [x] Sláinte+ members area skeleton (/plus, insights live, assistant + offline shells)
 - [x] Better Swaps engine: product-page card (1 free on Poor/Bad, all for members), /plus/swaps, backfill script
+- [x] 25-piece pack: 21 new pages built (19 Journal articles + /food-scanner + /food-scanner-ireland) with covers, FAQs, sitemap, Journal cards
+- [ ] 25-piece pack: 4 UPDATE rewrites (food scanner apps, sweeteners, ultra-processed, high protein) waiting on user choice: merge or replace
