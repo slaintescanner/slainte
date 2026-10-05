@@ -15,6 +15,7 @@ import commonAdditives from "@/assets/journal/common-additives-hero.jpg";
 import aspartame from "@/assets/journal/aspartame-hero.jpg";
 import sucralose from "@/assets/journal/sucralose-hero.jpg";
 import acesulfame from "@/assets/journal/acesulfame-hero.jpg";
+import msg from "@/assets/journal/msg-hero.jpg";
 
 export type Link = { label: string; to: string };
 export type Source = { label: string; href: string };
@@ -60,6 +61,7 @@ const L = {
   common: { label: "10 common food additives explained", to: "/learn/common-food-additives-ireland" },
   aspartame: { label: "aspartame (E951) and the evidence", to: "/learn/aspartame-e951" },
   sucralose: { label: "sucralose (E955) and EFSA's 2026 review", to: "/learn/sucralose-e955" },
+  msg: { label: "is MSG (E621) bad for you?", to: "/learn/msg-e621" },
   acesulfame: { label: "is sugar-free better? Acesulfame K (E950)", to: "/learn/acesulfame-k-e950" },
   scanners: { label: "food scanner apps in Ireland", to: "/learn/food-scanner-apps-ireland" },
   supermarkets: { label: "Irish supermarkets worth knowing", to: "/learn/irish-supermarkets" },
@@ -73,6 +75,19 @@ const L = {
 };
 
 export const JOURNAL: Record<string, JournalEntry> = {
+  "/learn/msg-e621": {
+    image: msg, published: "2026-10-05", updated: "2026-10-05",
+    related: [L.eNumbers, L.common, L.list, L.labels, L.scan],
+    sources: [
+      { label: "EFSA: EFSA reviews safety of glutamates added to food (12 July 2017)", href: "https://www.efsa.europa.eu/en/press/news/170712" },
+      { label: "EFSA Journal: Re-evaluation of glutamic acid (E620) and glutamates (E621–E625) as food additives (2017)", href: "https://doi.org/10.2903/j.efsa.2017.4910" },
+      { label: "EFSA: Calls for data on food additives, including E620–E625", href: "https://www.efsa.europa.eu/en/call-for-data" },
+      { label: "FSAI: Additives", href: "https://www.fsai.ie/business-advice/running-a-food-business/food-safety-and-hygiene/additives" },
+      { label: "FSAI: Labelling requirements for food additives", href: "https://www.fsai.ie/business-advice/running-a-food-business/food-safety-and-hygiene/additives/labelling-requirements" },
+      { label: "Obayashi & Nagamura (2016), Does monosodium glutamate really cause headache? A systematic review of human studies, Journal of Headache and Pain", href: "https://doi.org/10.1186/s10194-016-0639-4" },
+      { label: "WHO / JECFA: Monosodium L-glutamate", href: "https://apps.who.int/food-additives-contaminants-jecfa-database/" },
+    ],
+  },
   "/learn/acesulfame-k-e950": {
     image: acesulfame, published: "2026-10-04", updated: "2026-10-04",
     related: [L.sweeteners, L.aspartame, L.sucralose, L.common, L.list, L.scan],
@@ -109,7 +124,7 @@ export const JOURNAL: Record<string, JournalEntry> = {
   },
   "/learn/common-food-additives-ireland": {
     image: commonAdditives, published: "2026-09-30", updated: "2026-09-30",
-    related: [L.sucralose, L.aspartame, L.eNumbers, L.list, L.emulsifiers, L.preservatives, L.sweeteners, L.methodology, L.scan],
+    related: [L.msg, L.sucralose, L.aspartame, L.eNumbers, L.list, L.emulsifiers, L.preservatives, L.sweeteners, L.methodology, L.scan],
     sources: [
       { label: "European Commission: EU rules on food additives", href: "https://food.ec.europa.eu/food-safety/food-improvement-agents/additives/eu-rules_en" },
       S.ecAdditives,
@@ -137,7 +152,7 @@ export const JOURNAL: Record<string, JournalEntry> = {
   },
   "/learn/ingredients-list-ireland": {
     image: ingredientsList, published: "2026-09-26", updated: "2026-09-26",
-    related: [L.eNumbers, L.sweeteners, L.preservatives, L.emulsifiers, L.scan],
+    related: [L.eNumbers, L.msg, L.sweeteners, L.preservatives, L.emulsifiers, L.scan],
     sources: [S.fic, S.fsaiLabelling, S.additivesReg],
   },
   "/learn/protein-bars": {
@@ -147,7 +162,7 @@ export const JOURNAL: Record<string, JournalEntry> = {
   },
   "/learn/artificial-sweeteners": {
     image: sweeteners, published: "2026-09-24", updated: "2026-09-24",
-    related: [L.sucralose, L.aspartame, L.common, L.eNumbers, L.bars, L.list, L.preservatives, L.scan],
+    related: [L.msg, L.sucralose, L.aspartame, L.common, L.eNumbers, L.bars, L.list, L.preservatives, L.scan],
     sources: [S.efsaSweeteners, S.whoAspartame, S.additivesReg, S.fic],
   },
   "/learn/e-numbers-ireland": {

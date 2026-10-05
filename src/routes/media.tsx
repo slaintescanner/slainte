@@ -21,6 +21,7 @@ import journalPreservatives from "@/assets/journal/preservatives-hero.jpg";
 import journalCommonAdditives from "@/assets/journal/common-additives-hero.jpg";
 import journalAspartame from "@/assets/journal/aspartame-hero.jpg";
 import journalAcesulfame from "@/assets/journal/acesulfame-hero.jpg";
+import journalMsg from "@/assets/journal/msg-hero.jpg";
 import journalSucralose from "@/assets/journal/sucralose-hero.jpg";
 import journalHighProtein from "@/assets/journal/high-protein-hero.jpg";
 
@@ -33,6 +34,14 @@ const crumbs = [
 ];
 
 const posts = [
+  {
+    label: "Ingredients",
+    title: "Is MSG Actually Bad for You? What E621 Really Means",
+    body: "What monosodium glutamate is, what EFSA's 30 mg/kg group ADI means, what the headache studies actually found and why No MSG isn't a nutrition score.",
+    to: "/learn/msg-e621",
+    image: journalMsg,
+    alt: "Illustration of a noodle soup packet beside an ingredients panel highlighting flavour enhancer E621, with tomatoes, soy sauce and cheese",
+  },
   {
     label: "Ingredients",
     title: "Is Sugar-Free Really Better for You? What Acesulfame K (E950) Actually Means",
