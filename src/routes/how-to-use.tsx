@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageShell } from "@/components/nura/page-shell";
+import { BackLink, PageShell } from "@/components/nura/page-shell";
 import { StepWizard } from "@/components/nura/step-wizard";
 import { Section, Reveal } from "@/components/nura/section";
 import { Button } from "@/components/ui/button";
@@ -36,6 +36,7 @@ export const Route = createFileRoute("/how-to-use")({
 function HowToUsePage() {
   return (
     <PageShell>
+      <BackLink />
       <Section>
         <div className="relative overflow-hidden rounded-[2.5rem] border border-border bg-card px-6 py-16 text-center shadow-soft sm:px-12 sm:py-24">
           <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/10 blur-3xl" aria-hidden />
