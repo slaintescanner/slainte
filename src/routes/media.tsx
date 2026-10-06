@@ -35,15 +35,17 @@ const crumbs = [
   { label: "Media", to: "/media" },
 ];
 
-const posts = [
-  ...BATCH.filter((a) => !a.landing).map((a) => ({
-    label: a.category ?? "Journal",
-    title: a.h1,
-    body: a.description,
-    to: a.slug,
-    image: batchImage(a),
-    alt: `Illustration for ${a.h1}`,
-  })),
+const batchPosts = BATCH.filter((a) => !a.landing).map((a) => ({
+  label: a.category ?? "Journal",
+  title: a.h1,
+  body: a.description,
+  to: a.slug,
+  image: batchImage(a),
+  alt: `Illustration for ${a.h1}`,
+}));
+
+// Daily blog run first (newest at the top), then the reference guides batch.
+const dailyPosts = [
   {
     label: "Ingredients",
     title: "Why Is Sodium Nitrite (E250) Added to Bacon and Ham?",
@@ -205,6 +207,8 @@ const posts = [
     alt: "Illustration of a score dial with bar chart shapes and an apple",
   },
 ];
+
+const posts = [...dailyPosts, ...batchPosts];
 
 
 
