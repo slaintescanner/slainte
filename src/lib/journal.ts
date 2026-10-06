@@ -16,6 +16,7 @@ import aspartame from "@/assets/journal/aspartame-hero.jpg";
 import sucralose from "@/assets/journal/sucralose-hero.jpg";
 import acesulfame from "@/assets/journal/acesulfame-hero.jpg";
 import msg from "@/assets/journal/msg-hero.jpg";
+import nitrite from "@/assets/journal/sodium-nitrite-hero.jpg";
 import { BATCH, BATCH_PUBLISHED, batchImage, linkLabel } from "./journal-batch";
 
 export type Link = { label: string; to: string };
@@ -63,6 +64,7 @@ const L = {
   aspartame: { label: "aspartame (E951) and the evidence", to: "/learn/aspartame-e951" },
   sucralose: { label: "sucralose (E955) and EFSA's 2026 review", to: "/learn/sucralose-e955" },
   msg: { label: "is MSG (E621) bad for you?", to: "/learn/msg-e621" },
+  nitrite: { label: "why sodium nitrite (E250) is added to bacon and ham", to: "/learn/sodium-nitrite-e250" },
   acesulfame: { label: "is sugar-free better? Acesulfame K (E950)", to: "/learn/acesulfame-k-e950" },
   scanners: { label: "food scanner apps in Ireland", to: "/learn/food-scanner-apps-ireland" },
   supermarkets: { label: "Irish supermarkets worth knowing", to: "/learn/irish-supermarkets" },
@@ -76,6 +78,19 @@ const L = {
 };
 
 export const JOURNAL: Record<string, JournalEntry> = {
+  "/learn/sodium-nitrite-e250": {
+    image: nitrite, published: "2026-10-06", updated: "2026-10-06",
+    related: [L.preservatives, L.common, L.eNumbers, L.list, L.labels, L.upf, L.scan],
+    sources: [
+      { label: "FSAI: Nitrates and nitrites", href: "https://www.fsai.ie/business-advice/running-a-food-business/food-safety-and-hygiene/additives/nitrates-and-nitrites" },
+      { label: "FSAI: Labelling requirements for food additives", href: "https://www.fsai.ie/business-advice/running-a-food-business/food-safety-and-hygiene/additives/labelling-requirements" },
+      { label: "EFSA: EFSA confirms safe levels for nitrites and nitrates added to food (15 June 2017)", href: "https://www.efsa.europa.eu/en/press/news/170615" },
+      { label: "EFSA Journal: Re-evaluation of potassium nitrite (E 249) and sodium nitrite (E 250) as food additives (2017)", href: "https://doi.org/10.2903/j.efsa.2017.4786" },
+      { label: "EFSA: Nitrosamines in food raise a health concern (28 March 2023)", href: "https://www.efsa.europa.eu/en/news/nitrosamines-food-raise-health-concern" },
+      { label: "EFSA Journal: Risk assessment of N-nitrosamines in food (2023)", href: "https://doi.org/10.2903/j.efsa.2023.7884" },
+      { label: "Commission Regulation (EU) 2023/2108 on nitrites and nitrates", href: "https://eur-lex.europa.eu/eli/reg/2023/2108/oj" },
+    ],
+  },
   "/learn/msg-e621": {
     image: msg, published: "2026-10-05", updated: "2026-10-05",
     related: [L.eNumbers, L.common, L.list, L.labels, L.scan],
@@ -125,7 +140,7 @@ export const JOURNAL: Record<string, JournalEntry> = {
   },
   "/learn/common-food-additives-ireland": {
     image: commonAdditives, published: "2026-09-30", updated: "2026-09-30",
-    related: [L.msg, L.sucralose, L.aspartame, L.eNumbers, L.list, L.emulsifiers, L.preservatives, L.sweeteners, L.methodology, L.scan],
+    related: [L.nitrite, L.msg, L.sucralose, L.aspartame, L.eNumbers, L.list, L.emulsifiers, L.preservatives, L.sweeteners, L.methodology, L.scan],
     sources: [
       { label: "European Commission: EU rules on food additives", href: "https://food.ec.europa.eu/food-safety/food-improvement-agents/additives/eu-rules_en" },
       S.ecAdditives,
@@ -138,7 +153,7 @@ export const JOURNAL: Record<string, JournalEntry> = {
   },
   "/learn/preservatives": {
     image: preservatives, published: "2026-09-29", updated: "2026-09-29",
-    related: [L.common, L.eNumbers, L.list, L.emulsifiers, L.upf, L.scan],
+    related: [L.nitrite, L.common, L.eNumbers, L.list, L.emulsifiers, L.upf, L.scan],
     sources: [S.additivesReg, S.ecAdditives, S.efsaAdditives, S.fic],
   },
   "/learn/high-protein": {
@@ -168,7 +183,7 @@ export const JOURNAL: Record<string, JournalEntry> = {
   },
   "/learn/e-numbers-ireland": {
     image: eNumbers, published: "2026-09-23", updated: "2026-09-23",
-    related: [L.sucralose, L.aspartame, L.common, L.preservatives, L.emulsifiers, L.sweeteners, L.list, L.scan],
+    related: [L.nitrite, L.sucralose, L.aspartame, L.common, L.preservatives, L.emulsifiers, L.sweeteners, L.list, L.scan],
     sources: [S.additivesReg, S.ecAdditives, S.efsaAdditives, S.fic],
   },
   "/learn/ultra-processed-foods-ireland": {

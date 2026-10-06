@@ -195,7 +195,8 @@ function PreservativesPage() {
           the bacterium associated with botulism. It also contributes to the characteristic colour
           and flavour of cured meat and can help reduce deterioration during storage. So sodium
           nitrite isn't present simply to make an ingredient list longer. It has a genuine
-          technological and food-safety function.
+          technological and food-safety function. For the full story, read{" "}
+          <Link to="/learn/sodium-nitrite-e250" className="font-bold text-primary underline">why sodium nitrite is added to bacon and ham</Link>.
         </p>
       </Prose>
 

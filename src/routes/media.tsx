@@ -22,6 +22,7 @@ import journalCommonAdditives from "@/assets/journal/common-additives-hero.jpg";
 import journalAspartame from "@/assets/journal/aspartame-hero.jpg";
 import journalAcesulfame from "@/assets/journal/acesulfame-hero.jpg";
 import journalMsg from "@/assets/journal/msg-hero.jpg";
+import journalNitrite from "@/assets/journal/sodium-nitrite-hero.jpg";
 import journalSucralose from "@/assets/journal/sucralose-hero.jpg";
 import journalHighProtein from "@/assets/journal/high-protein-hero.jpg";
 import { BATCH, batchImage } from "@/lib/journal-batch";
@@ -43,6 +44,14 @@ const posts = [
     image: batchImage(a),
     alt: `Illustration for ${a.h1}`,
   })),
+  {
+    label: "Ingredients",
+    title: "Why Is Sodium Nitrite (E250) Added to Bacon and Ham?",
+    body: "What E250 does in cured meat, why it matters for stopping botulism, what EFSA says about nitrosamines and how the EU tightened nitrite limits in 2025.",
+    to: "/learn/sodium-nitrite-e250",
+    image: journalNitrite,
+    alt: "Illustration of cured ham and bacon beside an ingredients card highlighting Preservative: Sodium Nitrite (E250)",
+  },
   {
     label: "Ingredients",
     title: "Is MSG Actually Bad for You? What E621 Really Means",
