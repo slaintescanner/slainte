@@ -208,6 +208,8 @@ const dailyPosts = [
   },
 ];
 
+const posts = [...dailyPosts, ...batchPosts];
+
 
 
 
