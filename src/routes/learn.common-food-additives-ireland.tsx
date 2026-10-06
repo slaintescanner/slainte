@@ -307,7 +307,9 @@ function CommonAdditivesPage() {
           At the same time, nitrite can contribute under some conditions to the formation of
           compounds called <strong>nitrosamines</strong>, some of which are carcinogenic. This is
           why the useful conclusion is neither "E250 is good" nor "E250 is bad". Its use is
-          regulated, with permitted foods and levels specified in legislation.
+          regulated, with permitted foods and levels specified in legislation. Our deep-dive covers{" "}
+          <Link to="/learn/sodium-nitrite-e250" className="font-bold text-primary underline">nitrites in cured meat</Link>{" "}
+          in full.
         </p>
         <p>
           E250 is a good example of why food-additive discussions need to consider{" "}
