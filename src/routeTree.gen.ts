@@ -65,6 +65,7 @@ import { Route as LearnMsgE621RouteImport } from './routes/learn.msg-e621'
 import { Route as LearnNutritionRouteImport } from './routes/learn.nutrition'
 import { Route as LearnPreservativesRouteImport } from './routes/learn.preservatives'
 import { Route as LearnProteinBarsRouteImport } from './routes/learn.protein-bars'
+import { Route as LearnSodiumNitriteE250RouteImport } from './routes/learn.sodium-nitrite-e250'
 import { Route as LearnSucraloseE955RouteImport } from './routes/learn.sucralose-e955'
 import { Route as LearnSupplementsRouteImport } from './routes/learn.supplements'
 import { Route as LearnUltraProcessedFoodsIrelandRouteImport } from './routes/learn.ultra-processed-foods-ireland'
@@ -370,6 +371,11 @@ const LearnProteinBarsRoute = LearnProteinBarsRouteImport.update({
   path: '/learn/protein-bars',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnSodiumNitriteE250Route = LearnSodiumNitriteE250RouteImport.update({
+  id: '/learn/sodium-nitrite-e250',
+  path: '/learn/sodium-nitrite-e250',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnSucraloseE955Route = LearnSucraloseE955RouteImport.update({
   id: '/learn/sucralose-e955',
   path: '/learn/sucralose-e955',
@@ -537,6 +543,7 @@ export interface FileRoutesByFullPath {
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/preservatives': typeof LearnPreservativesRoute
   '/learn/protein-bars': typeof LearnProteinBarsRoute
+  '/learn/sodium-nitrite-e250': typeof LearnSodiumNitriteE250Route
   '/learn/sucralose-e955': typeof LearnSucraloseE955Route
   '/learn/supplements': typeof LearnSupplementsRoute
   '/learn/ultra-processed-foods-ireland': typeof LearnUltraProcessedFoodsIrelandRoute
@@ -614,6 +621,7 @@ export interface FileRoutesByTo {
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/preservatives': typeof LearnPreservativesRoute
   '/learn/protein-bars': typeof LearnProteinBarsRoute
+  '/learn/sodium-nitrite-e250': typeof LearnSodiumNitriteE250Route
   '/learn/sucralose-e955': typeof LearnSucraloseE955Route
   '/learn/supplements': typeof LearnSupplementsRoute
   '/learn/ultra-processed-foods-ireland': typeof LearnUltraProcessedFoodsIrelandRoute
@@ -694,6 +702,7 @@ export interface FileRoutesById {
   '/learn/nutrition': typeof LearnNutritionRoute
   '/learn/preservatives': typeof LearnPreservativesRoute
   '/learn/protein-bars': typeof LearnProteinBarsRoute
+  '/learn/sodium-nitrite-e250': typeof LearnSodiumNitriteE250Route
   '/learn/sucralose-e955': typeof LearnSucraloseE955Route
   '/learn/supplements': typeof LearnSupplementsRoute
   '/learn/ultra-processed-foods-ireland': typeof LearnUltraProcessedFoodsIrelandRoute
@@ -774,6 +783,7 @@ export interface FileRouteTypes {
     | '/learn/nutrition'
     | '/learn/preservatives'
     | '/learn/protein-bars'
+    | '/learn/sodium-nitrite-e250'
     | '/learn/sucralose-e955'
     | '/learn/supplements'
     | '/learn/ultra-processed-foods-ireland'
@@ -851,6 +861,7 @@ export interface FileRouteTypes {
     | '/learn/nutrition'
     | '/learn/preservatives'
     | '/learn/protein-bars'
+    | '/learn/sodium-nitrite-e250'
     | '/learn/sucralose-e955'
     | '/learn/supplements'
     | '/learn/ultra-processed-foods-ireland'
@@ -930,6 +941,7 @@ export interface FileRouteTypes {
     | '/learn/nutrition'
     | '/learn/preservatives'
     | '/learn/protein-bars'
+    | '/learn/sodium-nitrite-e250'
     | '/learn/sucralose-e955'
     | '/learn/supplements'
     | '/learn/ultra-processed-foods-ireland'
@@ -1006,6 +1018,7 @@ export interface RootRouteChildren {
   LearnNutritionRoute: typeof LearnNutritionRoute
   LearnPreservativesRoute: typeof LearnPreservativesRoute
   LearnProteinBarsRoute: typeof LearnProteinBarsRoute
+  LearnSodiumNitriteE250Route: typeof LearnSodiumNitriteE250Route
   LearnSucraloseE955Route: typeof LearnSucraloseE955Route
   LearnSupplementsRoute: typeof LearnSupplementsRoute
   LearnUltraProcessedFoodsIrelandRoute: typeof LearnUltraProcessedFoodsIrelandRoute
@@ -1419,6 +1432,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnProteinBarsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/sodium-nitrite-e250': {
+      id: '/learn/sodium-nitrite-e250'
+      path: '/learn/sodium-nitrite-e250'
+      fullPath: '/learn/sodium-nitrite-e250'
+      preLoaderRoute: typeof LearnSodiumNitriteE250RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/sucralose-e955': {
       id: '/learn/sucralose-e955'
       path: '/learn/sucralose-e955'
@@ -1675,6 +1695,7 @@ const rootRouteChildren: RootRouteChildren = {
   LearnNutritionRoute: LearnNutritionRoute,
   LearnPreservativesRoute: LearnPreservativesRoute,
   LearnProteinBarsRoute: LearnProteinBarsRoute,
+  LearnSodiumNitriteE250Route: LearnSodiumNitriteE250Route,
   LearnSucraloseE955Route: LearnSucraloseE955Route,
   LearnSupplementsRoute: LearnSupplementsRoute,
   LearnUltraProcessedFoodsIrelandRoute: LearnUltraProcessedFoodsIrelandRoute,
