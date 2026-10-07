@@ -6,6 +6,7 @@ import { Section, Reveal } from "@/components/nura/section";
 import { Button } from "@/components/ui/button";
 import { pageHead, breadcrumbJsonLd, articleJsonLd, faqJsonLd } from "@/lib/seo";
 import cover from "@/assets/journal/maltodextrin-hero.jpg.asset.json";
+import { MaltodextrinProductExample } from "@/components/nura/maltodextrin-product-example";
 const headline = "Maltodextrin: What Is It Doing in Your Food?";
 const title = `${headline} | Sláinte`;
 const description = "Maltodextrin appears in protein bars, powders, snacks and sauces. Learn what it is, why manufacturers use it, how it affects blood sugar and why it may not appear under ‘sugars’ on the label.";
@@ -128,10 +129,12 @@ function MaltodextrinPage() {return <PageShell><BackLink /><PageHero h1={headlin
 <ul><li>flavour carriers</li><li>bulking material</li><li>texture</li><li>improved mixing</li><li>a carrier for small quantities of other ingredients</li></ul>
 <p>Maltodextrin can help with some of those functions.</p>
 <p>In some sports-carbohydrate products, the carbohydrate itself may also be intentionally included as an energy source.</p>
+<p>Maltodextrin is also deliberately used in sports nutrition as a fast-digesting carbohydrate source during longer or high-volume training sessions.</p>
 <p>That means seeing maltodextrin in a protein or supplement product does not tell you its purpose automatically.</p>
 <p>Look at:</p>
 <ul><li>where it appears in the ingredients</li><li>total carbohydrate</li><li>serving size</li><li>the type of product</li></ul>
 <p><Link to="/learn/high-protein" className="font-bold text-primary underline">What Does High Protein Mean?</Link>.</p></Prose>
+<MaltodextrinProductExample />
 <Prose title="Does ingredient order tell you how much maltodextrin is present?"><p>It gives you some information.</p>
 <p>Under EU food-labelling rules, ingredients are generally listed in <strong>descending order of weight as used during manufacture</strong>.</p>
 <p>So if maltodextrin is second on an ingredients list, it was generally used in a greater amount by weight than ingredients appearing much further down.</p>

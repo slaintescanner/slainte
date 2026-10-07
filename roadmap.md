@@ -24,3 +24,5 @@
 - [x] Verify product figures + Yuka details; add scores where needed
 
 - [x] Journal: 7 October maltodextrin article, visuals, verified sources, daily-run ordering and search metadata
+
+- [x] Maltodextrin article: sports-use sentence and a verified powder example with live score
