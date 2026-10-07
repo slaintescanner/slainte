@@ -405,6 +405,11 @@ function IngredientsListPage() {
           have ingredients you recognise and still contain a lot of sugar or saturated fat. Another
           can contain unfamiliar functional ingredients with a very different nutritional profile.
         </p>
+        <p>
+          <Link to="/learn/maltodextrin" className="font-bold text-primary underline">Maltodextrin</Link>{" "}
+          is a useful example: it contributes carbohydrate without all of it counting under
+          “of which sugars”. Read total carbohydrate alongside the ingredients list.
+        </p>
       </Prose>
 
       <Section tone="surface">

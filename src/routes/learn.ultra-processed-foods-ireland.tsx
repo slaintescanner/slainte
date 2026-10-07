@@ -314,6 +314,11 @@ function UltraProcessedFoodsIrelandPage() {
 
       <Prose title="So are ultra-processed foods bad for you?" tone="surface">
         <p>
+          Ingredients such as <Link to="/learn/maltodextrin" className="font-bold text-primary underline">maltodextrin</Link>{" "}
+          can help explain a food’s formulation, but one starch-derived carbohydrate does not
+          replace assessment of the whole product.
+        </p>
+        <p>
           Research has found associations between diets high in ultra-processed foods and a number
           of poorer health outcomes. That does not mean every individual product classified as
           ultra-processed has the same nutritional profile.
