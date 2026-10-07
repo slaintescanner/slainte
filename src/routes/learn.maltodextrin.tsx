@@ -128,6 +128,7 @@ function MaltodextrinPage() {return <PageShell><BackLink /><PageHero h1={headlin
 <ul><li>flavour carriers</li><li>bulking material</li><li>texture</li><li>improved mixing</li><li>a carrier for small quantities of other ingredients</li></ul>
 <p>Maltodextrin can help with some of those functions.</p>
 <p>In some sports-carbohydrate products, the carbohydrate itself may also be intentionally included as an energy source.</p>
+<p>Maltodextrin is also deliberately used in sports nutrition as a fast-digesting carbohydrate source during longer or high-volume training sessions.</p>
 <p>That means seeing maltodextrin in a protein or supplement product does not tell you its purpose automatically.</p>
 <p>Look at:</p>
 <ul><li>where it appears in the ingredients</li><li>total carbohydrate</li><li>serving size</li><li>the type of product</li></ul>
