@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArticleFaq, ArticleImage, Prose, QuickSteps, Takeaways } from "@/components/nura/article";
 import { BackLink, PageHero, PageShell } from "@/components/nura/page-shell";
 import { Reveal, Section } from "@/components/nura/section";
@@ -304,6 +304,11 @@ function ProteinBarsPage() {
           for. And a complicated name doesn't automatically make an ingredient harmful.
         </p>
         <Pull>Identify the ingredient. Understand its purpose. Look at the entire product.</Pull>
+        <p>
+          A low-sugar bar can still contain <Link to="/learn/maltodextrin" className="font-bold text-primary underline">maltodextrin</Link>,
+          a starch-derived carbohydrate. The sugars line does not describe all carbohydrate,
+          so check total carbohydrate and the portion too.
+        </p>
       </Prose>
 
       <Prose title="What about the chocolate coating?" tone="surface">

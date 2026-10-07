@@ -23,6 +23,7 @@ import journalAspartame from "@/assets/journal/aspartame-hero.jpg";
 import journalAcesulfame from "@/assets/journal/acesulfame-hero.jpg";
 import journalMsg from "@/assets/journal/msg-hero.jpg";
 import journalNitrite from "@/assets/journal/sodium-nitrite-hero.jpg";
+import journalMaltodextrin from "@/assets/journal/maltodextrin-hero.jpg.asset.json";
 import journalSucralose from "@/assets/journal/sucralose-hero.jpg";
 import journalHighProtein from "@/assets/journal/high-protein-hero.jpg";
 import { BATCH, batchImage } from "@/lib/journal-batch";
@@ -46,6 +47,14 @@ const batchPosts = BATCH.filter((a) => !a.landing).map((a) => ({
 
 // Daily blog run first (newest at the top), then the reference guides batch.
 const dailyPosts = [
+  {
+    label: "Ingredients",
+    title: "Maltodextrin: What Is It Doing in Your Food?",
+    body: "What maltodextrin is, why foods use it, how it affects blood glucose and why low sugars does not necessarily mean low carbohydrate.",
+    to: "/learn/maltodextrin",
+    image: journalMaltodextrin.url,
+    alt: "Illustration of a chocolate bar and maltodextrin powder beside an ingredients label and separate carbohydrate and sugars cards",
+  },
   {
     label: "Ingredients",
     title: "Why Is Sodium Nitrite (E250) Added to Bacon and Ham?",

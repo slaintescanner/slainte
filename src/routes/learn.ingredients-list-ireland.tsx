@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArticleFaq, ArticleImage, Prose, QuickSteps, Takeaways } from "@/components/nura/article";
 import { BackLink, PageHero, PageShell } from "@/components/nura/page-shell";
 import { Reveal, Section } from "@/components/nura/section";
@@ -404,6 +404,11 @@ function IngredientsListPage() {
           Think of them as two halves of the same label. Neither replaces the other. A product can
           have ingredients you recognise and still contain a lot of sugar or saturated fat. Another
           can contain unfamiliar functional ingredients with a very different nutritional profile.
+        </p>
+        <p>
+          <Link to="/learn/maltodextrin" className="font-bold text-primary underline">Maltodextrin</Link>{" "}
+          is a useful example: it contributes carbohydrate without all of it counting under
+          “of which sugars”. Read total carbohydrate alongside the ingredients list.
         </p>
       </Prose>
 

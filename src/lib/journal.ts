@@ -17,6 +17,7 @@ import sucralose from "@/assets/journal/sucralose-hero.jpg";
 import acesulfame from "@/assets/journal/acesulfame-hero.jpg";
 import msg from "@/assets/journal/msg-hero.jpg";
 import nitrite from "@/assets/journal/sodium-nitrite-hero.jpg";
+import maltodextrin from "@/assets/journal/maltodextrin-hero.jpg.asset.json";
 import { BATCH, BATCH_PUBLISHED, batchImage, linkLabel } from "./journal-batch";
 
 export type Link = { label: string; to: string };
@@ -65,6 +66,7 @@ const L = {
   sucralose: { label: "sucralose (E955) and EFSA's 2026 review", to: "/learn/sucralose-e955" },
   msg: { label: "is MSG (E621) bad for you?", to: "/learn/msg-e621" },
   nitrite: { label: "why sodium nitrite (E250) is added to bacon and ham", to: "/learn/sodium-nitrite-e250" },
+  maltodextrin: { label: "maltodextrin in food: carbohydrate versus sugars", to: "/learn/maltodextrin" },
   acesulfame: { label: "is sugar-free better? Acesulfame K (E950)", to: "/learn/acesulfame-k-e950" },
   scanners: { label: "food scanner apps in Ireland", to: "/learn/food-scanner-apps-ireland" },
   supermarkets: { label: "Irish supermarkets worth knowing", to: "/learn/irish-supermarkets" },
@@ -78,6 +80,19 @@ const L = {
 };
 
 export const JOURNAL: Record<string, JournalEntry> = {
+  "/learn/maltodextrin": {
+    image: `https://tryslainte.com${maltodextrin.url}`, published: "2026-10-07", updated: "2026-10-07",
+    related: [L.list, L.labels, L.upf, L.highProtein, L.bars, L.eNumbers, L.scan],
+    sources: [
+      S.fic,
+      { label: "FSAI: Be Food Allergen Aware — wheat-based maltodextrin exemption", href: "https://www.fsai.ie/getmedia/bc377729-4c51-43ae-a633-bb5531c8a85d/fsai-food-allergen-poster_1.pdf" },
+      { label: "Commission Implementing Regulation (EU) No 828/2014 on gluten-free claims", href: "https://eur-lex.europa.eu/eli/reg_impl/2014/828/oj" },
+      { label: "21 CFR §184.1444 — Maltodextrin (eCFR)", href: "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1444" },
+      { label: "Hofman et al. (2016): Nutrition, Health, and Regulatory Aspects of Digestible Maltodextrins", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4940893/" },
+      { label: "Almutairi et al. (2022): Validity of food additive maltodextrin as placebo and effects on human gut physiology — systematic review", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9835112/" },
+      { label: "Watanabe et al. (2018): Effects of resistant maltodextrin on bowel movements — systematic review and meta-analysis", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5836649/" },
+    ],
+  },
   "/learn/sodium-nitrite-e250": {
     image: nitrite, published: "2026-10-06", updated: "2026-10-06",
     related: [L.preservatives, L.common, L.eNumbers, L.list, L.labels, L.upf, L.scan],
@@ -168,12 +183,12 @@ export const JOURNAL: Record<string, JournalEntry> = {
   },
   "/learn/ingredients-list-ireland": {
     image: ingredientsList, published: "2026-09-26", updated: "2026-09-26",
-    related: [L.eNumbers, L.msg, L.sweeteners, L.preservatives, L.emulsifiers, L.scan],
+    related: [L.maltodextrin, L.eNumbers, L.msg, L.sweeteners, L.preservatives, L.emulsifiers, L.scan],
     sources: [S.fic, S.fsaiLabelling, S.additivesReg],
   },
   "/learn/protein-bars": {
     image: proteinBars, published: "2026-09-26", updated: "2026-09-26",
-    related: [L.highProtein, L.sweeteners, L.list, L.upf, L.compareBars],
+    related: [L.maltodextrin, L.highProtein, L.sweeteners, L.list, L.upf, L.compareBars],
     sources: [S.claimsReg, S.fic, S.efsaSweeteners],
   },
   "/learn/artificial-sweeteners": {
@@ -188,7 +203,7 @@ export const JOURNAL: Record<string, JournalEntry> = {
   },
   "/learn/ultra-processed-foods-ireland": {
     image: upf, published: "2026-09-22", updated: "2026-10-05",
-    related: [L.ingredients, L.list, L.bars, L.eNumbers, L.food],
+    related: [L.maltodextrin, L.ingredients, L.list, L.bars, L.eNumbers, L.food],
     sources: [
       S.nova,
       S.fic,
