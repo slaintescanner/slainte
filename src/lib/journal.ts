@@ -85,6 +85,7 @@ export const JOURNAL: Record<string, JournalEntry> = {
     related: [L.list, L.labels, L.upf, L.highProtein, L.bars, L.eNumbers, L.scan],
     sources: [
       S.fic,
+      { label: "Myprotein 100% Maltodextrin Carbs: manufacturer’s ingredients and nutrition label", href: "https://www.myprotein.ie/p/sports-nutrition/100-maltodextrin-carbs/10530114/" },
       { label: "FSAI: Be Food Allergen Aware — wheat-based maltodextrin exemption", href: "https://www.fsai.ie/getmedia/bc377729-4c51-43ae-a633-bb5531c8a85d/fsai-food-allergen-poster_1.pdf" },
       { label: "Commission Implementing Regulation (EU) No 828/2014 on gluten-free claims", href: "https://eur-lex.europa.eu/eli/reg_impl/2014/828/oj" },
       { label: "21 CFR §184.1444 — Maltodextrin (eCFR)", href: "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1444" },
