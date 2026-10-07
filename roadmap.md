@@ -22,3 +22,5 @@
 - [x] Redo 21 batch covers in MSG style
 - [x] Fold UPDATE text into 4 existing articles (merge, don't break)
 - [x] Verify product figures + Yuka details; add scores where needed
+
+- [ ] Journal: 7 October maltodextrin article, visuals, verified sources, daily-run ordering and search metadata
