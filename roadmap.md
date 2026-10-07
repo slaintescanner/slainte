@@ -25,4 +25,4 @@
 
 - [x] Journal: 7 October maltodextrin article, visuals, verified sources, daily-run ordering and search metadata
 
-- [ ] Maltodextrin article: sports-use sentence and a verified powder example with live score
+- [x] Maltodextrin article: sports-use sentence and a verified powder example with live score
