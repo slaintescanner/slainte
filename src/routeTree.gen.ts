@@ -49,6 +49,7 @@ import { Route as FoodDrinksRouteImport } from './routes/food.drinks'
 import { Route as FoodProteinBarsRouteImport } from './routes/food.protein-bars'
 import { Route as LearnSlugRouteImport } from './routes/learn.$slug'
 import { Route as LearnAcesulfameKE950RouteImport } from './routes/learn.acesulfame-k-e950'
+import { Route as LearnAreSeedOilsBadForYouRouteImport } from './routes/learn.are-seed-oils-bad-for-you'
 import { Route as LearnArtificialSweetenersRouteImport } from './routes/learn.artificial-sweeteners'
 import { Route as LearnAspartameE951RouteImport } from './routes/learn.aspartame-e951'
 import { Route as LearnCommonFoodAdditivesIrelandRouteImport } from './routes/learn.common-food-additives-ireland'
@@ -288,6 +289,12 @@ const LearnAcesulfameKE950Route = LearnAcesulfameKE950RouteImport.update({
   path: '/learn/acesulfame-k-e950',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnAreSeedOilsBadForYouRoute =
+  LearnAreSeedOilsBadForYouRouteImport.update({
+    id: '/learn/are-seed-oils-bad-for-you',
+    path: '/learn/are-seed-oils-bad-for-you',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LearnArtificialSweetenersRoute =
   LearnArtificialSweetenersRouteImport.update({
     id: '/learn/artificial-sweeteners',
@@ -533,6 +540,7 @@ export interface FileRoutesByFullPath {
   '/food/protein-bars': typeof FoodProteinBarsRoute
   '/learn/$slug': typeof LearnSlugRoute
   '/learn/acesulfame-k-e950': typeof LearnAcesulfameKE950Route
+  '/learn/are-seed-oils-bad-for-you': typeof LearnAreSeedOilsBadForYouRoute
   '/learn/artificial-sweeteners': typeof LearnArtificialSweetenersRoute
   '/learn/aspartame-e951': typeof LearnAspartameE951Route
   '/learn/common-food-additives-ireland': typeof LearnCommonFoodAdditivesIrelandRoute
@@ -612,6 +620,7 @@ export interface FileRoutesByTo {
   '/food/protein-bars': typeof FoodProteinBarsRoute
   '/learn/$slug': typeof LearnSlugRoute
   '/learn/acesulfame-k-e950': typeof LearnAcesulfameKE950Route
+  '/learn/are-seed-oils-bad-for-you': typeof LearnAreSeedOilsBadForYouRoute
   '/learn/artificial-sweeteners': typeof LearnArtificialSweetenersRoute
   '/learn/aspartame-e951': typeof LearnAspartameE951Route
   '/learn/common-food-additives-ireland': typeof LearnCommonFoodAdditivesIrelandRoute
@@ -694,6 +703,7 @@ export interface FileRoutesById {
   '/food/protein-bars': typeof FoodProteinBarsRoute
   '/learn/$slug': typeof LearnSlugRoute
   '/learn/acesulfame-k-e950': typeof LearnAcesulfameKE950Route
+  '/learn/are-seed-oils-bad-for-you': typeof LearnAreSeedOilsBadForYouRoute
   '/learn/artificial-sweeteners': typeof LearnArtificialSweetenersRoute
   '/learn/aspartame-e951': typeof LearnAspartameE951Route
   '/learn/common-food-additives-ireland': typeof LearnCommonFoodAdditivesIrelandRoute
@@ -776,6 +786,7 @@ export interface FileRouteTypes {
     | '/food/protein-bars'
     | '/learn/$slug'
     | '/learn/acesulfame-k-e950'
+    | '/learn/are-seed-oils-bad-for-you'
     | '/learn/artificial-sweeteners'
     | '/learn/aspartame-e951'
     | '/learn/common-food-additives-ireland'
@@ -855,6 +866,7 @@ export interface FileRouteTypes {
     | '/food/protein-bars'
     | '/learn/$slug'
     | '/learn/acesulfame-k-e950'
+    | '/learn/are-seed-oils-bad-for-you'
     | '/learn/artificial-sweeteners'
     | '/learn/aspartame-e951'
     | '/learn/common-food-additives-ireland'
@@ -936,6 +948,7 @@ export interface FileRouteTypes {
     | '/food/protein-bars'
     | '/learn/$slug'
     | '/learn/acesulfame-k-e950'
+    | '/learn/are-seed-oils-bad-for-you'
     | '/learn/artificial-sweeteners'
     | '/learn/aspartame-e951'
     | '/learn/common-food-additives-ireland'
@@ -1014,6 +1027,7 @@ export interface RootRouteChildren {
   FoodProteinBarsRoute: typeof FoodProteinBarsRoute
   LearnSlugRoute: typeof LearnSlugRoute
   LearnAcesulfameKE950Route: typeof LearnAcesulfameKE950Route
+  LearnAreSeedOilsBadForYouRoute: typeof LearnAreSeedOilsBadForYouRoute
   LearnArtificialSweetenersRoute: typeof LearnArtificialSweetenersRoute
   LearnAspartameE951Route: typeof LearnAspartameE951Route
   LearnCommonFoodAdditivesIrelandRoute: typeof LearnCommonFoodAdditivesIrelandRoute
@@ -1331,6 +1345,13 @@ declare module '@tanstack/react-router' {
       path: '/learn/acesulfame-k-e950'
       fullPath: '/learn/acesulfame-k-e950'
       preLoaderRoute: typeof LearnAcesulfameKE950RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/are-seed-oils-bad-for-you': {
+      id: '/learn/are-seed-oils-bad-for-you'
+      path: '/learn/are-seed-oils-bad-for-you'
+      fullPath: '/learn/are-seed-oils-bad-for-you'
+      preLoaderRoute: typeof LearnAreSeedOilsBadForYouRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/learn/artificial-sweeteners': {
@@ -1699,6 +1720,7 @@ const rootRouteChildren: RootRouteChildren = {
   FoodProteinBarsRoute: FoodProteinBarsRoute,
   LearnSlugRoute: LearnSlugRoute,
   LearnAcesulfameKE950Route: LearnAcesulfameKE950Route,
+  LearnAreSeedOilsBadForYouRoute: LearnAreSeedOilsBadForYouRoute,
   LearnArtificialSweetenersRoute: LearnArtificialSweetenersRoute,
   LearnAspartameE951Route: LearnAspartameE951Route,
   LearnCommonFoodAdditivesIrelandRoute: LearnCommonFoodAdditivesIrelandRoute,

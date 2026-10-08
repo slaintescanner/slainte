@@ -18,6 +18,7 @@ import acesulfame from "@/assets/journal/acesulfame-hero.jpg";
 import msg from "@/assets/journal/msg-hero.jpg";
 import nitrite from "@/assets/journal/sodium-nitrite-hero.jpg";
 import maltodextrin from "@/assets/journal/maltodextrin-hero.jpg.asset.json";
+import seedOils from "@/assets/journal/seed-oils-hero.jpg";
 import { BATCH, BATCH_PUBLISHED, batchImage, linkLabel } from "./journal-batch";
 
 export type Link = { label: string; to: string };
@@ -67,6 +68,7 @@ const L = {
   msg: { label: "is MSG (E621) bad for you?", to: "/learn/msg-e621" },
   nitrite: { label: "why sodium nitrite (E250) is added to bacon and ham", to: "/learn/sodium-nitrite-e250" },
   maltodextrin: { label: "maltodextrin in food: carbohydrate versus sugars", to: "/learn/maltodextrin" },
+  seedOils: { label: "are seed oils bad for you?", to: "/learn/are-seed-oils-bad-for-you" },
   acesulfame: { label: "is sugar-free better? Acesulfame K (E950)", to: "/learn/acesulfame-k-e950" },
   scanners: { label: "food scanner apps in Ireland", to: "/learn/food-scanner-apps-ireland" },
   supermarkets: { label: "Irish supermarkets worth knowing", to: "/learn/irish-supermarkets" },
@@ -80,6 +82,19 @@ const L = {
 };
 
 export const JOURNAL: Record<string, JournalEntry> = {
+  "/learn/are-seed-oils-bad-for-you": {
+    image: seedOils, published: "2026-10-08", updated: "2026-10-08",
+    related: [L.upf, L.list, L.labels, L.maltodextrin, L.highProtein, L.scan],
+    sources: [
+      { label: "WHO: Saturated fatty acid and trans-fatty acid intake for adults and children — guideline (2023)", href: "https://www.who.int/publications/i/item/9789240073630" },
+      { label: "Johnson & Fritsche (2012): Effect of dietary linoleic acid on markers of inflammation in healthy persons — systematic review of 15 RCTs, Journal of the Academy of Nutrition and Dietetics", href: "https://doi.org/10.1016/j.jand.2012.03.029" },
+      { label: "Su et al. (2017): Dietary linoleic acid intake and blood inflammatory markers — systematic review and meta-analysis of 30 RCTs, Prostaglandins, Leukotrienes and Essential Fatty Acids", href: "https://doi.org/10.1016/j.plefa.2017.10.002" },
+      { label: "American Heart Association: Omega-6 polyunsaturated fats and cardiovascular disease — science advisory", href: "https://doi.org/10.1161/CIRCULATIONAHA.108.191627" },
+      { label: "EFSA: Re-evaluation of hexane as an extraction solvent", href: "https://www.efsa.europa.eu/en/topics/topic/food-ingredients-and-packaging" },
+      { label: "Healthy Ireland: The Food Pyramid", href: "https://www.gov.ie/en/publication/70e2e4-the-food-pyramid/" },
+      { label: "HSE: Healthy eating — fats and oils", href: "https://www2.hse.ie/healthy-living/healthy-eating/" },
+    ],
+  },
   "/learn/maltodextrin": {
     image: `https://tryslainte.com${maltodextrin.url}`, published: "2026-10-07", updated: "2026-10-07",
     related: [L.list, L.labels, L.upf, L.highProtein, L.bars, L.eNumbers, L.scan],
