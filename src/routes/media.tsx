@@ -24,6 +24,7 @@ import journalAcesulfame from "@/assets/journal/acesulfame-hero.jpg";
 import journalMsg from "@/assets/journal/msg-hero.jpg";
 import journalNitrite from "@/assets/journal/sodium-nitrite-hero.jpg";
 import journalMaltodextrin from "@/assets/journal/maltodextrin-hero.jpg.asset.json";
+import journalSeedOils from "@/assets/journal/seed-oils-hero.jpg";
 import journalSucralose from "@/assets/journal/sucralose-hero.jpg";
 import journalHighProtein from "@/assets/journal/high-protein-hero.jpg";
 import { BATCH, batchImage } from "@/lib/journal-batch";
@@ -47,6 +48,14 @@ const batchPosts = BATCH.filter((a) => !a.landing).map((a) => ({
 
 // Daily blog run first (newest at the top), then the reference guides batch.
 const dailyPosts = [
+  {
+    label: "Nutrition",
+    title: "Seed Oils: Are We Blaming the Wrong Thing?",
+    body: "What omega-6 fats actually do, what human trials show about inflammation, what happens when oils are heated and why the food around the oil matters more than its name.",
+    to: "/learn/are-seed-oils-bad-for-you",
+    image: journalSeedOils,
+    alt: "Illustration of a bottle of cooking oil between a pan of home-cooked vegetables and a tray of deep-fried snacks",
+  },
   {
     label: "Ingredients",
     title: "Maltodextrin: What Is It Doing in Your Food?",
