@@ -106,7 +106,6 @@ const lastmod: Record<string, string> = {
   "/learn/ingredients": "2026-09-21",
   "/learn/faqs": "2026-09-21",
   "/story": "2026-09-21",
-  "/media": "2026-10-07",
   "/faq": "2026-09-15",
   "/contact": "2026-09-17",
   "/privacy": "2026-09-15",
