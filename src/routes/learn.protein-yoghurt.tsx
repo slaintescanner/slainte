@@ -289,7 +289,7 @@ function ProteinYoghurtPage() {
 <p>High protein can absolutely be a positive.</p>
 <p>It just should not be the only thing you see.</p>
 <p><Link to="/learn/high-protein" className="font-bold text-primary underline">What does high protein actually mean?</Link></p>
-<p><Link to="/learn/plain-vs-flavoured-yoghurt" className="font-bold text-primary underline">Plain vs flavoured yoghurt</Link></p></Prose>
+<p><Link to="/learn/$slug" params={{ slug: "plain-vs-flavoured-yoghurt" }} className="font-bold text-primary underline">Plain vs flavoured yoghurt</Link></p></Prose>
 <Section><Reveal className="mx-auto max-w-3xl text-center"><Button asChild className="h-14 rounded-full px-9 text-base font-bold"><Link to="/scan">Scan a product</Link></Button></Reveal></Section>
 <ArticleFaq items={faqs} /><Takeaways items={takeaways} /></PageShell>;
 }
