@@ -26,3 +26,4 @@
 - [x] Journal: 7 October maltodextrin article, visuals, verified sources, daily-run ordering and search metadata
 
 - [x] Maltodextrin article: sports-use sentence and a verified powder example with live score
+- [x] Journal: 9 October protein yoghurt article, matching visuals, verified sources, daily-run ordering and links — preview and navigation verified; no unverified product score included

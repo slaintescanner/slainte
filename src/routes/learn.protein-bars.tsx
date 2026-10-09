@@ -348,6 +348,7 @@ function ProteinBarsPage() {
       </Prose>
 
       <Prose title="When can a protein bar make sense?" tone="card">
+        <p>If you're choosing a different protein snack, our <Link to="/learn/protein-yoghurt" className="font-bold text-primary underline">protein yoghurt guide</Link> explains how to compare the protein per pot with sugars, ingredients and the rest of the label.</p>
         <p>
           A protein bar is a packaged food designed around convenience, and for some people that
           convenience is the main benefit: something portable after training, during work, while
