@@ -19,6 +19,7 @@ import msg from "@/assets/journal/msg-hero.jpg";
 import nitrite from "@/assets/journal/sodium-nitrite-hero.jpg";
 import maltodextrin from "@/assets/journal/maltodextrin-hero.jpg.asset.json";
 import seedOils from "@/assets/journal/seed-oils-hero.jpg";
+import proteinYoghurt from "@/assets/journal/protein-yoghurt-share.jpg.asset.json";
 import { BATCH, BATCH_PUBLISHED, batchImage, linkLabel } from "./journal-batch";
 
 export type Link = { label: string; to: string };
@@ -82,6 +83,22 @@ const L = {
 };
 
 export const JOURNAL: Record<string, JournalEntry> = {
+  "/learn/protein-yoghurt": {
+    image: `https://tryslainte.com${proteinYoghurt.url}`, published: "2026-10-09", updated: "2026-10-09",
+    related: [L.highProtein, { label: "plain vs flavoured yoghurt", to: "/learn/plain-vs-flavoured-yoghurt" }, L.sweeteners, L.labels, L.list, L.bars, L.scan],
+    sources: [
+      S.claimsReg, S.fic,
+      { label: "FSAI: Lactose-free claims", href: "https://www.fsai.ie/business-advice/labelling/lactose-free-claims" },
+      { label: "FSAI: Probiotic health claims", href: "https://www.fsai.ie/business-advice/nutrition/probiotic-health-claims" },
+      { label: "EFSA: Dietary reference values for protein (2012)", href: "https://www.efsa.europa.eu/en/press/news/120209" },
+      { label: "Daniloski et al. (2026): High-Protein Bovine Yogurt — production and structure–function review", href: "https://onlinelibrary.wiley.com/doi/10.1111/1541-4337.13524" },
+      { label: "Dhillon et al. (2016): The Effects of Increased Protein Intake on Fullness — meta-analysis and limitations", href: "https://pubmed.ncbi.nlm.nih.gov/26947338/" },
+      { label: "Ortinau et al.: 5g, 14g and 24g yoghurt snacks and appetite", href: "https://pubmed.ncbi.nlm.nih.gov/23022602/" },
+      { label: "Ortinau et al. (2013): 5g versus 14g yoghurt snacks — hunger, fullness and food intake", href: "https://link.springer.com/article/10.1186/1475-2891-12-71" },
+      { label: "Glenisk: Current high-protein yoghurt range", href: "https://glenisk.com/products/high-protein-yogurt/" },
+      { label: "Glenisk: Coffee flavours and caffeine per pot", href: "https://glenisk.com/news/new-high-protein-flavours/" },
+    ],
+  },
   "/learn/are-seed-oils-bad-for-you": {
     image: seedOils, published: "2026-10-08", updated: "2026-10-08",
     related: [L.upf, L.list, L.labels, L.maltodextrin, L.highProtein, L.scan],
@@ -275,6 +292,11 @@ for (const a of BATCH) {
     related: a.related.map((to) => ({ label: linkLabel(to), to })),
     sources: a.sources,
   };
+}
+
+const plainYoghurtEntry = JOURNAL["/learn/plain-vs-flavoured-yoghurt"];
+if (plainYoghurtEntry) {
+  plainYoghurtEntry.related.unshift({ label: "protein yoghurt: is it actually better?", to: "/learn/protein-yoghurt" });
 }
 
 export function formatDate(iso: string) {

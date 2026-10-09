@@ -25,6 +25,7 @@ import journalMsg from "@/assets/journal/msg-hero.jpg";
 import journalNitrite from "@/assets/journal/sodium-nitrite-hero.jpg";
 import journalMaltodextrin from "@/assets/journal/maltodextrin-hero.jpg.asset.json";
 import journalSeedOils from "@/assets/journal/seed-oils-hero.jpg";
+import journalProteinYoghurt from "@/assets/journal/protein-yoghurt-share.jpg.asset.json";
 import journalSucralose from "@/assets/journal/sucralose-hero.jpg";
 import journalHighProtein from "@/assets/journal/high-protein-hero.jpg";
 import { BATCH, batchImage } from "@/lib/journal-batch";
@@ -48,6 +49,14 @@ const batchPosts = BATCH.filter((a) => !a.landing).map((a) => ({
 
 // Daily blog run first (newest at the top), then the reference guides batch.
 const dailyPosts = [
+  {
+    label: "Nutrition",
+    title: "Protein Yoghurt: Is It Actually Better Than Normal Yoghurt?",
+    body: "What high protein legally means, where the extra protein comes from and how to compare sugars, ingredients and pot sizes without letting one number decide.",
+    to: "/learn/protein-yoghurt",
+    image: journalProteinYoghurt.url,
+    alt: "Natural and high-protein yoghurt pots beside a card explaining that more protein does not automatically mean better",
+  },
   {
     label: "Nutrition",
     title: "Seed Oils: Are We Blaming the Wrong Thing?",

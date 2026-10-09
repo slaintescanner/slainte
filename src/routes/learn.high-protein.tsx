@@ -407,6 +407,7 @@ function HighProteinPage() {
       </Prose>
 
       <Prose title="Marketing claims aren't useless">
+        <p>In the dairy aisle, the same question comes up with <Link to="/learn/protein-yoghurt" className="font-bold text-primary underline">protein yoghurt</Link>: a 20g pot may be useful, but sugars, ingredients and pot size still matter.</p>
         <p>
           This isn't about distrusting every word on a packet. Regulated nutrition claims can be
           genuinely useful. If a product legally says <strong>HIGH PROTEIN</strong>, you have learned
