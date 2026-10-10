@@ -6,6 +6,7 @@ import { Section, Reveal } from "@/components/nura/section";
 import { Button } from "@/components/ui/button";
 import { pageHead, breadcrumbJsonLd, articleJsonLd, faqJsonLd } from "@/lib/seo";
 import cover from "@/assets/journal/breakfast-cereal-share.jpg.asset.json";
+import { CerealProductExamples } from "@/components/nura/cereal-product-examples";
 const path = "/learn/how-to-choose-breakfast-cereal";
 const headline = "Breakfast Cereal: What Actually Makes One Better Than Another?";
 const title = "Breakfast Cereal: What Actually Makes One Better? | Sláinte";
@@ -265,6 +266,7 @@ function BreakfastCerealPage() {
 <p>That is a much more useful conclusion than:</p>
 <p><strong>one is healthy and one is unhealthy.</strong></p></Prose>
 <DataTable caption="Similar energy, different labels" headers={["Per 100g", "Flahavan’s Irish Porridge", "Kellogg’s Corn Flakes"]} rows={[["Energy", "371 kcal", "378 kcal"], ["Sugars", "0.9g", "8g"], ["Fibre", "8.3g", "3g"], ["Protein", "11g", "7g"], ["Salt", "Less than 0.01g", "1.1g"]]} note="Manufacturer label examples checked 10 October 2026. Corn Flakes also provide added vitamins and iron; these figures are not a Sláinte Score or a ranking of all cereals." />
+<CerealProductExamples />
 <QuickSteps title="What this means when you're shopping" items={shoppingSteps} />
 <Prose title={"How Sláinte helps"}><p>Breakfast cereal is a perfect example of why one-number shopping does not work.</p>
 <p>A cereal can be:</p>
