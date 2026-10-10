@@ -20,6 +20,7 @@ import nitrite from "@/assets/journal/sodium-nitrite-hero.jpg";
 import maltodextrin from "@/assets/journal/maltodextrin-hero.jpg.asset.json";
 import seedOils from "@/assets/journal/seed-oils-hero.jpg";
 import proteinYoghurt from "@/assets/journal/protein-yoghurt-share.jpg.asset.json";
+import breakfastCereal from "@/assets/journal/breakfast-cereal-share.jpg.asset.json";
 import { BATCH, BATCH_PUBLISHED, batchImage, linkLabel } from "./journal-batch";
 
 export type Link = { label: string; to: string };
@@ -83,6 +84,19 @@ const L = {
 };
 
 export const JOURNAL: Record<string, JournalEntry> = {
+  "/learn/how-to-choose-breakfast-cereal": {
+    image: `https://tryslainte.com${breakfastCereal.url}`, published: "2026-10-10", updated: "2026-10-10",
+    related: [L.labels, L.list, L.highProtein, L.upf, { label: "protein yoghurt", to: "/learn/protein-yoghurt" }, { label: "Irish breakfast cereals compared", to: "/learn/irish-breakfast-cereals-compared" }, { label: "compare cereals", to: "/compare/cereal" }, L.scan],
+    sources: [
+      { label: "FSAI (2020): Breakfast cereals and yogurts marketed in Ireland — original report and Healthier Choice criteria", href: "https://www.fsai.ie/getmedia/63880a71-0068-4848-adca-394c2d19c5ba/9692_fsai-sci-report-on-breakfast-cereals_fa1_accessible.pdf?ext=.pdf" },
+      S.claimsReg,
+      { label: "FSAI: Healthy eating guidelines — wholemeal and wholegrain choices", href: "https://www.fsai.ie/getmedia/be0e5ec0-c1ce-40b9-8f66-51bb834bac44/10507_fsai_healthy-eating-guidelines-accessible-fa1.pdf?ext=.pdf" },
+      { label: "WHO: Guideline — sugars intake for adults and children", href: "https://www.who.int/publications/i/item/9789241549028" },
+      { label: "Flahavan’s: Irish Porridge Oats — manufacturer ingredients and nutrition", href: "https://www.flahavans.co.uk/product/flahavans-irish-porridge-oats/" },
+      { label: "Kellogg’s: Corn Flakes — manufacturer nutrition", href: "https://www.kelloggs.co.uk/en_GB/products/kellogg-s-corn-flakes.html" },
+      { label: "SuperValu Ireland: Kellogg’s Corn Flakes — nutrition and vitamin reference values", href: "https://shop.supervalu.ie/product/kellogg's-corn-flakes-450-g-id-1914670000" },
+    ],
+  },
   "/learn/protein-yoghurt": {
     image: `https://tryslainte.com${proteinYoghurt.url}`, published: "2026-10-09", updated: "2026-10-09",
     related: [L.highProtein, { label: "plain vs flavoured yoghurt", to: "/learn/plain-vs-flavoured-yoghurt" }, L.sweeteners, L.labels, L.list, L.bars, L.scan],
@@ -297,6 +311,11 @@ for (const a of BATCH) {
 const plainYoghurtEntry = JOURNAL["/learn/plain-vs-flavoured-yoghurt"];
 if (plainYoghurtEntry) {
   plainYoghurtEntry.related.unshift({ label: "protein yoghurt: is it actually better?", to: "/learn/protein-yoghurt" });
+}
+
+const cerealEntry = JOURNAL["/learn/irish-breakfast-cereals-compared"];
+if (cerealEntry) {
+  cerealEntry.related.unshift({ label: "how to choose breakfast cereal", to: "/learn/how-to-choose-breakfast-cereal" });
 }
 
 export function formatDate(iso: string) {
