@@ -478,6 +478,7 @@ function IngredientsListPage() {
       </Section>
 
       <Prose title="Try this next time you're shopping">
+        <p>For the cereal aisle, see <Link to="/learn/how-to-choose-breakfast-cereal" className="font-bold text-primary underline">how to choose breakfast cereal</Link>: the ingredients explain the formulation, while the nutrition table shows the fibre, sugars and salt.</p>
         <p>
           Pick up two versions of the same product: two cereals, two yoghurts, two protein bars or
           two pasta sauces. Ignore the front for 20 seconds and turn them around. Read the first

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { BackLink, PageHero, PageShell } from "@/components/nura/page-shell";
 import {
   ArticleFaq,
@@ -155,6 +155,7 @@ function FoodLabelGuidePage() {
       />
 
       <Prose title="Per 100 g is the only honest comparison" tone="surface">
+        <p>Our guide to <Link to="/learn/how-to-choose-breakfast-cereal" className="font-bold text-primary underline">choosing breakfast cereal</Link> brings fibre, sugar, salt, fortification and the amount in your bowl into the same comparison.</p>
         <p>
           Portion sizes on packs are chosen by the manufacturer, not by law. A cereal portion is
           typically declared as 30 g or 40 g, a portion of crisps as 25 g or 30 g, a portion of

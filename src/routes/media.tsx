@@ -26,6 +26,7 @@ import journalNitrite from "@/assets/journal/sodium-nitrite-hero.jpg";
 import journalMaltodextrin from "@/assets/journal/maltodextrin-hero.jpg.asset.json";
 import journalSeedOils from "@/assets/journal/seed-oils-hero.jpg";
 import journalProteinYoghurt from "@/assets/journal/protein-yoghurt-share.jpg.asset.json";
+import journalBreakfastCereal from "@/assets/journal/breakfast-cereal-share.jpg.asset.json";
 import journalSucralose from "@/assets/journal/sucralose-hero.jpg";
 import journalHighProtein from "@/assets/journal/high-protein-hero.jpg";
 import { BATCH, batchImage } from "@/lib/journal-batch";
@@ -49,6 +50,14 @@ const batchPosts = BATCH.filter((a) => !a.landing).map((a) => ({
 
 // Daily blog run first (newest at the top), then the reference guides batch.
 const dailyPosts = [
+  {
+    label: "Nutrition",
+    title: "Breakfast Cereal: What Actually Makes One Better Than Another?",
+    body: "How to compare fibre, sugars, salt, wholegrains, fortification and serving size without letting the front of the box decide.",
+    to: "/learn/how-to-choose-breakfast-cereal",
+    image: journalBreakfastCereal.url,
+    alt: "Oats, corn flakes and granola beside a card reading Read the whole label",
+  },
   {
     label: "Nutrition",
     title: "Protein Yoghurt: Is It Actually Better Than Normal Yoghurt?",
