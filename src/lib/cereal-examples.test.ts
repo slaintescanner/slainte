@@ -11,3 +11,8 @@ test("both checked cereal labels qualify, while a missing saturated-fat figure d
     assert.equal(meetsFoodMinimumData({ ...product, nutriments: { ...product.nutriments, saturatedFat100g: undefined } }), false);
   }
 });
+
+test("the checked oats label scores 92 and Corn Flakes scores 70 with the current formula", () => {
+  const scores = cerealExamples.map(({ product }) => calculateFoodScore(product).score);
+  assert.deepEqual(scores, [92, 70]);
+});
