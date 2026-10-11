@@ -84,8 +84,7 @@ function GranolaMuesliPage() {
 <p>The numbers are not an argument against granola.</p>
 <p>They simply demonstrate why portion size matters, especially when comparing energy-dense cereals.</p>
 <p>A person with higher energy requirements might find a more energy-dense breakfast useful. Someone looking for a lighter breakfast might prefer a different formulation or portion.</p>
-</Prose><ArticleImage src={portions} alt="Three illustrated cereal bowls with 40g portion energy values: 140, 181 and 158 kcal" caption="Equal portions make the calorie difference easier to understand. Dry cereal only; milk and toppings are not included. Bowls are illustrative, not measured portions." ratio="aspect-[1536/674]" /><Prose>
-</Prose>
+</Prose><ArticleImage src={portions} alt="Three illustrated cereal bowls with 40g portion energy values: 140, 181 and 158 kcal" caption="Equal portions make the calorie difference easier to understand. Dry cereal only; milk and toppings are not included. Bowls are illustrative, not measured portions." ratio="aspect-[1536/674]" />
 <Prose title={"Does granola contain more sugar than muesli?"}>
 <p>It can, but it doesn't have to.</p>
 <p>Look again at the three products.</p>
