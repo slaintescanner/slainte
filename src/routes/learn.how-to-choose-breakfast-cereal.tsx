@@ -163,7 +163,7 @@ function BreakfastCerealPage() {
 <p><strong>natural-looking</strong></p>
 <p>does not automatically mean:</p>
 <p><strong>lower calorie or lower sugar.</strong></p>
-<p>Read the actual product.</p></Prose>
+<p>Read the actual product.</p><p>See our <Link to="/learn/granola-vs-muesli" className="font-bold text-primary underline">granola vs muesli comparison</Link> for three Flahavan’s products and their full nutrition labels.</p></Prose>
 <Prose title={"Muesli can vary enormously too"} tone="card"><p>One muesli might be mostly:</p>
 <ul><li>rolled oats</li><li>wheat flakes</li><li>nuts</li><li>seeds</li></ul>
 <p>Another could contain:</p>

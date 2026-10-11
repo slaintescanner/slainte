@@ -21,6 +21,7 @@ import maltodextrin from "@/assets/journal/maltodextrin-hero.jpg.asset.json";
 import seedOils from "@/assets/journal/seed-oils-hero.jpg";
 import proteinYoghurt from "@/assets/journal/protein-yoghurt-share.jpg.asset.json";
 import breakfastCereal from "@/assets/journal/breakfast-cereal-share.jpg.asset.json";
+import granolaMuesli from "@/assets/journal/granola-muesli-share.jpg.asset.json";
 import { BATCH, BATCH_PUBLISHED, batchImage, linkLabel } from "./journal-batch";
 
 export type Link = { label: string; to: string };
@@ -84,6 +85,71 @@ const L = {
 };
 
 export const JOURNAL: Record<string, JournalEntry> = {
+  "/learn/granola-vs-muesli": {
+    "image": `https://tryslainte.com${granolaMuesli.url}`,
+    "published": "2026-10-11",
+    "updated": "2026-10-11",
+    "related": [
+        {
+            "label": "Breakfast Cereal: What Actually Makes One Better Than Another?",
+            "to": "/learn/how-to-choose-breakfast-cereal"
+        },
+        {
+            "label": "What Does \"No Added Sugar\" Actually Mean?",
+            "to": "/learn/no-added-sugar-meaning"
+        },
+        {
+            "label": "How to Read an Ingredients List in Ireland",
+            "to": "/learn/ingredients-list-ireland"
+        },
+        {
+            "label": "Seed Oils: Are We Blaming the Wrong Thing?",
+            "to": "/learn/are-seed-oils-bad-for-you"
+        },
+        {
+            "label": "Oats vs Corn Flakes: An Irish Label Comparison",
+            "to": "/learn/irish-breakfast-cereals-compared"
+        },
+        {
+            "label": "How the Sláinte Score Works",
+            "to": "/methodology?category=food"
+        }
+    ],
+    "sources": [
+        {
+            "label": "Tesco Ireland: Flahavan's Hi8 Muesli Original 450g",
+            "href": "https://www.tesco.ie/shop/en-IE/products/314951868"
+        },
+        {
+            "label": "Tesco Ireland: Flahavan's Fruit & Nut Granola 450g",
+            "href": "https://www.tesco.ie/shop/en-IE/products/285049800"
+        },
+        {
+            "label": "Tesco Ireland: Flahavan's No Added Sugar Granola, Raisin, Cashew & Almond 400g",
+            "href": "https://www.tesco.ie/shop/en-IE/products/310693822"
+        },
+        {
+            "label": "European Union: Regulation (EC) No 1924/2006",
+            "href": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1924"
+        },
+        {
+            "label": "World Health Organization: Healthy Diet",
+            "href": "https://www.who.int/en/news-room/fact-sheets/detail/healthy-diet"
+        },
+        {
+            "label": "HSE Ireland: How to Eat Well",
+            "href": "https://www2.hse.ie/living-well/healthy-eating/how-to-eat-well/"
+        },
+        {
+            "label": "Food Safety Authority of Ireland: Food Information to Consumers",
+            "href": "https://www.fsai.ie/business-advice/labelling/food-information-to-consumers"
+        },
+        {
+            "label": "Monash University: FODMAP Label Reading",
+            "href": "https://monashfodmap.com/blog/update-label-reading/"
+        }
+    ]
+},
   "/learn/how-to-choose-breakfast-cereal": {
     image: `https://tryslainte.com${breakfastCereal.url}`, published: "2026-10-10", updated: "2026-10-10",
     related: [L.labels, L.list, L.highProtein, L.upf, { label: "protein yoghurt", to: "/learn/protein-yoghurt" }, { label: "Irish breakfast cereals compared", to: "/learn/irish-breakfast-cereals-compared" }, { label: "compare cereals", to: "/compare/cereal" }, L.scan],

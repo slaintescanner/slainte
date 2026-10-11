@@ -29,6 +29,7 @@ import journalProteinYoghurt from "@/assets/journal/protein-yoghurt-share.jpg.as
 import journalBreakfastCereal from "@/assets/journal/breakfast-cereal-share.jpg.asset.json";
 import journalSucralose from "@/assets/journal/sucralose-hero.jpg";
 import journalHighProtein from "@/assets/journal/high-protein-hero.jpg";
+import granolaMuesli from "@/assets/journal/granola-muesli-share.jpg.asset.json";
 import { BATCH, batchImage } from "@/lib/journal-batch";
 
 const title = "Irish Food & Nutrition Guides | Sláinte Journal";
@@ -50,6 +51,14 @@ const batchPosts = BATCH.filter((a) => !a.landing).map((a) => ({
 
 // Daily blog run first (newest at the top), then the reference guides batch.
 const dailyPosts = [
+  {
+    label: "Nutrition",
+    title: "Granola vs Muesli: Which Is Actually Healthier?",
+    body: "Granola and muesli can look almost identical, but their nutrition labels tell different stories. We compared three Irish products to see what matters.",
+    to: "/learn/granola-vs-muesli",
+    image: granolaMuesli.url,
+    alt: "Muesli and crunchy granola in two ceramic breakfast bowls",
+  },
   {
     label: "Nutrition",
     title: "Breakfast Cereal: What Actually Makes One Better Than Another?",
