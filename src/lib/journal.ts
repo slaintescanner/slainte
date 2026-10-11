@@ -117,6 +117,18 @@ export const JOURNAL: Record<string, JournalEntry> = {
     ],
     "sources": [
         {
+            "label": "Ardkeen: Flahavan’s Hi8 Muesli Original — ingredients and per-100g nutrition (1kg pack)",
+            "href": "https://www.ardkeen.com/products/flahavans-hi8-muesli-1kg"
+        },
+        {
+            "label": "SuperValu: Flahavan’s Fruit & Nut Granola 450g — verified per-100g nutrition",
+            "href": "https://shop.supervalu.ie/product/flahavans-fruit-&-nut-granola-450-g-id-1408174000"
+        },
+        {
+            "label": "SuperValu: Flahavan’s No Added Sugar Raisin, Cashew & Almond Granola 400g — verified per-100g nutrition",
+            "href": "https://shop.supervalu.ie/product/flahavans-no-added-sugar-raisin-cashew-&-almond-granola-400-g-id-1408174001"
+        },
+        {
             "label": "Tesco Ireland: Flahavan's Hi8 Muesli Original 450g",
             "href": "https://www.tesco.ie/shop/en-IE/products/314951868"
         },

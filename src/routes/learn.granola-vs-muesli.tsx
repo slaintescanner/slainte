@@ -49,8 +49,8 @@ function GranolaMuesliPage() {
 <p>It contains no added sugar according to the product label.</p>
 <h3>What the nutrition labels reveal</h3>
 <p>All figures are per 100g of dry cereal.</p>
-</Prose><DataTable headers={["Nutrient", "Hi8 Muesli", "Fruit & Nut Granola", "No Added Sugar Granola"]} rows={[["Calories", "350 kcal", "453 kcal", "396 kcal"], ["Total sugars", "16g", "17.6g", "11g"], ["Fibre", "6.1g", "6.1g", "15.2g"], ["Protein", "9.2g", "10.8g", "8.9g"], ["Total fat", "5.4g", "21.3g", "17.3g"], ["Saturated fat", "0.9g", "2.97g", "3.7g"], ["Salt", "0.02g", "Less than 0.1g", "0.1g"]]} /><Prose>
-<p><em>Source: Tesco Ireland product nutrition listings supplied for this comparison, reviewed 11 October 2026. These are three specific products, not representative averages for all granola or muesli. Product formulations can change.</em></p>
+</Prose><DataTable headers={["Nutrient", "Hi8 Muesli", "Fruit & Nut Granola", "No Added Sugar Granola"]} rows={[["Calories", "350 kcal", "453 kcal", "396 kcal"], ["Total sugars", "16g", "17.6g", "11g"], ["Fibre", "6.1g", "6.1g", "15.2g"], ["Protein", "9.2g", "10.8g", "8.9g"], ["Total fat", "5.4g", "21.3g", "17.3g"], ["Saturated fat", "0.9g", "2.97g", "3.7g"], ["Salt", "0.02g", "0.1g", "0.1g"]]} /><Prose>
+<p><em>Sources: the supplied Tesco Ireland listings, cross-checked against Ardkeen’s Hi8 Muesli Original listing and SuperValu’s two granola listings on 11 October 2026. Tesco blocked automated access, so its pages could not be independently re-read. SuperValu lists 0.1g salt for the Fruit &amp; Nut Granola, rather than the less-than-0.1g figure supplied in the draft. These are three specific products, not representative averages for all granola or muesli. Product formulations can change.</em></p>
 <p>The comparison reveals three important things.</p>
 <p><strong>The muesli contains the fewest calories.</strong></p>
 <p>At 350 calories per 100g, it's less energy-dense than either granola.</p>

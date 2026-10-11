@@ -29,4 +29,4 @@
 - [x] Journal: 9 October protein yoghurt article, matching visuals, verified sources, daily-run ordering and links — preview and navigation verified; no unverified product score included
 - [x] Journal: 10 October breakfast cereal guide, matching visuals, verified sources, daily-run ordering and links
 - [x] Cereal article: two real cereal A/B score displays with verified labels and pack photos
-- [ ] Journal: 11 October granola vs muesli article, two illustrations, label verification, Journal ordering, metadata and cereal-guide link
+- [x] Journal: 11 October granola vs muesli article, two illustrations, label verification, Journal ordering, metadata and cereal-guide link — checked in preview; Tesco access blocked, alternative Irish listings verified and disclosed
