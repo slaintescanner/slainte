@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArticleFaq, ArticleImage, DataTable, Prose, Takeaways } from "@/components/nura/article";
 import { BackLink, PageHero, PageShell } from "@/components/nura/page-shell";
+import { Button } from "@/components/ui/button";
 import { pageHead, breadcrumbJsonLd, articleJsonLd } from "@/lib/seo";
 import hero from "@/assets/journal/sugar-guide-hero.jpg";
 import reference from "@/assets/journal/sugar-guide-reference.jpg";
@@ -248,7 +249,7 @@ function SugarGuidePage() {
 <p>{"A yoghurt can contain naturally occurring milk sugar."}</p>
 <p>{"A cereal can contain added sugar but also substantial fibre."}</p>
 <p>{"A sugar-free drink can contain authorised sweeteners and caffeine."}</p>
-<p>{"The "}<a href="" className="font-bold text-primary underline">{"Sláinte food scanner"}</a>{" brings nutrition information, ingredients and relevant product characteristics together to make these differences easier to understand."}</p>
+<p>{"The "}<Link to="/scan" className="font-bold text-primary underline">{"Sláinte food scanner"}</Link>{" brings nutrition information, ingredients and relevant product characteristics together to make these differences easier to understand."}</p>
 <p>{"Under the published Sláinte food-scoring methodology, the final score is built from three main components:"}</p>
 </Prose>
 <DataTable headers={["Component", "Weight"]} rows={[["Nutrition quality", "55%"], ["Ingredients", "30%"], ["Processing and quality signals", "15%"]]} />
@@ -259,7 +260,8 @@ function SugarGuidePage() {
 <p>{"And a low sugar value does not automatically guarantee an excellent score."}</p>
 <p>{"The aim is to help you understand what is in the product, what contributed to its result and whether another option may suit your needs better."}</p>
 <p>{"You can read the "}<Link to="/methodology" search={{ category: "food" }} className="font-bold text-primary underline">{"full Sláinte methodology"}</Link>{"."}</p>
-<p><strong>{"[Scan your next food product with Sláinte](https://tryslainte.com)"}</strong>{" to see its nutrition, ingredients and available alternatives."}</p>
+<p>Scan your next food product to see its nutrition, ingredients and available alternatives.</p>
+<p><Button asChild className="h-auto min-h-12 whitespace-normal rounded-full px-7 py-3 text-center font-bold"><Link to="/scan">Scan your next food product with Sláinte</Link></Button></p>
 </Prose>
 <ArticleFaq items={faqs} /><Takeaways items={takeaways} /><Prose><p><strong>{"The most useful question isn't simply how many grams of sugar a product contains. It's where those sugars come from, how much you're consuming and what the rest of the food provides."}</strong></p><p>Product information and sources reviewed on 13 October 2026. Nutrition figures reflect the named retailer and manufacturer listings and can change. Always check the current packaging.</p></Prose></PageShell></>;
 }
