@@ -29,6 +29,7 @@ import journalProteinYoghurt from "@/assets/journal/protein-yoghurt-share.jpg.as
 import journalBreakfastCereal from "@/assets/journal/breakfast-cereal-share.jpg.asset.json";
 import journalSucralose from "@/assets/journal/sucralose-hero.jpg";
 import journalHighProtein from "@/assets/journal/high-protein-hero.jpg";
+import sugarGuide from "@/assets/journal/sugar-guide-share.jpg.asset.json";
 import granolaMuesli from "@/assets/journal/granola-muesli-share.jpg.asset.json";
 import { BATCH, batchImage } from "@/lib/journal-batch";
 
@@ -51,6 +52,7 @@ const batchPosts = BATCH.filter((a) => !a.landing).map((a) => ({
 
 // Daily blog run first (newest at the top), then the reference guides batch.
 const dailyPosts = [
+  { label: "Nutrition", title: "How Much Sugar Is Too Much? Reading Irish Food Labels", body: "A can of Coca-Cola contains 35g of sugar, but the label says that’s 39% of your daily reference intake. We explain why that percentage doesn’t tell the whole story.", to: "/learn/how-much-sugar-is-too-much", image: sugarGuide.url, alt: "Cola, orange juice and natural yoghurt beside an of which sugars label" },
   {
     label: "Nutrition",
     title: "Granola vs Muesli: Which Is Actually Healthier?",

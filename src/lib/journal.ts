@@ -21,6 +21,7 @@ import maltodextrin from "@/assets/journal/maltodextrin-hero.jpg.asset.json";
 import seedOils from "@/assets/journal/seed-oils-hero.jpg";
 import proteinYoghurt from "@/assets/journal/protein-yoghurt-share.jpg.asset.json";
 import breakfastCereal from "@/assets/journal/breakfast-cereal-share.jpg.asset.json";
+import sugarGuide from "@/assets/journal/sugar-guide-share.jpg.asset.json";
 import granolaMuesli from "@/assets/journal/granola-muesli-share.jpg.asset.json";
 import { BATCH, BATCH_PUBLISHED, batchImage, linkLabel } from "./journal-batch";
 
@@ -85,6 +86,7 @@ const L = {
 };
 
 export const JOURNAL: Record<string, JournalEntry> = {
+  "/learn/how-much-sugar-is-too-much": {"image": `https://tryslainte.com${sugarGuide.url}`, "published": "2026-10-13", "updated": "2026-10-13", "related": [{"label": "Breakfast Cereal: What Actually Makes One Better Than Another?", "to": "/learn/how-to-choose-breakfast-cereal"}, {"label": "What Does \"No Added Sugar\" Actually Mean?", "to": "/learn/no-added-sugar-meaning"}, {"label": "How to Read an Ingredients List in Ireland", "to": "/learn/ingredients-list-ireland"}, {"label": "Is Sugar-Free Really Better for You?", "to": "/learn/is-sugar-free-better-for-you"}, {"label": "Plain vs Flavoured Yoghurt: Where Does the Sugar Come From?", "to": "/learn/plain-vs-flavoured-yoghurt"}, {"label": "How to Read a Food Label", "to": "/learn/food-labels"}], "sources": [{"label": "World Health Organization: Healthy Diet", "href": "https://www.who.int/en/news-room/fact-sheets/detail/healthy-diet"}, {"label": "World Health Organization: Sugars Intake for Adults and Children", "href": "https://www.who.int/publications/i/item/9789241549028"}, {"label": "European Union: Regulation (EU) No 1169/2011", "href": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj/eng"}, {"label": "European Union: Regulation (EC) No 1924/2006", "href": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1924"}, {"label": "Food Safety Authority of Ireland: Nutrition and Health Claims", "href": "https://www.fsai.ie/enforcement-and-legislation/legislation/food-legislation/nutrition-and-health-claims"}, {"label": "Tesco Ireland: Coca-Cola Original Taste 330ml", "href": "https://www.tesco.ie/shop/en-IE/products/254855716"}, {"label": "Tesco Ireland: Tesco 100% Pure Orange Juice Smooth 1 Litre", "href": "https://www.tesco.ie/shop/en-IE/products/259151850"}, {"label": "Tesco Ireland: Avonmore Fresh Whole Milk 1 Litre", "href": "https://www.tesco.ie/shop/en-IE/products/250004452"}, {"label": "National Dairy Council Ireland: Does Milk Contain Sugar?", "href": "https://ndc.ie/accordion/does-milk-contain-sugar/"}, {"label": "Avonmore: Fresh Milk — manufacturer nutrition information", "href": "https://avonmore.ie/our-products/fresh-milk/"}]},
   "/learn/granola-vs-muesli": {
     "image": `https://tryslainte.com${granolaMuesli.url}`,
     "published": "2026-10-11",
@@ -394,6 +396,11 @@ if (plainYoghurtEntry) {
 const cerealEntry = JOURNAL["/learn/irish-breakfast-cereals-compared"];
 if (cerealEntry) {
   cerealEntry.related.unshift({ label: "how to choose breakfast cereal", to: "/learn/how-to-choose-breakfast-cereal" });
+}
+
+for (const relatedPath of ["/learn/how-to-choose-breakfast-cereal", "/learn/is-sugar-free-better-for-you", "/learn/no-added-sugar-meaning"]) {
+  const entry = JOURNAL[relatedPath];
+  if (entry) entry.related.unshift({ label: "How much sugar is too much? Total sugars versus free sugars", to: "/learn/how-much-sugar-is-too-much" });
 }
 
 export function formatDate(iso: string) {

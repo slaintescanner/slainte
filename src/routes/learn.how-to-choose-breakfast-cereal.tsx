@@ -94,6 +94,7 @@ function BreakfastCerealPage() {
 <p><strong>higher sugar = automatically worse</strong></p>
 <p>can also be too simplistic.</p>
 <p>The ingredient source and overall cereal still matter.</p>
+<p>Our <Link to="/learn/how-much-sugar-is-too-much" className="font-bold text-primary underline">guide to daily sugar intake</Link> explains why the EU’s 90g total-sugars reference intake is different from WHO free-sugars guidance.</p>
 <p><Link to="/learn/ingredients-list-ireland" className="font-bold text-primary underline">How to Read an Ingredients List</Link></p></Prose>
 <Prose title={"Wholegrain deserves attention"}><p>Irish healthy-eating guidance recommends choosing wholegrain or wholemeal cereals more often.</p>
 <p>Wholegrain includes the bran, germ and endosperm of the grain, unlike a refined grain from which some components have been removed. Wholegrain does not necessarily mean the grain is physically intact.</p>
