@@ -23,7 +23,7 @@ const num = (v: unknown) => (v == null || v === "" ? undefined : Number(v));
 
 const existing = new Set(psql("select barcode from products").split("\n").filter(Boolean));
 console.log("existing", existing.size);
-const names = new Set<string>();
+const names = new Set<string>(psql("select lower(coalesce(brand,'')) || '|' || lower(name) from products").split("\n").filter(Boolean));
 let added = 0;
 let batch: string[] = [];
 
