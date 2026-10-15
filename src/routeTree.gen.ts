@@ -60,6 +60,7 @@ import { Route as LearnFoodLabelsRouteImport } from './routes/learn.food-labels'
 import { Route as LearnFoodScannerAppsIrelandRouteImport } from './routes/learn.food-scanner-apps-ireland'
 import { Route as LearnGranolaVsMuesliRouteImport } from './routes/learn.granola-vs-muesli'
 import { Route as LearnHighProteinRouteImport } from './routes/learn.high-protein'
+import { Route as LearnHoneyVsSugarVsMapleSyrupRouteImport } from './routes/learn.honey-vs-sugar-vs-maple-syrup'
 import { Route as LearnHowMuchSugarIsTooMuchRouteImport } from './routes/learn.how-much-sugar-is-too-much'
 import { Route as LearnHowToChooseBreakfastCerealRouteImport } from './routes/learn.how-to-choose-breakfast-cereal'
 import { Route as LearnIngredientsRouteImport } from './routes/learn.ingredients'
@@ -352,6 +353,12 @@ const LearnHighProteinRoute = LearnHighProteinRouteImport.update({
   path: '/learn/high-protein',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnHoneyVsSugarVsMapleSyrupRoute =
+  LearnHoneyVsSugarVsMapleSyrupRouteImport.update({
+    id: '/learn/honey-vs-sugar-vs-maple-syrup',
+    path: '/learn/honey-vs-sugar-vs-maple-syrup',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LearnHowMuchSugarIsTooMuchRoute =
   LearnHowMuchSugarIsTooMuchRouteImport.update({
     id: '/learn/how-much-sugar-is-too-much',
@@ -577,6 +584,7 @@ export interface FileRoutesByFullPath {
   '/learn/food-scanner-apps-ireland': typeof LearnFoodScannerAppsIrelandRoute
   '/learn/granola-vs-muesli': typeof LearnGranolaVsMuesliRoute
   '/learn/high-protein': typeof LearnHighProteinRoute
+  '/learn/honey-vs-sugar-vs-maple-syrup': typeof LearnHoneyVsSugarVsMapleSyrupRoute
   '/learn/how-much-sugar-is-too-much': typeof LearnHowMuchSugarIsTooMuchRoute
   '/learn/how-to-choose-breakfast-cereal': typeof LearnHowToChooseBreakfastCerealRoute
   '/learn/ingredients': typeof LearnIngredientsRoute
@@ -661,6 +669,7 @@ export interface FileRoutesByTo {
   '/learn/food-scanner-apps-ireland': typeof LearnFoodScannerAppsIrelandRoute
   '/learn/granola-vs-muesli': typeof LearnGranolaVsMuesliRoute
   '/learn/high-protein': typeof LearnHighProteinRoute
+  '/learn/honey-vs-sugar-vs-maple-syrup': typeof LearnHoneyVsSugarVsMapleSyrupRoute
   '/learn/how-much-sugar-is-too-much': typeof LearnHowMuchSugarIsTooMuchRoute
   '/learn/how-to-choose-breakfast-cereal': typeof LearnHowToChooseBreakfastCerealRoute
   '/learn/ingredients': typeof LearnIngredientsRoute
@@ -748,6 +757,7 @@ export interface FileRoutesById {
   '/learn/food-scanner-apps-ireland': typeof LearnFoodScannerAppsIrelandRoute
   '/learn/granola-vs-muesli': typeof LearnGranolaVsMuesliRoute
   '/learn/high-protein': typeof LearnHighProteinRoute
+  '/learn/honey-vs-sugar-vs-maple-syrup': typeof LearnHoneyVsSugarVsMapleSyrupRoute
   '/learn/how-much-sugar-is-too-much': typeof LearnHowMuchSugarIsTooMuchRoute
   '/learn/how-to-choose-breakfast-cereal': typeof LearnHowToChooseBreakfastCerealRoute
   '/learn/ingredients': typeof LearnIngredientsRoute
@@ -835,6 +845,7 @@ export interface FileRouteTypes {
     | '/learn/food-scanner-apps-ireland'
     | '/learn/granola-vs-muesli'
     | '/learn/high-protein'
+    | '/learn/honey-vs-sugar-vs-maple-syrup'
     | '/learn/how-much-sugar-is-too-much'
     | '/learn/how-to-choose-breakfast-cereal'
     | '/learn/ingredients'
@@ -919,6 +930,7 @@ export interface FileRouteTypes {
     | '/learn/food-scanner-apps-ireland'
     | '/learn/granola-vs-muesli'
     | '/learn/high-protein'
+    | '/learn/honey-vs-sugar-vs-maple-syrup'
     | '/learn/how-much-sugar-is-too-much'
     | '/learn/how-to-choose-breakfast-cereal'
     | '/learn/ingredients'
@@ -1005,6 +1017,7 @@ export interface FileRouteTypes {
     | '/learn/food-scanner-apps-ireland'
     | '/learn/granola-vs-muesli'
     | '/learn/high-protein'
+    | '/learn/honey-vs-sugar-vs-maple-syrup'
     | '/learn/how-much-sugar-is-too-much'
     | '/learn/how-to-choose-breakfast-cereal'
     | '/learn/ingredients'
@@ -1088,6 +1101,7 @@ export interface RootRouteChildren {
   LearnFoodScannerAppsIrelandRoute: typeof LearnFoodScannerAppsIrelandRoute
   LearnGranolaVsMuesliRoute: typeof LearnGranolaVsMuesliRoute
   LearnHighProteinRoute: typeof LearnHighProteinRoute
+  LearnHoneyVsSugarVsMapleSyrupRoute: typeof LearnHoneyVsSugarVsMapleSyrupRoute
   LearnHowMuchSugarIsTooMuchRoute: typeof LearnHowMuchSugarIsTooMuchRoute
   LearnHowToChooseBreakfastCerealRoute: typeof LearnHowToChooseBreakfastCerealRoute
   LearnIngredientsRoute: typeof LearnIngredientsRoute
@@ -1478,6 +1492,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnHighProteinRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/honey-vs-sugar-vs-maple-syrup': {
+      id: '/learn/honey-vs-sugar-vs-maple-syrup'
+      path: '/learn/honey-vs-sugar-vs-maple-syrup'
+      fullPath: '/learn/honey-vs-sugar-vs-maple-syrup'
+      preLoaderRoute: typeof LearnHoneyVsSugarVsMapleSyrupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/how-much-sugar-is-too-much': {
       id: '/learn/how-much-sugar-is-too-much'
       path: '/learn/how-much-sugar-is-too-much'
@@ -1813,6 +1834,7 @@ const rootRouteChildren: RootRouteChildren = {
   LearnFoodScannerAppsIrelandRoute: LearnFoodScannerAppsIrelandRoute,
   LearnGranolaVsMuesliRoute: LearnGranolaVsMuesliRoute,
   LearnHighProteinRoute: LearnHighProteinRoute,
+  LearnHoneyVsSugarVsMapleSyrupRoute: LearnHoneyVsSugarVsMapleSyrupRoute,
   LearnHowMuchSugarIsTooMuchRoute: LearnHowMuchSugarIsTooMuchRoute,
   LearnHowToChooseBreakfastCerealRoute: LearnHowToChooseBreakfastCerealRoute,
   LearnIngredientsRoute: LearnIngredientsRoute,
