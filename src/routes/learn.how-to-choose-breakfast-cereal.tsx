@@ -199,7 +199,7 @@ function BreakfastCerealPage() {
 <ul><li>protein</li><li>calcium</li><li>naturally occurring lactose</li><li>calories</li><li>potentially fat depending on the milk</li></ul>
 <p>Add yoghurt and the meal changes again.</p>
 <p>Add fruit and you add more fibre and micronutrients.</p>
-<p>Add honey and you increase free sugars.</p>
+<p>Add honey and you increase free sugars. Our <Link to="/learn/honey-vs-sugar-vs-maple-syrup" className="font-bold text-primary underline">honey, sugar and maple syrup comparison</Link> explains how those sweeteners differ by equal weight.</p>
 <p>The cereal label is the cereal.</p>
 <p>It is not automatically the finished breakfast.</p></Prose>
 <Prose title={"A low-sugar cereal can still be low in fibre"} tone="card"><p>This is important because people often focus almost exclusively on sugar.</p>
