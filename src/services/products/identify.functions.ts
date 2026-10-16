@@ -9,6 +9,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { normalizeBarcode, type Product } from "./types";
+import { isPetFood } from "./petFood";
 
 const VISION_MODEL = "openai/gpt-6-astra";
 
@@ -83,6 +84,7 @@ async function store(input: {
   sourceUrl: string;
   fieldSources: Record<string, string>;
 }): Promise<void> {
+  if (isPetFood(input.product)) throw new Error("Pet food is not included in Sláinte.");
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const product = input.product;
 

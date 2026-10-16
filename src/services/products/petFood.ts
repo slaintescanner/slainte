@@ -1,10 +1,10 @@
 /** Explicit pet-feed signals only: Felix sauces and hot dogs are human foods. */
 export function isPetFood(input: {
-  name?: string | null;
-  brand?: string | null;
-  category?: string | null;
-  categoryTags?: string[];
-  nutriments?: { categoryTags?: string[] };
+  name?: string | null | undefined;
+  brand?: string | null | undefined;
+  category?: string | null | undefined;
+  categoryTags?: string[] | undefined;
+  nutriments?: { categoryTags?: string[] | undefined } | undefined;
 }): boolean {
   const text = [input.name, input.category, ...(input.categoryTags ?? []), ...(input.nutriments?.categoryTags ?? [])]
     .filter(Boolean).join(" ").toLowerCase().replace(/[_-]/g, " ");
