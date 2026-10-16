@@ -147,38 +147,45 @@ export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS): Pro
   const ctx = await context(db);
   const shelf = ctx.categories.find((c) => c.id === original.subcategory_id);
   const origProfile = original.nutrition_profile;
-  const { data } = await db
-    .from("recommendation_products")
-    .select(STORED)
-    .eq("subcategory_id", original.subcategory_id)
-    .eq("category_confidence", "high")
-    .gte("slainte_score", original.slainte_score + MIN_SCORE_GAIN)
-    .neq("barcode", barcode)
-    .order("slainte_score", { ascending: false })
-    .limit(80);
-
   const rules = ctx.rules.get(original.subcategory_id) ?? [];
-  const seen = new Set<string>();
-  const ranked = ((data ?? []) as Stored[])
-    .filter((c) => c.nutrition_profile && c.nutrition_profile.nonFood === origProfile.nonFood)
-    .filter((c) => {
-      const a = origProfile.baseCategory;
-      const b = c.nutrition_profile.baseCategory;
-      return !a || !b || a === b;
-    })
-    // Same kind of thing: a drink never replaces a bar, so energy density must be in range.
-    .filter((c) => {
-      const a = origProfile.calories;
-      const b = c.nutrition_profile.calories;
-      return origProfile.nonFood || a === null || b === null || a < 60 || b >= a * 0.5;
-    })
-    .filter((c) => passesRules(origProfile, c.nutrition_profile, rules, shelf?.purpose ?? null))
-    .filter((c) => {
-      const key = `${(c.brand ?? "").toLowerCase()}|${c.product_name.toLowerCase()}`;
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    })
+
+  // Strict pass first; if nothing qualifies, relax the shelf rules and
+  // confidence so there is nearly always a better choice to show.
+  const search = async (strict: boolean) => {
+    let q = db
+      .from("recommendation_products")
+      .select(STORED)
+      .eq("subcategory_id", original.subcategory_id!)
+      .gte("slainte_score", (original.slainte_score ?? 0) + (strict ? MIN_SCORE_GAIN : 1))
+      .neq("barcode", barcode);
+    if (strict) q = q.eq("category_confidence", "high");
+    const { data } = await q.order("slainte_score", { ascending: false }).limit(strict ? 80 : 150);
+    const seen = new Set<string>();
+    return ((data ?? []) as Stored[])
+      .filter((c) => c.nutrition_profile && c.nutrition_profile.nonFood === origProfile.nonFood)
+      .filter((c) => {
+        const a = origProfile.baseCategory;
+        const b = c.nutrition_profile.baseCategory;
+        return !a || !b || a === b;
+      })
+      // Same kind of thing: a drink never replaces a bar, so energy density must be in range.
+      .filter((c) => {
+        const a = origProfile.calories;
+        const b = c.nutrition_profile.calories;
+        return origProfile.nonFood || a === null || b === null || a < 60 || b >= a * 0.5;
+      })
+      .filter((c) => !strict || passesRules(origProfile, c.nutrition_profile, rules, shelf?.purpose ?? null))
+      .filter((c) => {
+        const key = `${(c.brand ?? "").toLowerCase()}|${c.product_name.toLowerCase()}`;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+  };
+  let candidates = await search(true);
+  if (candidates.length === 0) candidates = await search(false);
+
+  const ranked = candidates
     .map((c) => ({ c, rank: (c.slainte_score ?? 0) + (c.irish_available ? 5 : 0) }))
     .sort((a, b) => b.rank - a.rank)
     .slice(0, limit)
