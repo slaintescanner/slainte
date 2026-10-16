@@ -14,6 +14,7 @@ import {
   NUTRIENT_CUTOFFS,
   CRITICAL_VERDICT,
   bandFor,
+  isJunkProteinBar,
 } from "./thresholds";
 import type { SláinteScoreResult } from "./types";
 
@@ -39,6 +40,7 @@ interface Facts {
   text: string;
   /** Chocolate or cocoa genuinely declared on the pack or in the ingredients. */
   chocolate: boolean;
+  junkProteinBar: boolean;
   sugars: number | undefined;
   satFat: number | undefined;
   salt: number | undefined;
@@ -58,6 +60,7 @@ function factsFor(product: Product, score: SláinteScoreResult): Facts {
   return {
     text,
     chocolate: /chocolate|cocoa|cacao/i.test(`${text} ${product.ingredientsText ?? ""}`),
+    junkProteinBar: isJunkProteinBar(text, product.ingredientsText ?? ""),
     sugars: n.sugars100g,
     satFat: n.saturatedFat100g,
     salt: n.salt100g,
