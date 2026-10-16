@@ -25,6 +25,8 @@ const description =
 export const Route = createFileRoute("/scan")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: `${title} | Sláinte` },
       { name: "description", content: description },
       { property: "og:title", content: title },

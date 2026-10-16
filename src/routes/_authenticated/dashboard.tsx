@@ -16,6 +16,8 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
   loader: ({ context }) => context.queryClient.ensureQueryData(scansQuery),
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Your Sláinte dashboard" },
       { name: "description", content: "Scan a product and see your recent Sláinte scans." },
       { property: "og:title", content: "Your Sláinte dashboard" },

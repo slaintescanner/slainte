@@ -1,5 +1,6 @@
 import type { Product } from "./types";
 import { classifyCategory } from "./categories";
+import { isPetFood } from "./petFood";
 
 const FIELDS = [
   "code",
@@ -162,6 +163,8 @@ export function mapOffProduct(barcode: string, raw: OffProduct): Product | null 
     name = [brands, fallbackCategory].filter(Boolean).join(" ").trim();
   }
   if (!name) return null;
+
+  if (isPetFood({ name, brand: brands, category: typeof raw["categories"] === "string" ? raw["categories"] : undefined, categoryTags: categories })) return null;
 
   return {
     id: barcode,

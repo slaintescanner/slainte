@@ -23,6 +23,8 @@ export const Route = createFileRoute("/auth")({
   validateSearch: searchSchema,
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: `${title} | Sláinte` },
       { name: "description", content: description },
       { property: "og:title", content: title },

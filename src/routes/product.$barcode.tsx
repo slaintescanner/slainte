@@ -45,6 +45,14 @@ export const Route = createFileRoute("/product/$barcode")({
         { name: "description", content: description },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+        ...(loaderData?.found && loaderData.product.imageUrl?.startsWith("https://")
+          ? [
+              { property: "og:image", content: loaderData.product.imageUrl },
+              { name: "twitter:image", content: loaderData.product.imageUrl },
+            ]
+          : []),
       ],
     };
   },

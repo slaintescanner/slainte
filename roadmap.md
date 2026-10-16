@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Catalogue verified at 100,236 unique barcodes after removing two confirmed pet foods; future source/cache/manual imports excluded, full deterministic audit found 95,780 scorable and 4,456 unscored, 2,308 nutrition warnings; 48,480 swap profiles refreshed, 1,675 obsolete profiles removed; authenticated product score and excluded pet lookup checked. Label-by-label verification is not claimed.
+
 - [x] Journal: 15 October honey, sugar and syrup comparison — full draft, three visuals, verified retailer figures with Clarks formulation caveat, Journal ordering, contextual links, metadata and sitemap; article, images, scan/back links and mobile layout checked in preview
 
 - [x] Journal: 13 October sugar guide — full draft, three illustrations, verified guidance and drink labels, Journal ordering, related links, metadata and sitemap; public article, images, scan/back links and mobile layout checked in preview
