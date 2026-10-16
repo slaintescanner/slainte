@@ -82,7 +82,7 @@ export type CategoryConfidence = "high" | "medium" | "low" | "none";
 
 /** Foods and soft drinks whose names borrow drink words: wine gums, ginger beer. */
 const ALCOHOL_LOOKALIKE_PATTERN =
-  /wine gums?|ginger beer|root beer|rum (?:and|&|n) raisin|beer batter|(?:cider|wine|malt) vinegar|gingerbread|ginger ale|shandy bass|\bgum\b|jelly|sweets|chocolate|sauce|gravy|stock|marinade|cake|pudding|trifle|mustard|marmalade|jam\b|bbq|barbecue|\brub\b|fudge|toffee|creams?\b|biscuits?|\bmix\b|chilli|recipe|lountza|morue|bouch[eé]es|glaze|ice cream|truffles?/i;
+  /wine gums?|ginger beer|root beer|rum (?:and|&|n) raisin|beer batter|(?:cider|wine|malt) vinegar|gingerbread|ginger ale|shandy bass|\bgum\b|jelly|sweets|chocolate|sauce|gravy|stock|marinade|cake|pudding|trifle|mustard|marmalade|jam\b|bbq|barbecue|\brub\b|fudge|toffee|creams?\b|biscuits?|\bmix\b|chilli|recipe|lountza|morue|bouch[eé]es|glaze|ice cream|truffles?|wine guns|liqueurs\b|smok(?:e)?y/i;
 
 /** Alcohol-free beers and brands that only make alcohol-free drinks. */
 const ALCOHOL_FREE_EXTRA = /(?:^|\s)0\s*%|impossibrew|lost af|\bzero\b/i;
