@@ -122,7 +122,8 @@ const CLAIM_RULES: Rule[] = [
   },
   {
     when: (f) =>
-      /protein/.test(f.text) && at(f.sugars, sugarsHigh) && /\bbar\b/.test(f.text) && f.chocolate,
+      (/protein/.test(f.text) && at(f.sugars, sugarsHigh) && /\bbar\b/.test(f.text) && f.chocolate) ||
+      (f.junkProteinBar && f.score < 50),
     line: () => "A chocolate bar in protein clothing.",
   },
   {

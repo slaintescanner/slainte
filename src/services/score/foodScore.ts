@@ -28,6 +28,7 @@ import {
   SNACK_DENSITY,
   SNACK_PATTERN,
   SWEET_BAKERY_DENSITY,
+  isJunkProteinBar,
   SWEET_BAKERY_PATTERN,
   UNKNOWN_INGREDIENTS_SCORE,
   bandFor,
@@ -419,6 +420,11 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
   if (processedMeat) {
     ceilings.push(meatPreservatives.length > 0 ? SCORE_CAPS.preservedMeatMax : SCORE_CAPS.processedMeatMax);
   }
+  const junkBar = isJunkProteinBar(
+    `${product.name} ${product.brand ?? ""} ${product.category ?? ""}`,
+    product.ingredientsText ?? "",
+  );
+  if (junkBar) ceilings.push(SCORE_CAPS.junkProteinBarMax);
 
 
 
