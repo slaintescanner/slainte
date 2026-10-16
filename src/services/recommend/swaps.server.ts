@@ -138,7 +138,16 @@ export type SwapResult = {
   swaps: Swap[];
 };
 
-export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS): Promise<SwapResult> {
+/** Own brands of shops with no Irish stores; hidden from Irish shoppers when an alternative exists. */
+const NOT_IN_IRELAND = /\b(asda|sainsbury'?s?|morrisons|waitrose|co-?op|great value|kroger|walmart|carrefour|auchan|leclerc|intermarch[eé])\b/i;
+
+/** Irish-first ranking: Irish barcodes lead in Ireland, UK barcodes lead in the UK. */
+export function localBoost(barcode: string, irishOrUk: boolean, country: string): number {
+  if (country === "GB") return barcode.startsWith("50") ? 30 : irishOrUk ? 10 : 0;
+  return barcode.startsWith("539") ? 30 : irishOrUk ? 10 : 0;
+}
+
+export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS, country = "IE"): Promise<SwapResult> {
   const original = await ensureProfile(db, barcode);
   // Only offer swaps when we're sure which shelf the product is on.
   if (!original || !original.subcategory_id || original.slainte_score === null || original.category_confidence !== "high") {
@@ -185,8 +194,11 @@ export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS): Pro
   let candidates = await search(true);
   if (candidates.length === 0) candidates = await search(false);
 
+  const local = country === "IE" ? candidates.filter((c) => !NOT_IN_IRELAND.test(c.brand ?? "")) : candidates;
+  if (local.length > 0) candidates = local;
+
   const ranked = candidates
-    .map((c) => ({ c, rank: (c.slainte_score ?? 0) + (c.irish_available ? 5 : 0) }))
+    .map((c) => ({ c, rank: (c.slainte_score ?? 0) + localBoost(c.barcode, c.irish_available, country) }))
     .sort((a, b) => b.rank - a.rank)
     .slice(0, limit)
     .map(({ c }) => ({

@@ -34,7 +34,9 @@ export const getSwaps = createServerFn({ method: "GET" })
       if (user.user) isMember = await isMemberOrAdmin(supabaseAdmin, user.user.id);
     }
 
-    const result = await findSwaps(supabaseAdmin, data.barcode);
+    // Visitor country from the edge (no permission prompt); Ireland by default.
+    const country = (getRequestHeader("cf-ipcountry") ?? "IE").toUpperCase() === "GB" ? "GB" : "IE";
+    const result = await findSwaps(supabaseAdmin, data.barcode, undefined, country);
     return {
       status: result.status,
       shelf: result.shelf,
