@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, it } from "node:test";
+import { strict as assert } from "node:assert";
 import type { Product } from "@/services/products/types";
 import { calculateFoodScore } from "./foodScore";
 import { productOneLiner } from "./oneLiner";
@@ -25,10 +26,10 @@ const grenade = {
 
 describe("chocolate-style protein bars", () => {
   it("are capped at 24, the chocolate bar ceiling", () => {
-    expect(calculateFoodScore(grenade).score).toBeLessThanOrEqual(24);
+    assert.ok(calculateFoodScore(grenade).score <= 24);
   });
   it("get the protein clothing line", () => {
-    expect(productOneLiner(grenade, calculateFoodScore(grenade))).toBe(
+    assert.equal(productOneLiner(grenade, calculateFoodScore(grenade)),
       "A chocolate bar in protein clothing.",
     );
   });
