@@ -7,6 +7,7 @@
 import { normaliseProductRecord } from "./normalise";
 import { COMPLETENESS_COPY } from "./dataQuality";
 import type { ProductDataLayer } from "./types";
+import { isPetFood } from "./petFood";
 
 const SOURCE_NAMES: Record<string, string> = {
   open_food_facts: "Open Food Facts",
@@ -35,6 +36,7 @@ export async function ingestProductRecord(input: {
 }): Promise<ProductDataLayer | null> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const normalised = normaliseProductRecord(input);
+  if (isPetFood({ name: String(normalised.product.product_name ?? ""), brand: String(normalised.product.brand ?? ""), category: String(normalised.product.category ?? ""), categoryTags: normalised.sourceCategories })) return null;
 
   const upserted = await supabaseAdmin
     .from("nura_products")

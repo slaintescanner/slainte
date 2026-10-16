@@ -4,7 +4,8 @@
  * and explain the real differences between two products.
  */
 import type { Product } from "@/services/products/types";
-import { calculateFoodScore } from "@/services/score/foodScore";
+import { calculateFoodScore, meetsFoodMinimumData } from "@/services/score/foodScore";
+import { isPetFood } from "@/services/products/petFood";
 import { calculateCosmeticScore, isCosmeticProduct, isHouseholdProduct } from "@/services/score/cosmeticScore";
 import { calculateSupplementScore, isSupplementProduct } from "@/services/score/supplementScore";
 import { additivesFromIngredients, sweetenerCodes } from "@/services/score/additives";
@@ -41,6 +42,7 @@ export function categorise(
   product: Product,
   categories: SwapCategory[],
 ): { category: SwapCategory; confidence: "high" | "medium" } | null {
+  if (isPetFood(product)) return null;
   const household = isHouseholdProduct(product);
   const cosmetic = !household && isCosmeticProduct(product);
   const wantRoot = household ? "household" : cosmetic ? "personal_care" : null;
@@ -83,6 +85,7 @@ const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : n
 
 /** Profile from the same scoring the product page shows. Null when unscoreable. */
 export function profileOf(product: Product): SwapProfile | null {
+  if (isPetFood(product)) return null;
   const nonFood = isHouseholdProduct(product) || isCosmeticProduct(product);
   const n = product.nutriments ?? {};
   let score: number | null = null;
@@ -91,10 +94,7 @@ export function profileOf(product: Product): SwapProfile | null {
   } else if (isSupplementProduct(product)) {
     score = calculateSupplementScore(product)?.score ?? null;
   } else {
-    const hasNutrition = [n.energyKcal100g, n.sugars100g, n.saturatedFat100g, n.salt100g].some(
-      (v) => typeof v === "number",
-    );
-    if (hasNutrition) score = calculateFoodScore(product).score;
+    if (meetsFoodMinimumData(product)) score = calculateFoodScore(product).score;
   }
   if (score === null) return null;
 

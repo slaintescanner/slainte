@@ -1,4 +1,5 @@
 import type { Product } from "@/services/products/types";
+import { isPetFood } from "@/services/products/petFood";
 import {
   additivesFromIngredients,
   assessAdditives,
@@ -198,6 +199,7 @@ function isWholeFood(product: Product, additiveTags: string[]): boolean {
  * salmon fillet) has nothing to list, so it only needs the nutrition panel.
  */
 export function meetsFoodMinimumData(product: Product): boolean {
+  if (isPetFood(product)) return false;
   const n = product.nutriments;
   const panel = [n.energyKcal100g, n.sugars100g, n.saturatedFat100g, n.salt100g].every(
     (value) => typeof value === "number" && Number.isFinite(value),
