@@ -82,7 +82,10 @@ export type CategoryConfidence = "high" | "medium" | "low" | "none";
 
 /** Foods and soft drinks whose names borrow drink words: wine gums, ginger beer. */
 const ALCOHOL_LOOKALIKE_PATTERN =
-  /wine gums?|ginger beer|root beer|rum (?:and|&|n) raisin|beer batter|(?:cider|wine|malt) vinegar|gingerbread|ginger ale|shandy bass|\bgum\b|jelly|sweets|chocolate|sauce|gravy|stock|marinade|cake|pudding|trifle|mustard/i;
+  /wine gums?|ginger beer|root beer|rum (?:and|&|n) raisin|beer batter|(?:cider|wine|malt) vinegar|gingerbread|ginger ale|shandy bass|\bgum\b|jelly|sweets|chocolate|sauce|gravy|stock|marinade|cake|pudding|trifle|mustard|marmalade|jam\b|bbq|barbecue|\brub\b|fudge|toffee|creams?\b|biscuits?|\bmix\b|chilli|recipe|lountza|morue|bouch[eé]es|glaze|ice cream|truffles?/i;
+
+/** Alcohol-free beers and brands that only make alcohol-free drinks. */
+const ALCOHOL_FREE_EXTRA = /(?:^|\s)0\s*%|impossibrew|lost af|\bzero\b/i;
 
 /** Keyword rules, most specific first so "energy drink" beats "drink". */
 const RULES: Array<{ category: SláinteCategory; keywords: string[]; confidence: CategoryConfidence }> = [
@@ -187,7 +190,8 @@ export function classifyCategory(input: {
   // 4. Alcohol is kept and scored (capped in Bad); alcohol-free versions are
   //    filed as drinks so the beverage sugar and sweetener rules apply.
   const nameAndBrand = [input.productName ?? "", input.brand ?? ""].join(" ");
-  const alcoholFree = ALCOHOL_FREE_PATTERN.test(nameAndBrand);
+  const alcoholFree =
+    ALCOHOL_FREE_PATTERN.test(nameAndBrand) || ALCOHOL_FREE_EXTRA.test(nameAndBrand);
   if (
     !alcoholFree &&
     !ALCOHOL_LOOKALIKE_PATTERN.test(nameAndBrand) &&
