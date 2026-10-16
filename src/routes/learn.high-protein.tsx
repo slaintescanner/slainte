@@ -428,6 +428,12 @@ function HighProteinPage() {
           excellent score regardless of everything else. That's not what we want the Sláinte Score
           to represent.
         </p>
+        <p>
+          Wondering how much protein you need in the first place? Read{" "}
+          <a href="/learn/how-much-protein-per-day" className="font-bold text-primary underline">
+            How much protein do you actually need per day?
+          </a>
+        </p>
       </Prose>
 
       <Section tone="card">
