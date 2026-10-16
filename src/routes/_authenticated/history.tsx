@@ -13,6 +13,8 @@ export const Route = createFileRoute("/_authenticated/history")({
   loader: ({ context }) => context.queryClient.ensureQueryData(scansQuery),
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Your scan history | Sláinte" },
       { name: "description", content: "Every product you have scanned with Sláinte." },
       { property: "og:title", content: "Your scan history" },

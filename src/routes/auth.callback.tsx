@@ -13,6 +13,8 @@ export const Route = createFileRoute("/auth/callback")({
   validateSearch: searchSchema,
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Signing you in | Sláinte" },
       { name: "description", content: "Completing your Sláinte sign in." },
       { property: "og:title", content: "Signing you in" },

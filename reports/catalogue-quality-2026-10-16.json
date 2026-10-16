@@ -1,0 +1,104 @@
+{
+  "checkedAt": "2026-10-16T19:24:50.458Z",
+  "summary": {
+    "total": 100236,
+    "uniqueBarcodes": 100236,
+    "scorable": 95780,
+    "food": 91666,
+    "cosmetics": 4015,
+    "supplements": 99,
+    "unscored": 4456,
+    "medicines": 17,
+    "petFood": 0,
+    "withPhoto": 92125,
+    "missingIngredients": 86,
+    "nutritionWarnings": 2308,
+    "invalidBarcodeFormat": 2,
+    "barcodeOnlyNames": 16,
+    "scoringErrors": 0
+  },
+  "bands": {
+    "Good": 34559,
+    "Bad": 16101,
+    "Excellent": 20219,
+    "Poor": 24901
+  },
+  "examples": [
+    {
+      "barcode": "5000101086557",
+      "name": "Original Source Lemon and Lime Revive",
+      "score": 55,
+      "band": "Good"
+    },
+    {
+      "barcode": "5000101152672",
+      "name": "Original Source Mango",
+      "score": 33,
+      "band": "Poor"
+    },
+    {
+      "barcode": "5000101172892",
+      "name": "Original Source Kokosnuss & Sheabutter",
+      "score": 51,
+      "band": "Good"
+    },
+    {
+      "barcode": "5000101189760",
+      "name": "Cherry & Almond Milk",
+      "score": 38,
+      "band": "Poor"
+    },
+    {
+      "barcode": "5000101193620",
+      "name": "Original Source Green Banana and Bamboo Milk",
+      "score": 33,
+      "band": "Poor"
+    },
+    {
+      "barcode": "5000101218255",
+      "name": "fresh water mint and guarana",
+      "score": 20,
+      "band": "Bad"
+    },
+    {
+      "barcode": "5000101506000",
+      "name": "Soap",
+      "score": 34,
+      "band": "Poor"
+    },
+    {
+      "barcode": "5000101522925",
+      "name": "Creations Chilling with my Snowmies",
+      "score": 52,
+      "band": "Good"
+    },
+    {
+      "barcode": "5000101845208",
+      "name": "Tingly Mint & Tea Tree",
+      "score": 21,
+      "band": "Bad"
+    },
+    {
+      "barcode": "5000108022152",
+      "name": "PORRIDGE OATS",
+      "score": 75,
+      "band": "Excellent"
+    },
+    {
+      "barcode": "5000108022176",
+      "name": "PORAGE OATS ORIGINAL TRADITIONAL SMOOTH CUT",
+      "score": 55,
+      "band": "Good"
+    },
+    {
+      "barcode": "5000108022190",
+      "name": "Rolled Oats",
+      "score": 75,
+      "band": "Excellent"
+    }
+  ],
+  "limitations": [
+    "Scorable means the existing engine accepts the data, not that each label was independently verified.",
+    "Distinct barcodes can represent different pack sizes; matching names are not automatically deleted."
+  ]
+}
