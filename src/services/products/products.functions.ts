@@ -115,7 +115,7 @@ export const getProductByBarcode = createServerFn({ method: "POST" })
 
     if (cached.data) {
       let row = cached.data as ProductRow;
-      if (isPetFood(row)) return { found: false, reason: "not_found" };
+      if (isPetFood(rowToProduct(row))) return { found: false, reason: "not_found" };
 
       // A pack Sláinte has verified by hand beats a thin typed-in or photographed
       // record: the name and brand were read straight off the product.
@@ -201,7 +201,7 @@ export const submitProduct = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => submitSchema.parse(input))
   .handler(async ({ data }): Promise<ProductLookupResult> => {
     const barcode = normalizeBarcode(data.barcode);
-    if (isPetFood(data)) return { found: false, reason: "not_found" };
+    if (isPetFood({ name: data.name, brand: data.brand })) return { found: false, reason: "not_found" };
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     const nutriments = data.nutriments ?? {};
