@@ -25,7 +25,7 @@ import { ScoreHero } from "@/components/nura/score-hero";
 import { WhatsInside } from "@/components/nura/whats-inside";
 import { WhyThisScore } from "@/components/nura/why-this-score";
 import { DietContextChips } from "@/components/nura/diet-context";
-import { BetterChoices, MethodologyLink } from "@/components/nura/better-choices";
+import { MethodologyLink } from "@/components/nura/better-choices";
 import { CosmeticScoreHero } from "@/components/nura/cosmetic-score-hero";
 import { CosmeticWhatsInside } from "@/components/nura/cosmetic-whats-inside";
 import { CosmeticIngredients } from "@/components/nura/cosmetic-ingredients";
@@ -125,7 +125,6 @@ export function ProductScoreView({
           servingLabel={servingSize}
         />
         {preview ? null : <WhyThisScore score={score.score} reasons={whyThisScore(score.reasons)} />}
-        {preview ? null : <BetterChoices score={score.score} />}
         {preview ? null : <MethodologyLink />}
       </div>
     );
