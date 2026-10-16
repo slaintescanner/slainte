@@ -6,9 +6,11 @@ export function isPetFood(input: {
   categoryTags?: string[] | undefined;
   nutriments?: { categoryTags?: string[] | undefined } | undefined;
 }): boolean {
-  const text = [input.name, input.category, ...(input.categoryTags ?? []), ...(input.nutriments?.categoryTags ?? [])]
-    .filter(Boolean).join(" ").toLowerCase().replace(/[_-]/g, " ");
+  const texts = [input.name, input.category, ...(input.categoryTags ?? []), ...(input.nutriments?.categoryTags ?? [])]
+    .filter((value): value is string => typeof value === "string")
+    .map(value => value.toLowerCase().replace(/[_-]/g, " "))
+    .filter(value => !/\b(?:non pet food|open pet food facts)\b/.test(value));
   const brand = (input.brand ?? "").toLowerCase();
-  return /\b(?:pet|dog|cat|kitten|puppy|animal|bird|fish)\s+(?:foods?|feeds?|treats?)\b|\b(?:kibble|petfood|dogfood|catfood|complementary feed|complete pet food)\b/.test(text)
+  return texts.some(text => /\b(?:pet|dog|cat|kitten|puppy|animal)\s+(?:foods?|feeds?|treats?)\b|\b(?:kibble|petfood|dogfood|catfood|complementary feed|complete pet food)\b/.test(text))
     || /\b(?:whiskas|pedigree|purina|royal canin|james wellbeloved|the farmer's dog|harringtons|lily's kitchen)\b/.test(brand);
 }

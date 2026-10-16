@@ -20,4 +20,10 @@ test("pet food names and dedicated brands are excluded", () => {
 test("human foods with similar wording are retained", () => {
   for (const name of ["Feasters Hot Dog", "Puppy Dog Mini Hot Dog", "Hush Puppy Mix", "Candy Kittens", "Fish Sauce"]) assert.equal(isPetFood({ name }), false);
   assert.equal(isPetFood({ brand: "Felix", name: "Tomato Ketchup" }), false);
+  assert.equal(isPetFood({ name: "Feasters Hot Dog", category: "food" }), false);
+  assert.equal(isPetFood({ name: "Salmon Wellington", categoryTags: ["fish food"] }), false);
+  assert.equal(isPetFood({ name: "Pet Toothpaste", categoryTags: ["open pet food facts", "non pet food products"] }), false);
+});
+test("incomplete food cannot become a scored swap", () => {
+  assert.equal(profileOf({ ...pet, name: "Breakfast Cereal", brand: "Store", nutriments: { energyKcal100g: 350 } }), null);
 });
