@@ -80,6 +80,10 @@ export const SLÁINTE_CATEGORIES = [
 export type SláinteCategory = (typeof SLÁINTE_CATEGORIES)[number];
 export type CategoryConfidence = "high" | "medium" | "low" | "none";
 
+/** Foods and soft drinks whose names borrow drink words: wine gums, ginger beer. */
+const ALCOHOL_LOOKALIKE_PATTERN =
+  /wine gums?|ginger beer|root beer|rum (?:and|&|n) raisin|beer batter|(?:cider|wine|malt) vinegar|gingerbread|ginger ale|shandy bass|\bgum\b|jelly|sweets|chocolate|sauce|gravy|stock|marinade|cake|pudding|trifle|mustard/i;
+
 /** Keyword rules, most specific first so "energy drink" beats "drink". */
 const RULES: Array<{ category: SláinteCategory; keywords: string[]; confidence: CategoryConfidence }> = [
   { category: "energy_drinks", keywords: ["energy drink", "energy-drink"], confidence: "high" },
@@ -186,6 +190,7 @@ export function classifyCategory(input: {
   const alcoholFree = ALCOHOL_FREE_PATTERN.test(nameAndBrand);
   if (
     !alcoholFree &&
+    !ALCOHOL_LOOKALIKE_PATTERN.test(nameAndBrand) &&
     (ALCOHOL_PATTERN.test(nameAndBrand) ||
       ALCOHOL_BRAND_PATTERN.test(nameAndBrand) ||
       ALCOHOL_INGREDIENT_PATTERN.test(input.ingredientsText ?? ""))
