@@ -149,7 +149,23 @@ export const SCORE_CAPS = {
   processedMeatMax: 74,
   /** A processed meat with sulphites, nitrites or phosphate binders stays in Poor. */
   preservedMeatMax: 49,
+  /** A chocolate-style protein bar is confectionery, scored like a chocolate bar. */
+  junkProteinBarMax: 24,
 } as const;
+
+/**
+ * Chocolate-style protein bars: a protein bar whose pack or ingredients show
+ * chocolate or cocoa plus a sweetener, polyol or palm fat. These are
+ * confectionery with added protein isolate, so they share the chocolate bar cap.
+ */
+export function isJunkProteinBar(text: string, ingredients: string): boolean {
+  const all = `${text} ${ingredients}`.toLowerCase();
+  if (!/protein/.test(all) || !/\bbars?\b/.test(text.toLowerCase())) return false;
+  if (!/chocolate|cocoa|cacao/.test(all)) return false;
+  return /maltitol|sucralose|acesulfame|aspartame|stevi|erythritol|xylitol|sorbitol|isomalt|polydextrose|lactitol|\bpalm\b|e95[0-9]|e96[0-9]|e420|e421/.test(
+    all,
+  );
+}
 
 /**
  * Sausages, cured and reformed meats. Their protein flatters the nutrition
