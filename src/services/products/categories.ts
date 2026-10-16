@@ -14,6 +14,14 @@ import {
   NON_FOOD_NAME_PATTERN,
   looksLikeInciList,
 } from "@/services/score/cosmeticScore";
+import {
+  ALCOHOL_BRAND_PATTERN,
+  ALCOHOL_FREE_PATTERN,
+  ALCOHOL_INGREDIENT_PATTERN,
+  ALCOHOL_PATTERN,
+  BEVERAGE_NAME_PATTERN,
+} from "@/services/score/thresholds";
+
 
 
 export const SLÁINTE_CATEGORIES = [
@@ -59,8 +67,12 @@ export const SLÁINTE_CATEGORIES = [
   "eggs",
   "potatoes",
   "deli_meats",
+  "alcoholic_drinks",
+  "beverages",
+  "food",
   "other",
   "unknown",
+
 
 
 ] as const;
@@ -168,6 +180,19 @@ export function classifyCategory(input: {
     return { category: "personal_care", confidence: "medium", matchedSource: "ingredient list" };
   }
 
+  // 4. Alcohol is kept and scored (capped in Bad); alcohol-free versions are
+  //    filed as drinks so the beverage sugar and sweetener rules apply.
+  const nameAndBrand = [input.productName ?? "", input.brand ?? ""].join(" ");
+  const alcoholFree = ALCOHOL_FREE_PATTERN.test(nameAndBrand);
+  if (
+    !alcoholFree &&
+    (ALCOHOL_PATTERN.test(nameAndBrand) ||
+      ALCOHOL_BRAND_PATTERN.test(nameAndBrand) ||
+      ALCOHOL_INGREDIENT_PATTERN.test(input.ingredientsText ?? ""))
+  ) {
+    return { category: "alcoholic_drinks", confidence: "high", matchedSource: nameAndBrand };
+  }
+
   for (const rule of RULES) {
     for (const keyword of rule.keywords) {
       const hit = haystacks.find((value) => value.includes(keyword));
@@ -177,13 +202,24 @@ export function classifyCategory(input: {
     }
   }
 
+  if (alcoholFree || BEVERAGE_NAME_PATTERN.test(nameAndBrand)) {
+    return { category: "beverages", confidence: "medium", matchedSource: nameAndBrand };
+  }
+
   // The general product catalogue mixes shelves, so an unmatched pack from it is
   // recorded as non-food without claiming which shelf it belongs to.
   if (input.source && HOUSEHOLD_SOURCES.includes(input.source) && !input.hasNutrition) {
     return { category: "non_food_other", confidence: "low", matchedSource: input.source };
   }
 
+  // 5. A food with a full nutrition panel but no aisle match still scores on the
+  //    general food scale rather than sitting unscored.
+  if (input.hasNutrition) {
+    return { category: "food", confidence: "low", matchedSource: "nutrition panel" };
+  }
+
   return { category: "unknown", confidence: "none", matchedSource: null };
+
 
 
 }
