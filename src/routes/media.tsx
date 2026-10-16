@@ -1,3 +1,4 @@
+import proteinPerDay from "@/assets/journal/protein-per-day-share.jpg.asset.json";
 import naturalSweeteners from "@/assets/journal/natural-sweeteners-share.jpg.asset.json";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -53,6 +54,7 @@ const batchPosts = BATCH.filter((a) => !a.landing).map((a) => ({
 
 // Daily blog run first (newest at the top), then the reference guides batch.
 const dailyPosts = [
+  {"label": "Nutrition", "title": "How Much Protein Do You Actually Need Per Day?", "body": "From protein yoghurts to shakes and bars, protein is everywhere. But how much do you actually need? We look at the science and real Irish supermarket foods.", "to": "/learn/how-much-protein-per-day", "image": proteinPerDay.url, "alt": "Porridge oats, yoghurt, eggs, chickpeas, milk and chicken on a stone kitchen counter"},
   {"label": "Nutrition", "title": "Honey vs Sugar vs Maple Syrup: Are Natural Sweeteners Actually Healthier?", "body": "Honey, maple syrup and date syrup are often promoted as healthier alternatives to sugar. We compared real Irish supermarket products to see whether the labels support that reputation.", "to": "/learn/honey-vs-sugar-vs-maple-syrup", "image": naturalSweeteners.url, "alt": "Four bowls of white sugar, honey, maple syrup and date syrup"},
   { label: "Nutrition", title: "How Much Sugar Is Too Much? Reading Irish Food Labels", body: "A can of Coca-Cola contains 35g of sugar, but the label says that’s 39% of your daily reference intake. We explain why that percentage doesn’t tell the whole story.", to: "/learn/how-much-sugar-is-too-much", image: sugarGuide.url, alt: "Cola, orange juice and natural yoghurt beside an of which sugars label" },
   {
