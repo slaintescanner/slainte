@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Make the daily blog dates consecutive and confirm whether the protein bar comparison has scored good and bad examples.
+- [x] Daily blog dates made consecutive from 21 September to 19 October, review dates preserved and visible/structured dates verified; protein bar article confirmed to contain nutrition tables but no scored good/bad pair.
 
 - [x] Catalogue verified at 100,236 unique barcodes after removing two confirmed pet foods; future source/cache/manual imports excluded, full deterministic audit found 95,780 scorable and 4,456 unscored, 2,308 nutrition warnings; 48,480 swap profiles refreshed, 1,675 obsolete profiles removed; authenticated product score and excluded pet lookup checked. Label-by-label verification is not claimed.
 
