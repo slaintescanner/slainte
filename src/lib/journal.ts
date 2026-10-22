@@ -25,7 +25,7 @@ import proteinYoghurt from "@/assets/journal/protein-yoghurt-share.jpg.asset.jso
 import breakfastCereal from "@/assets/journal/breakfast-cereal-share.jpg.asset.json";
 import sugarGuide from "@/assets/journal/sugar-guide-share.jpg.asset.json";
 import granolaMuesli from "@/assets/journal/granola-muesli-share.jpg.asset.json";
-import { BATCH, BATCH_PUBLISHED, batchImage, linkLabel } from "./journal-batch";
+import { BATCH, DAILY, publishedOf, batchImage, linkLabel } from "./journal-batch";
 
 export type Link = { label: string; to: string };
 export type Source = { label: string; href: string };
@@ -382,11 +382,11 @@ export const JOURNAL: Record<string, JournalEntry> = {
   },
 };
 
-for (const a of BATCH) {
+for (const a of [...BATCH, ...DAILY]) {
   JOURNAL[a.slug] = {
     image: batchImage(a),
-    published: BATCH_PUBLISHED,
-    updated: BATCH_PUBLISHED,
+    published: publishedOf(a),
+    updated: publishedOf(a),
     related: a.related.map((to) => ({ label: linkLabel(to), to })),
     sources: a.sources,
   };

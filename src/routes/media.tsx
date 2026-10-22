@@ -33,7 +33,7 @@ import journalSucralose from "@/assets/journal/sucralose-hero.jpg";
 import journalHighProtein from "@/assets/journal/high-protein-hero.jpg";
 import sugarGuide from "@/assets/journal/sugar-guide-share.jpg.asset.json";
 import granolaMuesli from "@/assets/journal/granola-muesli-share.jpg.asset.json";
-import { BATCH, batchImage } from "@/lib/journal-batch";
+import { BATCH, DAILY, batchImage } from "@/lib/journal-batch";
 
 const title = "Irish Food & Nutrition Guides | Sláinte Journal";
 const description =
@@ -54,6 +54,14 @@ const batchPosts = BATCH.filter((a) => !a.landing).map((a) => ({
 
 // Daily blog run first (newest at the top), then the reference guides batch.
 const dailyPosts = [
+  ...[...DAILY].reverse().map((a) => ({
+    label: a.category ?? "Journal",
+    title: a.h1,
+    body: a.card ?? a.description,
+    to: a.slug,
+    image: batchImage(a),
+    alt: `Illustration for ${a.h1}`,
+  })),
   {"label": "Nutrition", "title": "How Much Protein Do You Actually Need Per Day?", "body": "From protein yoghurts to shakes and bars, protein is everywhere. But how much do you actually need? We look at the science and real Irish supermarket foods.", "to": "/learn/how-much-protein-per-day", "image": proteinPerDay.url, "alt": "Porridge oats, yoghurt, eggs, chickpeas, milk and chicken on a stone kitchen counter"},
   {"label": "Nutrition", "title": "Honey vs Sugar vs Maple Syrup: Are Natural Sweeteners Actually Healthier?", "body": "Honey, maple syrup and date syrup are often promoted as healthier alternatives to sugar. We compared real Irish supermarket products to see whether the labels support that reputation.", "to": "/learn/honey-vs-sugar-vs-maple-syrup", "image": naturalSweeteners.url, "alt": "Four bowls of white sugar, honey, maple syrup and date syrup"},
   { label: "Nutrition", title: "How Much Sugar Is Too Much? Reading Irish Food Labels", body: "A can of Coca-Cola contains 35g of sugar, but the label says that’s 39% of your daily reference intake. We explain why that percentage doesn’t tell the whole story.", to: "/learn/how-much-sugar-is-too-much", image: sugarGuide.url, alt: "Cola, orange juice and natural yoghurt beside an of which sugars label" },

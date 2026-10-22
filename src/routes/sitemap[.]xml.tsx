@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { BATCH, BATCH_PUBLISHED } from "@/lib/journal-batch";
+import { BATCH, BATCH_PUBLISHED, DAILY, publishedOf } from "@/lib/journal-batch";
 
 const paths = [
   "/",
@@ -63,6 +63,7 @@ const paths = [
   "/terms",
   "/cookies",
   ...BATCH.map((a) => a.slug),
+  ...DAILY.map((a) => a.slug),
 ];
 
 const lastmod: Record<string, string> = {
@@ -124,6 +125,7 @@ const lastmod: Record<string, string> = {
   "/terms": "2026-09-02",
   "/cookies": "2026-09-15",
   ...Object.fromEntries(BATCH.map((a) => [a.slug, BATCH_PUBLISHED])),
+  ...Object.fromEntries(DAILY.map((a) => [a.slug, publishedOf(a)])),
 };
 
 export const Route = createFileRoute("/sitemap.xml")({

@@ -1,5 +1,5 @@
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, pageHead } from "@/lib/seo";
-import { BATCH_PUBLISHED, type BatchArticle } from "@/lib/journal-batch";
+import { publishedOf, type BatchArticle } from "@/lib/journal-batch";
 
 const SITE = "https://tryslainte.com";
 
@@ -32,7 +32,7 @@ export function batchHead(article: BatchArticle) {
         headline: article.h1,
         description: article.description,
         path: article.slug,
-        reviewed: BATCH_PUBLISHED,
+        reviewed: publishedOf(article),
       }),
     );
   }
