@@ -1205,7 +1205,7 @@
     "href": "https://tryslainte.com/methodology?category=food"
    }
   ],
-  "category": "Product comparisons / Labels",
+  "category": "Labels",
   "landing": false,
   "related": [
    "/learn/food-labels",
@@ -1841,7 +1841,7 @@
     "href": "https://tryslainte.com/methodology?category=food"
    }
   ],
-  "category": "Nutrition & Product Comparisons",
+  "category": "Nutrition",
   "landing": false,
   "related": [
    "/learn/high-protein",
@@ -2513,7 +2513,7 @@
     "href": "https://tryslainte.com/methodology?category=food"
    }
   ],
-  "category": "Nutrition & Product Comparisons",
+  "category": "Nutrition",
   "landing": false,
   "related": [
    "/learn/high-protein",
@@ -4081,6 +4081,7 @@
    "/learn/slainte-vs-yuka",
    "/learn/food-scanner-apps-ireland",
    "/learn/why-food-scanner-scores-differ",
+   "/learn/nova-food-groups-irish-supermarket-examples",
    "/methodology?category=food"
   ],
   "img": "yuka-vs-slainte",
