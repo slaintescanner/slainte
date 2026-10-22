@@ -38,38 +38,6 @@ export const SCORE_EXAMPLES: Record<string, { title: string; intro: string; item
       },
     ],
   },
-  bars: {
-    title: "A good one and a bad one: real scores",
-    intro: "Two bars from the table above, scored by the same rules as a barcode scan. Chocolate-coated bars sit under a ceiling, so neither one is a health food.",
-    items: [
-      {
-        label: "The better one", serving: "40 g",
-        source: "https://www.tesco.ie/shop/en-IE/search?query=nature%20valley%20protein%20peanut%20chocolate",
-        note: "The most sugar in the group, but peanuts come first and there are no sweeteners.",
-        product: p({
-          id: "journal-nature-valley-protein", barcode: "", name: "Protein Peanut & Chocolate Bar", brand: "Nature Valley",
-          category: "Protein bars",
-          ingredientsText: "Roasted peanuts (35%), soy protein isolate, oligofructose, glucose syrup, milk chocolate (sugar, cocoa butter, whole milk powder, cocoa mass, emulsifier (soy lecithin), natural flavouring), palm kernel oil, sugar, fructose, humectant (glycerol), salt, natural flavouring",
-          additives: ["E322", "E422"],
-          nutriments: { energyKcal100g: 490, fat100g: 29, saturatedFat100g: 7.5, sugars100g: 17.3, protein100g: 25.5, fibre100g: 11, salt100g: 0.9 },
-          source: "Retailer label",
-        }),
-      },
-      {
-        label: "The bad one", serving: "60 g",
-        source: "https://www.tesco.ie/shop/en-IE/search?query=grenade%20carb%20killa%20salted%20caramel",
-        note: "1.3 g sugar per bar, but 18 g polyols, sucralose and palm fat.",
-        product: p({
-          id: "journal-grenade-salted-caramel", barcode: "", name: "Carb Killa Chocolate Chip Salted Caramel", brand: "Grenade",
-          category: "Protein bars",
-          ingredientsText: "Milk protein, bovine collagen hydrolysate, humectant (glycerol), milk chocolate with sweetener (13%) (sweetener: maltitol; cocoa butter, whole milk powder, cocoa mass, emulsifier: soy lecithin), palm fat, soy crisps, polydextrose, sweetener (sucralose), salt, flavouring",
-          additives: ["E422", "E965", "E322", "E1200", "E955"],
-          nutriments: { energyKcal100g: 370, fat100g: 15, saturatedFat100g: 9, sugars100g: 2.2, protein100g: 35, fibre100g: 4, salt100g: 0.6 },
-          source: "Retailer label",
-        }),
-      },
-    ],
-  },
 };
 
 export const scoreOf = (product: Product) => (meetsFoodMinimumData(product) ? calculateFoodScore(product) : null);
