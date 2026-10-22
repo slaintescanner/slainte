@@ -33,7 +33,7 @@ export type Source = { label: string; href: string };
 export type JournalEntry = {
   /** Hero image shown on the article (and used for sharing / Article schema). */
   image?: string;
-  /** Real dates from the article's edit history (YYYY-MM-DD). */
+  /** Editorial publication schedule and separate review dates (YYYY-MM-DD). */
   published: string;
   updated: string;
   /** Related reading appended near the bottom of the article. */
