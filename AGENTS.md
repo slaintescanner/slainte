@@ -15,4 +15,5 @@
 - Supplements (capsules, tablets, softgels, gummies) score via src/services/score/supplementScore.ts, checked after cosmetics and before food; bars/shakes with a real nutrition panel stay on food — supplements rarely declare per 100 g nutrition.
 - /methodology switches content with the `?category=food|cosmetics|supplements` search param (src/components/nura/methodology-tabs.tsx); product pages deep-link to their tab, and worked examples are computed live from real labels so copy cannot drift from the code.
 - Daily Journal articles use dedicated leaf routes and the shared article components, with dates, sources and related reading in JOURNAL; keep the daily run before the reference batch so new daily posts remain prominent.
+- Journal publication dates follow the editorial schedule independently of review dates; central JOURNAL metadata drives visible and structured dates so label provenance is preserved when scheduling changes.
 - Journal product-score examples keep verified label data and provenance in browser-safe modules and calculate through the existing engine with its minimum-data gate; this prevents editorial scores drifting from product scoring.
