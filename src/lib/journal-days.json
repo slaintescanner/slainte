@@ -511,7 +511,8 @@
       "/methodology?category=food"
     ],
     "img": "natural-organic-healthy",
-    "published": "2026-10-17",
+    "published": "2026-10-14",
+    "updated": "2026-10-17",
     "card": "Natural, organic, high protein and healthy sound like similar promises. They are not. We separate regulated claims from general marketing and show which details deserve your attention."
   },
   {
@@ -1215,7 +1216,8 @@
       "/methodology?category=food"
     ],
     "img": "compare-two-food-labels",
-    "published": "2026-10-18",
+    "published": "2026-10-15",
+    "updated": "2026-10-18",
     "card": "Two tomato pasta sauces, two sets of numbers. We compare Tesco and Dolmio using equal weights and show why serving sizes can make similar foods look different."
   },
   {
@@ -1851,7 +1853,8 @@
       "/methodology?category=food"
     ],
     "img": "best-protein-bars-ireland",
-    "published": "2026-10-19",
+    "published": "2026-10-16",
+    "updated": "2026-10-19",
     "card": "Five protein bars can all look like smart snacks. Their labels reveal big differences in protein, fibre, sugar, saturated fat and sugar alcohols."
   },
   {
@@ -2528,7 +2531,8 @@
       "/methodology?category=food"
     ],
     "img": "best-protein-yoghurts-ireland",
-    "published": "2026-10-20",
+    "published": "2026-10-17",
+    "updated": "2026-10-20",
     "card": "A natural yoghurt and a flavoured protein pot can both contain 10g protein per 100g. What separates them? We compare six specific Irish supermarket listings."
   },
   {
@@ -3313,7 +3317,8 @@
       "/methodology?category=food"
     ],
     "img": "nova-food-groups",
-    "published": "2026-10-21",
+    "published": "2026-10-18",
+    "updated": "2026-10-21",
     "card": "Oats, frozen veg, cheese, bread and protein bars can sit in different NOVA groups. We work through 12 everyday food examples and show why processing is not the whole nutritional picture."
   },
   {
@@ -4089,7 +4094,8 @@
       "/methodology?category=food"
     ],
     "img": "yuka-vs-slainte",
-    "published": "2026-10-22",
+    "published": "2026-10-19",
+    "updated": "2026-10-22",
     "card": "Two food scanners can read the same label and return different scores. Here are the published weights, additive rules, organic bonus and processing checks behind Yuka and Sláinte."
   }
 ]

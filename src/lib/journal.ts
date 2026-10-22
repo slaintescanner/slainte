@@ -88,12 +88,12 @@ const L = {
 };
 
 export const JOURNAL: Record<string, JournalEntry> = {
-  "/learn/how-much-protein-per-day": {"image": `https://tryslainte.com${proteinPerDay.url}`, "published": "2026-10-16", "updated": "2026-10-16", "related": [{"label": "High Protein Doesn't Always Mean Healthy", "to": "/learn/high-protein"}, {"label": "How to Read a Food Label in Ireland", "to": "/learn/food-labels"}, {"label": "How to Read an Ingredients List in Ireland", "to": "/learn/ingredients-list-ireland"}, {"label": "Breakfast Cereal: What Actually Makes One Better Than Another?", "to": "/learn/how-to-choose-breakfast-cereal"}, {"label": "How the Sláinte Score Works", "to": "/methodology?category=food"}], "sources": [{"label": "European Food Safety Authority: Scientific Opinion on Dietary Reference Values for Protein", "href": "https://www.efsa.europa.eu/en/press/news/120209"}, {"label": "EFSA Journal: Dietary Reference Values for Protein", "href": "https://doi.org/10.2903/j.efsa.2012.2557"}, {"label": "International Society of Sports Nutrition: Position Stand on Protein and Exercise", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/"}, {"label": "HSE Ireland: How to Eat Well", "href": "https://www.hse.ie/living-well/healthy-eating/how-to-eat-well/"}, {"label": "HSE Ireland: Healthy Eating for Older Adults", "href": "https://www.hse.ie/eng/about/who/healthwellbeing/our-priority-programmes/heal/food-pyramid-images/healthy-eating-for-older-adults-booklet.pdf"}, {"label": "European Union: Regulation (EC) No 1924/2006", "href": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1924"}, {"label": "European Union: Regulation (EU) No 1169/2011", "href": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj/eng"}, {"label": "Tesco Ireland: Flahavan's Organic Porridge Oats 1kg", "href": "https://www.tesco.ie/shop/en-IE/products/251980520"}, {"label": "Tesco Ireland: Avonmore Fresh Whole Milk 1 Litre", "href": "https://www.tesco.ie/shop/en-IE/products/250004452"}, {"label": "Tesco Ireland: Glenisk Natural Fat Free Protein Yoghurt 500g", "href": "https://www.tesco.ie/shop/en-IE/products/288138287"}, {"label": "Tesco Ireland: Tesco Chickpeas in Water 400g", "href": "https://www.tesco.ie/shop/en-IE/products/262490576"}, {"label": "Tesco Ireland: Glenisk Luxury High Protein Cottage Cheese 320g", "href": "https://www.tesco.ie/shop/en-IE/products/323931441"}]},
-  "/learn/honey-vs-sugar-vs-maple-syrup": {"image": `https://tryslainte.com${naturalSweeteners.url}`, "published": "2026-10-15", "updated": "2026-10-15", "related": [{"label": "“No Added Sugar” Does Not Mean “No Sugar”", "to": "/learn/no-added-sugar-meaning"}, {"label": "Is Sugar-Free Really Better for You?", "to": "/learn/is-sugar-free-better-for-you"}, {"label": "How to Read an Ingredients List in Ireland", "to": "/learn/ingredients-list-ireland"}, {"label": "Breakfast Cereal: What Actually Makes One Better Than Another?", "to": "/learn/how-to-choose-breakfast-cereal"}, {"label": "How the Sláinte Score Works", "to": "/methodology?category=food"}], "sources": [{"label": "World Health Organization: Sugars and Dental Caries", "href": "https://www.who.int/news-room/fact-sheets/detail/sugars-and-dental-caries/"}, {"label": "World Health Organization: Sugars Intake for Adults and Children", "href": "https://www.who.int/publications/i/item/9789241549028"}, {"label": "European Food Safety Authority: Added and Free Sugars Should Be as Low as Possible", "href": "https://www.efsa.europa.eu/en/news/added-and-free-sugars-should-be-low-possible"}, {"label": "Food Safety Authority of Ireland: Food Labelling", "href": "https://www.fsai.ie/consumer-advice/food-labelling"}, {"label": "Food Safety Authority of Ireland: Infant Botulism and Honey", "href": "https://www.fsai.ie/business-advice/running-a-food-business/food-safety-and-hygiene/microbiological-hazards/infant-botulism-and-honey"}, {"label": "Tesco Ireland: Gem Granulated Sugar 1kg", "href": "https://www.tesco.ie/shop/en-IE/products/260702405"}, {"label": "Tesco Ireland: Tesco Clear Honey 454g", "href": "https://www.tesco.ie/shop/en-IE/products/254850860"}, {"label": "Tesco Ireland: Tesco Finest Grade A Dark Maple Syrup 330g", "href": "https://www.tesco.ie/shop/en-IE/products/313162571"}, {"label": "Tesco Ireland: Biona Organic Squeezy Date Syrup 350g", "href": "https://www.tesco.ie/shop/en-IE/products/317987838"}, {"label": "Tesco Ireland: Clarks Original Maple Syrup 180ml", "href": "https://www.tesco.ie/shop/en-IE/products/265485175"}]},
-  "/learn/how-much-sugar-is-too-much": {"image": `https://tryslainte.com${sugarGuide.url}`, "published": "2026-10-13", "updated": "2026-10-13", "related": [{"label": "Breakfast Cereal: What Actually Makes One Better Than Another?", "to": "/learn/how-to-choose-breakfast-cereal"}, {"label": "What Does \"No Added Sugar\" Actually Mean?", "to": "/learn/no-added-sugar-meaning"}, {"label": "How to Read an Ingredients List in Ireland", "to": "/learn/ingredients-list-ireland"}, {"label": "Is Sugar-Free Really Better for You?", "to": "/learn/is-sugar-free-better-for-you"}, {"label": "Plain vs Flavoured Yoghurt: Where Does the Sugar Come From?", "to": "/learn/plain-vs-flavoured-yoghurt"}, {"label": "How to Read a Food Label", "to": "/learn/food-labels"}], "sources": [{"label": "World Health Organization: Healthy Diet", "href": "https://www.who.int/en/news-room/fact-sheets/detail/healthy-diet"}, {"label": "World Health Organization: Sugars Intake for Adults and Children", "href": "https://www.who.int/publications/i/item/9789241549028"}, {"label": "European Union: Regulation (EU) No 1169/2011", "href": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj/eng"}, {"label": "European Union: Regulation (EC) No 1924/2006", "href": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1924"}, {"label": "Food Safety Authority of Ireland: Nutrition and Health Claims", "href": "https://www.fsai.ie/enforcement-and-legislation/legislation/food-legislation/nutrition-and-health-claims"}, {"label": "Tesco Ireland: Coca-Cola Original Taste 330ml", "href": "https://www.tesco.ie/shop/en-IE/products/254855716"}, {"label": "Tesco Ireland: Tesco 100% Pure Orange Juice Smooth 1 Litre", "href": "https://www.tesco.ie/shop/en-IE/products/259151850"}, {"label": "Tesco Ireland: Avonmore Fresh Whole Milk 1 Litre", "href": "https://www.tesco.ie/shop/en-IE/products/250004452"}, {"label": "National Dairy Council Ireland: Does Milk Contain Sugar?", "href": "https://ndc.ie/accordion/does-milk-contain-sugar/"}, {"label": "Avonmore: Fresh Milk — manufacturer nutrition information", "href": "https://avonmore.ie/our-products/fresh-milk/"}]},
+  "/learn/how-much-protein-per-day": {"image": `https://tryslainte.com${proteinPerDay.url}`, "published": "2026-10-13", "updated": "2026-10-16", "related": [{"label": "High Protein Doesn't Always Mean Healthy", "to": "/learn/high-protein"}, {"label": "How to Read a Food Label in Ireland", "to": "/learn/food-labels"}, {"label": "How to Read an Ingredients List in Ireland", "to": "/learn/ingredients-list-ireland"}, {"label": "Breakfast Cereal: What Actually Makes One Better Than Another?", "to": "/learn/how-to-choose-breakfast-cereal"}, {"label": "How the Sláinte Score Works", "to": "/methodology?category=food"}], "sources": [{"label": "European Food Safety Authority: Scientific Opinion on Dietary Reference Values for Protein", "href": "https://www.efsa.europa.eu/en/press/news/120209"}, {"label": "EFSA Journal: Dietary Reference Values for Protein", "href": "https://doi.org/10.2903/j.efsa.2012.2557"}, {"label": "International Society of Sports Nutrition: Position Stand on Protein and Exercise", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/"}, {"label": "HSE Ireland: How to Eat Well", "href": "https://www.hse.ie/living-well/healthy-eating/how-to-eat-well/"}, {"label": "HSE Ireland: Healthy Eating for Older Adults", "href": "https://www.hse.ie/eng/about/who/healthwellbeing/our-priority-programmes/heal/food-pyramid-images/healthy-eating-for-older-adults-booklet.pdf"}, {"label": "European Union: Regulation (EC) No 1924/2006", "href": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1924"}, {"label": "European Union: Regulation (EU) No 1169/2011", "href": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj/eng"}, {"label": "Tesco Ireland: Flahavan's Organic Porridge Oats 1kg", "href": "https://www.tesco.ie/shop/en-IE/products/251980520"}, {"label": "Tesco Ireland: Avonmore Fresh Whole Milk 1 Litre", "href": "https://www.tesco.ie/shop/en-IE/products/250004452"}, {"label": "Tesco Ireland: Glenisk Natural Fat Free Protein Yoghurt 500g", "href": "https://www.tesco.ie/shop/en-IE/products/288138287"}, {"label": "Tesco Ireland: Tesco Chickpeas in Water 400g", "href": "https://www.tesco.ie/shop/en-IE/products/262490576"}, {"label": "Tesco Ireland: Glenisk Luxury High Protein Cottage Cheese 320g", "href": "https://www.tesco.ie/shop/en-IE/products/323931441"}]},
+  "/learn/honey-vs-sugar-vs-maple-syrup": {"image": `https://tryslainte.com${naturalSweeteners.url}`, "published": "2026-10-12", "updated": "2026-10-15", "related": [{"label": "“No Added Sugar” Does Not Mean “No Sugar”", "to": "/learn/no-added-sugar-meaning"}, {"label": "Is Sugar-Free Really Better for You?", "to": "/learn/is-sugar-free-better-for-you"}, {"label": "How to Read an Ingredients List in Ireland", "to": "/learn/ingredients-list-ireland"}, {"label": "Breakfast Cereal: What Actually Makes One Better Than Another?", "to": "/learn/how-to-choose-breakfast-cereal"}, {"label": "How the Sláinte Score Works", "to": "/methodology?category=food"}], "sources": [{"label": "World Health Organization: Sugars and Dental Caries", "href": "https://www.who.int/news-room/fact-sheets/detail/sugars-and-dental-caries/"}, {"label": "World Health Organization: Sugars Intake for Adults and Children", "href": "https://www.who.int/publications/i/item/9789241549028"}, {"label": "European Food Safety Authority: Added and Free Sugars Should Be as Low as Possible", "href": "https://www.efsa.europa.eu/en/news/added-and-free-sugars-should-be-low-possible"}, {"label": "Food Safety Authority of Ireland: Food Labelling", "href": "https://www.fsai.ie/consumer-advice/food-labelling"}, {"label": "Food Safety Authority of Ireland: Infant Botulism and Honey", "href": "https://www.fsai.ie/business-advice/running-a-food-business/food-safety-and-hygiene/microbiological-hazards/infant-botulism-and-honey"}, {"label": "Tesco Ireland: Gem Granulated Sugar 1kg", "href": "https://www.tesco.ie/shop/en-IE/products/260702405"}, {"label": "Tesco Ireland: Tesco Clear Honey 454g", "href": "https://www.tesco.ie/shop/en-IE/products/254850860"}, {"label": "Tesco Ireland: Tesco Finest Grade A Dark Maple Syrup 330g", "href": "https://www.tesco.ie/shop/en-IE/products/313162571"}, {"label": "Tesco Ireland: Biona Organic Squeezy Date Syrup 350g", "href": "https://www.tesco.ie/shop/en-IE/products/317987838"}, {"label": "Tesco Ireland: Clarks Original Maple Syrup 180ml", "href": "https://www.tesco.ie/shop/en-IE/products/265485175"}]},
+  "/learn/how-much-sugar-is-too-much": {"image": `https://tryslainte.com${sugarGuide.url}`, "published": "2026-10-11", "updated": "2026-10-13", "related": [{"label": "Breakfast Cereal: What Actually Makes One Better Than Another?", "to": "/learn/how-to-choose-breakfast-cereal"}, {"label": "What Does \"No Added Sugar\" Actually Mean?", "to": "/learn/no-added-sugar-meaning"}, {"label": "How to Read an Ingredients List in Ireland", "to": "/learn/ingredients-list-ireland"}, {"label": "Is Sugar-Free Really Better for You?", "to": "/learn/is-sugar-free-better-for-you"}, {"label": "Plain vs Flavoured Yoghurt: Where Does the Sugar Come From?", "to": "/learn/plain-vs-flavoured-yoghurt"}, {"label": "How to Read a Food Label", "to": "/learn/food-labels"}], "sources": [{"label": "World Health Organization: Healthy Diet", "href": "https://www.who.int/en/news-room/fact-sheets/detail/healthy-diet"}, {"label": "World Health Organization: Sugars Intake for Adults and Children", "href": "https://www.who.int/publications/i/item/9789241549028"}, {"label": "European Union: Regulation (EU) No 1169/2011", "href": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj/eng"}, {"label": "European Union: Regulation (EC) No 1924/2006", "href": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1924"}, {"label": "Food Safety Authority of Ireland: Nutrition and Health Claims", "href": "https://www.fsai.ie/enforcement-and-legislation/legislation/food-legislation/nutrition-and-health-claims"}, {"label": "Tesco Ireland: Coca-Cola Original Taste 330ml", "href": "https://www.tesco.ie/shop/en-IE/products/254855716"}, {"label": "Tesco Ireland: Tesco 100% Pure Orange Juice Smooth 1 Litre", "href": "https://www.tesco.ie/shop/en-IE/products/259151850"}, {"label": "Tesco Ireland: Avonmore Fresh Whole Milk 1 Litre", "href": "https://www.tesco.ie/shop/en-IE/products/250004452"}, {"label": "National Dairy Council Ireland: Does Milk Contain Sugar?", "href": "https://ndc.ie/accordion/does-milk-contain-sugar/"}, {"label": "Avonmore: Fresh Milk — manufacturer nutrition information", "href": "https://avonmore.ie/our-products/fresh-milk/"}]},
   "/learn/granola-vs-muesli": {
     "image": `https://tryslainte.com${granolaMuesli.url}`,
-    "published": "2026-10-11",
+    "published": "2026-10-10",
     "updated": "2026-10-11",
     "related": [
         {
@@ -169,7 +169,7 @@ export const JOURNAL: Record<string, JournalEntry> = {
     ]
 },
   "/learn/how-to-choose-breakfast-cereal": {
-    image: `https://tryslainte.com${breakfastCereal.url}`, published: "2026-10-10", updated: "2026-10-10",
+    image: `https://tryslainte.com${breakfastCereal.url}`, published: "2026-10-09", updated: "2026-10-10",
     related: [L.labels, L.list, L.highProtein, L.upf, { label: "protein yoghurt", to: "/learn/protein-yoghurt" }, { label: "Irish breakfast cereals compared", to: "/learn/irish-breakfast-cereals-compared" }, { label: "compare cereals", to: "/compare/cereal" }, L.scan],
     sources: [
       { label: "FSAI (2020): Breakfast cereals and yogurts marketed in Ireland — original report and Healthier Choice criteria", href: "https://www.fsai.ie/getmedia/63880a71-0068-4848-adca-394c2d19c5ba/9692_fsai-sci-report-on-breakfast-cereals_fa1_accessible.pdf?ext=.pdf" },
@@ -182,7 +182,7 @@ export const JOURNAL: Record<string, JournalEntry> = {
     ],
   },
   "/learn/protein-yoghurt": {
-    image: `https://tryslainte.com${proteinYoghurt.url}`, published: "2026-10-09", updated: "2026-10-09",
+    image: `https://tryslainte.com${proteinYoghurt.url}`, published: "2026-10-08", updated: "2026-10-09",
     related: [L.highProtein, { label: "plain vs flavoured yoghurt", to: "/learn/plain-vs-flavoured-yoghurt" }, L.sweeteners, L.labels, L.list, L.bars, L.scan],
     sources: [
       S.claimsReg, S.fic,
@@ -198,7 +198,7 @@ export const JOURNAL: Record<string, JournalEntry> = {
     ],
   },
   "/learn/are-seed-oils-bad-for-you": {
-    image: seedOils, published: "2026-10-08", updated: "2026-10-08",
+    image: seedOils, published: "2026-10-07", updated: "2026-10-08",
     related: [L.upf, L.list, L.labels, L.maltodextrin, L.highProtein, L.scan],
     sources: [
       { label: "WHO: Saturated fatty acid and trans-fatty acid intake for adults and children — guideline (2023)", href: "https://www.who.int/publications/i/item/9789240073630" },
@@ -211,7 +211,7 @@ export const JOURNAL: Record<string, JournalEntry> = {
     ],
   },
   "/learn/maltodextrin": {
-    image: `https://tryslainte.com${maltodextrin.url}`, published: "2026-10-07", updated: "2026-10-07",
+    image: `https://tryslainte.com${maltodextrin.url}`, published: "2026-10-06", updated: "2026-10-07",
     related: [L.list, L.labels, L.upf, L.highProtein, L.bars, L.eNumbers, L.scan],
     sources: [
       S.fic,
@@ -225,7 +225,7 @@ export const JOURNAL: Record<string, JournalEntry> = {
     ],
   },
   "/learn/sodium-nitrite-e250": {
-    image: nitrite, published: "2026-10-06", updated: "2026-10-06",
+    image: nitrite, published: "2026-10-05", updated: "2026-10-06",
     related: [L.preservatives, L.common, L.eNumbers, L.list, L.labels, L.upf, L.scan],
     sources: [
       { label: "FSAI: Nitrates and nitrites", href: "https://www.fsai.ie/business-advice/running-a-food-business/food-safety-and-hygiene/additives/nitrates-and-nitrites" },
@@ -238,7 +238,7 @@ export const JOURNAL: Record<string, JournalEntry> = {
     ],
   },
   "/learn/msg-e621": {
-    image: msg, published: "2026-10-05", updated: "2026-10-05",
+    image: msg, published: "2026-10-04", updated: "2026-10-05",
     related: [L.eNumbers, L.common, L.list, L.labels, L.scan],
     sources: [
       { label: "EFSA: EFSA reviews safety of glutamates added to food (12 July 2017)", href: "https://www.efsa.europa.eu/en/press/news/170712" },
@@ -251,7 +251,7 @@ export const JOURNAL: Record<string, JournalEntry> = {
     ],
   },
   "/learn/acesulfame-k-e950": {
-    image: acesulfame, published: "2026-10-04", updated: "2026-10-04",
+    image: acesulfame, published: "2026-10-03", updated: "2026-10-04",
     related: [L.sweeteners, L.aspartame, L.sucralose, L.common, L.list, L.scan],
     sources: [
       { label: "EFSA: Sweeteners", href: "https://www.efsa.europa.eu/en/topics/topic/sweeteners" },
@@ -262,7 +262,7 @@ export const JOURNAL: Record<string, JournalEntry> = {
     ],
   },
   "/learn/sucralose-e955": {
-    image: sucralose, published: "2026-10-03", updated: "2026-10-03",
+    image: sucralose, published: "2026-10-02", updated: "2026-10-03",
     related: [L.acesulfame, L.sweeteners, L.aspartame, L.eNumbers, L.common, L.list, L.scan],
     sources: [
       { label: "EFSA: Re-evaluation of sucralose (E 955) as a food additive (16 February 2026)", href: "https://www.efsa.europa.eu/en/plain-language-summary/re-evaluation-sucralose-e-955-food-additive" },
@@ -273,7 +273,7 @@ export const JOURNAL: Record<string, JournalEntry> = {
     ],
   },
   "/learn/aspartame-e951": {
-    image: aspartame, published: "2026-10-02", updated: "2026-10-02",
+    image: aspartame, published: "2026-10-01", updated: "2026-10-02",
     related: [L.acesulfame, L.sucralose, L.sweeteners, L.eNumbers, L.common, L.list, L.methodology, L.scan],
     sources: [
       { label: "European Food Safety Authority: Aspartame", href: "https://www.efsa.europa.eu/en/topics/topic/aspartame" },
@@ -308,7 +308,7 @@ export const JOURNAL: Record<string, JournalEntry> = {
     sources: [S.claimsReg, S.fic, S.efsaDrv],
   },
   "/learn/emulsifiers": {
-    image: emulsifiers, published: "2026-09-28", updated: "2026-09-28",
+    image: emulsifiers, published: "2026-09-27", updated: "2026-09-28",
     related: [L.common, L.eNumbers, L.preservatives, L.upf, L.list, L.scan],
     sources: [S.additivesReg, S.ecAdditives, S.efsaAdditives],
   },
@@ -318,7 +318,7 @@ export const JOURNAL: Record<string, JournalEntry> = {
     sources: [S.fic, S.fsaiLabelling, S.additivesReg],
   },
   "/learn/protein-bars": {
-    image: proteinBars, published: "2026-09-26", updated: "2026-09-26",
+    image: proteinBars, published: "2026-09-25", updated: "2026-09-26",
     related: [L.maltodextrin, L.highProtein, L.sweeteners, L.list, L.upf, L.compareBars],
     sources: [S.claimsReg, S.fic, S.efsaSweeteners],
   },
