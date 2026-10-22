@@ -6,7 +6,8 @@ export type BatchBlock =
   | { t: "ul"; items: string[] }
   | { t: "table"; rows: string[][] }
   | { t: "flow"; steps: string[] }
-  | { t: "cta"; x: string; to: string };
+  | { t: "cta"; x: string; to: string }
+  | { t: "scores"; key: string };
 
 export type BatchArticle = {
   slug: string;
