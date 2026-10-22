@@ -6,6 +6,7 @@ import { BackLink, PageHero, PageShell } from "./page-shell";
 import { Reveal, Section } from "./section";
 import { Button } from "@/components/ui/button";
 import { batchImage, type BatchArticle, type BatchBlock } from "@/lib/journal-batch";
+import { DayScoreExamples } from "./day-score-examples";
 
 type Group = { title?: string; blocks: BatchBlock[] };
 
@@ -86,6 +87,8 @@ function renderBlock(block: BatchBlock, key: number): ReactNode {
           </Button>
         </div>
       );
+    case "scores":
+      return <DayScoreExamples key={key} id={block.key} />;
     default:
       return null;
   }
