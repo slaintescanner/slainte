@@ -1,4 +1,5 @@
 import data from "./journal-batch.json";
+import days from "./journal-days.json";
 
 export type BatchBlock =
   | { t: "h2" | "h3" | "p"; x: string }
@@ -20,6 +21,9 @@ export type BatchArticle = {
   landing: boolean;
   related: string[];
   img: string;
+  /** Daily-run articles carry their own publish date and journal card text. */
+  published?: string;
+  card?: string;
 };
 
 const images = import.meta.glob<string>("@/assets/journal/batch/*.jpg", {
@@ -31,13 +35,18 @@ export const BATCH_PUBLISHED = "2026-10-05";
 
 export const BATCH: BatchArticle[] = data as BatchArticle[];
 
+/** Daily run Days 24 onwards, rendered by the shared batch article view. */
+export const DAILY: BatchArticle[] = days as BatchArticle[];
+
+export const publishedOf = (a: BatchArticle) => a.published ?? BATCH_PUBLISHED;
+
 export function batchImage(article: BatchArticle): string {
   const key = Object.keys(images).find((k) => k.endsWith(`/${article.img}.jpg`));
   return key ? (images[key] ?? "") : "";
 }
 
 export const BATCH_BY_SLUG: Record<string, BatchArticle> = Object.fromEntries(
-  BATCH.map((a) => [a.slug, a]),
+  [...BATCH, ...DAILY].map((a) => [a.slug, a]),
 );
 
 /** Short reader-facing labels for related links pointing at older pages. */
