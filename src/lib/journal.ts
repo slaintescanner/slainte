@@ -386,7 +386,7 @@ for (const a of [...BATCH, ...DAILY]) {
   JOURNAL[a.slug] = {
     image: batchImage(a),
     published: publishedOf(a),
-    updated: publishedOf(a),
+    updated: a.updated ?? publishedOf(a),
     related: a.related.map((to) => ({ label: linkLabel(to), to })),
     sources: a.sources,
   };

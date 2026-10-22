@@ -24,6 +24,8 @@ export type BatchArticle = {
   img: string;
   /** Daily-run articles carry their own publish date and journal card text. */
   published?: string;
+  /** Label review date, kept separate from the editorial publication schedule. */
+  updated?: string;
   card?: string;
 };
 
