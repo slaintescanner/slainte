@@ -37,9 +37,11 @@ const parentOf = new Map<string, string>();
   for (const c of data ?? []) if (c.parent_id) parentOf.set(c.id, c.parent_id);
 }
 
-let from = 0, seen = 0, saved = 0;
+// Keyset paging by barcode: large offsets time out on the full catalogue.
+// Pass a barcode as the first argument to resume after it.
+let last = process.argv[2] ?? "", seen = 0, saved = 0;
 for (;;) {
-  const { data, error } = await db.from("products").select(PRODUCT_COLUMNS).order("barcode").range(from, from + 999);
+  const { data, error } = await db.from("products").select(PRODUCT_COLUMNS).gt("barcode", last).order("barcode").limit(1000);
   if (error) throw error;
   if (!data?.length) break;
   const rows = [];
@@ -79,7 +81,7 @@ for (;;) {
     if (upErr) throw upErr;
     saved += rows.length;
   }
-  from += 1000;
+  last = (data[data.length - 1] as { barcode: string }).barcode;
   console.log(`seen ${seen}, saved ${saved}`);
 }
 console.log("done", { seen, saved });
