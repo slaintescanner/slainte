@@ -161,7 +161,7 @@ export const SCORE_CAPS = {
  * Sugar levels per 100 ml for water-based soft drinks with added sugar, matching
  * the two bands of Ireland's Sugar Sweetened Drinks Tax.
  */
-export const SUGARY_DRINK_SUGARS = { lower: 5, higher: 8 } as const;
+export const SUGARY_DRINK_SUGARS = { lower: 2.5, higher: 8 } as const;
 
 /** Added sugars in a drink's ingredient list. Fruit juice alone does not count. */
 export const ADDED_SUGAR_PATTERN =
@@ -275,7 +275,7 @@ export const SNACK_DENSITY = {
  * is capped in the Bad band.
  */
 export const SWEET_BAKERY_PATTERN =
-  /\bdonuts?\b|\bdoughnuts?\b|iced ring|\bcakes?\b|\bmuffins?\b|\bcupcakes?\b|\bpastr(y|ies)\b|croissant|\bdanish\b|\bbrownies?\b|\bcookies?\b|\bbiscuits?\b|\bwaffles?\b|\bdessert\b|\bswiss roll\b|\béclair\b|\beclair\b|\bscones?\b|\bbuns?\b|\bconfectioner|\bsweets\b|\bcandy\b|\bchocolate bar\b|\bchoc bar\b|\bcandies\b|\btoffee\b|\bfudge\b|\bwafers?\b/i;
+  /\bdonuts?\b|\bdoughnuts?\b|iced ring|\bcakes?\b|\bmuffins?\b|\bcupcakes?\b|\bpastr(y|ies)\b|croissant|\bdanish\b|\bbrownies?\b|\bcookies?\b|\bbiscuits?\b|\bwaffles?\b|\bdessert\b|\bswiss roll\b|\béclair\b|\beclair\b|\bscones?\b|\bbuns?\b|\bconfectioner|\bsweets\b|\bcandy\b|\bchocolate bar\b|\bchoc bar\b|\bcandies\b|\btoffee\b|\bfudge\b|\bwafers?\b|\bmilk chocolate\b|\bwhite chocolate\b|kit ?kat|\btwix\b|chocolate spread|hazelnut spread|\bnutella\b/i;
 
 /**
  * A sweet bakery item dense on either of these per 100 g is capped in the Bad
@@ -359,3 +359,9 @@ export const NUTRIENT_SCALES = {
   fibre: { breakpoints: [0, 1.5, 3.5, 5, 6], direction: "higherBetter", openEnded: true },
   protein: { breakpoints: [0, 3, 6, 8, 10], direction: "higherBetter", openEnded: true },
 } as const satisfies Record<string, NutrientScale>;
+
+/** Refined and industrial syrups: sugar by another name, never a whole food. */
+export const REFINED_SYRUP_PATTERN =
+  /golden syrup|refiners'? syrup|inverted|glucose syrup|glucose-fructose|corn syrup|pancake syrup|table syrup|treacle|caster sugar|granulated sugar|icing sugar|white sugar|brown sugar/i;
+/** A refined syrup or sugar finishes no higher than this. */
+export const REFINED_SYRUP_MAX = 34;
