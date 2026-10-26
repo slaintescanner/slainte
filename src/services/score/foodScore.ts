@@ -492,7 +492,12 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     additives: flagged,
     flaggedIngredients: flagged.filter((item) => item.concern !== "none"),
     criticalFlag: flagged.some((item) => item.concern === "high"),
-    reasons: buildReasons(
+    reasons: (drinkSugars !== null
+      ? [
+          `Sugary soft drink: ${round2(drinkSugars)}g of sugar per 100ml, about ${Math.round(drinkSugars * 3.3)}g in a 330ml can.`,
+        ]
+      : []
+    ).concat(buildReasons(
       product,
       nutrition.normalizedScore,
       ingredients,
