@@ -512,7 +512,7 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
         : processedMeat
           ? ["Processed meat, so it is held below Excellent however much protein it has."]
           : [],
-    ),
+    )),
     organic: product.organic,
   };
 }
