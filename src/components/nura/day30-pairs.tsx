@@ -83,7 +83,7 @@ export function Day30Summary() {
   return (
     <div className="not-prose space-y-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
       <h3 className="text-xl font-extrabold text-primary sm:text-2xl">The biggest gap was in {big.pair.title.toLowerCase()}</h3>
-      <p>{pairVerdict(big.pair)} When the nutrition numbers are this close, the gap comes from the ingredients and processing parts of the score.</p>
+      <p>{pairVerdict(big.pair)}{Math.abs((big.pair.a!.product.nutriments.sugars100g ?? 0) - (big.pair.b!.product.nutriments.sugars100g ?? 0)) < 1 ? " With sugars this close, the gap comes from the ingredients and processing parts of the score." : ""}</p>
       <h3 className="text-xl font-extrabold text-primary sm:text-2xl">The closest comparison was {close.pair.title.toLowerCase()}</h3>
       <p>{name(close.pair.a!)} and {name(close.pair.b!)} {close.gap === 0 ? `both scored ${close.a}/100. A tie is a tie.` : `scored ${close.a} and ${close.b}, only ${close.gap} points apart.`} Flavour, price and what you need from the food matter more here than the number.</p>
       <h3 className="text-xl font-extrabold text-primary sm:text-2xl">Highest score in this test</h3>
