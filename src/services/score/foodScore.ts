@@ -29,6 +29,9 @@ import {
   SNACK_DENSITY,
   SNACK_PATTERN,
   SWEET_BAKERY_DENSITY,
+  ADDED_SUGAR_PATTERN,
+  DAIRY_DRINK_PATTERN,
+  SUGARY_DRINK_SUGARS,
   isJunkProteinBar,
   SWEET_BAKERY_PATTERN,
   UNKNOWN_INGREDIENTS_SCORE,
@@ -154,6 +157,22 @@ function isAlcoholic(product: Product): boolean {
   const ingredients = (product.ingredientsText ?? "").trim();
   if (ALCOHOL_FREE_PATTERN.test(ingredients)) return false;
   return ALCOHOL_INGREDIENT_PATTERN.test(ingredients);
+}
+
+/**
+ * Sugar per 100 ml when the product is a water-based soft drink with added
+ * sugar at or above the lower sugar-tax line, otherwise null. Milk drinks,
+ * alcohol and plain juice are left to their own rules.
+ */
+function sugaryDrinkSugars(product: Product, category: string): number | null {
+  if (category !== "beverage") return null;
+  const sugars = product.nutriments.sugars100g;
+  if (sugars === undefined || sugars < SUGARY_DRINK_SUGARS.lower) return null;
+  if (isAlcoholic(product)) return null;
+  const ingredients = product.ingredientsText ?? "";
+  if (DAIRY_DRINK_PATTERN.test(`${classificationText(product)} ${ingredients}`)) return null;
+  if (!ADDED_SUGAR_PATTERN.test(ingredients)) return null;
+  return sugars;
 }
 
 /** Beverage detection for records that arrive with no category of their own. */
@@ -388,7 +407,9 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
   // nutrition supports, and a sweetened product never reaches Excellent. When a
   // single nutrient is extreme, or the product is a seasoning, condiment,
   // savoury snack or sweet bakery item, that headroom is suspended entirely.
+  const drinkSugars = sugaryDrinkSugars(product, category);
   const noHeadroom =
+    drinkSugars !== null ||
     hasExtremeNutrient(product) ||
     isSeasoning(product) ||
     isCondiment(product) ||
@@ -408,6 +429,11 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
   if (isDenseSweetBakery(product)) ceilings.push(SCORE_CAPS.sweetBakeryMax);
   if (isBreaded(product)) ceilings.push(SCORE_CAPS.breadedMax);
   if (isAlcoholic(product)) ceilings.push(SCORE_CAPS.alcoholMax);
+  if (drinkSugars !== null) {
+    ceilings.push(
+      drinkSugars >= SUGARY_DRINK_SUGARS.higher ? SCORE_CAPS.sugaryDrinkMax : SCORE_CAPS.sweetDrinkMax,
+    );
+  }
   const processedMeat = isProcessedMeat(product);
   const meatPreservatives = processedMeat
     ? [
