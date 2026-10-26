@@ -79,8 +79,8 @@ export const DAY30_PAIRS: Day30Pair[] = [
   },
   {
     id: "09", title: "Pasta sauces", unit: "100g", serving: 125, servingLabel: "125 g portion",
-    awaiting: "We have the nutrition tables for both jars from Day 25, but not a complete current ingredients list for either, so neither sauce gets a score here.",
-    a: null, b: null,
+    a: { record: "Tesco.com label for Tesco Bolognese Pasta Sauce Jar 500g, checked 26 October 2026", product: p({ id: "d30-tesco-bolognese", barcode: "5000462162617", name: "Bolognese Pasta Sauce 500g", brand: "Tesco", category: "Pasta sauces", novaGroup: 3, ingredientsText: "Tomato (67%), Tomato Purée (24%), Sugar, Onion, Cornflour, Sunflower Oil, Salt, Onion Powder, Concentrated Lemon Juice, Herbs, Garlic Purée", nutriments: { energyKcal100g: 39, fat100g: 0.7, saturatedFat100g: 0.1, sugars100g: 5.4, fibre100g: 1.7, protein100g: 1.5, salt100g: 0.62 } }) },
+    b: { record: "Dolmio UK label for Dolmio Original Sauce for Bolognese, checked 26 October 2026", note: "Dolmio's own label lists 1.1 g fibre and 0.67 g salt per 100 g; the Day 25 retailer snapshot showed 1.3 g and 0.69 g.", product: p({ id: "d30-dolmio-bolognese", barcode: "4002359019999", name: "Original Sauce for Bolognese", brand: "Dolmio", category: "Pasta sauces", novaGroup: 4, additives: ["E330"], ingredientsText: "Tomatoes (83%), Double Concentrated Tomato Paste (7.0%), Onion, Modified Maize Starch, Sugar, Salt, Sunflower Oil, Basil, Garlic, Acidity Regulator (Citric Acid), Parsley, Spice, Natural Flavouring, Herb", nutriments: { energyKcal100g: 45, fat100g: 0.6, saturatedFat100g: 0.1, sugars100g: 5.4, fibre100g: 1.1, protein100g: 1.3, salt100g: 0.67 } }) },
   },
   {
     id: "10", title: "Pour-on sweeteners", unit: "100g", serving: 15, servingLabel: "15 g drizzle",
