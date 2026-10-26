@@ -151,7 +151,25 @@ export const SCORE_CAPS = {
   preservedMeatMax: 49,
   /** A chocolate-style protein bar is confectionery, scored like a chocolate bar. */
   junkProteinBarMax: 24,
+  /** A soft drink with added sugar in Ireland's higher sugar-tax band (8 g+ per 100 ml) is Bad. */
+  sugaryDrinkMax: 24,
+  /** A soft drink with added sugar in the lower sugar-tax band (5 to 8 g per 100 ml) is never Good. */
+  sweetDrinkMax: 49,
 } as const;
+
+/**
+ * Sugar levels per 100 ml for water-based soft drinks with added sugar, matching
+ * the two bands of Ireland's Sugar Sweetened Drinks Tax.
+ */
+export const SUGARY_DRINK_SUGARS = { lower: 5, higher: 8 } as const;
+
+/** Added sugars in a drink's ingredient list. Fruit juice alone does not count. */
+export const ADDED_SUGAR_PATTERN =
+  /\bsugars?\b|\bsucrose\b|\bglucose\b|\bfructose\b|\bdextrose\b|\bsyrup\b|\binvert\b|\bhoney\b|\bcane\b|\bmolasses\b|\bagave\b/i;
+
+/** Milk-based drinks sit outside the sugar tax and are scored on their own panel. */
+export const DAIRY_DRINK_PATTERN =
+  /\bmilk\b|milkshake|\bkefir\b|yog(?:h)?urt|\blassi\b|\blatte\b|cappuccino|\bwhey\b|protein shake|\bdairy\b|\bquark\b|\bskyr\b/i;
 
 /**
  * Chocolate-style protein bars: a protein bar whose pack or ingredients show

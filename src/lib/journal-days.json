@@ -4099,10 +4099,10 @@
   "card": "Two food scanners can read the same label and return different scores. Here are the published weights, additive rules, organic bonus and processing checks behind Yuka and Sláinte."
  },
  {
-  "slug": "/learn/18-irish-supermarket-foods-scored",
-  "seoTitle": "18 Irish Supermarket Foods Scored & Compared | Sláinte",
+  "slug": "/learn/20-irish-supermarket-foods-scored",
+  "seoTitle": "20 Irish Supermarket Foods Scored & Compared | Sláinte",
   "description": "We compare everyday supermarket products in Ireland, from porridge and yoghurts to crisps and protein bars, using real Sláinte Scores and food labels.",
-  "h1": "We Scored 18 Everyday Supermarket Foods in Ireland. Here's What 30 Days of Reading Labels Taught Us",
+  "h1": "We Scored 20 Everyday Supermarket Foods in Ireland. Here's What 30 Days of Reading Labels Taught Us",
   "blocks": [
    {
     "t": "p",
@@ -4118,7 +4118,7 @@
    },
    {
     "t": "p",
-    "x": "We picked ten comparisons. Eighteen products have a complete label in our records, and every score below is calculated live by the same food-scoring engine you reach when you scan a barcode. Two products, the Tesco and Dolmio bolognese jars, don't have a complete ingredients list in our records yet, so they are shown as awaiting a verified label rather than given a number we can't stand over."
+    "x": "We picked ten comparisons, twenty products in all. Every one has a complete label, and every score below is calculated live by the same food-scoring engine you reach when you scan a barcode."
    },
    {
     "t": "p",
@@ -4193,7 +4193,7 @@
       "9. Pasta sauces",
       "Tesco Bolognese",
       "Dolmio Original Bolognese",
-      "Awaiting complete ingredient lists"
+      "Own brand against the big brand on the same tomato base"
      ],
      [
       "10. Pour-on sweeteners",
@@ -4374,7 +4374,7 @@
    },
    {
     "t": "p",
-    "x": "The most familiar swap there is. Regular Coca-Cola has 10.6 g of sugars per 100 ml. Zero Sugar replaces them with aspartame and acesulfame K."
+    "x": "The most familiar swap there is. Regular Coca-Cola has 10.6 g of sugars per 100 ml, about 35 g in a 330 ml can. That's more than the NHS daily maximum of 30 g of free sugars for an adult, and it's all added sugar, with nothing else in the can to balance it. That's why it lands in Bad: any soft drink with added sugar at 8 g per 100 ml or more, the top band of Ireland's sugar tax, is capped there. Zero Sugar replaces the sugar with aspartame and acesulfame K."
    },
    {
     "t": "scores",
@@ -4386,11 +4386,11 @@
    },
    {
     "t": "h2",
-    "x": "9. Tesco or Dolmio bolognese: awaiting complete labels"
+    "x": "9. Tesco or Dolmio bolognese: closer than the price gap"
    },
    {
     "t": "p",
-    "x": "In our Day 25 comparison, the Tesco and Dolmio jars had the same sugars per 100 g, with small differences in salt and fibre. We have those nutrition tables, but not a complete current ingredients list for either jar, and the score needs both."
+    "x": "In our Day 25 comparison, the Tesco and Dolmio jars had the same sugars per 100 g, with small differences in salt and fibre. With both full ingredient lists in, they finish level. Both are mostly tomato with a little added sugar. Dolmio thickens with modified maize starch and adds citric acid; Tesco uses cornflour and lemon juice. Neither is a bad jar, so buy on price and taste."
    },
    {
     "t": "scores",
@@ -4398,7 +4398,7 @@
    },
    {
     "t": "p",
-    "x": "Rather than guess, we've left this pair unscored. When the back of both jars is checked, the scores go in. Until then, the label comparison guide shows how to compare them yourself."
+    "x": "Both full ingredient lists were checked against the Tesco and Dolmio labels on 26 October 2026. The label comparison guide shows how to do the same with any two jars."
    },
    {
     "t": "h2",
@@ -4490,7 +4490,7 @@
    },
    {
     "t": "p",
-    "x": "The goal isn't a perfect 100 on every trip. It's knowing what's in the pack, why it scored that way and whether the record is complete. That's why two jars in this article are marked awaiting a label instead of getting a guessed number."
+    "x": "The goal isn't a perfect 100 on every trip. It's knowing what's in the pack, why it scored that way and whether the record is complete. That's why we held back scores on two jars in this article until we had their full ingredient lists, rather than putting a guessed number on them."
    },
    {
     "t": "h2",
@@ -4664,11 +4664,11 @@
   "faq": [
    {
     "q": "Which of the foods scored highest?",
-    "a": "In this test, Flahavan's Organic Porridge Oats and FAGE Total 0% both scored 96/100, Excellent, calculated on 26 October 2026. That's the top of our sample of 18, not a claim about the healthiest food in Ireland."
+    "a": "In this test, Flahavan's Organic Porridge Oats and FAGE Total 0% both scored 96/100, Excellent, calculated on 26 October 2026. That's the top of our sample of 20, not a claim about the healthiest food in Ireland."
    },
    {
     "q": "Which product had the lowest Sláinte Score?",
-    "a": "Fulfil Chocolate Brownie and Grenade Carb Killa Dark Chocolate Mint both scored 24/100, Bad. Saturated fat from the chocolate coating, polyols and sucralose, and a highly processed recipe drive the result. That doesn't make eating one occasionally dangerous."
+    "a": "Three products tied on 24/100, Bad: Fulfil Chocolate Brownie, Grenade Carb Killa Dark Chocolate Mint and regular Coca-Cola. For the bars, it's saturated fat from the chocolate coating, polyols and sucralose, and a highly processed recipe. For the Coke, it's about 35 g of added sugar in a can. None of that makes having one now and again dangerous."
    },
    {
     "q": "Are own-brand products healthier than famous brands?",
@@ -4687,12 +4687,12 @@
     "a": "An E number alone doesn't make a food unsafe. Additives are authorised under EU rules with conditions of use. The specific additive, the amount and the whole product all matter."
    },
    {
-    "q": "Is NOVA the same as the Sláinte Score?",
-    "a": "No. NOVA describes how processed a food is. Sláinte weighs processing alongside nutrition and ingredients, with extra category rules."
+    "q": "Why does regular Coca-Cola score so low?",
+    "a": "A 330 ml can holds about 35 g of sugar, more than the NHS daily maximum of 30 g of free sugars for an adult, and nothing in the drink offsets it. Sláinte caps any soft drink with 8 g or more of added sugar per 100 ml in Bad, the same line as the top band of Ireland's sugar tax."
    },
    {
-    "q": "Why are the bolognese sauces not scored?",
-    "a": "Our records have their nutrition tables but not a complete current ingredients list for either jar. We don't score a product on half a label."
+    "q": "Is NOVA the same as the Sláinte Score?",
+    "a": "No. NOVA describes how processed a food is. Sláinte weighs processing alongside nutrition and ingredients, with extra category rules."
    },
    {
     "q": "Can I use these scores to manage a medical condition?",
@@ -4709,7 +4709,7 @@
   ],
   "short": [
    "We compared ten pairs of everyday supermarket foods in Ireland.",
-   "18 products had complete labels and were scored live by the same engine as a barcode scan; two sauces await complete ingredient lists.",
+   "All 20 products have complete labels and were scored live by the same engine as a barcode scan.",
    "Plain oats and FAGE Total 0% scored highest at 96/100.",
    "Both protein bars scored 24/100 despite more than 34 g of protein per 100 g.",
    "Peanut butter outscored Nutella while carrying more calories, so a score isn't a calorie ranking.",

@@ -29,6 +29,9 @@ import {
   SNACK_DENSITY,
   SNACK_PATTERN,
   SWEET_BAKERY_DENSITY,
+  ADDED_SUGAR_PATTERN,
+  DAIRY_DRINK_PATTERN,
+  SUGARY_DRINK_SUGARS,
   isJunkProteinBar,
   SWEET_BAKERY_PATTERN,
   UNKNOWN_INGREDIENTS_SCORE,
@@ -156,6 +159,22 @@ function isAlcoholic(product: Product): boolean {
   return ALCOHOL_INGREDIENT_PATTERN.test(ingredients);
 }
 
+/**
+ * Sugar per 100 ml when the product is a water-based soft drink with added
+ * sugar at or above the lower sugar-tax line, otherwise null. Milk drinks,
+ * alcohol and plain juice are left to their own rules.
+ */
+function sugaryDrinkSugars(product: Product, category: string): number | null {
+  if (category !== "beverage") return null;
+  const sugars = product.nutriments.sugars100g;
+  if (sugars === undefined || sugars < SUGARY_DRINK_SUGARS.lower) return null;
+  if (isAlcoholic(product)) return null;
+  const ingredients = product.ingredientsText ?? "";
+  if (DAIRY_DRINK_PATTERN.test(`${classificationText(product)} ${ingredients}`)) return null;
+  if (!ADDED_SUGAR_PATTERN.test(ingredients)) return null;
+  return sugars;
+}
+
 /** Beverage detection for records that arrive with no category of their own. */
 function looksLikeBeverage(product: Product): boolean {
   return BEVERAGE_NAME_PATTERN.test([product.name, product.brand].filter(Boolean).join(" "));
@@ -176,7 +195,10 @@ function isWholeFood(product: Product, additiveTags: string[]): boolean {
     isSavourySnack(product) ||
     isSweetBakery(product) ||
     isBreaded(product) ||
-    isAlcoholic(product)
+    isAlcoholic(product) ||
+    // A chocolate record with a one-line ingredient list ("milk chocolate") is a
+    // thin label, not a single-ingredient whole food.
+    /chocolate|cocoa|cacao|\bsweets\b|\bcandy\b|\bfudge\b|\btoffee\b/i.test(classificationText(product))
   ) {
 
     return false;
@@ -388,7 +410,9 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
   // nutrition supports, and a sweetened product never reaches Excellent. When a
   // single nutrient is extreme, or the product is a seasoning, condiment,
   // savoury snack or sweet bakery item, that headroom is suspended entirely.
+  const drinkSugars = sugaryDrinkSugars(product, category);
   const noHeadroom =
+    drinkSugars !== null ||
     hasExtremeNutrient(product) ||
     isSeasoning(product) ||
     isCondiment(product) ||
@@ -408,6 +432,11 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
   if (isDenseSweetBakery(product)) ceilings.push(SCORE_CAPS.sweetBakeryMax);
   if (isBreaded(product)) ceilings.push(SCORE_CAPS.breadedMax);
   if (isAlcoholic(product)) ceilings.push(SCORE_CAPS.alcoholMax);
+  if (drinkSugars !== null) {
+    ceilings.push(
+      drinkSugars >= SUGARY_DRINK_SUGARS.higher ? SCORE_CAPS.sugaryDrinkMax : SCORE_CAPS.sweetDrinkMax,
+    );
+  }
   const processedMeat = isProcessedMeat(product);
   const meatPreservatives = processedMeat
     ? [
@@ -466,7 +495,12 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     additives: flagged,
     flaggedIngredients: flagged.filter((item) => item.concern !== "none"),
     criticalFlag: flagged.some((item) => item.concern === "high"),
-    reasons: buildReasons(
+    reasons: (drinkSugars !== null
+      ? [
+          `Sugary soft drink: ${round2(drinkSugars)}g of sugar per 100ml, about ${Math.round(drinkSugars * 3.3)}g in a 330ml can.`,
+        ]
+      : []
+    ).concat(buildReasons(
       product,
       nutrition.normalizedScore,
       ingredients,
@@ -481,7 +515,7 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
         : processedMeat
           ? ["Processed meat, so it is held below Excellent however much protein it has."]
           : [],
-    ),
+    )),
     organic: product.organic,
   };
 }

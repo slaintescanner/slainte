@@ -52,6 +52,8 @@ interface Facts {
   ingredients: number;
   score: number;
   critical: boolean;
+  /** Capped by the engine as a soft drink with added sugar. */
+  sugaryDrink: boolean;
 }
 
 function factsFor(product: Product, score: SláinteScoreResult): Facts {
@@ -72,6 +74,7 @@ function factsFor(product: Product, score: SláinteScoreResult): Facts {
     ingredients: ingredientCount(product),
     score: score.score,
     critical: score.criticalFlag,
+    sugaryDrink: score.reasons.some((reason) => reason.startsWith("Sugary soft drink")),
   };
 }
 
@@ -97,6 +100,15 @@ const CLAIM_RULES: Rule[] = [
   {
     when: (f) => !ALCOHOL_FREE_PATTERN.test(f.text) && ALCOHOL_PATTERN.test(f.text),
     line: () => "Alcohol is the whole health story here.",
+  },
+  {
+    when: (f) => f.sugaryDrink,
+    line: (f) => {
+      const spoons = Math.round(((f.sugars ?? 0) * 3.3) / 4);
+      return spoons >= 5
+        ? `About ${spoons} teaspoons of sugar in a can, and nothing else in there to show for it.`
+        : "Sugar water with a nice label on it.";
+    },
   },
   {
     when: (f) =>
