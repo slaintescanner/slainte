@@ -34,6 +34,8 @@ import {
   SUGARY_DRINK_SUGARS,
   isJunkProteinBar,
   SWEET_BAKERY_PATTERN,
+  REFINED_SYRUP_PATTERN,
+  REFINED_SYRUP_MAX,
   UNKNOWN_INGREDIENTS_SCORE,
   bandFor,
 } from "./thresholds";
@@ -462,7 +464,13 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
   const capped = Math.max(0, Math.min(...ceilings, Math.round(weighted - penalty)));
   // An unprocessed, single-ingredient food is never ranked below a processed
   // snack or sauce, however high one of its natural nutrients runs.
-  const score = isWholeFood(product, additiveTags)
+  const refinedSyrup =
+    category !== "beverage" &&
+    (product.nutriments.sugars100g ?? 0) >= 50 &&
+    REFINED_SYRUP_PATTERN.test(`${product.name} ${product.ingredientsText ?? ""}`);
+  const score = refinedSyrup
+    ? Math.min(capped, REFINED_SYRUP_MAX)
+    : isWholeFood(product, additiveTags)
     ? Math.max(capped, SCORE_FLOORS.wholeFood)
     : capped;
 
