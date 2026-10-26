@@ -39,3 +39,4 @@
 - [x] Cereal article: two real cereal A/B score displays with verified labels and pack photos
 - [x] Journal: 11 October granola vs muesli article, two illustrations, label verification, Journal ordering, metadata and cereal-guide link — checked in preview; Tesco access blocked, alternative Irish listings verified and disclosed
 - [x] Day 23 article: /learn/how-much-protein-per-day (not yet published live)
+- [x] Day 30 finale: /learn/18-irish-supermarket-foods-scored, 18 live scores, bolognese pair awaiting ingredient lists

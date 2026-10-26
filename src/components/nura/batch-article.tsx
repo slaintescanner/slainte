@@ -7,6 +7,7 @@ import { Reveal, Section } from "./section";
 import { Button } from "@/components/ui/button";
 import { batchImage, type BatchArticle, type BatchBlock } from "@/lib/journal-batch";
 import { DayScoreExamples } from "./day-score-examples";
+import { Day30Board, Day30PairBlock, Day30Summary } from "./day30-pairs";
 
 type Group = { title?: string; blocks: BatchBlock[] };
 
@@ -88,6 +89,9 @@ function renderBlock(block: BatchBlock, key: number): ReactNode {
         </div>
       );
     case "scores":
+      if (block.key === "day30-summary") return <Day30Summary key={key} />;
+      if (block.key === "day30-board") return <Day30Board key={key} />;
+      if (block.key.startsWith("day30-")) return <Day30PairBlock key={key} id={block.key.slice(6)} />;
       return <DayScoreExamples key={key} id={block.key} />;
     default:
       return null;

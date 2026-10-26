@@ -2,7 +2,7 @@ import { test } from "node:test";
 import { strict as assert } from "node:assert";
 import { readFileSync } from "node:fs";
 
-test("all 29 daily articles have consecutive publication dates from the original first day", () => {
+test("all 30 daily articles have consecutive publication dates from the original first day", () => {
   const source = readFileSync(new URL("./journal.ts", import.meta.url), "utf8");
   const slugs = [
     "food-scanner-apps-ireland", "ultra-processed-foods-ireland", "e-numbers-ireland",
@@ -20,7 +20,7 @@ test("all 29 daily articles have consecutive publication dates from the original
   });
   const days = JSON.parse(readFileSync(new URL("./journal-days.json", import.meta.url), "utf8")) as { published: string }[];
   dates.push(...days.map((day) => day.published));
-  assert.equal(dates.length, 29);
+  assert.equal(dates.length, 30);
   dates.forEach((date, index) => {
     const expected = new Date(Date.UTC(2026, 8, 21 + index)).toISOString().slice(0, 10);
     assert.equal(date, expected, `Daily article ${index + 1}`);
