@@ -159,7 +159,7 @@ export function nutriScore2023(
 export function resolveFoodCategory(category?: string, tags?: string[]): FoodCategory {
   const value = [category ?? "", ...(tags ?? [])].join(" ").toLowerCase();
   if (
-    /(beverage|drink|water|juice|soda|sodas|tea|coffee|smoothie|lemonade|bebida|boisson|getr\u00e4nk|refresco|zumo|bibite|cola)/.test(
+    /(beverage|drink|water|juice|soda|sodas|tea|coffee|smoothie|lemonade|bebida|boisson|getr\u00e4nk|refresco|zumo|bibite|\bcola\b)/.test(
       value,
     )
   ) {
