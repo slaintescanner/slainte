@@ -195,7 +195,10 @@ function isWholeFood(product: Product, additiveTags: string[]): boolean {
     isSavourySnack(product) ||
     isSweetBakery(product) ||
     isBreaded(product) ||
-    isAlcoholic(product)
+    isAlcoholic(product) ||
+    // A chocolate record with a one-line ingredient list ("milk chocolate") is a
+    // thin label, not a single-ingredient whole food.
+    /chocolate|cocoa|cacao|\bsweets\b|\bcandy\b|\bfudge\b|\btoffee\b/i.test(classificationText(product))
   ) {
 
     return false;
