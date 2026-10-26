@@ -18,10 +18,10 @@ function Card({ pair, item }: { pair: Day30Pair; item: Day30Item }) {
   return (
     <article aria-label={name(item)} className="min-w-0 rounded-[1.5rem] border border-border bg-card p-4 sm:p-6">
       <p className="text-xl font-extrabold text-primary">{name(item)}</p>
-      <p className="mt-1 text-xs font-bold uppercase tracking-[0.12em] text-accent-foreground/80">Label verified · barcode {item.product.barcode || "not printed in source"}</p>
+      <p className="mt-1 text-xs font-bold uppercase tracking-[0.12em] text-accent-foreground/80">Label verified{item.product.barcode ? ` · barcode ${item.product.barcode}` : ""}</p>
       <div className="mt-4"><ProductScoreView product={item.product} servingSize={`${grams} ${u}`} preview /></div>
       <div className="mt-4 overflow-x-auto">
-        <table className="w-full min-w-[18rem] text-left text-sm">
+        <table className="w-full min-w-[28rem] text-left text-sm [&_td]:pr-3 [&_th]:pr-3">
           <thead><tr className="border-b border-border text-xs uppercase tracking-[0.12em] text-accent-foreground/80"><th className="py-2">Per</th><th>kcal</th><th>Sugars</th><th>Sat fat</th><th>Salt</th><th>Fibre</th><th>Protein</th></tr></thead>
           <tbody className="text-muted-foreground">
             <tr className="border-b border-border/60"><td className="py-2 font-bold text-primary">100 {u}</td><td>{fmt(n.energyKcal100g, "")}</td><td>{fmt(n.sugars100g)}</td><td>{fmt(n.saturatedFat100g)}</td><td>{fmt(n.salt100g)}</td><td>{fmt(n.fibre100g)}</td><td>{fmt(n.protein100g)}</td></tr>
@@ -58,7 +58,7 @@ export function Day30PairBlock({ id }: { id: string }) {
     <div className="not-prose space-y-6 pt-2">
       {pair.awaiting ? <p className="rounded-2xl border border-border bg-background p-4 text-sm text-muted-foreground">{pair.awaiting}</p> : null}
       {pair.a && pair.b ? (
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-8">
           <Card pair={pair} item={pair.a} />
           <Card pair={pair} item={pair.b} />
         </div>
@@ -83,7 +83,7 @@ export function Day30Summary() {
   return (
     <div className="not-prose space-y-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
       <h3 className="text-xl font-extrabold text-primary sm:text-2xl">The biggest gap was in {big.pair.title.toLowerCase()}</h3>
-      <p>{name(big.pair.a!)} scored {big.a}/100 and {name(big.pair.b!)} scored {big.b}/100, a {big.gap}-point difference. {pairVerdict(big.pair)}</p>
+      <p>{pairVerdict(big.pair)} When the nutrition numbers are this close, the gap comes from the ingredients and processing parts of the score.</p>
       <h3 className="text-xl font-extrabold text-primary sm:text-2xl">The closest comparison was {close.pair.title.toLowerCase()}</h3>
       <p>{name(close.pair.a!)} and {name(close.pair.b!)} {close.gap === 0 ? `both scored ${close.a}/100. A tie is a tie.` : `scored ${close.a} and ${close.b}, only ${close.gap} points apart.`} Flavour, price and what you need from the food matter more here than the number.</p>
       <h3 className="text-xl font-extrabold text-primary sm:text-2xl">Highest score in this test</h3>
