@@ -66,7 +66,7 @@ const faqs = [
   },
   {
     q: "Why are some categories capped?",
-    a: "Per 100 g figures and short ingredient lists can flatter products such as condiments, confectionery, alcohol, breaded foods or sugary soft drinks. A soft drink with 8 g or more of added sugar per 100 ml, the top band of Ireland's sugar tax, is capped in Bad, and one with 5 to 8 g is never rated Good. Published caps stop one favourable part of the label from overwhelming the product's overall purpose and profile.",
+    a: "Per 100 g figures and short ingredient lists can flatter products such as condiments, confectionery, alcohol, breaded foods or sugary soft drinks. A soft drink with 8 g or more of added sugar per 100 ml, the top band of Ireland's sugar tax, is capped in Bad, and one with 2.5 to 8 g is never rated Good. Refined syrups and table sugar are held at 34 or below, while pure honey and pure maple syrup are treated as single-ingredient foods. Published caps stop one favourable part of the label from overwhelming the product's overall purpose and profile.",
   },
   {
     q: "What should I do if a score looks wrong?",
