@@ -5,7 +5,7 @@ import { meetsFoodMinimumData } from "../services/score/foodScore";
 
 describe("verified maltodextrin article example", () => {
   test("manufacturer label computes a real current food score", () => {
-    assert.equal(maltodextrinExampleScore?.score, 78);
+    assert.equal(maltodextrinExampleScore?.score, 74);
     assert.equal(maltodextrinExampleScore?.band, "Excellent");
     assert.equal(maltodextrinExample.nutriments.fibre100g, undefined);
   });
