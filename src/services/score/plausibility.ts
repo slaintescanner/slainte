@@ -14,7 +14,7 @@ import { SEASONING_PATTERN } from "./thresholds";
 
 /** Products genuinely sold at salt levels above the general ceiling. */
 const SALT_HEAVY_PATTERN =
-  /soy sauce|\btamari\b|fish sauce|worcester|stock|broth|bouillon|yeast extract|marmite|bovril|\bmiso\b|baking (powder|soda)|bicarbonate/i;
+  /soy sauce|\btamari\b|fish sauce|worcester|stock|broth|bouillon|yeast extract|marmite|bovril|\bmiso\b|curry paste|chilli paste|chili paste|\bgochujang\b|\bharissa\b|shrimp paste|baking (powder|soda)|bicarbonate/i;
 
 /** Above this per 100 g/ml salt is impossible outside seasonings and the like. */
 const SALT_CEILING = 6;
