@@ -366,6 +366,8 @@ function buildReasons(
 
 const CULINARY_PASTE_PATTERN =
   /\b(miso|gochujang|doenjang|harissa|(curry|tom yum|laksa|rendang|tandoori|tikka|korma|madras|jalfrezi|balti|massaman|chilli|chili|garlic|ginger|lemongrass|sambal|shrimp|tamarind) paste|sambal|rempah)\b/i;
+const NOT_A_PASTE =
+  /\b(sauce|caramel|burger|noodles?|crisps?|chocolate|dressing|marinade|glaze|bbq|teriyaki|ramen|crackers?|snack|toppings|ready meal|rice cakes?|soup with)\b/i;
 const FILLER = /\b(sugar|glucose|syrup|starch|maltodextrin|modified|flour|cornflour|thickener)\b/i;
 const AROMATIC =
   /\b(chill?i|chili|garlic|ginger|galangal|lemongrass|lime|onion|shallot|coriander|cumin|turmeric|paprika|cardamom|cinnamon|clove|fennel|fenugreek|mustard seed|pepper|herb|spice|tamarind|basil|mint|anchovy|shrimp|fish sauce|soy ?beans?|soya ?beans?|rice|koji|barley)\b/i;
@@ -379,7 +381,7 @@ export const CULINARY_PASTE_FLOOR = 65;
  */
 export function isCleanCulinaryPaste(product: Product, flaggedCount: number, sweetenerCount: number): boolean {
   const text = `${product.name} ${product.category ?? ""}`;
-  if (!CULINARY_PASTE_PATTERN.test(text)) return false;
+  if (!CULINARY_PASTE_PATTERN.test(text) || NOT_A_PASTE.test(product.name)) return false;
   const list = product.ingredientsText?.trim();
   if (!list || flaggedCount > 0 || sweetenerCount > 0) return false;
   const parts = list.split(/,|;/).map((part) => part.trim()).filter(Boolean);
