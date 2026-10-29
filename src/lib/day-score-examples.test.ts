@@ -16,3 +16,10 @@ describe("oat milk scores quoted in the Day 31 article", () => {
     assert.deepEqual(scores, [60, 60, 68, 78]);
   });
 });
+
+describe("protein pudding scores quoted in the Day 32 article", () => {
+  test("Milbona 73, Brooklea 73, GetPRO 74, Lindahls 74, Glenisk 91", () => {
+    const scores = SCORE_EXAMPLES["protein-puddings"]!.items.map((i) => scoreOf(i.product)?.score);
+    assert.deepEqual(scores, [73, 73, 74, 74, 91]);
+  });
+});
