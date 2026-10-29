@@ -669,6 +669,27 @@ export type Database = {
         }
         Relationships: []
       }
+      product_label_patches: {
+        Row: {
+          barcode: string
+          created_at: string
+          ingredients_text: string | null
+          nutriments_patch: Json
+        }
+        Insert: {
+          barcode: string
+          created_at?: string
+          ingredients_text?: string | null
+          nutriments_patch?: Json
+        }
+        Update: {
+          barcode?: string
+          created_at?: string
+          ingredients_text?: string | null
+          nutriments_patch?: Json
+        }
+        Relationships: []
+      }
       product_recommendations: {
         Row: {
           additive_delta: number | null

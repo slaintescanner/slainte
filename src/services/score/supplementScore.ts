@@ -459,10 +459,12 @@ export function isSupplementProduct(product: Product): boolean {
     FORMAT_WORDS.test(`${name} ${product.ingredientsText ?? ""}`) ||
     TABLET_EXCIPIENTS.test(product.ingredientsText ?? "");
   if (!(supplementCategory || activeInName)) return false;
-  if (format) return true;
   const kcal = product.nutriments.energyKcal100g;
   const hasRealPanel =
     typeof kcal === "number" && kcal > 0 && typeof product.nutriments.sugars100g === "number";
+  // A mis-filed chocolate or sweetener with a full panel and no active in its name is food.
+  if (supplementCategory && !activeInName && hasRealPanel) return false;
+  if (format) return true;
   return supplementCategory && activeInName && !hasRealPanel;
 }
 

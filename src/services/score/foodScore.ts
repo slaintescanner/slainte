@@ -234,7 +234,7 @@ export function meetsFoodMinimumData(product: Product): boolean {
     Boolean(product.category?.trim()) || (n.categoryTags?.length ?? 0) > 0;
   if (!hasCategory) return false;
   const text = (product.ingredientsText ?? "").trim();
-  const usableIngredients = text.length >= 3 && /[a-z]{3}/i.test(text);
+  const usableIngredients = text.length >= 3 && /\p{L}{3}/u.test(text);
   return usableIngredients || isPlainWholeFood(product) || isSingleIngredientStaple(product);
 }
 
