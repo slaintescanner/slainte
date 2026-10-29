@@ -120,6 +120,7 @@ export function ProductScoreView({
         <WhatsInside
           {...activePanel}
           additives={score.additives}
+          culinaryPaste={score.culinaryPaste}
           mode={servingGrams !== undefined ? panelMode : undefined}
           onModeChange={servingGrams !== undefined ? setPanelMode : undefined}
           servingLabel={servingSize}
