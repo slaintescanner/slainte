@@ -366,7 +366,9 @@ function buildReasons(
 
 const CULINARY_PASTE_PATTERN =
   /\b(miso|gochujang|doenjang|harissa|(curry|tom yum|laksa|rendang|tandoori|tikka|korma|madras|jalfrezi|balti|massaman|chilli|chili|garlic|ginger|lemongrass|sambal|shrimp|tamarind) paste|sambal|rempah)\b/i;
-const FILLER_LEAD = /^(water|sugar|glucose|vegetable oil|rapeseed oil|sunflower oil|palm oil|oil|modified|starch|maltodextrin|salt)\b/i;
+const FILLER = /\b(sugar|glucose|syrup|starch|maltodextrin|modified|flour|cornflour|thickener)\b/i;
+const AROMATIC =
+  /\b(chill?i|chili|garlic|ginger|galangal|lemongrass|lime|onion|shallot|coriander|cumin|turmeric|paprika|cardamom|cinnamon|clove|fennel|fenugreek|mustard seed|pepper|herb|spice|tamarind|basil|mint|anchovy|shrimp|fish sauce|soy ?beans?|soya ?beans?|rice|koji|barley)\b/i;
 /** Clean culinary pastes (miso, curry pastes) are a seasoning base used by the spoon. */
 export const CULINARY_PASTE_FLOOR = 65;
 
@@ -380,7 +382,12 @@ export function isCleanCulinaryPaste(product: Product, flaggedCount: number, swe
   if (!CULINARY_PASTE_PATTERN.test(text)) return false;
   const list = product.ingredientsText?.trim();
   if (!list || flaggedCount > 0 || sweetenerCount > 0) return false;
-  return !FILLER_LEAD.test(list.replace(/^[^a-z]+/i, ""));
+  const parts = list.split(/,|;/).map((part) => part.trim()).filter(Boolean);
+  const top = parts.slice(0, 3);
+  // Water and oil carry a paste; starch, flour or sugar near the top is filler.
+  if (top.some((part) => FILLER.test(part))) return false;
+  if (!top.some((part) => AROMATIC.test(part))) return false;
+  return parts.filter((part) => AROMATIC.test(part)).length >= (/miso/i.test(text) ? 2 : 4);
 }
 
 /** Deterministic Sláinte Food Score. No AI involved in the calculation. */
