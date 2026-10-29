@@ -29,13 +29,36 @@ const RAW_KEY_MAP: Record<string, string> = {
   fat_100g: "fat100g",
 };
 
-function normaliseNutriments(value: unknown): Product["nutriments"] {
+const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+const first = (src: Record<string, unknown>, keys: string[]) => keys.map((k) => src[k]).find(isNum);
+
+/**
+ * Fill panel values only where the label already implies them: salt from
+ * declared sodium, kcal from declared kJ or from fat, carbs and protein,
+ * saturates of 0 when total fat is 0, sugars of 0 when carbohydrate is 0.
+ * Nothing is guessed: a value with no basis on the label stays missing.
+ */
+export function normaliseNutriments(value: unknown): Product["nutriments"] {
   const source = (value ?? {}) as Record<string, unknown>;
   const out: Record<string, unknown> = { ...source };
   for (const [rawKey, key] of Object.entries(RAW_KEY_MAP)) {
     const v = source[rawKey];
-    if (out[key] === undefined && typeof v === "number" && Number.isFinite(v)) out[key] = v;
+    if (out[key] === undefined && isNum(v)) out[key] = v;
   }
+  if (!isNum(out.salt100g)) {
+    const sodium = first(source, ["sodium100g", "sodium_100g"]);
+    if (sodium !== undefined) out.salt100g = Math.round(sodium * 2.5 * 1000) / 1000;
+  }
+  if (!isNum(out.energyKcal100g)) {
+    const kj = first(source, ["energyKj100g", "energy-kj_100g", "energy_100g"]);
+    const carbs = first(source, ["carbohydrates100g", "carbohydrates_100g"]);
+    if (kj !== undefined) out.energyKcal100g = Math.round((kj / 4.184) * 10) / 10;
+    else if (isNum(out.fat100g) && isNum(out.protein100g) && carbs !== undefined)
+      out.energyKcal100g = Math.round(out.fat100g * 9 + (carbs + out.protein100g) * 4);
+  }
+  if (!isNum(out.saturatedFat100g) && out.fat100g === 0) out.saturatedFat100g = 0;
+  if (!isNum(out.sugars100g) && first(source, ["carbohydrates100g", "carbohydrates_100g"]) === 0)
+    out.sugars100g = 0;
   return out as Product["nutriments"];
 }
 
