@@ -553,7 +553,7 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
       quality,
       flagged,
       sweeteners.length,
-    ).concat(
+    ).filter((reason) => !(culinaryPaste && reason.startsWith("Weak nutritional profile"))).concat(
       meatPreservatives.length > 0
         ? [
             `Processed meat with ${meatPreservatives.join(", ")}: sulphites, nitrites or phosphate binders common in industrial meat processing.`,
