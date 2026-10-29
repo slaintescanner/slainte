@@ -364,6 +364,25 @@ function buildReasons(
   return reasons.slice(0, 5);
 }
 
+const CULINARY_PASTE_PATTERN =
+  /\b(miso|gochujang|doenjang|harissa|(curry|tom yum|laksa|rendang|tandoori|tikka|korma|madras|jalfrezi|balti|massaman|chilli|chili|garlic|ginger|lemongrass|sambal|shrimp|tamarind) paste|sambal|rempah)\b/i;
+const FILLER_LEAD = /^(water|sugar|glucose|vegetable oil|rapeseed oil|sunflower oil|palm oil|oil|modified|starch|maltodextrin|salt)\b/i;
+/** Clean culinary pastes (miso, curry pastes) are a seasoning base used by the spoon. */
+export const CULINARY_PASTE_FLOOR = 65;
+
+/**
+ * True for a cooking paste or miso whose list leads with real aromatics and
+ * carries no flagged additives or sweeteners. Its per-100 g salt is diluted
+ * across a whole pot, so it is held at the bottom of Good instead of Poor.
+ */
+export function isCleanCulinaryPaste(product: Product, flaggedCount: number, sweetenerCount: number): boolean {
+  const text = `${product.name} ${product.category ?? ""}`;
+  if (!CULINARY_PASTE_PATTERN.test(text)) return false;
+  const list = product.ingredientsText?.trim();
+  if (!list || flaggedCount > 0 || sweetenerCount > 0) return false;
+  return !FILLER_LEAD.test(list.replace(/^[^a-z]+/i, ""));
+}
+
 /** Deterministic Sláinte Food Score. No AI involved in the calculation. */
 export function calculateFoodScore(product: Product): SláinteScoreResult {
   const resolved = resolveFoodCategory(product.category, product.nutriments.categoryTags);
@@ -473,6 +492,12 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     : isWholeFood(product, additiveTags)
     ? Math.max(capped, SCORE_FLOORS.wholeFood)
     : capped;
+  const culinaryPaste = isCleanCulinaryPaste(
+    product,
+    flagged.filter((item) => item.concern !== "none").length,
+    sweeteners.length,
+  );
+  const finalScore = culinaryPaste ? Math.max(score, CULINARY_PASTE_FLOOR) : score;
 
 
   const n = product.nutriments;
@@ -491,8 +516,9 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
   ];
 
   return {
-    score,
-    band: scoreBand(score),
+    score: finalScore,
+    band: scoreBand(finalScore),
+    culinaryPaste,
     confidence: confidenceOf(checks),
     confidenceChecks: checks,
     nutrition,
@@ -503,7 +529,10 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     additives: flagged,
     flaggedIngredients: flagged.filter((item) => item.concern !== "none"),
     criticalFlag: flagged.some((item) => item.concern === "high"),
-    reasons: (drinkSugars !== null
+    reasons: (culinaryPaste
+      ? ["Clean culinary paste: real aromatics with no flagged additives, used by the spoonful, so its salt is spread across the whole dish."]
+      : []
+    ).concat(drinkSugars !== null
       ? [
           `Sugary soft drink: ${round2(drinkSugars)}g of sugar per 100ml, about ${Math.round(drinkSugars * 3.3)}g in a 330ml can.`,
         ]
