@@ -5268,5 +5268,391 @@
   "published": "2026-10-21",
   "updated": "2026-10-27",
   "card": "Health Halo Busters, part 1: four oat drinks scored, and the three-ingredient carton has the most sugar."
+ },
+ {
+  "slug": "/learn/are-protein-puddings-healthy-ireland",
+  "seoTitle": "Are Protein Puddings Healthy? What Irish Labels Hide",
+  "description": "Protein puddings promise 20g of protein and few calories. We compare Lidl, Aldi, GetPRO, Lindahls and Glenisk labels, including sweeteners and additives.",
+  "h1": "Are Supermarket Protein Puddings Healthy? Five Irish-Shelf Products Compared",
+  "blocks": [
+   {
+    "t": "p",
+    "x": "Open the fridge in an Irish supermarket and you will probably find a row of little plastic pots promising 14g, 18g or 20g of protein. Chocolate, caramel, vanilla and even crème brûlée flavours sit alongside ordinary yoghurt. They look like dessert, but the packaging speaks the language of nutrition."
+   },
+   {
+    "t": "p",
+    "x": "There is a genuine benefit here. Protein supports muscle maintenance, and many pots provide substantial protein for relatively little energy."
+   },
+   {
+    "t": "p",
+    "x": "But high protein is not the same thing as a complete health assessment. The creamy texture and strong sweetness often come from a combination of added milk protein, modified starch, stabilisers and sweeteners. Different brands make that combination in different ways."
+   },
+   {
+    "t": "p",
+    "x": "We checked five products associated with Irish supermarket shelves, including Lidl Milbona, Aldi Brooklea, Danone GetPRO, Lindahls and Glenisk. The finding is that similar protein figures can hide very different ingredient lists."
+   },
+   {
+    "t": "h2",
+    "x": "What is actually inside a protein pudding?"
+   },
+   {
+    "t": "p",
+    "x": "Most chilled protein puddings start with dairy ingredients. A typical label lists skimmed milk first, followed by extra milk protein, with smaller amounts of cream, cocoa, flavouring and ingredients that create a spoonable texture."
+   },
+   {
+    "t": "p",
+    "x": "Added milk protein supplies casein and whey. Manufacturers can boost protein without making the pudding as rich as a traditional cream-based dessert."
+   },
+   {
+    "t": "p",
+    "x": "A 200g pot can provide 20g of protein for roughly 150 to 160 calories. Protein supplies about four calories per gram, while the fat content can remain low."
+   },
+   {
+    "t": "p",
+    "x": "The difference is texture. Strained yoghurt gets its body mainly through milk processing and cultures. Chocolate pudding may use modified starch and stabilisers to achieve a similar consistency with little fat."
+   },
+   {
+    "t": "p",
+    "x": "Not every pudding is powder mixed into water. The checked GetPRO formula lists 86% skimmed milk, plus milk protein."
+   },
+   {
+    "t": "h2",
+    "x": "Five products compared by their labels"
+   },
+   {
+    "t": "p",
+    "x": "Here is the comparison on an equal 100g basis. The score column comes from the same Sláinte engine that scores a barcode scan."
+   },
+   {
+    "t": "table",
+    "rows": [
+     [
+      "Product",
+      "kcal / 100g",
+      "Protein / 100g",
+      "Sugars / 100g",
+      "Sweeteners listed",
+      "Carrageenan listed",
+      "Sláinte Score"
+     ],
+     [
+      "Lidl Milbona High Protein Chocolate Pudding, 200g",
+      "81",
+      "10g",
+      "About 4.8g",
+      "Acesulfame K, sucralose",
+      "Yes, in reviewed listing",
+      "73, Good"
+     ],
+     [
+      "Aldi Brooklea Chocolate Protein Pudding, 200g",
+      "79",
+      "About 10g",
+      "About 4.6g",
+      "Acesulfame K, sucralose",
+      "Yes, in reviewed formulation",
+      "73, Good"
+     ],
+     [
+      "Danone GetPRO Chocolate and Hazelnut Pudding, 180g",
+      "76",
+      "10g",
+      "4.4g",
+      "Sucralose",
+      "No, not on checked label",
+      "74, Good"
+     ],
+     [
+      "Lindahls Chocolate Protein Pudding, 140g",
+      "75",
+      "10g",
+      "4.6g",
+      "Acesulfame K, sucralose",
+      "No, pectin is listed instead",
+      "74, Good"
+     ],
+     [
+      "Glenisk 0% Fat Natural Protein Yoghurt, 500g",
+      "60",
+      "10g",
+      "3.5g",
+      "None declared",
+      "No",
+      "91, Excellent"
+     ]
+    ]
+   },
+   {
+    "t": "scores",
+    "key": "protein-puddings"
+   },
+   {
+    "t": "p",
+    "x": "Sources: Lidl Milbona from an Irish retailer listing, Aldi Brooklea from Aldi's published UK label, Lindahls and Glenisk from SuperValu Ireland, and GetPRO from Tesco Ireland. Aldi and Lidl recipes can differ by market, supplier or batch, so check the pot in front of you."
+   },
+   {
+    "t": "p",
+    "x": "Look at the protein column. Every product supplies about 10g per 100g. The difference between them is not protein quantity. It is serving size, sugar, texture, flavouring and the other ingredients."
+   },
+   {
+    "t": "p",
+    "x": "A 200g Milbona or Brooklea pot provides around 20g protein. GetPRO's 180g pot provides 18g, while Lindahls' smaller 140g pot provides 14g. A 200g portion of Glenisk natural protein yoghurt also supplies 20g, without the pudding's sweeteners or texture ingredients."
+   },
+   {
+    "t": "h2",
+    "x": "Three things worth knowing about the additives"
+   },
+   {
+    "t": "h3",
+    "x": "Carrageenan, or E407"
+   },
+   {
+    "t": "p",
+    "x": "Carrageenan is a thickening and gelling ingredient obtained from red seaweed. It helps some chilled desserts maintain a smooth, consistent texture. The reviewed Milbona and Brooklea formulations list it."
+   },
+   {
+    "t": "p",
+    "x": "Carrageenan is controversial online, partly because laboratory and animal research has investigated effects on the gut. A small human trial published in 2024 also raised questions about intestinal permeability and metabolic responses in some participants. However, this does not establish that eating an ordinary protein pudding causes gut inflammation or digestive disease."
+   },
+   {
+    "t": "p",
+    "x": "EFSA's 2018 safety re-evaluation identified uncertainties needing more evidence and retained a temporary acceptable daily intake. It did not conclude that normal use of food-grade carrageenan was proven harmful. Food-grade carrageenan must also not be confused with degraded carrageenan, sometimes called poligeenan, which is not authorised for use as a food additive."
+   },
+   {
+    "t": "p",
+    "x": "If you prefer to limit carrageenan, the ingredient list makes that possible. Just avoid assuming that every pudding contains it. The GetPRO and Lindahls products checked for this article do not list it."
+   },
+   {
+    "t": "h3",
+    "x": "Acesulfame K and sucralose"
+   },
+   {
+    "t": "p",
+    "x": "These high-intensity sweeteners give products a sweet taste without adding the same quantity of sugars that an equivalent sweetness from table sugar would require."
+   },
+   {
+    "t": "p",
+    "x": "The current Lindahls chocolate pudding lists both acesulfame K and sucralose. The GetPRO chocolate and hazelnut pudding lists sucralose only. That's an important difference if you're comparing additives rather than treating every chocolate pudding as identical."
+   },
+   {
+    "t": "p",
+    "x": "EFSA re-evaluated acesulfame K in 2025 and sucralose in 2026. Its sucralose assessment found no safety concern from estimated exposure under currently authorised uses, while identifying separate uncertainties about prolonged high-temperature applications. A chilled pudding is not the same exposure scenario as baking or frying with sucralose."
+   },
+   {
+    "t": "p",
+    "x": "The WHO separately advises against relying on non-sugar sweeteners as a long-term weight-control strategy. That conditional dietary recommendation does not mean individual authorised sweeteners have been declared unsafe at permitted exposure levels. Nor does current evidence prove that a single pudding permanently alters your gut bacteria or makes you crave sugar."
+   },
+   {
+    "t": "h3",
+    "x": "Modified starch and phosphate salts"
+   },
+   {
+    "t": "p",
+    "x": "Modified starch helps provide thickness, particularly when manufacturers want a creamy pudding with relatively little fat. The term describes a functional starch ingredient, not necessarily a harmful substance."
+   },
+   {
+    "t": "p",
+    "x": "The checked GetPRO formula also includes sodium phosphates as a stabiliser and polyphosphates as an emulsifier. These help maintain texture and product stability. Not every pudding uses the same phosphate ingredients, and the reviewed Lidl and Aldi listings should not be assumed to contain them unless their specific labels confirm that."
+   },
+   {
+    "t": "p",
+    "x": "If you would rather have a shorter ingredient list, that's a reasonable shopping preference. But the purpose of an additive and the evidence concerning its safety should be explained separately from its unfamiliar name."
+   },
+   {
+    "t": "h2",
+    "x": "The Lidl versus Glenisk comparison"
+   },
+   {
+    "t": "p",
+    "x": "Take the Lidl Milbona chocolate pudding and Glenisk 0% Fat Natural Protein Yoghurt. Both provide approximately 10g protein per 100g, but offer different experiences."
+   },
+   {
+    "t": "p",
+    "x": "Milbona is a ready-made chocolate dessert. The reviewed formulation includes skimmed milk, additional milk protein, cocoa, modified starch, carrageenan and two sweeteners. It has 81 calories per 100g."
+   },
+   {
+    "t": "p",
+    "x": "Glenisk's natural protein yoghurt lists skimmed milk and yoghurt cultures. It has 60 calories and 10g protein per 100g. Its 3.5g of sugars are associated with milk, and no sweeteners are declared. It is also marketed as lactose-free, although people with milk allergy should note that it still contains milk proteins."
+   },
+   {
+    "t": "p",
+    "x": "Neither comparison requires pretending that the chocolate pudding has no benefits. If you want something sweet, portioned and convenient after training, Milbona provides substantial protein. If you want to choose the flavour and additions yourself, Glenisk gives you a simpler starting point."
+   },
+   {
+    "t": "p",
+    "x": "Sláinte head-to-head result: Glenisk scores 91 and Milbona scores 73, a gap of 18 points. Their nutrition scores are almost identical, so the difference comes from the label. Milbona uses two sweeteners (acesulfame K and sucralose), which triggers the sweetener penalty and the 74 cap for artificially sweetened foods, and it carries carrageenan, cellulose gum and modified starch, which lower its ingredient and processing marks. Glenisk lists only skimmed milk and cultures."
+   },
+   {
+    "t": "h2",
+    "x": "Can protein puddings cause bloating?"
+   },
+   {
+    "t": "p",
+    "x": "They may disagree with some people, but there isn't one established explanation that applies to everyone."
+   },
+   {
+    "t": "p",
+    "x": "Milk allergy, lactose intolerance, individual sensitivity to certain ingredients, portion size and the rest of the meal all deserve consideration. Some formulations include lactase, an enzyme used to break down lactose, which may make them easier for people who have difficulty digesting lactose. Lactase does not make dairy safe for someone with a milk allergy."
+   },
+   {
+    "t": "p",
+    "x": "It's also inaccurate to assume that casein protein always moves too slowly through the gut or that carrageenan is usually the cause of stomach pain. If a particular product consistently leaves you uncomfortable, compare the exact ingredients, try a different option and seek professional advice for persistent or significant symptoms."
+   },
+   {
+    "t": "h2",
+    "x": "A two-minute chocolate protein dessert at home"
+   },
+   {
+    "t": "p",
+    "x": "For a less-formulated alternative, start with 250g of Glenisk 0% Fat Natural Protein Yoghurt. Based on the current label, that supplies about 25g of protein before toppings."
+   },
+   {
+    "t": "p",
+    "x": "Stir in a teaspoon of unsweetened cocoa powder and add a small handful of raspberries or strawberries. Cinnamon is optional. If you prefer a sweeter taste, you can add a little honey, remembering that it contributes free sugars."
+   },
+   {
+    "t": "p",
+    "x": "This isn't identical to a manufactured chocolate mousse. It will taste tangier and less intensely sweet. But you control the recipe, and it is a convenient way to obtain a similar amount of protein without adding artificial sweeteners or stabilisers."
+   },
+   {
+    "t": "p",
+    "x": "Use plain yoghurt that suits your dietary needs, and remember that a simple recipe is not automatically better for every nutritional goal. Portion size and the rest of your diet still count."
+   },
+   {
+    "t": "h2",
+    "x": "Four rules for the supermarket aisle"
+   },
+   {
+    "t": "p",
+    "x": "Compare per 100g first. It removes the advantage a bigger pot gets from advertising more total protein."
+   },
+   {
+    "t": "p",
+    "x": "Check the exact flavour. A chocolate pudding and caramel pudding from the same range may use different stabilisers, colours and sweeteners."
+   },
+   {
+    "t": "p",
+    "x": "Look beyond 'no added sugar'. Naturally occurring milk sugars can still appear in the nutrition table, and a product may contain high-intensity sweeteners."
+   },
+   {
+    "t": "p",
+    "x": "Choose for your actual needs. A pudding can be a perfectly practical protein-containing snack. Plain yoghurt can be more flexible. Neither should replace variety across your overall diet."
+   },
+   {
+    "t": "p",
+    "x": "For more context, read Sláinte's guide to high-protein claims, ingredients-list guide, and artificial sweeteners explainer."
+   },
+   {
+    "t": "h2",
+    "x": "How Sláinte scores the difference"
+   },
+   {
+    "t": "p",
+    "x": "Sláinte does not decide that a food is healthy because it has 20g protein, or unhealthy simply because it contains an additive. Its public food methodology assigns 55% to nutrition, 30% to ingredients and 15% to processing and quality signals, then applies any relevant category rules and caps."
+   },
+   {
+    "t": "p",
+    "x": "That matters here. Protein puddings can perform well for protein and energy while attracting different ingredient and processing assessments. A plain yoghurt may have a simpler ingredient profile without automatically winning every nutrient comparison."
+   },
+   {
+    "t": "p",
+    "x": "For products with artificial sweeteners, the currently published Sláinte methodology caps the final score at 74. That cap is a rule of the Sláinte model, not an EFSA declaration that the product is unsafe."
+   },
+   {
+    "t": "p",
+    "x": "Scan any of these pots and Sláinte shows each product's score, the underlying reasons and any suitable alternatives. The scores in this article come from that same engine: the four puddings land between 73 and 74, held just under the sweetener cap, while Glenisk natural reaches 91."
+   },
+   {
+    "t": "cta",
+    "x": "Scan a protein pudding with Sláinte",
+    "to": "/scan"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Are supermarket protein puddings good for weight loss?",
+    "a": "They can fit into a weight-management diet because many provide substantial protein for relatively few calories. They do not independently cause weight loss. Total energy intake, satiety, individual preferences and long-term dietary habits all matter. Evidence does not justify claiming that their sweeteners inevitably cause cravings."
+   },
+   {
+    "q": "Why does protein pudding upset my stomach?",
+    "a": "Possible explanations include lactose intolerance, milk allergy, portion size or sensitivity to a particular formulation. Carrageenan has been studied for possible gut effects, but it has not been established as the usual cause of symptoms after these puddings. Seek medical advice for recurring or severe problems."
+   },
+   {
+    "q": "What is the difference between protein pudding and Greek yoghurt?",
+    "a": "A protein pudding is usually formulated to taste and feel like dessert, with dairy protein and texture or sweetening ingredients. Traditional Greek yoghurt is cultured and strained dairy. However, some commercial Greek-style yoghurts also contain added ingredients, so compare specific labels."
+   },
+   {
+    "q": "Is Aldi Brooklea protein pudding ultra-processed?",
+    "a": "The reviewed Brooklea chocolate formulation contains modified starch, industrial sweeteners and texture additives, which are consistent with a NOVA 4 classification. This is a processing classification, not proof that eating one pot is harmful. Confirm the ingredients against the exact Irish product before applying the classification."
+   }
+  ],
+  "short": [
+   "Four chocolate protein puddings all give about 10g protein per 100g and score 73 to 74 out of 100, Good.",
+   "Glenisk 0% Fat Natural Protein Yoghurt has the same protein and scores 91, Excellent.",
+   "The gap comes from sweeteners and texture additives, not protein.",
+   "The protein claim on these pots is meaningful. Several provide around 20g in a convenient serving. But a high-protein number does not tell you which sweeteners, thickeners or other ingredients are present. Some puddings use carrageenan; others do not. Some use two sweeteners; others use only one."
+  ],
+  "sources": [
+   {
+    "label": "Irish retailer listing: Milbona High Protein Pudding",
+    "href": "https://item.ie/p/milbona-high-protein-pudding-188969"
+   },
+   {
+    "label": "Aldi UK: Brooklea Chocolate Flavour Protein Pudding",
+    "href": "https://www.aldi.co.uk/product/brooklea-chocolate-flavour-protein-pudding-000000000404847001"
+   },
+   {
+    "label": "Tesco Ireland: Danone GetPRO Chocolate and Hazelnut Pudding",
+    "href": "https://www.tesco.ie/shop/en-IE/products/315077323"
+   },
+   {
+    "label": "SuperValu Ireland: Lindahls Protein Pudding Chocolate",
+    "href": "https://shop.supervalu.ie/product/lindahls-protein-pudding-chocolate-140-g-1840930001"
+   },
+   {
+    "label": "SuperValu Ireland: Glenisk 0% Fat Natural Protein Yoghurt",
+    "href": "https://shop.supervalu.ie/product/glenisk-0-fat-natural-protein-yogurt-500-g-id-1443416000"
+   },
+   {
+    "label": "EFSA (2018): Carrageenan re-evaluation",
+    "href": "https://doi.org/10.2903/j.efsa.2018.5238"
+   },
+   {
+    "label": "2024 carrageenan crossover trial",
+    "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11590543/"
+   },
+   {
+    "label": "2025 emulsifier trial",
+    "href": "https://pubmed.ncbi.nlm.nih.gov/40816342/"
+   },
+   {
+    "label": "EFSA: Acesulfame K re-evaluation",
+    "href": "https://www.efsa.europa.eu/en/plain-language-summary/re-evaluation-acesulfame-k-e-950-food-additive"
+   },
+   {
+    "label": "EFSA: Sucralose re-evaluation",
+    "href": "https://www.efsa.europa.eu/en/plain-language-summary/re-evaluation-sucralose-e-955-food-additive"
+   },
+   {
+    "label": "WHO: Non-sugar sweeteners guideline",
+    "href": "https://www.who.int/publications-detail-redirect/9789240073616"
+   },
+   {
+    "label": "Sláinte: food score methodology",
+    "href": "https://tryslainte.com/methodology?category=food"
+   }
+  ],
+  "category": "Nutrition",
+  "landing": false,
+  "related": [
+   "/learn/is-oat-milk-healthy-ireland",
+   "/learn/protein-yoghurt",
+   "/learn/high-protein",
+   "/learn/artificial-sweeteners"
+  ],
+  "img": "are-protein-puddings-healthy-ireland",
+  "published": "2026-10-22",
+  "updated": "2026-10-29",
+  "card": "Health Halo Busters, part 2: four protein puddings and a plain yoghurt, all with 10g protein per 100g, scored live."
  }
 ]
