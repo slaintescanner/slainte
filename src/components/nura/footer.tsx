@@ -7,7 +7,7 @@ const columns: { heading: string; links: { label: string; to: string }[] }[] = [
     links: [
       { label: "How to use", to: "/how-to-use" },
       { label: "Our Story", to: "/story" },
-      { label: "Media", to: "/media" },
+      { label: "Journal", to: "/media" },
 
     ],
   },
