@@ -12,8 +12,13 @@ const paste = (name: string, ingredientsText: string, additives: string[] = []):
 
 describe("clean culinary pastes", () => {
   it("score at least 65 when the list is real aromatics", () => {
-    const r = calculateFoodScore(paste("Thai Green Curry Paste", "Green chilli 13%, lemongrass 11%, onion, garlic, salt, galangal, lime leaves, coriander, cumin"));
+    const r = calculateFoodScore(paste("Thai Green Curry Paste", "Water, Rapeseed Oil, Green Chilli (13%), Lemongrass (11%), Onion, Garlic Powder, Ground Ginger, Salt, Lime, Lime Juice, Anchovy Extract (Fish), Coriander Leaf, Lime Leaves, Ground Cumin, Cornflour, Ground Turmeric, Sugar"));
     assert.ok(r.score >= 65);
+    assert.equal(r.culinaryPaste, true);
+  });
+
+  it("lift a plain miso", () => {
+    const r = calculateFoodScore(paste("Organic White Miso", "Water, organic soybeans, organic rice, salt, yeast, koji culture"));
     assert.equal(r.culinaryPaste, true);
   });
 
