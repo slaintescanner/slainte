@@ -16,7 +16,7 @@ export const INDUSTRIAL_INGREDIENTS: IndustrialIngredient[] = [
   { key: "hydrogenated", label: "Hydrogenated fat", pattern: /\bhydrogenated\b/i, penalty: 20 },
   { key: "seedOil", label: "Refined seed oil", pattern: /\b(rapeseed|sunflower|vegetable|soya?bean|soy|corn|maize|cottonseed)\s*oils?\b/i, penalty: 8 },
   { key: "modifiedStarch", label: "Modified starch", pattern: /\bmodified\s+(?:\w+\s+)?starch\b/i, penalty: 10 },
-  { key: "starch", label: "Added starch", pattern: /\b(?<!modified\s)(?:wheat|maize|corn|potato|rice|tapioca)?\s*starch\b|\bcornflour\b/i, penalty: 4 },
+  { key: "starch", label: "Added starch", pattern: /\bstarch\b|\bcornflour\b/i, penalty: 4 },
   { key: "dextrin", label: "Dextrin or maltodextrin", pattern: /\b(malto)?dextrins?\b/i, penalty: 8 },
   { key: "syrup", label: "Glucose or fructose syrup", pattern: /\b(glucose|fructose|glucose-fructose|invert(?:ed)?\s*sugar|corn)\s*syrup\b/i, penalty: 10 },
   { key: "dextrose", label: "Dextrose", pattern: /\bdextrose\b/i, penalty: 5 },
@@ -31,7 +31,10 @@ export const INDUSTRIAL_INGREDIENTS: IndustrialIngredient[] = [
 /** Industrial ingredients found on a label, each counted once. */
 export function industrialIngredientsIn(text: string | undefined): IndustrialIngredient[] {
   if (!text) return [];
-  return INDUSTRIAL_INGREDIENTS.filter((item) => item.pattern.test(text));
+  const plain = text.replace(/\bmodified\s+(?:\w+\s+)?starch\b/gi, "");
+  return INDUSTRIAL_INGREDIENTS.filter((item) =>
+    item.pattern.test(item.key === "starch" ? plain : text),
+  );
 }
 
 /** Total deduction for the ingredient bucket, bounded so one label cannot hit zero. */
