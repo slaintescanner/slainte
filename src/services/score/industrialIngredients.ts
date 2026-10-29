@@ -42,5 +42,17 @@ export function industrialPenalty(found: IndustrialIngredient[]): number {
   return Math.min(45, found.reduce((sum, item) => sum + item.penalty, 0));
 }
 
-/** Excellent (75+) is reserved for labels with no industrial ingredients. */
-export const INDUSTRIAL_EXCELLENT_MAX = 74;
+/**
+ * Highest score a label can reach for how many industrial ingredients it uses.
+ * One sliding ceiling replaces separate per-category caps: Excellent needs a
+ * clean label, and a heavily engineered recipe cannot be presented as Good.
+ */
+export function industrialCeiling(count: number): number {
+  if (count >= 5) return 49;
+  if (count >= 3) return 64;
+  if (count >= 1) return 74;
+  return 100;
+}
+
+/** Bars of any kind never reach Excellent. */
+export const BAR_MAX = 74;
