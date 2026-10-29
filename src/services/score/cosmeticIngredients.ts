@@ -1513,7 +1513,7 @@ export function splitCosmeticIngredients(text: string): string[] {
     .replace(/&(?:gt|lt|amp|quot|#39);/g, " ")
     .replace(/\bingredients?\s*:/i, "")
     .replace(/\([^)]*\)/g, " ")
-    .split(/(?<!\d),|,(?!\d)|[;•·]|\s\/\s|\n/)
+    .split(/(?<!\d),|,(?!\d)|[;•·|]|\s\/\s|\n/)
     .map((part) => part.replace(/[().*]+$/g, "").trim())
     .filter((part) => part.length > 1 && part.length < 90)
     .filter((part) => !NOISE_TOKEN.test(part))
