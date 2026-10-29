@@ -41,11 +41,6 @@ export function ScoreHero({
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
             Sláinte Score
           </p>
-          {result.culinaryPaste ? (
-            <p className="inline-flex rounded-full border border-border bg-muted px-3 py-1 text-xs font-bold text-foreground mt-2">
-              Culinary paste
-            </p>
-          ) : null}
           <p className={`pt-1 text-2xl font-bold tracking-tight ${tier.text}`}>{tier.band}</p>
           {verdict ? (
             <p className="flex items-center justify-center gap-2 pt-1 text-sm text-muted-foreground sm:justify-start">

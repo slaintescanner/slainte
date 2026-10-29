@@ -116,7 +116,10 @@ export function ProductScoreView({
             we will score it on the real panel.
           </p>
         ) : null}
-        <DietContextChips context={buildDietContext(product, score)} />
+        <DietContextChips
+          context={buildDietContext(product, score)}
+          culinaryPaste={score.culinaryPaste === true}
+        />
         <WhatsInside
           {...activePanel}
           additives={score.additives}
