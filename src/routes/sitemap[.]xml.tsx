@@ -131,11 +131,8 @@ const lastmod: Record<string, string> = {
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
-      GET: ({ request }) => {
-        const url = new URL(request.url);
-        const forwarded =
-          url.hostname === "localhost" ? request.headers.get("x-forwarded-host") : null;
-        const origin = forwarded ? `https://${forwarded}` : url.origin;
+      GET: () => {
+        const origin = "https://tryslainte.com";
         const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths
