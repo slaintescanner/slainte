@@ -57,4 +57,6 @@ export interface SláinteScoreResult {
   criticalFlag: boolean;
   reasons: string[];
   organic: boolean;
+  /** Clean miso or cooking paste, held at the bottom of Good. */
+  culinaryPaste?: boolean;
 }

@@ -183,7 +183,9 @@ export function WhatsInside({
   mode,
   onModeChange,
   servingLabel,
+  culinaryPaste = false,
 }: {
+  culinaryPaste?: boolean;
   negatives: NutrientPanelRow[];
   positives: NutrientPanelRow[];
   additives?: IngredientAssessment[];
@@ -258,6 +260,16 @@ export function WhatsInside({
       {additiveRow ? (
         <div className="pt-4">
           <AdditiveRow row={additiveRow} additives={additives} />
+        </div>
+      ) : null}
+      {culinaryPaste ? (
+        <div className="mt-4 rounded-2xl border border-risk-free/40 bg-risk-free/10 px-4 py-3">
+          <p className="text-sm font-bold">Why this paste still rates well</p>
+          <p className="pt-1 text-sm text-muted-foreground">
+            The list is real aromatics, chilli, garlic, herbs and spices, with nothing flagged. The salt
+            looks high per 100 g, but a spoon or two seasons a whole pot, so you eat a fraction of it.
+            Go easy if you're watching salt.
+          </p>
         </div>
       ) : null}
     </section>
