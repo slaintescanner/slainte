@@ -402,6 +402,11 @@ export function foodHeadline(product: Product, score: SláinteScoreResult): stri
   if (grain && simpleStaple && score.score >= 70) {
     return `Grand for most of us, but it's ${grain} through and through, so steer clear if you're coeliac.`;
   }
+  if (score.culinaryPaste) {
+    if (/miso/i.test(product.name)) return "Fermented beans and salt, the way it's been made for centuries. A spoon does the pot.";
+    if (pasteIsPadded(product)) return "Real chilli and lemongrass in there, padded out with oil and a bit of starch. A spoon still does the job.";
+    return "Proper aromatics, nothing to hide. Salty, sure, but half a jar does a curry for four.";
+  }
   return productOneLiner(product, score);
 }
 

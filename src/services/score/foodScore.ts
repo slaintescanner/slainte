@@ -393,6 +393,31 @@ export function isCleanCulinaryPaste(product: Product, flaggedCount: number, swe
   return parts.filter((part) => AROMATIC.test(part)).length >= (/miso/i.test(text) ? 2 : 4);
 }
 
+const OIL = /\b(oil|fat)\b/i;
+const WATER = /^water\b/i;
+
+/**
+ * The floor for a clean paste, graded by what is actually in the jar: a list
+ * led by real aromatics sits higher than one carried by water, oil and starch.
+ * Kept between 58 and 74, so a paste is always Good but never Excellent.
+ */
+export function culinaryPasteFloor(product: Product): number {
+  const parts = (product.ingredientsText ?? "").split(/,|;/).map((p) => p.trim()).filter(Boolean);
+  const top = parts.slice(0, 3);
+  let floor = 70;
+  if (parts[0] && AROMATIC.test(parts[0]) && !WATER.test(parts[0]) && !OIL.test(parts[0])) floor += 4;
+  if (parts.filter((p) => AROMATIC.test(p)).length >= 6) floor += 2;
+  if (top.some((p) => OIL.test(p))) floor -= 3;
+  floor -= 3 * parts.filter((p) => FILLER.test(p)).length;
+  return Math.max(58, Math.min(74, floor));
+}
+
+/** True when a paste is padded with oil, starch or sugar. */
+export function pasteIsPadded(product: Product): boolean {
+  const parts = (product.ingredientsText ?? "").split(/,|;/).map((p) => p.trim()).filter(Boolean);
+  return parts.slice(0, 3).some((p) => OIL.test(p)) || parts.some((p) => FILLER.test(p));
+}
+
 /** Deterministic Sláinte Food Score. No AI involved in the calculation. */
 export function calculateFoodScore(product: Product): SláinteScoreResult {
   const resolved = resolveFoodCategory(product.category, product.nutriments.categoryTags);
@@ -513,7 +538,7 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     flagged.filter((item) => item.concern !== "none").length,
     sweeteners.length,
   );
-  const finalScore = culinaryPaste ? Math.max(score, CULINARY_PASTE_FLOOR) : score;
+  const finalScore = culinaryPaste ? Math.max(score, culinaryPasteFloor(product)) : score;
 
 
   const n = product.nutriments;
