@@ -20,7 +20,7 @@ test("all daily articles have consecutive publication dates from the original fi
   });
   const days = JSON.parse(readFileSync(new URL("./journal-days.json", import.meta.url), "utf8")) as { published: string }[];
   dates.push(...days.map((day) => day.published));
-  assert.equal(dates.length, 31);
+  assert.equal(dates.length, 32);
   dates.forEach((date, index) => {
     const expected = new Date(Date.UTC(2026, 8, 21 + index)).toISOString().slice(0, 10);
     assert.equal(date, expected, `Daily article ${index + 1}`);
