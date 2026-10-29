@@ -32,3 +32,12 @@ describe("clean culinary pastes", () => {
     assert.equal(r.culinaryPaste, false);
   });
 });
+
+describe("paste scores follow the jar", () => {
+  it("rank an aromatics-led paste above an oil and starch padded one", () => {
+    const clean = calculateFoodScore(paste("Red Curry Paste", "Dried red chilli, garlic, lemongrass, salt, shallot, galangal, kaffir lime peel, coriander seed, pepper"));
+    const padded = calculateFoodScore(paste("Thai Green Curry Paste", "Water, Rapeseed Oil, Green Chilli (13%), Lemongrass (11%), Onion, Garlic Powder, Ground Ginger, Salt, Lime, Lime Juice, Anchovy Extract (Fish), Coriander Leaf, Lime Leaves, Ground Cumin, Cornflour, Ground Turmeric, Sugar"));
+    assert.equal(clean.score, 74);
+    assert.equal(padded.score, 63);
+  });
+});

@@ -17,6 +17,7 @@ import {
   isJunkProteinBar,
 } from "./thresholds";
 import type { SláinteScoreResult } from "./types";
+import { pasteIsPadded } from "./foodScore";
 
 /** Everything the pack calls itself, lowercased, for the claim rules. */
 function claimText(product: Product): string {
