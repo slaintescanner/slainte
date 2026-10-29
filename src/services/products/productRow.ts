@@ -65,12 +65,17 @@ export function normaliseNutriments(value: unknown): Product["nutriments"] {
 export function rowToProduct(row: ProductRow): Product {
   const raw = normaliseNutriments(row.nutriments);
   const labels = raw.labels ?? [];
-  const checked = checkNutriments({
-    name: row.name,
-    brand: row.brand ?? undefined,
-    category: row.category ?? undefined,
-    nutriments: raw,
-  });
+  const meta = { name: row.name, brand: row.brand ?? undefined, category: row.category ?? undefined };
+  let checked = checkNutriments({ ...meta, nutriments: raw });
+  // A dropped calorie figure (often kJ or a typo) is rebuilt from the label's own
+  // fat, carbohydrate and protein, then re-checked like any other value.
+  const carbs = first(raw as Record<string, unknown>, ["carbohydrates100g", "carbohydrates_100g"]);
+  const n = checked.nutriments;
+  if (!isNum(n.energyKcal100g) && isNum(n.fat100g) && isNum(n.protein100g) && carbs !== undefined) {
+    const rebuilt = { ...raw, energyKcal100g: Math.round(n.fat100g * 9 + (carbs + n.protein100g) * 4) };
+    const again = checkNutriments({ ...meta, nutriments: rebuilt });
+    if (isNum(again.nutriments.energyKcal100g)) checked = { ...again, issues: [...checked.issues, ...again.issues] };
+  }
   return {
     id: row.barcode,
     barcode: row.barcode,
