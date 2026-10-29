@@ -45,20 +45,20 @@ export function normaliseNutriments(value: unknown): Product["nutriments"] {
     const v = source[rawKey];
     if (out[key] === undefined && isNum(v)) out[key] = v;
   }
-  if (!isNum(out.salt100g)) {
+  if (!isNum(out["salt100g"])) {
     const sodium = first(source, ["sodium100g", "sodium_100g"]);
-    if (sodium !== undefined) out.salt100g = Math.round(sodium * 2.5 * 1000) / 1000;
+    if (sodium !== undefined) out["salt100g"] = Math.round(sodium * 2.5 * 1000) / 1000;
   }
-  if (!isNum(out.energyKcal100g)) {
+  if (!isNum(out["energyKcal100g"])) {
     const kj = first(source, ["energyKj100g", "energy-kj_100g", "energy_100g"]);
     const carbs = first(source, ["carbohydrates100g", "carbohydrates_100g"]);
-    if (kj !== undefined) out.energyKcal100g = Math.round((kj / 4.184) * 10) / 10;
-    else if (isNum(out.fat100g) && isNum(out.protein100g) && carbs !== undefined)
-      out.energyKcal100g = Math.round(out.fat100g * 9 + (carbs + out.protein100g) * 4);
+    if (kj !== undefined) out["energyKcal100g"] = Math.round((kj / 4.184) * 10) / 10;
+    else if (isNum(out["fat100g"]) && isNum(out["protein100g"]) && carbs !== undefined)
+      out["energyKcal100g"] = Math.round(out["fat100g"] * 9 + (carbs + out["protein100g"]) * 4);
   }
-  if (!isNum(out.saturatedFat100g) && out.fat100g === 0) out.saturatedFat100g = 0;
-  if (!isNum(out.sugars100g) && first(source, ["carbohydrates100g", "carbohydrates_100g"]) === 0)
-    out.sugars100g = 0;
+  if (!isNum(out["saturatedFat100g"]) && out["fat100g"] === 0) out["saturatedFat100g"] = 0;
+  if (!isNum(out["sugars100g"]) && first(source, ["carbohydrates100g", "carbohydrates_100g"]) === 0)
+    out["sugars100g"] = 0;
   return out as Product["nutriments"];
 }
 
