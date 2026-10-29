@@ -7,6 +7,7 @@ import {
   sweetenerCodes,
   sweetenerPenalty,
 } from "./additives";
+import { BAR_MAX, industrialCeiling, industrialIngredientsIn, industrialPenalty } from "./industrialIngredients";
 import { nutriScore2023, resolveFoodCategory } from "./nutriScore2023";
 import {
   ALCOHOL_FREE_PATTERN,
@@ -425,7 +426,10 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
   // the exception, since a chicken breast or a carrot has nothing to list.
   const unknownLabel =
     !product.ingredientsText && additiveTags.length === 0 && !isPlainWholeFood(product);
-  const ingredients = unknownLabel ? UNKNOWN_INGREDIENTS_SCORE : ingredientScore(flagged);
+  const industrial = industrialIngredientsIn(product.ingredientsText);
+  const ingredients = unknownLabel
+    ? UNKNOWN_INGREDIENTS_SCORE
+    : Math.max(0, ingredientScore(flagged) - industrialPenalty(industrial));
 
   const sweeteners = sweetenerCodes(additiveTags);
   const penalty = sweetenerPenalty(sweeteners.length);
@@ -460,7 +464,6 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
   if (isDenseCondiment(product)) ceilings.push(SCORE_CAPS.condimentMax);
   if (isDenseSnack(product)) ceilings.push(SCORE_CAPS.snackMax);
   if (isDenseSweetBakery(product)) ceilings.push(SCORE_CAPS.sweetBakeryMax);
-  if (isBreaded(product)) ceilings.push(SCORE_CAPS.breadedMax);
   if (isAlcoholic(product)) ceilings.push(SCORE_CAPS.alcoholMax);
   if (drinkSugars !== null) {
     ceilings.push(
@@ -486,6 +489,10 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     product.ingredientsText ?? "",
   );
   if (junkBar) ceilings.push(SCORE_CAPS.junkProteinBarMax);
+  // Excellent is kept for labels free of industrial ingredients and for foods
+  // that are not bars, so a clean-looking protein bar tops out at Good.
+  ceilings.push(industrialCeiling(industrial.length));
+  if (/\bbars?\b/i.test(classificationText(product))) ceilings.push(BAR_MAX);
 
 
 
