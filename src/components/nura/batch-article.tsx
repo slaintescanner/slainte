@@ -62,12 +62,23 @@ function Table({ rows }: { rows: string[][] }) {
   );
 }
 
+function InlineText({ text }: { text: string }) {
+  return <>{text.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
+    const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (!match) return <Fragment key={i}>{part}</Fragment>;
+    const [, label, href] = match;
+    if (!href) return <Fragment key={i}>{label}</Fragment>;
+    const local = href.startsWith("https://tryslainte.com") ? href.slice("https://tryslainte.com".length) || "/scan" : href;
+    return local.startsWith("/") ? <Link key={i} to={local} className="font-bold text-primary underline">{label}</Link> : <a key={i} href={local} target="_blank" rel="noopener noreferrer" className="font-bold text-primary underline">{label}</a>;
+  })}</>;
+}
+
 function renderBlock(block: BatchBlock, key: number): ReactNode {
   switch (block.t) {
     case "h3":
       return <h3 key={key}>{block.x}</h3>;
     case "p":
-      return <p key={key}>{block.x}</p>;
+      return <p key={key}><InlineText text={block.x} /></p>;
     case "ul":
       return (
         <ul key={key}>
@@ -102,9 +113,10 @@ export function BatchArticleView({ article }: { article: BatchArticle }) {
   const groups: Group[] = [{ blocks: [] }];
   for (const block of article.blocks) {
     if (block.t === "h2") groups.push({ title: block.x, blocks: [] });
-    else groups[groups.length - 1]!.blocks.push(block);
+    else groups.at(-1)?.blocks.push(block);
   }
-  const intro = groups[0]!;
+  const intro = groups[0];
+  if (!intro) return null;
   const sections = groups.slice(1);
   const introText = intro.blocks.filter((b) => b.t === "p").slice(0, 2);
   const introRest = intro.blocks.slice(introText.length);
@@ -116,7 +128,7 @@ export function BatchArticleView({ article }: { article: BatchArticle }) {
       <PageHero
         h1={article.h1}
         intro={introText.map((b, i) => (
-          <p key={i}>{"x" in b ? b.x : null}</p>
+          <p key={i}>{"x" in b ? <InlineText text={b.x} /> : null}</p>
         ))}
       />
       {hero ? <ArticleImage src={hero} alt={`Illustration for ${article.h1}`} eager ratio="aspect-[40/21]" /> : null}
@@ -126,7 +138,7 @@ export function BatchArticleView({ article }: { article: BatchArticle }) {
         </Section>
       ) : null}
       {sections.map((group, i) => (
-        <Section key={group.title} tone={tones[i % tones.length]!}>
+        <Section key={group.title} tone={tones[i % tones.length] ?? "background"}>
           <Reveal className="mx-auto max-w-3xl">
             <h2 className="text-3xl font-extrabold leading-[1.08] text-primary sm:text-4xl">{group.title}</h2>
             <div className={`mt-6 ${prose}`}>{group.blocks.map(renderBlock)}</div>

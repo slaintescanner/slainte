@@ -1,5 +1,6 @@
 import data from "./journal-batch.json";
 import days from "./journal-days.json";
+import { NEXT_DAILY, enhanceSugarGuide } from "./journal-next";
 
 export type BatchBlock =
   | { t: "h2" | "h3" | "p"; x: string }
@@ -36,10 +37,10 @@ const images = import.meta.glob<string>("@/assets/journal/batch/*.jpg", {
 
 export const BATCH_PUBLISHED = "2026-10-05";
 
-export const BATCH: BatchArticle[] = data as BatchArticle[];
+export const BATCH: BatchArticle[] = (data as BatchArticle[]).map(enhanceSugarGuide);
 
 /** Daily run Days 24 onwards, rendered by the shared batch article view. */
-export const DAILY: BatchArticle[] = days as BatchArticle[];
+export const DAILY: BatchArticle[] = [...days as BatchArticle[], ...NEXT_DAILY];
 
 export const publishedOf = (a: BatchArticle) => a.published ?? BATCH_PUBLISHED;
 
