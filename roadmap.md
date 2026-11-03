@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Close the gap before Days 38 to 44 so all 44 daily articles follow one consecutive publication schedule; preserve modification dates and strengthen the full-run regression check.
+
 - [x] Add clearly labelled estimated protein-pot comparisons from photographed non-Irish panels and a calculated 176g Caesar wrap serving; verified data and scanner scores unchanged. Seven tests pass and both tables checked in preview without page errors. Exact Irish label verification remains outstanding as noted below.
 
 - [x] Verify Days 38 to 44 against the original Irish retailer pages; correct sourdough nutrition, Irish versus international Kerrygold tubs, exact chicken declaration, wrap serving caveat and juice law. Add 17 label-verified examples alongside two matched barcode cards. Ten tests and all seven public pages checked; no scanner rule changes or publishing.
