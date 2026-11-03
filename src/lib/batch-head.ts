@@ -47,7 +47,7 @@ export function batchHead(article: BatchArticle) {
   // Do not advertise a guessed asset URL to social crawlers.
   return {
     ...head,
-    meta: head.meta.filter((entry) => entry.property !== "og:image" && entry.name !== "twitter:image"),
+    meta: head.meta.filter((entry) => entry["property"] !== "og:image" && entry["name"] !== "twitter:image"),
     scripts,
   };
 }
