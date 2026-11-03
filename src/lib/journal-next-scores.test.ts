@@ -30,6 +30,6 @@ test("sugar guide examples calculate from complete Irish dairy label records", (
   assert.ok(pudding);
   assert.equal(natural.product.nutriments.sugars100g, 3.5);
   assert.equal(pudding.product.nutriments.sugars100g, 4.6);
-  assert.ok(scoreOf(natural.product));
-  assert.ok(scoreOf(pudding.product));
+  assert.equal(scoreOf(natural.product)?.score, 91);
+  assert.equal(scoreOf(pudding.product)?.score, 70);
 });

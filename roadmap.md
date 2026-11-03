@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Refine the existing no-added-sugar guide using the dedicated expansion, preserve original publication and URL, verify labels and live scores, eliminate repeated sections, and check metadata, sitemap and contextual links.
+- [x] Refine the existing no-added-sugar guide using the dedicated expansion, preserve original publication and URL, verify MiWadi ingredients and live dairy scores, eliminate repeated sections, and check metadata, sitemap and contextual links. Current Tesco label refetches blocked; existing reviewed sugar snapshots retained with exact-product caveats. Preview checked, not published.
 
 - [x] Build Days 33 to 37 from the supplied public copy with matching painted covers, source-captioned comparisons, FAQs, links and search metadata. Verified rice cake and Naked/cola examples calculate live; incomplete exact bar and pouch records are not assigned guessed scores.
 - [x] Upgrade the existing no-added-sugar guide in place with verified yoghurt score examples, MiWadi sweetener clarification, zero-added-sugar, squash and cereal FAQs, and contextual links.
