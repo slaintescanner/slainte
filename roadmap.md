@@ -1,5 +1,6 @@
 # Roadmap
 
+- [ ] Verify and correct all Days 38 to 44 product figures, source claims and score examples; check the finished articles without changing scanner rules or publishing.
 - [x] Build Days 38 to 44 in preview with seven painted covers and fourteen responsive comparison graphics, corrected chicken figures and sterol cautions, cleaned copy, seven dedicated pages, FAQs and links. Two reviewed catalogue-matched spread cards calculate through the scanner engine; eight tests and desktop/mobile checks pass. Not published.
 - [ ] Complete the other Days 38 to 44 scorecard matches and full retailer label rechecks before publishing. Blocked by conflicting or unreadable ingredients, exact pack variants and inaccessible current retailer labels. No placeholder or invented scores are shown.
 
