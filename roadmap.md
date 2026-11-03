@@ -2,7 +2,8 @@
 
 - [x] Verify Days 38 to 44 against the original Irish retailer pages; correct sourdough nutrition, Irish versus international Kerrygold tubs, exact chicken declaration, wrap serving caveat and juice law. Add 17 label-verified examples alongside two matched barcode cards. Ten tests and all seven public pages checked; no scanner rule changes or publishing.
 - [x] Build Days 38 to 44 in preview with seven painted covers and fourteen responsive comparison graphics, corrected chicken figures and sterol cautions, cleaned copy, seven dedicated pages, FAQs and links. Two reviewed catalogue-matched spread cards calculate through the scanner engine; eight tests and desktop/mobile checks pass. Not published.
-- [ ] Resolve remaining exact labels: Aldi/Lidl protein pack panels, ProActiv's impossible saturated-fat entry, and the Caesar wrap's conflicting pack weights require physical labels or supplier clarification. Other unmatched barcode links stay omitted; 19 real label-based scores are shown without invented identities.
+- [x] Find independent Irish ProActiv Buttery Taste panels: SuperValu 250g and 450g agree on 12g saturated fat per 100g. Correct the article's older dairy-containing recipe and add the current vegan formulation to its table; page and tests checked, not published.
+- [ ] Resolve remaining exact labels: Aldi/Lidl protein pack panels and the Caesar wrap's conflicting pack weights require readable physical labels or supplier clarification. Other unmatched barcode links stay omitted; 19 real label-based scores are shown without invented identities.
 
 - [x] Refine the existing no-added-sugar guide using the dedicated expansion, preserve original publication and URL, verify MiWadi ingredients and live dairy scores, eliminate repeated sections, and check metadata, sitemap and contextual links. Current Tesco label refetches blocked; existing reviewed sugar snapshots retained with exact-product caveats. Preview checked, not published.
 
