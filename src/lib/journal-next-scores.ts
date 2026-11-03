@@ -3,7 +3,7 @@ import { SCORE_EXAMPLES, type ScoreExample } from "./day-score-examples";
 import { DAY30_PAIRS } from "./day30-examples";
 
 const cola = DAY30_PAIRS.find((pair) => pair.id === "08")?.a?.product;
-const yoghurt = SCORE_EXAMPLES["yoghurt"];
+const dairy = SCORE_EXAMPLES["protein-puddings"];
 
 export const NEXT_SCORE_EXAMPLES: Record<string, { title: string; intro: string; items: ScoreExample[] }> = {
   "rice-cakes": {
@@ -21,8 +21,8 @@ export const NEXT_SCORE_EXAMPLES: Record<string, { title: string; intro: string;
     }] : [])],
   },
   "no-added-sugar": {
-    title: "Naturally occurring sugar versus sweeteners: real scores",
-    intro: "Two Irish-available yoghurt labels illustrate why total sugar alone cannot decide the score. MiWadi is discussed separately above: its prepared-drink nutrition must not be confused with the concentrate.",
-    items: (yoghurt?.items ?? []).map((item) => ({ ...item, label: item.product.brand === "Glenisk" ? "Plain milk and cultures" : "Sweetened with aspartame and acesulfame K" })),
+    title: "Naturally occurring sugar versus sweeteners: actual scores",
+    intro: "These SuperValu Ireland label records run through the same scoring rules as a scan. The plain yoghurt and chocolate pudding serve different purposes: this is an ingredient comparison, not proof of a no-added-sugar claim or a claim that every low-sugar food scores well.",
+    items: (dairy?.items ?? []).filter((item) => item.product.brand === "Glenisk" || item.product.brand === "Lindahls").map((item) => ({ ...item, label: item.product.brand === "Glenisk" ? "Plain milk and cultures" : "Chocolate pudding with acesulfame K and sucralose" })),
   },
 };

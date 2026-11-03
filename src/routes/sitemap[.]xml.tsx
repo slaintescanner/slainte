@@ -126,6 +126,7 @@ const lastmod: Record<string, string> = {
   "/cookies": "2026-09-15",
   ...Object.fromEntries(BATCH.map((a) => [a.slug, BATCH_PUBLISHED])),
   ...Object.fromEntries(DAILY.map((a) => [a.slug, a.updated ?? publishedOf(a)])),
+  ...Object.fromEntries(BATCH.filter((a) => a.slug === "/learn/no-added-sugar-meaning" && a.updated).map((a) => [a.slug, a.updated as string])),
 };
 
 export const Route = createFileRoute("/sitemap.xml")({
