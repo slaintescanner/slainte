@@ -1,0 +1,88 @@
+{
+  "pack-43": {
+    "title": "Two identifiable spread products, scored from reviewed labels",
+    "intro": "These cards calculate with the same scoring rules as a scan. A score is not a cholesterol treatment recommendation. The other spreads need reliable exact-pack labels before a score is shown.",
+    "items": [
+      {
+        "label": "Kerrygold Irish Creamery Butter",
+        "product": {
+          "id": "5011038004545",
+          "barcode": "5011038004545",
+          "name": "Irish Creamery Butter",
+          "brand": "Kerrygold",
+          "category": "Butter",
+          "ingredientsText": "Cream, Salt (1.8%), Salted Sweet Cream Butter. Fat 80% min.",
+          "nutriments": {
+            "categoryTags": [
+              "dairies",
+              "fats",
+              "spreads",
+              "spreadable fats",
+              "animal fats",
+              "dairy spreads",
+              "milkfat",
+              "butters"
+            ],
+            "energyKcal100g": 744,
+            "fat100g": 80,
+            "fibre100g": 0,
+            "fruitVegetablePulse100g": 0,
+            "labels": [],
+            "protein100g": 0.6,
+            "salt100g": 1.8,
+            "saturatedFat100g": 53,
+            "sugars100g": 0.6
+          },
+          "additives": [],
+          "novaGroup": 2,
+          "organic": false,
+          "source": "Irish retailer label and matched catalogue barcode"
+        },
+        "serving": "10 g",
+        "source": "https://www.tesco.ie/shop/en-IE/products/252293306",
+        "note": "This is the matched 454g Irish creamery butter, not every Kerrygold product."
+      },
+      {
+        "label": "Dairygold Dairygold Original",
+        "product": {
+          "id": "5011037611164",
+          "barcode": "5011037611164",
+          "name": "Dairygold Original",
+          "brand": "Dairygold",
+          "category": "Blended spreads",
+          "ingredientsText": "Cream, Palm oil, Rapeseed oil, salt, Colour (Carotenes)",
+          "nutriments": {
+            "categoryTags": [
+              "plant based foods and beverages",
+              "plant based foods",
+              "fats",
+              "spreads",
+              "plant based spreads",
+              "salted spreads",
+              "vegetable fats",
+              "spreadable fats",
+              "margarines"
+            ],
+            "energyKcal100g": 582,
+            "fat100g": 63,
+            "fruitVegetablePulse100g": 0,
+            "labels": [],
+            "protein100g": 0.5,
+            "salt100g": 1.5,
+            "saturatedFat100g": 21,
+            "sugars100g": 0.5
+          },
+          "additives": [
+            "E160A"
+          ],
+          "novaGroup": 4,
+          "organic": false,
+          "source": "Irish retailer label and matched catalogue barcode"
+        },
+        "serving": "10 g",
+        "source": "https://www.tesco.ie/shop/en-IE/products/250808394",
+        "note": "Verified 227g Dairygold Original substitution, not the 454g pack in the comparison table. The corrected retailer energy value is used only for this article example; the catalogue has not been altered."
+      }
+    ]
+  }
+}

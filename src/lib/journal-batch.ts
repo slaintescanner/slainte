@@ -1,6 +1,7 @@
 import data from "./journal-batch.json";
 import days from "./journal-days.json";
 import { NEXT_DAILY, enhanceSugarGuide } from "./journal-next";
+import healthHalo from "./journal-health-halo.json";
 
 export type BatchBlock =
   | { t: "h2" | "h3" | "p"; x: string }
@@ -8,7 +9,8 @@ export type BatchBlock =
   | { t: "table"; rows: string[][] }
   | { t: "flow"; steps: string[] }
   | { t: "cta"; x: string; to: string }
-  | { t: "scores"; key: string };
+  | { t: "scores"; key: string }
+  | { t: "visual"; title: string; items: string[]; caption: string };
 
 export type BatchArticle = {
   slug: string;
@@ -23,6 +25,7 @@ export type BatchArticle = {
   landing: boolean;
   related: string[];
   img: string;
+  heroAlt?: string;
   /** Daily-run articles carry their own publish date and journal card text. */
   published?: string;
   /** Label review date, kept separate from the editorial publication schedule. */
@@ -40,7 +43,7 @@ export const BATCH_PUBLISHED = "2026-10-05";
 export const BATCH: BatchArticle[] = (data as BatchArticle[]).map(enhanceSugarGuide);
 
 /** Daily run Days 24 onwards, rendered by the shared batch article view. */
-export const DAILY: BatchArticle[] = [...days as BatchArticle[], ...NEXT_DAILY];
+export const DAILY: BatchArticle[] = [...days as BatchArticle[], ...NEXT_DAILY, ...healthHalo as BatchArticle[]];
 
 export const publishedOf = (a: BatchArticle) => a.published ?? BATCH_PUBLISHED;
 
