@@ -49,9 +49,13 @@ import { Route as FoodDrinksRouteImport } from './routes/food.drinks'
 import { Route as FoodProteinBarsRouteImport } from './routes/food.protein-bars'
 import { Route as LearnSlugRouteImport } from './routes/learn.$slug'
 import { Route as LearnAcesulfameKE950RouteImport } from './routes/learn.acesulfame-k-e950'
+import { Route as LearnAreBottledSmoothiesHealthyIrelandRouteImport } from './routes/learn.are-bottled-smoothies-healthy-ireland'
+import { Route as LearnAreRiceCakesHealthyIrelandRouteImport } from './routes/learn.are-rice-cakes-healthy-ireland'
 import { Route as LearnAreSeedOilsBadForYouRouteImport } from './routes/learn.are-seed-oils-bad-for-you'
 import { Route as LearnArtificialSweetenersRouteImport } from './routes/learn.artificial-sweeteners'
 import { Route as LearnAspartameE951RouteImport } from './routes/learn.aspartame-e951'
+import { Route as LearnBabyFoodPouchesIrelandRouteImport } from './routes/learn.baby-food-pouches-ireland'
+import { Route as LearnCerealBarsVsChocolateBarsIrelandRouteImport } from './routes/learn.cereal-bars-vs-chocolate-bars-ireland'
 import { Route as LearnCommonFoodAdditivesIrelandRouteImport } from './routes/learn.common-food-additives-ireland'
 import { Route as LearnENumbersIrelandRouteImport } from './routes/learn.e-numbers-ireland'
 import { Route as LearnEmulsifiersRouteImport } from './routes/learn.emulsifiers'
@@ -59,6 +63,7 @@ import { Route as LearnFaqsRouteImport } from './routes/learn.faqs'
 import { Route as LearnFoodLabelsRouteImport } from './routes/learn.food-labels'
 import { Route as LearnFoodScannerAppsIrelandRouteImport } from './routes/learn.food-scanner-apps-ireland'
 import { Route as LearnGranolaVsMuesliRouteImport } from './routes/learn.granola-vs-muesli'
+import { Route as LearnGreensPowdersAg1IrelandRouteImport } from './routes/learn.greens-powders-ag1-ireland'
 import { Route as LearnHighProteinRouteImport } from './routes/learn.high-protein'
 import { Route as LearnHoneyVsSugarVsMapleSyrupRouteImport } from './routes/learn.honey-vs-sugar-vs-maple-syrup'
 import { Route as LearnHowMuchProteinPerDayRouteImport } from './routes/learn.how-much-protein-per-day'
@@ -295,6 +300,18 @@ const LearnAcesulfameKE950Route = LearnAcesulfameKE950RouteImport.update({
   path: '/learn/acesulfame-k-e950',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnAreBottledSmoothiesHealthyIrelandRoute =
+  LearnAreBottledSmoothiesHealthyIrelandRouteImport.update({
+    id: '/learn/are-bottled-smoothies-healthy-ireland',
+    path: '/learn/are-bottled-smoothies-healthy-ireland',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LearnAreRiceCakesHealthyIrelandRoute =
+  LearnAreRiceCakesHealthyIrelandRouteImport.update({
+    id: '/learn/are-rice-cakes-healthy-ireland',
+    path: '/learn/are-rice-cakes-healthy-ireland',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LearnAreSeedOilsBadForYouRoute =
   LearnAreSeedOilsBadForYouRouteImport.update({
     id: '/learn/are-seed-oils-bad-for-you',
@@ -312,6 +329,18 @@ const LearnAspartameE951Route = LearnAspartameE951RouteImport.update({
   path: '/learn/aspartame-e951',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnBabyFoodPouchesIrelandRoute =
+  LearnBabyFoodPouchesIrelandRouteImport.update({
+    id: '/learn/baby-food-pouches-ireland',
+    path: '/learn/baby-food-pouches-ireland',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LearnCerealBarsVsChocolateBarsIrelandRoute =
+  LearnCerealBarsVsChocolateBarsIrelandRouteImport.update({
+    id: '/learn/cereal-bars-vs-chocolate-bars-ireland',
+    path: '/learn/cereal-bars-vs-chocolate-bars-ireland',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LearnCommonFoodAdditivesIrelandRoute =
   LearnCommonFoodAdditivesIrelandRouteImport.update({
     id: '/learn/common-food-additives-ireland',
@@ -349,6 +378,12 @@ const LearnGranolaVsMuesliRoute = LearnGranolaVsMuesliRouteImport.update({
   path: '/learn/granola-vs-muesli',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnGreensPowdersAg1IrelandRoute =
+  LearnGreensPowdersAg1IrelandRouteImport.update({
+    id: '/learn/greens-powders-ag1-ireland',
+    path: '/learn/greens-powders-ag1-ireland',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LearnHighProteinRoute = LearnHighProteinRouteImport.update({
   id: '/learn/high-protein',
   path: '/learn/high-protein',
@@ -580,9 +615,13 @@ export interface FileRoutesByFullPath {
   '/food/protein-bars': typeof FoodProteinBarsRoute
   '/learn/$slug': typeof LearnSlugRoute
   '/learn/acesulfame-k-e950': typeof LearnAcesulfameKE950Route
+  '/learn/are-bottled-smoothies-healthy-ireland': typeof LearnAreBottledSmoothiesHealthyIrelandRoute
+  '/learn/are-rice-cakes-healthy-ireland': typeof LearnAreRiceCakesHealthyIrelandRoute
   '/learn/are-seed-oils-bad-for-you': typeof LearnAreSeedOilsBadForYouRoute
   '/learn/artificial-sweeteners': typeof LearnArtificialSweetenersRoute
   '/learn/aspartame-e951': typeof LearnAspartameE951Route
+  '/learn/baby-food-pouches-ireland': typeof LearnBabyFoodPouchesIrelandRoute
+  '/learn/cereal-bars-vs-chocolate-bars-ireland': typeof LearnCerealBarsVsChocolateBarsIrelandRoute
   '/learn/common-food-additives-ireland': typeof LearnCommonFoodAdditivesIrelandRoute
   '/learn/e-numbers-ireland': typeof LearnENumbersIrelandRoute
   '/learn/emulsifiers': typeof LearnEmulsifiersRoute
@@ -590,6 +629,7 @@ export interface FileRoutesByFullPath {
   '/learn/food-labels': typeof LearnFoodLabelsRoute
   '/learn/food-scanner-apps-ireland': typeof LearnFoodScannerAppsIrelandRoute
   '/learn/granola-vs-muesli': typeof LearnGranolaVsMuesliRoute
+  '/learn/greens-powders-ag1-ireland': typeof LearnGreensPowdersAg1IrelandRoute
   '/learn/high-protein': typeof LearnHighProteinRoute
   '/learn/honey-vs-sugar-vs-maple-syrup': typeof LearnHoneyVsSugarVsMapleSyrupRoute
   '/learn/how-much-protein-per-day': typeof LearnHowMuchProteinPerDayRoute
@@ -666,9 +706,13 @@ export interface FileRoutesByTo {
   '/food/protein-bars': typeof FoodProteinBarsRoute
   '/learn/$slug': typeof LearnSlugRoute
   '/learn/acesulfame-k-e950': typeof LearnAcesulfameKE950Route
+  '/learn/are-bottled-smoothies-healthy-ireland': typeof LearnAreBottledSmoothiesHealthyIrelandRoute
+  '/learn/are-rice-cakes-healthy-ireland': typeof LearnAreRiceCakesHealthyIrelandRoute
   '/learn/are-seed-oils-bad-for-you': typeof LearnAreSeedOilsBadForYouRoute
   '/learn/artificial-sweeteners': typeof LearnArtificialSweetenersRoute
   '/learn/aspartame-e951': typeof LearnAspartameE951Route
+  '/learn/baby-food-pouches-ireland': typeof LearnBabyFoodPouchesIrelandRoute
+  '/learn/cereal-bars-vs-chocolate-bars-ireland': typeof LearnCerealBarsVsChocolateBarsIrelandRoute
   '/learn/common-food-additives-ireland': typeof LearnCommonFoodAdditivesIrelandRoute
   '/learn/e-numbers-ireland': typeof LearnENumbersIrelandRoute
   '/learn/emulsifiers': typeof LearnEmulsifiersRoute
@@ -676,6 +720,7 @@ export interface FileRoutesByTo {
   '/learn/food-labels': typeof LearnFoodLabelsRoute
   '/learn/food-scanner-apps-ireland': typeof LearnFoodScannerAppsIrelandRoute
   '/learn/granola-vs-muesli': typeof LearnGranolaVsMuesliRoute
+  '/learn/greens-powders-ag1-ireland': typeof LearnGreensPowdersAg1IrelandRoute
   '/learn/high-protein': typeof LearnHighProteinRoute
   '/learn/honey-vs-sugar-vs-maple-syrup': typeof LearnHoneyVsSugarVsMapleSyrupRoute
   '/learn/how-much-protein-per-day': typeof LearnHowMuchProteinPerDayRoute
@@ -755,9 +800,13 @@ export interface FileRoutesById {
   '/food/protein-bars': typeof FoodProteinBarsRoute
   '/learn/$slug': typeof LearnSlugRoute
   '/learn/acesulfame-k-e950': typeof LearnAcesulfameKE950Route
+  '/learn/are-bottled-smoothies-healthy-ireland': typeof LearnAreBottledSmoothiesHealthyIrelandRoute
+  '/learn/are-rice-cakes-healthy-ireland': typeof LearnAreRiceCakesHealthyIrelandRoute
   '/learn/are-seed-oils-bad-for-you': typeof LearnAreSeedOilsBadForYouRoute
   '/learn/artificial-sweeteners': typeof LearnArtificialSweetenersRoute
   '/learn/aspartame-e951': typeof LearnAspartameE951Route
+  '/learn/baby-food-pouches-ireland': typeof LearnBabyFoodPouchesIrelandRoute
+  '/learn/cereal-bars-vs-chocolate-bars-ireland': typeof LearnCerealBarsVsChocolateBarsIrelandRoute
   '/learn/common-food-additives-ireland': typeof LearnCommonFoodAdditivesIrelandRoute
   '/learn/e-numbers-ireland': typeof LearnENumbersIrelandRoute
   '/learn/emulsifiers': typeof LearnEmulsifiersRoute
@@ -765,6 +814,7 @@ export interface FileRoutesById {
   '/learn/food-labels': typeof LearnFoodLabelsRoute
   '/learn/food-scanner-apps-ireland': typeof LearnFoodScannerAppsIrelandRoute
   '/learn/granola-vs-muesli': typeof LearnGranolaVsMuesliRoute
+  '/learn/greens-powders-ag1-ireland': typeof LearnGreensPowdersAg1IrelandRoute
   '/learn/high-protein': typeof LearnHighProteinRoute
   '/learn/honey-vs-sugar-vs-maple-syrup': typeof LearnHoneyVsSugarVsMapleSyrupRoute
   '/learn/how-much-protein-per-day': typeof LearnHowMuchProteinPerDayRoute
@@ -844,9 +894,13 @@ export interface FileRouteTypes {
     | '/food/protein-bars'
     | '/learn/$slug'
     | '/learn/acesulfame-k-e950'
+    | '/learn/are-bottled-smoothies-healthy-ireland'
+    | '/learn/are-rice-cakes-healthy-ireland'
     | '/learn/are-seed-oils-bad-for-you'
     | '/learn/artificial-sweeteners'
     | '/learn/aspartame-e951'
+    | '/learn/baby-food-pouches-ireland'
+    | '/learn/cereal-bars-vs-chocolate-bars-ireland'
     | '/learn/common-food-additives-ireland'
     | '/learn/e-numbers-ireland'
     | '/learn/emulsifiers'
@@ -854,6 +908,7 @@ export interface FileRouteTypes {
     | '/learn/food-labels'
     | '/learn/food-scanner-apps-ireland'
     | '/learn/granola-vs-muesli'
+    | '/learn/greens-powders-ag1-ireland'
     | '/learn/high-protein'
     | '/learn/honey-vs-sugar-vs-maple-syrup'
     | '/learn/how-much-protein-per-day'
@@ -930,9 +985,13 @@ export interface FileRouteTypes {
     | '/food/protein-bars'
     | '/learn/$slug'
     | '/learn/acesulfame-k-e950'
+    | '/learn/are-bottled-smoothies-healthy-ireland'
+    | '/learn/are-rice-cakes-healthy-ireland'
     | '/learn/are-seed-oils-bad-for-you'
     | '/learn/artificial-sweeteners'
     | '/learn/aspartame-e951'
+    | '/learn/baby-food-pouches-ireland'
+    | '/learn/cereal-bars-vs-chocolate-bars-ireland'
     | '/learn/common-food-additives-ireland'
     | '/learn/e-numbers-ireland'
     | '/learn/emulsifiers'
@@ -940,6 +999,7 @@ export interface FileRouteTypes {
     | '/learn/food-labels'
     | '/learn/food-scanner-apps-ireland'
     | '/learn/granola-vs-muesli'
+    | '/learn/greens-powders-ag1-ireland'
     | '/learn/high-protein'
     | '/learn/honey-vs-sugar-vs-maple-syrup'
     | '/learn/how-much-protein-per-day'
@@ -1018,9 +1078,13 @@ export interface FileRouteTypes {
     | '/food/protein-bars'
     | '/learn/$slug'
     | '/learn/acesulfame-k-e950'
+    | '/learn/are-bottled-smoothies-healthy-ireland'
+    | '/learn/are-rice-cakes-healthy-ireland'
     | '/learn/are-seed-oils-bad-for-you'
     | '/learn/artificial-sweeteners'
     | '/learn/aspartame-e951'
+    | '/learn/baby-food-pouches-ireland'
+    | '/learn/cereal-bars-vs-chocolate-bars-ireland'
     | '/learn/common-food-additives-ireland'
     | '/learn/e-numbers-ireland'
     | '/learn/emulsifiers'
@@ -1028,6 +1092,7 @@ export interface FileRouteTypes {
     | '/learn/food-labels'
     | '/learn/food-scanner-apps-ireland'
     | '/learn/granola-vs-muesli'
+    | '/learn/greens-powders-ag1-ireland'
     | '/learn/high-protein'
     | '/learn/honey-vs-sugar-vs-maple-syrup'
     | '/learn/how-much-protein-per-day'
@@ -1103,9 +1168,13 @@ export interface RootRouteChildren {
   FoodProteinBarsRoute: typeof FoodProteinBarsRoute
   LearnSlugRoute: typeof LearnSlugRoute
   LearnAcesulfameKE950Route: typeof LearnAcesulfameKE950Route
+  LearnAreBottledSmoothiesHealthyIrelandRoute: typeof LearnAreBottledSmoothiesHealthyIrelandRoute
+  LearnAreRiceCakesHealthyIrelandRoute: typeof LearnAreRiceCakesHealthyIrelandRoute
   LearnAreSeedOilsBadForYouRoute: typeof LearnAreSeedOilsBadForYouRoute
   LearnArtificialSweetenersRoute: typeof LearnArtificialSweetenersRoute
   LearnAspartameE951Route: typeof LearnAspartameE951Route
+  LearnBabyFoodPouchesIrelandRoute: typeof LearnBabyFoodPouchesIrelandRoute
+  LearnCerealBarsVsChocolateBarsIrelandRoute: typeof LearnCerealBarsVsChocolateBarsIrelandRoute
   LearnCommonFoodAdditivesIrelandRoute: typeof LearnCommonFoodAdditivesIrelandRoute
   LearnENumbersIrelandRoute: typeof LearnENumbersIrelandRoute
   LearnEmulsifiersRoute: typeof LearnEmulsifiersRoute
@@ -1113,6 +1182,7 @@ export interface RootRouteChildren {
   LearnFoodLabelsRoute: typeof LearnFoodLabelsRoute
   LearnFoodScannerAppsIrelandRoute: typeof LearnFoodScannerAppsIrelandRoute
   LearnGranolaVsMuesliRoute: typeof LearnGranolaVsMuesliRoute
+  LearnGreensPowdersAg1IrelandRoute: typeof LearnGreensPowdersAg1IrelandRoute
   LearnHighProteinRoute: typeof LearnHighProteinRoute
   LearnHoneyVsSugarVsMapleSyrupRoute: typeof LearnHoneyVsSugarVsMapleSyrupRoute
   LearnHowMuchProteinPerDayRoute: typeof LearnHowMuchProteinPerDayRoute
@@ -1429,6 +1499,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnAcesulfameKE950RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/are-bottled-smoothies-healthy-ireland': {
+      id: '/learn/are-bottled-smoothies-healthy-ireland'
+      path: '/learn/are-bottled-smoothies-healthy-ireland'
+      fullPath: '/learn/are-bottled-smoothies-healthy-ireland'
+      preLoaderRoute: typeof LearnAreBottledSmoothiesHealthyIrelandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/are-rice-cakes-healthy-ireland': {
+      id: '/learn/are-rice-cakes-healthy-ireland'
+      path: '/learn/are-rice-cakes-healthy-ireland'
+      fullPath: '/learn/are-rice-cakes-healthy-ireland'
+      preLoaderRoute: typeof LearnAreRiceCakesHealthyIrelandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/are-seed-oils-bad-for-you': {
       id: '/learn/are-seed-oils-bad-for-you'
       path: '/learn/are-seed-oils-bad-for-you'
@@ -1448,6 +1532,20 @@ declare module '@tanstack/react-router' {
       path: '/learn/aspartame-e951'
       fullPath: '/learn/aspartame-e951'
       preLoaderRoute: typeof LearnAspartameE951RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/baby-food-pouches-ireland': {
+      id: '/learn/baby-food-pouches-ireland'
+      path: '/learn/baby-food-pouches-ireland'
+      fullPath: '/learn/baby-food-pouches-ireland'
+      preLoaderRoute: typeof LearnBabyFoodPouchesIrelandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/cereal-bars-vs-chocolate-bars-ireland': {
+      id: '/learn/cereal-bars-vs-chocolate-bars-ireland'
+      path: '/learn/cereal-bars-vs-chocolate-bars-ireland'
+      fullPath: '/learn/cereal-bars-vs-chocolate-bars-ireland'
+      preLoaderRoute: typeof LearnCerealBarsVsChocolateBarsIrelandRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/learn/common-food-additives-ireland': {
@@ -1497,6 +1595,13 @@ declare module '@tanstack/react-router' {
       path: '/learn/granola-vs-muesli'
       fullPath: '/learn/granola-vs-muesli'
       preLoaderRoute: typeof LearnGranolaVsMuesliRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/greens-powders-ag1-ireland': {
+      id: '/learn/greens-powders-ag1-ireland'
+      path: '/learn/greens-powders-ag1-ireland'
+      fullPath: '/learn/greens-powders-ag1-ireland'
+      preLoaderRoute: typeof LearnGreensPowdersAg1IrelandRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/learn/high-protein': {
@@ -1844,9 +1949,15 @@ const rootRouteChildren: RootRouteChildren = {
   FoodProteinBarsRoute: FoodProteinBarsRoute,
   LearnSlugRoute: LearnSlugRoute,
   LearnAcesulfameKE950Route: LearnAcesulfameKE950Route,
+  LearnAreBottledSmoothiesHealthyIrelandRoute:
+    LearnAreBottledSmoothiesHealthyIrelandRoute,
+  LearnAreRiceCakesHealthyIrelandRoute: LearnAreRiceCakesHealthyIrelandRoute,
   LearnAreSeedOilsBadForYouRoute: LearnAreSeedOilsBadForYouRoute,
   LearnArtificialSweetenersRoute: LearnArtificialSweetenersRoute,
   LearnAspartameE951Route: LearnAspartameE951Route,
+  LearnBabyFoodPouchesIrelandRoute: LearnBabyFoodPouchesIrelandRoute,
+  LearnCerealBarsVsChocolateBarsIrelandRoute:
+    LearnCerealBarsVsChocolateBarsIrelandRoute,
   LearnCommonFoodAdditivesIrelandRoute: LearnCommonFoodAdditivesIrelandRoute,
   LearnENumbersIrelandRoute: LearnENumbersIrelandRoute,
   LearnEmulsifiersRoute: LearnEmulsifiersRoute,
@@ -1854,6 +1965,7 @@ const rootRouteChildren: RootRouteChildren = {
   LearnFoodLabelsRoute: LearnFoodLabelsRoute,
   LearnFoodScannerAppsIrelandRoute: LearnFoodScannerAppsIrelandRoute,
   LearnGranolaVsMuesliRoute: LearnGranolaVsMuesliRoute,
+  LearnGreensPowdersAg1IrelandRoute: LearnGreensPowdersAg1IrelandRoute,
   LearnHighProteinRoute: LearnHighProteinRoute,
   LearnHoneyVsSugarVsMapleSyrupRoute: LearnHoneyVsSugarVsMapleSyrupRoute,
   LearnHowMuchProteinPerDayRoute: LearnHowMuchProteinPerDayRoute,

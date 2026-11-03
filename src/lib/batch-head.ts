@@ -37,13 +37,17 @@ export function batchHead(article: BatchArticle) {
     );
   }
   if (article.faq.length) scripts.push(faqJsonLd(article.faq));
-  return {
-    ...pageHead({
+  const head = pageHead({
       title: article.seoTitle,
       description: article.description,
       path: article.slug,
       type: article.landing ? "website" : "article",
-    }),
+    });
+  // Bundled covers do not have a verified public absolute URL until deployment.
+  // Do not advertise a guessed asset URL to social crawlers.
+  return {
+    ...head,
+    meta: head.meta.filter((entry) => entry["property"] !== "og:image" && entry["name"] !== "twitter:image"),
     scripts,
   };
 }

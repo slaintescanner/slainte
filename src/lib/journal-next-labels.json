@@ -1,0 +1,84 @@
+{
+  "rice": [
+    {
+      "label": "Kallo",
+      "product": {
+        "id": "day36-kallo-lightly-salted",
+        "name": "Lightly Salted Wholegrain Rice Cakes",
+        "brand": "Kallo",
+        "category": "Rice cakes",
+        "ingredientsText": "Wholegrain brown rice (99.8%), sea salt.",
+        "additives": [],
+        "nutriments": {
+          "energyKcal100g": 394,
+          "fat100g": 2.8,
+          "saturatedFat100g": 0.7,
+          "carbohydrate100g": 82.3,
+          "sugars100g": 0.5,
+          "protein100g": 8.5,
+          "salt100g": 0.3
+        },
+        "barcode": "",
+        "organic": false,
+        "source": "Manufacturer label"
+      },
+      "serving": "",
+      "source": "https://shop.kallo.com/products/low-fat-rice-cakes-130g",
+      "note": "Manufacturer label verified. Dietary fibre per 100g not declared in cited source, so omitted rather than inferred. Serving cake weight not established."
+    },
+    {
+      "label": "Snack a Jacks",
+      "product": {
+        "id": "day36-snack-a-jacks-caramel-jumbo",
+        "name": "Caramel Jumbo Rice Cakes 159g",
+        "brand": "Snack a Jacks",
+        "category": "Rice and corn cakes",
+        "ingredientsText": "Wholegrain Rice (35%), Maize (with germ removed), Sugar, Oligofructose, Caramel Flavouring [Caramelized Sugar, Flavourings], Salt, Sunflower Oil, Emulsifier (Soya Lecithin), Colour (Annatto Norbixin)",
+        "additives": [
+          "E322",
+          "E160b"
+        ],
+        "nutriments": {
+          "energyKcal100g": 387,
+          "fat100g": 1.7,
+          "saturatedFat100g": 0.3,
+          "carbohydrate100g": 86,
+          "sugars100g": 19,
+          "fibre100g": 11,
+          "protein100g": 6.1,
+          "salt100g": 0.49
+        },
+        "barcode": "",
+        "organic": false,
+        "source": "Tesco Ireland label"
+      },
+      "serving": "13 g",
+      "source": "https://www.tesco.ie/shop/en-IE/products/317208034",
+      "note": "Tesco Ireland listing, complete per-100g nutrition and ingredients. Retailer page may represent a current formulation."
+    }
+  ],
+  "naked": {
+    "label": "Naked Green Machine",
+    "product": {
+      "id": "journal-naked-green-machine-300",
+      "barcode": "",
+      "name": "Green Machine Super Smoothie 300ml",
+      "brand": "Naked",
+      "category": "Smoothies",
+      "organic": false,
+      "ingredientsText": "Apple juice from concentrate (50%), water, banana puree, kiwi puree (7%), peach puree (5%), apple puree from concentrate (5%), pineapple juice from concentrate (4.5%), mango puree from concentrate, spirulina powder (0.2%), natural flavourings, spinach powder, vitamins C, E, B6, thiamine, riboflavin, chlorella powder.",
+      "additives": [],
+      "source": "SuperValu Ireland label",
+      "nutriments": {
+        "energyKcal100g": 41,
+        "sugars100g": 8.8,
+        "saturatedFat100g": 0,
+        "salt100g": 0,
+        "fibre100g": 0
+      }
+    },
+    "serving": "300 ml",
+    "source": "https://shop.supervalu.ie/product/naked-green-machine-super-smoothie-300-ml-id-1654708012",
+    "note": "This is the Irish 300ml recipe. It is not the 450ml variant. The full bottle contains 26.4g total sugars."
+  }
+}

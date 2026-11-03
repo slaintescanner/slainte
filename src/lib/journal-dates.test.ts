@@ -19,8 +19,9 @@ test("all daily articles have consecutive publication dates from the original fi
     return entry.match(/published"?:\s*"([0-9-]+)"/)?.[1];
   });
   const days = JSON.parse(readFileSync(new URL("./journal-days.json", import.meta.url), "utf8")) as { published: string }[];
-  dates.push(...days.map((day) => day.published));
-  assert.equal(dates.length, 32);
+  const next = JSON.parse(readFileSync(new URL("./journal-next.json", import.meta.url), "utf8")) as { published: string }[];
+  dates.push(...days.map((day) => day.published), ...next.map((day) => day.published));
+  assert.equal(dates.length, 37);
   dates.forEach((date, index) => {
     const expected = new Date(Date.UTC(2026, 8, 21 + index)).toISOString().slice(0, 10);
     assert.equal(date, expected, `Daily article ${index + 1}`);

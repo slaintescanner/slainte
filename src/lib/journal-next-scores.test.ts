@@ -1,0 +1,21 @@
+import { test } from "node:test";
+import { strict as assert } from "node:assert";
+import { NEXT_SCORE_EXAMPLES } from "./journal-next-scores";
+import { scoreOf } from "./day-score-examples";
+
+test("verified rice cake labels calculate distinct scanner scores", () => {
+  const set = NEXT_SCORE_EXAMPLES["rice-cakes"];
+  assert.ok(set);
+  assert.deepEqual(set.items.map((item) => scoreOf(item.product)?.score), [75, 24]);
+});
+
+test("Irish 300ml Naked label stays separate from the 330ml cola pack", () => {
+  const set = NEXT_SCORE_EXAMPLES["smoothie-cola"];
+  assert.ok(set);
+  const [smoothie, cola] = set.items;
+  assert.ok(smoothie);
+  assert.ok(cola);
+  assert.equal(smoothie.product.nutriments.sugars100g, 8.8);
+  assert.equal(cola.product.nutriments.sugars100g, 10.6);
+  assert.equal(scoreOf(cola.product)?.score, 24);
+});

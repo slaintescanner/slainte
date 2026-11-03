@@ -1,9 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { SCORE_EXAMPLES } from "@/lib/day-score-examples";
+import { NEXT_SCORE_EXAMPLES } from "@/lib/journal-next-scores";
 import { ProductScoreView } from "./product-score-view";
 
 export function DayScoreExamples({ id }: { id: string }) {
-  const set = SCORE_EXAMPLES[id];
+  const set = SCORE_EXAMPLES[id] ?? NEXT_SCORE_EXAMPLES[id];
   if (!set) return null;
   return (
     <div className="not-prose space-y-6 pt-4">
