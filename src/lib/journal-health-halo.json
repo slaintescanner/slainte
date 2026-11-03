@@ -15,7 +15,7 @@
       },
       {
         "t": "p",
-        "x": "Product figures refer to the specific retailer listings cited below. Some current packs and formulations remain unconfirmed, so these comparisons are not a certification of every product label."
+        "x": "The figures below come from the exact Irish retailer listings linked in the sources. They are not laboratory measurements or a guarantee that every pack on the shelf uses the same recipe. Check your own pack if it differs."
       },
       {
         "t": "p",
@@ -275,7 +275,7 @@
       },
       {
         "t": "p",
-        "x": "The comparisons above refer to specific retailer listings, not a score for an entire brand. Labels and formulations can change. Only identifiable products with reliable ingredients and nutrition are included in the scored examples below."
+        "x": "The scored examples use the ingredients and nutrition of the exact products identified below, calculated through the same rules as a Sláinte scan. They are product comparisons, not ratings for an entire brand or an unmeasured meal. A barcode link is shown only where the exact catalogue record is matched."
       },
       {
         "t": "scores",
@@ -371,7 +371,7 @@
       },
       {
         "t": "p",
-        "x": "Product figures refer to the specific retailer listings cited below. Some current packs and formulations remain unconfirmed, so these comparisons are not a certification of every product label."
+        "x": "The figures below come from the exact Irish retailer listings linked in the sources. They are not laboratory measurements or a guarantee that every pack on the shelf uses the same recipe. Check your own pack if it differs."
       },
       {
         "t": "p",
@@ -421,6 +421,37 @@
       },
       {
         "t": "h2",
+        "x": "Two Aldi listings with identifiable pack sizes"
+      },
+      {
+        "t": "table",
+        "rows": [
+          [
+            "Irish listing",
+            "Pack size",
+            "Listed price",
+            "Full protein panel available online?"
+          ],
+          [
+            "Brooklea Strawberry Protein Yogurt Drink",
+            "300g",
+            "€1.89",
+            "Not supplied on the accessed page"
+          ],
+          [
+            "Brooklea Vanilla Protein Rice Pudding",
+            "180g",
+            "€0.79",
+            "Not supplied on the accessed page"
+          ]
+        ]
+      },
+      {
+        "t": "p",
+        "x": "These are the prices displayed on Aldi Ireland's linked product pages, not guaranteed in-store prices. The drink is listed by weight, not as 300ml. Neither page supplies enough nutrition and ingredients for a verified score or a genuine protein-per-euro ranking. The hypothetical calculation below is kept separate from these products."
+      },
+      {
+        "t": "h2",
         "x": "The metric worth calculating: protein per euro"
       },
       {
@@ -467,7 +498,7 @@
       },
       {
         "t": "p",
-        "x": "It is important not to assume every Brooklea or Milbona product has the same formulation. An independently tracked Milbona vanilla pudding listing included skimmed milk, milk protein, cream, modified starch, carrageenan, cellulose gum, flavourings, lactase, acesulfame K and sucralose. That does not establish that every chocolate mousse or yoghurt in the range contains exactly those substances."
+        "x": "It is important not to assume every Brooklea or Milbona product has the same formulation. An independent Irish price tracker transcribes a Milbona vanilla pudding recipe containing skimmed milk, milk protein, cream, modified starch, carrageenan, cellulose gum, flavourings, lactase, acesulfame K and sucralose. That is secondary evidence, not a verified current Irish back-of-pot label, so we have not used it for a scored comparison."
       },
       {
         "t": "p",
@@ -559,7 +590,7 @@
       },
       {
         "t": "p",
-        "x": "The comparisons above refer to specific retailer listings, not a score for an entire brand. Labels and formulations can change. Only identifiable products with reliable ingredients and nutrition are included in the scored examples below."
+        "x": "The scored examples use the ingredients and nutrition of the exact products identified below, calculated through the same rules as a Sláinte scan. They are product comparisons, not ratings for an entire brand or an unmeasured meal. A barcode link is shown only where the exact catalogue record is matched."
       },
       {
         "t": "scores",
@@ -651,7 +682,7 @@
       },
       {
         "t": "p",
-        "x": "Product figures refer to the specific retailer listings cited below. Some current packs and formulations remain unconfirmed, so these comparisons are not a certification of every product label."
+        "x": "The figures below come from the exact Irish retailer listings linked in the sources. They are not laboratory measurements or a guarantee that every pack on the shelf uses the same recipe. Check your own pack if it differs."
       },
       {
         "t": "p",
@@ -722,20 +753,20 @@
           ],
           [
             "Dunnes Stores House Organic White Sourdough 740g",
-            "Not verified",
-            "Not verified",
-            "Not verified",
+            "276 kcal",
+            "4.1g",
+            "1.52g",
             "Organic flour, water, sourdough starter, rye, sprouted rye, salt"
           ]
         ]
       },
       {
         "t": "p",
-        "x": "Retailer-declared nutrition and ingredients. The four products are different bread styles, not identical formulations. Do not infer missing sourdough nutrition values."
+        "x": "Retailer-declared nutrition and ingredients per 100g as sold. These are four different bread styles, not identical formulations. The sourdough figures are from the exact 740g Dunnes product page."
       },
       {
         "t": "p",
-        "x": "The most obvious measured difference is fibre. McCambridge's stoneground whole wheat loaf provides 6.5g fibre per 100g, compared with 2.8g in the two white pans. That is more than twice as much fibre for the same weight of bread."
+        "x": "The clearest fibre difference is McCambridge's 6.5g per 100g, compared with 2.8g in the two white pans and 4.1g in the Dunnes white sourdough. The whole wheat loaf has more than twice the fibre of the white pans for the same weight of bread."
       },
       {
         "t": "p",
@@ -747,7 +778,8 @@
         "items": [
           "Brennan’s white: 2.8g",
           "Pat the Baker white: 2.8g",
-          "McCambridge whole wheat: 6.5g"
+          "McCambridge whole wheat: 6.5g",
+          "Dunnes white sourdough: 4.1g"
         ],
         "caption": "Comparison based on the specific examples discussed in this article."
       },
@@ -769,7 +801,7 @@
       },
       {
         "t": "p",
-        "x": "The label also shows 2.4g total sugars per 100g in some listed Brennan's versions despite a no-added-sugar claim. That is possible because total sugars can be naturally present in ingredients or arise in the finished food. For the legal distinction, see [our no-added-sugar guide](https://tryslainte.com/learn/no-added-sugar-meaning)."
+        "x": "The exact Brennans Family Pan 800g Irish listing shows 2.42g total sugars per 100g despite a no-added-sugar claim. That is possible because total sugars can be naturally present in ingredients or arise in the finished food. For the legal distinction, see [our no-added-sugar guide](https://tryslainte.com/learn/no-added-sugar-meaning)."
       },
       {
         "t": "p",
@@ -827,7 +859,7 @@
       },
       {
         "t": "p",
-        "x": "But also look at salt: 1.3g per 100g, higher than the two white sliced pans in this snapshot. More fibre does not cancel the importance of salt."
+        "x": "But also look at salt: McCambridge has 1.3g per 100g, higher than the two white sliced pans but lower than the Dunnes sourdough at 1.52g. More fibre does not cancel the importance of salt."
       },
       {
         "t": "p",
@@ -843,7 +875,7 @@
       },
       {
         "t": "p",
-        "x": "A Dunnes Stores House Organic White Sourdough listing contains organic wheat flour, water, sourdough made from wheat and rye flours, rye flour, sprouted rye and salt. That's a clear example of a relatively short bread recipe, but not a demonstration that every product marketed as sourdough uses the same formulation or fermentation time."
+        "x": "The exact Dunnes Stores House Organic White Sourdough 740g listing contains organic wheat flour, water, sourdough made from wheat and rye flours, rye flour, sprouted rye and salt. It declares 276 kcal, 4.1g fibre and 1.52g salt per 100g. That's a clear example of a relatively short bread recipe, but not a demonstration that every product marketed as sourdough uses the same formulation or fermentation time."
       },
       {
         "t": "h3",
@@ -915,7 +947,7 @@
       },
       {
         "t": "p",
-        "x": "The comparisons above refer to specific retailer listings, not a score for an entire brand. Labels and formulations can change. Only identifiable products with reliable ingredients and nutrition are included in the scored examples below."
+        "x": "The scored examples use the ingredients and nutrition of the exact products identified below, calculated through the same rules as a Sláinte scan. They are product comparisons, not ratings for an entire brand or an unmeasured meal. A barcode link is shown only where the exact catalogue record is matched."
       },
       {
         "t": "scores",
@@ -930,7 +962,7 @@
     "faq": [
       {
         "q": "Does Brennan's bread contain preservatives?",
-        "a": "The Family Pan version we examined lists E472e and ascorbic acid, among other ingredients, but not every listed Brennan's variant has the same formulation. Some other variants conditionally list calcium propionate. Check the exact loaf's pack."
+        "a": "The Brennans Family Pan 800g listing examined names E472e as an emulsifier and ascorbic acid as a flour treatment agent, but does not list a preservative. That does not establish the formulation of every other Brennans loaf. Check your exact pack."
       },
       {
         "q": "Is Pat the Baker ultra-processed?",
@@ -954,8 +986,8 @@
     ],
     "sources": [
       {
-        "label": "Brennan's Family Pan Premium White ingredient and nutrition listing",
-        "href": "https://www.tesco.com/shop/en-GB/products/250330059"
+        "label": "Brennans Family Pan 800g, Tesco Ireland",
+        "href": "https://www.tesco.ie/shop/en-IE/products/250330059"
       },
       {
         "label": "Pat the Baker White Sliced Pan, SuperValu Ireland",
@@ -966,8 +998,8 @@
         "href": "https://www.dunnesstoresgrocery.com/product/john-mccambridge-the-original-whole-wheat-bread-510g-100162301"
       },
       {
-        "label": "Dunnes House Organic White Sourdough product listings",
-        "href": "https://www.dunnesstoresgrocery.com/categories/bakery/sourdough-seeded-id-47263"
+        "label": "Dunnes House Organic White Sourdough 740g",
+        "href": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-house-organic-white-sourdough-740g-id-100263450"
       },
       {
         "label": "SuperValu traditional sourdough recipe",
@@ -1011,7 +1043,7 @@
       },
       {
         "t": "p",
-        "x": "Product figures refer to the specific retailer listings cited below. Some current packs and formulations remain unconfirmed, so these comparisons are not a certification of every product label."
+        "x": "The figures below come from the exact Irish retailer listings linked in the sources. They are not laboratory measurements or a guarantee that every pack on the shelf uses the same recipe. Check your own pack if it differs."
       },
       {
         "t": "p",
@@ -1059,7 +1091,7 @@
           ],
           [
             "Tesco Irish Chicken Breast Fillets 291g",
-            "Ingredient declaration: Chicken Breast Fillet (100%)",
+            "Ingredient declaration: Chicken (100%)",
             "Listed as plain chicken without added ingredients"
           ],
           [
@@ -1173,7 +1205,7 @@
       },
       {
         "t": "p",
-        "x": "Imagine two labels. The first declares Chicken Breast Fillet (100%). The second, a hypothetical marinated chicken preparation, declares chicken, water, seasoning, salt and stabilisers. They should not be treated as the same product just because both look like chicken breasts in a tray."
+        "x": "Imagine two labels. The first declares Chicken (100%). The second, a hypothetical marinated chicken preparation, declares chicken, water, seasoning, salt and stabilisers. They should not be treated as the same product just because both look like chicken breasts in a tray."
       },
       {
         "t": "p",
@@ -1233,7 +1265,7 @@
       },
       {
         "t": "p",
-        "x": "The comparisons above refer to specific retailer listings, not a score for an entire brand. Labels and formulations can change. Only identifiable products with reliable ingredients and nutrition are included in the scored examples below."
+        "x": "The scored examples use the ingredients and nutrition of the exact products identified below, calculated through the same rules as a Sláinte scan. They are product comparisons, not ratings for an entire brand or an unmeasured meal. A barcode link is shown only where the exact catalogue record is matched."
       },
       {
         "t": "scores",
@@ -1248,7 +1280,7 @@
     "faq": [
       {
         "q": "Is Tesco chicken pumped with water?",
-        "a": "The Tesco Irish Chicken Breast Fillets 291g listing examined declares Chicken Breast Fillet (100%). That is not evidence of added-water injection. Different Tesco poultry preparations may have different ingredients."
+        "a": "The Tesco Irish Chicken Breast Fillets 291g listing examined declares Chicken (100%). That is not evidence of added-water injection. Different Tesco poultry preparations may have different ingredients."
       },
       {
         "q": "Is Dunnes chicken breast 100% chicken?",
@@ -1282,10 +1314,6 @@
       {
         "label": "Aldi Butchers Selection Irish Chicken Breast Fillets",
         "href": "https://www.aldi.ie/product/butchers-selection-irish-chicken-breast-fillets-000000000000382272"
-      },
-      {
-        "label": "European Commission 2026 food labelling guidance",
-        "href": "https://www.fsai.ie/consumer-advice/food-labelling"
       },
       {
         "label": "Regulation 1169/2011, Annex VI, added water and formed meat rules",
@@ -1324,7 +1352,7 @@
       },
       {
         "t": "p",
-        "x": "Product figures refer to the specific retailer listings cited below. Some current packs and formulations remain unconfirmed, so these comparisons are not a certification of every product label."
+        "x": "The figures below come from the exact Irish retailer listings linked in the sources. They are not laboratory measurements or a guarantee that every pack on the shelf uses the same recipe. Check your own pack if it differs."
       },
       {
         "t": "p",
@@ -1456,7 +1484,7 @@
       },
       {
         "t": "p",
-        "x": "The product's published nutrition table gives approximately 578 kcal, 21.5g protein and 1.72g salt per complete pack, although the page has a pack-weight inconsistency between its heading and nutrition table. Check the physical pack before reproducing its exact gram weight."
+        "x": "The Tesco listing's nutrition table declares 578 kcal, 21.5g protein and 1.72g salt for its 181g pack column. However, its heading says 176g, while the nutrition table and net contents say 181g. These are the published 181g-column figures, not a verified measurement of a 176g wrap. Check the physical pack before applying them to your lunch."
       },
       {
         "t": "p",
@@ -1464,7 +1492,7 @@
       },
       {
         "t": "p",
-        "x": "Another Tesco Caesar wrap listing gives 449 kcal and 1.31g salt per pack, but it is a different product and variant. Those differences are precisely why we should not treat all prepacked Caesar wraps as nutritionally identical."
+        "x": "Different Caesar wrap recipes and pack sizes should not be treated as nutritionally identical. We have not used the inconsistent wrap listing for a barcode-linked score."
       },
       {
         "t": "p",
@@ -1561,7 +1589,7 @@
       },
       {
         "t": "p",
-        "x": "The comparisons above refer to specific retailer listings, not a score for an entire brand. Labels and formulations can change. Only identifiable products with reliable ingredients and nutrition are included in the scored examples below."
+        "x": "The scored examples use the ingredients and nutrition of the exact products identified below, calculated through the same rules as a Sláinte scan. They are product comparisons, not ratings for an entire brand or an unmeasured meal. A barcode link is shown only where the exact catalogue record is matched."
       },
       {
         "t": "scores",
@@ -1648,7 +1676,7 @@
   {
     "slug": "/learn/kerrygold-butter-vs-dairygold-flora-spreads",
     "seoTitle": "Kerrygold vs Dairygold vs Flora: Butter or Spread?",
-    "description": "Is Kerrygold butter healthier than Dairygold, Flora ProActiv or softer butter blends? Compare real Irish ingredients, saturated fat and plant sterols.",
+    "description": "Compare Kerrygold Irish butter, Dairygold and Flora for saturated fat, ingredients and plant sterols. Why the Irish butter tub is not an overseas oil blend.",
     "h1": "Kerrygold Butter vs Dairygold and Flora: Which Is Actually Healthier?",
     "blocks": [
       {
@@ -1661,7 +1689,7 @@
       },
       {
         "t": "p",
-        "x": "Product figures refer to the specific retailer listings cited below. Some current packs and formulations remain unconfirmed, so these comparisons are not a certification of every product label."
+        "x": "The figures below come from the exact Irish retailer listings linked in the sources. They are not laboratory measurements or a guarantee that every pack on the shelf uses the same recipe. Check your own pack if it differs."
       },
       {
         "t": "p",
@@ -1673,7 +1701,7 @@
       },
       {
         "t": "p",
-        "x": "We examined Kerrygold Pure Irish Salted Butter, Dairygold Original, Flora Original, Kerrygold Soft Butter and Flora ProActiv Buttery to explain the actual differences."
+        "x": "We examined Kerrygold Irish Creamery Butter, Dairygold Original, Flora Original and Flora ProActiv Buttery. We also checked the difference between Kerrygold's Irish butter tub and the separate Soft Butter described on its international website."
       },
       {
         "t": "h2",
@@ -1689,7 +1717,7 @@
       },
       {
         "t": "p",
-        "x": "Dairy and vegetable-oil blends, such as Dairygold Original and Kerrygold Soft Butter, combine dairy ingredients with plant oil or fat to change spreadability and texture."
+        "x": "Dairy and vegetable-oil blends, such as Dairygold Original, combine dairy ingredients with plant oil or fat to change spreadability and texture. Do not assume every soft butter tub is one of these blends."
       },
       {
         "t": "p",
@@ -1742,7 +1770,7 @@
       },
       {
         "t": "p",
-        "x": "The figures reflect the exact published versions consulted. Nutrition can differ across variants. Kerrygold values are from the manufacturer's product information and a matching retailer listing; the other figures are from Tesco Ireland and SuperValu."
+        "x": "The table uses Tesco Ireland listings for Kerrygold Irish Creamery Butter 454g, Dairygold Original 454g and Flora Original 450g. Their principal energy, fat and saturated-fat values match the figures shown. The scored Dairygold card below is the separately identified 227g pack, whose salt declaration differs. Pack variants are not interchangeable."
       },
       {
         "t": "p",
@@ -1850,15 +1878,15 @@
       },
       {
         "t": "h2",
-        "x": "Kerrygold Soft Butter: don't confuse it with the pure block"
+        "x": "Kerrygold butter tubs: check the Irish product, not an overseas recipe"
       },
       {
         "t": "p",
-        "x": "Kerrygold's own product description explains that Kerrygold Soft Butter combines pure Irish butter with rapeseed oil for spreadability."
+        "x": "Kerrygold's Irish manufacturer page describes its Irish Creamery Butter 400g tub as sharing the same simple ingredients as its Irish butter block. It is not described as a rapeseed-oil blend."
       },
       {
         "t": "p",
-        "x": "That means a soft butter tub isn't necessarily the same product as a pure butter block, even when the brand name is identical."
+        "x": "A separate international Kerrygold Soft Butter page describes a butter-and-rapeseed-oil blend in 227g and 250g tubs. That is a different product description and must not be applied to the Irish 400g butter tub."
       },
       {
         "t": "p",
@@ -1882,7 +1910,7 @@
       },
       {
         "t": "p",
-        "x": "We are not reproducing an implausible saturated-fat number from an inconsistent online manufacturer table. The exact ProActiv per-100g and per-serving saturated fat must be taken from current Irish packaging before it is used in the Sláinte scorecard."
+        "x": "The manufacturer's online ProActiv table has an impossible saturated-fat entry: it exceeds the total fat in the stated serving. We have excluded that nutrient figure and withheld a score rather than guessing a decimal correction. Current Irish packaging is needed to resolve it."
       },
       {
         "t": "h2",
@@ -1942,7 +1970,7 @@
       },
       {
         "t": "p",
-        "x": "The comparisons above refer to specific retailer listings, not a score for an entire brand. Labels and formulations can change. Only identifiable products with reliable ingredients and nutrition are included in the scored examples below."
+        "x": "The scored examples use the ingredients and nutrition of the exact products identified below, calculated through the same rules as a Sláinte scan. They are product comparisons, not ratings for an entire brand or an unmeasured meal. A barcode link is shown only where the exact catalogue record is matched."
       },
       {
         "t": "scores",
@@ -1968,8 +1996,8 @@
         "a": "Some Flora spreads contain substantially less saturated fat than butter. That can matter for heart health, but formulations vary and a plant-based label does not establish the complete nutritional profile."
       },
       {
-        "q": "Is Kerrygold Soft Butter the same as Kerrygold pure butter?",
-        "a": "No. Kerrygold describes Soft Butter as a combination of butter and rapeseed oil. Check the exact variant before comparing its nutrient values."
+        "q": "Does the Irish Kerrygold butter tub contain rapeseed oil?",
+        "a": "Kerrygold's Irish 400g Creamery Butter tub is described by the manufacturer as having the same simple ingredients as the Irish butter block. The international Soft Butter blend contains rapeseed oil, but that is a different product. Check the exact name and market."
       },
       {
         "q": "Is Flora ProActiv suitable for everyone?",
@@ -1985,8 +2013,8 @@
         "href": "https://kerrygold.com/products/kerrygold-pure-irish-salted-butter/"
       },
       {
-        "label": "Kerrygold salted butter nutrition, retailer listing",
-        "href": "https://www.tesco.com/shop/en-GB/products/317741283"
+        "label": "Kerrygold Irish Creamery Butter 454g, Tesco Ireland",
+        "href": "https://www.tesco.ie/shop/en-IE/products/252293306"
       },
       {
         "label": "Dairygold Original 454g, Tesco Ireland",
@@ -1997,7 +2025,7 @@
         "href": "https://www.tesco.ie/shop/en-IE/products/312561365"
       },
       {
-        "label": "Kerrygold Soft Butter, manufacturer",
+        "label": "Kerrygold Soft Butter, international product (not the Irish tub)",
         "href": "https://kerrygold.com/products/kerrygold-soft-butter/"
       },
       {
@@ -2011,6 +2039,14 @@
       {
         "label": "WHO Healthy Diet: saturated and unsaturated fats",
         "href": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+      },
+      {
+        "label": "Kerrygold Irish Creamery Butter 400g tub, Irish manufacturer",
+        "href": "https://kerrygold.com/ie/products/kerrygold-naturally-softer-irish-butter/"
+      },
+      {
+        "label": "EU labelling precautions for foods with added plant sterols",
+        "href": "https://eur-lex.europa.eu/eli/reg/2004/608/oj"
       }
     ],
     "category": "Food and Drinks",
@@ -2024,7 +2060,7 @@
     "heroAlt": "Irish butter and spreadable fat on toast; Saturated fat comparison for three verified Irish spreads; Four categories of butter and spreads with different ingredients.",
     "published": "2026-11-09",
     "updated": "2026-11-03",
-    "card": "Irish butter has a short ingredient list, but shorter doesn't automatically mean better for your heart. Four spreads and one nutritional trade-off."
+    "card": "Irish butter has a short ingredient list, but shorter does not automatically mean better for your heart. Compare the exact spread and the portion you use."
   },
   {
     "slug": "/learn/orange-juice-vs-whole-oranges-ireland",
@@ -2042,7 +2078,7 @@
       },
       {
         "t": "p",
-        "x": "Product figures refer to the specific retailer listings cited below. Some current packs and formulations remain unconfirmed, so these comparisons are not a certification of every product label."
+        "x": "The figures below come from the exact Irish retailer listings linked in the sources. They are not laboratory measurements or a guarantee that every pack on the shelf uses the same recipe. Check your own pack if it differs."
       },
       {
         "t": "p",
@@ -2081,8 +2117,12 @@
         "x": "Under the EU rules for fruit juices, categories such as fruit juice, fruit juice from concentrate and fruit nectar are legally distinct. Fruit nectar can have different permitted ingredients from pure fruit juice. Read the legal product name, not just the flavour on the front. Added sugars are not permitted in ordinary fruit juice under the regulated juice category, so their absence is not a unique nutritional advantage of one brand."
       },
       {
+        "t": "p",
+        "x": "The amended EU framework also recognises reduced-sugar fruit juice categories, requiring at least a 30% reduction compared with the corresponding juice. These are distinct designated products. None of the four ordinary orange juices below is identified here as a reduced-sugar version."
+      },
+      {
         "t": "h2",
-        "x": "Three real Irish supermarket labels"
+        "x": "Four real Irish supermarket labels"
       },
       {
         "t": "p",
@@ -2194,7 +2234,7 @@
       },
       {
         "t": "p",
-        "x": "These amounts are calculated from the per-100ml figures; the retailer may round its serving values differently."
+        "x": "These amounts are calculated from the per-100ml figures and rounded to one decimal place; the retailer may round its serving values differently."
       },
       {
         "t": "p",
@@ -2364,7 +2404,7 @@
       },
       {
         "t": "p",
-        "x": "The comparisons above refer to specific retailer listings, not a score for an entire brand. Labels and formulations can change. Only identifiable products with reliable ingredients and nutrition are included in the scored examples below."
+        "x": "The scored examples use the ingredients and nutrition of the exact products identified below, calculated through the same rules as a Sláinte scan. They are product comparisons, not ratings for an entire brand or an unmeasured meal. A barcode link is shown only where the exact catalogue record is matched."
       },
       {
         "t": "scores",
@@ -2437,6 +2477,10 @@
       {
         "label": "NHS: Five A Day and juice portion sizes",
         "href": "https://www.nhs.uk/live-well/eat-well/5-a-day/5-a-day-what-counts/"
+      },
+      {
+        "label": "EU fruit juice amendments and reduced-sugar categories",
+        "href": "https://eur-lex.europa.eu/eli/dir/2024/1438/oj"
       }
     ],
     "category": "Food and Drinks",
