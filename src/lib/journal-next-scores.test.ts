@@ -19,3 +19,17 @@ test("Irish 300ml Naked label stays separate from the 330ml cola pack", () => {
   assert.equal(cola.product.nutriments.sugars100g, 10.6);
   assert.equal(scoreOf(cola.product)?.score, 24);
 });
+
+test("sugar guide examples calculate from complete Irish dairy label records", () => {
+  const items = NEXT_SCORE_EXAMPLES["no-added-sugar"]?.items;
+  assert.ok(items);
+  assert.equal(items.length, 2);
+  const natural = items.find((item) => item.product.brand === "Glenisk");
+  const pudding = items.find((item) => item.product.brand === "Lindahls");
+  assert.ok(natural);
+  assert.ok(pudding);
+  assert.equal(natural.product.nutriments.sugars100g, 3.5);
+  assert.equal(pudding.product.nutriments.sugars100g, 4.6);
+  assert.ok(scoreOf(natural.product));
+  assert.ok(scoreOf(pudding.product));
+});

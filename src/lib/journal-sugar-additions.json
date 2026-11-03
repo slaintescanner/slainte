@@ -59,7 +59,7 @@
     },
     {
       "t": "p",
-      "x": "Compare the current pack with the linked label. These are different foods and portions, not a healthiest-product ranking."
+      "x": "Label sources: [Glenisk at Tesco Ireland](https://www.tesco.ie/shop/en-IE/products/288138287), [Ella's Kitchen at Tesco Ireland](https://www.tesco.ie/shop/en-IE/products/263419362) and [Innocent at Tesco Ireland](https://www.tesco.ie/shop/en-IE/products/305518993). These figures refer to those specific recipes and packs; check your current pack if they differ."
     },
     {
       "t": "p",
@@ -109,7 +109,7 @@
     },
     {
       "t": "p",
-      "x": "Compare the current pack with the linked label. These are different foods and portions, not a healthiest-product ranking."
+      "x": "For a fair comparison, use the same per-100g or per-100ml basis first, then work out the amount in your actual portion."
     },
     {
       "t": "h2",
@@ -117,7 +117,11 @@
     },
     {
       "t": "p",
-      "x": "MiWadi Orange No Added Sugar lists aspartame and acesulfame K, not sucralose. Its recipe also contains orange ingredients, preservatives and stabilisers. No added sugar does not mean no sweeteners. Prepare it according to the bottle instructions and read nutrition on the same diluted-drink basis."
+      "x": "[MiWadi Orange No Added Sugar](https://www.miwadi.ie/range?type=noaddedsugar) lists aspartame and acesulfame K, not sucralose. Its orange ingredients sit alongside preservatives, stabilisers and added vitamins. The label also carries a source-of-phenylalanine warning, which matters for people with phenylketonuria (PKU)."
+    },
+    {
+      "t": "p",
+      "x": "MiWadi's published prepared-drink basis is one part squash to four parts water. Compare drinks at the stated dilution, not concentrate against a ready-to-drink bottle. We have verified the Orange ingredients but not a complete matching nutrition declaration, so no numerical MiWadi score is shown here. See the [manufacturer's dilution guidance](https://www.miwadi.ie/nutritional-information-for-no-added-sugar/)."
     },
     {
       "t": "p",
@@ -129,12 +133,7 @@
     },
     {
       "t": "p",
-      "x": "Fruit and dried fruit can contribute total sugars even where no sugars were added. If dates, fruit concentrates or other foods were used for their sweetening properties, simply avoiding table sugar is not enough to qualify for the claim. Check the actual formulation, total sugars and fibre rather than assuming the banner means low sugar."
-    },
-    {
-      "t": "cta",
-      "x": "Compare cereal bars and chocolate bars",
-      "to": "/learn/cereal-bars-vs-chocolate-bars-ireland"
+      "x": "Fruit and dried fruit can contribute total sugars even where no sugars were added. If dates, fruit concentrates or other foods were used for their sweetening properties, simply avoiding table sugar is not enough to qualify for the claim. Check the actual formulation, total sugars and fibre rather than assuming the banner means low sugar. Our [cereal bar and chocolate bar comparison](/learn/cereal-bars-vs-chocolate-bars-ireland) applies that distinction to named products sold in Ireland."
     },
     {
       "t": "scores",
@@ -155,10 +154,6 @@
       "a": "Yes. Some fruit-based smoothies contain substantial total sugars from their fruit ingredients. Check whether the 30g figure refers to one serving or the whole bottle."
     },
     {
-      "q": "Can zero-added-sugar products contain artificial sweeteners?",
-      "a": "They may, provided the actual product meets the applicable claim conditions and other food regulations. The ingredients list will identify authorised sweeteners where used."
-    },
-    {
       "q": "Does no-added-sugar squash contain sweeteners?",
       "a": "It may. MiWadi Orange No Added Sugar lists aspartame and acesulfame K. Authorised sweeteners do not automatically invalidate a no-added-sugar claim when the other conditions are met. Check the exact pack."
     },
@@ -172,6 +167,22 @@
     }
   ],
   "sources": [
+    {
+      "label": "EU Regulation (EC) No 1924/2006: nutrition-claim conditions",
+      "href": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1924"
+    },
+    {
+      "label": "MiWadi: prepared-drink nutrition and dilution guidance",
+      "href": "https://www.miwadi.ie/nutritional-information-for-no-added-sugar/"
+    },
+    {
+      "label": "SuperValu Ireland: Lindahls Chocolate Protein Pudding label",
+      "href": "https://shop.supervalu.ie/product/lindahls-protein-pudding-chocolate-140-g-1840930001"
+    },
+    {
+      "label": "SuperValu Ireland: Glenisk Natural Protein Yoghurt label",
+      "href": "https://shop.supervalu.ie/product/glenisk-0-fat-natural-protein-yogurt-500-g-id-1443416000"
+    },
     {
       "label": "MiWadi: official No Added Sugar range and ingredients",
       "href": "https://www.miwadi.ie/range?type=noaddedsugar"
