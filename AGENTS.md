@@ -19,3 +19,4 @@
 - Journal product-score examples keep verified label data and provenance in browser-safe modules and calculate through the existing engine with its minimum-data gate; this prevents editorial scores drifting from product scoring.
 - Journal follow-on packs extend DAILY from browser-safe article data, and targeted additions transform the original article record in place; this preserves established URLs, ordering and shared rendering without rewriting older content.
 - Journal supporting comparisons use optional visual blocks in the shared renderer; catalogue-matched follow-on scorecards remain isolated and omit conflicting label records so editorial additions do not alter scanner behavior.
+- Journal label-verified examples may score without a catalogue barcode; show product links only for matched barcodes, and retain undeclared nutrients and source bounds explicitly to avoid invented identities or measurements.
