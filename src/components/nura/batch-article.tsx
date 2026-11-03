@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { batchImage, type BatchArticle, type BatchBlock } from "@/lib/journal-batch";
 import { DayScoreExamples } from "./day-score-examples";
 import { Day30Board, Day30PairBlock, Day30Summary } from "./day30-pairs";
+import { JournalComparisonVisual } from "./journal-comparison-visual";
+import { HealthHaloScores } from "./journal-health-halo-scores";
 
 type Group = { title?: string; blocks: BatchBlock[] };
 
@@ -100,10 +102,13 @@ function renderBlock(block: BatchBlock, key: number): ReactNode {
         </div>
       );
     case "scores":
+      if (block.key.startsWith("pack-")) return <HealthHaloScores key={key} id={block.key} />;
       if (block.key === "day30-summary") return <Day30Summary key={key} />;
       if (block.key === "day30-board") return <Day30Board key={key} />;
       if (block.key.startsWith("day30-")) return <Day30PairBlock key={key} id={block.key.slice(6)} />;
       return <DayScoreExamples key={key} id={block.key} />;
+    case "visual":
+      return <JournalComparisonVisual key={key} title={block.title} items={block.items} caption={block.caption} />;
     default:
       return null;
   }
@@ -131,7 +136,7 @@ export function BatchArticleView({ article }: { article: BatchArticle }) {
           <p key={i}>{"x" in b ? <InlineText text={b.x} /> : null}</p>
         ))}
       />
-      {hero ? <ArticleImage src={hero} alt={`Illustration for ${article.h1}`} eager ratio="aspect-[40/21]" /> : null}
+      {hero ? <ArticleImage src={hero} alt={article.heroAlt?.split(";")[0] ?? `Illustration for ${article.h1}`} eager ratio="aspect-[40/21]" /> : null}
       {introRest.length ? (
         <Section>
           <Reveal className={`mx-auto max-w-3xl ${prose}`}>{introRest.map(renderBlock)}</Reveal>
