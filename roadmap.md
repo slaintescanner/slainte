@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Build Days 38 to 44 in preview from the supplied pack, preserve the Journal structure, correct flagged claims and links, create three visuals per article, include only reliable catalogue score matches, and verify metadata, sitemap and navigation. Do not publish.
+
 - [x] Refine the existing no-added-sugar guide using the dedicated expansion, preserve original publication and URL, verify MiWadi ingredients and live dairy scores, eliminate repeated sections, and check metadata, sitemap and contextual links. Current Tesco label refetches blocked; existing reviewed sugar snapshots retained with exact-product caveats. Preview checked, not published.
 
 - [x] Build Days 33 to 37 from the supplied public copy with matching painted covers, source-captioned comparisons, FAQs, links and search metadata. Verified rice cake and Naked/cola examples calculate live; incomplete exact bar and pouch records are not assigned guessed scores.
