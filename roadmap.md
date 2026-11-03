@@ -1,8 +1,8 @@
 # Roadmap
 
-- [ ] Build Days 33 to 37 from the supplied public copy with matching painted covers, verified comparisons, FAQs, links and search metadata.
-- [ ] Upgrade the existing no-added-sugar guide with verified score examples and product-specific FAQs.
-- [ ] Check article navigation, scoring examples, consecutive schedule and desktop/mobile rendering; leave publishing for explicit approval.
+- [x] Build Days 33 to 37 from the supplied public copy with matching painted covers, source-captioned comparisons, FAQs, links and search metadata. Verified rice cake and Naked/cola examples calculate live; incomplete exact bar and pouch records are not assigned guessed scores.
+- [x] Upgrade the existing no-added-sugar guide in place with verified yoghurt score examples, MiWadi sweetener clarification, zero-added-sugar, squash and cereal FAQs, and contextual links.
+- [x] Check all six article pages, Journal navigation, working cross-links, cover images, scorecards, consecutive schedule and desktop/mobile rendering. Eight tests pass; no browser errors. Not published.
 
 - [x] Daily blog dates made consecutive from 21 September to 19 October, review dates preserved and visible/structured dates verified; protein bar article confirmed to contain nutrition tables but no scored good/bad pair.
 
