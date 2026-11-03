@@ -25,8 +25,6 @@
             ],
             "energyKcal100g": 744,
             "fat100g": 80,
-            "fibre100g": 0,
-            "fruitVegetablePulse100g": 0,
             "labels": [],
             "protein100g": 0.6,
             "salt100g": 1.8,
@@ -43,7 +41,7 @@
         "note": "This is the matched 454g Irish creamery butter, not every Kerrygold product."
       },
       {
-        "label": "Dairygold Dairygold Original",
+        "label": "Dairygold Original 227g",
         "product": {
           "id": "5011037611164",
           "barcode": "5011037611164",
@@ -53,19 +51,11 @@
           "ingredientsText": "Cream, Palm oil, Rapeseed oil, salt, Colour (Carotenes)",
           "nutriments": {
             "categoryTags": [
-              "plant based foods and beverages",
-              "plant based foods",
-              "fats",
-              "spreads",
-              "plant based spreads",
-              "salted spreads",
-              "vegetable fats",
-              "spreadable fats",
-              "margarines"
+              "blended spreads",
+              "spreadable fats"
             ],
             "energyKcal100g": 582,
             "fat100g": 63,
-            "fruitVegetablePulse100g": 0,
             "labels": [],
             "protein100g": 0.5,
             "salt100g": 1.5,
@@ -81,7 +71,510 @@
         },
         "serving": "10 g",
         "source": "https://www.tesco.ie/shop/en-IE/products/250808394",
-        "note": "Verified 227g Dairygold Original substitution, not the 454g pack in the comparison table. The corrected retailer energy value is used only for this article example; the catalogue has not been altered."
+        "note": "The matched 227g pack declares 1.5g salt per 100g, compared with 1.34g on the separate 454g listing. Sugars are declared as less than 0.5g; the calculation uses 0.5g as a conservative upper bound, not an exact amount."
+      }
+    ]
+  },
+  "pack-38": {
+    "title": "Actual Sláinte Scores from the checked product labels",
+    "intro": "These are calculated with the scanner's existing rules. Product labels, not brand-wide assumptions, supply the inputs. Processing groups are editorial classifications based on the declared recipe. Unmatched barcodes are not invented.",
+    "items": [
+      {
+        "label": "Dunnes Simply Better Italian Tomato & Basil Pasta Sauce 428g",
+        "product": {
+          "id": "journal-halo-0",
+          "barcode": "",
+          "name": "Italian Tomato & Basil Pasta Sauce 428g",
+          "brand": "Dunnes Simply Better",
+          "category": "Pasta sauces",
+          "ingredientsText": "Italian Tomato Pulp (81%), Italian Tomato Paste (7%), Onion, Extra Virgin Olive Oil, Italian Basil (2%), Sea Salt",
+          "nutriments": {
+            "energyKcal100g": 60,
+            "fat100g": 4,
+            "saturatedFat100g": 0.5,
+            "sugars100g": 3.6,
+            "protein100g": 1.4,
+            "salt100g": 0.73,
+            "fibre100g": 1.1
+          },
+          "additives": [],
+          "novaGroup": 3,
+          "organic": false,
+          "source": "Exact Irish retailer listing"
+        },
+        "serving": "175 g",
+        "source": "https://www.dunnesstoresgrocery.com/sm/pickup/rsid/437/product/dunnes-stores-simply-better-italian-tomato-%26-basil-pasta-sauce-428g-id-100815238",
+        "note": "Scored from the exact linked retailer label. No barcode link is shown because the exact catalogue pack has not been established."
+      },
+      {
+        "label": "SuperValu Signature Tastes Sundried Tomato, Garlic & Basil Pasta Sauce 350g",
+        "product": {
+          "id": "journal-halo-1",
+          "barcode": "",
+          "name": "Sundried Tomato, Garlic & Basil Pasta Sauce 350g",
+          "brand": "SuperValu Signature Tastes",
+          "category": "Pasta sauces",
+          "ingredientsText": "Tomatoes (70%), Tomato Purée (10%), Puglian Chopped Tomatoes (5%), Sundried Tomatoes (5%), Garlic (4%) (Garlic Purée, Garlic Powder, Garlic Flakes), Sugar, Shallots (2%), Basil (1.5%), Extra Virgin Olive Oil, Acidity Regulator (Citric Acid), Lemon Juice Concentrate, Salt, Black Pepper",
+          "nutriments": {
+            "energyKcal100g": 63,
+            "fat100g": 1,
+            "saturatedFat100g": 0.2,
+            "sugars100g": 7.5,
+            "protein100g": 2.3,
+            "salt100g": 0.65,
+            "fibre100g": 2.6
+          },
+          "additives": [],
+          "novaGroup": 3,
+          "organic": false,
+          "source": "Exact Irish retailer listing"
+        },
+        "serving": "175 g",
+        "source": "https://shop.supervalu.ie/product/signature-tastes-sundried-tomato-garlic-%26-basil-pasta-sauce-350-g-id-1350410001",
+        "note": "Scored from the exact linked retailer label. No barcode link is shown because the exact catalogue pack has not been established."
+      },
+      {
+        "label": "Dunnes Simply Better Handmade Strawberry Preserve 280g",
+        "product": {
+          "id": "journal-halo-2",
+          "barcode": "",
+          "name": "Handmade Strawberry Preserve 280g",
+          "brand": "Dunnes Simply Better",
+          "category": "Jams",
+          "ingredientsText": "Irish Strawberries (50%), Sugar, Irish Bramley Apples (10%), Lemon Juice, Natural Bourbon Vanilla Flavour, Gelling Agent: Natural Citrus Pectin, Prepared with 60g of Fruit per 100g, Total Sugar content 51g per 100g",
+          "nutriments": {
+            "energyKcal100g": 220,
+            "fat100g": 0.5,
+            "saturatedFat100g": 0.01,
+            "sugars100g": 51,
+            "protein100g": 0.5,
+            "salt100g": 0.01,
+            "fibre100g": 1.31
+          },
+          "additives": [],
+          "novaGroup": 3,
+          "organic": false,
+          "source": "Exact Irish retailer listing"
+        },
+        "serving": "15 g",
+        "source": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-simply-better-handmade-strawberry-preserve-280g-id-100226554",
+        "note": "Scored from the exact linked retailer label. No barcode link is shown because the exact catalogue pack has not been established."
+      },
+      {
+        "label": "SuperValu Signature Tastes Strawberry No Added Sugar Jam 315g",
+        "product": {
+          "id": "journal-halo-3",
+          "barcode": "",
+          "name": "Strawberry No Added Sugar Jam 315g",
+          "brand": "SuperValu Signature Tastes",
+          "category": "Jams",
+          "ingredientsText": "Strawberries (60%), Fruit Juice Concentrate, Gelling Agent (Pectin), Gel Lemon Juice Concentrate",
+          "nutriments": {
+            "energyKcal100g": 191,
+            "fat100g": 0.5,
+            "saturatedFat100g": 0.1,
+            "sugars100g": 43,
+            "protein100g": 0.5,
+            "salt100g": 0.04,
+            "fibre100g": 1.3
+          },
+          "additives": [],
+          "novaGroup": 3,
+          "organic": false,
+          "source": "Exact Irish retailer listing"
+        },
+        "serving": "15 g",
+        "source": "https://shop.supervalu.ie/product/signature-tastes-strawberry-no-added-sugar-jam-id-1764980000",
+        "note": "Scored from the exact linked retailer label. No barcode link is shown because the exact catalogue pack has not been established. The retailer has inconsistent serving columns; the declared per-100g panel is used."
+      },
+      {
+        "label": "Dunnes Simply Better 6 Irish Pork Sausages 380g",
+        "product": {
+          "id": "journal-halo-4",
+          "barcode": "",
+          "name": "6 Irish Pork Sausages 380g",
+          "brand": "Dunnes Simply Better",
+          "category": "Sausages",
+          "ingredientsText": "Irish Pork (77%), Water, Rusk [Wheat Flour (Wheat Flour, Calcium Carbonate, Iron, Niacin, Thiamin), Salt, Raising Agent: Ammonium Carbonates], Irish Pork Fat, Seasoning [Salt, Wheat Flour (Wheat Flour, Calcium Carbonate, Niacin, Iron, Thiamin), Yeast Extract, Spice Extracts (Black Pepper, Nutmeg), Stabilisers: Triphosphate, Diphosphate; Preservative: Sodium Sulphite; Antioxidant: Sodium Ascorbate], Sausages filled into Natural Casing",
+          "nutriments": {
+            "energyKcal100g": 309,
+            "fat100g": 26,
+            "saturatedFat100g": 9.7,
+            "sugars100g": 3.1,
+            "protein100g": 12,
+            "salt100g": 1.7,
+            "fibre100g": 1.5
+          },
+          "additives": [],
+          "novaGroup": 4,
+          "organic": false,
+          "source": "Exact Irish retailer listing"
+        },
+        "serving": "100 g",
+        "source": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-simply-better-6-irish-pork-sausages-380g-id-100225704",
+        "note": "Scored from the exact linked retailer label. No barcode link is shown because the exact catalogue pack has not been established."
+      },
+      {
+        "label": "SuperValu Signature Tastes Irish Pork Traditional Sausages 380g",
+        "product": {
+          "id": "journal-halo-5",
+          "barcode": "",
+          "name": "Irish Pork Traditional Sausages 380g",
+          "brand": "SuperValu Signature Tastes",
+          "category": "Sausages",
+          "ingredientsText": "Irish Pork (70%), Water, Pork Fat, Rusk [WHEAT Flour (WHEAT Flour, Calcium Carbonate, Iron, Niacin (B3), Thiamin (B1)), Salt], Cornflour, Salt, Flavourings, Sugar, Yeast Extract, Stabiliser (Triphosphates), Preservative (Sodium SULPHITE), Antioxidant (Sodium Ascorbate), Sunflower Oil, Filled into natural Pork Casing",
+          "nutriments": {
+            "energyKcal100g": 265,
+            "fat100g": 20,
+            "saturatedFat100g": 7.5,
+            "sugars100g": 3.7,
+            "protein100g": 13,
+            "salt100g": 1.8,
+            "fibre100g": 1.2
+          },
+          "additives": [],
+          "novaGroup": 4,
+          "organic": false,
+          "source": "Exact Irish retailer listing"
+        },
+        "serving": "100 g",
+        "source": "https://shop.supervalu.ie/product/signature-tastes-irish-pork-traditional-sausages-id-1009076000",
+        "note": "Scored from the exact linked retailer label. No barcode link is shown because the exact catalogue pack has not been established."
+      }
+    ]
+  },
+  "pack-40": {
+    "title": "Actual Sláinte Scores from the checked product labels",
+    "intro": "These are calculated with the scanner's existing rules. Product labels, not brand-wide assumptions, supply the inputs. Processing groups are editorial classifications based on the declared recipe. Unmatched barcodes are not invented.",
+    "items": [
+      {
+        "label": "Brennans Family Pan Premium White 800g",
+        "product": {
+          "id": "journal-halo-brennans",
+          "barcode": "",
+          "name": "Family Pan Premium White 800g",
+          "brand": "Brennans",
+          "category": "White breads",
+          "ingredientsText": "Wheat Flour ( Wheat, Calcium Carbonate, Iron, Thiamin, Niacin), Water, Yeast, Salt, Vegetable Oil (Rapeseed), Soya Flour, Emulsifier: E472e, Flour Treatment Agent: Ascorbic Acid (Vitamin C), Vegetable Fat (Palm)",
+          "nutriments": {
+            "energyKcal100g": 219,
+            "fat100g": 1.4,
+            "saturatedFat100g": 0.4,
+            "sugars100g": 2.42,
+            "protein100g": 8.7,
+            "salt100g": 1.1,
+            "fibre100g": 2.8
+          },
+          "additives": [],
+          "novaGroup": 4,
+          "organic": false,
+          "source": "Exact Irish retailer listing"
+        },
+        "serving": "40 g",
+        "source": "https://www.tesco.ie/shop/en-IE/products/250330059",
+        "note": "Scored from the exact linked retailer label. No barcode link is shown because the exact catalogue pack has not been established. The catalogue's older nutrition differs, so this is the retailer-label example rather than a link to that record."
+      },
+      {
+        "label": "Pat the Baker White Sliced Pan 800g",
+        "product": {
+          "id": "journal-halo-pat",
+          "barcode": "",
+          "name": "White Sliced Pan 800g",
+          "brand": "Pat the Baker",
+          "category": "White breads",
+          "ingredientsText": "WHEAT Flour (WHEAT Flour, WHEAT Gluten, Niacin, Thiamin, Iron, Calcium Cabonate), Water, Yeast, Salt, SOYA Flour, Emulsifiers (Mono and Di Glycerides of Fatty Acids, Mono and Di Acetyl Tartaric Acid Esters of Mono and Di Glycerides of Fatty Acids, Sodium Stearoyl - 2 - Lactylate), Preservative (Calcium Propionate), Vegetable Oils and Fats (Palm and Rapeseed), Flour Treatment Agent (Ascorbic Acid)",
+          "nutriments": {
+            "energyKcal100g": 233,
+            "fat100g": 1.4,
+            "saturatedFat100g": 0.4,
+            "sugars100g": 3.6,
+            "protein100g": 9.4,
+            "salt100g": 1.2,
+            "fibre100g": 2.8
+          },
+          "additives": [],
+          "novaGroup": 4,
+          "organic": false,
+          "source": "Exact Irish retailer listing"
+        },
+        "serving": "40 g",
+        "source": "https://shop.supervalu.ie/sm/delivery/rsid/5550/product/pat-the-baker-white-sliced-pan-800-g-id-1022175000",
+        "note": "Scored from the exact linked retailer label. No barcode link is shown because the exact catalogue pack has not been established."
+      },
+      {
+        "label": "McCambridge Original Whole Wheat Bread 510g",
+        "product": {
+          "id": "journal-halo-6",
+          "barcode": "",
+          "name": "Original Whole Wheat Bread 510g",
+          "brand": "McCambridge",
+          "category": "Wholemeal soda breads",
+          "ingredientsText": "Buttermilk (38%), Wholemeal Wheat Flour, Wheat Flour, Raising Agent: Sodium Bicarbonate, Salt, Wheatgerm",
+          "nutriments": {
+            "energyKcal100g": 224,
+            "fat100g": 1.1,
+            "saturatedFat100g": 0.3,
+            "sugars100g": 1.75,
+            "protein100g": 8,
+            "salt100g": 1.3,
+            "fibre100g": 6.5
+          },
+          "additives": [],
+          "novaGroup": 3,
+          "organic": false,
+          "source": "Exact Irish retailer listing"
+        },
+        "serving": "36 g",
+        "source": "https://www.dunnesstoresgrocery.com/product/john-mccambridge-the-original-whole-wheat-bread-510g-100162301",
+        "note": "Scored from the exact linked retailer label. No barcode link is shown because the exact catalogue pack has not been established."
+      },
+      {
+        "label": "Dunnes Stores House Organic White Sourdough 740g",
+        "product": {
+          "id": "journal-halo-sourdough",
+          "barcode": "",
+          "name": "House Organic White Sourdough 740g",
+          "brand": "Dunnes Stores",
+          "category": "Sourdough breads",
+          "ingredientsText": "Organic Wheat Flour, Water, Sourdough [Water, Organic Wheat Flour, Organic Wholemeal Wheat Flour, Organic Rye Flour, Starter Culture], Organic Rye Flour, Organic Sprouted Rye [Organic Rye Kernels, Water], Salt",
+          "nutriments": {
+            "energyKcal100g": 276,
+            "fat100g": 0.9,
+            "saturatedFat100g": 0.2,
+            "sugars100g": 2.1,
+            "protein100g": 8.2,
+            "salt100g": 1.52,
+            "fibre100g": 4.1
+          },
+          "additives": [],
+          "novaGroup": 3,
+          "organic": true,
+          "source": "Exact Irish retailer listing"
+        },
+        "serving": "100 g",
+        "source": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-house-organic-white-sourdough-740g-id-100263450",
+        "note": "Scored from the exact linked retailer label. No barcode link is shown because the exact catalogue pack has not been established."
+      }
+    ]
+  },
+  "pack-41": {
+    "title": "Actual Sláinte Scores from the checked product labels",
+    "intro": "These are calculated with the scanner's existing rules. Product labels, not brand-wide assumptions, supply the inputs. Processing groups are editorial classifications based on the declared recipe. Unmatched barcodes are not invented.",
+    "items": [
+      {
+        "label": "Tesco Irish Chicken Breast Fillets 291g",
+        "product": {
+          "id": "journal-halo-8",
+          "barcode": "",
+          "name": "Irish Chicken Breast Fillets 291g",
+          "brand": "Tesco",
+          "category": "Chicken breasts",
+          "ingredientsText": "Chicken (100%).",
+          "nutriments": {
+            "energyKcal100g": 106,
+            "fat100g": 1.1,
+            "saturatedFat100g": 0.3,
+            "sugars100g": 0,
+            "protein100g": 24,
+            "salt100g": 0.15,
+            "fibre100g": 0
+          },
+          "additives": [],
+          "novaGroup": 1,
+          "organic": false,
+          "source": "Exact Irish retailer listing"
+        },
+        "serving": "100 g",
+        "source": "https://www.tesco.ie/shop/en-IE/products/314095625",
+        "note": "Scored from the exact linked retailer label. No barcode link is shown because the exact catalogue pack has not been established."
+      }
+    ]
+  },
+  "pack-42": {
+    "title": "Actual Sláinte Scores from the checked product labels",
+    "intro": "These are calculated with the scanner's existing rules. Product labels, not brand-wide assumptions, supply the inputs. Processing groups are editorial classifications based on the declared recipe. Unmatched barcodes are not invented.",
+    "items": [
+      {
+        "label": "Tesco Southern Fried Chicken Goujons 360g",
+        "product": {
+          "id": "journal-halo-10",
+          "barcode": "",
+          "name": "Southern Fried Chicken Goujons 360g",
+          "brand": "Tesco",
+          "category": "Breaded chicken",
+          "ingredientsText": "Chicken Breast (46%), Water, Wheat Flour ( Wheat Flour, Calcium Carbonate, Iron, Niacin, Thiamin), Rapeseed Oil, Salt, Modified Wheat Starch, Wheat Starch, Fennel, Black Pepper, Cornflour, Dextrose, Wheat Gluten, Dried Egg, Yeast Extract, Stabilisers (Sodium Di, Tri, & Polyphosphates), Flavouring, Garlic Powder, Yeast, Sugar, Onion Powder, Pepper Extract.",
+          "nutriments": {
+            "energyKcal100g": 210,
+            "fat100g": 8.4,
+            "saturatedFat100g": 1.3,
+            "sugars100g": 1.3,
+            "protein100g": 13.5,
+            "salt100g": 2,
+            "fibre100g": 1.5
+          },
+          "additives": [],
+          "novaGroup": 4,
+          "organic": false,
+          "source": "Exact Irish retailer listing"
+        },
+        "serving": "111 g",
+        "source": "https://www.tesco.ie/shop/en-IE/products/273888389",
+        "note": "Scored from the exact linked retailer label. No barcode link is shown because the exact catalogue pack has not been established. Nutrition and serving refer to oven-cooked goujons, not the frozen weight or a deli roll."
+      },
+      {
+        "label": "Western Brand Southern Fried Chicken Goujons 400g",
+        "product": {
+          "id": "journal-halo-11",
+          "barcode": "",
+          "name": "Southern Fried Chicken Goujons 400g",
+          "brand": "Western Brand",
+          "category": "Breaded chicken",
+          "ingredientsText": "Chicken (54%), Wheat Flour ( Wheat Flour, Calcium Carbonate, Iron, Niacin, Thiamin), Water, Wheat Starch, Salt, Vegetable Oil (Rapeseed), Wheat Gluten, Pea Fibre, Spice, Sugar, Dextrose, Yeast, Fennel, Citric Acid, Triphosphates, Garlic Powder, Spice Extracts (Black Pepper, Nutmeg), Natural Onion Flavouring, Onion Powder, Yeast Extract, Garlic Extract, Onion Oil",
+          "nutriments": {
+            "energyKcal100g": 250,
+            "fat100g": 14.2,
+            "saturatedFat100g": 2.8,
+            "sugars100g": 1.5,
+            "protein100g": 12.3,
+            "salt100g": 1.2,
+            "fibre100g": 2.7
+          },
+          "additives": [],
+          "novaGroup": 4,
+          "organic": false,
+          "source": "Exact Irish retailer listing"
+        },
+        "serving": "100 g",
+        "source": "https://www.tesco.ie/shop/en-IE/products/322659189",
+        "note": "Scored from the exact linked retailer label. No barcode link is shown because the exact catalogue pack has not been established."
+      },
+      {
+        "label": "Tesco White Baguette 330g",
+        "product": {
+          "id": "journal-halo-12",
+          "barcode": "",
+          "name": "White Baguette 330g",
+          "brand": "Tesco",
+          "category": "White breads",
+          "ingredientsText": "Wheat Flour, Water, Salt, Wheat Gluten, Yeast, Malted Wheat Flour, Ascorbic Acid, Processing Aid (Rapeseed Oil).",
+          "nutriments": {
+            "energyKcal100g": 261,
+            "fat100g": 0.7,
+            "saturatedFat100g": 0.1,
+            "sugars100g": 5.1,
+            "protein100g": 8.2,
+            "salt100g": 0.99,
+            "fibre100g": 4
+          },
+          "additives": [],
+          "novaGroup": 3,
+          "organic": false,
+          "source": "Exact Irish retailer listing"
+        },
+        "serving": "100 g",
+        "source": "https://www.tesco.ie/shop/en-IE/products/289697164",
+        "note": "Scored from the exact linked retailer label. No barcode link is shown because the exact catalogue pack has not been established."
+      }
+    ]
+  },
+  "pack-44": {
+    "title": "Actual Sláinte Scores from the checked product labels",
+    "intro": "These are calculated with the scanner's existing rules. Product labels, not brand-wide assumptions, supply the inputs. Processing groups are editorial classifications based on the declared recipe. Unmatched barcodes are not invented.",
+    "items": [
+      {
+        "label": "Tropicana Smooth Orange Juice 1.5L",
+        "product": {
+          "id": "journal-halo-17",
+          "barcode": "",
+          "name": "Smooth Orange Juice 1.5L",
+          "brand": "Tropicana",
+          "category": "Fruit juices",
+          "ingredientsText": "Orange Juice",
+          "nutriments": {
+            "energyKcal100g": 40,
+            "fat100g": 0,
+            "saturatedFat100g": 0,
+            "sugars100g": 8.6,
+            "protein100g": 0.8,
+            "salt100g": 0,
+            "fibre100g": 0,
+            "fruitVegetablePulse100g": 100,
+            "categoryTags": [
+              "fruit juices",
+              "beverages"
+            ]
+          },
+          "additives": [],
+          "novaGroup": 1,
+          "organic": false,
+          "source": "Exact Irish retailer listing"
+        },
+        "serving": "150 ml",
+        "source": "https://shop.supervalu.ie/product/tropicana-smooth-orange-juice-15-l-id-1365652006",
+        "note": "Scored from the exact linked retailer label. No barcode link is shown because the exact catalogue pack has not been established."
+      },
+      {
+        "label": "Innocent Smooth Orange Juice 330ml",
+        "product": {
+          "id": "journal-halo-18",
+          "barcode": "",
+          "name": "Smooth Orange Juice 330ml",
+          "brand": "Innocent",
+          "category": "Fruit juices",
+          "ingredientsText": "4 Juicy Oranges (100%) Squeezed into every bottle",
+          "nutriments": {
+            "energyKcal100g": 38,
+            "fat100g": 0,
+            "saturatedFat100g": 0,
+            "sugars100g": 7.8,
+            "protein100g": 0.7,
+            "salt100g": 0,
+            "fruitVegetablePulse100g": 100,
+            "categoryTags": [
+              "fruit juices",
+              "beverages"
+            ]
+          },
+          "additives": [],
+          "novaGroup": 1,
+          "organic": false,
+          "source": "Exact Irish retailer listing"
+        },
+        "serving": "150 ml",
+        "source": "https://shop.supervalu.ie/product/inncnt-orange-juice-330mls-300-piece-id-1822193000",
+        "note": "Scored from the exact linked retailer label. No barcode link is shown because the exact catalogue pack has not been established. Fibre is not declared and has not been set to zero."
+      },
+      {
+        "label": "Tesco Finest Freshly Squeezed Smooth Orange Juice 1L",
+        "product": {
+          "id": "journal-halo-20",
+          "barcode": "",
+          "name": "Finest Freshly Squeezed Smooth Orange Juice 1L",
+          "brand": "Tesco",
+          "category": "Fruit juices",
+          "ingredientsText": "Orange (100%).",
+          "nutriments": {
+            "energyKcal100g": 48,
+            "fat100g": 0.5,
+            "saturatedFat100g": 0,
+            "sugars100g": 8.5,
+            "protein100g": 0.6,
+            "salt100g": 0.01,
+            "fibre100g": 0.5,
+            "fruitVegetablePulse100g": 100,
+            "categoryTags": [
+              "fruit juices",
+              "beverages"
+            ]
+          },
+          "additives": [],
+          "novaGroup": 1,
+          "organic": false,
+          "source": "Exact Irish retailer listing"
+        },
+        "serving": "150 ml",
+        "source": "https://www.tesco.ie/shop/en-IE/products/321654841",
+        "note": "Scored from the exact linked retailer label. No barcode link is shown because the exact catalogue pack has not been established. Salt is declared as less than 0.01g/100ml; 0.01g is used as a conservative upper bound, not an exact measured amount."
       }
     ]
   }
