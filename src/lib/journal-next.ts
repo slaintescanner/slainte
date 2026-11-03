@@ -13,6 +13,7 @@ export function enhanceSugarGuide(article: BatchArticle): BatchArticle {
   blocks[0] = { t: "p", x: "No added sugar means no sugars or foods used for sweetening were added under the EU claim conditions. It does not mean zero total sugar. Naturally occurring sugars can remain, and sugar-free is a separate legal claim." };
   return {
     ...article,
+    updated: "2026-11-03",
     blocks,
     faq: [...article.faq, ...sugarAdditions.faq],
     sources: [...article.sources, ...sugarAdditions.sources],
