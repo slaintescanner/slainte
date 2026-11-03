@@ -15,7 +15,7 @@
       },
       {
         "t": "p",
-        "x": "The figures below come from the exact Irish retailer listings linked in the sources. They are not laboratory measurements or a guarantee that every pack on the shelf uses the same recipe. Check your own pack if it differs."
+        "x": "Irish pack sizes and prices below come from the linked retailer listings. A separate estimated comparison uses photographed overseas protein-pot labels where the Irish recipe remains unconfirmed. Those estimates are not verified Irish nutrition panels or Sláinte Scores."
       },
       {
         "t": "p",
@@ -455,6 +455,26 @@
         "x": "The metric worth calculating: protein per euro"
       },
       {
+        "t": "h3",
+        "x": "Estimated protein-pot comparison"
+      },
+      {
+        "t": "p",
+        "x": "These are provisional reference values, not confirmed Irish products. The Brooklea chocolate mousse photograph shows a UK 200g pot. The Milbona vanilla pudding photograph shows a non-Irish 200g pot. The flavours and textures differ, so this is not a like-for-like brand ranking. Values below are per 100g, transcribed from those photographs; your Irish pack may differ."
+      },
+      {
+        "t": "table",
+        "rows": [
+          ["Estimated reference, not verified Irish recipe", "kcal / 100g", "Protein g / 100g", "Sugars g / 100g", "Saturates g / 100g", "Salt g / 100g"],
+          ["Brooklea Chocolate Protein Mousse, UK photo", "77", "10.1", "4.2", "1.0", "0.24"],
+          ["Milbona Vanilla Protein Pudding, overseas photo", "80", "10.0", "4.9", "1.0", "0.28"]
+        ]
+      },
+      {
+        "t": "p",
+        "x": "For a 200g pot, those per-100g values suggest about 20g protein in either example. Brooklea's photo separately declares 153 kcal and 20.3g protein per pot, while multiplying its rounded per-100g values gives 154 kcal and 20.2g. Small rounding differences are normal. No Irish price-per-protein winner or Sláinte Score is assigned to these provisional examples, and they are not the Aldi drink or rice pudding listed above."
+      },
+      {
         "t": "p",
         "x": "There are two helpful versions of this calculation. Protein grams per euro tells you how much protein you buy for your money. Cost per 20g protein makes different serving sizes easier to compare."
       },
@@ -649,6 +669,14 @@
         "href": "https://item.ie/p/milbona-high-protein-pudding-191163"
       },
       {
+        "label": "Provisional UK Brooklea chocolate mousse: photographed panel, not Irish verification",
+        "href": "https://world.openfoodfacts.org/product/4088600559735/chocolate-flavour-protein-mousse-brooklea"
+      },
+      {
+        "label": "Provisional Milbona vanilla pudding: overseas photographed panel, not Irish verification",
+        "href": "https://world.openfoodfacts.org/product/4056489542919/high-protein-vanilla-flavour-milbona"
+      },
+      {
         "label": "European Commission: Nutrition claims",
         "href": "https://food.ec.europa.eu/food-safety/labelling-and-nutrition/nutrition-and-health-claims/nutrition-claims_en"
       }
@@ -661,7 +689,7 @@
       "/learn/no-added-sugar-meaning"
     ],
     "img": "aldi-vs-lidl-protein-products-ireland",
-    "heroAlt": "High-protein puddings and yoghurts arranged in an Irish supermarket fridge; Worked example of protein per euro; Aldi Brooklea and Lidl Milbona products compared with verified Sláinte Scores.",
+    "heroAlt": "High-protein puddings and yoghurts arranged in a supermarket fridge, with a protein-per-euro comparison.",
     "published": "2026-11-05",
     "updated": "2026-11-03",
     "card": "A 20g protein claim is useful, but so is the price tag. We examine the budget protein ranges without assuming they're nutritionally identical."
@@ -1485,6 +1513,28 @@
       {
         "t": "p",
         "x": "The Tesco listing's nutrition table declares 578 kcal, 21.5g protein and 1.72g salt for its 181g pack column. However, its heading says 176g, while the nutrition table and net contents say 181g. These are the published 181g-column figures, not a verified measurement of a 176g wrap. Check the physical pack before applying them to your lunch."
+      },
+      {
+        "t": "h3",
+        "x": "Estimated nutrition for a 176g wrap"
+      },
+      {
+        "t": "p",
+        "x": "If the wrap weighs 176g and has the same recipe as Tesco's per-100g panel, multiply each value by 1.76. This gives the estimates below. It does not resolve the retailer's conflicting pack weights or confirm the nutrition of the pack in your hand."
+      },
+      {
+        "t": "table",
+        "rows": [
+          ["Nutrient", "Tesco declared per 100g", "Estimated per 176g wrap"],
+          ["Energy (kcal)", "319", "561"],
+          ["Fat (g)", "19.3", "34.0"],
+          ["Saturates (g)", "3.0", "5.3"],
+          ["Carbohydrate (g)", "23.7", "41.7"],
+          ["Sugars (g)", "1.5", "2.6"],
+          ["Fibre (g)", "1.5", "2.6"],
+          ["Protein (g)", "11.9", "20.9"],
+          ["Salt (g)", "0.95", "1.67"]
+        ]
       },
       {
         "t": "p",
