@@ -1,6 +1,7 @@
 # Roadmap
 
-- [ ] Build Days 38 to 44 in preview from the supplied pack, preserve the Journal structure, correct flagged claims and links, create three visuals per article, include only reliable catalogue score matches, and verify metadata, sitemap and navigation. Do not publish.
+- [x] Build Days 38 to 44 in preview with seven painted covers and fourteen responsive comparison graphics, corrected chicken figures and sterol cautions, cleaned copy, seven dedicated pages, FAQs and links. Two reviewed catalogue-matched spread cards calculate through the scanner engine; eight tests and desktop/mobile checks pass. Not published.
+- [ ] Complete the other Days 38 to 44 scorecard matches and full retailer label rechecks before publishing. Blocked by conflicting or unreadable ingredients, exact pack variants and inaccessible current retailer labels. No placeholder or invented scores are shown.
 
 - [x] Refine the existing no-added-sugar guide using the dedicated expansion, preserve original publication and URL, verify MiWadi ingredients and live dairy scores, eliminate repeated sections, and check metadata, sitemap and contextual links. Current Tesco label refetches blocked; existing reviewed sugar snapshots retained with exact-product caveats. Preview checked, not published.
 
