@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Add clearly labelled estimated protein-pot comparisons from photographed non-Irish panels and a calculated 176g Caesar wrap serving; preserve verified data and withhold unverified scanner scores.
+- [x] Add clearly labelled estimated protein-pot comparisons from photographed non-Irish panels and a calculated 176g Caesar wrap serving; verified data and scanner scores unchanged. Seven tests pass and both tables checked in preview without page errors. Exact Irish label verification remains outstanding as noted below.
 
 - [x] Verify Days 38 to 44 against the original Irish retailer pages; correct sourdough nutrition, Irish versus international Kerrygold tubs, exact chicken declaration, wrap serving caveat and juice law. Add 17 label-verified examples alongside two matched barcode cards. Ten tests and all seven public pages checked; no scanner rule changes or publishing.
 - [x] Build Days 38 to 44 in preview with seven painted covers and fourteen responsive comparison graphics, corrected chicken figures and sterol cautions, cleaned copy, seven dedicated pages, FAQs and links. Two reviewed catalogue-matched spread cards calculate through the scanner engine; eight tests and desktop/mobile checks pass. Not published.
