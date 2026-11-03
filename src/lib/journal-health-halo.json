@@ -1733,7 +1733,7 @@
       },
       {
         "t": "h2",
-        "x": "Three real supermarket nutrition labels"
+        "x": "Four real supermarket nutrition labels"
       },
       {
         "t": "table",
@@ -1765,12 +1765,19 @@
             "70g",
             "20g",
             "2.0g"
+          ],
+          [
+            "ProActiv Buttery Taste 450g",
+            "530 kcal",
+            "59g",
+            "12g",
+            "1.2g"
           ]
         ]
       },
       {
         "t": "p",
-        "x": "The table uses Tesco Ireland listings for Kerrygold Irish Creamery Butter 454g, Dairygold Original 454g and Flora Original 450g. Their principal energy, fat and saturated-fat values match the figures shown. The scored Dairygold card below is the separately identified 227g pack, whose salt declaration differs. Pack variants are not interchangeable."
+        "x": "The table uses Tesco Ireland listings for Kerrygold Irish Creamery Butter 454g, Dairygold Original 454g and Flora Original 450g, plus SuperValu's ProActiv Buttery Taste 450g listing. The scored Dairygold card below is the separately identified 227g pack, whose salt declaration differs. Pack variants are not interchangeable."
       },
       {
         "t": "p",
@@ -1902,7 +1909,7 @@
       },
       {
         "t": "p",
-        "x": "The Irish ProActiv Buttery product description lists vegetable oils, water, plant sterol esters, buttermilk, emulsifiers, preservatives, vitamins and other ingredients. It specifies about 0.54g plant sterols per 10g serving."
+        "x": "The current SuperValu Irish listings for ProActiv Buttery Taste in 250g and 450g tubs both list rapeseed, coconut and sunflower oils, water, plant sterol esters, salt, lecithin, natural flavourings and vitamins A and D. They do not list the buttermilk, palm oil or preservative in the older healthcare-professional recipe. These are different formulations and must not be combined. Both retailer listings declare 0.54g plant sterols per 10g serving."
       },
       {
         "t": "p",
@@ -1910,7 +1917,7 @@
       },
       {
         "t": "p",
-        "x": "The manufacturer's online ProActiv table has an impossible saturated-fat entry: it exceeds the total fat in the stated serving. We have excluded that nutrient figure and withheld a score rather than guessing a decimal correction. Current Irish packaging is needed to resolve it."
+        "x": "The current 250g and 450g SuperValu listings agree on 530 kcal, 59g total fat, 12g saturated fat and 0.8g salt per 100g. That corresponds to 1.2g saturated fat and 0.08g salt in 10g. These independently published retailer figures resolve the missing comparison without guessing a decimal correction to the older manufacturer table. A score is still withheld until the exact formulation and product record are matched."
       },
       {
         "t": "h2",
@@ -2047,6 +2054,14 @@
       {
         "label": "EU labelling precautions for foods with added plant sterols",
         "href": "https://eur-lex.europa.eu/eli/reg/2004/608/oj"
+      },
+      {
+        "label": "ProActiv Buttery Taste 450g, current SuperValu Irish label",
+        "href": "https://shop.supervalu.ie/product/proactiv-buttery-spread-450-g-1125625002"
+      },
+      {
+        "label": "ProActiv Buttery Taste 250g, matching SuperValu Irish nutrition",
+        "href": "https://shop.supervalu.ie/product/proactiv-buttery-spread-250-g-1376666001"
       }
     ],
     "category": "Food and Drinks",
