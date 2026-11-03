@@ -94,7 +94,7 @@ function renderBlock(block: BatchBlock, key: number): ReactNode {
     case "cta":
       return (
         <div key={key} className="pt-2">
-          <Button asChild className="h-12 rounded-full px-7 font-bold">
+          <Button asChild className="h-auto min-h-12 max-w-full whitespace-normal rounded-full px-7 py-3 text-center font-bold">
             <Link to={block.to}>{block.x}</Link>
           </Button>
         </div>
