@@ -1,0 +1,192 @@
+{
+  "blocks": [
+    {
+      "t": "h2",
+      "x": "What about “zero added sugar”?"
+    },
+    {
+      "t": "p",
+      "x": "You may also see wording such as zero added sugar on food packaging and in online searches."
+    },
+    {
+      "t": "p",
+      "x": "For an Irish shopper, the important distinction is the same as with *no added sugar*: the claim describes whether certain sugars or sweetening foods were added under the applicable rules. It does not mean the finished product contains no sugars of any kind."
+    },
+    {
+      "t": "p",
+      "x": "The word *zero* can make a claim feel stronger, but it doesn't automatically turn it into the legally separate sugars-free claim. A sugars-free food must contain no more than 0.5g sugars per 100g or 100ml under EU claim conditions."
+    },
+    {
+      "t": "p",
+      "x": "By comparison, a solid food described as low sugars must generally contain no more than 5g sugars per 100g, and a liquid food must generally contain no more than 2.5g sugars per 100ml."
+    },
+    {
+      "t": "p",
+      "x": "This means a drink can genuinely have no sugar added during manufacture and still be nowhere near the low-sugars threshold."
+    },
+    {
+      "t": "h2",
+      "x": "Three real Irish supermarket examples"
+    },
+    {
+      "t": "p",
+      "x": "The following products help explain why a claim and a nutrition figure must be read together."
+    },
+    {
+      "t": "table",
+      "rows": [
+        [
+          "Product",
+          "Declared total sugars",
+          "Why it matters"
+        ],
+        [
+          "Glenisk Natural Fat Free Protein Yoghurt",
+          "3.5g per 100g",
+          "Skimmed milk and live cultures; lactose is naturally present, not added table sugar"
+        ],
+        [
+          "Ella's Kitchen Strawberries & Apples fruit pouch",
+          "9.8g per 100g, approximately 11.8g per 120g pouch",
+          "Naturally occurring fruit sugars remain even where no sugar has been added"
+        ],
+        [
+          "Innocent Super Smoothie Energise",
+          "10g per 100ml, 30g per 300ml bottle",
+          "The product says no added sugar, but the bottle contains substantial total sugars from fruit"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Compare the current pack with the linked label. These are different foods and portions, not a healthiest-product ranking."
+    },
+    {
+      "t": "p",
+      "x": "A yoghurt, a baby fruit pouch and a smoothie are not interchangeable products. Their ingredients, portions and intended users differ. The table demonstrates how the claim operates, not which one is healthiest."
+    },
+    {
+      "t": "p",
+      "x": "Read our [baby fruit pouch investigation](/learn/baby-food-pouches-ireland) for the role of texture and age-appropriate feeding. For bottled drinks, see [our comparison of Innocent, Naked and Coca-Cola](/learn/are-bottled-smoothies-healthy-ireland)."
+    },
+    {
+      "t": "h2",
+      "x": "Does “no added sugar” mean the food is healthier?"
+    },
+    {
+      "t": "p",
+      "x": "Not automatically."
+    },
+    {
+      "t": "p",
+      "x": "A food could have no sugars added yet still be energy-dense, high in saturated fat or nutritionally limited in other ways. Another food might contain a little added sugar but also provide useful fibre or protein. Context matters."
+    },
+    {
+      "t": "p",
+      "x": "The nutrition claim addresses just one aspect of a product. To understand the rest, check the ingredient list, the total sugars per 100g or 100ml, the serving size and other relevant nutrients."
+    },
+    {
+      "t": "p",
+      "x": "For example, a natural yoghurt with milk-derived lactose and a fruit smoothie containing blended fruit are both different from a sugary soft drink, even though every product can show a number next to \"of which sugars\"."
+    },
+    {
+      "t": "p",
+      "x": "A front-of-pack claim is useful information. It is not a complete nutritional verdict."
+    },
+    {
+      "t": "h2",
+      "x": "How can I check a “zero added sugar” claim in 20 seconds?"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Turn the pack over and read of which sugars per 100g or 100ml.",
+        "Check the ingredient list for sugar, honey, syrups and other ingredients used to sweeten the product.",
+        "Look for any declaration such as contains naturally occurring sugars.",
+        "Check whether sweeteners such as sucralose or acesulfame K are listed. These do not automatically make a no-added-sugar claim invalid.",
+        "Compare the exact product with a suitable alternative, considering its full nutrition rather than one claim."
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Compare the current pack with the linked label. These are different foods and portions, not a healthiest-product ranking."
+    },
+    {
+      "t": "h2",
+      "x": "No-added-sugar squash: check the sweeteners"
+    },
+    {
+      "t": "p",
+      "x": "MiWadi Orange No Added Sugar lists aspartame and acesulfame K, not sucralose. Its recipe also contains orange ingredients, preservatives and stabilisers. No added sugar does not mean no sweeteners. Prepare it according to the bottle instructions and read nutrition on the same diluted-drink basis."
+    },
+    {
+      "t": "p",
+      "x": "Plain water is a simpler option when your aim is to avoid sweeteners and flavourings. It is not a like-for-like orange squash, and a no-added-sugar claim does not make squash better than water."
+    },
+    {
+      "t": "h2",
+      "x": "No-added-sugar cereal and bars"
+    },
+    {
+      "t": "p",
+      "x": "Fruit and dried fruit can contribute total sugars even where no sugars were added. If dates, fruit concentrates or other foods were used for their sweetening properties, simply avoiding table sugar is not enough to qualify for the claim. Check the actual formulation, total sugars and fibre rather than assuming the banner means low sugar."
+    },
+    {
+      "t": "cta",
+      "x": "Compare cereal bars and chocolate bars",
+      "to": "/learn/cereal-bars-vs-chocolate-bars-ireland"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is zero added sugar the same as sugar-free?",
+      "a": "No. Zero or no added sugar concerns what has been added during manufacture under the EU claim conditions. Sugar-free is a separate claim requiring no more than 0.5g total sugars per 100g or 100ml."
+    },
+    {
+      "q": "Why does no-added-sugar fruit purée still contain sugar?",
+      "a": "Fruit contains naturally occurring sugars. A fruit-based product can therefore list total sugars even when no sugars have been added. The nutrition table and ingredient list answer different questions."
+    },
+    {
+      "q": "Can a smoothie say no added sugar and contain 30g sugar?",
+      "a": "Yes. Some fruit-based smoothies contain substantial total sugars from their fruit ingredients. Check whether the 30g figure refers to one serving or the whole bottle."
+    },
+    {
+      "q": "Can zero-added-sugar products contain artificial sweeteners?",
+      "a": "They may, provided the actual product meets the applicable claim conditions and other food regulations. The ingredients list will identify authorised sweeteners where used."
+    },
+    {
+      "q": "Does no-added-sugar squash contain sweeteners?",
+      "a": "It may. MiWadi Orange No Added Sugar lists aspartame and acesulfame K. Authorised sweeteners do not automatically invalidate a no-added-sugar claim when the other conditions are met. Check the exact pack."
+    },
+    {
+      "q": "Does no-added-sugar cereal contain no sugar?",
+      "a": "No. The nutrition panel reports total sugars, including naturally occurring sugars. Low sugars is a separate legal claim, limited to 5g per 100g for solid foods."
+    },
+    {
+      "q": "Can I calculate added sugar in cereal from the nutrition panel?",
+      "a": "Not reliably. Total sugars may include naturally occurring sugars, and the standard EU panel does not generally give a separate added-sugars figure."
+    }
+  ],
+  "sources": [
+    {
+      "label": "MiWadi: official No Added Sugar range and ingredients",
+      "href": "https://www.miwadi.ie/range?type=noaddedsugar"
+    },
+    {
+      "label": "Tesco Ireland: MiWadi Orange No Added Sugar",
+      "href": "https://www.tesco.ie/shop/en-IE/products/315964327"
+    },
+    {
+      "label": "Tesco Ireland: Glenisk Natural Fat Free Protein Yoghurt",
+      "href": "https://www.tesco.ie/shop/en-IE/products/288138287"
+    },
+    {
+      "label": "Tesco Ireland: Ella's Kitchen Strawberries & Apples",
+      "href": "https://www.tesco.ie/shop/en-IE/products/263419362"
+    },
+    {
+      "label": "Tesco Ireland: Innocent Super Smoothie Energise",
+      "href": "https://www.tesco.ie/shop/en-IE/products/305518993"
+    }
+  ]
+}
