@@ -10,11 +10,11 @@
     },
     {
       "t": "p",
-      "x": "For an Irish shopper, the important distinction is the same as with *no added sugar*: the claim describes whether certain sugars or sweetening foods were added under the applicable rules. It does not mean the finished product contains no sugars of any kind."
+      "x": "For an Irish shopper, the important distinction is the same as with no added sugar: the claim describes whether certain sugars or sweetening foods were added under the applicable rules. It does not mean the finished product contains no sugars of any kind."
     },
     {
       "t": "p",
-      "x": "The word *zero* can make a claim feel stronger, but it doesn't automatically turn it into the legally separate sugars-free claim. A sugars-free food must contain no more than 0.5g sugars per 100g or 100ml under EU claim conditions."
+      "x": "The word zero can make a claim feel stronger, but it doesn't automatically turn it into the legally separate sugars-free claim. A sugars-free food must contain no more than 0.5g sugars per 100g or 100ml under EU claim conditions."
     },
     {
       "t": "p",
@@ -135,6 +135,10 @@
       "t": "cta",
       "x": "Compare cereal bars and chocolate bars",
       "to": "/learn/cereal-bars-vs-chocolate-bars-ireland"
+    },
+    {
+      "t": "scores",
+      "key": "no-added-sugar"
     }
   ],
   "faq": [

@@ -68,7 +68,7 @@
       },
       {
         "t": "p",
-        "x": "*Sources: Tesco Ireland product listings. Figures are from the specified serving sizes, not an equal-weight controlled comparison. Labels may change."
+        "x": "Sources: Tesco Ireland product listings. Figures are from the specified serving sizes, not an equal-weight controlled comparison. Labels may change."
       },
       {
         "t": "p",
@@ -262,6 +262,10 @@
       {
         "t": "p",
         "x": "The Sláinte Score helps explain a product, but no score can tell you whether you should eat a particular snack on a particular day."
+      },
+      {
+        "t": "p",
+        "x": "These label comparisons do not yet have a complete independently verified ingredient and nutrition record for every exact bar. We show the declared figures above without inventing a numerical score."
       }
     ],
     "faq": [
@@ -377,7 +381,7 @@
             "11.8g per pouch",
             "1.4g",
             "under 0.6g",
-            "Apples 79%, strawberries 21%, dash of lemon concentrate"
+            "Apples 78%, strawberries 22%, dash of lemon concentrate"
           ],
           [
             "Little Freddie Apples, Bananas & Oats",
@@ -407,7 +411,7 @@
       },
       {
         "t": "p",
-        "x": "*Sources: Tesco Ireland listings. The Cow & Gate retailer extract did not provide a total-sugars figure, so none is invented. Savoury and fruit pouches are different meal types; this table is not a ranking."
+        "x": "Sources: Tesco Ireland listings. The Cow & Gate retailer extract did not provide a total-sugars figure, so none is invented. Savoury and fruit pouches are different meal types; this table is not a ranking."
       },
       {
         "t": "p",
@@ -571,7 +575,7 @@
       },
       {
         "t": "p",
-        "x": "The HSE also recommends serving pouch food in a bowl and using a spoon, rather than allowing a baby to suck it directly from the pouch. NHS guidance likewise warns that sucking from the pouch can increase tooth-decay risk and encourages progression to different food textures."
+        "x": "The HSE recommends serving pouch food in a bowl and using a spoon, rather than allowing a baby to suck it directly from the pouch. Varied textures help children develop eating skills."
       },
       {
         "t": "p",
@@ -619,7 +623,11 @@
       },
       {
         "t": "p",
-        "x": "For ingredient transparency, use [Sláinte's scanner](https://tryslainte.com). For feeding readiness, textures and choking risks, follow the HSE and your healthcare professional."
+        "x": "For ingredient transparency, use [Sláinte's scanner](https://tryslainte.com/scan). For feeding readiness, textures and choking risks, follow the HSE and your healthcare professional."
+      },
+      {
+        "t": "p",
+        "x": "The exact pouch labels are discussed above without a numerical ranking. A food score would not assess age suitability, choking risk, allergy introduction or texture readiness."
       }
     ],
     "faq": [
@@ -680,6 +688,10 @@
       {
         "label": "EU no-added-sugar legal conditions",
         "href": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1924"
+      },
+      {
+        "label": "SuperValu Ireland: Ella's Kitchen Strawberries & Apples, current recipe",
+        "href": "https://shop.supervalu.ie/product/ella's-kitchen-strawberries-&-apples-pouch-4+months-120-g-id-1205132000"
       }
     ],
     "related": [
@@ -802,7 +814,7 @@
       },
       {
         "t": "p",
-        "x": "For transparency, readers should distinguish three things: the number of ingredients, the quantities actually declared, and evidence for outcomes from the *finished formulation*. Those are not interchangeable."
+        "x": "For transparency, readers should distinguish three things: the number of ingredients, the quantities actually declared, and evidence for outcomes from the finished formulation. Those are not interchangeable."
       },
       {
         "t": "h2",
@@ -822,7 +834,7 @@
       },
       {
         "t": "p",
-        "x": "Buying those foods isn't a like-for-like substitute for every vitamin in AG1. Conversely, AG1 isn't a like-for-like replacement for a meal or vegetable portion. A sensible comparison asks which *actual nutritional gap* you're trying to address."
+        "x": "Buying those foods isn't a like-for-like substitute for every vitamin in AG1. Conversely, AG1 isn't a like-for-like replacement for a meal or vegetable portion. A sensible comparison asks which actual nutritional gap you're trying to address."
       },
       {
         "t": "p",
@@ -872,7 +884,7 @@
       },
       {
         "t": "p",
-        "x": "*Price and formulation examples refer to the linked supplier pages. Verify the exact flavours and pack sizes before making a current price claim."
+        "x": "Price and formulation examples refer to the linked supplier pages. Verify the exact flavours and pack sizes before making a current price claim."
       },
       {
         "t": "p",
@@ -1128,7 +1140,7 @@
       },
       {
         "t": "p",
-        "x": "*Tesco Ireland declared serving data. Different weights are shown intentionally; compare per 100g as well if you are choosing between similar products."
+        "x": "Tesco Ireland declared serving data. Different weights are shown intentionally; compare per 100g as well if you are choosing between similar products."
       },
       {
         "t": "p",
@@ -1317,6 +1329,10 @@
       {
         "t": "p",
         "x": "That matters for this category. Plain rice cakes may be low in sugar but contain relatively little protein or fibre per portion. Flavoured cakes may contain additional ingredients and more sugar but may also have a declared fibre contribution."
+      },
+      {
+        "t": "scores",
+        "key": "rice-cakes"
       }
     ],
     "faq": [
@@ -1374,6 +1390,10 @@
       {
         "label": "EU nutrition claims",
         "href": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1924"
+      },
+      {
+        "label": "Kallo: manufacturer ingredient and nutrition declaration",
+        "href": "https://shop.kallo.com/products/low-fat-rice-cakes-130g"
       }
     ],
     "related": [
@@ -1467,7 +1487,7 @@
       },
       {
         "t": "p",
-        "x": "*Based on Tesco Ireland declarations for the named variants. The Naked figures are for the currently listed 300ml/750ml formulation, not the separate 450ml listing with a different label. Coca-Cola is shown at 300ml for equal-volume comparison, not as a typical can size."
+        "x": "Based on Tesco Ireland declarations for the named variants. The Naked figures are for the currently listed 300ml/750ml formulation, not the separate 450ml listing with a different label. Coca-Cola is shown at 300ml for equal-volume comparison, not as a typical can size."
       },
       {
         "t": "p",
@@ -1684,6 +1704,14 @@
       {
         "t": "p",
         "x": "Where Sláinte proposes a swap, the explanation should reflect the user's likely goal. Water removes drink sugars. A smaller smoothie portion preserves the chosen taste with less total sugar. Whole fruit provides a different eating experience and food structure."
+      },
+      {
+        "t": "p",
+        "x": "The Innocent figures in the table are the specified Irish retailer snapshots. A separate UK Energise listing reports 12g sugars per 100ml, so we have not mixed its ingredients or score into the Irish 10g comparison. Check the exact bottle rather than treating every listing as one recipe."
+      },
+      {
+        "t": "scores",
+        "key": "smoothie-cola"
       }
     ],
     "faq": [
@@ -1724,7 +1752,7 @@
       },
       {
         "label": "Naked Green Machine 300ml, SuperValu Ireland",
-        "href": "https://shop.supervalu.ie/product/naked-green-machine-smoothie-300-ml-id-1654708012"
+        "href": "https://shop.supervalu.ie/product/naked-green-machine-super-smoothie-300-ml-id-1654708012"
       },
       {
         "label": "Naked Green Machine alternative 450ml listing, Tesco Ireland, different formulation",
