@@ -1,6 +1,6 @@
 import { Info } from "lucide-react";
 import doveImage from "@/assets/dove-body-wash.jpg.asset.json";
-import { useCountUp } from "@/hooks/use-reveal";
+import { useCountUp, useReveal } from "@/hooks/use-reveal";
 
 /**
  * Real Dove Deep Clean Body Wash label (barcode 0011111014145), run through the
@@ -168,8 +168,12 @@ function InsideScreen() {
 }
 
 export function CosmeticPhoneDemo() {
+  const { ref, shown } = useReveal();
   return (
-    <div className="relative h-full overflow-hidden bg-background">
+    <div
+      ref={ref}
+      className={`relative h-full overflow-hidden bg-background ${shown ? "slainte-cycle-run" : "slainte-cycle-wait"}`}
+    >
       <div className="slainte-cycle slainte-cycle-1 absolute inset-0">
         <ScoreScreen />
       </div>

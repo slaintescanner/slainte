@@ -265,6 +265,28 @@
   animation-delay: 11s;
 }
 
+/* Phone demos below the fold wait on their first screen until scrolled into view,
+   then start the cycle already on screen 1 so the score is the first thing seen. */
+.slainte-cycle-wait .slainte-cycle {
+  animation: none;
+}
+
+.slainte-cycle-wait .slainte-cycle-1 {
+  opacity: 1;
+}
+
+.slainte-cycle-run .slainte-cycle-1 {
+  animation-delay: -0.35s;
+}
+
+.slainte-cycle-run .slainte-cycle-2 {
+  animation-delay: 5.15s;
+}
+
+.slainte-cycle-run .slainte-cycle-3 {
+  animation-delay: 10.65s;
+}
+
 @keyframes slainte-cycle4 {
   0% {
     opacity: 0;
