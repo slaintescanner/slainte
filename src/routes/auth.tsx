@@ -228,21 +228,20 @@ function AuthPage() {
               </Button>
             </form>
 
-            <div className="space-y-2 text-sm font-semibold">
+            <div className="flex flex-col items-center text-sm font-semibold">
               {mode === "signup" && (
-                <button type="button" className="underline" onClick={() => setMode("signin")}>
+                <button type="button" className="py-2.5 underline" onClick={() => setMode("signin")}>
                   Already have an account? Sign in
                 </button>
               )}
               {mode === "signin" && (
                 <>
-                  <button type="button" className="underline" onClick={() => setMode("signup")}>
+                  <button type="button" className="py-2.5 underline" onClick={() => setMode("signup")}>
                     New to Sláinte? Create an account
                   </button>
-                  <br />
                   <button
                     type="button"
-                    className="underline text-muted-foreground"
+                    className="py-2.5 text-muted-foreground underline"
                     onClick={() => setMode("forgot")}
                   >
                     Forgot your password?
@@ -250,7 +249,7 @@ function AuthPage() {
                 </>
               )}
               {mode === "forgot" && (
-                <button type="button" className="underline" onClick={() => setMode("signin")}>
+                <button type="button" className="py-2.5 underline" onClick={() => setMode("signin")}>
                   Back to sign in
                 </button>
               )}

@@ -28,8 +28,8 @@ export function ScoreHero({
     oneLiner && oneLiner !== CRITICAL_VERDICT ? oneLiner : CRITICAL_VERDICT;
 
   return (
-    <section className="rounded-3xl border border-border bg-card px-5 py-6 sm:px-7">
-      <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-center sm:gap-7">
+    <section className="@container rounded-3xl border border-border bg-card px-5 py-6 sm:px-7">
+      <div className="flex flex-col items-center gap-6 @md:flex-row @md:items-center @md:gap-7">
         <div
           className={`flex h-32 w-32 shrink-0 flex-col items-center justify-center rounded-full border-[6px] ${tier.ring} ${tier.soft}`}
         >
@@ -37,20 +37,20 @@ export function ScoreHero({
           <p className="pt-0.5 text-xs font-bold text-muted-foreground">/100</p>
         </div>
 
-        <div className="min-w-0 flex-1 text-center sm:text-left">
+        <div className="min-w-0 flex-1 text-center @md:text-left">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
             Sláinte Score
           </p>
           <p className={`pt-1 text-2xl font-bold tracking-tight ${tier.text}`}>{tier.band}</p>
           {verdict ? (
-            <p className="flex items-center justify-center gap-2 pt-1 text-sm text-muted-foreground sm:justify-start">
+            <p className="flex items-center justify-center gap-2 pt-1 text-sm text-muted-foreground @md:justify-start">
               <CircleCheck className={`h-4 w-4 shrink-0 ${tier.text}`} aria-hidden />
               <span className="font-semibold text-foreground">{verdict}</span>
             </p>
           ) : null}
 
           {highlights.length > 0 ? (
-            <ul className="flex flex-wrap justify-center gap-2 pt-4 sm:justify-start">
+            <ul className="flex flex-wrap justify-center gap-2 pt-4 @md:justify-start">
               {highlights.map((item) => (
                 <li
                   key={item.label}

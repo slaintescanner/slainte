@@ -58,12 +58,12 @@ export function ScanList({
               params={{ barcode: scan.barcode }}
               className="min-w-0 flex-1"
             >
-              <p className="truncate text-base font-bold">{title}</p>
+              <p className="line-clamp-2 break-words text-base font-bold leading-snug">{title}</p>
               {brandShown && (
                 <p className="truncate text-sm font-semibold text-muted-foreground">{brandShown}</p>
               )}
               {scan.oneLiner && (
-                <p className="truncate pt-0.5 text-sm text-muted-foreground">{scan.oneLiner}</p>
+                <p className="line-clamp-2 pt-0.5 text-sm leading-snug text-muted-foreground">{scan.oneLiner}</p>
               )}
               <p className="pt-1 text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">
                 {new Date(scan.createdAt).toLocaleDateString()}
@@ -94,7 +94,7 @@ export function ScanList({
                   type="button"
                   aria-label={`Remove ${title}`}
                   onClick={() => remove.mutate(scan.id)}
-                  className="rounded-full p-2 text-muted-foreground transition-colors hover:text-foreground"
+                  className="-mr-1 rounded-full p-3 text-muted-foreground transition-colors hover:text-foreground"
                 >
                   <Trash2 className="h-4 w-4" aria-hidden />
                 </button>

@@ -14,7 +14,7 @@ import {
   CarouselPrevious,
   type CarouselApi,
 } from "@/components/ui/carousel";
-import plusApple from "@/assets/steps/plus-apple-green.png";
+import plusApple from "@/assets/steps/plus-apple-green.webp";
 import { PREMIUM_FEATURES } from "@/lib/premium";
 
 const title = "How to use Sláinte: scan any barcode in seconds";
@@ -164,17 +164,23 @@ function PremiumCarousel() {
         <CarouselPrevious className="-left-3 sm:-left-5" />
         <CarouselNext className="-right-3 sm:-right-5" />
       </Carousel>
-      <div className="mt-6 flex items-center justify-center gap-2">
+      <div className="mt-4 flex items-center justify-center">
         {PREMIUM_FEATURES.map((feature, index) => (
           <button
             key={feature.title}
             type="button"
             aria-label={`Show ${feature.title}`}
+            aria-current={index === selected}
             onClick={() => api?.scrollTo(index)}
-            className={`h-2 rounded-full transition-all ${
-              index === selected ? "w-6 bg-primary" : "w-2 bg-border hover:bg-muted-foreground/40"
-            }`}
-          />
+            className="group flex h-11 min-w-8 items-center justify-center px-1"
+          >
+            <span
+              aria-hidden
+              className={`h-2 rounded-full transition-all ${
+                index === selected ? "w-6 bg-primary" : "w-2 bg-border group-hover:bg-muted-foreground/40"
+              }`}
+            />
+          </button>
         ))}
       </div>
     </div>

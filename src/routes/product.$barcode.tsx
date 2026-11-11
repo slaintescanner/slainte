@@ -71,7 +71,7 @@ function Shell({ children }: { children: React.ReactNode }) {
       <div className="mx-auto w-full max-w-3xl">
         <Link
           to="/dashboard"
-          className="inline-flex items-center gap-2 text-sm font-bold text-muted-foreground hover:text-foreground"
+          className="-my-2.5 inline-flex items-center gap-2 py-2.5 text-sm font-bold text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden />
           Back to dashboard
@@ -163,7 +163,7 @@ function ProductPage() {
         <div className="flex justify-center pt-2">
           <Link
             to="/scan"
-            className="inline-flex items-center gap-2 text-sm font-bold text-primary underline underline-offset-4 hover:opacity-80"
+            className="inline-flex items-center gap-2 py-2.5 text-sm font-bold text-primary underline underline-offset-4 hover:opacity-80"
           >
             Scan another
           </Link>

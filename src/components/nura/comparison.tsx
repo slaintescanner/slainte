@@ -217,10 +217,10 @@ export function Comparison() {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious className="hidden sm:flex" />
-          <CarouselNext className="hidden sm:flex" />
+          <CarouselPrevious className="hidden lg:flex" />
+          <CarouselNext className="hidden lg:flex" />
         </Carousel>
-        <div className="mt-5 flex items-center justify-center gap-2">
+        <div className="mt-3 flex items-center justify-center">
           {pairs.map((pair, index) => (
             <button
               key={pair.id}
@@ -228,10 +228,15 @@ export function Comparison() {
               onClick={() => api?.scrollTo(index)}
               aria-label={`Show ${pair.label} comparison`}
               aria-current={active === index}
-              className={`h-2.5 rounded-full transition-all ${
-                active === index ? "w-7 bg-primary" : "w-2.5 bg-border"
-              }`}
-            />
+              className="flex h-11 min-w-8 items-center justify-center px-1"
+            >
+              <span
+                aria-hidden
+                className={`h-2.5 rounded-full transition-all ${
+                  active === index ? "w-7 bg-primary" : "w-2.5 bg-border"
+                }`}
+              />
+            </button>
           ))}
         </div>
       </Reveal>

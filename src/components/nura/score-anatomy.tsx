@@ -6,10 +6,10 @@ import {
   SCORE_FLOORS,
   SCORE_WEIGHTS,
 } from "@/services/score/thresholds";
-import weightingIcon from "@/assets/methodology/weighting.png";
-import bandsIcon from "@/assets/methodology/bands.png";
-import nutritionPanelIcon from "@/assets/methodology/nutrition-panel.png";
-import rulebookIcon from "@/assets/methodology/rulebook.png";
+import weightingIcon from "@/assets/methodology/weighting.webp";
+import bandsIcon from "@/assets/methodology/bands.webp";
+import nutritionPanelIcon from "@/assets/methodology/nutrition-panel.webp";
+import rulebookIcon from "@/assets/methodology/rulebook.webp";
 
 const pct = (value: number) => `${Math.round(value * 100)}%`;
 

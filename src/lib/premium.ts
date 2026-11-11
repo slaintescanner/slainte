@@ -1,8 +1,8 @@
-import offlineApple from "@/assets/premium/offline-apple.png";
-import aiBroccoli from "@/assets/premium/ai-broccoli.png";
-import insightsCarrot from "@/assets/premium/insights-carrot.png";
-import swapsApple from "@/assets/premium/swaps-apple.png";
-import lifetimeJar from "@/assets/premium/lifetime-jar.png";
+import offlineApple from "@/assets/premium/offline-apple.webp";
+import aiBroccoli from "@/assets/premium/ai-broccoli.webp";
+import insightsCarrot from "@/assets/premium/insights-carrot.webp";
+import swapsApple from "@/assets/premium/swaps-apple.webp";
+import lifetimeJar from "@/assets/premium/lifetime-jar.webp";
 
 export type PremiumFeature = {
   image: string;

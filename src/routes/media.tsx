@@ -325,7 +325,7 @@ function MediaPage() {
 
       <Section className="pt-4 sm:pt-6">
         <div className="mb-8 border-b border-border">
-          <div className="-mb-px flex flex-wrap items-center gap-x-7 gap-y-3">
+          <div className="-mx-5 -mb-px flex items-center gap-x-6 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-x-7 sm:gap-y-1 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
             {filters.map((filter) => {
               const isActive = filter === active;
               return (
@@ -334,7 +334,7 @@ function MediaPage() {
                   type="button"
                   onClick={() => setActive(filter)}
                   aria-pressed={isActive}
-                  className={`border-b-2 pb-3 text-xs font-extrabold uppercase tracking-[0.2em] transition-colors ${
+                  className={`shrink-0 whitespace-nowrap border-b-2 pb-3 pt-3 text-xs font-extrabold uppercase tracking-[0.2em] transition-colors ${
                     isActive
                       ? "border-accent-foreground text-accent-foreground"
                       : "border-transparent text-muted-foreground hover:text-primary"

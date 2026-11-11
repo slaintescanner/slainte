@@ -1,5 +1,7 @@
 # Roadmap
 
+
+- [x] Cross-device QA: 17 pages at 320/375/768/1280 with touch and 3G. Fixed score rows overflowing, cramped methodology comparison, tablet slider arrow, small tap targets, cut-off scan names, and multi-megabyte illustrations. Before/after screenshots in Files. Not published.
 - [x] Close the gap before Days 38 to 44 so all 44 daily articles follow one consecutive publication schedule; preserve modification dates and strengthen the full-run regression check.
 
 - [x] Add clearly labelled estimated protein-pot comparisons from photographed non-Irish panels and a calculated 176g Caesar wrap serving; verified data and scanner scores unchanged. Seven tests pass and both tables checked in preview without page errors. Exact Irish label verification remains outstanding as noted below.

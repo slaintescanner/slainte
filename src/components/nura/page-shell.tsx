@@ -279,7 +279,7 @@ export function PageCta({
           </Button>
           <Link
             to="/"
-            className="text-sm font-bold text-muted-foreground underline transition-colors hover:text-primary"
+            className="inline-block py-2.5 text-sm font-bold text-muted-foreground underline transition-colors hover:text-primary"
           >
             Back to home
           </Link>

@@ -1,11 +1,14 @@
-import appleAsset from "@/assets/slainte-apple.png.asset.json";
+import appleMark from "@/assets/slainte-apple-mark.webp";
 import { cn } from "@/lib/utils";
 
 export function AppleMark({ className }: { className?: string | undefined }) {
   return (
     <img
-      src={appleAsset.url}
+      src={appleMark}
       alt=""
+      width={128}
+      height={128}
+      decoding="async"
       aria-hidden="true"
       className={cn("h-8 w-8 object-contain", className)}
     />

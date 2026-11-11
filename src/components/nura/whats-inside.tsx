@@ -65,7 +65,7 @@ function ScaleBar({ scale }: { scale: NutrientScaleRow }) {
 function RowBody({ row }: { row: NutrientPanelRow }) {
   const Icon = ICONS[row.icon];
   return (
-    <span className="flex flex-1 items-center gap-3 text-left">
+    <span className="flex min-w-0 flex-1 items-center gap-3 text-left">
       <Icon className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-bold">{row.label}</span>
@@ -90,7 +90,7 @@ function NutrientRows({ rows }: { rows: NutrientPanelRow[] }) {
       {rows.map((row) =>
         row.scale ? (
           <AccordionItem key={row.key} value={row.key} className="border-b border-border last:border-0">
-            <AccordionTrigger className="py-3 hover:no-underline [&>svg]:hidden">
+            <AccordionTrigger className="min-w-0 py-3 hover:no-underline [&>svg]:hidden">
               <RowBody row={row} />
             </AccordionTrigger>
             <AccordionContent>
@@ -98,7 +98,7 @@ function NutrientRows({ rows }: { rows: NutrientPanelRow[] }) {
             </AccordionContent>
           </AccordionItem>
         ) : (
-          <div key={row.key} className="flex border-b border-border py-3 last:border-0">
+          <div key={row.key} className="flex min-w-0 border-b border-border py-3 last:border-0">
             <RowBody row={row} />
           </div>
         ),
@@ -127,7 +127,7 @@ function AdditiveRow({
   return (
     <Accordion type="single" collapsible className="rounded-2xl border border-border px-4">
       <AccordionItem value="additives" className="border-0">
-        <AccordionTrigger className="py-3 hover:no-underline [&>svg]:hidden">
+        <AccordionTrigger className="min-w-0 py-3 hover:no-underline [&>svg]:hidden">
           <RowBody row={row} />
         </AccordionTrigger>
         <AccordionContent>
@@ -204,7 +204,7 @@ export function WhatsInside({
   const showSwitch = mode !== undefined && onModeChange !== undefined;
 
   return (
-    <section className="rounded-3xl border border-border bg-card px-5 py-6 sm:px-7">
+    <section className="@container rounded-3xl border border-border bg-card px-5 py-6 sm:px-7">
       <div className="flex flex-wrap items-start justify-between gap-3 pb-4">
         <h2 className="text-lg font-bold tracking-tight">
           What&apos;s inside{" "}
@@ -243,7 +243,7 @@ export function WhatsInside({
           </div>
         ) : null}
       </div>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 @2xl:grid-cols-2">
         <Column
           heading="The Good Stuff"
           accent="border-risk-free text-risk-free"

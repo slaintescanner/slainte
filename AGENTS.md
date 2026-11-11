@@ -20,3 +20,5 @@
 - Journal follow-on packs extend DAILY from browser-safe article data, and targeted additions transform the original article record in place; this preserves established URLs, ordering and shared rendering without rewriting older content.
 - Journal supporting comparisons use optional visual blocks in the shared renderer; catalogue-matched follow-on scorecards remain isolated and omit conflicting label records so editorial additions do not alter scanner behavior.
 - Journal label-verified examples may score without a catalogue barcode; show product links only for matched barcodes, and retain undeclared nutrients and source bounds explicitly to avoid invented identities or measurements.
+- Score panels (ScoreHero, CosmeticScoreHero, WhatsInside) lay out with container queries, not viewport breakpoints, because they render both full-width on product pages and inside narrow comparison cards.
+- Decorative illustrations ship as WebP downsized to about 3x their displayed size; full-resolution PNG sources made phone pages download megabytes on slow connections.

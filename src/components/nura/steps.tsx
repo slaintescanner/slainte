@@ -1,6 +1,6 @@
-import milkCarton from "@/assets/steps/milk-carton.png";
-import carrotScore from "@/assets/steps/carrot-score.png";
-import potatoMagnify from "@/assets/steps/potato-magnify.png";
+import milkCarton from "@/assets/steps/milk-carton.webp";
+import carrotScore from "@/assets/steps/carrot-score.webp";
+import potatoMagnify from "@/assets/steps/potato-magnify.webp";
 import { SCORE_BANDS } from "@/services/score/thresholds";
 import { Reveal, Section } from "./section";
 
