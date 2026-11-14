@@ -12,7 +12,15 @@ const ICONS: Record<MacroKey, LucideIcon> = {
  * Protein, carbs and fat at a glance, straight from the pack. Follows the
  * Per 100 g / Per serving switch in "What's inside".
  */
-export function MacroStrip({ pills, perServing }: { pills: MacroPill[]; perServing: boolean }) {
+export function MacroStrip({
+  pills,
+  perServing,
+  servingGrams,
+}: {
+  pills: MacroPill[];
+  perServing: boolean;
+  servingGrams?: number | undefined;
+}) {
   if (pills.every((pill) => pill.value === undefined)) return null;
   return (
     <section
@@ -23,8 +31,8 @@ export function MacroStrip({ pills, perServing }: { pills: MacroPill[]; perServi
         {pills.map((pill) => {
           const Icon = ICONS[pill.key];
           return (
-            <li key={pill.key} className="min-w-0 rounded-2xl bg-muted px-3 py-3 @md:px-4">
-              <span className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+            <li key={pill.key} className="min-w-0 rounded-2xl bg-muted px-3 py-3 text-center @md:px-4">
+              <span className="flex items-center justify-center gap-1.5 text-xs font-semibold text-muted-foreground">
                 <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden />
                 <span className="truncate">{pill.label}</span>
               </span>
@@ -39,8 +47,12 @@ export function MacroStrip({ pills, perServing }: { pills: MacroPill[]; perServi
           );
         })}
       </ul>
-      <p className="mt-1.5 text-right text-[11px] text-muted-foreground">
-        {perServing ? "Per serving" : "Per 100 g"}
+      <p className="mt-1.5 text-center text-[11px] text-muted-foreground">
+        {perServing
+          ? servingGrams !== undefined
+            ? `Per serving (${Math.round(servingGrams * 10) / 10} g)`
+            : "Per serving"
+          : "Per 100 g"}
       </p>
     </section>
   );

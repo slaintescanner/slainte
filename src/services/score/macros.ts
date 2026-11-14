@@ -64,3 +64,17 @@ export function buildMacroStrip(n: Nutriments, servingGrams?: number): MacroPill
     },
   ];
 }
+
+/**
+ * Bars are eaten whole, so their nutrition opens per serving (the bar)
+ * rather than per 100 g. Needs a pack-stated serving to switch.
+ */
+export function opensPerServing(
+  product: { name: string; nutriments: Pick<Nutriments, "categoryTags"> },
+  servingGrams: number | undefined,
+): boolean {
+  if (servingGrams === undefined || servingGrams <= 0 || servingGrams > 150) return false;
+  const tags = product.nutriments.categoryTags ?? [];
+  if (tags.some((tag) => /\bbars?\b/i.test(tag))) return true;
+  return /\bbars?\b/i.test(product.name);
+}

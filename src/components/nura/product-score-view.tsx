@@ -24,7 +24,7 @@ import { cosmeticOneLiner, cosmeticTypeLine, foodHeadline, supplementOneLiner } 
 import { ScoreHero } from "@/components/nura/score-hero";
 import { WhatsInside } from "@/components/nura/whats-inside";
 import { MacroStrip } from "@/components/nura/macro-strip";
-import { buildMacroStrip } from "@/services/score/macros";
+import { buildMacroStrip, opensPerServing } from "@/services/score/macros";
 import { WhyThisScore } from "@/components/nura/why-this-score";
 import { DietContextChips } from "@/components/nura/diet-context";
 import { MethodologyLink } from "@/components/nura/better-choices";
@@ -49,7 +49,9 @@ export function ProductScoreView({
   /** Pack-stated serving (e.g. "30 g"), shown as per-serving calories when known. */
   servingSize?: string | undefined;
 }) {
-  const [panelMode, setPanelMode] = useState<"100g" | "serving">("100g");
+  // null until the reader picks: bars open per serving, everything else per 100 g.
+  const [chosenMode, setPanelMode] = useState<"100g" | "serving" | null>(null);
+  const servingText = servingSize ?? product.nutriments.servingSize;
   if (isMedicineProduct(product)) {
     return (
       <section className="space-y-3 rounded-2xl border border-border bg-card p-8 text-center">
@@ -68,7 +70,7 @@ export function ProductScoreView({
   const supplementPath = !cosmetic && isSupplementProduct(product);
   const supplement = supplementPath ? calculateSupplementScore(product) : null;
   const score = !cosmetic && !supplementPath && hasNutritionData(product) ? calculateFoodScore(product) : null;
-  const panel = score ? buildNutrientPanel(product, score, servingSize) : null;
+  const panel = score ? buildNutrientPanel(product, score, servingText) : null;
 
   if (cosmetic) {
     const household = isHouseholdProduct(product);
@@ -99,7 +101,8 @@ export function ProductScoreView({
   }
 
   if (score && panel) {
-    const servingGrams = parseServingGrams(servingSize);
+    const servingGrams = parseServingGrams(servingText);
+    const panelMode = chosenMode ?? (opensPerServing(product, servingGrams) ? "serving" : "100g");
     const activePanel =
       panelMode === "serving" && servingGrams !== undefined
         ? panelForServing(panel, product, servingGrams)
@@ -117,6 +120,7 @@ export function ProductScoreView({
             panelMode === "serving" ? servingGrams : undefined,
           )}
           perServing={panelMode === "serving" && servingGrams !== undefined}
+          servingGrams={servingGrams}
         />
         {product.dataWarnings?.length ? (
           <p className="rounded-2xl border border-border bg-muted px-4 py-3 text-sm text-muted-foreground">
@@ -135,7 +139,7 @@ export function ProductScoreView({
           culinaryPaste={score.culinaryPaste === true}
           mode={servingGrams !== undefined ? panelMode : undefined}
           onModeChange={servingGrams !== undefined ? setPanelMode : undefined}
-          servingLabel={servingSize}
+          servingLabel={servingText}
         />
         {preview ? null : <WhyThisScore score={score.score} reasons={whyThisScore(score.reasons)} />}
         {preview ? null : <MethodologyLink />}

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildMacroStrip } from "./macros";
+import { buildMacroStrip, opensPerServing } from "./macros";
 
 const value = (pills: ReturnType<typeof buildMacroStrip>, key: string) => pills.find((p) => p.key === key);
 
@@ -30,4 +30,15 @@ test("carbs the pack does not declare stay not listed, never worked out", () => 
 
 test("a carb total lower than its own sugars is treated as a typo and hidden", () => {
   assert.equal(value(buildMacroStrip({ carbohydrates100g: 2, sugars100g: 10 }), "carbs")?.value, undefined);
+});
+
+test("bars open per serving when the pack states one", () => {
+  assert.equal(opensPerServing({ name: "Peanut Protein Bar", nutriments: {} }, 55), true);
+  assert.equal(opensPerServing({ name: "Fulfil", nutriments: { categoryTags: ["protein bars"] } }, 55), true);
+});
+
+test("everything else, and bars with no stated serving, stay per 100 g", () => {
+  assert.equal(opensPerServing({ name: "Protein Bar", nutriments: {} }, undefined), false);
+  assert.equal(opensPerServing({ name: "Greek Yoghurt", nutriments: { categoryTags: ["yogurts"] } }, 150), false);
+  assert.equal(opensPerServing({ name: "Pearl Barley", nutriments: {} }, 75), false);
 });

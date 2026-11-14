@@ -192,6 +192,10 @@ export function mapOffProduct(barcode: string, raw: OffProduct): Product | null 
       protein100g: num(nutrimentsRaw["proteins_100g"]),
       fat100g: num(nutrimentsRaw["fat_100g"]),
       carbohydrates100g: num(nutrimentsRaw["carbohydrates_100g"]),
+      servingSize:
+        typeof raw["serving_size"] === "string" && raw["serving_size"].trim()
+          ? raw["serving_size"].trim().slice(0, 60)
+          : undefined,
       fruitVegetablePulse100g:
         num(nutrimentsRaw["fruits-vegetables-legumes-estimate-from-ingredients_100g"]) ??
         num(nutrimentsRaw["fruits-vegetables-nuts-estimate-from-ingredients_100g"]),

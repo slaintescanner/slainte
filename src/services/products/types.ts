@@ -12,6 +12,8 @@ export interface Nutriments {
   /** Total carbohydrate as printed on the pack. Shown only, never scored. */
   carbohydrates100g?: number | undefined;
   fruitVegetablePulse100g?: number | undefined;
+  /** Serving as printed on the pack, e.g. "1 bar (55 g)". Shown only, never scored. */
+  servingSize?: string | undefined;
   /** Non nutrient labels kept alongside, for example organic certification. */
   labels?: string[] | undefined;
   /** Raw category tags from the source, used for category specific scoring. */
