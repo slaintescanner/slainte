@@ -27,6 +27,8 @@ const RAW_KEY_MAP: Record<string, string> = {
   proteins_100g: "protein100g",
   protein_100g: "protein100g",
   fat_100g: "fat100g",
+  carbohydrates_100g: "carbohydrates100g",
+  carbohydrates: "carbohydrates100g",
 };
 
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);

@@ -52,6 +52,9 @@ function toProduct(barcode: string, label: LabelData): Product {
       ...(number(per100.fibre) !== undefined ? { fibre100g: number(per100.fibre) } : {}),
       ...(number(per100.protein) !== undefined ? { protein100g: number(per100.protein) } : {}),
       ...(number(per100.fat) !== undefined ? { fat100g: number(per100.fat) } : {}),
+      ...(number(per100.carbohydrate) !== undefined
+        ? { carbohydrates100g: number(per100.carbohydrate) }
+        : {}),
     },
     organic: false,
     source: "label_photo",

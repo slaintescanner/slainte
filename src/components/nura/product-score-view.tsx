@@ -23,6 +23,8 @@ import { scoreHighlights, whyThisScore } from "@/services/score/summary";
 import { cosmeticOneLiner, cosmeticTypeLine, foodHeadline, supplementOneLiner } from "@/services/score/oneLiner";
 import { ScoreHero } from "@/components/nura/score-hero";
 import { WhatsInside } from "@/components/nura/whats-inside";
+import { MacroStrip } from "@/components/nura/macro-strip";
+import { buildMacroStrip } from "@/services/score/macros";
 import { WhyThisScore } from "@/components/nura/why-this-score";
 import { DietContextChips } from "@/components/nura/diet-context";
 import { MethodologyLink } from "@/components/nura/better-choices";
@@ -108,6 +110,13 @@ export function ProductScoreView({
           result={score}
           highlights={scoreHighlights(panel)}
           oneLiner={foodHeadline(product, score)}
+        />
+        <MacroStrip
+          pills={buildMacroStrip(
+            product.nutriments,
+            panelMode === "serving" ? servingGrams : undefined,
+          )}
+          perServing={panelMode === "serving" && servingGrams !== undefined}
         />
         {product.dataWarnings?.length ? (
           <p className="rounded-2xl border border-border bg-muted px-4 py-3 text-sm text-muted-foreground">

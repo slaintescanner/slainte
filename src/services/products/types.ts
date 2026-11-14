@@ -9,6 +9,8 @@ export interface Nutriments {
   fibre100g?: number | undefined;
   protein100g?: number | undefined;
   fat100g?: number | undefined;
+  /** Total carbohydrate as printed on the pack. Shown only, never scored. */
+  carbohydrates100g?: number | undefined;
   fruitVegetablePulse100g?: number | undefined;
   /** Non nutrient labels kept alongside, for example organic certification. */
   labels?: string[] | undefined;

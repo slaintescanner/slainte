@@ -22,3 +22,4 @@
 - Journal label-verified examples may score without a catalogue barcode; show product links only for matched barcodes, and retain undeclared nutrients and source bounds explicitly to avoid invented identities or measurements.
 - Score panels (ScoreHero, CosmeticScoreHero, WhatsInside) lay out with container queries, not viewport breakpoints, because they render both full-width on product pages and inside narrow comparison cards.
 - Decorative illustrations ship as WebP downsized to about 3x their displayed size; full-resolution PNG sources made phone pages download megabytes on slow connections.
+- The product-page macro strip (src/services/score/macros.ts) is display only and reads declared pack figures, hiding impossible values instead of deriving them, so it can never alter or contradict the Sláinte Score.

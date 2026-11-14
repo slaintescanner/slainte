@@ -238,6 +238,7 @@ export const saveLabelData = createServerFn({ method: "POST" })
           fibre100g: nutrimentMap["fiber_100g"],
           protein100g: nutrimentMap["proteins_100g"],
           fat100g: nutrimentMap["fat_100g"],
+          carbohydrates100g: nutrimentMap["carbohydrates_100g"],
         },
         organic: false,
         source: merged.source,
