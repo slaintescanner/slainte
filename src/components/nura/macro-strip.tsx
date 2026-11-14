@@ -35,11 +35,6 @@ export function MacroStrip({ pills, perServing }: { pills: MacroPill[]; perServi
                   {pill.value}
                 </span>
               )}
-              {pill.detail ? (
-                <span className="block text-xs leading-tight tabular-nums text-muted-foreground">
-                  {pill.detail.label} <span className="whitespace-nowrap">{pill.detail.value}</span>
-                </span>
-              ) : null}
             </li>
           );
         })}
