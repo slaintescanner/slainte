@@ -23,3 +23,4 @@
 - Score panels (ScoreHero, CosmeticScoreHero, WhatsInside) lay out with container queries, not viewport breakpoints, because they render both full-width on product pages and inside narrow comparison cards.
 - Decorative illustrations ship as WebP downsized to about 3x their displayed size; full-resolution PNG sources made phone pages download megabytes on slow connections.
 - The product-page macro strip (src/services/score/macros.ts) is display only and reads declared pack figures, hiding impossible values instead of deriving them, so it can never alter or contradict the Sláinte Score.
+- The _authenticated gate, useSession and useMembership read the stored session with getSession, not getUser: avoids an auth round trip per page and stops weak mobile signal bouncing signed-in users to /auth; server functions still verify the bearer.

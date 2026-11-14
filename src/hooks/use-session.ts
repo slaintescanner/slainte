@@ -9,9 +9,11 @@ export function useSession() {
   useEffect(() => {
     let active = true;
 
-    supabase.auth.getUser().then(({ data }) => {
+    // The saved session is enough to show who is signed in; it avoids a
+    // network round trip on every page and never signs anyone out on a blip.
+    supabase.auth.getSession().then(({ data }) => {
       if (!active) return;
-      setUser(data.user ?? null);
+      setUser(data.session?.user ?? null);
       setLoading(false);
     });
 

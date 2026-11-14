@@ -1,7 +1,9 @@
+import { Suspense } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ScanLine, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Header } from "@/components/nura/header";
 import { listScans } from "@/services/products/products.functions";
 import { ScanList } from "@/components/nura/scan-list";
@@ -13,7 +15,11 @@ const scansQuery = queryOptions({
 });
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(scansQuery),
+  // Start fetching scans but don't hold the page for them: the dashboard shows
+  // straight after sign-in and the recent scans fill in when they arrive.
+  loader: ({ context }) => {
+    void context.queryClient.prefetchQuery(scansQuery);
+  },
   head: () => ({
     meta: [
       { property: "og:type", content: "website" },
@@ -31,8 +37,6 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 });
 
 function Dashboard() {
-  const { data: scans } = useSuspenseQuery(scansQuery);
-  const recent = scans.slice(0, 6);
   const { isMember, loading: membershipLoading } = useMembership();
 
   return (
@@ -72,19 +76,50 @@ function Dashboard() {
         </div>
 
         <section className="pt-16">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold sm:text-xl">Recent scans</h2>
-            {scans.length > recent.length && (
-              <Link to="/history" className="text-sm font-bold underline underline-offset-4">
-                See all
-              </Link>
-            )}
-          </div>
-          <div className="pt-6">
-            <ScanList scans={recent} removable />
-          </div>
+          <Suspense fallback={<RecentScansLoading />}>
+            <RecentScans />
+          </Suspense>
         </section>
       </main>
     </>
+  );
+}
+
+function RecentScans() {
+  const { data: scans } = useSuspenseQuery(scansQuery);
+  const recent = scans.slice(0, 6);
+  return (
+    <>
+      <div className="flex items-center justify-between">
+        <h2 className="text-lg font-bold sm:text-xl">Recent scans</h2>
+        {scans.length > recent.length && (
+          <Link to="/history" className="text-sm font-bold underline underline-offset-4">
+            See all
+          </Link>
+        )}
+      </div>
+      <div className="pt-6">
+        <ScanList scans={recent} removable />
+      </div>
+    </>
+  );
+}
+
+function RecentScansLoading() {
+  return (
+    <div aria-busy="true" aria-label="Loading your recent scans">
+      <h2 className="text-lg font-bold sm:text-xl">Recent scans</h2>
+      <ul className="space-y-3 pt-6">
+        {[0, 1, 2].map((i) => (
+          <li key={i} className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4">
+            <Skeleton className="h-14 w-14 shrink-0 rounded-xl" />
+            <div className="flex-1 space-y-2">
+              <Skeleton className="h-4 w-3/4" />
+              <Skeleton className="h-3 w-1/2" />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

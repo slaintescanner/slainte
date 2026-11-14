@@ -113,11 +113,16 @@ function AuthPage() {
         return;
       }
 
+      // This handler navigates itself; stop the signed-in effect doing it twice.
+      bounced.current = true;
       const { error } = await supabase.auth.signInWithPassword({
         email: email.trim(),
         password,
       });
-      if (error) throw error;
+      if (error) {
+        bounced.current = false;
+        throw error;
+      }
       goTo(await resolvePostSignIn(destination));
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Something went wrong.");
