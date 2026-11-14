@@ -1,13 +1,12 @@
 import { Suspense } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { ScanLine, Sparkles } from "lucide-react";
+import { ScanLine } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Header } from "@/components/nura/header";
 import { listScans } from "@/services/products/products.functions";
 import { ScanList } from "@/components/nura/scan-list";
-import { useMembership } from "@/hooks/use-membership";
 
 const scansQuery = queryOptions({
   queryKey: ["scans"],
@@ -37,7 +36,6 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 });
 
 function Dashboard() {
-  const { isMember, loading: membershipLoading } = useMembership();
 
   return (
     <>
@@ -57,22 +55,6 @@ function Dashboard() {
               Scan a product
             </Link>
           </Button>
-          {membershipLoading ? null : isMember ? (
-            <Link
-              to="/plus"
-              className="inline-flex items-center gap-2 rounded-full bg-accent/15 px-4 py-1.5 text-sm font-bold text-accent-foreground hover:bg-accent/25"
-            >
-              <Sparkles className="h-4 w-4" aria-hidden />
-              Open Sláinte+
-            </Link>
-          ) : (
-            <Link
-              to="/premium"
-              className="text-sm font-bold text-muted-foreground underline underline-offset-4 transition-colors hover:text-primary"
-            >
-              Become a Sláinte+ member
-            </Link>
-          )}
         </div>
 
         <section className="pt-16">
