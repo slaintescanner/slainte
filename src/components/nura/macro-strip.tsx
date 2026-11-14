@@ -47,13 +47,6 @@ export function MacroStrip({
           );
         })}
       </ul>
-      <p className="mt-1.5 text-center text-[11px] text-muted-foreground">
-        {perServing
-          ? servingGrams !== undefined
-            ? `Per serving (${Math.round(servingGrams * 10) / 10} g)`
-            : "Per serving"
-          : "Per 100 g"}
-      </p>
     </section>
   );
 }

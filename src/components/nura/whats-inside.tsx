@@ -207,12 +207,7 @@ export function WhatsInside({
     <section className="@container rounded-3xl border border-border bg-card px-5 py-6 sm:px-7">
       <div className="flex flex-wrap items-start justify-between gap-3 pb-4">
         <h2 className="text-lg font-bold tracking-tight">
-          What&apos;s inside{" "}
-          <span className="text-sm font-normal text-muted-foreground">
-            {mode === "serving" && servingLabel
-              ? `(per serving: ${servingLabel})`
-              : "(per 100 g)"}
-          </span>
+          What&apos;s inside
         </h2>
         {showSwitch ? (
           <div
