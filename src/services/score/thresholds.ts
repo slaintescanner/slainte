@@ -167,6 +167,13 @@ export const SUGARY_DRINK_SUGARS = { lower: 2.5, higher: 8 } as const;
 export const ADDED_SUGAR_PATTERN =
   /\bsugars?\b|\bsucrose\b|\bglucose\b|\bfructose\b|\bdextrose\b|\bsyrup\b|\binvert\b|\bhoney\b|\bcane\b|\bmolasses\b|\bagave\b/i;
 
+/**
+ * Live-culture fermented drinks such as kombucha and water kefir. Their sugar is
+ * food for the culture, so only what is left after brewing reaches the drinker.
+ */
+export const LIVE_FERMENTED_DRINK_PATTERN =
+  /\bkombucha\b|water kefir|\bscoby\b|\btibicos\b/i;
+
 /** Milk-based drinks sit outside the sugar tax and are scored on their own panel. */
 export const DAIRY_DRINK_PATTERN =
   /\bmilk\b|milkshake|\bkefir\b|yog(?:h)?urt|\blassi\b|\blatte\b|cappuccino|\bwhey\b|protein shake|\bdairy\b|\bquark\b|\bskyr\b/i;

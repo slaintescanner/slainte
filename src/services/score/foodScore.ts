@@ -32,6 +32,7 @@ import {
   SWEET_BAKERY_DENSITY,
   ADDED_SUGAR_PATTERN,
   DAIRY_DRINK_PATTERN,
+  LIVE_FERMENTED_DRINK_PATTERN,
   SUGARY_DRINK_SUGARS,
   isJunkProteinBar,
   SWEET_BAKERY_PATTERN,
@@ -175,7 +176,16 @@ function sugaryDrinkSugars(product: Product, category: string): number | null {
   const ingredients = product.ingredientsText ?? "";
   if (DAIRY_DRINK_PATTERN.test(`${classificationText(product)} ${ingredients}`)) return null;
   if (!ADDED_SUGAR_PATTERN.test(ingredients)) return null;
+  // A real ferment is judged on its panel like kefir, unless it is still in the
+  // higher sugar-tax band, where it drinks like a sweetened soda.
+  if (isLiveFermentedDrink(product) && sugars < SUGARY_DRINK_SUGARS.higher) return null;
   return sugars;
+}
+
+/** Kombucha or water kefir brewed with a live culture. */
+export function isLiveFermentedDrink(product: Product): boolean {
+  if (isAlcoholic(product)) return false;
+  return LIVE_FERMENTED_DRINK_PATTERN.test(`${classificationText(product)} ${product.ingredientsText ?? ""}`);
 }
 
 /** Beverage detection for records that arrive with no category of their own. */
@@ -572,6 +582,11 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     criticalFlag: flagged.some((item) => item.concern === "high"),
     reasons: (culinaryPaste
       ? ["Clean culinary paste: real aromatics with no flagged additives, used by the spoonful, so its salt is spread across the whole dish."]
+      : []
+    ).concat(category === "beverage" && drinkSugars === null && isLiveFermentedDrink(product)
+      ? [
+          `Live fermented drink: brewed with live cultures, and the sugar feeds the ferment, leaving ${round2(product.nutriments.sugars100g ?? 0)}g per 100ml.`,
+        ]
       : []
     ).concat(drinkSugars !== null
       ? [

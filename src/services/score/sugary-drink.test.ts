@@ -31,3 +31,28 @@ describe("soft drinks with added sugar", () => {
     assert.ok(calculateFoodScore(kefir).score > 24);
   });
 });
+
+describe("live fermented drinks", () => {
+  const kombucha = (sugars: number) =>
+    drink(
+      "Organic Blueberry + Mint Kombucha",
+      sugars,
+      "Water (filtered), Green Tea, Black Tea, Cane Sugar, Blueberry Concentrate, Kombucha Culture",
+      "Beverages",
+    );
+
+  it("are judged on their panel like kefir under 8 g per 100 ml", () => {
+    const result = calculateFoodScore(kombucha(2.9));
+    assert.ok(result.score > 49);
+    assert.ok(result.reasons.some((r) => r.startsWith("Live fermented drink")));
+  });
+
+  it("stay Bad at 8 g or more per 100 ml", () => {
+    assert.ok(calculateFoodScore(kombucha(9)).score <= 24);
+  });
+
+  it("do not exempt an ordinary sweetened soft drink", () => {
+    const lemonade = drink("Lemonade", 2.9, "Carbonated water, sugar, citric acid, lemon flavouring");
+    assert.ok(calculateFoodScore(lemonade).score <= 49);
+  });
+});

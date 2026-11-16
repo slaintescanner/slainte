@@ -55,6 +55,8 @@ interface Facts {
   critical: boolean;
   /** Capped by the engine as a soft drink with added sugar. */
   sugaryDrink: boolean;
+  /** Kombucha or water kefir judged as a live ferment. */
+  liveFerment: boolean;
 }
 
 function factsFor(product: Product, score: SláinteScoreResult): Facts {
@@ -76,6 +78,7 @@ function factsFor(product: Product, score: SláinteScoreResult): Facts {
     score: score.score,
     critical: score.criticalFlag,
     sugaryDrink: score.reasons.some((reason) => reason.startsWith("Sugary soft drink")),
+    liveFerment: score.reasons.some((reason) => reason.startsWith("Live fermented drink")),
   };
 }
 
@@ -101,6 +104,15 @@ const CLAIM_RULES: Rule[] = [
   {
     when: (f) => !ALCOHOL_FREE_PATTERN.test(f.text) && ALCOHOL_PATTERN.test(f.text),
     line: () => "Alcohol is the whole health story here.",
+  },
+  {
+    when: (f) => f.liveFerment,
+    line: (f) => {
+      const spoons = Math.round(((f.sugars ?? 0) * 3.3) / 4);
+      return spoons <= 3
+        ? `Brewed with live cultures your gut tends to like, and only about ${Math.max(spoons, 1)} teaspoon${spoons > 1 ? "s" : ""} of sugar in the can.`
+        : `Brewed with live cultures your gut tends to like, but there's about ${spoons} teaspoons of sugar in the can.`;
+    },
   },
   {
     when: (f) => f.sugaryDrink,
