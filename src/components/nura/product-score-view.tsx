@@ -24,7 +24,13 @@ import { cosmeticOneLiner, cosmeticTypeLine, foodHeadline, supplementOneLiner } 
 import { ScoreHero } from "@/components/nura/score-hero";
 import { WhatsInside } from "@/components/nura/whats-inside";
 import { MacroStrip } from "@/components/nura/macro-strip";
-import { buildMacroStrip, defaultServingSize, opensPerServing } from "@/services/score/macros";
+import {
+  buildMacroStrip,
+  defaultServingSize,
+  drinkPortionMl,
+  isDrinkProduct,
+  opensPerServing,
+} from "@/services/score/macros";
 import { WhyThisScore } from "@/components/nura/why-this-score";
 import { DietContextChips } from "@/components/nura/diet-context";
 import { MethodologyLink } from "@/components/nura/better-choices";
@@ -101,12 +107,19 @@ export function ProductScoreView({
   }
 
   if (score && panel) {
-    const servingGrams = parseServingGrams(servingText);
-    const panelMode = chosenMode ?? (opensPerServing(product, servingGrams) ? "serving" : "100g");
-    const activePanel =
+    // Drinks read per ml and show the whole can or bottle, with no switch.
+    const drink = isDrinkProduct(product, servingText);
+    const drinkMl = drink ? drinkPortionMl(servingText) : undefined;
+    const servingGrams = drink ? drinkMl : parseServingGrams(servingText);
+    const panelMode = drink
+      ? drinkMl !== undefined ? "serving" : "100g"
+      : chosenMode ?? (opensPerServing(product, servingGrams) ? "serving" : "100g");
+    const basePanel =
       panelMode === "serving" && servingGrams !== undefined
         ? panelForServing(panel, product, servingGrams)
         : panel;
+    const activePanel = drink ? asMillilitres(basePanel, drinkMl) : basePanel;
+    const showSwitch = !drink && servingGrams !== undefined;
     return (
       <div className="space-y-4">
         <ScoreHero
@@ -137,9 +150,10 @@ export function ProductScoreView({
           {...activePanel}
           additives={score.additives}
           culinaryPaste={score.culinaryPaste === true}
-          mode={servingGrams !== undefined ? panelMode : undefined}
-          onModeChange={servingGrams !== undefined ? setPanelMode : undefined}
+          mode={showSwitch ? panelMode : undefined}
+          onModeChange={showSwitch ? setPanelMode : undefined}
           servingLabel={servingText}
+          fixedLabel={drink ? `Per ${drinkMl ?? 100} ml` : undefined}
         />
         {preview ? null : <WhyThisScore score={score.score} reasons={whyThisScore(score.reasons)} />}
         {preview ? null : <MethodologyLink />}
@@ -162,4 +176,17 @@ export function ProductScoreView({
       </p>
     </section>
   );
+}
+
+/** Drink wording: a whole can or bottle, or 100 ml, never "100 g". */
+function asMillilitres<T extends { negatives: { daily?: string | undefined }[]; positives: { daily?: string | undefined }[] }>(
+  panel: T,
+  portionMl: number | undefined,
+): T {
+  const fix = (text: string | undefined) =>
+    text
+      ?.replace(/A 100 g portion is/g, "100 ml is")
+      .replace(/One serving is/g, portionMl !== undefined ? `The whole ${portionMl} ml is` : "One serving is");
+  const rows = <R extends { daily?: string | undefined }>(list: R[]) => list.map((row) => ({ ...row, daily: fix(row.daily) }));
+  return { ...panel, negatives: rows(panel.negatives), positives: rows(panel.positives) };
 }

@@ -53,3 +53,27 @@ test("granola and cereal bars keep their own serving", () => {
   assert.equal(cerealServing({ name: "Crunchy Granola", nutriments: { categoryTags: ["breakfast cereals"] } }), undefined);
   assert.equal(cerealServing({ name: "Krispies", nutriments: { categoryTags: ["breakfast cereals", "cereal bars"] } }), undefined);
 });
+
+import { drinkPortionMl, isDrinkProduct } from "./macros";
+
+test("a can of kombucha reads as a 330 ml drink", () => {
+  const can = { name: "All About Kombucha Blueberry + Mint", nutriments: { categoryTags: ["fermented drinks"] } };
+  assert.equal(isDrinkProduct(can), true);
+  assert.equal(drinkPortionMl("1 can (330 ml)"), 330);
+});
+
+test("kefir bottles are drinks, kefir powder and yoghurts are not", () => {
+  assert.equal(isDrinkProduct({ name: "Kefir strawberry", nutriments: { categoryTags: ["kefir"] } }), true);
+  assert.equal(isDrinkProduct({ name: "Kefir starter powder", nutriments: { categoryTags: ["kefir"] } }), false);
+  assert.equal(isDrinkProduct({ name: "Greek yoghurt", nutriments: { categoryTags: ["yogurts"] } }), false);
+});
+
+test("no believable portion means per 100 ml", () => {
+  assert.equal(drinkPortionMl("24 pieces (25 g)"), undefined);
+  assert.equal(drinkPortionMl(undefined), undefined);
+  assert.equal(drinkPortionMl("50 cl"), 500);
+});
+
+test("cereals under the plant based foods and beverages umbrella are not drinks", () => {
+  assert.equal(isDrinkProduct({ name: "Corn flakes", nutriments: { categoryTags: ["plant based foods and beverages", "breakfast cereals"] } }), false);
+});

@@ -183,8 +183,11 @@ export function WhatsInside({
   mode,
   onModeChange,
   servingLabel,
+  fixedLabel,
   culinaryPaste = false,
 }: {
+  /** Shown instead of the switch when there is only one way to read the panel, e.g. "Per 330 ml". */
+  fixedLabel?: string | undefined;
   culinaryPaste?: boolean;
   negatives: NutrientPanelRow[];
   positives: NutrientPanelRow[];
@@ -236,6 +239,10 @@ export function WhatsInside({
               </button>
             ))}
           </div>
+        ) : fixedLabel ? (
+          <span className="shrink-0 rounded-full border border-border bg-background px-3 py-1 text-xs font-bold text-muted-foreground">
+            {fixedLabel}
+          </span>
         ) : null}
       </div>
       <div className="grid gap-4 @2xl:grid-cols-2">

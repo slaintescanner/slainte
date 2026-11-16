@@ -98,3 +98,39 @@ export function defaultServingSize(product: {
   if (/granola|muesli|porridge|\boats?\b|\bbars?\b/i.test(product.name)) return undefined;
   return CEREAL_BOWL_SERVING;
 }
+
+const DRINK_TAG = /\bbeverages?\b|\bdrinks?\b|\bkefir\b|kombucha|\bsodas?\b|\bjuices?\b|smoothie|\bwaters?\b|lemonade/i;
+const DRINK_NAME = /kombucha|\bkefir\b|\bdrinks?\b|\bsoda\b|\bcola\b|\bcoke\b|\bjuice\b|smoothie|lemonade|\bwater\b|\bshot\b/i;
+const NOT_A_DRINK = /powder|instant|granules|concentrate|cordial|squash|syrup|\bbars?\b|yog(?:h)?urt|dessert/i;
+
+/**
+ * Drinks are read per ml, not per gram, so they never get the
+ * Per 100 g / Per serving switch.
+ */
+export function isDrinkProduct(
+  product: { name: string; nutriments: Pick<Nutriments, "categoryTags"> },
+  servingText?: string,
+): boolean {
+  const tags = product.nutriments.categoryTags ?? [];
+  if (NOT_A_DRINK.test(product.name) || tags.some((t) => /powder|preparations? only|dried/i.test(t))) return false;
+  if (tags.some((t) => /\bbars?\b|yog(?:h)?urts?\b|desserts?\b/i.test(t)) && !/kefir|drink/i.test(product.name)) return false;
+  // "plant based foods and beverages" style umbrella tags cover cereals too.
+  const specific = tags.filter((t) => !/foods and beverages|beverages preparations/i.test(t));
+  if (specific.some((t) => DRINK_TAG.test(t))) return true;
+  if (DRINK_NAME.test(product.name)) return true;
+  return /\d\s*ml\b/i.test(servingText ?? "");
+}
+
+/**
+ * The whole can or bottle in ml, from the pack serving ("1 can (330 ml)",
+ * "500 ml"). Grams on a drink label are read as ml. Undefined when the pack
+ * gives no believable single portion, so the drink shows per 100 ml instead.
+ */
+export function drinkPortionMl(servingText?: string): number | undefined {
+  const match = servingText?.match(/(\d+(?:[.,]\d+)?)\s*(ml|cl|l|g)\b/i);
+  if (!match) return undefined;
+  const raw = Number(match[1]!.replace(",", "."));
+  const unit = match[2]!.toLowerCase();
+  const ml = unit === "l" ? raw * 1000 : unit === "cl" ? raw * 10 : raw;
+  return Number.isFinite(ml) && ml >= 100 && ml <= 1000 ? Math.round(ml) : undefined;
+}
