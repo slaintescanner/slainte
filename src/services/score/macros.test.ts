@@ -42,3 +42,14 @@ test("everything else, and bars with no stated serving, stay per 100 g", () => {
   assert.equal(opensPerServing({ name: "Greek Yoghurt", nutriments: { categoryTags: ["yogurts"] } }, 150), false);
   assert.equal(opensPerServing({ name: "Pearl Barley", nutriments: {} }, 75), false);
 });
+
+import { defaultServingSize as cerealServing } from "./macros";
+
+test("a crispy breakfast cereal gets a 30 g bowl", () => {
+  assert.equal(cerealServing({ name: "Rice Krunchies", nutriments: { categoryTags: ["breakfast cereals"] } }), "30 g");
+});
+
+test("granola and cereal bars keep their own serving", () => {
+  assert.equal(cerealServing({ name: "Crunchy Granola", nutriments: { categoryTags: ["breakfast cereals"] } }), undefined);
+  assert.equal(cerealServing({ name: "Krispies", nutriments: { categoryTags: ["breakfast cereals", "cereal bars"] } }), undefined);
+});

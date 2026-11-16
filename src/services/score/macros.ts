@@ -78,3 +78,23 @@ export function opensPerServing(
   if (tags.some((tag) => /\bbars?\b/i.test(tag))) return true;
   return /\bbars?\b/i.test(product.name);
 }
+
+/** The usual bowl of a crispy or flaked breakfast cereal. */
+export const CEREAL_BOWL_SERVING = "30 g";
+
+/**
+ * Breakfast cereals whose pack gives no serving still get the standard 30 g
+ * bowl, so the per-serving switch appears. Granola, muesli, porridge and oats
+ * pour heavier (40 to 45 g) and cereal bars are eaten whole, so they only use
+ * a pack-stated serving. Display only.
+ */
+export function defaultServingSize(product: {
+  name: string;
+  nutriments: Pick<Nutriments, "categoryTags">;
+}): string | undefined {
+  const tags = (product.nutriments.categoryTags ?? []).map((t) => t.toLowerCase());
+  if (!tags.some((t) => t.includes("breakfast cereal"))) return undefined;
+  if (tags.some((t) => /\bbars?\b/.test(t))) return undefined;
+  if (/granola|muesli|porridge|\boats?\b|\bbars?\b/i.test(product.name)) return undefined;
+  return CEREAL_BOWL_SERVING;
+}

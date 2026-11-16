@@ -24,7 +24,7 @@ import { cosmeticOneLiner, cosmeticTypeLine, foodHeadline, supplementOneLiner } 
 import { ScoreHero } from "@/components/nura/score-hero";
 import { WhatsInside } from "@/components/nura/whats-inside";
 import { MacroStrip } from "@/components/nura/macro-strip";
-import { buildMacroStrip, opensPerServing } from "@/services/score/macros";
+import { buildMacroStrip, defaultServingSize, opensPerServing } from "@/services/score/macros";
 import { WhyThisScore } from "@/components/nura/why-this-score";
 import { DietContextChips } from "@/components/nura/diet-context";
 import { MethodologyLink } from "@/components/nura/better-choices";
@@ -51,7 +51,7 @@ export function ProductScoreView({
 }) {
   // null until the reader picks: bars open per serving, everything else per 100 g.
   const [chosenMode, setPanelMode] = useState<"100g" | "serving" | null>(null);
-  const servingText = servingSize ?? product.nutriments.servingSize;
+  const servingText = servingSize ?? product.nutriments.servingSize ?? defaultServingSize(product);
   if (isMedicineProduct(product)) {
     return (
       <section className="space-y-3 rounded-2xl border border-border bg-card p-8 text-center">
