@@ -41,6 +41,9 @@ const exampleProduct: Product = {
     sugars100g: 1,
     saturatedFat100g: 1,
     fat100g: 5.75,
+    // Declared panel for barcode 5099801003315:
+    // https://www.comptoir-irlandais.com/en/breakfast-cereals/11960-flahavan-s-organic-porridge-oats.html
+    carbohydrates100g: 64,
     salt100g: 0.125,
     fibre100g: 8.25,
     protein100g: 11.25,
