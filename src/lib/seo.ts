@@ -1,4 +1,4 @@
-import shareCard from "@/assets/slainte-social-preview.png.asset.json";
+import shareCard from "@/assets/slainte-share-mascots.jpg.asset.json";
 import { JOURNAL } from "@/lib/journal";
 
 const SITE_ORIGIN = "https://tryslainte.com";
