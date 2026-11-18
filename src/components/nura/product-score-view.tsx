@@ -26,6 +26,7 @@ import { WhatsInside } from "@/components/nura/whats-inside";
 import { MacroStrip } from "@/components/nura/macro-strip";
 import {
   buildMacroStrip,
+  crackerPortion,
   defaultServingSize,
   drinkPortionMl,
   isDrinkProduct,
@@ -57,7 +58,9 @@ export function ProductScoreView({
 }) {
   // null until the reader picks: bars open per serving, everything else per 100 g.
   const [chosenMode, setPanelMode] = useState<"100g" | "serving" | null>(null);
-  const servingText = servingSize ?? product.nutriments.servingSize ?? defaultServingSize(product);
+  const packServing = servingSize ?? product.nutriments.servingSize;
+  // Crackers show a realistic plateful instead of the pack's single cracker.
+  const servingText = crackerPortion(product, packServing) ?? packServing ?? defaultServingSize(product);
   if (isMedicineProduct(product)) {
     return (
       <section className="space-y-3 rounded-2xl border border-border bg-card p-8 text-center">

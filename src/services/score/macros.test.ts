@@ -77,3 +77,29 @@ test("no believable portion means per 100 ml", () => {
 test("cereals under the plant based foods and beverages umbrella are not drinks", () => {
   assert.equal(isDrinkProduct({ name: "Corn flakes", nutriments: { categoryTags: ["plant based foods and beverages", "breakfast cereals"] } }), false);
 });
+
+import { crackerPortion } from "./macros";
+import { parseServingGrams } from "./nutrientPanel";
+
+const crackers = { name: "SuperValu Cream Crackers", nutriments: { categoryTags: ["crackers"] } };
+
+test("crackers swap one 6 g cracker for a 4 to 8 cracker portion worked out at 36 g", () => {
+  const label = crackerPortion(crackers, "1 cracker (6 g)");
+  assert.equal(label, "4 to 8 crackers, about 36 g");
+  assert.equal(parseServingGrams(label), 36);
+});
+
+test("the portion follows the pack's own cracker weight", () => {
+  assert.equal(crackerPortion(crackers, "4 crackers (24 g)"), "4 to 8 crackers, about 36 g");
+  assert.equal(crackerPortion(crackers, "2 crackers (16 g)"), "4 to 8 crackers, about 48 g");
+});
+
+test("crackers with no pack serving still get a 36 g portion", () => {
+  assert.equal(crackerPortion(crackers, undefined), "4 to 8 crackers, about 36 g");
+});
+
+test("snack packs, prawn crackers and other foods keep the pack serving", () => {
+  assert.equal(crackerPortion(crackers, "1 pack (25 g)"), undefined);
+  assert.equal(crackerPortion({ name: "Prawn Crackers", nutriments: { categoryTags: ["crackers"] } }, "10 g"), undefined);
+  assert.equal(crackerPortion({ name: "Greek Yoghurt", nutriments: {} }, "150 g"), undefined);
+});

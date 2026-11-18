@@ -134,3 +134,46 @@ export function drinkPortionMl(servingText?: string): number | undefined {
   const ml = unit === "l" ? raw * 1000 : unit === "cl" ? raw * 10 : raw;
   return Number.isFinite(ml) && ml >= 100 && ml <= 1000 ? Math.round(ml) : undefined;
 }
+
+/** Crackers people eat as a plateful. Prawn crackers are a crisp, not a cracker. */
+const CRACKER_NAME = /crackers?\b|crispbreads?\b|water biscuits?\b|oatcakes?\b|cream crackers?\b/i;
+const CRACKER_TAG = /\bcrackers\b|crispbreads?\b|oatcakes?\b|water biscuits?\b/i;
+const NOT_A_CRACKER = /prawn|shrimp|christmas|nut ?crackers?/i;
+
+/** Nobody stops at one: a portion is 4 to 8 crackers, worked out at 6. */
+export const CRACKERS_PER_PORTION = 6;
+/** Used when the pack never says what one cracker weighs. */
+export const DEFAULT_CRACKER_PORTION_G = 36;
+
+export function isCrackerProduct(product: {
+  name: string;
+  nutriments: Pick<Nutriments, "categoryTags">;
+}): boolean {
+  if (NOT_A_CRACKER.test(product.name)) return false;
+  const tags = product.nutriments.categoryTags ?? [];
+  return CRACKER_NAME.test(product.name) || tags.some((t) => CRACKER_TAG.test(t) && !NOT_A_CRACKER.test(t));
+}
+
+/**
+ * Crackers swap the pack's "1 cracker (6 g)" for a realistic plateful,
+ * 4 to 8 crackers, sized from the pack's own cracker weight when it gives one.
+ * A whole snack pack ("1 pack (25 g)") is kept as printed. Display only: the
+ * Sláinte Score stays per 100 g.
+ */
+export function crackerPortion(
+  product: { name: string; nutriments: Pick<Nutriments, "categoryTags"> },
+  packServing?: string,
+): string | undefined {
+  if (!isCrackerProduct(product)) return undefined;
+  if (packServing && /\b(pack|packs|bag|pot|tub|snack|sachet)\b/i.test(packServing)) return undefined;
+  const grams = packServing?.match(/(\d+(?:[.,]\d+)?)\s*g\b/i);
+  let portion = DEFAULT_CRACKER_PORTION_G;
+  if (grams) {
+    const total = Number(grams[1]!.replace(",", "."));
+    const count = packServing!.match(/(\d+)\s*(?:x\s*)?(?:crackers?|crispbreads?|oatcakes?|biscuits?|pieces?)\b/i);
+    const each = total / (count ? Number(count[1]) : 1);
+    // A single cracker heavier than 15 g means the pack figure is already a portion.
+    if (Number.isFinite(each) && each > 0 && each <= 15) portion = Math.round(each * CRACKERS_PER_PORTION);
+  }
+  return `4 to 8 crackers, about ${portion} g`;
+}

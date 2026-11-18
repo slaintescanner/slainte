@@ -244,6 +244,9 @@ export function WhatsInside({
             {fixedLabel}
           </span>
         ) : null}
+        {showSwitch && mode === "serving" && servingLabel ? (
+          <p className="w-full text-xs text-muted-foreground">One serving: {servingLabel}</p>
+        ) : null}
       </div>
       <div className="grid gap-4 @2xl:grid-cols-2">
         <Column
