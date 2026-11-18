@@ -74,7 +74,7 @@ function JournalFooter() {
 }
 
 /** Page hero: single H1 and the direct 80 to 120 word answer. */
-function JournalByline() {
+export function JournalByline() {
   const entry = useJournalEntry();
   if (!entry) return null;
   return (

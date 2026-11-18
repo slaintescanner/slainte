@@ -1,5 +1,6 @@
 import proteinPerDay from "@/assets/journal/protein-per-day-share.jpg.asset.json";
 import naturalSweeteners from "@/assets/journal/natural-sweeteners-share.jpg.asset.json";
+import proteinCalculator from "@/assets/journal/protein-calculator/protein-calculator-hero-16x9.jpg.asset.json";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/nura/page-shell";
@@ -54,6 +55,7 @@ const batchPosts = BATCH.filter((a) => !a.landing).map((a) => ({
 
 // Daily blog run first (newest at the top), then the reference guides batch.
 const dailyPosts = [
+  {"label": "Nutrition", "title": "How Much Protein Do I Need? Free Protein Calculator", "body": "Put in your weight and goal and get a practical daily protein range in seconds, then see what 120g of protein looks like in real Irish supermarket food.", "to": "/learn/how-much-protein-do-i-need", "image": proteinCalculator.url, "alt": "High-protein foods including eggs, yogurt, chicken, salmon, oats and lentils"},
   ...[...DAILY].reverse().map((a) => ({
     label: a.category ?? "Journal",
     title: a.h1,

@@ -74,15 +74,22 @@ export function articleJsonLd({
   description,
   reviewed,
   path,
+  images,
 }: {
   headline: string;
   description: string;
   reviewed: string;
   path?: string;
+  /** Optional 1:1, 4:3 and 16:9 renditions of the hero; defaults to the share image. */
+  images?: string[];
 }) {
   const entry = path ? JOURNAL[path] : undefined;
   const url = path ? `${SITE_ORIGIN}${path}` : undefined;
-  const image = entry?.image ? new URL(entry.image, SITE_ORIGIN).toString() : SHARE_IMAGE;
+  const image = images?.length
+    ? images.map((src) => new URL(src, SITE_ORIGIN).toString())
+    : entry?.image
+      ? new URL(entry.image, SITE_ORIGIN).toString()
+      : SHARE_IMAGE;
   return {
     type: "application/ld+json",
     children: JSON.stringify({

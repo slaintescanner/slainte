@@ -10,7 +10,15 @@ export type SláinteEvent =
   | "product_found"
   | "product_not_found"
   | "product_lookup_failed"
-  | "scanner_closed";
+  | "scanner_closed"
+  | "protein_calculator_viewed"
+  | "protein_calculator_started"
+  | "protein_calculator_completed"
+  | "protein_food_example_clicked"
+  | "protein_scanner_cta_clicked"
+  | "protein_methodology_clicked"
+  | "protein_article_50_percent"
+  | "protein_article_90_percent";
 
 /**
  * Provider agnostic event sink. No camera frames, no images, no personal data.
