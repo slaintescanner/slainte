@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import { useSession } from "@/hooks/use-session";
 
-const DISMISS_KEY = "slainte-beta-giveaway-dismissed";
+const DISMISS_KEY = "slainte-beta-giveaway-dismissed-v2";
 
 export function BetaGiveawayBubble() {
   const { user, loading } = useSession();
