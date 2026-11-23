@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Save the carousel handoff as a Markdown file in Files with links to every image
+- [x] Make the Irish shamrock visible on the Flahavan's and Glenisk carousel mockups
+- [x] Show the Irish shamrock on Irish products in the homepage cards
+
 
 - [x] Cross-device QA: 17 pages at 320/375/768/1280 with touch and 3G. Fixed score rows overflowing, cramped methodology comparison, tablet slider arrow, small tap targets, cut-off scan names, and multi-megabyte illustrations. Before/after screenshots in Files. Not published.
 - [x] Close the gap before Days 38 to 44 so all 44 daily articles follow one consecutive publication schedule; preserve modification dates and strengthen the full-run regression check.

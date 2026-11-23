@@ -21,6 +21,8 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 import { bandFor } from "@/services/score/thresholds";
+import { isIrishProduct } from "@/services/products/irish";
+import { IrishBadge } from "./irish-badge";
 
 import taytoImage from "@/assets/tayto-cheese-onion.webp.asset.json";
 import keoghsImage from "@/assets/keoghs-sour-cream.jpg.asset.json";
@@ -153,6 +155,7 @@ function ProductCard({ item, recommended }: { item: Item; recommended: boolean }
         />
       </div>
       <p className="mt-5 text-sm font-bold uppercase tracking-[0.14em] text-primary">{item.name}</p>
+      {isIrishProduct({ brand: item.name }) ? <IrishBadge className="mt-2" /> : null}
       <p className={`mt-4 text-6xl font-extrabold leading-none tabular-nums ${tier.text}`}>
         {item.score}
       </p>

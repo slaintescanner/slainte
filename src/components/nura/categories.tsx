@@ -6,6 +6,8 @@ import wheyImage from "@/assets/kinetica-whey.jpg.asset.json";
 import goldStandardImage from "@/assets/on-gold-standard-whey.jpg.asset.json";
 import creamOfRiceImage from "@/assets/per4m-cream-of-rice.jpg.asset.json";
 import { bandFor } from "@/services/score/thresholds";
+import { isIrishProduct } from "@/services/products/irish";
+import { IrishBadge } from "./irish-badge";
 
 interface FeaturedProduct {
   name: string;
@@ -104,6 +106,9 @@ export function Categories() {
                         <p className="truncate text-sm font-extrabold text-primary">
                           {product.name}
                         </p>
+                        {isIrishProduct({ brand: product.name }) ? (
+                          <IrishBadge className="mt-1.5 px-2 py-0.5 text-[11px]" />
+                        ) : null}
                         <p className="mt-1 flex items-center gap-1.5 text-xs font-bold text-muted-foreground">
                           <span
                             className={`inline-block h-2.5 w-2.5 rounded-full bg-current ${tier.text}`}
