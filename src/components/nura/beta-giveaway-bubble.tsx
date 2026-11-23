@@ -42,10 +42,10 @@ export function BetaGiveawayBubble() {
         <Link to="/auth" className="flex items-center justify-between gap-3">
           <span className="min-w-0">
             <span className="block text-sm font-extrabold leading-tight text-primary">
-              🎁 €100 One4all up for grabs
+              €100 One4all up for grabs
             </span>
             <span className="mt-0.5 block text-xs font-semibold text-muted-foreground">
-              Join the Sláinte beta
+              Join the Sláinte beta 🎁
             </span>
           </span>
           <span className="inline-flex h-9 shrink-0 items-center rounded-full bg-primary px-4 text-xs font-bold text-primary-foreground">
