@@ -11,6 +11,7 @@ import { Comparison } from "@/components/nura/comparison";
 
 import { FinalCta } from "@/components/nura/final-cta";
 import { Footer } from "@/components/nura/footer";
+import { BetaGiveawayBubble } from "@/components/nura/beta-giveaway-bubble";
 import { pageHead } from "@/lib/seo";
 
 const title = "Sláinte: Scan barcodes for free";
@@ -41,6 +42,7 @@ function Index() {
         <FinalCta />
       </main>
       <Footer />
+      <BetaGiveawayBubble />
     </>
   );
 }
