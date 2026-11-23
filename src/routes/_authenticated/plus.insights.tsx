@@ -56,7 +56,7 @@ function InsightsBody() {
 
   return (
     <div className="space-y-8">
-      <div className="grid gap-5 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
         <Stat label="Products scanned" value={data.total} />
         <Stat label="With a score" value={data.scored} />
         <Stat label="Average score" value={data.average ?? "–"} tone={avgTone} />
@@ -77,14 +77,14 @@ function InsightsBody() {
         </div>
       </section>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <section className="rounded-[2rem] border border-border bg-card p-6">
           <h2 className="text-lg font-extrabold text-primary">Most-scanned shelves</h2>
           {data.categories.length ? (
             <ul className="mt-4 space-y-2 text-sm">
               {data.categories.map((c) => (
-                <li key={c.category} className="flex justify-between capitalize text-muted-foreground">
-                  <span>{c.category}</span>
+                <li key={c.category} className="flex justify-between gap-3 capitalize text-muted-foreground">
+                  <span className="min-w-0 truncate">{c.category}</span>
                   <span className="font-bold tabular-nums text-primary">{c.count}</span>
                 </li>
               ))}
@@ -93,7 +93,7 @@ function InsightsBody() {
             <p className="mt-4 text-sm text-muted-foreground">Not enough product types yet.</p>
           )}
         </section>
-        <section className="rounded-[2rem] border border-border bg-card p-6">
+        <section className="min-w-0 rounded-[2rem] border border-border bg-card p-6">
           <h2 className="text-lg font-extrabold text-primary">Lowest scores</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {data.lowest.map((p) => (
@@ -103,8 +103,8 @@ function InsightsBody() {
                   params={{ barcode: p.barcode }}
                   className="flex justify-between gap-3 text-muted-foreground hover:text-primary"
                 >
-                  <span className="truncate">{p.name}</span>
-                  <span className={`font-bold tabular-nums ${bandFor(p.score).text}`}>{p.score}</span>
+                  <span className="min-w-0 truncate">{p.name}</span>
+                  <span className={`shrink-0 font-bold tabular-nums ${bandFor(p.score).text}`}>{p.score}</span>
                 </Link>
               </li>
             ))}
