@@ -78,23 +78,25 @@ export function Categories() {
         title="More categories coming soon."
         copy="You deserve to know what's in the stuff you use. Everyday products contain additives that are still being evaluated for their potential effects."
       />
-      <div className="mt-12 grid gap-4 lg:grid-cols-2">
+      <div className="mt-10 grid grid-cols-1 gap-4 sm:mt-12 lg:grid-cols-2">
         {groups.map((group, index) => (
-          <Reveal key={group.title} delay={index * 100} className="h-full">
-            <div className="flex h-full flex-col items-center rounded-[2rem] bg-card p-8 text-center shadow-soft sm:p-10">
+          <Reveal key={group.title} delay={index * 100} className="h-full min-w-0">
+            <div className="flex h-full min-w-0 flex-col items-center rounded-[2rem] bg-card p-4 text-center shadow-soft sm:p-10">
               <p className="text-xs font-extrabold uppercase tracking-[0.3em] text-accent-foreground/70">
                 {group.title}
               </p>
-              <p className="mt-4 text-lg font-semibold leading-snug text-primary">{group.copy}</p>
-              <div className="mt-8 flex w-full flex-col gap-3">
+              {group.copy.trim() ? (
+                <p className="mt-4 text-lg font-semibold leading-snug text-primary">{group.copy}</p>
+              ) : null}
+              <div className="mt-4 flex w-full min-w-0 flex-col gap-3 sm:mt-8">
                 {group.products.map((product) => {
                   const tier = bandFor(product.score);
                   return (
                     <div
                       key={product.name}
-                      className="flex w-full items-center gap-4 rounded-3xl bg-surface p-4 text-left"
+                      className="flex w-full min-w-0 items-center gap-3 rounded-3xl bg-surface p-3 text-left sm:gap-4 sm:p-4"
                     >
-                      <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-border bg-background p-1.5">
+                      <div className="flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-border bg-background p-1.5">
                         <img
                           src={product.image.url}
                           alt={product.alt}
@@ -103,7 +105,7 @@ export function Categories() {
                         />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-extrabold text-primary">
+                        <p className="line-clamp-2 text-sm font-extrabold leading-snug text-primary">
                           {product.name}
                         </p>
                         {isIrishProduct({ brand: product.name }) ? (
