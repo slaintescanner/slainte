@@ -19,6 +19,16 @@ import {
 import type { SláinteScoreResult } from "./types";
 import { pasteIsPadded } from "./foodScore";
 
+/**
+ * Hand-set hooks for specific packs, keyed by barcode. Used sparingly, when
+ * the rule list cannot say what makes that exact product worth saying.
+ */
+const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
+  // Feighery's Farm Irish Homegrown Beetroot Juice with Irish Apples, both sizes.
+  "5391507731500": "Proper homegrown beetroot and apple juice.",
+  "5391507731470": "Proper homegrown beetroot and apple juice.",
+};
+
 /** Everything the pack calls itself, lowercased, for the claim rules. */
 function claimText(product: Product): string {
   return [
@@ -317,6 +327,8 @@ const MILD_RULES: Rule[] = [
 
 /** The headline sentence for a food or drink product. */
 export function productOneLiner(product: Product, score: SláinteScoreResult): string {
+  const override = PRODUCT_LINE_OVERRIDES[product.barcode];
+  if (override) return override;
   const facts = factsFor(product, score);
   const tier = bandFor(score.score);
 
