@@ -4,6 +4,17 @@ import { buildMacroStrip, opensPerServing } from "./macros";
 
 const value = (pills: ReturnType<typeof buildMacroStrip>, key: string) => pills.find((p) => p.key === key);
 
+test("Flahavan's Organic Porridge Oats has all three declared macros, including its 40 g serving", () => {
+  const oats = { protein100g: 11.25, carbohydrates100g: 65, fat100g: 5.75, sugars100g: 1, saturatedFat100g: 1 };
+  assert.deepEqual(buildMacroStrip(oats).map((pill) => pill.value), ["11 g", "65 g", "5.8 g"]);
+  assert.deepEqual(buildMacroStrip(oats, 40).map((pill) => pill.value), ["4.5 g", "26 g", "2.3 g"]);
+});
+
+test("missing macro figures retain three entries without invented values", () => {
+  const pills = buildMacroStrip({ energyKcal100g: 370, sugars100g: 1, saturatedFat100g: 1, salt100g: 0.125 });
+  assert.deepEqual(pills.map((pill) => [pill.key, pill.value]), [["protein", undefined], ["carbs", undefined], ["fat", undefined]]);
+});
+
 test("shows protein, carbs and fat per 100 g with sugars and saturates under them", () => {
   const pills = buildMacroStrip({ protein100g: 21, carbohydrates100g: 14, sugars100g: 2.8, fat100g: 4.2, saturatedFat100g: 0.8 });
   assert.deepEqual(pills.map((p) => p.label), ["Protein", "Carbs", "Fat"]);

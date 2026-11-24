@@ -21,7 +21,6 @@ export function MacroStrip({
   perServing: boolean;
   servingGrams?: number | undefined;
 }) {
-  if (pills.every((pill) => pill.value === undefined)) return null;
   return (
     <section
       className="@container"
