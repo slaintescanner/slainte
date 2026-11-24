@@ -9,6 +9,8 @@ import { ProductImage } from "@/components/nura/product-image";
 import { getSwaps } from "@/utils/swaps.functions";
 import type { Swap } from "@/services/recommend/engine";
 import { bandFor } from "@/services/score/thresholds";
+import { isIrishProduct } from "@/services/products/irish";
+import { IrishBadge } from "@/components/nura/irish-badge";
 
 /** Better-scoring comparable products: a scrollable row, then a paywall for free users. */
 export function BetterSwaps({ barcode }: { barcode: string }) {
@@ -81,6 +83,7 @@ function SwapCard({ swap }: { swap: Swap }) {
         </div>
         <p className="mt-5 line-clamp-2 text-sm font-bold uppercase tracking-[0.14em] text-primary">{swap.name}</p>
         {swap.brand ? <p className="mt-1 truncate text-xs font-bold text-muted-foreground">{swap.brand}</p> : null}
+        {isIrishProduct(swap) ? <IrishBadge className="mt-2" /> : null}
         <p className={`mt-4 text-6xl font-extrabold leading-none tabular-nums ${tier.text}`}>{swap.score}</p>
         <p className="mt-2 text-sm font-bold text-muted-foreground">/ 100</p>
         <p className={`mt-3 text-sm font-extrabold uppercase tracking-[0.16em] ${tier.text}`}>{tier.band}</p>
@@ -112,6 +115,7 @@ export function SwapRow({ swap }: { swap: Swap }) {
         <div className="min-w-0 flex-1">
           <p className="truncate font-bold text-primary">{swap.name}</p>
           {swap.brand ? <p className="truncate text-xs font-bold text-muted-foreground">{swap.brand}</p> : null}
+          {isIrishProduct(swap) ? <IrishBadge className="mt-1.5" /> : null}
           <ul className="mt-2 space-y-0.5 text-xs text-muted-foreground">
             {swap.reasons.map((r) => (
               <li key={r}>{r}</li>

@@ -13,7 +13,7 @@ const IRISH_EXACT_BRANDS = /^all about\.?( kombucha)?$/i;
 /** Verified Irish seafood businesses; exact matches avoid unrelated "Shine" cleaners. */
 const IRISH_SEAFOOD_BRANDS = /^(shines(?: seafood(?:s)?)?|shine['’]s(?: seafood(?:s)?)?|goatsbridge(?: trout(?: farm)?)?)$/i;
 
-export function isIrishProduct(product: { brand?: string | undefined }): boolean {
+export function isIrishProduct(product: { brand?: string | null | undefined }): boolean {
   const brand = (product.brand ?? "").trim();
   return IRISH_PRODUCED_BRANDS.test(brand) || IRISH_EXACT_BRANDS.test(brand) || IRISH_SEAFOOD_BRANDS.test(brand);
 }

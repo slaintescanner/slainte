@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Keep recognised Irish fish badges consistent in catalogue results, photo previews, history/dashboard, swaps and insights. Verified all three new Shines scans in the scanning account's history and dashboard, then opened the sardines and confirmed the Irish badge persists. Three brand tests pass and build OK; photo previews and premium cards checked in code, without changing product data or permissions.
+
 - [x] Verify four existing Shines tinned fish scan pages and Goatsbridge trout on mobile; Irish-brand badges and three macros visible, matching tests pass. No nutrition records changed; additional unlisted tins still need exact barcodes and labels.
 
 - [x] Save the carousel handoff as a Markdown file in Files with links to every image

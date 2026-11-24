@@ -18,4 +18,5 @@ test("unrelated Shine products and imported fish brands are not marked Irish", (
     assert.equal(isIrishProduct({ brand }), false, brand);
   }
   assert.equal(isIrishProduct({}), false);
+  assert.equal(isIrishProduct({ brand: null }), false);
 });

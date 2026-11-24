@@ -13,6 +13,8 @@ import { readLabelPhoto, type LabelData } from "@/services/products/label.functi
 import { saveScan, submitProduct } from "@/services/products/products.functions";
 import type { Product } from "@/services/products/types";
 import { ProductScoreView } from "@/components/nura/product-score-view";
+import { isIrishProduct } from "@/services/products/irish";
+import { IrishBadge } from "@/components/nura/irish-badge";
 
 
 const MAX_EDGE = 1280;
@@ -116,6 +118,7 @@ export function PersonalLabelScan({ barcode }: { barcode: string }) {
           {product.brand ? (
             <p className="text-sm font-bold text-muted-foreground">{product.brand}</p>
           ) : null}
+          {isIrishProduct(product) ? <IrishBadge /> : null}
           <p className="text-xs text-muted-foreground">
             Read from your photo. Check it against the pack.
           </p>

@@ -15,6 +15,8 @@ import { saveScan } from "@/services/products/products.functions";
 import { ProductScoreView } from "@/components/nura/product-score-view";
 import { ProductImage } from "@/components/nura/product-image";
 import { shortProductName } from "@/services/products/displayName";
+import { isIrishProduct } from "@/services/products/irish";
+import { IrishBadge } from "@/components/nura/irish-badge";
 
 const MAX_EDGE = 1280;
 
@@ -80,6 +82,7 @@ export function FrontPhotoIdentify({ barcode }: { barcode: string }) {
           {product.brand ? (
             <p className="text-sm font-bold text-muted-foreground">{product.brand}</p>
           ) : null}
+          {isIrishProduct(product) ? <IrishBadge /> : null}
           <p className="text-xs text-muted-foreground">
             Found on {found.sourceName}. Check it matches the pack in your hand.
           </p>

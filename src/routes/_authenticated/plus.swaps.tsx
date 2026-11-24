@@ -5,6 +5,8 @@ import { MembersOnly } from "@/components/nura/members-only";
 import { SwapRow } from "@/components/nura/better-swaps";
 import { getMySwaps } from "@/utils/swaps.functions";
 import { bandFor } from "@/services/score/thresholds";
+import { isIrishProduct } from "@/services/products/irish";
+import { IrishBadge } from "@/components/nura/irish-badge";
 
 const TEXT = "Better Swaps";
 const DESC = "Better-scoring alternatives for the lowest-scoring products you've scanned.";
@@ -57,6 +59,7 @@ function SwapsBody() {
             <div className="min-w-0">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">You scanned</p>
               <p className="truncate font-bold text-primary">{original.name}</p>
+              {isIrishProduct(original) ? <IrishBadge className="mt-1.5" /> : null}
             </div>
             <span className={`text-2xl font-extrabold tabular-nums ${bandFor(original.score).text}`}>{original.score}</span>
           </Link>

@@ -4,6 +4,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { MembersOnly } from "@/components/nura/members-only";
 import { getScanInsights } from "@/utils/insights.functions";
 import { bandFor } from "@/services/score/thresholds";
+import { isIrishProduct } from "@/services/products/irish";
+import { IrishBadge } from "@/components/nura/irish-badge";
 
 const TEXT = "Deeper Insights";
 const DESC = "What your own Sláinte scan history says about the products you buy.";
@@ -103,7 +105,10 @@ function InsightsBody() {
                   params={{ barcode: p.barcode }}
                   className="flex justify-between gap-3 text-muted-foreground hover:text-primary"
                 >
-                  <span className="min-w-0 truncate">{p.name}</span>
+                  <span className="min-w-0">
+                    <span className="block truncate">{p.name}</span>
+                    {isIrishProduct(p) ? <IrishBadge className="mt-1" /> : null}
+                  </span>
                   <span className={`shrink-0 font-bold tabular-nums ${bandFor(p.score).text}`}>{p.score}</span>
                 </Link>
               </li>
