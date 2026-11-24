@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { calculateFoodScore } from "./foodScore";
-import type { Product } from "./types";
+import type { Product } from "@/services/products/types";
 
 const cokeZero = {
   barcode: "5000112630664", name: "Coca-Cola Zero", brand: "Coca-Cola", category: "diet cola soft drink",
