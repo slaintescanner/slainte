@@ -435,8 +435,10 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
   // where its sugar looks unremarkable. The name settles it instead.
   const category = resolved === "general" && looksLikeBeverage(product) ? "beverage" : resolved;
 
+  const earlyTags = [...product.additives, ...additivesFromIngredients(product.ingredientsText)];
   const nutrition = nutriScore2023(
     {
+      sweetened: sweetenerCodes(earlyTags).length > 0,
       energyKcal100g: product.nutriments.energyKcal100g,
       sugars100g: product.nutriments.sugars100g,
       saturatedFat100g: product.nutriments.saturatedFat100g,
@@ -496,6 +498,9 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     nutrition.normalizedScore + (noHeadroom ? 0 : SCORE_CAPS.nutritionHeadroom),
   ];
   if (sweeteners.length > 0) ceilings.push(SCORE_CAPS.sweetenedMax);
+  // A sweetener-only drink offers nothing nutritionally, so it sits with the
+  // lower sugar-tax drinks and is never presented as Good.
+  if (sweeteners.length > 0 && category === "beverage") ceilings.push(SCORE_CAPS.sweetDrinkMax);
   if (isDenseCondiment(product)) ceilings.push(SCORE_CAPS.condimentMax);
   if (isDenseSnack(product)) ceilings.push(SCORE_CAPS.snackMax);
   if (isDenseSweetBakery(product)) ceilings.push(SCORE_CAPS.sweetBakeryMax);

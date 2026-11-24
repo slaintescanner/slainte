@@ -15,6 +15,8 @@ export interface NutritionInput {
   fibre100g?: number | undefined;
   protein100g?: number | undefined;
   fruitVegetablePulsePercent?: number | undefined;
+  /** Drink contains non-nutritive sweeteners (Nutri-Score 2023 adds 4 points). */
+  sweetened?: boolean | undefined;
 }
 
 /** Returns the index of the first threshold the value does not exceed. */
@@ -128,7 +130,8 @@ export function nutriScore2023(
     else fvpPoints = fvp > 80 ? 5 : fvp > 60 ? 2 : fvp > 40 ? 1 : 0;
   }
 
-  const negative = energyPoints + sugarPoints + satFatPoints + saltPoints;
+  const sweetenerPoints = beverage && input.sweetened ? 4 : 0;
+  const negative = energyPoints + sugarPoints + satFatPoints + saltPoints + sweetenerPoints;
   // Protein points are capped out of high negative products, except for cheese.
   const countProtein = negative < 11 || category === "cheese";
   const positive = fibrePoints + fvpPoints + (countProtein ? proteinPoints : 0);
