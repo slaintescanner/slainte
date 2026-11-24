@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { isIrishProduct } from "./irish";
 
 test("Shines tinned fish is recognised as an Irish brand", () => {
-  for (const brand of ["Shines", "shines", " Shines ", "Shines Seafood", "Shine's Seafoods"]) {
+  for (const brand of ["Shines", "SHINES", "shines", " Shines ", "Shines Seafood", "Shine's Seafoods"]) {
     assert.equal(isIrishProduct({ brand }), true, brand);
   }
 });

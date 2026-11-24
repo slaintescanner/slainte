@@ -27,3 +27,4 @@
 - Drinks (isDrinkProduct in src/services/score/macros.ts) never get the per-serving switch: they show the whole can or bottle in ml when the pack states one, else per 100 ml, because grams and a toggle misread liquids.
 - Protein calculator ranges, rounding and the worked 120 g day live in src/lib/protein-calculator.ts and feed the page, tables and tests; it runs in the browser and analytics never receive body weight, so the numbers stay consistent and private.
 - Irish seafood badge recognition uses verified exact brand matches in the shared isIrishProduct helper, never barcode prefixes, so unrelated brands cannot inherit an Irish badge; it identifies brand origin rather than every processing location.
+- ScanList uses the shared Irish brand helper and badge for both history and recent scans, so saved scans show the same origin marker as product pages.

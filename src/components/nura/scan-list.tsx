@@ -7,6 +7,8 @@ import { deleteScan } from "@/services/products/products.functions";
 import { shortProductName } from "@/services/products/displayName";
 import { bandFor } from "@/services/score/thresholds";
 import type { ScanRecord } from "@/services/products/types";
+import { isIrishProduct } from "@/services/products/irish";
+import { IrishBadge } from "@/components/nura/irish-badge";
 
 export function ScanList({
   scans,
@@ -62,6 +64,7 @@ export function ScanList({
               {brandShown && (
                 <p className="truncate text-sm font-semibold text-muted-foreground">{brandShown}</p>
               )}
+              {isIrishProduct(scan) ? <IrishBadge className="mt-1.5" /> : null}
               {scan.oneLiner && (
                 <p className="line-clamp-2 pt-0.5 text-sm leading-snug text-muted-foreground">{scan.oneLiner}</p>
               )}
