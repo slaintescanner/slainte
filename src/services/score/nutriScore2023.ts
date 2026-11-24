@@ -157,9 +157,14 @@ export function nutriScore2023(
 
 /** Maps source category text and tags to a scoring category. */
 export function resolveFoodCategory(category?: string, tags?: string[]): FoodCategory {
-  const value = [category ?? "", ...(tags ?? [])].join(" ").toLowerCase();
+  // Umbrella tags such as "plant based foods and beverages" sit on bread and
+  // cereal too, so they say nothing about the product being a drink.
+  const value = [category ?? "", ...(tags ?? [])]
+    .join(" ")
+    .toLowerCase()
+    .replace(/foods? and beverages?/g, " ");
   if (
-    /(beverage|drink|water|juice|soda|sodas|tea|coffee|smoothie|lemonade|bebida|boisson|getr\u00e4nk|refresco|zumo|bibite|\bcola\b)/.test(
+    /\b(beverages?|drinks?|waters?|juices?|sodas?|teas?|coffees?|smoothies?|lemonades?|bebidas?|boissons?|getr\u00e4nke?|refrescos?|zumos?|bibite|cola)\b/.test(
       value,
     )
   ) {
