@@ -185,7 +185,7 @@ const CLAIM_RULES: Rule[] = [
   },
   {
     when: (f) =>
-      /\bkids?\b|junior|children|toddler|\bmini(?:s)?\b/.test(f.text) && at(f.sugars, sugarsHigh),
+      /\bkids?\b|junior|children|toddler/.test(f.text) && at(f.sugars, sugarsHigh),
     line: () => "Sold for children, sweetened like a dessert.",
   },
   {
