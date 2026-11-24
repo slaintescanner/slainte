@@ -26,3 +26,4 @@
 - The _authenticated gate, useSession and useMembership read the stored session with getSession, not getUser: avoids an auth round trip per page and stops weak mobile signal bouncing signed-in users to /auth; server functions still verify the bearer.
 - Drinks (isDrinkProduct in src/services/score/macros.ts) never get the per-serving switch: they show the whole can or bottle in ml when the pack states one, else per 100 ml, because grams and a toggle misread liquids.
 - Protein calculator ranges, rounding and the worked 120 g day live in src/lib/protein-calculator.ts and feed the page, tables and tests; it runs in the browser and analytics never receive body weight, so the numbers stay consistent and private.
+- Irish seafood badge recognition uses verified exact brand matches in the shared isIrishProduct helper, never barcode prefixes, so unrelated brands cannot inherit an Irish badge; it identifies brand origin rather than every processing location.

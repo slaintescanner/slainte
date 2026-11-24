@@ -3,7 +3,7 @@ export function IrishBadge({ className = "" }: { className?: string }) {
   return (
     <span
       className={`inline-flex items-center gap-1 rounded-full border border-border bg-surface px-2.5 py-1 text-xs font-bold text-primary ${className}`}
-      title="Irish product"
+      title="Irish brand"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true" className="h-3.5 w-3.5 fill-current">
         <circle cx="12" cy="7" r="4.2" />

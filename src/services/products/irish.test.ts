@@ -1,0 +1,21 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { isIrishProduct } from "./irish";
+
+test("Shines tinned fish is recognised as an Irish brand", () => {
+  for (const brand of ["Shines", "shines", " Shines ", "Shines Seafood", "Shine's Seafoods"]) {
+    assert.equal(isIrishProduct({ brand }), true, brand);
+  }
+});
+
+test("Goatsbridge trout is recognised as an Irish brand", () => {
+  assert.equal(isIrishProduct({ brand: "Goatsbridge" }), true);
+  assert.equal(isIrishProduct({ brand: "Goatsbridge Trout Farm" }), true);
+});
+
+test("unrelated Shine products and imported fish brands are not marked Irish", () => {
+  for (const brand of ["Shine", "Sunshine", "Shines Other Company", "Fish4Ever", "John West", "Tesco", "SuperValu"]) {
+    assert.equal(isIrishProduct({ brand }), false, brand);
+  }
+  assert.equal(isIrishProduct({}), false);
+});

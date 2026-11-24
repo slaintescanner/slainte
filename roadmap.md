@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Verify four existing Shines tinned fish scan pages and Goatsbridge trout on mobile; Irish-brand badges and three macros visible, matching tests pass. No nutrition records changed; additional unlisted tins still need exact barcodes and labels.
+
 - [x] Save the carousel handoff as a Markdown file in Files with links to every image
 - [x] Make the Irish shamrock visible on the Flahavan's and Glenisk carousel mockups
 - [x] Show the Irish shamrock on Irish products in the homepage cards
