@@ -242,7 +242,7 @@ export const EXTREME_NUTRIENTS = {
  * the extreme-nutrient rule above.
  */
 export const SEASONING_PATTERN =
-  /\bsalts?\b|seasoning|table salt|sea salt|stock cube|bouillon|gravy granul|spice mix|meat rub/i;
+  /\bsalts?\b|\baromat\b|seasoning|table salt|sea salt|stock cube|bouillon|gravy granul|spice mix|meat rub/i;
 
 /**
  * Sauces, dressings and condiments are eaten by the spoon, not by the 100 g.
