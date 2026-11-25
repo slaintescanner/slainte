@@ -227,7 +227,10 @@ export const submitProduct = createServerFn({ method: "POST" })
         image_url: product.imageUrl ?? null,
         category: null,
         ingredients_text: product.ingredientsText ?? null,
-        nutriments: nutriments as never,
+        // A photographed pack's salt is remembered so the typo filter trusts it on reload.
+        nutriments: (data.source === "label_photo" && typeof nutriments.salt100g === "number"
+          ? { ...nutriments, labelPhotoSalt100g: nutriments.salt100g }
+          : nutriments) as never,
         additives: [],
         nova_group: null,
         source: product.source,
