@@ -62,11 +62,13 @@ export function checkNutriments(input: {
   brand?: string | undefined;
   category?: string | undefined;
   nutriments: Nutriments;
+  /** Salt was read from a confirmed pack photo, so a high figure is real. */
+  saltConfirmed?: boolean;
 }): NutrimentCheck {
   const nutriments: Nutriments = { ...input.nutriments };
   const issues: string[] = [];
   const text = `${input.name ?? ""} ${input.brand ?? ""} ${input.category ?? ""}`;
-  const saltAllowed = SEASONING_PATTERN.test(text) || SALT_HEAVY_PATTERN.test(text);
+  const saltAllowed = SEASONING_PATTERN.test(text) || SALT_HEAVY_PATTERN.test(text) || input.saltConfirmed === true;
 
   const drop = (key: NumericKey, reason: string) => {
     if (nutriments[key] === undefined) return;

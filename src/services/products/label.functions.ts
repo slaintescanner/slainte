@@ -151,6 +151,8 @@ export const saveLabelData = createServerFn({ method: "POST" })
     put("fiber_100g", per100.fibre);
     put("proteins_100g", per100.protein);
     put("salt_100g", per100.salt);
+    // Remember the salt the pack photo showed, so the typo filter trusts it.
+    put("labelPhotoSalt100g", per100.salt);
 
     const name = existing.data?.name || label.productName || label.brand || "Unnamed product";
     const brand = existing.data?.brand || label.brand || null;

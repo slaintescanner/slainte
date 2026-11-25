@@ -67,7 +67,9 @@ export function normaliseNutriments(value: unknown): Product["nutriments"] {
 export function rowToProduct(row: ProductRow): Product {
   const raw = normaliseNutriments(row.nutriments);
   const labels = raw.labels ?? [];
-  const meta = { name: row.name, brand: row.brand ?? undefined, category: row.category ?? undefined };
+  const photoSalt = (row.nutriments as Record<string, unknown> | null)?.["labelPhotoSalt100g"];
+  const saltConfirmed = isNum(photoSalt) && photoSalt === raw.salt100g;
+  const meta = { name: row.name, brand: row.brand ?? undefined, category: row.category ?? undefined, saltConfirmed };
   let checked = checkNutriments({ ...meta, nutriments: raw });
   // A dropped calorie figure (often kJ or a typo) is rebuilt from the label's own
   // fat, carbohydrate and protein, then re-checked like any other value.
