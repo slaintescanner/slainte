@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram } from "lucide-react";
 import { SláinteLogo } from "./logo";
-
-const handles = {
-  tiktok: "slainte_scanner",
-  instagram: "slainte_scanner",
-};
+import {
+  SOCIAL_LINKS,
+  openSocialLinkInBrowser,
+  type SocialKey,
+} from "@/lib/social-links";
 
 function TikTokMark({ className }: { className?: string }) {
   return (
@@ -20,20 +20,14 @@ function TikTokMark({ className }: { className?: string }) {
   );
 }
 
-const socials = [
-  {
-    label: `Sláinte on TikTok, @${handles.tiktok}`,
-    href: `https://www.tiktok.com/@${handles.tiktok}`,
-    icon: TikTokMark,
-  },
-  {
-    label: `Sláinte on Instagram, @${handles.instagram}`,
-    href: `https://www.instagram.com/${handles.instagram}/`,
-    icon: ({ className }: { className?: string }) => (
-      <Instagram className={className} strokeWidth={1.9} />
-    ),
-  },
-];
+function InstagramMark({ className }: { className?: string }) {
+  return <Instagram className={className} strokeWidth={1.9} />;
+}
+
+const socialIcons: Record<SocialKey, typeof TikTokMark> = {
+  tiktok: TikTokMark,
+  instagram: InstagramMark,
+};
 
 const columns: { heading: string; links: { label: string; to: string }[] }[] = [
   {
@@ -70,19 +64,25 @@ export function Footer() {
              {"\n"}
           </p>
           <div className="flex items-center gap-2">
-            {socials.map((social) => (
-              <a
-                key={social.href}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                title={social.label}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
-              >
-                <social.icon className="h-[18px] w-[18px]" />
-              </a>
-            ))}
+            {SOCIAL_LINKS.map((social) => {
+              const Icon = socialIcons[social.key];
+              return (
+                <a
+                  key={social.key}
+                  href={social.web}
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  title={social.label}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    openSocialLinkInBrowser(social);
+                  }}
+                >
+                  <Icon className="h-[18px] w-[18px]" />
+                </a>
+              );
+            })}
             <span className="ml-1 text-sm font-bold text-muted-foreground">
               @slainte_scanner
             </span>
