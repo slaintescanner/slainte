@@ -27,6 +27,15 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   // Feighery's Farm Irish Homegrown Beetroot Juice with Irish Apples, both sizes.
   "5391507731500": "Proper homegrown beetroot and apple juice.",
   "5391507731470": "Proper homegrown beetroot and apple juice.",
+  // Monster Ultra Strawberry Dreams.
+  "5056784901359": "Zero sugar, but sure look at the rest of the can.",
+  // Tayto Mighty Munch, both records.
+  "5011096010717": "A grand bag of nostalgia, not much of a dinner.",
+  "5011096004877": "A grand bag of nostalgia, not much of a dinner.",
+  // Kellogg's Rice Krispies Squares Caramel & Chocolate, all records.
+  "5059321009167": "A lunchbox treat dressed up as cereal.",
+  "5000127730168": "A lunchbox treat dressed up as cereal.",
+  "5000127730175": "A lunchbox treat dressed up as cereal.",
 };
 
 /** Everything the pack calls itself, lowercased, for the claim rules. */
