@@ -11,3 +11,11 @@ it("a chocolate record with a one-line ingredient list does not get the whole-fo
   } as Product;
   assert.ok(calculateFoodScore(bar).score < 50);
 });
+
+import { resolveFoodCategory as resolveCat } from "./nutriScore2023";
+import { isDrinkProduct as isDrink } from "./macros";
+it("a festive 'foods and drinks' tag does not make a chocolate calendar a drink", () => {
+  const tags = ["christmas foods and drinks", "chocolate advent calendars"];
+  assert.notEqual(resolveCat("milk", tags), "beverage");
+  assert.equal(isDrink({ name: "Kinder Advent Calendar", nutriments: { categoryTags: tags } }), false);
+});

@@ -165,7 +165,7 @@ export function resolveFoodCategory(category?: string, tags?: string[]): FoodCat
   const value = [category ?? "", ...(tags ?? [])]
     .join(" ")
     .toLowerCase()
-    .replace(/foods? and beverages?/g, " ");
+    .replace(/foods? and (?:beverages?|drinks?)/g, " ");
   if (
     /\b(beverages?|drinks?|waters?|juices?|sodas?|teas?|coffees?|smoothies?|lemonades?|bebidas?|boissons?|getr\u00e4nke?|refrescos?|zumos?|bibite|cola)\b/.test(
       value,
