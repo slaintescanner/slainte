@@ -106,6 +106,65 @@ const at = (value: number | undefined, min: number): boolean =>
 const under = (value: number | undefined, max: number): boolean =>
   typeof value === "number" && value < max;
 
+/**
+ * Festive packs need their own voice: their sugar driver is otherwise identical
+ * across the whole shelf. The barcode only chooses between suitable lines, so
+ * the wording stays stable and never makes a claim the label cannot support.
+ */
+function festiveOneLiner(product: Product, f: Facts): string | null {
+  if (f.score >= 75) return null;
+
+  // This Swizzels pack is the advent calendar photographed by the owner; its
+  // sourced product name still uses the wider Sweet Shop Favourites range name.
+  const advent = /\badvent\b/i.test(f.text) || product.barcode === "5010478645172";
+  const selectionBox = /\bselection (?:box|boxes|pack)\b/i.test(f.text);
+  if (!advent && !selectionBox) return null;
+
+  const lines: string[] = [];
+  if (advent) {
+    lines.push(
+      "The tiny portion size is the only healthy thing about this.",
+      "Cardboard doors doing all the heavy lifting for your willpower.",
+    );
+    if (at(f.sugars, 40)) {
+      lines.push("Pure sugar, but at least the calendar rations it for you.");
+    }
+    if (at(f.sugars, 45)) {
+      lines.push("At 50% sugar, thank God the cardboard only lets you at one a day.");
+    }
+    if (f.chocolate && at(f.sugars, 40)) {
+      lines.push("More sugar than cocoa, but the portion size saves it.");
+    }
+    lines.push(
+      f.chocolate && !/drops|cookies|biscuits|\bnomo\b|\bstitch\b/i.test(f.text)
+        ? "One tiny square won't wreck your diet, opening three at a time will."
+        : "One tiny piece won't wreck your diet, opening three at a time will.",
+    );
+  } else {
+    lines.push(
+      "A week's worth of sugar in one cardboard tray, and you're still not sharing it.",
+      "Grand until you look down and realise you've put away three bars in a row.",
+      "Your blood sugar won't thank you, but sure look, it's Christmas.",
+      "Five full-size bars left in front of the couch is asking for trouble.",
+    );
+    if (at(f.sugars, 50)) {
+      lines.push("Over half pure sugar, and someone's already robbed the best bar.");
+    }
+    if (at(f.satFat, 10) && /palm oil/i.test(product.ingredientsText ?? "")) {
+      lines.push("Full of saturated fat and palm oil, but you're still eating the Caramel first.");
+    }
+    if (f.fibre === 0 && at(f.sugars, sugarsHigh)) {
+      lines.push("Zero fibre, pure sugar, and good luck stopping at just the one bar.");
+    }
+  }
+
+  const hash = [...product.barcode].reduce(
+    (total, char) => (total * 31 + char.charCodeAt(0)) >>> 0,
+    0,
+  );
+  return lines[hash % lines.length] ?? null;
+}
+
 const { sugarsHigh, sugarsLow, saltHigh, fibreGood } = NUTRIENT_CUTOFFS;
 /** Drinks carry their sugar in a larger serving, so the bar sits lower. */
 const DRINK_SUGARS_HIGH = 9;
@@ -340,6 +399,8 @@ export function productOneLiner(product: Product, score: SláinteScoreResult): s
   if (override) return override;
   const facts = factsFor(product, score);
   const tier = bandFor(score.score);
+  const festive = festiveOneLiner(product, facts);
+  if (festive) return festive;
 
   for (const rule of CLAIM_RULES) {
     if (rule.when(facts)) return rule.line(facts);
