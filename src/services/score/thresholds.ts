@@ -282,7 +282,7 @@ export const SNACK_DENSITY = {
  * is capped in the Bad band.
  */
 export const SWEET_BAKERY_PATTERN =
-  /\bdonuts?\b|\bdoughnuts?\b|iced ring|\bcakes?\b|\bmuffins?\b|\bcupcakes?\b|\bpastr(y|ies)\b|croissant|\bdanish\b|\bbrownies?\b|\bcookies?\b|\bbiscuits?\b|\bwaffles?\b|\bdessert\b|\bswiss roll\b|\béclair\b|\beclair\b|\bscones?\b|\bbuns?\b|\bconfectioner|\bsweets\b|\bcandy\b|\bchocolate bar\b|\bchoc bar\b|\bcandies\b|\btoffee\b|\bfudge\b|\bwafers?\b|\bmilk chocolate\b|\bwhite chocolate\b|kit ?kat|\btwix\b|chocolate spread|hazelnut spread|\bnutella\b/i;
+  /\bdonuts?\b|\bdoughnuts?\b|iced ring|\bcakes?\b|\bmuffins?\b|\bcupcakes?\b|\bpastr(y|ies)\b|croissant|\bdanish\b|\bbrownies?\b|\bcookies?\b|\bbiscuits?\b|\bwaffles?\b|\bdessert\b|\bswiss roll\b|\béclair\b|\beclair\b|\bscones?\b|\bbuns?\b|\bconfectioner|\bsweets\b|\bcandy\b|\bchocolate bar\b|\bchoc bar\b|\bcandies\b|\btoffee\b|\bfudge\b|\bwafers?\b|\bmilk chocolate\b|\bwhite chocolate\b|kit ?kat|\btwix\b|chocolate spread|hazelnut spread|\bnutella\b|\badvent calend[ae]rs?\b|\bselection box(?:es)?\b/i;
 
 /**
  * A sweet bakery item dense on either of these per 100 g is capped in the Bad

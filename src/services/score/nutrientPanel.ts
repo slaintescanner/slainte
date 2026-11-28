@@ -1,5 +1,5 @@
 import type { Product } from "@/services/products/types";
-import { NUTRIENT_CUTOFFS, NUTRIENT_SCALES } from "./thresholds";
+import { NUTRIENT_CUTOFFS, NUTRIENT_SCALES, SWEET_BAKERY_PATTERN } from "./thresholds";
 import { REFERENCE_INTAKE, dailyLine, percentOfDay, servingLine } from "./dailyReference";
 import type { Concern, SláinteScoreResult } from "./types";
 
@@ -128,6 +128,18 @@ export function isGlutenFree(product: Product): boolean {
   }
   const text = (product.ingredientsText ?? "").toLowerCase();
   return /\bgluten[\s-]?free\b/.test(text);
+}
+
+/**
+ * Sweets, chocolate, biscuits and festive packs never earn a protein badge:
+ * milk powder or peanuts in a sugary treat should not read as a health claim.
+ */
+export function isConfectionery(product: Product): boolean {
+  const text = [product.name, product.brand, product.category, ...(product.nutriments.categoryTags ?? [])]
+    .filter(Boolean)
+    .join(" ");
+  if (/\bprotein\b/i.test(text)) return false;
+  return SWEET_BAKERY_PATTERN.test(text) || /\bchocolates?\b|peanut butter cups?/i.test(text);
 }
 
 export function buildNutrientPanel(
@@ -294,18 +306,20 @@ export function buildNutrientPanel(
   }
 
   if (typeof n.protein100g === "number") {
+    const treat = isConfectionery(product);
+    const proteinConcern = segmentConcern("protein", n.protein100g);
     place({
       key: "protein",
       label: "Protein",
       icon: "protein",
       value: `${round2(n.protein100g)} g`,
-      verdict: segmentVerdict("protein", n.protein100g, [
+      verdict: treat ? "Not a protein food" : segmentVerdict("protein", n.protein100g, [
         "Little protein",
         "Some protein",
         "A decent amount of protein",
         "Good source of protein",
       ]),
-      concern: segmentConcern("protein", n.protein100g),
+      concern: treat && proteinConcern === "none" ? "low" : proteinConcern,
       daily: dailyLine(percentOfDay(n.protein100g, REFERENCE_INTAKE.protein), "protein needs"),
       scale: scaleFor("protein", n.protein100g),
     });
