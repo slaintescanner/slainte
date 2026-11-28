@@ -29,3 +29,4 @@
 - Irish seafood badge recognition uses verified exact brand matches in the shared isIrishProduct helper, never barcode prefixes, so unrelated brands cannot inherit an Irish badge; it identifies brand origin rather than every processing location.
 - ScanList uses the shared Irish brand helper and badge for both history and recent scans, so saved scans show the same origin marker as product pages.
 - Advent calendars and selection boxes match SWEET_BAKERY_PATTERN, and isConfectionery (nutrientPanel.ts) withholds the protein badge from sweets and chocolate, so festive packs never earn clean-label headroom or a health halo.
+- The reviewed festive-pack trial uses a barcode-scoped density ceiling inside the shared food scorer, retaining existing palm-free lifts; this keeps product pages, history and swap calculations consistent without changing other sweets.

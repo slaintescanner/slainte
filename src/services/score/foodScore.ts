@@ -1,6 +1,7 @@
 import type { Product } from "@/services/products/types";
 import { isPetFood } from "@/services/products/petFood";
 import { claimsPalmOilFree } from "./summary";
+import { reviewedFestiveCeiling } from "./festiveGroup";
 import {
   additivesFromIngredients,
   assessAdditives,
@@ -509,8 +510,9 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     const lighter = n.sugars100g !== undefined && n.sugars100g < 25 &&
       n.saturatedFat100g !== undefined && n.saturatedFat100g < 5;
     ceilings.push(
-      (claimsPalmOilFree(product) ? SCORE_CAPS.sweetBakeryPalmFreeMax : SCORE_CAPS.sweetBakeryMax) +
-        (lighter ? SCORE_CAPS.lighterSweetBonus : 0),
+      reviewedFestiveCeiling(product,
+        (claimsPalmOilFree(product) ? SCORE_CAPS.sweetBakeryPalmFreeMax : SCORE_CAPS.sweetBakeryMax) +
+          (lighter ? SCORE_CAPS.lighterSweetBonus : 0)),
     );
   }
   if (isAlcoholic(product)) ceilings.push(SCORE_CAPS.alcoholMax);
