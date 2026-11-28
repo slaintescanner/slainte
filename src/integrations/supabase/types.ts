@@ -1438,6 +1438,21 @@ export type Database = {
         }
         Relationships: []
       }
+      scan_score_backfill: {
+        Row: {
+          barcode: string
+          score: number
+        }
+        Insert: {
+          barcode: string
+          score: number
+        }
+        Update: {
+          barcode?: string
+          score?: number
+        }
+        Relationships: []
+      }
       scans: {
         Row: {
           barcode: string

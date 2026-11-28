@@ -194,7 +194,10 @@ export function calculateCosmeticScore(product: Product): CosmeticScoreResult | 
   const ingredients = assessCosmeticIngredients(text);
   // A two-word marketing line ("Thyme, Tea Tree") is not an ingredient list:
   // scoring it would hand out a perfect score for missing information.
-  if (ingredients.length < MIN_INCI_ENTRIES) return null;
+  // Genuine minimal formulas (baby powder: corn starch, tricalcium phosphate,
+  // parfum) still score when every entry is a recognised INCI ingredient.
+  if (ingredients.length < 2) return null;
+  if (ingredients.length < MIN_INCI_ENTRIES && !ingredients.every((entry) => entry.known)) return null;
   if (!ingredients.some((entry) => entry.known)) return null;
 
   const counts: Record<Concern, number> = { high: 0, moderate: 0, low: 0, none: 0 };
