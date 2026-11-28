@@ -504,7 +504,15 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
   if (sweeteners.length > 0 && category === "beverage") ceilings.push(SCORE_CAPS.sweetDrinkMax);
   if (isDenseCondiment(product)) ceilings.push(SCORE_CAPS.condimentMax);
   if (isDenseSnack(product)) ceilings.push(SCORE_CAPS.snackMax);
-  if (isDenseSweetBakery(product)) ceilings.push(claimsPalmOilFree(product) ? SCORE_CAPS.sweetBakeryPalmFreeMax : SCORE_CAPS.sweetBakeryMax);
+  if (isDenseSweetBakery(product)) {
+    const n = product.nutriments;
+    const lighter = n.sugars100g !== undefined && n.sugars100g < 25 &&
+      n.saturatedFat100g !== undefined && n.saturatedFat100g < 5;
+    ceilings.push(
+      (claimsPalmOilFree(product) ? SCORE_CAPS.sweetBakeryPalmFreeMax : SCORE_CAPS.sweetBakeryMax) +
+        (lighter ? SCORE_CAPS.lighterSweetBonus : 0),
+    );
+  }
   if (isAlcoholic(product)) ceilings.push(SCORE_CAPS.alcoholMax);
   if (drinkSugars !== null) {
     ceilings.push(

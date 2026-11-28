@@ -143,6 +143,8 @@ export const SCORE_CAPS = {
   sweetBakeryMax: 24,
   /** Sweets whose pack claims palm oil free sit just above the other sweets. */
   sweetBakeryPalmFreeMax: 29,
+  /** Extra room for lighter sweets: under 25 g sugar and 5 g saturated fat per 100 g. */
+  lighterSweetBonus: 4,
   /** A breaded, battered or crumbed product is never presented as Excellent. */
   breadedMax: 74,
   /** An alcoholic drink is never presented as anything but Bad. */
