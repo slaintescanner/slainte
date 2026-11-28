@@ -115,7 +115,7 @@ export function isDrinkProduct(
   if (NOT_A_DRINK.test(product.name) || tags.some((t) => /powder|preparations? only|dried/i.test(t))) return false;
   if (tags.some((t) => /\bbars?\b|yog(?:h)?urts?\b|desserts?\b/i.test(t)) && !/kefir|drink/i.test(product.name)) return false;
   // "plant based foods and beverages" style umbrella tags cover cereals too.
-  const specific = tags.filter((t) => !/foods and beverages|beverages preparations/i.test(t));
+  const specific = tags.filter((t) => !/foods and (?:beverages|drinks)|beverages preparations/i.test(t));
   if (specific.some((t) => DRINK_TAG.test(t))) return true;
   if (DRINK_NAME.test(product.name)) return true;
   return /\d\s*ml\b/i.test(servingText ?? "");
