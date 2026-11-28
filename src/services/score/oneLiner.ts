@@ -36,6 +36,8 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   "5059321009167": "A lunchbox treat dressed up as cereal.",
   "5000127730168": "A lunchbox treat dressed up as cereal.",
   "5000127730175": "A lunchbox treat dressed up as cereal.",
+  // NOMO advent calendar: palm oil free and vegan on its own pack, still a chocolate calendar.
+  "5010775205024": "Palm oil free and vegan. The better of a bad bunch.",
 };
 
 /** Everything the pack calls itself, lowercased, for the claim rules. */
