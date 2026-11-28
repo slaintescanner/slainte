@@ -127,7 +127,7 @@ export function ProductScoreView({
       <div className="space-y-4">
         <ScoreHero
           result={score}
-          highlights={scoreHighlights(panel)}
+          highlights={scoreHighlights(panel, product)}
           oneLiner={foodHeadline(product, score)}
         />
         <MacroStrip

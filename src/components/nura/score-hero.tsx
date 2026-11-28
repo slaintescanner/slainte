@@ -2,7 +2,7 @@ import { CircleCheck, TriangleAlert } from "lucide-react";
 import { CRITICAL_VERDICT, bandFor } from "@/services/score/thresholds";
 import type { SláinteScoreResult } from "@/services/score/types";
 
-export type ScoreHighlight = { label: string; concern: "good" | "neutral" };
+export type ScoreHighlight = { label: string; concern: "good" | "neutral" | "warning" };
 
 export function ScoreHero({
   result,
@@ -54,8 +54,12 @@ export function ScoreHero({
               {highlights.map((item) => (
                 <li
                   key={item.label}
-                  className={`rounded-xl border border-border px-3 py-2 text-xs font-bold ${
-                    item.concern === "good" ? "bg-risk-free/10 text-foreground" : "bg-muted text-foreground"
+                  className={`rounded-xl border px-3 py-2 text-xs font-bold ${
+                    item.concern === "warning"
+                      ? "border-risk-moderate/40 bg-risk-moderate/10 text-foreground"
+                      : item.concern === "good"
+                        ? "border-border bg-risk-free/10 text-foreground"
+                        : "border-border bg-muted text-foreground"
                   }`}
                 >
                   {item.label}
