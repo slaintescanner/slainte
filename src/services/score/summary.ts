@@ -5,6 +5,17 @@ import type { ScoreHighlight } from "@/components/nura/score-hero";
 const PALM_FREE_CLAIM = /\b(?:no|without|free\s+(?:from|of))\s+palm\s+(?:oil|fat)\b|\bpalm\s+(?:oil|fat)[\s-]+free\b|\bsans\s+(?:huile|graisse)\s+de\s+palme\b/i;
 const PALM_INGREDIENT = /\bpalm(?:\s*kernel)?\s*(?:oil|fat)\b|\bvegetable\s+(?:oil|fat)s?\s*\([^)]*\bpalm\b|\bpalm\b(?=[^,;)]*\b(?:oil|fat)\b)|\bhuile\s+de\s+palme\b|\baceite\s+de\s+palma\b|\bolio\s+di\s+palma\b/i;
 
+/** True only when the pack itself claims palm oil free and the label lists no palm. */
+export function claimsPalmOilFree(product: Product): boolean {
+  const ingredients = product.ingredientsText?.trim() ?? "";
+  const labels = product.nutriments.labels ?? [];
+  const claim = PALM_FREE_CLAIM.test(ingredients) || labels.some((label) => {
+    const normal = label.toLowerCase().replace(/[_-]+/g, " ");
+    return normal.includes("palm oil free") || normal.includes("palm fat free") || normal.includes("no palm oil");
+  });
+  return claim && !PALM_INGREDIENT.test(ingredients.replace(PALM_FREE_CLAIM, ""));
+}
+
 /** Palm oil status from the saved label, with no badge when the label is missing. */
 export function palmOilHighlight(product: Product): ScoreHighlight | null {
   const ingredients = product.ingredientsText?.trim() ?? "";

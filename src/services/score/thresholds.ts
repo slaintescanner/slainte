@@ -141,6 +141,8 @@ export const SCORE_CAPS = {
   snackMax: 49,
   /** A dense donut, cake, pastry or confection is presented as Bad. */
   sweetBakeryMax: 24,
+  /** Sweets whose pack claims palm oil free sit just above the other sweets. */
+  sweetBakeryPalmFreeMax: 29,
   /** A breaded, battered or crumbed product is never presented as Excellent. */
   breadedMax: 74,
   /** An alcoholic drink is never presented as anything but Bad. */

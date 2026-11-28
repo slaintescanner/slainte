@@ -1,5 +1,6 @@
 import type { Product } from "@/services/products/types";
 import { isPetFood } from "@/services/products/petFood";
+import { claimsPalmOilFree } from "./summary";
 import {
   additivesFromIngredients,
   assessAdditives,
@@ -503,7 +504,7 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
   if (sweeteners.length > 0 && category === "beverage") ceilings.push(SCORE_CAPS.sweetDrinkMax);
   if (isDenseCondiment(product)) ceilings.push(SCORE_CAPS.condimentMax);
   if (isDenseSnack(product)) ceilings.push(SCORE_CAPS.snackMax);
-  if (isDenseSweetBakery(product)) ceilings.push(SCORE_CAPS.sweetBakeryMax);
+  if (isDenseSweetBakery(product)) ceilings.push(claimsPalmOilFree(product) ? SCORE_CAPS.sweetBakeryPalmFreeMax : SCORE_CAPS.sweetBakeryMax);
   if (isAlcoholic(product)) ceilings.push(SCORE_CAPS.alcoholMax);
   if (drinkSugars !== null) {
     ceilings.push(

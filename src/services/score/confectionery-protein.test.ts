@@ -18,3 +18,11 @@ describe("confectionery never earns a protein badge", () => {
     assert.equal(isConfectionery(p("Greek Yoghurt")), false);
   });
 });
+
+import { claimsPalmOilFree } from "./summary";
+test("palm oil free claim needs a claim and no palm on the label", () => {
+  const base = { barcode: "1", name: "x", nutriments: {} } as never as import("@/services/products/types").Product;
+  assert.equal(claimsPalmOilFree({ ...base, nutriments: { labels: ["en:no-palm-oil"] }, ingredientsText: "sugar, cocoa butter" } as never), true);
+  assert.equal(claimsPalmOilFree({ ...base, ingredientsText: "sugar, cocoa butter" } as never), false);
+  assert.equal(claimsPalmOilFree({ ...base, nutriments: { labels: ["en:no-palm-oil"] }, ingredientsText: "sugar, palm fat" } as never), false);
+});
