@@ -20,3 +20,9 @@ test("unrelated Shine products and imported fish brands are not marked Irish", (
   assert.equal(isIrishProduct({}), false);
   assert.equal(isIrishProduct({ brand: null }), false);
 });
+test("Thanks Plants, Velvet Cloud and BiaSol are recognised as Irish brands", () => {
+  for (const brand of ["Thanks Plants", "Thanks plants", "Velvet Cloud", "BiaSol", "Biasol"]) {
+    assert.equal(isIrishProduct({ brand }), true, brand);
+  }
+  assert.equal(isIrishProduct({ brand: "Biasolo" }), false);
+});
