@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Match the supplied photos to Specially Selected Organic Mexican Honey 350 g. Corrected its name, brand, single ingredient, organic claim, origin and 15 g serving; saved the pack photo and exact nutrition across product, history and richer label records. Verified both pages visibly show 55, Good, with the photo loading.
+
 - [x] Identify the "Aldi This" scan as Specially Selected Irish Vintage Christmas Pudding 800 g. Saved the supplied pack photo and exact per-100 g panel across product, history and richer nutrition records; verified the product page and history visibly show 24, Bad, with the photo loading.
 
 - [x] Fix scoring for every recent scan with both ingredients and the required nutrition values. Complete photographed labels no longer need a saved category, seasoned nuts are not misread as sauces, and Deeper Insights uses the same eligibility rule. Sweet Chilli Pistachios scores 64 with its supplied photo and Berry Infusion scores 74; both product pages and all six eligible recent history rows were checked. The newest "This product" scan has ingredients but an empty nutrition record, so no score was invented.
