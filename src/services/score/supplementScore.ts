@@ -509,12 +509,6 @@ export function calculateSupplementScore(product: Product): SupplementScoreResul
   const confidence: Confidence = knownShare >= 0.8 ? "High" : knownShare >= 0.55 ? "Moderate" : "Low";
 
   const reasons: string[] = [];
-  if (electrolyte) {
-    reasons.push("Electrolyte mix: scored on formulation, not the soft-drink sweetener cap or food salt penalties.");
-    reasons.push("Mineral dose is not a bonus. This score does not establish whether you need it or how well it hydrates you.");
-    if (ingredients.some((entry) => entry.group === "Electrolyte filler"))
-      reasons.push("Maltodextrin filler takes away 16 points; it is not treated as an active mineral.");
-  }
   if (counts.high > 0) {
     reasons.push(
       counts.high === 1
@@ -525,7 +519,7 @@ export function calculateSupplementScore(product: Product): SupplementScoreResul
   if (sugarLed) reasons.push("Sugar is one of the first two ingredients, so it is held below Excellent.");
   if (counts.moderate > 0)
     reasons.push(`${counts.moderate} ingredient${counts.moderate > 1 ? "s" : ""} worth some attention.`);
-  if (counts.low > 0)
+  if (counts.low > 0 && !electrolyte)
     reasons.push(`${counts.low} filler${counts.low > 1 ? "s" : ""}, flow agent${counts.low > 1 ? "s" : ""} or less absorbed form${counts.low > 1 ? "s" : ""}.`);
   if (counts.high === 0 && counts.moderate === 0 && counts.low === 0)
     reasons.push("Nothing around the active ingredient carries a flag.");

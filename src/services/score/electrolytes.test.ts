@@ -51,3 +51,23 @@ test("the scanned Naughty Boy Citrus Dream formula scores with every named ingre
   assert.equal(result?.unratedCount, 0);
   assert.equal(profileOf(product)?.score, result?.score);
 });
+const REMOVED_ELECTROLYTE_COPY = [
+  "Electrolyte mix: scored on formulation",
+  "Mineral dose is not a bonus",
+  "Maltodextrin filler takes away 16 points",
+  "fillers, flow agents or less absorbed forms",
+];
+
+test("electrolyte scores show none of the removed formulation note lines", () => {
+  const citrusDream: Product = {
+    ...thirst, barcode: "5061071620769", id: "5061071620769", brand: "Naughty Boy",
+    name: "Hydration Citrus Dream Electrolyte Powder", nutriments: {},
+    ingredientsText: "Taurine, Potassium Citrate, Acid (Malic Acid), Creatine Monohydrate, Flavouring, Magnesium Citrate, Acid (Citric Acid), Anti-Caking Agent (Silicon Dioxide), Sodium Citrate, Pink Himalayan Salt, Sweetener (Stevia), Calcium Carbonate, L-Selenomethionine.",
+  };
+  for (const product of [thirst, citrusDream]) {
+    const reasons = calculateSupplementScore(product)?.reasons ?? [];
+    for (const removed of REMOVED_ELECTROLYTE_COPY) {
+      assert.equal(reasons.some((reason) => reason.includes(removed)), false, `${product.name} still shows "${removed}"`);
+    }
+  }
+});
