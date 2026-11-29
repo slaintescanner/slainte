@@ -16,11 +16,13 @@ export function CosmeticScoreHero({
   result,
   household = false,
   supplement = false,
+  electrolyte = false,
   oneLiner,
 }: {
   result: CosmeticScoreResult;
   household?: boolean;
   supplement?: boolean;
+  electrolyte?: boolean;
   /** Product-specific headline sentence; falls back to the band verdict. */
   oneLiner?: string | undefined;
 }) {
@@ -52,7 +54,9 @@ export function CosmeticScoreHero({
             ))}
           </ul>
           <p className="pt-3 text-xs text-muted-foreground">
-            {supplement
+            {electrolyte
+              ? "Scored on the ingredient list: the mineral salts, the form each mineral comes in, and any fillers or sweeteners around them."
+              : supplement
               ? "Scored on the ingredient list: what surrounds the vitamin or oil, and the form each nutrient comes in."
               : household
               ? "Scored on the ingredient list, the way cleaning products are judged. There is no nutrition panel on a cleaner."

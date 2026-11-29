@@ -36,6 +36,7 @@ import { WhyThisScore } from "@/components/nura/why-this-score";
 import { DietContextChips } from "@/components/nura/diet-context";
 import { MethodologyLink } from "@/components/nura/better-choices";
 import { CosmeticScoreHero } from "@/components/nura/cosmetic-score-hero";
+import { isElectrolyteProduct } from "@/services/score/electrolytes";
 import { CosmeticWhatsInside } from "@/components/nura/cosmetic-whats-inside";
 import { CosmeticIngredients } from "@/components/nura/cosmetic-ingredients";
 import { calculateSupplementScore, isSupplementProduct } from "@/services/score/supplementScore";
@@ -101,7 +102,7 @@ export function ProductScoreView({
     const oneLiner = supplementOneLiner(supplement, product);
     return (
       <div className="space-y-4">
-        <CosmeticScoreHero result={supplement} oneLiner={oneLiner} supplement />
+        <CosmeticScoreHero result={supplement} oneLiner={oneLiner} supplement electrolyte={isElectrolyteProduct(product)} />
         <CosmeticWhatsInside result={supplement} />
         {preview ? null : <CosmeticIngredients items={supplement.ingredients} />}
         {preview ? null : <MethodologyLink category="supplements" />}
