@@ -30,3 +30,4 @@
 - ScanList uses the shared Irish brand helper and badge for both history and recent scans, so saved scans show the same origin marker as product pages.
 - Advent calendars and selection boxes match SWEET_BAKERY_PATTERN, and isConfectionery (nutrientPanel.ts) withholds the protein badge from sweets and chocolate, so festive packs never earn clean-label headroom or a health halo.
 - The reviewed festive-pack trial uses a barcode-scoped density ceiling inside the shared food scorer, retaining existing palm-free lifts; this keeps product pages, history and swap calculations consistent without changing other sweets.
+- The green "Palm oil free" badge shows when the pack claims it, or when the label has no palm and the food is palm-prone (PALM_PRONE in src/services/score/summary.ts); "Contains palm oil" shows on any food, so staples like yogurt or fish never get a meaningless badge.

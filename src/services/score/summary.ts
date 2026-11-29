@@ -5,6 +5,14 @@ import type { ScoreHighlight } from "@/components/nura/score-hero";
 const PALM_FREE_CLAIM = /\b(?:no|without|free\s+(?:from|of))\s+palm\s+(?:oil|fat)\b|\bpalm\s+(?:oil|fat)[\s-]+free\b|\bsans\s+(?:huile|graisse)\s+de\s+palme\b/i;
 const PALM_INGREDIENT = /\bpalm(?:\s*kernel)?\s*(?:oil|fat)\b|\bvegetable\s+(?:oil|fat)s?\s*\([^)]*\bpalm\b|\bpalm\b(?=[^,;)]*\b(?:oil|fat)\b)|\bhuile\s+de\s+palme\b|\baceite\s+de\s+palma\b|\bolio\s+di\s+palma\b/i;
 
+/** Foods where palm oil is a common ingredient, so "Palm oil free" tells shoppers something. */
+const PALM_PRONE = /\b(?:chocolate|choc|cocoa|sweets?|confectioner|candy|caramel|fudge|toffee|advent|selection\s+box|biscuits?|cookies?|crackers?|wafers?|pastr(?:y|ies)|croissants?|cakes?|muffins?|doughnuts?|donuts?|brownies?|pies?|spreads?|nut\s*butter|peanut\s*butter|hazelnut|margarine|crisps?|chips|popcorn|pretzels?|snacks?|bars?|cereals?|granola|noodles?|instant|ice\s*cream|frozen\s+desserts?|creamer|whipped|bread|rolls?|pizza|frozen\s+meals?)\b/i;
+
+function isPalmProne(product: Product): boolean {
+  const text = [product.name, product.category ?? "", ...(product.nutriments.categoryTags ?? [])].join(" ").replace(/[_:-]+/g, " ");
+  return PALM_PRONE.test(text);
+}
+
 /** True only when the pack itself claims palm oil free and the label lists no palm. */
 export function claimsPalmOilFree(product: Product): boolean {
   const ingredients = product.ingredientsText?.trim() ?? "";
@@ -29,7 +37,7 @@ export function palmOilHighlight(product: Product): ScoreHighlight | null {
   if (PALM_INGREDIENT.test(withoutFreeClaims)) {
     return { label: "Contains palm oil", concern: "warning" };
   }
-  if (explicitFree || ingredients) {
+  if (explicitFree || (ingredients && isPalmProne(product))) {
     return { label: "Palm oil free", concern: "good" };
   }
   return null;

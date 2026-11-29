@@ -42,6 +42,21 @@ describe("palm oil score highlights", () => {
     assert.equal(palmOilHighlight(product("Cocoa, shea oil. No palm oil"))?.label, "Palm oil free");
   });
 
+  it("shows no Palm oil free badge on foods that never use palm oil", () => {
+    const yogurt = { ...product("Sheep's milk, live cultures"), name: "Natural Sheep's Milk Yogurt", category: "dairy" };
+    assert.equal(palmOilHighlight(yogurt), null);
+  });
+
+  it("still shows Palm oil free on any food whose pack claims it", () => {
+    const yogurt = { ...product("Milk, cultures"), name: "Yogurt", nutriments: { labels: ["en:palm-oil-free"] } };
+    assert.equal(palmOilHighlight(yogurt)?.label, "Palm oil free");
+  });
+
+  it("still warns about palm oil on any food", () => {
+    const soup = { ...product("Water, palm oil, salt"), name: "Soup" };
+    assert.equal(palmOilHighlight(soup)?.label, "Contains palm oil");
+  });
+
   it("shows no palm oil badge when the ingredient list is missing", () => {
     assert.equal(palmOilHighlight(product()), null);
     assert.equal(palmOilHighlight(product("   ")), null);
