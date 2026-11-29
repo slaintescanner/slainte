@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Identify the "Aldi This" scan as Specially Selected Irish Vintage Christmas Pudding 800 g. Saved the supplied pack photo and exact per-100 g panel across product, history and richer nutrition records; verified the product page and history visibly show 24, Bad, with the photo loading.
+
 - [x] Fix scoring for every recent scan with both ingredients and the required nutrition values. Complete photographed labels no longer need a saved category, seasoned nuts are not misread as sauces, and Deeper Insights uses the same eligibility rule. Sweet Chilli Pistachios scores 64 with its supplied photo and Berry Infusion scores 74; both product pages and all six eligible recent history rows were checked. The newest "This product" scan has ingredients but an empty nutrition record, so no score was invented.
 
 - [x] Verify and fully score Velvet Cloud natural yogurt (84), Thanks Plants Thai Yellow Curry (79), Goatsbridge trout in olive oil (68) and BiaSol Apple & Cinnamon Oat Bites (74) with current rules; all four added to the owner's history and checked there and on their product pages. Exact retail barcodes and three matching pack photos saved; existing Velvet Cloud nutrition retained, with brand spelling corrected. No experimental scoring boosts applied.
