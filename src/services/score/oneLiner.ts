@@ -41,9 +41,9 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   "5010775205024": "Palm oil free and vegan. The better of a bad bunch.",
   // The Happy Pear Peanut & Cranberry Energy Balls: mostly dates, so sweet but whole food.
   "5099839750618": "Mostly dates and peanuts. Sweet, but honest about it.",
-  "0646680793025": "Made by a heavyweight Irish boxer. He knows a thing or two about sweating.",
-  "0646680793049": "Thomas Carty fights at heavyweight. Losing a few pounds of sweat is his day job.",
-  "0646680793063": "Built by an Irish heavyweight who's lost more sweat than most of us have drunk.",
+  "0646680793025": "A real Irish electrolyte company.",
+  "0646680793049": "Built by an Irish heavyweight boxer.",
+  "0646680793063": "Irish hydration, heavyweight approved.",
 };
 
 /** Everything the pack calls itself, lowercased, for the claim rules. */
