@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Verify and fully score Velvet Cloud natural yogurt (84), Thanks Plants Thai Yellow Curry (79), Goatsbridge trout in olive oil (68) and BiaSol Apple & Cinnamon Oat Bites (74) with current rules; all four added to the owner's history and checked there and on their product pages. Exact retail barcodes and three matching pack photos saved; existing Velvet Cloud nutrition retained, with brand spelling corrected. No experimental scoring boosts applied.
+
 - [x] Apply the approved density-based score spread only to the eleven reviewed festive packs; saved scans and existing swap scores synced, all eleven product pages and signed-in history rows checked, 74 scoring tests pass. Other products and nutrition unchanged.
 
 - [x] Keep recognised Irish fish badges consistent in catalogue results, photo previews, history/dashboard, swaps and insights. Verified all three new Shines scans in the scanning account's history and dashboard, then opened the sardines and confirmed the Irish badge persists. Three brand tests pass and build OK; photo previews and premium cards checked in code, without changing product data or permissions.
