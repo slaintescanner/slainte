@@ -259,7 +259,10 @@ export function sweetenerCodes(additiveTags: string[]): string[] {
   const found = new Set<string>();
   for (const tag of additiveTags) {
     const code = codeOf(tag);
-    if (code && SWEETENER_CODES.has(code)) found.add(code);
+    // The reference stores stevia as E960a and newer authorised variants.
+    // They remain the E960 sweetener family for penalties and drink caps.
+    const family = code?.match(/^E960[A-Z]?$/i) ? "E960" : code;
+    if (family && SWEETENER_CODES.has(family)) found.add(family);
   }
   return [...found];
 }

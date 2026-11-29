@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Added Thirst Lemon-Lime, Mixed Berry and Orange with verified 30-stick box barcodes, pack photos, preserved dry labels and explicitly recorded calculations for 6 g in 480 ml water. All three product pages and signed-in history checked at 49, Poor. Fixed E960 stevia-family recognition so the existing sweetened-drink cap applies; ten drink tests pass.
+
 - [x] Added Cassidy's Party Box 450 g (18 x 25 g), barcode 05397136018241, from the four supplied pack photos. Preserved both ingredient lists and exact nutrition panels, using their equal 9-bag average for the 49 Poor score and 25 g serving display. Added the pack photo, declared milk allergen and owner's scan; manual barcode lookup, product page, history, dashboard and swap profile verified at 49 with no browser errors.
 
 - [x] Match the supplied photos to Specially Selected Organic Mexican Honey 350 g. Corrected its name, brand, single ingredient, organic claim, origin and 15 g serving; saved the pack photo and exact nutrition across product, history and richer label records. Verified both pages visibly show 55, Good, with the photo loading.
