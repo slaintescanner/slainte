@@ -536,7 +536,7 @@ export function supplementOneLiner(result: CosmeticScoreResult, product?: Produc
   if (product && isElectrolyteProduct(product)) {
     if (hasGroup(ingredients, /Electrolyte filler/)) return "Minerals for hydration, with maltodextrin padding out the stick.";
     if (hasGroup(ingredients, /Artificial sweetener/)) return "A mineral mix, with artificial sweetener doing the flavour work.";
-    if (weakMinerals > 0) return "An electrolyte mix, but the magnesium form could be better.";
+    if (weakMinerals > 0) return "An electrolyte mix, with a less well-absorbed mineral form.";
     return "An electrolyte mix with little padding. Whether you need it is another question.";
   }
   if (gummy && sugars >= 2 && /hair|skin|nail|biotin|beauty/.test(name))

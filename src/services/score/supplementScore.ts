@@ -538,9 +538,18 @@ export function calculateSupplementScore(product: Product): SupplementScoreResul
 /** Context-specific roles; the shared supplement deductions still apply. */
 function assessElectrolyteIngredients(text: string): ReturnType<typeof assessSupplementIngredients> {
   const parts = splitSupplementIngredients(text).filter((part) =>
-    !/^(?:bulking agents?|acidity regulators?|flavou?r|sweeteners?)$/i.test(part));
+    !/^(?:bulking agents?|acidity regulators?|acids?|anti-?caking agents?|flavou?r|sweeteners?|mitoreds®?)$/i.test(part));
   return parts.map<ReturnType<typeof assessSupplementIngredients>[number]>((name) => {
     const entry = assessSupplementIngredients(name)[0];
+    if (/^(?:red beetroot|carrot|jujube|tomato|pomegranate|hawth(?:orn|ron)|goji berry|maqui|raspberry|blueberry|blackberry|cranberry|strawberry|bilberry|tart cherry|elderberry|acai|papaya|pineapple|grape skin|grape seed|lemon|apple|pear|watermelon|grapefruit|camu camu|plum|blood orange)$/i.test(name)) return {
+      name, displayName: name, known: true, concern: "none", group: "Declared plant blend", pillar: "active",
+      role: "Part of the declared fruit and plant blend", explanation: "A named plant ingredient assessed without a formulation deduction. The label does not establish an individual dose or hydration benefit; the blend earns no extra points.",
+    };
+    if (/^(?:taurine|l-selenomethionine|mitoprime®?|l-ergothioneine)$/i.test(name)) return {
+      name, displayName: name, known: true, concern: "none", group: "Declared active", pillar: "active",
+      role: /selen/i.test(name) ? "Supplies selenium" : "Additional declared active",
+      explanation: "Assessed as an active rather than a filler, with no formulation deduction or bonus. This does not establish a hydration benefit or a suitable dose for you.",
+    };
     if (/maltodextrin/i.test(name)) return {
       name, displayName: name, known: true, concern: "low", group: "Electrolyte filler", pillar: "excipient",
       role: "Bulks out the powder", explanation: "A digestible carbohydrate used as a filler. Its position on the label does not reveal its exact dose. This formulation rule deducts 16 points, not a safety warning.",
@@ -549,7 +558,7 @@ function assessElectrolyteIngredients(text: string): ReturnType<typeof assessSup
       name, displayName: name, known: true, concern: "low", group: "Electrolyte sweetener", pillar: "delivery",
       role: "Makes the mineral mix palatable", explanation: "A non-sugar sweetener. It takes away 4 formulation points without the diet-soft-drink cap. Plant origin does not prove it is healthier than other approved sweeteners.",
     };
-    if (/^(?:sodium chloride|salt|trisodium phosphate|sodium citrate|potassium chloride)$/i.test(name)) return {
+    if (/^(?:sodium chloride|salt|pink himalayan (?:rock )?salt|trisodium phosphate|sodium citrate|potassium chloride)$/i.test(name)) return {
       name, displayName: name, known: true, concern: "none", group: "Electrolyte mineral", pillar: "active",
       role: "Supplies an electrolyte", explanation: "An active mineral salt, not a food salt penalty. More is not automatically better; follow the serving directions and seek medical advice if you have kidney disease or take medicines affecting electrolytes.",
     };

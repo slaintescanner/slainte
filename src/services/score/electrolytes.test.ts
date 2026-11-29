@@ -38,3 +38,16 @@ test("a category alone or an incomplete mineral label cannot bypass food scoring
   assert.equal(isElectrolyteProduct({ ...thirst, ingredientsText: "Water, stevia" }), false);
   assert.equal(calculateSupplementScore({ ...thirst, ingredientsText: `${thirst.ingredientsText ?? ""}, unspecified compound XYZ` }), null);
 });
+
+test("the scanned Naughty Boy Citrus Dream formula scores with every named ingredient assessed", () => {
+  const product: Product = {
+    ...thirst, barcode: "5061071620769", id: "5061071620769", brand: "Naughty Boy", name: "Hydration Citrus Dream Electrolyte Powder",
+    ingredientsText: "Taurine, Potassium Citrate, Acid (Malic Acid), Creatine Monohydrate, Flavouring, Magnesium Citrate, Acid (Citric Acid), Anti-Caking Agent (Silicon Dioxide), Sodium Citrate, Pink Himalayan Salt, MitoReds® (Red Beetroot, Carrot, Jujube, Tomato, Pomegranate, Hawthron, Goji Berry, Maqui, Raspberry, Blueberry, Blackberry, Cranberry, Strawberry, Bilberry, Tart Cherry, Elderberry, Acai, Papaya, Pineapple, Grape Skin, Grape Seed, Lemon, Apple, Pear, Watermelon, Grapefruit, Camu Camu, Plum, Blood Orange, MitoPrime®), Sweetener (Stevia), Calcium Carbonate, L-Selenomethionine.",
+    nutriments: {},
+  };
+  assert.equal(isElectrolyteProduct(product), true);
+  const result = calculateSupplementScore(product);
+  assert.equal(result?.score, 80);
+  assert.equal(result?.unratedCount, 0);
+  assert.equal(profileOf(product)?.score, result?.score);
+});
