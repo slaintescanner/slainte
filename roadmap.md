@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Added Cassidy's Party Box 450 g (18 x 25 g), barcode 05397136018241, from the four supplied pack photos. Preserved both ingredient lists and exact nutrition panels, using their equal 9-bag average for the 49 Poor score and 25 g serving display. Added the pack photo, declared milk allergen and owner's scan; manual barcode lookup, product page, history, dashboard and swap profile verified at 49 with no browser errors.
+
 - [x] Match the supplied photos to Specially Selected Organic Mexican Honey 350 g. Corrected its name, brand, single ingredient, organic claim, origin and 15 g serving; saved the pack photo and exact nutrition across product, history and richer label records. Verified both pages visibly show 55, Good, with the photo loading.
 
 - [x] Identify the "Aldi This" scan as Specially Selected Irish Vintage Christmas Pudding 800 g. Saved the supplied pack photo and exact per-100 g panel across product, history and richer nutrition records; verified the product page and history visibly show 24, Bad, with the photo loading.
