@@ -45,7 +45,7 @@ export const getScanInsights = createServerFn({ method: "GET" })
     // Work out scores the same way the history list does; stored scores are often empty.
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { PRODUCT_COLUMNS, rowToProduct } = await import("@/services/products/products.functions");
-    const { calculateFoodScore } = await import("@/services/score/foodScore");
+    const { calculateFoodScore, meetsFoodMinimumData } = await import("@/services/score/foodScore");
     const { calculateCosmeticScore, isCosmeticProduct } = await import("@/services/score/cosmeticScore");
     const { calculateSupplementScore, isSupplementProduct } = await import("@/services/score/supplementScore");
     const productRows: { barcode: string; category: string | null }[] = [];
@@ -56,15 +56,12 @@ export const getScanInsights = createServerFn({ method: "GET" })
       for (const row of rows ?? []) {
         productRows.push({ barcode: row.barcode, category: row.category });
         const product = rowToProduct(row as Parameters<typeof rowToProduct>[0]);
-        const n = product.nutriments;
-        const hasNutrition =
-          n !== undefined &&
-          [n.energyKcal100g, n.sugars100g, n.saturatedFat100g, n.salt100g].some((v) => typeof v === "number");
+        const foodEligible = meetsFoodMinimumData(product);
         const result = isCosmeticProduct(product)
           ? calculateCosmeticScore(product)
           : isSupplementProduct(product)
             ? calculateSupplementScore(product)
-            : hasNutrition
+            : foodEligible
             ? calculateFoodScore(product)
             : null;
         if (result && typeof result.score === "number") liveScores.set(row.barcode, result.score);

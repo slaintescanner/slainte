@@ -75,7 +75,15 @@ function isSeasoning(product: Product): boolean {
 
 /** True for sauces, dressings and condiments, which are eaten by the spoon. */
 function isCondiment(product: Product): boolean {
-  return CONDIMENT_PATTERN.test(classificationText(product));
+  const text = classificationText(product);
+  if (!CONDIMENT_PATTERN.test(text)) return false;
+  // A sweet chilli flavour does not turn a bag of nuts into a sauce. Keep the
+  // cap where an actual condiment word remains after removing that flavour.
+  if (/\b(?:almonds?|cashews?|hazelnuts?|macadamias?|peanuts?|pecans?|pistachios?|walnuts?)\b/i.test(product.name)) {
+    const withoutSweetChilli = product.name.replace(/sweet chill?i/gi, "");
+    if (!CONDIMENT_PATTERN.test(withoutSweetChilli)) return false;
+  }
+  return true;
 }
 
 /** True when a condiment is dense enough per 100 g to be capped at Poor. */
@@ -231,9 +239,11 @@ function isWholeFood(product: Product, additiveTags: string[]): boolean {
 
 /**
  * Minimum label data a food needs before it gets a number: energy, sugars,
- * saturated fat and salt per 100 g, a usable ingredient list and a category.
- * Missing values are never read as zero. A plain fresh food (a carrot, a
- * salmon fillet) has nothing to list, so it only needs the nutrition panel.
+ * saturated fat and salt per 100 g, plus a usable ingredient list. A category
+ * is required for source records, but a confirmed photo of the full label is
+ * enough: the scorer already recognises drinks by name and otherwise uses the
+ * general food scale. Missing values are never read as zero. A plain fresh
+ * food has nothing to list, so it only needs the nutrition panel.
  */
 export function meetsFoodMinimumData(product: Product): boolean {
   if (isPetFood(product)) return false;
@@ -244,7 +254,7 @@ export function meetsFoodMinimumData(product: Product): boolean {
   if (!panel) return false;
   const hasCategory =
     Boolean(product.category?.trim()) || (n.categoryTags?.length ?? 0) > 0;
-  if (!hasCategory) return false;
+  if (!hasCategory && product.source !== "label_photo") return false;
   const text = (product.ingredientsText ?? "").trim();
   const usableIngredients = text.length >= 3 && /\p{L}{3}/u.test(text);
   return usableIngredients || isPlainWholeFood(product) || isSingleIngredientStaple(product);
