@@ -18,6 +18,7 @@ import {
 } from "./thresholds";
 import type { SláinteScoreResult } from "./types";
 import { pasteIsPadded } from "./foodScore";
+import { isElectrolyteProduct } from "./electrolytes";
 
 /**
  * Hand-set hooks for specific packs, keyed by barcode. Used sparingly, when
@@ -532,6 +533,12 @@ export function supplementOneLiner(result: CosmeticScoreResult, product?: Produc
   if (azo) return "The vitamins are fine. The artificial colouring is the problem.";
   if (counts.high >= 2) return `${counts.high} ingredients in here we'd rather not swallow daily.`;
   if (worst) return `The vitamins are fine. The ${worstName?.toLowerCase()} is the problem.`;
+  if (product && isElectrolyteProduct(product)) {
+    if (hasGroup(ingredients, /Electrolyte filler/)) return "Minerals for hydration, with maltodextrin padding out the stick.";
+    if (hasGroup(ingredients, /Artificial sweetener/)) return "A mineral mix, with artificial sweetener doing the flavour work.";
+    if (weakMinerals > 0) return "An electrolyte mix, but the magnesium form could be better.";
+    return "An electrolyte mix with little padding. Whether you need it is another question.";
+  }
   if (gummy && sugars >= 2 && /hair|skin|nail|biotin|beauty/.test(name))
     return "Sweets for your hair, basically. The biotin's real, and so is the sugar.";
   if (gummy && sugars >= 2) return "A sweet with vitamins in it, rather than the other way round.";

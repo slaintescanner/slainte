@@ -373,7 +373,30 @@ export function SupplementsMethodology() {
           </p>
           <p>
             Protein bars, shakes and powders that show a full nutrition panel are scored as food,
-            because that is how you eat them.
+            because that is how you eat them. Electrolyte hydration mixes are an exception: their
+            mineral salts are active ingredients, so they use formulation scoring instead.
+          </p>
+        </Prose>
+        <Prose title="Electrolyte mixes" tone="card">
+          <p>
+            A labelled hydration powder, stick or tablet must list at least two recognised electrolyte
+            mineral groups to take this path. Ordinary mineral waters, soft drinks and protein powders do not.
+            Every ingredient must be recognised before an electrolyte score is shown; an incomplete or
+            unfamiliar formulation does not get a guessed score. Medical rehydration products and
+            carbohydrate-led endurance fuels are not moved onto this path.
+            The same supplement rules apply to fillers, mineral forms and colours, but sodium is not
+            penalised as food salt and the diet-soft-drink sweetener ceiling does not apply.
+          </p>
+          <p>
+            Maltodextrin filler takes away 16 points. Stevia or monk fruit sweeteners take away 4,
+            while the existing 12-point deduction applies to artificial sweeteners. These are transparent
+            formulation choices, not evidence that a plant-derived sweetener is safer. Magnesium oxide
+            takes away 4 points; glycinate and citrate have no form deduction. Similar ingredients use
+            the same repeat weighting shown above.
+          </p>
+          <p>
+            The score does not measure hydration performance, verify mineral doses or recommend a product.
+            Electrolytes are not necessary for everyone, and higher mineral doses do not earn extra points.
           </p>
         </Prose>
         <DataTable

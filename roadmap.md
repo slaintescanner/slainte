@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Give verified electrolyte mixes formulation scoring, keep normal soft drinks on food scoring, update Thirst catalogue/history/swap scores and verify Irish badges and scores: Orange 76, Lemon-Lime 75, Mixed Berry 74. Product pages, signed-in history and desktop checked; 95 tests pass.
+- [ ] Identify Naughty Boy hydration barcode and label before changing its saved score; only its whey protein record was found, awaiting owner's barcode.
+- [ ] Remove stale Liquid I.V. recommendation barcode 00000437 if approved; its unfamiliar formula is now withheld by the electrolyte scorer but its old saved swap score remains, awaiting owner's choice.
+
 - [x] Added Thirst Lemon-Lime, Mixed Berry and Orange with verified 30-stick box barcodes, pack photos, preserved dry labels and explicitly recorded calculations for 6 g in 480 ml water. All three product pages and signed-in history checked at 49, Poor. Fixed E960 stevia-family recognition so the existing sweetened-drink cap applies; ten drink tests pass.
 
 - [x] Added Cassidy's Party Box 450 g (18 x 25 g), barcode 05397136018241, from the four supplied pack photos. Preserved both ingredient lists and exact nutrition panels, using their equal 9-bag average for the 49 Poor score and 25 g serving display. Added the pack photo, declared milk allergen and owner's scan; manual barcode lookup, product page, history, dashboard and swap profile verified at 49 with no browser errors.

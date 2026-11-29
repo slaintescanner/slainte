@@ -40,6 +40,7 @@ import { CosmeticWhatsInside } from "@/components/nura/cosmetic-whats-inside";
 import { CosmeticIngredients } from "@/components/nura/cosmetic-ingredients";
 import { calculateSupplementScore, isSupplementProduct } from "@/services/score/supplementScore";
 import { isMedicineProduct } from "@/services/score/medicine";
+import { isElectrolyteProduct } from "@/services/score/electrolytes";
 
 export function hasNutritionData(product: Product): boolean {
   return meetsFoodMinimumData(product);
@@ -101,7 +102,7 @@ export function ProductScoreView({
     const oneLiner = supplementOneLiner(supplement, product);
     return (
       <div className="space-y-4">
-        <CosmeticScoreHero result={supplement} oneLiner={oneLiner} supplement />
+        <CosmeticScoreHero result={supplement} oneLiner={oneLiner} supplement electrolyte={isElectrolyteProduct(product)} />
         <CosmeticWhatsInside result={supplement} />
         {preview ? null : <CosmeticIngredients items={supplement.ingredients} />}
         {preview ? null : <MethodologyLink category="supplements" />}

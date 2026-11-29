@@ -3,6 +3,7 @@ import { bandFor } from "./thresholds";
 import type { Concern, Confidence } from "./types";
 import type { CosmeticIngredientEntry } from "./cosmeticIngredients";
 import type { CosmeticScoreResult } from "./cosmeticScore";
+import { isElectrolyteProduct } from "./electrolytes";
 
 /**
  * Supplements carry no per 100 g nutrition panel, so they are scored on what
@@ -447,6 +448,7 @@ const FORMAT_WORDS = /capsules?|softgels?|tablets?|caplets?|gummies|effervescent
  * as food and declare it.
  */
 export function isSupplementProduct(product: Product): boolean {
+  if (isElectrolyteProduct(product)) return true;
   const tags = [product.category ?? "", ...(product.nutriments.categoryTags ?? [])].join(" ");
   const name = product.name;
   const all = `${tags} ${name}`;
@@ -471,9 +473,12 @@ export function isSupplementProduct(product: Product): boolean {
 export function calculateSupplementScore(product: Product): SupplementScoreResult | null {
   const text = product.ingredientsText?.trim();
   if (!text) return null;
-  const ingredients = assessSupplementIngredients(text);
+  const electrolyte = isElectrolyteProduct(product);
+  const ingredients = electrolyte ? assessElectrolyteIngredients(text) : assessSupplementIngredients(text);
   if (ingredients.length < MIN_SUPPLEMENT_ENTRIES) return null;
   const knownCount = ingredients.filter((entry) => entry.known).length;
+  // An unfamiliar electrolyte formula cannot earn points from ingredients we have not assessed.
+  if (electrolyte && knownCount !== ingredients.length) return null;
   // A scrap of label text with nothing recognisable is not scored.
   if (knownCount < 2) return null;
 
@@ -488,7 +493,8 @@ export function calculateSupplementScore(product: Product): SupplementScoreResul
     seen.set(group, repeats + 1);
     // Three stearates are one manufacturing choice, not three.
     const repeatWeight = repeats === 0 ? 1 : repeats < 3 ? 0.3 : 0.1;
-    deduction += SUPPLEMENT_DEDUCTION[entry.concern] * repeatWeight;
+    const cost = electrolyte && entry.group === "Electrolyte filler" ? 16 : SUPPLEMENT_DEDUCTION[entry.concern];
+    deduction += cost * repeatWeight;
   }
 
   let score = Math.round(100 - Math.min(deduction, SUPPLEMENT_MAX_DEDUCTION));
@@ -503,6 +509,12 @@ export function calculateSupplementScore(product: Product): SupplementScoreResul
   const confidence: Confidence = knownShare >= 0.8 ? "High" : knownShare >= 0.55 ? "Moderate" : "Low";
 
   const reasons: string[] = [];
+  if (electrolyte) {
+    reasons.push("Electrolyte mix: scored on formulation, not the soft-drink sweetener cap or food salt penalties.");
+    reasons.push("Mineral dose is not a bonus. This score does not establish whether you need it or how well it hydrates you.");
+    if (ingredients.some((entry) => entry.group === "Electrolyte filler"))
+      reasons.push("Maltodextrin filler takes away 16 points; it is not treated as an active mineral.");
+  }
   if (counts.high > 0) {
     reasons.push(
       counts.high === 1
@@ -521,4 +533,30 @@ export function calculateSupplementScore(product: Product): SupplementScoreResul
     reasons.push(`${unratedCount} ingredient${unratedCount > 1 ? "s" : ""} not rated yet.`);
 
   return { score, band: bandFor(score).band, confidence, ingredients, unratedCount, counts, reasons };
+}
+
+/** Context-specific roles; the shared supplement deductions still apply. */
+function assessElectrolyteIngredients(text: string): ReturnType<typeof assessSupplementIngredients> {
+  const parts = splitSupplementIngredients(text).filter((part) =>
+    !/^(?:bulking agents?|acidity regulators?|flavou?r|sweeteners?)$/i.test(part));
+  return parts.map<ReturnType<typeof assessSupplementIngredients>[number]>((name) => {
+    const entry = assessSupplementIngredients(name)[0];
+    if (/maltodextrin/i.test(name)) return {
+      name, displayName: name, known: true, concern: "low", group: "Electrolyte filler", pillar: "excipient",
+      role: "Bulks out the powder", explanation: "A digestible carbohydrate used as a filler. Its position on the label does not reveal its exact dose. This formulation rule deducts 16 points, not a safety warning.",
+    };
+    if (/steviol|stevia|monk fruit|mogroside|\be ?960[a-z]?\b/i.test(name)) return {
+      name, displayName: name, known: true, concern: "low", group: "Electrolyte sweetener", pillar: "delivery",
+      role: "Makes the mineral mix palatable", explanation: "A non-sugar sweetener. It takes away 4 formulation points without the diet-soft-drink cap. Plant origin does not prove it is healthier than other approved sweeteners.",
+    };
+    if (/^(?:sodium chloride|salt|trisodium phosphate|sodium citrate|potassium chloride)$/i.test(name)) return {
+      name, displayName: name, known: true, concern: "none", group: "Electrolyte mineral", pillar: "active",
+      role: "Supplies an electrolyte", explanation: "An active mineral salt, not a food salt penalty. More is not automatically better; follow the serving directions and seek medical advice if you have kidney disease or take medicines affecting electrolytes.",
+    };
+    if (/fruit powder|^(?:lime|lemon|orange|berry|mixed berry|pink lemonade) powder$/i.test(name)) return {
+      name, displayName: name, known: true, concern: "none", group: "Fruit powder", pillar: "delivery",
+      role: "Adds fruit taste", explanation: "Fruit powder used for taste. An unspecified amount does not establish a meaningful fruit serving or health benefit.",
+    };
+    return entry ?? { name, displayName: name, known: false, concern: "none", explanation: "Insufficient ingredient identity to assess." };
+  });
 }

@@ -19,7 +19,7 @@ test("steviol glycoside variants count as one sweetener family", () => {
   assert.deepEqual(sweetenerCodes(["E960", "E960a", "en:e960c"]), ["E960"]);
 });
 
-test("a stevia electrolyte drink is capped at 49 at both labelled dilutions", () => {
+test("the food scorer retains its sweetened-drink ceiling for food-path beverages", () => {
   for (const waterMl of [360, 480]) {
     const product: Product = {
       id: "0646680793049", barcode: "0646680793049",

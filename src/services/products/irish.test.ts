@@ -2,6 +2,13 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { isIrishProduct } from "./irish";
 
+test("Thirst is Irish without matching unrelated thirst brands", () => {
+  assert.equal(isIrishProduct({ brand: "Thirst" }), true);
+  assert.equal(isIrishProduct({ brand: "Thirst Life" }), true);
+  assert.equal(isIrishProduct({ brand: "Thirstea" }), false);
+  assert.equal(isIrishProduct({ brand: "Thirst Other Company" }), false);
+});
+
 test("Shines tinned fish is recognised as an Irish brand", () => {
   for (const brand of ["Shines", "SHINES", "shines", " Shines ", "Shines Seafood", "Shine's Seafoods"]) {
     assert.equal(isIrishProduct({ brand }), true, brand);
