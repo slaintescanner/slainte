@@ -54,14 +54,20 @@ export function shortProductName(product: {
   });
 
   let short = kept.length >= 2 ? kept : parts;
-  if (short.length > MAX_WORDS) short = short.slice(0, MAX_WORDS);
-
+  // Long brand names ("The Happy Pear") should not eat the product's own words.
+  const brandWords = words(brand).length;
+  const limit = MAX_WORDS + Math.max(0, brandWords - 2);
+  if (short.length > limit) short = short.slice(0, limit);
+  // Never end a heading on a dangling connector such as "&" or "and".
+  while (short.length > 2 && /^(&|and|\+|with|in|of|,)$/i.test(short[short.length - 1] ?? "")) {
+    short = short.slice(0, -1);
+  }
 
   let result = short.join(" ");
   if (result.length > MAX_CHARS) {
     const cut = result.slice(0, MAX_CHARS);
     const boundary = cut.lastIndexOf(" ");
-    result = (boundary > 12 ? cut.slice(0, boundary) : cut).trim();
+    result = (boundary > 12 ? cut.slice(0, boundary) : cut).trim().replace(/\s+(&|and|\+|with|of)$/i, "");
   }
 
   return result || (product.name ?? "Product");
