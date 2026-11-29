@@ -55,7 +55,16 @@ export interface IdentifyFound {
   readAs: string;
 }
 
-export type IdentifyResult = IdentifyFound | { ok: false; message: string; readAs?: string | undefined };
+/** What the front photo told us even when no label was found anywhere. */
+export interface FrontRead {
+  productName: string;
+  brand?: string | undefined;
+  imageUrl?: string | undefined;
+}
+
+export type IdentifyResult =
+  | IdentifyFound
+  | { ok: false; message: string; readAs?: string | undefined; front?: FrontRead | undefined };
 
 function nutrimentsFromPer100(per100: Record<string, number | null | undefined> | undefined) {
   const out: Record<string, number> = {};
@@ -218,6 +227,15 @@ export const identifyFromPhoto = createServerFn({ method: "POST" })
     const readAs = [brand, productName, front.sizeText?.trim()].filter(Boolean).join(" ");
     const terms = [brand, productName].filter(Boolean).join(" ");
 
+    // The photo the person just took becomes the product image straight away.
+    const { storePackPhoto } = await import("./packPhoto.server");
+    const photoUrl = await storePackPhoto(barcode, data.image);
+    const frontRead: FrontRead = {
+      productName,
+      ...(brand ? { brand } : {}),
+      ...(photoUrl ? { imageUrl: photoUrl } : {}),
+    };
+
     // 2. The open food databases, searched by brand and name.
     try {
       const { searchOpenFoodFacts } = await import("./sources/offSearch");
@@ -226,7 +244,11 @@ export const identifyFromPhoto = createServerFn({ method: "POST" })
         const { mapOffProduct } = await import("./openFoodFactsAdapter");
         const mapped = mapOffProduct(barcode, fragment.raw as never);
         if (mapped && mapped.ingredientsText) {
-          const product: Product = { ...mapped, source: "web_lookup" };
+          const product: Product = {
+            ...mapped,
+            ...(!mapped.imageUrl && photoUrl ? { imageUrl: photoUrl } : {}),
+            source: "web_lookup",
+          };
           await store({
             barcode,
             product,
@@ -275,7 +297,11 @@ export const identifyFromPhoto = createServerFn({ method: "POST" })
           const { mapOffProduct } = await import("./openFoodFactsAdapter");
           const mapped = mapOffProduct(barcode, raw as never);
           if (mapped) {
-            const product: Product = { ...mapped, source: "web_lookup" };
+            const product: Product = {
+              ...mapped,
+              ...(!mapped.imageUrl && photoUrl ? { imageUrl: photoUrl } : {}),
+              source: "web_lookup",
+            };
             const fieldSources: Record<string, string> = { name: "web_lookup", ingredients: "web_lookup" };
             if (Object.keys(nutriments).length > 0) fieldSources["nutrition"] = "web_lookup";
 
@@ -306,7 +332,8 @@ export const identifyFromPhoto = createServerFn({ method: "POST" })
     return {
       ok: false,
       readAs,
-      message: `We read this as "${readAs}" but couldn't find its ingredients anywhere. Photograph the ingredients panel instead and Sláinte will score it straight away.`,
+      front: frontRead,
+      message: `Got it: "${readAs}". Now snap the ingredients and nutrition panel and Sláinte will score it straight away.`,
     };
   });
 

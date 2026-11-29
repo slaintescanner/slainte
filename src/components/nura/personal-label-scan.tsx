@@ -1,7 +1,7 @@
 /**
  * For a barcode no database carries: the person photographs the label, Sláinte
- * reads it and scores it there and then. Nothing is written to the shared
- * catalogue — this result belongs to the person holding the pack.
+ * reads it, saves it with any name and photo from the front of the pack, and
+ * the product page then shows the score.
  */
 
 import { useRef, useState } from "react";
@@ -10,6 +10,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { Camera, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { readLabelPhoto, type LabelData } from "@/services/products/label.functions";
+import type { FrontRead } from "@/services/products/identify.functions";
 import { saveScan, submitProduct } from "@/services/products/products.functions";
 import type { Product } from "@/services/products/types";
 import { ProductScoreView } from "@/components/nura/product-score-view";
@@ -32,7 +33,7 @@ async function toDataUrl(file: File): Promise<string> {
 }
 
 /** Turns what was read off the pack into a product Sláinte can score. */
-function toProduct(barcode: string, label: LabelData): Product {
+function toProduct(barcode: string, label: LabelData, front?: FrontRead | null): Product {
   const per100 = label.per100g ?? {};
   const number = (value: number | null | undefined) =>
     typeof value === "number" && Number.isFinite(value) ? value : undefined;
@@ -40,8 +41,9 @@ function toProduct(barcode: string, label: LabelData): Product {
   return {
     id: barcode,
     barcode,
-    name: label.productName || label.brand || "This product",
-    ...(label.brand ? { brand: label.brand } : {}),
+    name: front?.productName || label.productName || label.brand || "This product",
+    ...(front?.brand || label.brand ? { brand: (front?.brand || label.brand)! } : {}),
+    ...(front?.imageUrl ? { imageUrl: front.imageUrl } : {}),
     ...(label.ingredientsText ? { ingredientsText: label.ingredientsText } : {}),
     additives: [],
     nutriments: {
@@ -63,7 +65,7 @@ function toProduct(barcode: string, label: LabelData): Product {
   };
 }
 
-export function PersonalLabelScan({ barcode }: { barcode: string }) {
+export function PersonalLabelScan({ barcode, front }: { barcode: string; front?: FrontRead | null }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [product, setProduct] = useState<Product | null>(null);
@@ -79,8 +81,11 @@ export function PersonalLabelScan({ barcode }: { barcode: string }) {
     },
     onSuccess: (result) => {
       if (result.ok) {
-        setProduct(toProduct(barcode, result.label));
+        const next = toProduct(barcode, result.label, front);
+        setProduct(next);
         setError(null);
+        // Saved in one go: the product page then reloads with the score.
+        save.mutate(next);
       } else {
         setError(result.message);
       }
@@ -90,14 +95,14 @@ export function PersonalLabelScan({ barcode }: { barcode: string }) {
 
   // Only what the photo actually showed is written, and only when asked.
   const save = useMutation({
-    mutationFn: async () => {
-      if (!product) return;
+    mutationFn: async (product: Product) => {
       await submit({
         data: {
           barcode,
           name: product.name,
           ...(product.brand ? { brand: product.brand } : {}),
           ...(product.ingredientsText ? { ingredientsText: product.ingredientsText } : {}),
+          ...(product.imageUrl ? { imageUrl: product.imageUrl } : {}),
           nutriments: product.nutriments,
           source: "label_photo" as const,
         },
@@ -128,10 +133,10 @@ export function PersonalLabelScan({ barcode }: { barcode: string }) {
           <Button
             type="button"
             disabled={save.isPending || save.isSuccess}
-            onClick={() => save.mutate()}
+            onClick={() => save.mutate(product)}
             className="h-12 rounded-full px-7 text-base font-bold"
           >
-            {save.isPending ? "Saving…" : save.isSuccess ? "Saved" : "Save this product"}
+            {save.isPending ? "Saving and scoring" : save.isSuccess ? "Saved" : "Try saving again"}
           </Button>
           {save.isSuccess ? (
             <p className="text-xs text-muted-foreground">Saved to your scans.</p>
@@ -168,8 +173,8 @@ export function PersonalLabelScan({ barcode }: { barcode: string }) {
         </h2>
       </div>
       <p className="text-sm text-muted-foreground">
-        Take a photo of the ingredients, and the nutrition panel if there is one. Sláinte will read it
-        and score it straight away, just for you.
+        Take a photo of the ingredients, and the nutrition panel if there is one. Sláinte will read it,
+        save it and score it straight away.
       </p>
 
       <input

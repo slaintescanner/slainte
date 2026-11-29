@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useServerFn } from "@tanstack/react-start";
 import { getProductByBarcode, saveScan, submitProduct } from "@/services/products/products.functions";
-import { lookupByBarcode } from "@/services/products/identify.functions";
+import { lookupByBarcode, type FrontRead } from "@/services/products/identify.functions";
 import type { Product } from "@/services/products/types";
 import { shortProductName } from "@/services/products/displayName";
 import { calculateFoodScore } from "@/services/score/foodScore";
@@ -255,6 +255,7 @@ function AddProduct({ barcode }: { barcode: string }) {
   });
 
   const [showForm, setShowForm] = useState(false);
+  const [front, setFront] = useState<FrontRead | null>(null);
 
   if (lookup.isPending) {
     return (
@@ -278,9 +279,9 @@ function AddProduct({ barcode }: { barcode: string }) {
       </div>
 
 
-      <FrontPhotoIdentify barcode={barcode} />
+      <FrontPhotoIdentify barcode={barcode} front={front} onFrontRead={setFront} />
 
-      <PersonalLabelScan barcode={barcode} />
+      <PersonalLabelScan barcode={barcode} front={front} />
 
       {!showForm ? (
         <div className="flex flex-col items-center gap-3">

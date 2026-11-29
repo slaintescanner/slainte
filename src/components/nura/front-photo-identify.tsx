@@ -9,7 +9,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Loader2, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { identifyFromPhoto, type IdentifyFound } from "@/services/products/identify.functions";
+import { identifyFromPhoto, type FrontRead, type IdentifyFound } from "@/services/products/identify.functions";
 import { saveScan } from "@/services/products/products.functions";
 
 import { ProductScoreView } from "@/components/nura/product-score-view";
@@ -32,7 +32,15 @@ async function toDataUrl(file: File): Promise<string> {
   return canvas.toDataURL("image/jpeg", 0.82);
 }
 
-export function FrontPhotoIdentify({ barcode }: { barcode: string }) {
+export function FrontPhotoIdentify({
+  barcode,
+  front,
+  onFrontRead,
+}: {
+  barcode: string;
+  front?: FrontRead | null;
+  onFrontRead?: (front: FrontRead) => void;
+}) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [found, setFound] = useState<IdentifyFound | null>(null);
@@ -54,6 +62,7 @@ export function FrontPhotoIdentify({ barcode }: { barcode: string }) {
       } else {
         setFound(null);
         setError(result.message);
+        if (result.front) onFrontRead?.(result.front);
       }
     },
     onError: () => setError("That lookup didn't work. Please try again."),
@@ -123,6 +132,23 @@ export function FrontPhotoIdentify({ barcode }: { barcode: string }) {
     );
   }
 
+
+  if (front) {
+    return (
+      <section className="space-y-3 rounded-2xl border border-border bg-card p-6 text-center">
+        <ProductImage
+          src={front.imageUrl}
+          alt={front.productName}
+          className="mx-auto h-32 w-32 rounded-2xl border border-border p-3"
+        />
+        <h2 className="text-xl font-bold tracking-tight">{front.productName}</h2>
+        {front.brand ? <p className="text-sm font-bold text-muted-foreground">{front.brand}</p> : null}
+        <p className="text-sm text-muted-foreground">
+          Got the name and photo. Now snap the ingredients and nutrition panel below.
+        </p>
+      </section>
+    );
+  }
 
   return (
     <section className="space-y-4 rounded-2xl border border-border bg-card p-6 text-center">
