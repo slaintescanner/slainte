@@ -1,5 +1,7 @@
-import { Beef, Candy, Droplet, Flame, FlaskConical, Soup, Wheat, WheatOff } from "lucide-react";
+import { useRef, useState, type ReactNode } from "react";
+import { Beef, Candy, ChevronDown, Droplet, Flame, FlaskConical, Soup, Wheat, WheatOff } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { sweetenerCountOf } from "@/services/score/additives";
 import type {
   NutrientIcon,
   NutrientPanelRow,
@@ -110,9 +112,13 @@ function NutrientRows({ rows }: { rows: NutrientPanelRow[] }) {
 function AdditiveRow({
   row,
   additives,
+  open,
+  onOpenChange,
 }: {
   row: NutrientPanelRow;
   additives: IngredientAssessment[];
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
 }) {
   const sorted = [...additives].sort(
     (a, b) => ADDITIVE_ORDER.indexOf(a.concern) - ADDITIVE_ORDER.indexOf(b.concern),
@@ -125,7 +131,13 @@ function AdditiveRow({
     );
   }
   return (
-    <Accordion type="single" collapsible className="rounded-2xl border border-border px-4">
+    <Accordion
+      type="single"
+      collapsible
+      value={open ? "additives" : ""}
+      onValueChange={(value) => onOpenChange(value === "additives")}
+      className="rounded-2xl border border-border px-4"
+    >
       <AccordionItem value="additives" className="border-0">
         <AccordionTrigger className="min-w-0 py-3 hover:no-underline [&>svg]:hidden">
           <RowBody row={row} />
@@ -147,22 +159,63 @@ function AdditiveRow({
   );
 }
 
+/**
+ * Shown in "Watch out for" when the macro table has nothing to flag but the
+ * label still declares additives. Opening it reveals the breakdown underneath.
+ */
+function AdditiveCallout({
+  total,
+  sweeteners,
+  concern,
+  onOpen,
+}: {
+  total: number;
+  sweeteners: number;
+  concern: Concern;
+  onOpen: () => void;
+}) {
+  const tone = additiveTone(concern);
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className={`mt-3 w-full rounded-xl border bg-background p-3 text-left transition-colors hover:bg-muted ${tone.ring}`}
+    >
+      <span className="flex items-center justify-between gap-2">
+        <span className={`text-sm font-bold ${tone.text}`}>Additives and sweeteners</span>
+        <ChevronDown className={`h-4 w-4 shrink-0 ${tone.text}`} aria-hidden />
+      </span>
+      <span className="block pt-1 text-sm leading-relaxed text-muted-foreground">
+        {total === 1 ? "One additive declared" : `${total} additives declared`}
+        {sweeteners > 0
+          ? sweeteners === 1
+            ? ", including one artificial sweetener"
+            : `, including ${sweeteners} artificial sweeteners`
+          : ""}
+        . Open the breakdown to see what each one does.
+      </span>
+    </button>
+  );
+}
+
 function Column({
   heading,
   accent,
   rows,
   empty,
+  callout,
 }: {
   heading: string;
   accent: string;
   rows: NutrientPanelRow[];
   empty: string;
+  callout?: ReactNode;
 }) {
   return (
     <div className="min-w-0 rounded-2xl border border-border px-4 pb-2 pt-3">
       <h3 className={`border-b-2 pb-2 text-sm font-bold ${accent}`}>{heading}</h3>
       {rows.length === 0 ? (
-        <p className="py-3 text-sm text-muted-foreground">{empty}</p>
+        callout ?? <p className="py-3 text-sm text-muted-foreground">{empty}</p>
       ) : (
         <NutrientRows rows={rows} />
       )}
@@ -202,9 +255,23 @@ export function WhatsInside({
   const additiveRow = [...positives, ...negatives].find(isAdditive);
   const good = positives.filter((row) => !isAdditive(row));
   const watch = negatives.filter((row) => !isAdditive(row));
+  const [additivesOpen, setAdditivesOpen] = useState(false);
+  const additiveSection = useRef<HTMLDivElement | null>(null);
   if (good.length === 0 && watch.length === 0 && !additiveRow) return null;
 
   const showSwitch = mode !== undefined && onModeChange !== undefined;
+  const sweeteners = sweetenerCountOf(additives);
+  // A clean macro table must not claim "Nothing significant" while the additive
+  // drawer underneath it lists several, so point the reader at that drawer.
+  const showAdditiveCallout =
+    watch.length === 0 && additiveRow !== undefined && additives.length > 0;
+  const additiveConcern: Concern = additives.some((item) => item.concern === "high")
+    ? "high"
+    : "moderate";
+  const openAdditives = () => {
+    setAdditivesOpen(true);
+    additiveSection.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
 
   return (
     <section className="@container rounded-3xl border border-border bg-card px-5 py-6 sm:px-7">
@@ -260,11 +327,26 @@ export function WhatsInside({
           accent="border-risk-moderate text-risk-moderate"
           rows={watch}
           empty="Nothing significant."
+          callout={
+            showAdditiveCallout ? (
+              <AdditiveCallout
+                total={additives.length}
+                sweeteners={sweeteners}
+                concern={additiveConcern}
+                onOpen={openAdditives}
+              />
+            ) : undefined
+          }
         />
       </div>
       {additiveRow ? (
-        <div className="pt-4">
-          <AdditiveRow row={additiveRow} additives={additives} />
+        <div className="pt-4" ref={additiveSection}>
+          <AdditiveRow
+            row={additiveRow}
+            additives={additives}
+            open={additivesOpen}
+            onOpenChange={setAdditivesOpen}
+          />
         </div>
       ) : null}
     </section>

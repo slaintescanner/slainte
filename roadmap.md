@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Stop the empty "Watch out for" line on the GetPRO pouch from hiding its additives: the column now shows "Additives and sweeteners, 4 additives declared, including 2 artificial sweeteners" and opening it reveals the E950 and E955 breakdown. Restored the pouch's official 19-ingredient label after an external refresh had overwritten it with Open Food Facts figures. Four sweetener-count tests pass; 100 scoring tests pass; mobile checks on the pouch, Glenisk natural yogurt and chocolate almond clusters.
+
 - [x] Scored GetPRO Forest Fruits Yogurt Pouch 49 Poor with the official 19-ingredient label, supplied pack render and owner-chosen Leaving Cert hook. Added the repeat-safe owner scan and Irish Glenisk 91 Excellent swap; verified the mobile product page, loaded photo, first history card and 42-point swap gain. 105 scoring tests pass; repeat import retained one handoff scan.
 
 - [x] Applied all six supplied Supernature labels to existing records, including exact catalogue-matched covered almonds 5391534340270. All calculate 24 Bad per 100 g. Corrected hazelnut cluster to 17 g in a 34 g pack, preserved unknown fibre and manufacture, recorded allergens and Irish brand status. Repeated the import safely and verified six new history entries, six product pages, Irish badges and the 106 kcal / 3.74 g sugar cluster display. 17 tests pass. Brand recognition needs publishing for the live site.

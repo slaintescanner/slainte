@@ -272,6 +272,18 @@ export function containsSweetener(additiveTags: string[]): boolean {
 }
 
 /**
+ * Artificial sweeteners among additives that have already been assessed.
+ * Polyols such as sorbitol carry the same master category but are not intense
+ * sweeteners, so the count comes from the canonical code list, not the category.
+ */
+export function sweetenerCountOf(assessments: IngredientAssessment[]): number {
+  if (assessments.length === 0) return 0;
+  return sweetenerCodes(
+    assessments.flatMap((item) => [item.ingredient, item.normalizedName]),
+  ).length;
+}
+
+/**
  * Escalating but capped penalty for artificial sweeteners. Applied to the final
  * score, because a sweetener blend is a property of the whole product rather
  * than of its nutrition table.
