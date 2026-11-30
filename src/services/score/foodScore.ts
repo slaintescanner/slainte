@@ -3,6 +3,7 @@ import { isPetFood } from "@/services/products/petFood";
 import { claimsPalmOilFree } from "./summary";
 import { reviewedFestiveCeiling } from "./festiveGroup";
 import { wholeFoodTreatScore } from "./wholeFoodTreat";
+import { processedYogurtReasons } from "./processedReasons";
 import {
   additivesFromIngredients,
   assessAdditives,
@@ -627,10 +628,9 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     additives: flagged,
     flaggedIngredients: flagged.filter((item) => item.concern !== "none"),
     criticalFlag: flagged.some((item) => item.concern === "high"),
-    reasons: (doubleSweetenedYogurt
-      ? [`Processed yogurt with ${sweeteners.length} artificial sweeteners and ${industrial.length} industrial ingredients is capped at 49 Poor.`]
-      : []
-    ).concat(treatScore !== null
+    reasons: doubleSweetenedYogurt
+      ? processedYogurtReasons(product, finalScore, scoreBand(finalScore), flagged, sweeteners, industrial)
+      : ([] as string[]).concat(treatScore !== null
       ? ["Whole-food treat: mostly whole nuts with a short kitchen ingredient list and no additives, so it is not capped like industrial confectionery."]
       : []
     ).concat(culinaryPaste

@@ -38,7 +38,12 @@ test("GetPRO Forest Fruits is capped at 49 Poor and uses the owner-chosen hook",
   assert.equal(result.sweetenerCount, 2);
   assert.equal(result.sweetenerPenalty, 12);
   assert.ok(result.additives.every((additive) => additive.evidenceLevel !== "insufficient"));
-  assert.ok(result.reasons.some((reason) => reason.includes("capped at 49 Poor")));
+  assert.deepEqual(result.reasons, [
+    "Capped at 49 Poor for heavy processing and 2 artificial sweeteners.",
+    "19 ingredients in a yogurt pouch, bulked with modified starch and pectin.",
+    "Low sugar (2.8g) is simulated with Acesulfame K and Sucralose.",
+    "24g of protein per pouch does not disguise an engineered recipe.",
+  ]);
   assert.equal(productOneLiner(getpro, result), "More chemistry than a Leaving Cert exam.");
 });
 
