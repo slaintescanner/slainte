@@ -13,6 +13,9 @@ const expected = [
   [601, 49, 20, 32, 28, 9, 0.003],
 ];
 
+// Owner-approved spread: more nut and protein up, more sugar, sat fat and energy down.
+const expectedScores = [57, 58, 55, 56, 59, 54];
+
 SUPERNATURE_LABELS.forEach((label, i) => {
   test(`${label.name} scores the supplied per-100-g panel`, () => {
     const p = supernatureProduct(label);
@@ -22,8 +25,8 @@ SUPERNATURE_LABELS.forEach((label, i) => {
     assert.equal(n.fibre100g, undefined);
     assert.equal(p.additives.length, 0);
     assert.equal(calculateFoodScore(p).sweetenerCount, 0);
-    assert.equal(calculateFoodScore(p).score, 24);
-    assert.equal(calculateFoodScore(p).band, "Bad");
+    assert.equal(calculateFoodScore(p).score, expectedScores[i]);
+    assert.equal(calculateFoodScore(p).band, "Good");
   });
 });
 
@@ -45,4 +48,9 @@ test("covered almonds keep their own catalogue identity and 38 g pack", () => {
   assert.equal(covered.barcode, "5391534340270");
   assert.equal(covered.pack, 38);
   assert.notEqual(covered.barcode, clusters.barcode);
+});
+test("a dairy milk style bar stays outside the whole-food treat rule", () => {
+  const p = supernatureProduct(SUPERNATURE_LABELS[0]!);
+  p.ingredientsText = "Sugar, cocoa butter, peanuts (40%), milk powder, emulsifier (soya lecithin).";
+  assert.equal(calculateFoodScore(p).score <= 29, true);
 });

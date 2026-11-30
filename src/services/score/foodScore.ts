@@ -2,6 +2,7 @@ import type { Product } from "@/services/products/types";
 import { isPetFood } from "@/services/products/petFood";
 import { claimsPalmOilFree } from "./summary";
 import { reviewedFestiveCeiling } from "./festiveGroup";
+import { wholeFoodTreatScore } from "./wholeFoodTreat";
 import {
   additivesFromIngredients,
   assessAdditives,
@@ -574,7 +575,10 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     flagged.filter((item) => item.concern !== "none").length,
     sweeteners.length,
   );
-  const finalScore = culinaryPaste ? Math.max(score, culinaryPasteFloor(product)) : score;
+  const treatScore = wholeFoodTreatScore(product);
+  const finalScore = treatScore !== null
+    ? treatScore
+    : culinaryPaste ? Math.max(score, culinaryPasteFloor(product)) : score;
 
 
   const n = product.nutriments;
@@ -606,7 +610,10 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     additives: flagged,
     flaggedIngredients: flagged.filter((item) => item.concern !== "none"),
     criticalFlag: flagged.some((item) => item.concern === "high"),
-    reasons: (culinaryPaste
+    reasons: (treatScore !== null
+      ? ["Whole-food treat: mostly whole nuts with a short kitchen ingredient list and no additives, so it is not capped like industrial confectionery."]
+      : []
+    ).concat(culinaryPaste
       ? ["Clean culinary paste: real aromatics with no flagged additives, used by the spoonful, so its salt is spread across the whole dish."]
       : []
     ).concat(category === "beverage" && drinkSugars === null && isLiveFermentedDrink(product)

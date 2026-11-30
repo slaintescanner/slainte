@@ -46,6 +46,13 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   "0646680793063": "Irish hydration, heavyweight approved.",
   "5060751994619": "Mostly whey protein, with two sweeteners for flavour.",
   "5056569903158": "Whey and collagen, with sucralose for sweetness.",
+  // Supernature, owner-chosen hooks.
+  "5391534340027": "Only four ingredients. Still chocolate, but with none of the nonsense.",
+  "5391534340263": "Still a heavy treat, but about as clean as chocolate gets.",
+  "5391534340003": "Just 4 real ingredients and zero junk. A proper treat done right.",
+  "5391534340256": "Dublin-born chocolate made with just four real ingredients.",
+  "5391534340010": "An Irish brand showing you only need four ingredients to make chocolate.",
+  "5391534340270": "4 kitchen ingredients from a Dublin brand.",
 };
 
 /** Everything the pack calls itself, lowercased, for the claim rules. */
