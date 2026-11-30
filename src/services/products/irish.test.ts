@@ -39,3 +39,8 @@ test("Thanks Plants, Velvet Cloud and BiaSol are recognised as Irish brands", ()
   }
   assert.equal(isIrishProduct({ brand: "Biasolo" }), false);
 });
+
+test("owner-confirmed Irish barcode shows the badge without a brand", () => {
+  assert.equal(isIrishProduct({ brand: null, barcode: "0040835256937" }), true);
+  assert.equal(isIrishProduct({ brand: null, barcode: "0040835256938" }), false);
+});
