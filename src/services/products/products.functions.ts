@@ -141,7 +141,12 @@ export const getProductByBarcode = createServerFn({ method: "POST" })
       // The cache answers immediately, every time. Records are refreshed only
       // when the person on the product page asks for a fresh read — a scan
       // never waits on the live sources for a product Sláinte already knows.
-      const userWritten = row.source === "community" || row.source === "label_photo";
+      // Verified labels (scans, community edits, manufacturer handoffs) never get
+      // overwritten by a scrape of an older or incomplete record.
+      const userWritten =
+        row.source === "community" ||
+        row.source === "label_photo" ||
+        row.source === "brand_published";
       if (data.forceRefresh && !userWritten) {
         try {
           const fresh = await resolveProduct(barcode);

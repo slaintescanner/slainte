@@ -272,7 +272,9 @@ export function buildNutrientPanel(
           ? "Contains additives to avoid"
           : moderate > 0
             ? "Contains additives worth a look"
-            : "Additives with no attention flags",
+            : result.additives.some((item) => item.concern === "low")
+              ? lowVerdict(result.additives)
+              : "Additives with no attention flags",
       concern,
       expandable: "additives",
     });
@@ -372,4 +374,14 @@ export function panelForServing(
       };
     });
   return { negatives: scaleRows(panel.negatives), positives: scaleRows(panel.positives) };
+}
+
+/** Low-attention additives are named, so the header never contradicts the badges beneath it. */
+function lowVerdict(additives: { concern: string; functionalClass?: string | null | undefined }[]): string {
+  const low = additives.filter((item) => item.concern === "low");
+  const sweet = low.filter((item) => /sweeten/i.test(item.functionalClass ?? "")).length;
+  if (sweet === low.length) {
+    return `${sweet === 1 ? "1 sweetener" : `${sweet} sweeteners`} to note, no high-risk flags`;
+  }
+  return `${low.length === 1 ? "1 additive" : `${low.length} additives`} to note, no high-risk flags`;
 }
