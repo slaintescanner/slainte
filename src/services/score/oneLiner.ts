@@ -44,6 +44,8 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   "0646680793025": "A real Irish electrolyte company.",
   "0646680793049": "Built by an Irish heavyweight boxer.",
   "0646680793063": "Irish hydration, heavyweight approved.",
+  "5060751994619": "Mostly whey protein, with two sweeteners for flavour.",
+  "5056569903158": "Whey and collagen, with sucralose for sweetness.",
 };
 
 /** Everything the pack calls itself, lowercased, for the claim rules. */

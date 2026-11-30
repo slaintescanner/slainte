@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Cleaned up six photographed products with short pack-based names, supplied photos and fresh scans at the top of the owner's history. Rated anthocyanins, removed garbled whey text, aligned Bloom with its saved photographed panel and corrected both protein hooks. All six product pages and history checked on mobile with photos loading and unchanged scores 75, 62, 74, 70, 64, 57. No Irish badge inferred; Optimum Nutrition has an Irish parent but is not Irish-origin. Current physical back labels remain unverified; code changes not published.
+
 - [x] Give verified electrolyte mixes formulation scoring, keep normal soft drinks on food scoring, update Thirst catalogue/history/swap scores and verify Irish badges and scores: Orange 76, Lemon-Lime 75, Mixed Berry 74. Product pages, signed-in history and desktop checked; 95 tests pass.
 - [x] Correct Citrus Dream scan 5061071620769 to Naughty Boy electrolytes, assess all saved ingredients and verify product/history score 80, Excellent. Existing formula preserved rather than replacing it with the manufacturer's newer representative formula.
 - [x] Remove the approved stale Liquid I.V. recommendation barcode 00000437; confirmed no recommendation row remains, with catalogue and history untouched.

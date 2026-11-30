@@ -36,6 +36,14 @@ interface KnownCosmeticIngredient {
 
 /** Ordered: the first match wins, so put specific patterns before general ones. */
 const KNOWN: KnownCosmeticIngredient[] = [
+  {
+    match: /^anthocyanins?$/i,
+    name: "Anthocyanins",
+    concern: "none",
+    role: "Plant-derived colour",
+    explanation:
+      "Plant pigments that give berries and other plants their red, purple or blue colour. Used to colour this formula, with no established concern at cosmetic-use levels.",
+  },
   // ---- Absorbent hygiene materials: pads, liners, tampons, nappies ----
   {
     match: /odour[- ]neutralis|odor[- ]neutraliz|odour control|fragrance layer/i,
