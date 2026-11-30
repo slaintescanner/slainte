@@ -8,7 +8,7 @@ const IRISH_PRODUCED_BRANDS =
   /\b(tayto|hunky dorys|o'?donnells|keogh'?s|largo|flahavan'?s|kerrygold|avonmore|glenisk|dubliner|brennans|barry'?s tea|denny|galtee|clonakilty|ballymaloe|cully ?(&|and) ?sully|chivers|odlums|kilmeaden|charleville|dairygold|connacht gold|tirlán|tirlan|ballygowan|tipperary water|club orange|butlers|lily o'?brien'?s|the happy pear|broderick'?s|kinvara|voya|seavite|ballyfree|green isle|goodfellas|batchelors|carrolls|brady'?s|mccambridge|pat the baker|irish pride|ballyhoura|boyne valley|knockanore|cashel blue|gubbeen|glenilen|mileeven|oatfield|feighery'?s farm|skelligs(?: chocolate)?|second street bakeshop|thanks plants|velvet cloud(?: sheep'?s milk)?|bia ?sol)\b/i;
 
 /** All About (Galway kombucha and live soda), matched exactly so other "all about" brands are not caught. */
-const IRISH_EXACT_BRANDS = /^(?:all about\.?( kombucha)?|thirst(?: life)?)$/i;
+const IRISH_EXACT_BRANDS = /^(?:all about\.?( kombucha)?|thirst(?: life)?|super ?nature)$/i;
 
 /** Verified Irish seafood businesses; exact matches avoid unrelated "Shine" cleaners. */
 const IRISH_SEAFOOD_BRANDS = /^(shines(?: seafood(?:s)?)?|shine['’]s(?: seafood(?:s)?)?|goatsbridge(?: trout(?: farm)?)?)$/i;

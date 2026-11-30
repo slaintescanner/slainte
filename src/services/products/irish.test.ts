@@ -2,6 +2,12 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { isIrishProduct } from "./irish";
 
+test("Supernature is an Irish brand without matching unrelated names", () => {
+  assert.equal(isIrishProduct({ brand: "Supernature" }), true);
+  assert.equal(isIrishProduct({ brand: "Super Nature" }), true);
+  assert.equal(isIrishProduct({ brand: "Supernature Other Company" }), false);
+});
+
 test("Thirst is Irish without matching unrelated thirst brands", () => {
   assert.equal(isIrishProduct({ brand: "Thirst" }), true);
   assert.equal(isIrishProduct({ brand: "Thirst Life" }), true);

@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Applied all six supplied Supernature labels to existing records, including exact catalogue-matched covered almonds 5391534340270. All calculate 24 Bad per 100 g. Corrected hazelnut cluster to 17 g in a 34 g pack, preserved unknown fibre and manufacture, recorded allergens and Irish brand status. Repeated the import safely and verified six new history entries, six product pages, Irish badges and the 106 kcal / 3.74 g sugar cluster display. 17 tests pass. Brand recognition needs publishing for the live site.
+
 - [x] Cleaned up six photographed products with short pack-based names, supplied photos and fresh scans at the top of the owner's history. Rated anthocyanins, removed garbled whey text, aligned Bloom with its saved photographed panel and corrected both protein hooks. All six product pages and history checked on mobile with photos loading and unchanged scores 75, 62, 74, 70, 64, 57. No Irish badge inferred; Optimum Nutrition has an Irish parent but is not Irish-origin. Current physical back labels remain unverified; code changes not published.
 
 - [x] Give verified electrolyte mixes formulation scoring, keep normal soft drinks on food scoring, update Thirst catalogue/history/swap scores and verify Irish badges and scores: Orange 76, Lemon-Lime 75, Mixed Berry 74. Product pages, signed-in history and desktop checked; 95 tests pass.
