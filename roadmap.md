@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Scored GetPRO Forest Fruits Yogurt Pouch 49 Poor with the official 19-ingredient label, supplied pack render and owner-chosen Leaving Cert hook. Added the repeat-safe owner scan and Irish Glenisk 91 Excellent swap; verified the mobile product page, loaded photo, first history card and 42-point swap gain. 105 scoring tests pass; repeat import retained one handoff scan.
+
 - [x] Applied all six supplied Supernature labels to existing records, including exact catalogue-matched covered almonds 5391534340270. All calculate 24 Bad per 100 g. Corrected hazelnut cluster to 17 g in a 34 g pack, preserved unknown fibre and manufacture, recorded allergens and Irish brand status. Repeated the import safely and verified six new history entries, six product pages, Irish badges and the 106 kcal / 3.74 g sugar cluster display. 17 tests pass. Brand recognition needs publishing for the live site.
 
 - [x] Cleaned up six photographed products with short pack-based names, supplied photos and fresh scans at the top of the owner's history. Rated anthocyanins, removed garbled whey text, aligned Bloom with its saved photographed panel and corrected both protein hooks. All six product pages and history checked on mobile with photos loading and unchanged scores 75, 62, 74, 70, 64, 57. No Irish badge inferred; Optimum Nutrition has an Irish parent but is not Irish-origin. Current physical back labels remain unverified; code changes not published.

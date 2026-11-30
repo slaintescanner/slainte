@@ -46,6 +46,7 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   "0646680793063": "Irish hydration, heavyweight approved.",
   "5060751994619": "Mostly whey protein, with two sweeteners for flavour.",
   "5056569903158": "Whey and collagen, with sucralose for sweetness.",
+  "5060360507750": "More chemistry than a Leaving Cert exam.",
   // Supernature, owner-chosen hooks.
   "5391534340027": "Only four ingredients. Still chocolate, but with none of the nonsense.",
   "5391534340263": "Still a heavy treat, but about as clean as chocolate gets.",

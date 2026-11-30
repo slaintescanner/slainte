@@ -204,6 +204,21 @@ function looksLikeBeverage(product: Product): boolean {
   return BEVERAGE_NAME_PATTERN.test([product.name, product.brand].filter(Boolean).join(" "));
 }
 
+const YOGURT_PATTERN = /\byog(?:h)?urts?\b|\bquark\b|\bskyr\b|\bfromage\s+frais\b/i;
+
+/** A heavily engineered yogurt cannot use protein to offset two artificial sweeteners. */
+function isDoubleSweetenedProcessedYogurt(
+  product: Product,
+  sweetenerCount: number,
+  industrialCount: number,
+): boolean {
+  return (
+    sweetenerCount >= 2 &&
+    industrialCount >= 3 &&
+    YOGURT_PATTERN.test(classificationText(product))
+  );
+}
+
 
 /**
  * True for an unprocessed, additive-free food with a single ingredient, such as
@@ -514,6 +529,8 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
   // A sweetener-only drink offers nothing nutritionally, so it sits with the
   // lower sugar-tax drinks and is never presented as Good.
   if (sweeteners.length > 0 && category === "beverage") ceilings.push(SCORE_CAPS.sweetDrinkMax);
+  const doubleSweetenedYogurt = isDoubleSweetenedProcessedYogurt(product, sweeteners.length, industrial.length);
+  if (doubleSweetenedYogurt) ceilings.push(SCORE_CAPS.sweetenedYogurtMax);
   if (isDenseCondiment(product)) ceilings.push(SCORE_CAPS.condimentMax);
   if (isDenseSnack(product)) ceilings.push(SCORE_CAPS.snackMax);
   if (isDenseSweetBakery(product)) {
@@ -610,7 +627,10 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     additives: flagged,
     flaggedIngredients: flagged.filter((item) => item.concern !== "none"),
     criticalFlag: flagged.some((item) => item.concern === "high"),
-    reasons: (treatScore !== null
+    reasons: (doubleSweetenedYogurt
+      ? [`Processed yogurt with ${sweeteners.length} artificial sweeteners and ${industrial.length} industrial ingredients is capped at 49 Poor.`]
+      : []
+    ).concat(treatScore !== null
       ? ["Whole-food treat: mostly whole nuts with a short kitchen ingredient list and no additives, so it is not capped like industrial confectionery."]
       : []
     ).concat(culinaryPaste

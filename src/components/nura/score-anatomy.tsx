@@ -65,6 +65,10 @@ const rules = [
     why: "Swapping sugar for sweeteners is not the same as a genuinely good product, so it is never shown as Excellent.",
   },
   {
+    rule: `Yogurts with two artificial sweeteners and three or more industrial ingredients stop at ${SCORE_CAPS.sweetenedYogurtMax}`,
+    why: "A high-protein claim does not outweigh a heavily engineered recipe.",
+  },
+  {
     rule: `Dense sauces, dressings and condiments stop at ${SCORE_CAPS.condimentMax}`,
     why: "Per 100 g figures flatter things eaten by the spoonful.",
   },

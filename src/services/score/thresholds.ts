@@ -135,6 +135,8 @@ export const SCORE_CAPS = {
   nutritionHeadroom: 15,
   /** An artificially sweetened product is never presented as Excellent. */
   sweetenedMax: 74,
+  /** A processed yogurt with two or more artificial sweeteners is never presented as Good. */
+  sweetenedYogurtMax: 49,
   /** A dense sauce, dressing or condiment is never presented as Good. */
   condimentMax: 49,
   /** A fried or extruded savoury snack is never presented as Good. */
