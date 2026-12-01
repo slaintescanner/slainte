@@ -6,11 +6,9 @@ export type ScoreHighlight = { label: string; concern: "good" | "neutral" | "war
 
 export function ScoreHero({
   result,
-  highlights,
   oneLiner,
 }: {
   result: SláinteScoreResult;
-  highlights: ScoreHighlight[];
   /** Product-specific headline sentence; falls back to the band verdict. */
   oneLiner?: string | undefined;
 }) {
@@ -49,24 +47,6 @@ export function ScoreHero({
             </p>
           ) : null}
 
-          {highlights.length > 0 ? (
-            <ul className="flex flex-wrap justify-center gap-2 pt-4 @md:justify-start">
-              {highlights.map((item) => (
-                <li
-                  key={item.label}
-                  className={`rounded-xl border px-3 py-2 text-xs font-bold ${
-                    item.concern === "warning"
-                      ? "border-risk-moderate/40 bg-risk-moderate/10 text-foreground"
-                      : item.concern === "good"
-                        ? "border-border bg-risk-free/10 text-foreground"
-                        : "border-border bg-muted text-foreground"
-                  }`}
-                >
-                  {item.label}
-                </li>
-              ))}
-            </ul>
-          ) : null}
         </div>
       </div>
 

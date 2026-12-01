@@ -17,7 +17,7 @@ export function MaltodextrinProductExample() {
     <p className="mt-4 text-base leading-relaxed text-muted-foreground">This is a carbohydrate powder, not a protein powder. Its only listed ingredient is maltodextrin.</p>
     <div className="mt-8 grid items-center gap-8 sm:grid-cols-[200px_1fr]">
       <img src={photo.url} alt="Myprotein 100% Maltodextrin Carbs pouch" loading="lazy" width={200} height={240} className="h-60 w-full rounded-lg object-contain" />
-      <ScoreHero result={maltodextrinExampleScore} highlights={[]} oneLiner="Training fuel, not a shortcut to a balanced diet." />
+      <ScoreHero result={maltodextrinExampleScore} oneLiner="Training fuel, not a shortcut to a balanced diet." />
     </div>
     <h3 className="mt-8 text-xl font-bold text-primary">The manufacturer’s label, per 100 g</h3>
     <dl className="mt-4 divide-y divide-border border-y border-border">{rows.map(([label,value]) => <div key={label} className="flex justify-between gap-4 py-3 text-sm"><dt className="text-muted-foreground">{label}</dt><dd className="shrink-0 font-semibold text-foreground">{value}</dd></div>)}</dl>

@@ -19,7 +19,7 @@ import {
 } from "@/services/score/nutrientPanel";
 import { buildDietContext } from "@/services/score/dailyReference";
 import { bandFor } from "@/services/score/thresholds";
-import { scoreHighlights, whyThisScore } from "@/services/score/summary";
+import { whyThisScore } from "@/services/score/summary";
 import { cosmeticOneLiner, cosmeticTypeLine, foodHeadline, supplementOneLiner } from "@/services/score/oneLiner";
 import { ScoreHero } from "@/components/nura/score-hero";
 import { WhatsInside } from "@/components/nura/whats-inside";
@@ -128,7 +128,6 @@ export function ProductScoreView({
       <div className="space-y-4">
         <ScoreHero
           result={score}
-          highlights={scoreHighlights(panel, product)}
           oneLiner={foodHeadline(product, score)}
         />
         <MacroStrip
