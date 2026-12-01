@@ -18,6 +18,7 @@ import {
   parseServingGrams,
 } from "@/services/score/nutrientPanel";
 import { buildDietContext } from "@/services/score/dailyReference";
+import { productSummary } from "@/services/score/productSummary";
 import { bandFor } from "@/services/score/thresholds";
 import { whyThisScore } from "@/services/score/summary";
 import { cosmeticOneLiner, cosmeticTypeLine, foodHeadline, supplementOneLiner } from "@/services/score/oneLiner";
@@ -145,10 +146,16 @@ export function ProductScoreView({
             we will score it on the real panel.
           </p>
         ) : null}
-        <DietContextChips
-          context={buildDietContext(product, score)}
-          culinaryPaste={score.culinaryPaste === true}
-        />
+        {productSummary(product.barcode) ? (
+          <p className="rounded-2xl border border-border bg-muted px-4 py-3 text-sm leading-relaxed text-foreground">
+            {productSummary(product.barcode)}
+          </p>
+        ) : (
+          <DietContextChips
+            context={buildDietContext(product, score)}
+            culinaryPaste={score.culinaryPaste === true}
+          />
+        )}
         <WhatsInside
           {...activePanel}
           additives={score.additives}

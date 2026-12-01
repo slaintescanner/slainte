@@ -37,3 +37,4 @@
 - Whole-food treats (src/services/score/wholeFoodTreat.ts) replace the dense-confectionery cap with a Good-band panel formula for additive-free, nut-led sweets; strict ingredient checks keep industrial bars on the Bad cap.
 - Refresh product data never overwrites rows with source community, label_photo or brand_published; verified labels must survive external scrapes.
 - Artisan butter confectionery and whole-vegetable crisp rules live in src/services/score/wholeFoodTreat.ts beside the whole-food treat rule; strict ingredient checks keep industrial products on their caps.
+- Curated product summaries (src/services/score/productSummary.ts, keyed by barcode) replace the diet chips under the score when present; display only, written from the verified label, so the score never changes.
