@@ -4,6 +4,10 @@ import { isIrishProduct } from "./irish";
 
 test("Supernature is an Irish brand without matching unrelated names", () => {
   assert.equal(isIrishProduct({ brand: "Supernature" }), true);
+  assert.equal(isIrishProduct({ brand: "Mella's" }), true);
+  assert.equal(isIrishProduct({ brand: "Joe's Farm Crisps" }), true);
+  assert.equal(isIrishProduct({ brand: "Nobó" }), true);
+  assert.equal(isIrishProduct({ brand: "Joe's Farm" }), false);
   assert.equal(isIrishProduct({ brand: "Super Nature" }), true);
   assert.equal(isIrishProduct({ brand: "Supernature Other Company" }), false);
 });
