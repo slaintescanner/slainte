@@ -33,7 +33,7 @@ describe("artisan Irish butter fudge", () => {
 
 describe("whole-vegetable crisps", () => {
   it("score low Good from their own panel", () => {
-    assert.equal(calculateFoodScore(JOES).score, 53);
+    assert.equal(calculateFoodScore(JOES).score, 60);
   });
   it("stay capped when flavourings are added", () => {
     assert.ok(calculateFoodScore({ ...JOES, ingredientsText: JOES.ingredientsText + ", yeast extract" }).score <= 49);

@@ -52,13 +52,13 @@ export function isArtisanButterConfectionery(product: Product): boolean {
 
 /**
  * Whole-vegetable crisps: sliced root vegetables fried in oil with salt and
- * nothing else. They skip the dense-snack Poor cap and land in low Good,
+ * nothing else. They skip the dense-snack Poor cap and land in the high 50s Good, above clean chocolate,
  * spread by fibre, saturated fat and salt from their own panel.
  */
 const ROOT_VEG = /^(?:organic\s+)?(carrots?|parsnips?|beetroots?|sweet potato(?:es)?|potato(?:es)?|celeriac|swede|turnips?|kale|cassava|taro)(?:\s*\(\d+(?:\.\d+)?\s*%\))?$/i;
 const FRY_OIL = /^(?:high oleic\s+)?(sunflower|rapeseed|olive|extra virgin olive)\s+oil(?:\s*\(\d+(?:\.\d+)?\s*%\))?$/i;
 const SALT = /^[a-z' ]*sea salt$|^salt$/i;
-export const WHOLE_VEG_CRISP = { min: 52, max: 55, maxIngredients: 6 } as const;
+export const WHOLE_VEG_CRISP = { min: 58, max: 61, maxIngredients: 6 } as const;
 
 export function isWholeVegCrisp(product: Product): boolean {
   const text = product.ingredientsText ?? "";
@@ -75,6 +75,6 @@ export function wholeVegCrispScore(product: Product): number | null {
   if (!isWholeVegCrisp(product)) return null;
   const { fibre100g: fi, saturatedFat100g: f, salt100g: sa } = product.nutriments;
   if ([fi, f, sa].some((v) => v === undefined || !Number.isFinite(v))) return null;
-  const raw = 52 + 0.5 * fi! - 0.3 * f! - 1.5 * sa!;
+  const raw = 59 + 0.5 * fi! - 0.3 * f! - 1.5 * sa!;
   return Math.min(WHOLE_VEG_CRISP.max, Math.max(WHOLE_VEG_CRISP.min, Math.round(raw)));
 }
