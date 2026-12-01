@@ -47,6 +47,8 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   "5060751994619": "Mostly whey protein, with two sweeteners for flavour.",
   "5056569903158": "Whey and collagen, with sucralose for sweetness.",
   // Guinness Draught can, owner-chosen hook.
+  // Melody's Food Co Wholefood Energy Bar, made in Killadoon, Mayo.
+  "0299001000041": "Made in Mayo for people hitting the hills and the surf.",
   "5000213027738": "Goes well with a packet of crisps, according to Paddy Losty.",
   "5060360507750": "More chemistry than a Leaving Cert exam.",
   // Owner-chosen hook.
