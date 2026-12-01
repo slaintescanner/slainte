@@ -48,12 +48,12 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   "5056569903158": "Whey and collagen, with sucralose for sweetness.",
   "5060360507750": "More chemistry than a Leaving Cert exam.",
   // Owner-chosen hook.
-  "0299001000010": "Artisan Irish butter fudge made with real butter and zero palm oil.",
-  "0299001000027": "Carrot, parsnip and beetroot, sunflower oil and Achill salt. That is the lot.",
+  "0299001000010": "Handmade in Clonakilty with real Irish butter instead of cheap industrial vegetable fats.",
+  "0299001000027": "Grown in Joe's own East Cork fields, sliced, and cooked right on the farm.",
   // Nibbed Hot Cacao Starter Kit (Irish aunt-and-niece brand).
-  "5391552510082": "Hot chocolate all grown up, with more fibre and protein than sugar.",
+  "5391552510082": "Proper single-origin cacao from an aunt-and-niece team who actually know the farmers.",
   // Supernature, owner-chosen hooks.
-  "5391534340027": "Only four ingredients. Still chocolate, but with none of the nonsense.",
+  "5391534340027": "Four kitchen ingredients in a peanut butter cup, with zero palm oil or lab nonsense.",
   "5391534340263": "Still a heavy treat, but about as clean as chocolate gets.",
   "5391534340003": "Just 4 real ingredients and zero junk. A proper treat done right.",
   "5391534340256": "Dublin-born chocolate made with just four real ingredients.",
