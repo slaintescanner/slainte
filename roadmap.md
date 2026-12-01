@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Recognise The Sibly Co as Irish and replace generic energy slogans with maker/label context; verify the product and signed-in history.
+
 - [x] Stop the empty "Watch out for" line on the GetPRO pouch from hiding its additives: the column now shows "Additives and sweeteners, 4 additives declared, including 2 artificial sweeteners" and opening it reveals the E950 and E955 breakdown. Restored the pouch's official 19-ingredient label after an external refresh had overwritten it with Open Food Facts figures. Four sweetener-count tests pass; 100 scoring tests pass; mobile checks on the pouch, Glenisk natural yogurt and chocolate almond clusters.
 
 - [x] Scored GetPRO Forest Fruits Yogurt Pouch 49 Poor with the official 19-ingredient label, supplied pack render and owner-chosen Leaving Cert hook. Added the repeat-safe owner scan and Irish Glenisk 91 Excellent swap; verified the mobile product page, loaded photo, first history card and 42-point swap gain. 105 scoring tests pass; repeat import retained one handoff scan.

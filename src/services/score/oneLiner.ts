@@ -19,6 +19,7 @@ import {
 import type { SláinteScoreResult } from "./types";
 import { pasteIsPadded } from "./foodScore";
 import { isElectrolyteProduct } from "./electrolytes";
+import { energyHook } from "./energyHook";
 
 /**
  * Hand-set hooks for specific packs, keyed by barcode. Used sparingly, when
@@ -328,7 +329,7 @@ const CLAIM_RULES: Rule[] = [
   },
   {
     when: (f) => /energy|boost|sport|isotonic|recovery/.test(f.text) && at(f.sugars, DRINK_SUGARS_HIGH),
-    line: () => "Sold as fuel, built on sugar.",
+    line: (f) => `Contains ${Number((f.sugars ?? 0).toFixed(1))}g of sugar per 100g.`,
   },
 ];
 
@@ -424,6 +425,9 @@ const MILD_RULES: Rule[] = [
 export function productOneLiner(product: Product, score: SláinteScoreResult): string {
   const override = PRODUCT_LINE_OVERRIDES[product.barcode];
   if (override) return override;
+  // Maker/recipe context comes before generic marketing-word rules, never scoring.
+  const recipe = !score.criticalFlag ? energyHook(product) : null;
+  if (recipe) return recipe;
   const facts = factsFor(product, score);
   const tier = bandFor(score.score);
   const festive = festiveOneLiner(product, facts);

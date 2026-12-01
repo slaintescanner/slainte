@@ -38,3 +38,4 @@
 - Refresh product data never overwrites rows with source community, label_photo or brand_published; verified labels must survive external scrapes.
 - Artisan butter confectionery and whole-vegetable crisp rules live in src/services/score/wholeFoodTreat.ts beside the whole-food treat rule; strict ingredient checks keep industrial products on their caps.
 - Curated product summaries (src/services/score/productSummary.ts, keyed by barcode) replace the diet chips under the score when present; display only, written from the verified label, so the score never changes.
+- Verified maker profiles are browser-safe and shared by Irish badges and energy-product hooks; hooks use leading declared ingredients and never infer origin from retailer domains or alter scores.

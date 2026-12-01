@@ -50,3 +50,15 @@ test("owner-confirmed Irish barcode shows the badge without a brand", () => {
   assert.equal(isIrishProduct({ brand: null, barcode: "0040835256937" }), true);
   assert.equal(isIrishProduct({ brand: null, barcode: "0040835256938" }), false);
 });
+
+test("The Sibly Co is Irish across its confirmed brand aliases", () => {
+  for (const brand of ["The Sibly", "The Sibly Co", "The Sibly Co.", "The Sibly Food Co.", "Sibly Co", " THE SIBLY CO "]) {
+    assert.equal(isIrishProduct({ brand }), true, brand);
+  }
+});
+
+test("Irish retailers and unrelated Sibly brands do not inherit origin", () => {
+  for (const brand of ["The Sibly Other Company", "Sibly Cosmetics", "Doorstep.ie", "Unknown.ie"]) {
+    assert.equal(isIrishProduct({ brand }), false, brand);
+  }
+});

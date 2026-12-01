@@ -4,6 +4,8 @@
  * where the company registered. Retailer own-label is not inferred as Irish.
  * The badge identifies the Irish brand, not the location of every canning step.
  */
+import { makerProfile } from "./makerProfiles";
+
 const IRISH_PRODUCED_BRANDS =
   /\b(tayto|hunky dorys|o'?donnells|keogh'?s|largo|flahavan'?s|kerrygold|avonmore|glenisk|dubliner|brennans|barry'?s tea|denny|galtee|clonakilty|ballymaloe|cully ?(&|and) ?sully|chivers|odlums|kilmeaden|charleville|dairygold|connacht gold|tirlán|tirlan|ballygowan|tipperary water|club orange|butlers|lily o'?brien'?s|the happy pear|broderick'?s|kinvara|voya|seavite|ballyfree|green isle|goodfellas|batchelors|carrolls|brady'?s|mccambridge|pat the baker|irish pride|ballyhoura|boyne valley|knockanore|cashel blue|gubbeen|glenilen|mileeven|oatfield|feighery'?s farm|skelligs(?: chocolate)?|second street bakeshop|thanks plants|velvet cloud(?: sheep'?s milk)?|bia ?sol)\b/i;
 
@@ -19,5 +21,5 @@ const IRISH_BARCODES = new Set(["0040835256937"]);
 export function isIrishProduct(product: { brand?: string | null | undefined; barcode?: string | null | undefined }): boolean {
   if (product.barcode && IRISH_BARCODES.has(product.barcode)) return true;
   const brand = (product.brand ?? "").trim();
-  return IRISH_PRODUCED_BRANDS.test(brand) || IRISH_EXACT_BRANDS.test(brand) || IRISH_SEAFOOD_BRANDS.test(brand);
+  return makerProfile(brand)?.irish === true || IRISH_PRODUCED_BRANDS.test(brand) || IRISH_EXACT_BRANDS.test(brand) || IRISH_SEAFOOD_BRANDS.test(brand);
 }
