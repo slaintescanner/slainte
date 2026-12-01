@@ -46,6 +46,8 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   "0646680793063": "Irish hydration, heavyweight approved.",
   "5060751994619": "Mostly whey protein, with two sweeteners for flavour.",
   "5056569903158": "Whey and collagen, with sucralose for sweetness.",
+  // Guinness Draught can, owner-chosen hook.
+  "5000213027738": "Goes well with a packet of crisps, according to Paddy Losty.",
   "5060360507750": "More chemistry than a Leaving Cert exam.",
   // Owner-chosen hook.
   "0299001000010": "Handmade in Clonakilty with real Irish butter instead of cheap industrial vegetable fats.",

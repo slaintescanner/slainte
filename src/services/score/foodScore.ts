@@ -164,6 +164,16 @@ function isPlainWholeFood(product: Product): boolean {
  * True for wine, beer, cider and spirits. Alcohol free versions are excluded, so
  * a 0.0% cider is still scored on its own label.
  */
+/** Alcohol explanations: the cap is the story, so no praise for a light panel. */
+function alcoholReasons(product: Product): string[] {
+  const n = product.nutriments;
+  const lines = ["Capped at 20 Bad: alcohol is the health story, whatever the label says."];
+  if (n.energyKcal100g !== undefined) {
+    lines.push(`Low sugar and fat do not offset the alcohol, and its calories are still ${round2(n.energyKcal100g)} kcal per 100ml.`);
+  }
+  return lines;
+}
+
 function isAlcoholic(product: Product): boolean {
   const text = classificationText(product);
   if (ALCOHOL_FREE_PATTERN.test(text)) return false;
@@ -486,7 +496,10 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     ...product.additives,
     ...additivesFromIngredients(product.ingredientsText),
   ];
-  const flagged = assessAdditives(additiveTags);
+  // Packaging gases (nitrogen, argon, helium) leave nothing in the food, so they are not listed as additives.
+  const flagged = assessAdditives(
+    additiveTags.filter((tag) => !/^(?:[a-z]{2}:)?e\s?9(?:38|39|41)$/i.test(tag.trim())),
+  );
   // An unknown label is neutral, not clean: with no ingredient list and no
   // additive tags there is nothing to award full marks to. A plain fresh food is
   // the exception, since a chicken breast or a carrot has nothing to list.
@@ -635,7 +648,9 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     additives: flagged,
     flaggedIngredients: flagged.filter((item) => item.concern !== "none"),
     criticalFlag: flagged.some((item) => item.concern === "high"),
-    reasons: doubleSweetenedYogurt
+    reasons: isAlcoholic(product)
+      ? alcoholReasons(product)
+      : doubleSweetenedYogurt
       ? processedYogurtReasons(product, finalScore, scoreBand(finalScore), flagged, sweeteners, industrial)
       : ([] as string[]).concat(treatScore !== null
       ? ["Whole-food treat: mostly whole nuts with a short kitchen ingredient list and no additives, so it is not capped like industrial confectionery."]
