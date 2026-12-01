@@ -1,4 +1,5 @@
 import type { Product } from "@/services/products/types";
+import { isIrishProduct } from "@/services/products/irish";
 
 /**
  * Whole-food confectionery: chocolate or sweets built on at least 30% whole
@@ -36,4 +37,44 @@ export function wholeFoodTreatScore(product: Product): number | null {
   const nut = wholeNutPercent(product.ingredientsText ?? "");
   const raw = 71 + 0.25 * nut - 0.5 * s! - 0.1 * f! - 0.02 * k! + 0.3 * p!;
   return Math.min(WHOLE_FOOD_TREAT.max, Math.max(WHOLE_FOOD_TREAT.min, Math.round(raw)));
+}
+
+/**
+ * Artisan Irish butter confectionery: an Irish brand, real butter on the label
+ * and no palm or vegetable fat. Still sugar and fat, so it is only lifted from
+ * the industrial Bad cap to the Poor band, never to Good.
+ */
+const VEG_FAT = /\b(palm|vegetable (?:oil|fat)s?|shea|hydrogenated|margarine)\b/i;
+export function isArtisanButterConfectionery(product: Product): boolean {
+  const text = product.ingredientsText ?? "";
+  return isIrishProduct(product) && /\bbutter\b(?!\s*(?:oil|substitute))/i.test(text.replace(/\b(?:peanut|nut|cocoa|cacao|shea) butter\b/gi, "")) && !VEG_FAT.test(text);
+}
+
+/**
+ * Whole-vegetable crisps: sliced root vegetables fried in oil with salt and
+ * nothing else. They skip the dense-snack Poor cap and land in low Good,
+ * spread by fibre, saturated fat and salt from their own panel.
+ */
+const ROOT_VEG = /^(?:organic\s+)?(carrots?|parsnips?|beetroots?|sweet potato(?:es)?|potato(?:es)?|celeriac|swede|turnips?|kale|cassava|taro)(?:\s*\(\d+(?:\.\d+)?\s*%\))?$/i;
+const FRY_OIL = /^(?:high oleic\s+)?(sunflower|rapeseed|olive|extra virgin olive)\s+oil(?:\s*\(\d+(?:\.\d+)?\s*%\))?$/i;
+const SALT = /^[a-z' ]*sea salt$|^salt$/i;
+export const WHOLE_VEG_CRISP = { min: 52, max: 55, maxIngredients: 6 } as const;
+
+export function isWholeVegCrisp(product: Product): boolean {
+  const text = product.ingredientsText ?? "";
+  if (!text || (product.additives ?? []).length > 0) return false;
+  if (!/\bcrisps?\b|\bchips?\b/i.test(`${product.name} ${product.category ?? ""}`)) return false;
+  const items = text.replace(/\.$/, "").split(",").map((s) => s.trim()).filter(Boolean);
+  if (items.length > WHOLE_VEG_CRISP.maxIngredients) return false;
+  const veg = items.filter((i) => ROOT_VEG.test(i));
+  const nonPotato = veg.some((i) => !/potato/i.test(i) || /sweet/i.test(i));
+  return nonPotato && items.every((i) => ROOT_VEG.test(i) || FRY_OIL.test(i) || SALT.test(i));
+}
+
+export function wholeVegCrispScore(product: Product): number | null {
+  if (!isWholeVegCrisp(product)) return null;
+  const { fibre100g: fi, saturatedFat100g: f, salt100g: sa } = product.nutriments;
+  if ([fi, f, sa].some((v) => v === undefined || !Number.isFinite(v))) return null;
+  const raw = 52 + 0.5 * fi! - 0.3 * f! - 1.5 * sa!;
+  return Math.min(WHOLE_VEG_CRISP.max, Math.max(WHOLE_VEG_CRISP.min, Math.round(raw)));
 }

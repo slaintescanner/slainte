@@ -47,6 +47,9 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   "5060751994619": "Mostly whey protein, with two sweeteners for flavour.",
   "5056569903158": "Whey and collagen, with sucralose for sweetness.",
   "5060360507750": "More chemistry than a Leaving Cert exam.",
+  // Owner-chosen hook.
+  "0299001000010": "Artisan Irish butter fudge made with real butter and zero palm oil.",
+  "0299001000027": "Carrot, parsnip and beetroot, sunflower oil and Achill salt. That is the lot.",
   // Supernature, owner-chosen hooks.
   "5391534340027": "Only four ingredients. Still chocolate, but with none of the nonsense.",
   "5391534340263": "Still a heavy treat, but about as clean as chocolate gets.",

@@ -36,3 +36,4 @@
 - Reviewed label handoffs retain browser-safe source fixtures and tests, and batch history imports use a stable handoff note per user and barcode for repeat-safe writes; this preserves label provenance and avoids duplicate imported scans.
 - Whole-food treats (src/services/score/wholeFoodTreat.ts) replace the dense-confectionery cap with a Good-band panel formula for additive-free, nut-led sweets; strict ingredient checks keep industrial bars on the Bad cap.
 - Refresh product data never overwrites rows with source community, label_photo or brand_published; verified labels must survive external scrapes.
+- Artisan butter confectionery and whole-vegetable crisp rules live in src/services/score/wholeFoodTreat.ts beside the whole-food treat rule; strict ingredient checks keep industrial products on their caps.

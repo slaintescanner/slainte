@@ -135,7 +135,7 @@ export function additiveByCode(code: string): AdditiveRecord | undefined {
   const direct = BY_KEY.get(key) ?? SUPPLEMENT_BY_KEY.get(key) ?? familyRecord(key);
   if (direct) return direct;
   // Fall back to the base number when a lettered variant is not on file.
-  const base = code.toUpperCase().match(/E\s?(\d{3})/);
+  const base = code.toUpperCase().match(/E\s?(\d{3})(?=[A-Z]?$)/);
   if (!base) return undefined;
   const baseKey = normalizeKey(`e${base[1]}`);
   return BY_KEY.get(baseKey) ?? SUPPLEMENT_BY_KEY.get(baseKey) ?? familyRecord(baseKey);
@@ -166,7 +166,7 @@ const SWEETENER_CODES = new Set([
 
 /** Extracts a canonical E number from an Open Food Facts tag or label fragment. */
 function codeOf(tag: string): string | null {
-  const match = tag.toUpperCase().match(/E\s?-?(\d{3}[A-Z]?)/);
+  const match = tag.toUpperCase().match(/E\s?-?(\d{4}(?![A-Z0-9])|\d{3}[A-Z]?)/);
   if (!match) return null;
   const raw = `E${match[1]}`;
   const record = additiveByCode(raw);
@@ -193,7 +193,7 @@ export function additivesFromIngredients(text?: string): string[] {
   if (!text) return [];
   const found = new Set<string>();
 
-  for (const match of text.toUpperCase().matchAll(/E\s?-?(\d{3}[A-Z]?)/g)) {
+  for (const match of text.toUpperCase().matchAll(/E\s?-?(\d{4}(?![A-Z0-9])|\d{3}[A-Z]?)/g)) {
     const code = codeOf(`E${match[1]}`);
     if (code) found.add(code);
   }

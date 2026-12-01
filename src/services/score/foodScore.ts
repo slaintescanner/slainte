@@ -2,7 +2,7 @@ import type { Product } from "@/services/products/types";
 import { isPetFood } from "@/services/products/petFood";
 import { claimsPalmOilFree } from "./summary";
 import { reviewedFestiveCeiling } from "./festiveGroup";
-import { wholeFoodTreatScore } from "./wholeFoodTreat";
+import { isArtisanButterConfectionery, wholeFoodTreatScore, wholeVegCrispScore } from "./wholeFoodTreat";
 import { processedYogurtReasons } from "./processedReasons";
 import {
   additivesFromIngredients,
@@ -540,8 +540,10 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
       n.saturatedFat100g !== undefined && n.saturatedFat100g < 5;
     ceilings.push(
       reviewedFestiveCeiling(product,
-        (claimsPalmOilFree(product) ? SCORE_CAPS.sweetBakeryPalmFreeMax : SCORE_CAPS.sweetBakeryMax) +
-          (lighter ? SCORE_CAPS.lighterSweetBonus : 0)),
+        isArtisanButterConfectionery(product)
+          ? SCORE_CAPS.artisanButterConfectioneryMax
+          : (claimsPalmOilFree(product) ? SCORE_CAPS.sweetBakeryPalmFreeMax : SCORE_CAPS.sweetBakeryMax) +
+            (lighter ? SCORE_CAPS.lighterSweetBonus : 0)),
     );
   }
   if (isAlcoholic(product)) ceilings.push(SCORE_CAPS.alcoholMax);
@@ -594,8 +596,13 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     sweeteners.length,
   );
   const treatScore = wholeFoodTreatScore(product);
+  const vegCrispScore = wholeVegCrispScore(product);
   const finalScore = treatScore !== null
     ? treatScore
+    : vegCrispScore !== null
+    ? vegCrispScore
+    : isDenseSweetBakery(product) && isArtisanButterConfectionery(product)
+    ? SCORE_CAPS.artisanButterConfectioneryMax
     : culinaryPaste ? Math.max(score, culinaryPasteFloor(product)) : score;
 
 
@@ -632,6 +639,9 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
       ? processedYogurtReasons(product, finalScore, scoreBand(finalScore), flagged, sweeteners, industrial)
       : ([] as string[]).concat(treatScore !== null
       ? ["Whole-food treat: mostly whole nuts with a short kitchen ingredient list and no additives, so it is not capped like industrial confectionery."]
+      : []
+    ).concat(vegCrispScore !== null
+      ? ["Whole-vegetable crisps: just sliced vegetables, oil and salt with no additives, so it is not capped like flavoured industrial crisps."]
       : []
     ).concat(culinaryPaste
       ? ["Clean culinary paste: real aromatics with no flagged additives, used by the spoonful, so its salt is spread across the whole dish."]
