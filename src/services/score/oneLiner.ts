@@ -50,6 +50,8 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   // Owner-chosen hook.
   "0299001000010": "Artisan Irish butter fudge made with real butter and zero palm oil.",
   "0299001000027": "Carrot, parsnip and beetroot, sunflower oil and Achill salt. That is the lot.",
+  // Nibbed Hot Cacao Starter Kit (Irish aunt-and-niece brand).
+  "5391552510082": "Hot chocolate all grown up, with more fibre and protein than sugar.",
   // Supernature, owner-chosen hooks.
   "5391534340027": "Only four ingredients. Still chocolate, but with none of the nonsense.",
   "5391534340263": "Still a heavy treat, but about as clean as chocolate gets.",
