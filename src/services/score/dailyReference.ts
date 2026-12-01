@@ -1,6 +1,13 @@
 import type { Product } from "@/services/products/types";
 import type { Concern, SláinteScoreResult } from "./types";
 import type { NutrientIcon } from "./nutrientPanel";
+import { SCORE_BANDS } from "./thresholds";
+
+/**
+ * Lowest score that still counts as Good. A positive diet claim never sits
+ * under a score that says otherwise, so a Bad or Poor product gets no such chip.
+ */
+const GOOD_MIN = SCORE_BANDS.find((entry) => entry.band === "Good")?.min ?? 50;
 
 /**
  * EU Reference Intakes for an average adult, the same figures printed on Irish
@@ -116,12 +123,16 @@ export function buildDietContext(
   }
 
   if (chips.length === 0) {
-    chips.push({
-      key: "balanced",
-      label: "Fits a balanced diet",
-      icon: "fibre",
-      concern: "none",
-    });
+    // A product the score itself calls Poor or Bad must not be handed a
+    // positive diet claim just because its panel has no loud numbers.
+    if (result.score >= GOOD_MIN) {
+      chips.push({
+        key: "balanced",
+        label: "Fits a balanced diet",
+        icon: "fibre",
+        concern: "none",
+      });
+    }
   }
 
   return { chips };
