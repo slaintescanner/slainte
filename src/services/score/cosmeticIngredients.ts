@@ -1540,6 +1540,31 @@ function titleCase(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
+/**
+ * Plain-language copy for each declared fragrance allergen. Display only: the
+ * entry keeps its group, so the shared capped deduction is unchanged.
+ */
+const FRAGRANCE_ALLERGEN_COPY: { match: RegExp; role: string; explanation: string }[] = [
+  { match: /\bgeraniol\b/i, role: "Sweet rose scent from geranium and rose oils", explanation: "A natural plant compound that gives a floral smell. Gentle for most people, but it is named on the pack because it can cause redness or itching if you are allergic to fragrance." },
+  { match: /linalyl acetate/i, role: "Clean herbal scent that pairs with lavender", explanation: "Works alongside linalool to give lavender its calming smell. Can cause mild irritation if your skin reacts to essential oils." },
+  { match: /\blinalool\b/i, role: "Fresh floral scent from lavender and bergamot", explanation: "One of the most common natural scent compounds in herbs. Fine for most skin, but it can trigger flare-ups if you have eczema or sensitive skin." },
+  { match: /hydroxycitronellal/i, role: "Soft lily-of-the-valley scent", explanation: "A floral scent molecule mostly made for perfumes. It is a known allergy trigger, so anyone with a perfume allergy should check for it." },
+  { match: /\bcitronellol\b/i, role: "Crisp grassy-rose scent from geranium and lemongrass", explanation: "A natural part of floral and citrus oils. Fine for everyday use, but listed so anyone with a perfume allergy can spot it." },
+  { match: /\blimonene\b/i, role: "Zesty citrus scent from orange and lemon peel", explanation: "The natural oil that gives citrus peel its fresh smell. Common in natural skincare, but it can irritate broken or very reactive skin once it has been exposed to air." },
+  { match: /\bcitral\b/i, role: "Sharp lemon scent from lemongrass and verbena", explanation: "A punchy citrus compound with a fresh smell. It is a bit more likely to cause redness than milder citrus oils." },
+  { match: /benzyl benzoate|benzyl salicylate|benzyl cinnamate/i, role: "Sweet floral base note from ylang ylang", explanation: "Helps the scent of natural oils hold together and last on the skin. Listed for shoppers with contact allergies." },
+  { match: /\bcoumarin\b/i, role: "Warm vanilla and hay scent from tonka bean", explanation: "A sweet plant compound that smells like fresh hay or warm vanilla. Named on the pack because it is a known allergy trigger for some people." },
+  { match: /farnesol/i, role: "Delicate green floral scent from rose and chamomile", explanation: "A very mild scent molecule from flowers. Rarely bothers anyone unless you are sensitive to floral oils." },
+  { match: /\bpinene\b|caryophyllene/i, role: "Earthy pine and black pepper scent", explanation: "Natural compounds from rosemary, pine and spices that add an earthy smell. They only cause problems for very reactive skin." },
+  { match: /isoeugenol|\beugenol\b/i, role: "Warm clove and spice scent", explanation: "The compound that gives cloves and cinnamon their warm kick. It is a stronger skin trigger, so patch-test first if your skin is delicate." },
+  { match: /hexyl cinnamal|amyl cinnamal/i, role: "Soft jasmine scent", explanation: "A floral scent molecule common in perfumes and soaps. Usually fine, but a frequent trigger for people with a perfume allergy." },
+  { match: /cinnamal\b|cinnamyl alcohol/i, role: "Spicy cinnamon scent", explanation: "Gives a warm cinnamon smell. It is one of the stronger fragrance triggers, so patch-test first if your skin is sensitive." },
+  { match: /alpha-isomethyl ionone/i, role: "Powdery violet and iris scent", explanation: "A soft floral scent mostly made for perfumes. Listed so anyone with a fragrance allergy can avoid it." },
+  { match: /\bterpineol\b/i, role: "Lilac and pine scent from tea tree and pine oils", explanation: "A gentle natural scent compound. Only bothers skin that already reacts to essential oils." },
+  { match: /\banethole\b/i, role: "Sweet aniseed scent from fennel and star anise", explanation: "Gives a liquorice-like smell. Can irritate sensitive skin in strong amounts." },
+  { match: /methyl salicylate/i, role: "Minty wintergreen scent", explanation: "The cooling smell in muscle rubs. Can tingle or irritate on broken or sensitive skin." },
+];
+
 /** Assesses every printed ingredient, in label order. */
 export function assessCosmeticIngredients(text: string): CosmeticIngredientEntry[] {
   const seen = new Set<string>();
@@ -1555,15 +1580,19 @@ export function assessCosmeticIngredients(text: string): CosmeticIngredientEntry
       KNOWN.find((entry) => entry.match.test(raw)) ??
       (extraGroup ? KNOWN.find((entry) => entry.name === extraGroup) : undefined);
     if (hit) {
+      const scent =
+        hit.name === "Declared fragrance allergen"
+          ? FRAGRANCE_ALLERGEN_COPY.find((c) => c.match.test(raw))
+          : undefined;
       entries.push({
         name: titleCase(raw),
         displayName: titleCase(raw),
         concern: hit.concern,
         known: true,
         group: hit.name,
-        role: hit.role,
-        effect: hit.effect,
-        explanation: hit.explanation,
+        role: scent ? scent.role : hit.role,
+        effect: scent ? undefined : hit.effect,
+        explanation: scent ? scent.explanation : hit.explanation,
       });
 
     } else {
