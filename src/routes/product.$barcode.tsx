@@ -21,6 +21,7 @@ import { FrontPhotoIdentify } from "@/components/nura/front-photo-identify";
 
 import { LabelCapture } from "@/components/nura/label-capture";
 import { BetterSwaps } from "@/components/nura/better-swaps";
+import { productShareImage } from "@/lib/productShareImage";
 
 
 const productQuery = (barcode: string) =>
@@ -32,13 +33,15 @@ const productQuery = (barcode: string) =>
 
 export const Route = createFileRoute("/product/$barcode")({
   loader: ({ context, params }) => context.queryClient.ensureQueryData(productQuery(params.barcode)),
-  head: ({ loaderData }) => {
+  head: ({ loaderData, params }) => {
     const name = loaderData && loaderData.found ? loaderData.product.name : "Product";
     const title = `${name} | Sláinte`;
     const description =
       loaderData && loaderData.found
         ? `What is inside ${name}${loaderData.product.brand ? ` by ${loaderData.product.brand}` : ""}, shown by Sláinte.`
         : "Sláinte does not have this product yet.";
+    const image = productShareImage(loaderData?.found ? loaderData.product.imageUrl : undefined);
+    const url = `https://tryslainte.com/product/${encodeURIComponent(params.barcode)}`;
     return {
       meta: [
         { title },
@@ -46,14 +49,16 @@ export const Route = createFileRoute("/product/$barcode")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
+        { property: "og:url", content: url },
         { name: "twitter:card", content: "summary_large_image" },
-        ...(loaderData?.found && loaderData.product.imageUrl?.startsWith("https://")
+        ...(image
           ? [
-              { property: "og:image", content: loaderData.product.imageUrl },
-              { name: "twitter:image", content: loaderData.product.imageUrl },
+              { property: "og:image", content: image },
+              { name: "twitter:image", content: image },
             ]
           : []),
       ],
+      links: [{ rel: "canonical", href: url }],
     };
   },
   component: ProductPage,

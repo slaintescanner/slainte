@@ -43,3 +43,4 @@
 - Sugar tiers (src/services/score/sugarTiers.ts) sort label sugar into intrinsic, free and refined; only the dried-fruit fibre offset (fibre above 6 g, no refined sugar, honey allowed; scores half the sugar) changes the sugar fed to Nutri-Score, so caps and other paths still apply.
 - Whole-food signals (score/wholeFoodSignals.ts) only explain and tag rows, except fresh dairy fat (DAIRY_FAT_SAT_SHARE), so they cannot inflate scores.
 - Irish badge also accepts pack production statements or Republic county addresses (hasIrishOriginStatement); flavour words never count, so imports stay unbadged.
+- Product social metadata resolves uploaded photo paths to the public site origin through productShareImage and preserves HTTPS source URLs, so crawlers use the same photo as the product page.
