@@ -308,17 +308,18 @@ export function buildNutrientPanel(
   }
 
   if (typeof n.fibre100g === "number") {
+    const fibreVerdict = segmentVerdict("fibre", n.fibre100g, [
+      "Little fibre",
+      "Some fibre",
+      "A decent amount of fibre",
+      "Good source of fibre",
+    ]);
     place({
       key: "fibre",
       label: "Fibre",
       icon: "fibre",
       value: `${round2(n.fibre100g)} g`,
-      verdict: segmentVerdict("fibre", n.fibre100g, [
-        "Little fibre",
-        "Some fibre",
-        "A decent amount of fibre",
-        "Good source of fibre",
-      ]),
+      verdict: n.fibre100gEstimated === true ? `${fibreVerdict} (estimated)` : fibreVerdict,
       concern: segmentConcern("fibre", n.fibre100g),
       daily: dailyLine(percentOfDay(n.fibre100g, REFERENCE_INTAKE.fibre), "fibre target"),
       scale: scaleFor("fibre", n.fibre100g),

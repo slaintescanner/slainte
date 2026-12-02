@@ -7,6 +7,8 @@ export interface Nutriments {
   saturatedFat100g?: number | undefined;
   salt100g?: number | undefined;
   fibre100g?: number | undefined;
+  /** True when fibre was estimated from the recipe, not printed on the pack. */
+  fibre100gEstimated?: boolean | undefined;
   protein100g?: number | undefined;
   fat100g?: number | undefined;
   /** Total carbohydrate as printed on the pack. Shown only, never scored. */

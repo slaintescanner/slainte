@@ -399,7 +399,8 @@ function buildReasons(
   }
 
   if (n.fibre100g !== undefined && n.fibre100g >= NUTRIENT_CUTOFFS.fibreGood) {
-    reasons.push(`Good source of fibre at ${round2(n.fibre100g)}g per 100g.`);
+    const from = n.fibre100gEstimated === true ? "an estimated " : "";
+    reasons.push(`Good source of fibre at ${from}${round2(n.fibre100g)}g per 100g.`);
   }
 
   const high = flagged.filter((item) => item.concern === "high");

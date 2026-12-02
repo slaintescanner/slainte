@@ -19,7 +19,7 @@ const PRODUCT_SUMMARIES: Record<string, string> = {
     "Cream leads the list, with a salted caramel sauce worked through. Plenty of sugar and a little flavouring, but the fat is all dairy.",
   // Melody's Date Me Energy Bar, owner-supplied nutrition table.
   "0299001000041":
-    "Made in Mayo with oats, peanuts, dates and honey. A 50 g bar has 212 kcal, 5 g of sugar and 12.65 g of protein. Coconut oil and chocolate keep the saturated fat high; fibre is not declared in the supplied table.",
+    "Made in Mayo with oats, peanuts, dates and honey. A 50 g bar has 212 kcal, 5 g of sugar and 12.65 g of protein, and the maker's own estimate puts fibre at about 3.5 g. Coconut oil and chocolate keep the saturated fat high.",
   // Guinness Draught 440 ml can.
   "5000213027738":
     "A traditional recipe made with just water, barley, hops and yeast, with low sugar and zero artificial additives. It is capped at 20 Bad solely because alcohol carries a hard health ceiling.",
