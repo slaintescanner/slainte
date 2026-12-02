@@ -3,7 +3,7 @@ import { IrishBadge } from "@/components/nura/irish-badge";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useMutation, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { ArrowLeft, Loader2, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useServerFn } from "@tanstack/react-start";
@@ -57,13 +57,36 @@ export const Route = createFileRoute("/product/$barcode")({
     };
   },
   component: ProductPage,
-  errorComponent: () => <Shell><Message headline="This product didn't load" body="Please try again in a moment." /></Shell>,
+  errorComponent: ProductLoadError,
   notFoundComponent: () => (
     <Shell>
       <Message headline="We haven't seen this one before." body="Sláinte doesn't have this product yet." />
     </Shell>
   ),
 });
+
+function ProductLoadError() {
+  const [retrying, setRetrying] = useState(false);
+
+  function retry() {
+    setRetrying(true);
+    // A fresh document also recovers a tab holding obsolete deployed RPC code.
+    window.location.reload();
+  }
+
+  return (
+    <Shell>
+      <div className="space-y-6 text-center" role="alert">
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">This product didn't load</h1>
+        <p className="text-base text-muted-foreground sm:text-lg">Please try opening this product again.</p>
+        <Button className="h-12 rounded-full px-8 text-base font-bold" disabled={retrying} onClick={retry}>
+          {retrying ? <Loader2 className="animate-spin" aria-hidden="true" /> : <RotateCcw aria-hidden="true" />}
+          {retrying ? "Trying again…" : "Try again"}
+        </Button>
+      </div>
+    </Shell>
+  );
+}
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
