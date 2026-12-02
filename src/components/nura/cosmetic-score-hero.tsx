@@ -53,15 +53,13 @@ export function CosmeticScoreHero({
               <li key={reason}>{reason}</li>
             ))}
           </ul>
-          <p className="pt-3 text-xs text-muted-foreground">
-            {electrolyte
-              ? "Scored on the mineral salts, the form each mineral comes in, and any fillers or sweeteners around them."
-              : supplement
-              ? "Scored on the ingredient list: what surrounds the vitamin or oil, and the form each nutrient comes in."
-              : household
-              ? "Scored on the ingredient list, the way cleaning products are judged. There is no nutrition panel on a cleaner."
-              : "Scored on the ingredient list, the way personal-care products are judged. There is no nutrition panel on a wash."}
-          </p>
+          {(electrolyte || supplement) && (
+            <p className="pt-3 text-xs text-muted-foreground">
+              {electrolyte
+                ? "Scored on the mineral salts, the form each mineral comes in, and any fillers or sweeteners around them."
+                : "Scored on the ingredient list: what surrounds the vitamin or oil, and the form each nutrient comes in."}
+            </p>
+          )}
         </div>
       </div>
     </section>
