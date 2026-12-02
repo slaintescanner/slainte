@@ -93,3 +93,5 @@
 - [x] Journal: 11 October granola vs muesli article, two illustrations, label verification, Journal ordering, metadata and cereal-guide link — checked in preview; Tesco access blocked, alternative Irish listings verified and disclosed
 - [x] Day 23 article: /learn/how-much-protein-per-day (not yet published live)
 - [x] Day 30 finale: /learn/18-irish-supermarket-foods-scored, 18 live scores, bolognese pair awaiting ingredient lists
+- [x] Fixed three scoring faults the owner flagged: mince pies are now capped as a dense sweet bakery item at 24 Bad instead of being treated as an alcoholic drink, Peppermint Bark filed under snacks now takes the chocolate ceiling at 24 Bad, and the Irish Vintage Christmas Pudding now carries its pack's "made in Co. Carlow" statement so the Irish badge shows. Six new tests, 135 scoring tests pass, and the pudding, bark, mince pie and Moser Roth box pages were checked in preview.
+- [x] Put Moser Roth Classic Selection and the Specially Selected mince pies at the top of Dylan's scan history, both at 24 Bad with pack photos, and deleted the old October mince pie row so only one remains. Checked in the signed-in history screen.

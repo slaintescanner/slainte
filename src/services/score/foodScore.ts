@@ -4,6 +4,7 @@ import { claimsPalmOilFree } from "./summary";
 import { reviewedFestiveCeiling } from "./festiveGroup";
 import { isArtisanButterConfectionery, wholeFoodTreatScore, wholeVegCrispScore } from "./wholeFoodTreat";
 import { processedYogurtReasons } from "./processedReasons";
+import { isChocolateLedConfectionery } from "./nutrientPanel";
 import { effectiveSugars } from "./sugarTiers";
 import { effectiveSaturatedFat, wholeFoodReasons } from "./wholeFoodSignals";
 import {
@@ -20,6 +21,7 @@ import {
   ALCOHOL_BRAND_PATTERN,
   ALCOHOL_INGREDIENT_PATTERN,
   ALCOHOL_PATTERN,
+  ALCOHOL_STRENGTH_PATTERN,
   BEVERAGE_NAME_PATTERN,
   BREADED_PATTERN,
   CONDIMENT_DENSITY,
@@ -119,8 +121,11 @@ function isDenseSnack(product: Product): boolean {
 }
 
 /** True for donuts, cakes, pastries, biscuits, sweets and chocolate bars. */
-function isSweetBakery(product: Product): boolean {
-  return SWEET_BAKERY_PATTERN.test(classificationText(product));
+export function isSweetBakery(product: Product): boolean {
+  return (
+    SWEET_BAKERY_PATTERN.test(classificationText(product)) ||
+    isChocolateLedConfectionery(product)
+  );
 }
 
 /**
@@ -180,6 +185,9 @@ function alcoholReasons(product: Product): string[] {
 function isAlcoholic(product: Product): boolean {
   const text = classificationText(product);
   if (ALCOHOL_FREE_PATTERN.test(text)) return false;
+  // A pudding, pie or cake with a splash of brandy is still a baked good: the
+  // sugar is the story there, not the alcohol. A real drink states its strength.
+  if (isSweetBakery(product) && !ALCOHOL_STRENGTH_PATTERN.test(text)) return false;
   if (ALCOHOL_PATTERN.test(text) || ALCOHOL_BRAND_PATTERN.test(text)) return true;
   // Some records carry a bare brand name ("Stonewell") and only the ingredients
   // reveal the drink. Cider vinegar in a food must not trigger this.

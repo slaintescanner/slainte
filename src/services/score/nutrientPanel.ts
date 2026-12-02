@@ -1,5 +1,5 @@
 import type { Product } from "@/services/products/types";
-import { NUTRIENT_CUTOFFS, NUTRIENT_SCALES, SWEET_BAKERY_PATTERN } from "./thresholds";
+import { BEVERAGE_NAME_PATTERN, CHOCOLATE_LED_PATTERN, NUTRIENT_CUTOFFS, NUTRIENT_SCALES, SWEET_BAKERY_PATTERN } from "./thresholds";
 import { REFERENCE_INTAKE, dailyLine, percentOfDay, servingLine } from "./dailyReference";
 import type { Concern, SláinteScoreResult } from "./types";
 
@@ -136,12 +136,28 @@ export function isGlutenFree(product: Product): boolean {
  * Sweets, chocolate, biscuits and festive packs never earn a protein badge:
  * milk powder or peanuts in a sugary treat should not read as a health claim.
  */
+/**
+ * True when the ingredient list opens with chocolate, so the product is a
+ * chocolate confection whatever the shop filed it under. Drinks and powders are
+ * left out so a hot chocolate stays a beverage.
+ */
+export function isChocolateLedConfectionery(product: Product): boolean {
+  const ingredients = (product.ingredientsText ?? "").trim();
+  if (!ingredients || !CHOCOLATE_LED_PATTERN.test(ingredients)) return false;
+  if ((product.category ?? "").trim().toLowerCase() === "beverage") return false;
+  return !BEVERAGE_NAME_PATTERN.test([product.name, product.brand].filter(Boolean).join(" "));
+}
+
 export function isConfectionery(product: Product): boolean {
   const text = [product.name, product.brand, product.category, ...(product.nutriments.categoryTags ?? [])]
     .filter(Boolean)
     .join(" ");
   if (/\bprotein\b/i.test(text)) return false;
-  return SWEET_BAKERY_PATTERN.test(text) || /\bchocolates?\b|peanut butter cups?/i.test(text);
+  return (
+    SWEET_BAKERY_PATTERN.test(text) ||
+    /\bchocolates?\b|peanut butter cups?/i.test(text) ||
+    isChocolateLedConfectionery(product)
+  );
 }
 
 export function buildNutrientPanel(

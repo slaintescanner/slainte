@@ -18,7 +18,7 @@ import {
   isJunkProteinBar,
 } from "./thresholds";
 import type { SláinteScoreResult } from "./types";
-import { pasteIsPadded } from "./foodScore";
+import { isSweetBakery, pasteIsPadded } from "./foodScore";
 import { isElectrolyteProduct } from "./electrolytes";
 import { energyHook } from "./energyHook";
 
@@ -114,6 +114,8 @@ interface Facts {
   sugaryDrink: boolean;
   /** Kombucha or water kefir judged as a live ferment. */
   liveFerment: boolean;
+  /** A cake, pie, pudding or chocolate confection, where liquor is a flavouring. */
+  bakedGood: boolean;
 }
 
 function factsFor(product: Product, score: SláinteScoreResult): Facts {
@@ -136,6 +138,7 @@ function factsFor(product: Product, score: SláinteScoreResult): Facts {
     critical: score.criticalFlag,
     sugaryDrink: score.reasons.some((reason) => reason.startsWith("Sugary soft drink")),
     liveFerment: score.reasons.some((reason) => reason.startsWith("Live fermented drink")),
+    bakedGood: isSweetBakery(product),
   };
 }
 
@@ -218,7 +221,8 @@ interface Rule {
  */
 const CLAIM_RULES: Rule[] = [
   {
-    when: (f) => !ALCOHOL_FREE_PATTERN.test(f.text) && ALCOHOL_PATTERN.test(f.text),
+    when: (f) =>
+      !f.bakedGood && !ALCOHOL_FREE_PATTERN.test(f.text) && ALCOHOL_PATTERN.test(f.text),
     line: () => "Alcohol is the whole health story here.",
   },
   {

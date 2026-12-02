@@ -290,7 +290,15 @@ export const SNACK_DENSITY = {
  * is capped in the Bad band.
  */
 export const SWEET_BAKERY_PATTERN =
-  /\bdonuts?\b|\bdoughnuts?\b|iced ring|\bcakes?\b|\bmuffins?\b|\bcupcakes?\b|\bpastr(y|ies)\b|croissant|\bdanish\b|\bbrownies?\b|\bcookies?\b|\bbiscuits?\b|\bwaffles?\b|\bdessert\b|\bswiss roll\b|\béclair\b|\beclair\b|\bscones?\b|\bbuns?\b|\bconfectioner|\bsweets\b|\bcandy\b|\bchocolate bar\b|\bchoc bar\b|\bcandies\b|\btoffee\b|\bfudge\b|\bwafers?\b|\bmilk chocolate\b|\bwhite chocolate\b|kit ?kat|\btwix\b|chocolate spread|hazelnut spread|\bnutella\b|\badvent(?: calend[ae]rs?)?\b|\bselection box(?:es)?\b/i;
+  /\bdonuts?\b|\bdoughnuts?\b|iced ring|\bcakes?\b|\bmuffins?\b|\bcupcakes?\b|\bpastr(y|ies)\b|croissant|\bdanish\b|\bbrownies?\b|\bcookies?\b|\bbiscuits?\b|\bwaffles?\b|\bdessert\b|\bswiss roll\b|\béclair\b|\beclair\b|\bscones?\b|\bbuns?\b|\bconfectioner|\bsweets\b|\bcandy\b|\bchocolate bar\b|\bchoc bar\b|\bcandies\b|\btoffee\b|\bfudge\b|\bwafers?\b|\bmilk chocolate\b|\bwhite chocolate\b|kit ?kat|\btwix\b|chocolate spread|hazelnut spread|\bnutella\b|\badvent(?: calend[ae]rs?)?\b|\bselection box(?:es)?\b|\bmince pies?\b|\bchristmas puddings?\b/i;
+
+/**
+ * An ingredient list that opens with chocolate: the product is a chocolate
+ * confection whatever the shop filed it under ("Peppermint Bark" arrives as a
+ * snack). A coated something leads with its own ingredient instead.
+ */
+export const CHOCOLATE_LED_PATTERN =
+  /^\W*(?:dark |milk |white |plain |couverture )?chocolate\b/i;
 
 /**
  * A sweet bakery item dense on either of these per 100 g is capped in the Bad
@@ -331,6 +339,10 @@ export const BREADED_PATTERN =
  */
 export const ALCOHOL_PATTERN =
   /\bwine\b|\bwines\b|\bchianti\b|\bmerlot\b|\bshiraz\b|\bsyrah\b|\bcabernet\b|sauvignon|\bpinot\b|\brioja\b|\bmalbec\b|\bprosecco\b|\bchampagne\b|\bcava\b|\bsangria\b|\bport\b(?:\s|$)|\bsherry\b|\bvermouth\b|\bbeer\b|\blager\b|\bstout\b|\bale\b|\bipa\b|\bcider\b|\bvodka\b|\bgin\b|\bwhiske?y\b|\bbourbon\b|\brum\b|\btequila\b|\bbrandy\b|\bcognac\b|\bliqueur\b|\bspirit drink\b|\bschnapps\b|\bsake\b|\bmead\b|\balcoholic\b|\d+(?:[.,]\d+)?\s*%\s*vol|\bvol\.?\s*\d+(?:[.,]\d+)?\s*%/i;
+
+/** A declared alcohol strength, the one figure that settles a baked good's case. */
+export const ALCOHOL_STRENGTH_PATTERN =
+  /\d+(?:[.,]\d+)?\s*%\s*vol|\bvol\.?\s*\d+(?:[.,]\d+)?\s*%/i;
 
 /** Cider, beer and wine brands whose records often arrive without a category. */
 export const ALCOHOL_BRAND_PATTERN =
