@@ -43,7 +43,7 @@ function IngredientGroup({
   if (items.length === 0) return null;
 
   return (
-    <div className="pt-4 first:pt-1">
+    <div className={title ? "pt-4" : "pt-1"}>
       {title ? (
         <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
           {title} <span className="tabular-nums">({items.length})</span>
@@ -162,9 +162,7 @@ export function CosmeticIngredients({ items }: { items: CosmeticIngredientEntry[
       </h2>
 
       <IngredientGroup title="Systemic health hazards" items={systemicHazards} />
-      <IngredientGroup items={contactSensitizers} />
-      <IngredientGroup title="Other ingredients to note" items={otherFlagged} />
-      <IngredientGroup items={remaining} />
+      <IngredientGroup items={[...contactSensitizers, ...otherFlagged, ...remaining]} />
     </section>
   );
 }
