@@ -54,6 +54,45 @@ export function scoreHighlights(panel: NutrientPanel, product: Product): ScoreHi
 }
 
 /** Factual explanation lines the scoring engine already produced. */
-export function whyThisScore(reasons: string[]): string[] {
-  return reasons.slice(0, 4);
+const REFINED_SUGAR = /\b(?:sugar|syrup|dextrose|glucose|fructose|sucrose|maltodextrin|invert)\b/i;
+const NATURAL_SUGAR = /\b(dates?|honey|raisins?|figs?|apricots?|banana|apple|fruit)\b/gi;
+
+/** Natural sweeteners named on the label, when no refined sugar or syrup is listed. */
+export function naturalSugarSources(ingredientsText?: string): string[] {
+  if (!ingredientsText) return [];
+  const text = ingredientsText.replace(/\([^)]*\)/g, " ");
+  if (REFINED_SUGAR.test(text)) return [];
+  const found = new Set<string>();
+  for (const m of text.matchAll(NATURAL_SUGAR)) {
+    const word = m[1]!.toLowerCase();
+    found.add(word === "date" ? "dates" : word);
+  }
+  return [...found];
+}
+
+const POSITIVE = /^(?:Strong|Good source|Low in|No additives)/;
+
+/**
+ * Factual explanation lines the scoring engine already produced. Display only.
+ * For Good and Excellent scores the strengths lead and the "weak nutritional
+ * profile" line is dropped, so the box never contradicts its own heading.
+ * Sugar from dates, honey or fruit with no refined sugar is named as such.
+ */
+export function whyThisScore(
+  reasons: string[],
+  score?: number,
+  product?: { ingredientsText?: string | undefined },
+): string[] {
+  const natural = naturalSugarSources(product?.ingredientsText);
+  let lines = reasons.map((line) => {
+    const m = line.match(/^High in sugars at ([\d.]+)g per 100g\.$/);
+    if (!m || natural.length === 0) return line;
+    const names = natural.length === 1 ? natural[0] : `${natural.slice(0, -1).join(", ")} and ${natural.at(-1)}`;
+    return `Sugars come from ${names}, not refined sugar or syrups (${m[1]}g per 100g).`;
+  });
+  if (score !== undefined && score >= 50) {
+    lines = lines.filter((line) => !line.startsWith("Weak nutritional profile"));
+    lines = [...lines.filter((l) => POSITIVE.test(l)), ...lines.filter((l) => !POSITIVE.test(l))];
+  }
+  return lines.slice(0, 4);
 }

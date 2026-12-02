@@ -236,6 +236,7 @@ export function WhatsInside({
   mode,
   onModeChange,
   servingLabel,
+  servingButtonLabel,
   fixedLabel,
   culinaryPaste = false,
 }: {
@@ -250,6 +251,8 @@ export function WhatsInside({
   onModeChange?: ((mode: "100g" | "serving") => void) | undefined;
   /** Pack-stated serving text, e.g. "1 portion (30 g)". */
   servingLabel?: string | undefined;
+  /** Button text for the serving side, e.g. "Per 50 g bar". */
+  servingButtonLabel?: string | undefined;
 }) {
   const isAdditive = (row: NutrientPanelRow) => row.key === "additives";
   const additiveRow = [...positives, ...negatives].find(isAdditive);
@@ -288,7 +291,7 @@ export function WhatsInside({
             {(
               [
                 { key: "100g", label: "Per 100 g" },
-                { key: "serving", label: "Per serving" },
+                { key: "serving", label: servingButtonLabel ?? "Per serving" },
               ] as const
             ).map((option) => (
               <button
