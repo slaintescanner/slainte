@@ -252,17 +252,9 @@ export function calculateCosmeticScore(product: Product): CosmeticScoreResult | 
         : `Contains ${counts.high} high-risk ingredients.`,
     );
   }
-  const contactSensitizerCount = ingredients.filter(
-    (entry) => entry.known && entry.concern !== "high" && isDeclaredFragranceAllergen(entry),
-  ).length;
   const otherModerateCount = counts.moderate - ingredients.filter(
     (entry) => entry.known && entry.concern === "moderate" && isDeclaredFragranceAllergen(entry),
   ).length;
-  if (contactSensitizerCount > 0) {
-    reasons.push(
-      `${contactSensitizerCount} declared fragrance allergen${contactSensitizerCount === 1 ? "" : "s"} share one capped deduction. These are contact sensitizers, not systemic health hazards.`,
-    );
-  }
   if (otherModerateCount > 0) {
     reasons.push(`${otherModerateCount} other ingredient${otherModerateCount > 1 ? "s" : ""} worth some attention.`);
   }

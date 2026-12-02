@@ -37,7 +37,7 @@ test("Bánór scores 79 Excellent with every one of its 33 ingredients rated", (
   assert.equal(result.ingredients.length, 33);
   assert.equal(result.unratedCount, 0);
   assert.deepEqual(result.counts, { high: 0, moderate: 13, low: 7, none: 13 });
-  assert.match(result.reasons.join(" "), /13 declared fragrance allergens share one capped deduction/);
+  assert.ok(!/capped deduction/.test(result.reasons.join(" ")));
 });
 
 test("Bánór hand and body wash scores 72 Good with all 21 ingredients rated", () => {
@@ -53,7 +53,7 @@ test("Bánór hand and body wash scores 72 Good with all 21 ingredients rated", 
   assert.equal(result.ingredients.length, 21);
   assert.equal(result.unratedCount, 0);
   assert.deepEqual(result.counts, { high: 0, moderate: 4, low: 9, none: 8 });
-  assert.match(result.reasons.join(" "), /4 declared fragrance allergens share one capped deduction/);
+  assert.ok(!/capped deduction/.test(result.reasons.join(" ")));
 });
 
 test("declared fragrance allergens share one deduction capped at 8 points", () => {
