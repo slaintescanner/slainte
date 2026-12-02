@@ -125,7 +125,6 @@ export function CosmeticIngredients({ items }: { items: CosmeticIngredientEntry[
 
       {contactSensitizers.length > 0 ? (
         <div className="mt-3 space-y-2 rounded-2xl bg-muted px-4 py-3">
-          <p className="text-sm font-bold">Contact sensitizers, not systemic health hazards</p>
           <p className="text-sm leading-relaxed text-muted-foreground">
             These declared fragrance allergens often occur naturally in essential oils. They can
             trigger contact allergy in sensitised skin, which is a different concern from the
@@ -134,11 +133,11 @@ export function CosmeticIngredients({ items }: { items: CosmeticIngredientEntry[
           <p className="inline-flex rounded-full bg-risk-free/10 px-3 py-1 text-xs font-bold text-risk-free">
             Safe for most skin. Patch-test if sensitive to fragrance.
           </p>
-          <p className="text-xs leading-relaxed text-muted-foreground">
-            {systemicHazards.length === 0
-              ? "No high-risk systemic concerns are flagged on this label."
-              : `${systemicHazards.length} high-risk systemic concern${systemicHazards.length === 1 ? " is" : "s are"} listed below.`}
-          </p>
+          {systemicHazards.length > 0 ? (
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              {`${systemicHazards.length} high-risk systemic concern${systemicHazards.length === 1 ? " is" : "s are"} listed below.`}
+            </p>
+          ) : null}
         </div>
       ) : null}
 
