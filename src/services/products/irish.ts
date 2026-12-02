@@ -22,8 +22,33 @@ const IRISH_BARCODES = new Set([
   "0299001000065", "0299001000072", "0299001000089", "0299001000096", "0299001000102", "0299001000119",
 ]);
 
-export function isIrishProduct(product: { brand?: string | null | undefined; barcode?: string | null | undefined }): boolean {
+/** Production statements printed on the pack. Flavour or style words ("Irish cream", "Irish recipe") never match. */
+const IRISH_ORIGIN_PHRASE =
+  /\b(?:(?:produced|made|manufactured|grown|baked|brewed|distilled|crafted|handmade|hand made|packed|roasted|smoked|farmed|reared) (?:and \w+ )?in (?:the republic of )?ireland|product of (?:the republic of )?ireland|produce of (?:the republic of )?ireland|country of origin:? (?:the republic of )?ireland|origin:? (?:the republic of )?ireland|bord bia|guaranteed irish)\b/i;
+
+/** An Irish county address (Republic only), e.g. "Co. Mayo". Northern counties are left out on purpose. */
+const IRISH_COUNTY_ADDRESS =
+  /\b(?:co\.?|county) (?:carlow|cavan|clare|cork|donegal|dublin|galway|kerry|kildare|kilkenny|laois|leitrim|limerick|longford|louth|mayo|meath|monaghan|offaly|roscommon|sligo|tipperary|waterford|westmeath|wexford|wicklow)\b/i;
+
+/** Pack-label origin tags from Open Food Facts style sources. */
+const IRISH_LABEL_TAG = /(?:^|:)(?:bord-bia|guaranteed-irish|made-in-ireland|produced-in-ireland|product-of-ireland|origin-ireland)/i;
+
+/** True when label text states the product is produced in Ireland. */
+export function hasIrishOriginStatement(text: string | null | undefined, labels?: readonly string[] | null): boolean {
+  if (labels?.some((label) => IRISH_LABEL_TAG.test(label))) return true;
+  if (!text) return false;
+  const clean = text.replace(/\s+/g, " ");
+  return IRISH_ORIGIN_PHRASE.test(clean) || IRISH_COUNTY_ADDRESS.test(clean);
+}
+
+export function isIrishProduct(product: {
+  brand?: string | null | undefined;
+  barcode?: string | null | undefined;
+  ingredientsText?: string | null | undefined;
+  nutriments?: { labels?: string[] | undefined } | null | undefined;
+}): boolean {
   if (product.barcode && IRISH_BARCODES.has(product.barcode)) return true;
+  if (hasIrishOriginStatement(product.ingredientsText, product.nutriments?.labels)) return true;
   const brand = (product.brand ?? "").trim();
   return makerProfile(brand)?.irish === true || IRISH_PRODUCED_BRANDS.test(brand) || IRISH_EXACT_BRANDS.test(brand) || IRISH_SEAFOOD_BRANDS.test(brand);
 }

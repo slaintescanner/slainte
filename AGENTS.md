@@ -27,7 +27,7 @@
 - The _authenticated gate, useSession and useMembership read the stored session with getSession, not getUser: avoids an auth round trip per page and stops weak mobile signal bouncing signed-in users to /auth; server functions still verify the bearer.
 - Drinks (isDrinkProduct in src/services/score/macros.ts) never get the per-serving switch: they show the whole can or bottle in ml when the pack states one, else per 100 ml, because grams and a toggle misread liquids.
 - Protein calculator ranges, rounding and the worked 120 g day live in src/lib/protein-calculator.ts and feed the page, tables and tests; it runs in the browser and analytics never receive body weight, so the numbers stay consistent and private.
-- Irish seafood badge recognition uses verified exact brand matches in the shared isIrishProduct helper, never barcode prefixes, so unrelated brands cannot inherit an Irish badge; it identifies brand origin rather than every processing location.
+- Irish seafood badges use verified exact brand matches in isIrishProduct, never barcode prefixes, so unrelated brands cannot inherit one.
 - ScanList uses the shared Irish brand helper and badge for both history and recent scans, so saved scans show the same origin marker as product pages.
 - Advent calendars and selection boxes match SWEET_BAKERY_PATTERN, and isConfectionery (nutrientPanel.ts) withholds the protein badge from sweets and chocolate, so festive packs never earn clean-label headroom or a health halo.
 - The reviewed festive-pack trial uses a barcode-scoped density ceiling inside the shared food scorer, retaining existing palm-free lifts; this keeps product pages, history and swap calculations consistent without changing other sweets.
@@ -42,3 +42,4 @@
 - Products first added to the catalogue after DYNAMIC_COPY_FROM (src/services/score/dynamicCopy.ts) get a label-driven one-liner and summary; older rows switch over only when re-scanned (products.last_scanned_at, stamped by recordScan), because the owner wants scans to refresh copy without a catalogue-wide rewrite. Curated barcode copy always wins.
 - Sugar tiers (src/services/score/sugarTiers.ts) sort label sugar into intrinsic, free and refined; only the dried-fruit fibre offset (fibre above 6 g, no refined sugar, honey allowed; scores half the sugar) changes the sugar fed to Nutri-Score, so caps and other paths still apply.
 - Whole-food signals (score/wholeFoodSignals.ts) only explain and tag rows, except fresh dairy fat (DAIRY_FAT_SAT_SHARE), so they cannot inflate scores.
+- Irish badge also accepts pack production statements or Republic county addresses (hasIrishOriginStatement); flavour words never count, so imports stay unbadged.

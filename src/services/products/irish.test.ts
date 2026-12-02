@@ -68,3 +68,16 @@ test("Emerald ice cream tubs are Irish but the US Emerald nut brand is not", () 
   assert.equal(isIrishProduct({ brand: "Emerald Irish Ice Cream", barcode: "5391547820004" }), true);
   assert.equal(isIrishProduct({ brand: "Emerald", barcode: "0010300933649" }), false);
 });
+
+test("pack text stating Irish production or an Irish county address earns the badge", () => {
+  for (const ingredientsText of ["Milk, sugar. Produced in Ireland.", "Oats. Product of Ireland", "Made by Small Co, Westport, Co. Mayo", "Packed in Ireland for X", "Bord Bia approved"]) {
+    assert.equal(isIrishProduct({ brand: "Unknown Maker", ingredientsText }), true, ingredientsText);
+  }
+  assert.equal(isIrishProduct({ brand: "X", nutriments: { labels: ["en:bord-bia"] } }), true);
+});
+
+test("Irish flavour or style wording does not earn the badge", () => {
+  for (const ingredientsText of ["Irish cream flavouring", "Traditional Irish recipe sausages", "Irish style stew", "Made in Northern Ireland", "Made with Irish milk", "Produced in the UK"]) {
+    assert.equal(isIrishProduct({ brand: "Unknown Maker", ingredientsText }), false, ingredientsText);
+  }
+});
