@@ -22,6 +22,12 @@ const PRODUCT_SUMMARIES: Record<string, string> = {
   // Nibbed Hot Cacao Starter Kit.
   "5391552510082":
     "Just ground organic cacao beans, with almost no sugar and plenty of fibre and protein. The natural cocoa butter makes it rich in fat and calories, which keeps it at Good.",
+  // Glenisk Kefir Natural Yogurt 1 kg.
+  "0299001000058":
+    "Skimmed milk fermented with 17 live cultures, and nothing added. Light at 40 kcal per 100 g with almost 5 g of protein and only the milk's own sugar.",
+  // Flahavan's Organic Porridge Oats.
+  "5099801003018":
+    "One ingredient: organic wholegrain oats. Plenty of fibre and protein, almost no sugar or salt, and zero additives.",
 };
 
 export function productSummary(barcode: string | undefined): string | undefined {
