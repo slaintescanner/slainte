@@ -265,6 +265,12 @@ export const saveScan = createServerFn({ method: "POST" })
 
     if (!cached.data) return { ok: false as const };
 
+    // A re-scan refreshes the label-driven one-liner and summary for this product.
+    await supabaseAdmin
+      .from("products")
+      .update({ last_scanned_at: new Date().toISOString() })
+      .eq("barcode", barcode);
+
     const details = {
       product_name: cached.data.name,
       brand: cached.data.brand,

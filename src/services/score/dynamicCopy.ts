@@ -5,14 +5,15 @@ import { isIrishProduct } from "@/services/products/irish";
 
 /**
  * Products first added to the catalogue from this moment get a label-driven
- * one-liner and summary. Older catalogue rows keep their existing copy.
+ * one-liner and summary, and so does any older product once it is re-scanned.
  * Display only: nothing here changes a score.
  */
 export const DYNAMIC_COPY_FROM = "2026-12-02T10:30:00Z";
 
 export function usesDynamicCopy(product: Product): boolean {
-  if (!product.createdAt) return false;
-  return Date.parse(product.createdAt) >= Date.parse(DYNAMIC_COPY_FROM);
+  const from = Date.parse(DYNAMIC_COPY_FROM);
+  // New to the catalogue, or scanned again since the engine went live.
+  return [product.createdAt, product.lastScannedAt].some((t) => !!t && Date.parse(t) >= from);
 }
 
 /** Top-level label ingredients, sub-lists and percentages stripped. */

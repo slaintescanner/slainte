@@ -14,6 +14,7 @@ const oats: Product = {
 test("only products added after the cutoff use dynamic copy", () => {
   assert.equal(usesDynamicCopy(oats), true);
   assert.equal(usesDynamicCopy({ ...oats, createdAt: "2026-11-01T09:00:00Z" }), false);
+  assert.equal(usesDynamicCopy({ ...oats, createdAt: "2026-11-01T09:00:00Z", lastScannedAt: "2026-12-03T09:00:00Z" }), true);
   assert.equal(usesDynamicCopy({ ...oats, createdAt: undefined }), false);
 });
 

@@ -25,6 +25,7 @@ export type Database = {
           topic: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           created_at?: string
@@ -57,6 +58,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -103,6 +105,7 @@ export type Database = {
           source_crosscheck: string | null
           source_primary: string
         }
+        ComputedFields: never
         Insert: {
           ai_allowed_claims?: string
           ai_prohibited_claims?: string
@@ -165,6 +168,7 @@ export type Database = {
           source_category: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           confidence?: string | null
           created_at?: string
@@ -206,6 +210,7 @@ export type Database = {
           sugars_g_100g: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           barcode: string
           brand?: string | null
@@ -258,6 +263,7 @@ export type Database = {
           ingredient_position: number | null
           product_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           detection_confidence?: string | null
@@ -296,6 +302,7 @@ export type Database = {
           source: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           allergen: string
           confidence?: string | null
@@ -339,6 +346,7 @@ export type Database = {
           user_id: string
           user_note: string | null
         }
+        ComputedFields: never
         Insert: {
           barcode: string
           created_at?: string
@@ -394,6 +402,7 @@ export type Database = {
           source_confidence: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           compound_group?: string | null
           created_at?: string
@@ -468,6 +477,7 @@ export type Database = {
           sugars_g_serving: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           carbohydrate_g_100g?: number | null
           carbohydrate_g_serving?: number | null
@@ -555,7 +565,7 @@ export type Database = {
           created_at: string
           data_completeness: string | null
           data_quality_score: number | null
-          field_sources: Json
+          field_sources: NonNullable<Json>
           generic_name: string | null
           id: string
           ingredients_count: number
@@ -583,6 +593,7 @@ export type Database = {
           traces: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           additives_count?: number
           allergens?: string | null
@@ -597,7 +608,7 @@ export type Database = {
           created_at?: string
           data_completeness?: string | null
           data_quality_score?: number | null
-          field_sources?: Json
+          field_sources?: NonNullable<Json>
           generic_name?: string | null
           id?: string
           ingredients_count?: number
@@ -639,7 +650,7 @@ export type Database = {
           created_at?: string
           data_completeness?: string | null
           data_quality_score?: number | null
-          field_sources?: Json
+          field_sources?: NonNullable<Json>
           generic_name?: string | null
           id?: string
           ingredients_count?: number
@@ -674,19 +685,20 @@ export type Database = {
           barcode: string
           created_at: string
           ingredients_text: string | null
-          nutriments_patch: Json
+          nutriments_patch: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           barcode: string
           created_at?: string
           ingredients_text?: string | null
-          nutriments_patch?: Json
+          nutriments_patch?: NonNullable<Json>
         }
         Update: {
           barcode?: string
           created_at?: string
           ingredients_text?: string | null
-          nutriments_patch?: Json
+          nutriments_patch?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -724,6 +736,7 @@ export type Database = {
           tertiary_reason: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           additive_delta?: number | null
           availability_score?: number
@@ -816,14 +829,16 @@ export type Database = {
           created_at: string
           image_url: string | null
           ingredients_text: string | null
+          last_scanned_at: string | null
           name: string
           nova_group: number | null
-          nutriments: Json
+          nutriments: NonNullable<Json>
           score: number | null
-          score_breakdown: Json
+          score_breakdown: NonNullable<Json>
           source: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           additives?: string[]
           barcode: string
@@ -832,11 +847,12 @@ export type Database = {
           created_at?: string
           image_url?: string | null
           ingredients_text?: string | null
+          last_scanned_at?: string | null
           name: string
           nova_group?: number | null
-          nutriments?: Json
+          nutriments?: NonNullable<Json>
           score?: number | null
-          score_breakdown?: Json
+          score_breakdown?: NonNullable<Json>
           source?: string
           updated_at?: string
         }
@@ -848,11 +864,12 @@ export type Database = {
           created_at?: string
           image_url?: string | null
           ingredients_text?: string | null
+          last_scanned_at?: string | null
           name?: string
           nova_group?: number | null
-          nutriments?: Json
+          nutriments?: NonNullable<Json>
           score?: number | null
-          score_breakdown?: Json
+          score_breakdown?: NonNullable<Json>
           source?: string
           updated_at?: string
         }
@@ -867,6 +884,7 @@ export type Database = {
           updated_at: string
           welcome_email_sent_at: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -899,6 +917,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           exclude_keyword?: string[]
@@ -951,6 +970,7 @@ export type Database = {
           source_confidence: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           attention_score?: number | null
           created_at?: string
@@ -1017,6 +1037,7 @@ export type Database = {
           sugars_g_serving: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           added_sugars_g_100g?: number | null
           carbohydrate_g_100g?: number | null
@@ -1092,6 +1113,7 @@ export type Database = {
           retailer_url: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           country?: string
           created_at?: string
@@ -1140,6 +1162,7 @@ export type Database = {
           tag_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           confidence?: string
           created_at?: string
@@ -1194,12 +1217,12 @@ export type Database = {
           id: string
           image_url: string | null
           ingredient_count: number | null
-          ingredient_profile: Json
+          ingredient_profile: NonNullable<Json>
           irish_available: boolean
           last_price_checked: string | null
           last_verified: string | null
           needs_verification: boolean
-          nutrition_profile: Json
+          nutrition_profile: NonNullable<Json>
           price: number | null
           price_eur: number | null
           price_per_100g: number | null
@@ -1218,6 +1241,7 @@ export type Database = {
           total_fat: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           additive_count?: number | null
           artificial_sweetener_count?: number | null
@@ -1236,12 +1260,12 @@ export type Database = {
           id?: string
           image_url?: string | null
           ingredient_count?: number | null
-          ingredient_profile?: Json
+          ingredient_profile?: NonNullable<Json>
           irish_available?: boolean
           last_price_checked?: string | null
           last_verified?: string | null
           needs_verification?: boolean
-          nutrition_profile?: Json
+          nutrition_profile?: NonNullable<Json>
           price?: number | null
           price_eur?: number | null
           price_per_100g?: number | null
@@ -1278,12 +1302,12 @@ export type Database = {
           id?: string
           image_url?: string | null
           ingredient_count?: number | null
-          ingredient_profile?: Json
+          ingredient_profile?: NonNullable<Json>
           irish_available?: boolean
           last_price_checked?: string | null
           last_verified?: string | null
           needs_verification?: boolean
-          nutrition_profile?: Json
+          nutrition_profile?: NonNullable<Json>
           price?: number | null
           price_eur?: number | null
           price_per_100g?: number | null
@@ -1331,6 +1355,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1371,6 +1396,7 @@ export type Database = {
           threshold: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category_id: string
           created_at?: string
@@ -1417,15 +1443,16 @@ export type Database = {
           description: string | null
           id: string
           setting_key: string
-          setting_value: Json
+          setting_value: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
           id?: string
           setting_key: string
-          setting_value: Json
+          setting_value: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -1433,7 +1460,7 @@ export type Database = {
           description?: string | null
           id?: string
           setting_key?: string
-          setting_value?: Json
+          setting_value?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -1443,6 +1470,7 @@ export type Database = {
           barcode: string
           score: number
         }
+        ComputedFields: never
         Insert: {
           barcode: string
           score: number
@@ -1463,9 +1491,10 @@ export type Database = {
           note: string | null
           product_name: string
           score: number | null
-          score_breakdown: Json
+          score_breakdown: NonNullable<Json>
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           barcode: string
           brand?: string | null
@@ -1475,7 +1504,7 @@ export type Database = {
           note?: string | null
           product_name: string
           score?: number | null
-          score_breakdown?: Json
+          score_breakdown?: NonNullable<Json>
           user_id: string
         }
         Update: {
@@ -1487,7 +1516,7 @@ export type Database = {
           note?: string | null
           product_name?: string
           score?: number | null
-          score_breakdown?: Json
+          score_breakdown?: NonNullable<Json>
           user_id?: string
         }
         Relationships: []
@@ -1501,6 +1530,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           day: string
           goal?: number
@@ -1535,6 +1565,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cancel_at_period_end?: boolean
           created_at?: string
@@ -1575,6 +1606,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
