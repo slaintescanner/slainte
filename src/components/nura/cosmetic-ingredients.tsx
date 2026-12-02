@@ -159,7 +159,7 @@ export function CosmeticIngredients({ items }: { items: CosmeticIngredientEntry[
       <IngredientGroup title="Systemic health hazards" items={systemicHazards} />
       <IngredientGroup items={contactSensitizers} />
       <IngredientGroup title="Other ingredients to note" items={otherFlagged} />
-      <IngredientGroup title="No current concern" items={remaining} />
+      <IngredientGroup items={remaining} />
     </section>
   );
 }
