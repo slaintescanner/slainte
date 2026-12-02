@@ -5,11 +5,13 @@
  * 3 Refined added sugars: sugar, glucose-fructose syrup, dextrose, maltodextrin...
  * Only the fibre offset changes the score: when the sweetness comes from whole
  * dried fruit, no refined sugar is listed and fibre is above 6 g per 100 g, the
- * declared fibre is taken off the sugar figure before the nutrition points.
+ * sugar figure is halved before the nutrition points.
  */
 export type SugarTier = "intrinsic" | "free" | "refined";
 
 export const FIBRE_OFFSET_MIN_FIBRE = 6;
+/** Share of label sugar scored when it sits in a whole dried-fruit fibre matrix. */
+export const FIBRE_OFFSET_SUGAR_SHARE = 0.5;
 
 const INTRINSIC = /\b(dates?|figs?|raisins?|sultanas?|prunes?|apricots?|currants?|cranberr(?:y|ies)|apples?|bananas?|berr(?:y|ies)|milk|yogh?urt)\b/i;
 const DRIED_FRUIT = /\b(dates?|figs?|raisins?|sultanas?|prunes?|dried (?:apricots?|apples?|cranberr(?:y|ies)|fruit)|currants?)\b/i;
@@ -42,5 +44,5 @@ export function effectiveSugars(
   const text = topLevel(ingredientsText);
   if (!DRIED_FRUIT.test(text)) return sugars100g;
   if (sugarTiers(ingredientsText).includes("refined")) return sugars100g;
-  return Math.max(0, sugars100g - fibre100g);
+  return sugars100g * FIBRE_OFFSET_SUGAR_SHARE;
 }

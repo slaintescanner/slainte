@@ -193,8 +193,9 @@ function FoodMethodology() {
         </ul>
         <p>
           When a food is sweetened with whole dried fruit, lists no refined sugar and has more than
-          6 g of fibre per 100 g, we take the fibre off the sugar figure before scoring it. A bar
-          with 25.5 g of sugar and 7.2 g of fibre from dates is scored as 18.3 g of sugar. Honey
+          6 g of fibre per 100 g, we score half of its sugar. The sugar in dates comes locked in
+          their fibre, so it hits the body more slowly than syrup. A bar with 25.5 g of sugar and
+          7.2 g of fibre from dates is scored as 12.75 g of sugar. Honey
           alongside the dates is allowed, but any refined sugar on the list cancels the offset.
           Ceilings for sweets, cakes and drinks still apply.
         </p>

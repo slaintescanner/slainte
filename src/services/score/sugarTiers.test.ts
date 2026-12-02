@@ -8,7 +8,7 @@ test("sorts dates as intrinsic and honey as free", () => {
     assert.deepEqual(sugarTiers(MELODY), ["intrinsic", "free"]);
   });
 test("offsets fibre for dried fruit above 6 g fibre, even with honey", () => {
-    assert.ok(Math.abs(effectiveSugars(25.5, 7.2, MELODY)! - 18.3) < 1e-9);
+    assert.equal(effectiveSugars(25.5, 7.2, MELODY), 12.75);
   });
 test("no offset at 6 g fibre or below", () => {
     assert.equal(effectiveSugars(25.5, 6, MELODY), 25.5);
