@@ -167,7 +167,6 @@ export function ProductScoreView({
           mode={showSwitch ? panelMode : undefined}
           onModeChange={showSwitch ? setPanelMode : undefined}
           servingLabel={servingText}
-          servingButtonLabel={servingGrams !== undefined ? `Per ${Math.round(servingGrams * 10) / 10} g${opensPerServing(product, servingGrams) ? " bar" : ""}` : undefined}
           fixedLabel={drink ? `Per ${drinkMl ?? 100} ml` : undefined}
         />
         {preview ? null : <WhyThisScore score={score.score} reasons={whyThisScore(score.reasons, score.score, product)} />}
