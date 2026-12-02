@@ -24,6 +24,13 @@ export interface CosmeticIngredientEntry {
   explanation: string;
 }
 
+/** EU-declared scent compounds: contact sensitizers, not systemic hazards by default. */
+export function isDeclaredFragranceAllergen(
+  entry: Pick<CosmeticIngredientEntry, "group" | "name">,
+): boolean {
+  return (entry.group ?? entry.name).trim().toLowerCase() === "declared fragrance allergen";
+}
+
 interface KnownCosmeticIngredient {
   match: RegExp;
   name: string;

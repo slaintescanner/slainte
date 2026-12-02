@@ -122,7 +122,11 @@ export const cosmeticsFaqs = [
   },
   {
     q: "Does the order of the ingredients matter?",
-    a: "Yes. EU labels list ingredients from most to least down to 1%, so a flag in the first five places counts in full, places six to ten count at 85% and anything later at 70%.",
+    a: "Yes. EU labels list ingredients from most to least down to 1%, so a flag in the first five places counts in full, places six to ten count at 85%, the middle of the list at 70% and the bottom third at 30%.",
+  },
+  {
+    q: "Why do several fragrance allergens share one capped deduction?",
+    a: "A single essential oil can require many scent compounds to be declared individually. They represent one contact-allergy risk, so their combined deduction is capped at 8 points. Every compound remains visible, and high-risk ingredients never hide inside that cap.",
   },
   {
     q: "How can a list of mostly gentle ingredients still score 49?",
@@ -167,7 +171,7 @@ export function CosmeticsMethodology() {
 
       <RiskCostChart costs={{ high: 30, moderate: 12, low: 4, none: 0 }} />
       <PositionWeightChart />
-      <RepeatDampingChart example="One perfume can contain many similar ingredients. They are really one issue, so the first takes away its full points, the next two take away about a third as much, and any more after that take away almost nothing." />
+      <RepeatDampingChart example="One perfume can contain many similar ingredients. They are really one issue, so the first takes away its full points, the next two take away about a third as much, and any more after that take away almost nothing. Declared fragrance allergens also share one combined deduction capped at 8 points." />
       <ScoreCapsChart
         caps={[
           { value: 49, label: "one high-risk ingredient, such as BHT or triclosan" },
@@ -236,8 +240,8 @@ export function CosmeticsMethodology() {
           headers={["Risk level", "Points taken away", "What lands here", "Examples"]}
           rows={[
             ["High", "30", "Restricted or banned in the EU, being studied for effects on hormones, or releases formaldehyde", "BHT, DMDM hydantoin, methylisothiazolinone, triclosan"],
-            ["Moderate", "12", "Unnamed perfume, foaming agents and dyes that often irritate", "Parfum, cocamide MEA, Ext. Violet 2"],
-            ["Low", "4", "Sulfates, PEG compounds, mild preservatives, perfume allergens", "Sodium laureth sulfate, PEG-7, sodium benzoate, limonene"],
+            ["Moderate", "12", "Unnamed perfume, declared scent allergens, foaming agents and dyes that often irritate", "Parfum, limonene, cocamide MEA, Ext. Violet 2"],
+            ["Low", "4", "Sulfates, PEG compounds and mild preservatives", "Sodium laureth sulfate, PEG-7, sodium benzoate"],
             ["No concern", "0", "Water, gentle bases and skin softeners", "Aqua, glycerin, panthenol, shea butter"],
           ]}
           note="Some ingredients are not in our list yet. We show them as 'not rated yet'. They never count as safe, and the score tells you how much of the label we could check."
@@ -246,8 +250,10 @@ export function CosmeticsMethodology() {
           caption="Every rule, in one place"
           headers={["Rule", "What it does", "Why"]}
           rows={[
-            ["Top of the list", "Places 1 to 5 count in full, 6 to 10 at 85%, 11 onwards at 70%", "Ingredients are listed by amount, so the top of the list is most of the bottle"],
+            ["Top of the list", "Places 1 to 5 count in full, 6 to 10 at 85%, the middle at 70% and the bottom third at 30%", "Ingredients are listed by amount down to 1%, so trace ingredients near the end carry less weight"],
             ["Similar ingredients", "The second and third of the same kind count at 30%, later ones at 10%", "Eleven perfume allergens from one perfume are one perfume problem"],
+            ["Fragrance allergens", "All declared scent allergens share one combined deduction capped at 8 points", "Natural essential oils can declare many compounds while presenting one contact-allergy risk"],
+            ["Concern types", "Contact sensitizers are explained separately from systemic health hazards", "A fragrance allergy needs different guidance from a hormone or carcinogen concern"],
             ["Floor", "A label can lose at most 85 points", "Keeps the very bottom for products with high-risk ingredients"],
             ["One high-risk ingredient", "Highest possible score 49", "A clean list should not hide one ingredient you may want to avoid"],
             ["Two or more high-risk", "Highest possible score 24", "Several restricted ingredients on one label is a pattern"],

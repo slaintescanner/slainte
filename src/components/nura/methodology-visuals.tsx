@@ -59,14 +59,15 @@ export function RiskCostChart({ costs, title = "Every product starts at 100. Eac
 /** Columns for label position weighting (cosmetics). */
 export function PositionWeightChart() {
   const cols = [
-    { label: "Places 1–5", weight: 100 },
-    { label: "Places 6–10", weight: 85 },
-    { label: "Place 11 on", weight: 70 },
+    { label: "Places 1 to 5", weight: 100 },
+    { label: "Places 6 to 10", weight: 85 },
+    { label: "Middle of list", weight: 70 },
+    { label: "Bottom third", weight: 30 },
   ];
   return (
     <Frame
       title="Ingredients near the top of the list count more"
-      note="Labels list ingredients from most to least. Something in the top five makes up a big part of the bottle, so it takes away its full points. Further down there is less of it, so it takes away less. For example, an orange ingredient takes away 12 points near the top but only about 8 near the bottom."
+      note="Labels list ingredients from most to least down to 1%. Something in the top five takes away its full points. Ingredients in the bottom third count at 30%, reflecting the smaller amounts typically used there. For example, a moderate ingredient takes away 12 points near the top but about 4 near the bottom."
     >
       <div className="flex h-44 items-end justify-around gap-4">
         {cols.map((col) => (
@@ -81,7 +82,7 @@ export function PositionWeightChart() {
   );
 }
 
-/** Repeats fade: 1st 100%, 2nd–3rd 30%, 4th+ 10%. */
+/** Repeats fade: 1st 100%, 2nd and 3rd 30%, 4th onwards 10%. */
 export function RepeatDampingChart({ example }: { example: string }) {
   const steps = [100, 30, 30, 10, 10];
   return (
@@ -108,7 +109,7 @@ const BANDS = [
   { from: 75, to: 100, label: "Excellent", fill: "bg-risk-free" },
 ];
 
-/** The 0–100 scale with cap lines drawn on it. */
+/** The 0 to 100 scale with cap lines drawn on it. */
 export function ScoreCapsChart({ caps }: { caps: { value: number; label: string }[] }) {
   return (
     <Frame
@@ -238,7 +239,7 @@ export function MethodologySummary({
             <div key={b.label} className="flex items-center gap-2 rounded-2xl bg-muted px-3 py-2 text-sm">
               <span className={`h-4 w-4 shrink-0 rounded-full ${b.fill}`} />
               <span>
-                <strong>{b.label}</strong> {b.from}–{b.to}
+                <strong>{b.label}</strong> {b.from} to {b.to}
               </span>
             </div>
           ))}

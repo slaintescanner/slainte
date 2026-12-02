@@ -1,0 +1,68 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import type { Product } from "@/services/products/types";
+import {
+  calculateCosmeticScore,
+  FRAGRANCE_ALLERGEN_MAX_DEDUCTION,
+  positionWeight,
+} from "./cosmeticScore";
+
+const BANOR_INGREDIENTS =
+  "Aqua (Water), Helianthus Annuus (Sunflower) Seed Oil, Sheep Milk Powder, Betaine, Glycerin, Simmondsia Chinensis (Jojoba) Seed Oil, Polysorbate 20, Carbomer, Tocopherol (Vitamin E), Lactic Acid, Lavandula Hybrida (Lavender) Grosso Herb Oil, Aminomethyl Propanol, Pelargonium Graveolens (Geranium) Oil, Cananga Odorata (Ylang Ylang) Flower Oil, Tetrasodium Glutamate Diacetate, Dehydroacetic Acid, Geraniol, Benzyl Alcohol, Linalool, Linalyl Acetate, Citronellol, Beta-Caryophyllene, Camphor, Terpineol, Geranyl Acetate, Benzyl Benzoate, Limonene, Benzyl Salicylate, Farnesol, Citral, Pinene, Coumarin, Isoeugenol";
+
+function cosmeticProduct(ingredientsText: string): Product {
+  return {
+    id: "0299001000126",
+    barcode: "0299001000126",
+    name: "Sheep Milk Hand Cream 30ml",
+    brand: "Bánór",
+    category: "Hand cream",
+    ingredientsText,
+    additives: [],
+    nutriments: {},
+    organic: false,
+    source: "brand_published",
+  };
+}
+
+test("Bánór scores 79 Excellent with every one of its 33 ingredients rated", () => {
+  const result = calculateCosmeticScore(cosmeticProduct(BANOR_INGREDIENTS));
+  assert.ok(result);
+  assert.equal(result.score, 79);
+  assert.equal(result.band, "Excellent");
+  assert.equal(result.ingredients.length, 33);
+  assert.equal(result.unratedCount, 0);
+  assert.deepEqual(result.counts, { high: 0, moderate: 13, low: 7, none: 13 });
+  assert.match(result.reasons.join(" "), /13 declared fragrance allergens share one capped deduction/);
+});
+
+test("declared fragrance allergens share one deduction capped at 8 points", () => {
+  const allergens = [
+    "Geraniol",
+    "Linalool",
+    "Linalyl Acetate",
+    "Citronellol",
+    "Terpineol",
+    "Benzyl Benzoate",
+    "Limonene",
+    "Benzyl Salicylate",
+    "Farnesol",
+    "Citral",
+    "Pinene",
+    "Coumarin",
+    "Isoeugenol",
+  ];
+  const result = calculateCosmeticScore(cosmeticProduct(["Aqua", ...allergens].join(", ")));
+  assert.ok(result);
+  assert.equal(FRAGRANCE_ALLERGEN_MAX_DEDUCTION, 8);
+  assert.equal(result.counts.moderate, 13);
+  assert.equal(result.score, 92);
+});
+
+test("the bottom third of an INCI list carries a 0.3 position weight", () => {
+  assert.equal(positionWeight(0, 33), 1);
+  assert.equal(positionWeight(5, 33), 0.85);
+  assert.equal(positionWeight(10, 18), 0.7);
+  assert.equal(positionWeight(12, 18), 0.3);
+  assert.equal(positionWeight(22, 33), 0.3);
+});

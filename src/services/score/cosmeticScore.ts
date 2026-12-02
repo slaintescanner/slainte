@@ -2,7 +2,11 @@ import type { Product } from "@/services/products/types";
 import { bandFor } from "./thresholds";
 import type { Concern, Confidence, ScoreBand } from "./types";
 import { isSupplementProduct } from "./supplementScore";
-import { assessCosmeticIngredients, type CosmeticIngredientEntry } from "./cosmeticIngredients";
+import {
+  assessCosmeticIngredients,
+  isDeclaredFragranceAllergen,
+  type CosmeticIngredientEntry,
+} from "./cosmeticIngredients";
 
 export interface CosmeticScoreResult {
   score: number;
@@ -24,14 +28,19 @@ const BASE_DEDUCTION: Record<Concern, number> = {
 };
 
 /** Ingredients printed first are present in larger amounts. */
-function positionWeight(index: number): number {
+export function positionWeight(index: number, total: number): number {
   if (index < 5) return 1;
   if (index < 10) return 0.85;
+  // Above 1%, INCI order is meaningful. Below that threshold, ingredients may
+  // appear in any order, so the bottom third is treated as trace exposure.
+  if (index >= Math.ceil((total * 2) / 3)) return 0.3;
   return 0.7;
 }
 
 /** Total points a single label can lose, so no product bottoms out on one line. */
 const MAX_DEDUCTION = 85;
+/** One fragrance-allergy risk, however many scent compounds the label declares. */
+export const FRAGRANCE_ALLERGEN_MAX_DEDUCTION = 8;
 
 /** A high-risk ingredient keeps a wash out of the Good band. */
 const HIGH_RISK_CAP = 49;
@@ -202,6 +211,7 @@ export function calculateCosmeticScore(product: Product): CosmeticScoreResult | 
 
   const counts: Record<Concern, number> = { high: 0, moderate: 0, low: 0, none: 0 };
   let deduction = 0;
+  let fragranceAllergenDeduction = 0;
   // A label that names eleven fragrance allergens still has one fragrance problem,
   // so repeats of the same finding count once at full weight and little after that.
   const seenGroups = new Map<string, number>();
@@ -213,8 +223,15 @@ export function calculateCosmeticScore(product: Product): CosmeticScoreResult | 
     const repeats = seenGroups.get(group) ?? 0;
     seenGroups.set(group, repeats + 1);
     const repeatWeight = repeats === 0 ? 1 : repeats < 3 ? 0.3 : 0.1;
-    deduction += BASE_DEDUCTION[entry.concern] * positionWeight(index) * repeatWeight;
+    const weighted = BASE_DEDUCTION[entry.concern] * positionWeight(index, ingredients.length) * repeatWeight;
+    if (isDeclaredFragranceAllergen(entry) && entry.concern !== "high") {
+      fragranceAllergenDeduction += weighted;
+    } else {
+      // A high-risk ingredient never hides inside the contact-sensitizer cap.
+      deduction += weighted;
+    }
   });
+  deduction += Math.min(fragranceAllergenDeduction, FRAGRANCE_ALLERGEN_MAX_DEDUCTION);
 
   const unratedCount = ingredients.filter((entry) => !entry.known).length;
 
@@ -235,8 +252,19 @@ export function calculateCosmeticScore(product: Product): CosmeticScoreResult | 
         : `Contains ${counts.high} high-risk ingredients.`,
     );
   }
-  if (counts.moderate > 0) {
-    reasons.push(`${counts.moderate} ingredient${counts.moderate > 1 ? "s" : ""} worth some attention.`);
+  const contactSensitizerCount = ingredients.filter(
+    (entry) => entry.known && entry.concern !== "high" && isDeclaredFragranceAllergen(entry),
+  ).length;
+  const otherModerateCount = counts.moderate - ingredients.filter(
+    (entry) => entry.known && entry.concern === "moderate" && isDeclaredFragranceAllergen(entry),
+  ).length;
+  if (contactSensitizerCount > 0) {
+    reasons.push(
+      `${contactSensitizerCount} declared fragrance allergen${contactSensitizerCount === 1 ? "" : "s"} share one capped deduction. These are contact sensitizers, not systemic health hazards.`,
+    );
+  }
+  if (otherModerateCount > 0) {
+    reasons.push(`${otherModerateCount} other ingredient${otherModerateCount > 1 ? "s" : ""} worth some attention.`);
   }
   if (counts.high === 0 && counts.moderate === 0) {
     reasons.push("Nothing on this label carries an attention flag.");

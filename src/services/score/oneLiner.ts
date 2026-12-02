@@ -27,6 +27,7 @@ import { energyHook } from "./energyHook";
  * the rule list cannot say what makes that exact product worth saying.
  */
 const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
+  "0299001000126": "Irish sheep milk and jojoba for hands that have been through it.",
   // Recent photographed packs: casual hooks grounded in their own labels.
   "85035935": "A grand box to bring visiting, if you can leave the lid on until you get there.",
   "4069366158585": "Made in Carlow, packed with sultanas. A Christmas slice with the kettle on.",
@@ -621,6 +622,8 @@ export function supplementOneLiner(result: CosmeticScoreResult, product?: Produc
  * say them about that kind of product. Null when no type rule fits.
  */
 export function cosmeticTypeLine(result: CosmeticScoreResult, product: Product): string | null {
+  const override = PRODUCT_LINE_OVERRIDES[product.barcode];
+  if (override) return override;
   const items = result.ingredients;
   const text = `${product.name} ${product.category ?? ""}`.toLowerCase();
   const fragrance = hasGroup(items, /fragrance/i);

@@ -63,6 +63,12 @@ test("Irish retailers and unrelated Sibly brands do not inherit origin", () => {
   }
 });
 
+test("Bánór is recognised as Irish without matching unrelated names", () => {
+  assert.equal(isIrishProduct({ brand: "Bánór" }), true);
+  assert.equal(isIrishProduct({ brand: "Bánór Skincare" }), false);
+  assert.equal(isIrishProduct({ brand: "Banor" }), false);
+});
+
 test("Emerald ice cream tubs are Irish but the US Emerald nut brand is not", () => {
   assert.equal(isIrishProduct({ brand: "Emerald", barcode: "0299001000065" }), true);
   assert.equal(isIrishProduct({ brand: "Emerald Irish Ice Cream", barcode: "5391547820004" }), true);
