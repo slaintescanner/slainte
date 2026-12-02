@@ -1,3 +1,4 @@
+import { dynamicOneLiner, usesDynamicCopy } from "./dynamicCopy";
 /**
  * One-line verdicts. Every line is picked by an ordered rule list that reads
  * only values the scoring engine already produced for that exact product plus
@@ -430,6 +431,11 @@ export function productOneLiner(product: Product, score: SláinteScoreResult): s
   // Maker/recipe context comes before generic marketing-word rules, never scoring.
   const recipe = !score.criticalFlag ? energyHook(product) : null;
   if (recipe) return recipe;
+  // Products new to the catalogue get a line written from their own label.
+  if (usesDynamicCopy(product)) {
+    const line = dynamicOneLiner(product, score);
+    if (line) return line;
+  }
   const facts = factsFor(product, score);
   const tier = bandFor(score.score);
   const festive = festiveOneLiner(product, facts);

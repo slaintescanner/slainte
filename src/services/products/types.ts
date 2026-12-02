@@ -33,6 +33,8 @@ export interface Product {
   nutriments: Nutriments;
   organic: boolean;
   source: string;
+  /** When the product first entered the catalogue, when known. */
+  createdAt?: string | undefined;
   /**
    * Reasons a nutrition figure from the source was judged impossible and left
    * out. Present only when something was suppressed.

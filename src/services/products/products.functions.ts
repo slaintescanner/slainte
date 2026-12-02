@@ -55,7 +55,7 @@ async function storeResolved(barcode: string, found: ResolvedProduct): Promise<P
     ...(checked.issues.length > 0 ? { dataWarnings: checked.issues } : {}),
   };
 
-  const { error } = await supabaseAdmin.from("products").upsert(
+  const { data: stored, error } = await supabaseAdmin.from("products").upsert(
     {
       barcode: product.barcode,
       name: product.name,
@@ -70,8 +70,9 @@ async function storeResolved(barcode: string, found: ResolvedProduct): Promise<P
       updated_at: new Date().toISOString(),
     },
     { onConflict: "barcode" },
-  );
+  ).select("created_at").maybeSingle();
   if (error) console.error("[nura] product cache write failed", error);
+  if (stored?.created_at) product.createdAt = stored.created_at;
 
   let dataLayer: ProductDataLayer | undefined;
   try {

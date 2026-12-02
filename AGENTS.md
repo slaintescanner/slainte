@@ -39,3 +39,4 @@
 - Artisan butter confectionery and whole-vegetable crisp rules live in src/services/score/wholeFoodTreat.ts beside the whole-food treat rule; strict ingredient checks keep industrial products on their caps.
 - Curated product summaries (src/services/score/productSummary.ts, keyed by barcode) replace the diet chips under the score when present; display only, written from the verified label, so the score never changes.
 - Verified maker profiles are browser-safe and shared by Irish badges and energy-product hooks; hooks use leading declared ingredients and never infer origin from retailer domains or alter scores.
+- Products first added to the catalogue after DYNAMIC_COPY_FROM (src/services/score/dynamicCopy.ts) get a label-driven one-liner and summary; older rows keep their copy, because the owner wants the engine applied to new scans only, not back across the catalogue. Curated barcode copy always wins.

@@ -19,6 +19,7 @@ import {
 } from "@/services/score/nutrientPanel";
 import { buildDietContext } from "@/services/score/dailyReference";
 import { productSummary } from "@/services/score/productSummary";
+import { dynamicSummary, usesDynamicCopy } from "@/services/score/dynamicCopy";
 import { bandFor } from "@/services/score/thresholds";
 import { whyThisScore } from "@/services/score/summary";
 import { cosmeticOneLiner, cosmeticTypeLine, foodHeadline, supplementOneLiner } from "@/services/score/oneLiner";
@@ -125,6 +126,9 @@ export function ProductScoreView({
         : panel;
     const activePanel = drink ? asMillilitres(basePanel, drinkMl) : basePanel;
     const showSwitch = !drink && servingGrams !== undefined;
+    const summaryText =
+      productSummary(product.barcode) ??
+      (usesDynamicCopy(product) ? dynamicSummary(product, score) : null);
     return (
       <div className="space-y-4">
         <ScoreHero
@@ -146,9 +150,9 @@ export function ProductScoreView({
             we will score it on the real panel.
           </p>
         ) : null}
-        {productSummary(product.barcode) ? (
+        {summaryText ? (
           <p className="rounded-2xl border border-border bg-muted px-4 py-3 text-sm leading-relaxed text-foreground">
-            {productSummary(product.barcode)}
+            {summaryText}
           </p>
         ) : (
           <DietContextChips
