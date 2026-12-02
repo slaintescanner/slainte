@@ -77,12 +77,12 @@ function IngredientGroup({
               <AccordionContent>
                 <div className="space-y-2 pb-2">
                   {item.effect ? (
-                    <p className={`text-sm font-bold leading-snug ${tone.text}`}>{item.effect}</p>
+                    <p className={`text-sm font-bold leading-snug [text-wrap:pretty] ${tone.text}`}>{item.effect}</p>
                   ) : null}
                   {item.role ? (
                     <p className="text-sm font-bold text-foreground">{item.role}</p>
                   ) : null}
-                  <p className="text-sm leading-relaxed text-muted-foreground">
+                  <p className="text-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">
                     {item.explanation}
                   </p>
                 </div>

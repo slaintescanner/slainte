@@ -44,7 +44,7 @@ function IngredientRow({ entry }: { entry: IngredientEntry }) {
           {entry.role && (
             <p className="text-xs font-bold uppercase tracking-[0.16em]">{entry.role}</p>
           )}
-          <p className="leading-relaxed">{entry.explanation}</p>
+          <p className="leading-relaxed [text-wrap:pretty]">{entry.explanation}</p>
           {entry.evidence && (
             <p className="text-xs font-bold uppercase tracking-[0.14em]">
               Evidence: {entry.evidence}

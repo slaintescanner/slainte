@@ -180,7 +180,7 @@ const KNOWN: KnownCosmeticIngredient[] = [
     effect:
       "Very weak hormone-like activity in lab studies; considered safe at the levels the EU allows.",
     explanation:
-      "One of the better-tolerated parabens, still under scrutiny for weak hormonal activity. Considered acceptable at the levels the EU allows.",
+      "1 of the better-tolerated parabens, still under scrutiny for weak hormonal activity. Considered acceptable at the levels the EU allows.",
   },
   {
     match: /\bparfum\b|\bfragrance\b|\baroma\b/i,
@@ -549,7 +549,7 @@ const KNOWN: KnownCosmeticIngredient[] = [
     concern: "moderate",
     role: "Scent component",
     effect:
-      "One of the fragrance substances the EU makes brands name on the label because it can set off itchy, red contact allergy in people who react to it.",
+      "1 of the fragrance substances the EU makes brands name on the label because it can set off itchy, red contact allergy in people who react to it.",
     explanation:
       "The EU requires this scent substance to be named on the pack because it is a recognised contact allergen. It adds smell, not skin benefit, so Sláinte counts it against the score.",
   },
@@ -620,7 +620,7 @@ const KNOWN: KnownCosmeticIngredient[] = [
     concern: "low",
     role: "Cleaning agent",
     explanation:
-      "A general surfactant group listed without naming the exact substance, so Sláinte can only rate it broadly. Low concern in a rinse-off cleaner.",
+      "A general surfactant group listed without naming the exact substance, so Sláinte rates it broadly. Low concern in a rinse-off cleaner.",
   },
   {
     match: /\bsavon\b|sodium palmate|sodium palm kernelate|sodium tallowate|sodium cocoate|potassium cocoate|\bsoap\b/i,
@@ -1158,7 +1158,7 @@ const KNOWN: KnownCosmeticIngredient[] = [
     name: "Declared fragrance allergen",
     concern: "low",
     role: "Scent",
-    effect: "One of the 26 scents the EU makes brands name because they set off contact allergy in some people.",
+    effect: "1 of the 26 scents the EU makes brands name because they set off contact allergy in some people.",
     explanation:
       "A named fragrance allergen. Most people never react, but naming it means anyone with a known allergy can avoid it.",
   },

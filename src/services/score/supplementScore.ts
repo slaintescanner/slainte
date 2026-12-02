@@ -47,7 +47,7 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
     role: "Colours the tablet or gummy",
     effect: "Packs with these colours must say they may affect activity and attention in children.",
     explanation:
-      "One of the six colours from the 2007 Southampton study that need a warning on EU food. In a vitamin, the colour is there for looks only.",
+      "1 of the six colours from the 2007 Southampton study that need a warning on EU food. In a vitamin, the colour is there for looks only.",
   },
   {
     match: /partially hydrogenated|hydrogenated (?:vegetable |soybean |palm |cottonseed )?oil/i,

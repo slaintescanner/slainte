@@ -73,14 +73,14 @@ export function AdditiveDetail({ item }: { item: IngredientAssessment }) {
           <span className="text-muted-foreground">{item.functionalClass}</span>
         ) : null}
       </p>
-      <p className="text-sm leading-relaxed text-muted-foreground">{item.explanation}</p>
+      <p className="text-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">{item.explanation}</p>
       {unauthorised ? (
         <p className="text-sm font-bold text-risk-high">
           Not currently authorised as a food additive in the EU.
         </p>
       ) : null}
       {item.regulatoryNote ? (
-        <p className="text-sm leading-relaxed text-muted-foreground">{item.regulatoryNote}</p>
+        <p className="text-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">{item.regulatoryNote}</p>
       ) : null}
       {chips.length > 0 ? (
         <ul className="flex flex-wrap gap-2">
