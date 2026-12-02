@@ -70,15 +70,17 @@ function RowBody({ row }: { row: NutrientPanelRow }) {
     <span className="flex min-w-0 flex-1 items-center gap-3 text-left">
       <Icon className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-bold">{row.label}</span>
+        <span className="flex min-w-0 items-center gap-2">
+          <span className="truncate text-sm font-bold">{row.label}</span>
+          {row.note ? (
+            <span className="shrink-0 rounded-full bg-risk-free/15 px-2 py-0.5 text-xs font-bold text-risk-free">
+              {row.note}
+            </span>
+          ) : null}
+        </span>
         <span className="block truncate text-sm font-normal text-muted-foreground">
           {row.verdict}
         </span>
-        {row.note ? (
-          <span className="mt-1 inline-block rounded-full bg-risk-free/15 px-2 py-0.5 text-xs font-bold text-risk-free">
-            {row.note}
-          </span>
-        ) : null}
         {row.daily ? (
           <span className="block pt-0.5 text-xs font-normal leading-4 text-muted-foreground">
             {row.daily}
@@ -262,7 +264,7 @@ export function WhatsInside({
   const isAdditive = (row: NutrientPanelRow) => row.key === "additives";
   const additiveRow = [...positives, ...negatives].find(isAdditive);
   const tag = (row: NutrientPanelRow): NutrientPanelRow =>
-    naturalSugars && row.key === "sugars" ? { ...row, note: "All natural sugars" } : row;
+    naturalSugars && row.key === "sugars" ? { ...row, note: "All natural" } : row;
   const good = positives.filter((row) => !isAdditive(row)).map(tag);
   const watch = negatives.filter((row) => !isAdditive(row)).map(tag);
   const [additivesOpen, setAdditivesOpen] = useState(false);
