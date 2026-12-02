@@ -27,6 +27,8 @@ export interface NutrientPanelRow {
   scale?: NutrientScaleRow;
   /** Non-numeric expandable content, e.g. the additive list. */
   expandable?: "additives";
+  /** Short positive tag shown under the verdict, e.g. "All natural sugars". Display only. */
+  note?: string | undefined;
 }
 
 export interface NutrientScaleRow {

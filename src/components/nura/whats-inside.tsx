@@ -74,6 +74,11 @@ function RowBody({ row }: { row: NutrientPanelRow }) {
         <span className="block truncate text-sm font-normal text-muted-foreground">
           {row.verdict}
         </span>
+        {row.note ? (
+          <span className="mt-1 inline-block rounded-full bg-risk-free/15 px-2 py-0.5 text-xs font-bold text-risk-free">
+            {row.note}
+          </span>
+        ) : null}
         {row.daily ? (
           <span className="block pt-0.5 text-xs font-normal leading-4 text-muted-foreground">
             {row.daily}
@@ -238,7 +243,10 @@ export function WhatsInside({
   servingLabel,
   fixedLabel,
   culinaryPaste = false,
+  naturalSugars = false,
 }: {
+  /** Sugar comes only from dates, honey or fruit, so the sugar row says so. */
+  naturalSugars?: boolean;
   /** Shown instead of the switch when there is only one way to read the panel, e.g. "Per 330 ml". */
   fixedLabel?: string | undefined;
   culinaryPaste?: boolean;
@@ -253,8 +261,10 @@ export function WhatsInside({
 }) {
   const isAdditive = (row: NutrientPanelRow) => row.key === "additives";
   const additiveRow = [...positives, ...negatives].find(isAdditive);
-  const good = positives.filter((row) => !isAdditive(row));
-  const watch = negatives.filter((row) => !isAdditive(row));
+  const tag = (row: NutrientPanelRow): NutrientPanelRow =>
+    naturalSugars && row.key === "sugars" ? { ...row, note: "All natural sugars" } : row;
+  const good = positives.filter((row) => !isAdditive(row)).map(tag);
+  const watch = negatives.filter((row) => !isAdditive(row)).map(tag);
   const [additivesOpen, setAdditivesOpen] = useState(false);
   const additiveSection = useRef<HTMLDivElement | null>(null);
   if (good.length === 0 && watch.length === 0 && !additiveRow) return null;

@@ -21,7 +21,7 @@ import { buildDietContext } from "@/services/score/dailyReference";
 import { productSummary } from "@/services/score/productSummary";
 import { dynamicSummary, usesDynamicCopy } from "@/services/score/dynamicCopy";
 import { bandFor } from "@/services/score/thresholds";
-import { whyThisScore } from "@/services/score/summary";
+import { naturalSugarSources, whyThisScore } from "@/services/score/summary";
 import { cosmeticOneLiner, cosmeticTypeLine, foodHeadline, supplementOneLiner } from "@/services/score/oneLiner";
 import { ScoreHero } from "@/components/nura/score-hero";
 import { WhatsInside } from "@/components/nura/whats-inside";
@@ -164,6 +164,7 @@ export function ProductScoreView({
           {...activePanel}
           additives={score.additives}
           culinaryPaste={score.culinaryPaste === true}
+          naturalSugars={naturalSugarSources(product.ingredientsText).length > 0}
           mode={showSwitch ? panelMode : undefined}
           onModeChange={showSwitch ? setPanelMode : undefined}
           servingLabel={servingText}
