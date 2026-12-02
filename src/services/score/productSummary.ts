@@ -17,9 +17,9 @@ const PRODUCT_SUMMARIES: Record<string, string> = {
     "A cream base with caramel sauce, cocoa and chocolate. The chocolate brings soya lecithin, so it misses the fresh dairy fat credit the plainer flavours get.",
   "0299001000119":
     "Cream leads the list, with a salted caramel sauce worked through. Plenty of sugar and a little flavouring, but the fat is all dairy.",
-  // Melody's Food Co Wholefood Energy Bar (nutrition estimated from the recipe).
+  // Melody's Date Me Energy Bar, owner-supplied nutrition table.
   "0299001000041":
-    "Oats, nuts, dates and honey with no additives at all. The honey, dates and coconut oil make it sweet and rich, so it is a good snack rather than a free pass.",
+    "Made in Mayo with oats, peanuts, dates and honey. A 50 g bar has 212 kcal, 5 g of sugar and 12.65 g of protein. Coconut oil and chocolate keep the saturated fat high; fibre is not declared in the supplied table.",
   // Guinness Draught 440 ml can.
   "5000213027738":
     "A traditional recipe made with just water, barley, hops and yeast, with low sugar and zero artificial additives. It is capped at 20 Bad solely because alcohol carries a hard health ceiling.",

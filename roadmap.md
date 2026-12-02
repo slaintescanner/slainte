@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Replace Melody's estimated nutrition with the supplied table, remove undeclared fibre and recalculate to 53 Good. Saved scan synced without duplicates; opened from signed-in history and verified preview and live product pages show 53, 212 kcal, 5 g sugars and 12.65 g protein per bar. Twenty tests pass. Updated summary needs publishing; declared fibre value requested.
+
 - [x] Replace generic hooks on the seven recent photographed products and improve label-led wording for future scans; all seven product pages and signed-in history verified, eight existing tests pass, scores unchanged. Not published.
 
 - [x] Recognise The Sibly Co as Irish and replace generic energy slogans with maker/label context; verify the product and signed-in history.
