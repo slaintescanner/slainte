@@ -95,6 +95,33 @@ function IngredientGroup({
   );
 }
 
+const PLANT_NAMES: [RegExp, string][] = [
+  [/lavand/i, "lavender"], [/pelargonium|geranium/i, "geranium"], [/cananga|ylang/i, "ylang ylang"],
+  [/citrus (aurantium )?bergamia|bergamot/i, "bergamot"], [/citrus (limon|medica)|lemon\b/i, "lemon"],
+  [/citrus (aurantium dulcis|sinensis)|orange/i, "orange"], [/rosmarinus|rosemary/i, "rosemary"],
+  [/mentha|peppermint|spearmint/i, "mint"], [/eucalyptus/i, "eucalyptus"], [/melaleuca|tea tree/i, "tea tree"],
+  [/rosa\b|rose\b/i, "rose"], [/chamomil|anthemis/i, "chamomile"], [/cymbopogon|lemongrass/i, "lemongrass"],
+  [/citrus paradisi|grapefruit/i, "grapefruit"], [/boswellia|frankincense/i, "frankincense"], [/santalum|sandalwood/i, "sandalwood"],
+];
+
+/** Plain summary of where the scent comes from, read off this label. */
+function fragranceSummary(items: CosmeticIngredientEntry[], count: number): string {
+  const oils = items
+    .map((item) => item.displayName)
+    .filter((name) => /\boil\b/i.test(name) && !/seed|kernel|nut|olive|jojoba|almond|coconut|sunflower|castor|avocado|argan/i.test(name))
+    .map((name) => PLANT_NAMES.find(([match]) => match.test(name))?.[1] ?? "")
+    .filter((name) => name.length > 0 && name.length < 30);
+  const unique = [...new Set(oils)].slice(0, 3);
+  const source =
+    unique.length > 1
+      ? `${unique.slice(0, -1).join(", ")} and ${unique[unique.length - 1]} oils`
+      : unique.length === 1
+        ? `${unique[0]} oil`
+        : "";
+  const lead = source ? `Scented with ${source}.` : "Scented with fragrance.";
+  return `${lead} The ${count} scent compound${count === 1 ? "" : "s"} below ${count === 1 ? "is" : "are"} named by law, not because ${count === 1 ? "it is" : "they are"} harmful. Fine for most skin, but patch-test first if fragrance usually bothers you.`;
+}
+
 /** Every printed ingredient, with contact allergy kept distinct from systemic hazards. */
 export function CosmeticIngredients({ items }: { items: CosmeticIngredientEntry[] }) {
   const sorted = [...items].sort((a, b) => {
@@ -125,13 +152,8 @@ export function CosmeticIngredients({ items }: { items: CosmeticIngredientEntry[
 
       {contactSensitizers.length > 0 ? (
         <div className="mt-3 space-y-2 rounded-2xl bg-muted px-4 py-3">
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            These declared fragrance allergens often occur naturally in essential oils. They can
-            trigger contact allergy if you have sensitive skin, which is a different concern from
-            the systemic health hazards listed separately.
-          </p>
-          <p className="inline-flex rounded-full bg-risk-free/10 px-3 py-1 text-xs font-bold text-risk-free">
-            Safe for most skin. Patch-test if sensitive to fragrance.
+          <p className="text-sm leading-relaxed text-foreground [text-wrap:pretty]">
+            {fragranceSummary(items, contactSensitizers.length)}
           </p>
           {systemicHazards.length > 0 ? (
             <p className="text-xs leading-relaxed text-muted-foreground">
