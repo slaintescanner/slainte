@@ -96,7 +96,9 @@ export function ProductScoreView({
         />
         {(() => {
           const curated = productSummary(product.barcode);
-          const summary = curated ? { lead: curated } : fragranceSummary(cosmetic.ingredients);
+          const summary: { lead: string; note?: string } | null = curated
+            ? { lead: curated }
+            : fragranceSummary(cosmetic.ingredients);
           return summary ? (
             <div className="rounded-2xl border border-border bg-muted px-4 py-3 text-sm leading-relaxed text-foreground">
               <p>{summary.lead}</p>
