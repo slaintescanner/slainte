@@ -44,6 +44,7 @@ const columns: { heading: string; links: { label: string; to: string }[] }[] = [
     links: [
       { label: "Methodology", to: "/methodology" },
       { label: "Contact", to: "/contact" },
+      { label: "Barcode.ie", to: "https://barcode1.ie/" },
     ],
   },
 ];
@@ -100,12 +101,23 @@ export function Footer() {
                 <ul className="mt-1.5">
                   {column.links.map((link) => (
                     <li key={link.to + link.label}>
+                      {link.to.startsWith("https://") ? (
+                        <a
+                          href={link.to}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-block py-2.5 text-sm font-bold text-muted-foreground transition-colors hover:text-primary"
+                        >
+                          {link.label}
+                        </a>
+                      ) : (
                       <Link
                         to={link.to}
                         className="inline-block py-2.5 text-sm font-bold text-muted-foreground transition-colors hover:text-primary"
                       >
                         {link.label}
                       </Link>
+                      )}
                     </li>
                   ))}
                 </ul>
