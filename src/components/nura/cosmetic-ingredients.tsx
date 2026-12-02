@@ -37,21 +37,23 @@ function IngredientGroup({
   title,
   items,
 }: {
-  title: string;
+  title?: string;
   items: CosmeticIngredientEntry[];
 }) {
   if (items.length === 0) return null;
 
   return (
     <div className="pt-4 first:pt-1">
-      <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
-        {title} <span className="tabular-nums">({items.length})</span>
-      </h3>
+      {title ? (
+        <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+          {title} <span className="tabular-nums">({items.length})</span>
+        </h3>
+      ) : null}
       <Accordion type="multiple">
         {items.map((item, index) => {
           const tone = riskTone(item.concern);
           return (
-            <AccordionItem key={`${item.name}-${index}`} value={`${title}-${item.name}-${index}`}>
+            <AccordionItem key={`${item.name}-${index}`} value={`${title ?? "group"}-${item.name}-${index}`}>
               <AccordionTrigger className="py-3 hover:no-underline">
                 <span className="flex flex-1 items-start gap-3 text-left">
                   <span className="min-w-0 flex-1">
@@ -155,7 +157,7 @@ export function CosmeticIngredients({ items }: { items: CosmeticIngredientEntry[
       </h2>
 
       <IngredientGroup title="Systemic health hazards" items={systemicHazards} />
-      <IngredientGroup title="Contact sensitizers" items={contactSensitizers} />
+      <IngredientGroup items={contactSensitizers} />
       <IngredientGroup title="Other ingredients to note" items={otherFlagged} />
       <IngredientGroup title="No current concern" items={remaining} />
     </section>

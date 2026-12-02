@@ -35,8 +35,6 @@ export function CosmeticWhatsInside({ result }: { result: CosmeticScoreResult })
           </li>
         ))}
       </ul>
-
-      <p className="pt-3 text-sm leading-snug text-muted-foreground">{summary.headline}</p>
     </section>
   );
 }
