@@ -28,6 +28,7 @@ import { energyHook } from "./energyHook";
  */
 const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   "0299001000126": "Irish sheep milk and jojoba for hands that have been through it.",
+  "0299001000133": "Tipperary sheep milk, lavender and geranium for the sink or the shower.",
   // Recent photographed packs: casual hooks grounded in their own labels.
   "85035935": "A grand box to bring visiting, if you can leave the lid on until you get there.",
   "4069366158585": "Made in Carlow, packed with sultanas. A Christmas slice with the kettle on.",

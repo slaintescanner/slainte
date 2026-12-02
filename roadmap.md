@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Added Bánór Hand & Body Milk Wash 250ml with its official bottle photo and full 21-ingredient label. It scores 72 Good with all ingredients rated, four contact sensitizers grouped under the 8-point cap, no high-risk flags, an Irish badge and a maker-specific hook. Added exactly one owner history entry at the top; verified the signed-in history card, loaded photos, product score and contact-sensitizer guidance on mobile. Twenty-two focused tests pass; not published.
+
 - [x] Refined cosmetic scoring: non-high declared fragrance allergens share one 8-point capped deduction, the bottom third of an INCI list weighs 30%, and the ingredient breakdown separates contact sensitizers from systemic health hazards with patch-test guidance. Added Bánór Sheep Milk Hand Cream with its official photo, full 33-ingredient label, Irish badge and 79 Excellent score; verified the signed-in product page, one history entry, loaded history photo and public methodology. Twenty-one focused tests pass; not published.
 
 - [x] Applied the maker's fibre estimate to Melody's Date Me Energy Bar: 7 g per 100 g stored and flagged as estimated, score raised from 53 to 63 Good, summary rewritten. Product page verified in the signed-in preview showing 63, "Good source of fibre (estimated)" and 3.5 g per bar; history card verified at 63. Four label tests pass; needs publishing.

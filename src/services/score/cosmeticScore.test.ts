@@ -10,7 +10,10 @@ import {
 const BANOR_INGREDIENTS =
   "Aqua (Water), Helianthus Annuus (Sunflower) Seed Oil, Sheep Milk Powder, Betaine, Glycerin, Simmondsia Chinensis (Jojoba) Seed Oil, Polysorbate 20, Carbomer, Tocopherol (Vitamin E), Lactic Acid, Lavandula Hybrida (Lavender) Grosso Herb Oil, Aminomethyl Propanol, Pelargonium Graveolens (Geranium) Oil, Cananga Odorata (Ylang Ylang) Flower Oil, Tetrasodium Glutamate Diacetate, Dehydroacetic Acid, Geraniol, Benzyl Alcohol, Linalool, Linalyl Acetate, Citronellol, Beta-Caryophyllene, Camphor, Terpineol, Geranyl Acetate, Benzyl Benzoate, Limonene, Benzyl Salicylate, Farnesol, Citral, Pinene, Coumarin, Isoeugenol";
 
-function cosmeticProduct(ingredientsText: string): Product {
+const BANOR_WASH_INGREDIENTS =
+  "Aqua (Water), Sodium Lauryl Methyl Isethionate, Cocamidopropyl Betaine, Sodium Cocoyl Isethionate, Sodium Methyl Oleoyl Taurate, Glycol Distearate, Sheep Milk Powder, Tetrasodium Glutamate Diacetate, Steareth-4, Dehydroacetic Acid, Lavandula Hybrida (Lavender) Grosso Herb Oil, Pelargonium Graveolens (Geranium) Oil, Cananga Odorata (Ylang Ylang) Oil/Extract, Benzyl Alcohol, Linalool, Linalyl Acetate, Geraniol, Citronellol, Sodium Benzoate, Beta-Caryophyllene, Camphor";
+
+function cosmeticProduct(ingredientsText: string, overrides: Partial<Product> = {}): Product {
   return {
     id: "0299001000126",
     barcode: "0299001000126",
@@ -22,6 +25,7 @@ function cosmeticProduct(ingredientsText: string): Product {
     nutriments: {},
     organic: false,
     source: "brand_published",
+    ...overrides,
   };
 }
 
@@ -34,6 +38,22 @@ test("Bánór scores 79 Excellent with every one of its 33 ingredients rated", (
   assert.equal(result.unratedCount, 0);
   assert.deepEqual(result.counts, { high: 0, moderate: 13, low: 7, none: 13 });
   assert.match(result.reasons.join(" "), /13 declared fragrance allergens share one capped deduction/);
+});
+
+test("Bánór hand and body wash scores 72 Good with all 21 ingredients rated", () => {
+  const result = calculateCosmeticScore(cosmeticProduct(BANOR_WASH_INGREDIENTS, {
+    id: "0299001000133",
+    barcode: "0299001000133",
+    name: "Hand & Body Milk Wash 250ml",
+    category: "hand and body wash",
+  }));
+  assert.ok(result);
+  assert.equal(result.score, 72);
+  assert.equal(result.band, "Good");
+  assert.equal(result.ingredients.length, 21);
+  assert.equal(result.unratedCount, 0);
+  assert.deepEqual(result.counts, { high: 0, moderate: 4, low: 9, none: 8 });
+  assert.match(result.reasons.join(" "), /4 declared fragrance allergens share one capped deduction/);
 });
 
 test("declared fragrance allergens share one deduction capped at 8 points", () => {
