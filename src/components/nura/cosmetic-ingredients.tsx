@@ -105,7 +105,11 @@ const PLANT_NAMES: [RegExp, string][] = [
 ];
 
 /** Plain summary of where the scent comes from, read off this label. */
-function fragranceSummary(items: CosmeticIngredientEntry[], count: number): string {
+export function fragranceSummary(items: CosmeticIngredientEntry[]): string | null {
+  const count = items.filter(
+    (item) => item.known && item.concern !== "high" && isDeclaredFragranceAllergen(item),
+  ).length;
+  if (count === 0) return null;
   const oils = items
     .map((item) => item.displayName)
     .filter((name) => /\boil\b/i.test(name) && !/seed|kernel|nut|olive|jojoba|almond|coconut|sunflower|castor|avocado|argan/i.test(name))
@@ -149,19 +153,6 @@ export function CosmeticIngredients({ items }: { items: CosmeticIngredientEntry[
       <h2 className="text-sm font-bold uppercase tracking-[0.16em] text-muted-foreground">
         Ingredients
       </h2>
-
-      {contactSensitizers.length > 0 ? (
-        <div className="mt-3 space-y-2 rounded-2xl bg-muted px-4 py-3">
-          <p className="text-sm leading-relaxed text-foreground [text-wrap:pretty]">
-            {fragranceSummary(items, contactSensitizers.length)}
-          </p>
-          {systemicHazards.length > 0 ? (
-            <p className="text-xs leading-relaxed text-muted-foreground">
-              {`${systemicHazards.length} high-risk systemic concern${systemicHazards.length === 1 ? " is" : "s are"} listed below.`}
-            </p>
-          ) : null}
-        </div>
-      ) : null}
 
       <IngredientGroup title="Systemic health hazards" items={systemicHazards} />
       <IngredientGroup title="Contact sensitizers" items={contactSensitizers} />

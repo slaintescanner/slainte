@@ -41,7 +41,7 @@ import { MethodologyLink } from "@/components/nura/better-choices";
 import { CosmeticScoreHero } from "@/components/nura/cosmetic-score-hero";
 import { isElectrolyteProduct } from "@/services/score/electrolytes";
 import { CosmeticWhatsInside } from "@/components/nura/cosmetic-whats-inside";
-import { CosmeticIngredients } from "@/components/nura/cosmetic-ingredients";
+import { CosmeticIngredients, fragranceSummary } from "@/components/nura/cosmetic-ingredients";
 import { calculateSupplementScore, isSupplementProduct } from "@/services/score/supplementScore";
 import { isMedicineProduct } from "@/services/score/medicine";
 
@@ -94,6 +94,14 @@ export function ProductScoreView({
           household={household}
           oneLiner={cosmeticTypeLine(cosmetic, product) ?? cosmeticOneLiner(cosmetic, household, bandFor(cosmetic.score).verdict)}
         />
+        {(() => {
+          const text = productSummary(product.barcode) ?? fragranceSummary(cosmetic.ingredients);
+          return text ? (
+            <p className="rounded-2xl border border-border bg-muted px-4 py-3 text-sm leading-relaxed text-foreground">
+              {text}
+            </p>
+          ) : null;
+        })()}
         <CosmeticWhatsInside result={cosmetic} />
         {preview ? null : <CosmeticIngredients items={cosmetic.ingredients} />}
         {preview ? null : <MethodologyLink category="cosmetics" />}
