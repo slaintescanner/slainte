@@ -107,7 +107,9 @@ const PLANT_NAMES: [RegExp, string][] = [
 ];
 
 /** Plain summary of where the scent comes from, read off this label. */
-export function fragranceSummary(items: CosmeticIngredientEntry[]): string | null {
+export function fragranceSummary(
+  items: CosmeticIngredientEntry[],
+): { lead: string; note: string } | null {
   const count = items.filter(
     (item) => item.known && item.concern !== "high" && isDeclaredFragranceAllergen(item),
   ).length;
@@ -125,7 +127,10 @@ export function fragranceSummary(items: CosmeticIngredientEntry[]): string | nul
         ? `${unique[0]} oil`
         : "";
   const lead = source ? `Scented with ${source}.` : "Scented with fragrance.";
-  return `${lead} The ${count} scent compound${count === 1 ? "" : "s"} below ${count === 1 ? "is" : "are"} named by law, not because ${count === 1 ? "it is" : "they are"} harmful. Fine for most skin, but patch-test first if fragrance usually bothers you.`;
+  return {
+    lead: `${lead} The ${count} scent compound${count === 1 ? "" : "s"} below ${count === 1 ? "is" : "are"} named by law, not because ${count === 1 ? "it is" : "they are"} harmful.`,
+    note: "Fine for most skin, but patch-test first if fragrance usually bothers you.",
+  };
 }
 
 /** Every printed ingredient, with contact allergy kept distinct from systemic hazards. */

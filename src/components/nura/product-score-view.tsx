@@ -95,11 +95,13 @@ export function ProductScoreView({
           oneLiner={cosmeticTypeLine(cosmetic, product) ?? cosmeticOneLiner(cosmetic, household, bandFor(cosmetic.score).verdict)}
         />
         {(() => {
-          const text = productSummary(product.barcode) ?? fragranceSummary(cosmetic.ingredients);
-          return text ? (
-            <p className="rounded-2xl border border-border bg-muted px-4 py-3 text-sm leading-relaxed text-foreground">
-              {text}
-            </p>
+          const curated = productSummary(product.barcode);
+          const summary = curated ? { lead: curated } : fragranceSummary(cosmetic.ingredients);
+          return summary ? (
+            <div className="rounded-2xl border border-border bg-muted px-4 py-3 text-sm leading-relaxed text-foreground">
+              <p>{summary.lead}</p>
+              {summary.note ? <p className="mt-2">{summary.note}</p> : null}
+            </div>
           ) : null;
         })()}
         <CosmeticWhatsInside result={cosmetic} />
