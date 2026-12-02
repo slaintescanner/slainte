@@ -69,15 +69,31 @@ export function dynamicOneLiner(product: Product, score: SláinteScoreResult): s
   const additives = score.additives.length;
   const from = origin(product);
   const tail = from ? `, from ${from}` : "";
+  const text = `${product.name} ${product.category ?? ""}`.toLowerCase();
+  const label = product.ingredientsText?.toLowerCase() ?? "";
 
   if (all.length === 1 && lead.length === 1) return `Just ${lead[0]} and nothing else${tail}.`;
   if (score.sweetenerCount >= 2)
-    return `Low sugar on the front, done with ${score.sweetenerCount} sweeteners on the back.`;
+    return `${score.sweetenerCount} sweeteners on this label. Worth a look past the low sugar figure.`;
+  if (/\bgranola\b/.test(text) && /white chocolate/.test(label))
+    return "Oats with white chocolate mixed in. Fairly fancy company for your morning milk.";
+  if (/\bmince pies?\b/.test(text) && /\bbutter\b/.test(label))
+    return "Butter pastry and sweet fruit filling. A job for the kettle and a quiet five minutes.";
+  if (/\bchristmas pudding\b/.test(text) && /sultanas|raisins|currants/.test(label))
+    return "Dried fruit and spice in a Christmas pudding. A small slice is plenty after the dinner.";
+  if (/\bginger\b/.test(text) && /\bchocolate\b/.test(label) && /\bsugar\b/.test(label))
+    return "Ginger with a chocolate coat, and sugar tucked into the recipe. Still very much a sweet.";
+  if (/\bpeppermint\b/.test(text) && /\bchocolate\b/.test(label))
+    return "Chocolate with a peppermint kick. Easy to keep picking at after dinner.";
   if (num(n.sugars100g) && n.sugars100g >= 22.5)
-    return `${g(n.sugars100g)} of sugar in every 100 g, so it's a treat rather than a staple.`;
-  if (additives >= 3) return `${all.length} ingredients and ${additives} additives to get this one to the shelf.`;
+    return lead.length >= 2
+      ? `${cap(joinList(lead.slice(0, 2)))} lead the list. Fairly sweet at ${g(n.sugars100g)} of sugar per 100 g.`
+      : `${g(n.sugars100g)} of sugar per 100 g in this one. A small helping is the way to go.`;
+  if (additives >= 3 && lead.length >= 2)
+    return `${cap(joinList(lead.slice(0, 2)))} lead the list, with ${additives} additives along for the ride.`;
   if (additives === 0 && all.length <= 6 && lead.length >= 2)
     return `${cap(joinList(lead))}, and not an additive in sight${tail}.`;
+  if (lead.length >= 2) return `${cap(joinList(lead.slice(0, 2)))} come first on the label${tail}. That's where to start.`;
   return null;
 }
 

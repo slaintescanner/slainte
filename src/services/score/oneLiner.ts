@@ -27,6 +27,14 @@ import { energyHook } from "./energyHook";
  * the rule list cannot say what makes that exact product worth saying.
  */
 const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
+  // Recent photographed packs: casual hooks grounded in their own labels.
+  "85035935": "A grand box to bring visiting, if you can leave the lid on until you get there.",
+  "4069366158585": "Made in Carlow, packed with sultanas. A Christmas slice with the kettle on.",
+  "4069366123866": "Dark chocolate, white chocolate and peppermint. Easy to keep picking at after dinner.",
+  "4088600040219": "Real butter, fruit and a splash of brandy. Put the kettle on for one of these.",
+  "4061461330392": "Oats with white chocolate and biscuit flavour. Fairly fancy company for your morning milk.",
+  "4069366180913": "Ginger with a dark chocolate coat. It's candied underneath, so there's sugar in both layers.",
+  "4069366371854": "Organic honey from Mexico. A spoon in the porridge does the job nicely.",
   // Feighery's Farm Irish Homegrown Beetroot Juice with Irish Apples, both sizes.
   "5391507731500": "Proper homegrown beetroot and apple juice.",
   "5391507731470": "Proper homegrown beetroot and apple juice.",
