@@ -127,8 +127,8 @@ export function CosmeticIngredients({ items }: { items: CosmeticIngredientEntry[
         <div className="mt-3 space-y-2 rounded-2xl bg-muted px-4 py-3">
           <p className="text-sm leading-relaxed text-muted-foreground">
             These declared fragrance allergens often occur naturally in essential oils. They can
-            trigger contact allergy in sensitised skin, which is a different concern from the
-            systemic health hazards listed separately.
+            trigger contact allergy if you have sensitive skin, which is a different concern from
+            the systemic health hazards listed separately.
           </p>
           <p className="inline-flex rounded-full bg-risk-free/10 px-3 py-1 text-xs font-bold text-risk-free">
             Safe for most skin. Patch-test if sensitive to fragrance.
