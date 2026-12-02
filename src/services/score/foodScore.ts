@@ -4,6 +4,7 @@ import { claimsPalmOilFree } from "./summary";
 import { reviewedFestiveCeiling } from "./festiveGroup";
 import { isArtisanButterConfectionery, wholeFoodTreatScore, wholeVegCrispScore } from "./wholeFoodTreat";
 import { processedYogurtReasons } from "./processedReasons";
+import { effectiveSugars } from "./sugarTiers";
 import {
   additivesFromIngredients,
   assessAdditives,
@@ -479,7 +480,7 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     {
       sweetened: sweetenerCodes(earlyTags).length > 0,
       energyKcal100g: product.nutriments.energyKcal100g,
-      sugars100g: product.nutriments.sugars100g,
+      sugars100g: effectiveSugars(product.nutriments.sugars100g, product.nutriments.fibre100g, product.ingredientsText),
       saturatedFat100g: product.nutriments.saturatedFat100g,
       fat100g: product.nutriments.fat100g,
       salt100g: product.nutriments.salt100g,

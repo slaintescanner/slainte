@@ -181,6 +181,25 @@ function FoodMethodology() {
         ]}
       />
 
+      <Prose title="Not all sugar is the same">
+        <p>
+          The nutrition panel lists every gram of sugar together, so we also read the ingredient
+          list and sort the sugar into three kinds.
+        </p>
+        <ul>
+          <li><strong>Sugar inside whole food:</strong> whole and dried fruit such as dates, figs or raisins, and plain milk or yogurt. The sugar comes wrapped in the fruit's own fibre.</li>
+          <li><strong>Free sweeteners:</strong> honey, maple syrup, agave and fruit juice concentrates. Natural, but the sugar is loose, so they count in full.</li>
+          <li><strong>Refined added sugar:</strong> sugar, glucose-fructose syrup, dextrose, maltodextrin and similar. These always count in full.</li>
+        </ul>
+        <p>
+          When a food is sweetened with whole dried fruit, lists no refined sugar and has more than
+          6 g of fibre per 100 g, we take the fibre off the sugar figure before scoring it. A bar
+          with 25.5 g of sugar and 7.2 g of fibre from dates is scored as 18.3 g of sugar. Honey
+          alongside the dates is allowed, but any refined sugar on the list cancels the offset.
+          Ceilings for sweets, cakes and drinks still apply.
+        </p>
+      </Prose>
+
       <Prose title="A worked example: Flahavan's Organic Porridge Oats" tone="surface">
         <p>
           This example is calculated from the saved label record for barcode 5099801003315 using
