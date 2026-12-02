@@ -246,7 +246,10 @@ export function WhatsInside({
   fixedLabel,
   culinaryPaste = false,
   naturalSugars = false,
+  rowNotes = {},
 }: {
+  /** Whole-food tags by row key, e.g. saturatedFat: "Dairy fat". */
+  rowNotes?: Partial<Record<string, string>>;
   /** Sugar comes only from dates, honey or fruit, so the sugar row says so. */
   naturalSugars?: boolean;
   /** Shown instead of the switch when there is only one way to read the panel, e.g. "Per 330 ml". */
@@ -263,8 +266,11 @@ export function WhatsInside({
 }) {
   const isAdditive = (row: NutrientPanelRow) => row.key === "additives";
   const additiveRow = [...positives, ...negatives].find(isAdditive);
-  const tag = (row: NutrientPanelRow): NutrientPanelRow =>
-    naturalSugars && row.key === "sugars" ? { ...row, note: "All natural" } : row;
+  const tag = (row: NutrientPanelRow): NutrientPanelRow => {
+    if (naturalSugars && row.key === "sugars") return { ...row, note: "All natural" };
+    const note = rowNotes[row.key];
+    return note ? { ...row, note } : row;
+  };
   const good = positives.filter((row) => !isAdditive(row)).map(tag);
   const watch = negatives.filter((row) => !isAdditive(row)).map(tag);
   const [additivesOpen, setAdditivesOpen] = useState(false);

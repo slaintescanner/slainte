@@ -5,6 +5,7 @@ import { reviewedFestiveCeiling } from "./festiveGroup";
 import { isArtisanButterConfectionery, wholeFoodTreatScore, wholeVegCrispScore } from "./wholeFoodTreat";
 import { processedYogurtReasons } from "./processedReasons";
 import { effectiveSugars } from "./sugarTiers";
+import { effectiveSaturatedFat, wholeFoodReasons } from "./wholeFoodSignals";
 import {
   additivesFromIngredients,
   assessAdditives,
@@ -73,6 +74,7 @@ function classificationText(product: Product): string {
 
 /** True for table salts, seasonings and stock cubes, which are eaten in grams. */
 function isSeasoning(product: Product): boolean {
+  if (/\bice\s*cream|gelato|frozen\s+(?:yogh?urt|dessert)\b/i.test(classificationText(product))) return false;
   return SEASONING_PATTERN.test(classificationText(product));
 }
 
@@ -481,7 +483,7 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
       sweetened: sweetenerCodes(earlyTags).length > 0,
       energyKcal100g: product.nutriments.energyKcal100g,
       sugars100g: effectiveSugars(product.nutriments.sugars100g, product.nutriments.fibre100g, product.ingredientsText),
-      saturatedFat100g: product.nutriments.saturatedFat100g,
+      saturatedFat100g: effectiveSaturatedFat(product),
       fat100g: product.nutriments.fat100g,
       salt100g: product.nutriments.salt100g,
       fibre100g: product.nutriments.fibre100g,
@@ -659,6 +661,7 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     ).concat(vegCrispScore !== null
       ? ["Whole-vegetable crisps: just sliced vegetables, oil and salt with no additives, so it is not capped like flavoured industrial crisps."]
       : []
+    ).concat(wholeFoodReasons(product)
     ).concat(culinaryPaste
       ? ["Clean culinary paste: real aromatics with no flagged additives, used by the spoonful, so its salt is spread across the whole dish."]
       : []

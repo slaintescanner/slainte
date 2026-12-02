@@ -70,7 +70,7 @@ export function naturalSugarSources(ingredientsText?: string): string[] {
   return [...found];
 }
 
-const POSITIVE = /^(?:Strong|Good source|Low in|No additives)/;
+const POSITIVE = /^(?:Strong|Good source|Low in|No additives|Kitchen ingredients|Live cultures|Fresh dairy fat|Real sourdough|Traditional cure|Whole-)/;
 
 /**
  * Factual explanation lines the scoring engine already produced. Display only.

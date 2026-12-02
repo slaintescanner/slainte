@@ -201,6 +201,20 @@ function FoodMethodology() {
         </p>
       </Prose>
 
+      <Prose title="Whole foods we read more closely">
+        <p>
+          Real food made the old way can look worse on a nutrition panel than it is, so the
+          ingredient list is checked for five things.
+        </p>
+        <ul>
+          <li><strong>Fresh dairy fat:</strong> when the fat comes from milk, cream or butter, with no palm, coconut or vegetable fat and no emulsifiers, we count 70% of its saturated fat. This is the only one of the five that moves the score.</li>
+          <li><strong>Kitchen ingredients only:</strong> every ingredient is something you could buy and cook with. No stabilisers, gums, flavourings or modified starch.</li>
+          <li><strong>Live cultures:</strong> kefir, live yogurt, raw kraut and kimchi are named as real ferments, so their natural sugar and salt are explained in context.</li>
+          <li><strong>Real sourdough:</strong> flour, water, salt and a starter, with no commercial yeast or dough improvers.</li>
+          <li><strong>Traditional cure:</strong> fish or meat with salt and real smoke only, no phosphates, nitrites or smoke flavouring. The salt still counts in full.</li>
+        </ul>
+      </Prose>
+
       <Prose title="A worked example: Flahavan's Organic Porridge Oats" tone="surface">
         <p>
           This example is calculated from the saved label record for barcode 5099801003315 using

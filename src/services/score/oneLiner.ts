@@ -50,6 +50,13 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   "5056569903158": "Whey and collagen, with sucralose for sweetness.",
   // Guinness Draught can, owner-chosen hook.
   // Melody's Food Co Wholefood Energy Bar, made in Killadoon, Mayo.
+  // Emerald Irish Ice Cream, owner-added range.
+  "0299001000065": "Irish milk and cream, vanilla and not much else. Proper ice cream.",
+  "0299001000072": "Real cream with a pinch of Atlantic salt. Still a treat, a good one.",
+  "0299001000089": "Burnt butter and toffee, made with real Irish dairy, not veg fat.",
+  "0299001000096": "Honey and honeycomb on real cream. Sweet as you'd expect.",
+  "0299001000102": "Real cream base, but the caramel and chocolate pile on the sugar.",
+  "0299001000119": "Cream comes first on the list, which tells you plenty.",
   "0299001000041": "Made in Mayo for people hitting the hills and the surf.",
   "5000213027738": "Goes well with a packet of crisps, according to Paddy Losty.",
   "5060360507750": "More chemistry than a Leaving Cert exam.",
