@@ -1,7 +1,12 @@
+import type { Product } from "@/services/products/types";
+import type { SláinteScoreResult } from "./types";
+import { dynamicSummary } from "./dynamicCopy";
+
 /**
  * Short curated summaries shown under the score, keyed by barcode. Each one is
  * written from that product's verified label only. Display only: the score is
- * never changed by anything here. Products without a summary keep the chips.
+ * never changed by anything here. Products without curated copy get a summary
+ * written from their own label instead.
  */
 const PRODUCT_SUMMARIES: Record<string, string> = {
   // Emerald Irish Ice Cream. Sugars and saturates estimated from declared carbs and fat except Vanilla Bean.
@@ -45,4 +50,13 @@ const PRODUCT_SUMMARIES: Record<string, string> = {
 
 export function productSummary(barcode: string | undefined): string | undefined {
   return barcode ? PRODUCT_SUMMARIES[barcode] : undefined;
+}
+
+/**
+ * The sentence shown under a food score: curated copy for this barcode first,
+ * then a summary written from the product's own label. Every scored product is
+ * offered one, whatever date it joined the catalogue.
+ */
+export function summaryFor(product: Product, score: SláinteScoreResult): string | null {
+  return productSummary(product.barcode) ?? dynamicSummary(product, score) ?? null;
 }

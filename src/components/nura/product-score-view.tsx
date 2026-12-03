@@ -17,9 +17,7 @@ import {
   panelForServing,
   parseServingGrams,
 } from "@/services/score/nutrientPanel";
-import { buildDietContext } from "@/services/score/dailyReference";
-import { productSummary } from "@/services/score/productSummary";
-import { dynamicSummary, usesDynamicCopy } from "@/services/score/dynamicCopy";
+import { productSummary, summaryFor } from "@/services/score/productSummary";
 import { bandFor } from "@/services/score/thresholds";
 import { naturalSugarSources, whyThisScore } from "@/services/score/summary";
 import { wholeFoodRowNotes } from "@/services/score/wholeFoodSignals";
@@ -36,7 +34,6 @@ import {
   opensPerServing,
 } from "@/services/score/macros";
 import { WhyThisScore } from "@/components/nura/why-this-score";
-import { DietContextChips } from "@/components/nura/diet-context";
 import { MethodologyLink } from "@/components/nura/better-choices";
 import { CosmeticScoreHero } from "@/components/nura/cosmetic-score-hero";
 import { isElectrolyteProduct } from "@/services/score/electrolytes";
@@ -139,9 +136,8 @@ export function ProductScoreView({
         : panel;
     const activePanel = drink ? asMillilitres(basePanel, drinkMl) : basePanel;
     const showSwitch = !drink && servingGrams !== undefined;
-    const summaryText =
-      productSummary(product.barcode) ??
-      (usesDynamicCopy(product) ? dynamicSummary(product, score) : null);
+    // Curated copy wins, otherwise the summary is written from this label.
+    const summaryText = summaryFor(product, score);
     return (
       <div className="space-y-4">
         <ScoreHero
@@ -167,12 +163,7 @@ export function ProductScoreView({
           <p className="rounded-2xl border border-border bg-muted px-4 py-3 text-sm leading-relaxed text-foreground">
             {summaryText}
           </p>
-        ) : (
-          <DietContextChips
-            context={buildDietContext(product, score)}
-            culinaryPaste={score.culinaryPaste === true}
-          />
-        )}
+        ) : null}
         <WhatsInside
           {...activePanel}
           additives={score.additives}
