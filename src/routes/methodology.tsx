@@ -181,6 +181,15 @@ function FoodMethodology() {
         ]}
       />
 
+      <Prose title="Fruit-rich Christmas pudding">
+        <p>
+          A Christmas pudding with at least 40% declared whole fruit and nuts uses a 34 to 38
+          Poor ceiling instead of the ordinary sweet-bakery cap. More fruit and nuts lift it,
+          while sugar, saturated fat and salt bring it down. It remains an occasional sweet,
+          and puddings below that fruit threshold keep the ordinary cap.
+        </p>
+      </Prose>
+
       <Prose title="Not all sugar is the same">
         <p>
           The nutrition panel lists every gram of sugar together, so we also read the ingredient
