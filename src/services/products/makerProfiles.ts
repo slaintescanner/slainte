@@ -12,6 +12,18 @@ const MAKERS = [
     irish: true,
     origin: "a maker in Mayo",
   },
+  {
+    id: "absolute",
+    aliases: /^jo['’]?s absolute nutrition$/i,
+    irish: true,
+    origin: "a maker in Rathcoole, Co. Dublin",
+  },
+  {
+    id: "allreal",
+    aliases: /^all real(?: nutrition)?$/i,
+    irish: true,
+    origin: "a maker in Farranfore, Co. Kerry",
+  },
 ] as const;
 
 export function makerProfile(brand: string | null | undefined) {

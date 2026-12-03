@@ -124,6 +124,8 @@ function isDenseSnack(product: Product): boolean {
 
 /** True for donuts, cakes, pastries, biscuits, sweets and chocolate bars. */
 export function isSweetBakery(product: Product): boolean {
+  // Protein bars named after a flavour ("Cookie Dough") are not bakery.
+  if (/\bprotein bars?\b/i.test(classificationText(product)) && !isChocolateLedConfectionery(product)) return false;
   return (
     SWEET_BAKERY_PATTERN.test(classificationText(product)) ||
     isChocolateLedConfectionery(product)
