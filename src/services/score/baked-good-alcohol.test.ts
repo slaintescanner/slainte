@@ -60,7 +60,7 @@ const peppermintBark = {
 describe("a splash of liquor in a baked good is not an alcoholic drink", () => {
   test("mince pies are capped as a dense sweet bakery item, not as alcohol", () => {
     const result = calculateFoodScore(mincePies);
-    assert.equal(result.score, 24);
+    assert.equal(result.score, 21);
     assert.equal(result.band, "Bad");
     assert.equal(
       result.reasons.some((line) => /alcohol/i.test(line)),
@@ -97,7 +97,7 @@ describe("a splash of liquor in a baked good is not an alcoholic drink", () => {
 describe("a chocolate-led ingredient list is confectionery", () => {
   test("peppermint bark filed as a snack takes the chocolate ceiling", () => {
     const result = calculateFoodScore(peppermintBark);
-    assert.equal(result.score, 24);
+    assert.equal(result.score, 16);
     assert.equal(result.band, "Bad");
   });
 

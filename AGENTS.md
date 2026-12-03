@@ -44,3 +44,4 @@
 - Whole-food signals (score/wholeFoodSignals.ts) only explain and tag rows, except fresh dairy fat (DAIRY_FAT_SAT_SHARE), so they cannot inflate scores.
 - Irish badge also accepts pack production statements or Republic county addresses (hasIrishOriginStatement); flavour words never count, so imports stay unbadged.
 - Product social metadata resolves uploaded photo paths to the public site origin through productShareImage and preserves HTTPS source URLs, so crawlers use the same photo as the product page.
+- Festive Bad tiers (src/services/score/festiveBadTiers.ts) are a barcode-scoped trial applied after the bakery ceiling, so only owner-reviewed packs move inside the Bad band.

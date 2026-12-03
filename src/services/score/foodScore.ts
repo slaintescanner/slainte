@@ -3,6 +3,7 @@ import { isPetFood } from "@/services/products/petFood";
 import { claimsPalmOilFree } from "./summary";
 import { reviewedFestiveCeiling } from "./festiveGroup";
 import { festiveFruitPuddingCeiling } from "./festiveFruitPudding";
+import { festiveBadTierCeiling } from "./festiveBadTiers";
 import { isArtisanButterConfectionery, wholeFoodTreatScore, wholeVegCrispScore } from "./wholeFoodTreat";
 import { processedYogurtReasons } from "./processedReasons";
 import { isChocolateLedConfectionery } from "./nutrientPanel";
@@ -565,13 +566,12 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     const lighter = n.sugars100g !== undefined && n.sugars100g < 25 &&
       n.saturatedFat100g !== undefined && n.saturatedFat100g < 5;
     const fruitPuddingCeiling = festiveFruitPuddingCeiling(product);
-    ceilings.push(
-      reviewedFestiveCeiling(product,
-        fruitPuddingCeiling ?? (isArtisanButterConfectionery(product)
-          ? SCORE_CAPS.artisanButterConfectioneryMax
-          : (claimsPalmOilFree(product) ? SCORE_CAPS.sweetBakeryPalmFreeMax : SCORE_CAPS.sweetBakeryMax) +
-            (lighter ? SCORE_CAPS.lighterSweetBonus : 0))),
-    );
+    const bakeryCeiling = reviewedFestiveCeiling(product,
+      fruitPuddingCeiling ?? (isArtisanButterConfectionery(product)
+        ? SCORE_CAPS.artisanButterConfectioneryMax
+        : (claimsPalmOilFree(product) ? SCORE_CAPS.sweetBakeryPalmFreeMax : SCORE_CAPS.sweetBakeryMax) +
+          (lighter ? SCORE_CAPS.lighterSweetBonus : 0)));
+    ceilings.push(festiveBadTierCeiling(product, bakeryCeiling) ?? bakeryCeiling);
   }
   if (isAlcoholic(product)) ceilings.push(SCORE_CAPS.alcoholMax);
   if (drinkSugars !== null) {
