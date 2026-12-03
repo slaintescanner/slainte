@@ -45,3 +45,4 @@
 - Irish badge also accepts pack production statements or Republic county addresses (hasIrishOriginStatement); flavour words never count, so imports stay unbadged.
 - Product social metadata resolves uploaded photo paths to the public site origin through productShareImage and preserves HTTPS source URLs, so crawlers use the same photo as the product page.
 - Festive Bad tiers (src/services/score/festiveBadTiers.ts) are a barcode-scoped trial applied after the bakery ceiling, so only owner-reviewed packs move inside the Bad band.
+- Artificial sweeteners found only inside a compound ingredient's brackets take half the sweetener penalty (foodScore.ts), and the dried-fruit fibre offset starts above 5 g; caps still apply, so trace sweeteners in bought-in components don't sink whole-food bars.

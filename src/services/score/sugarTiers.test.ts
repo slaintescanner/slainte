@@ -7,11 +7,11 @@ const MELODY = "Oats, honey, peanut butter (peanuts), roasted salted peanuts, da
 test("sorts dates as intrinsic and honey as free", () => {
     assert.deepEqual(sugarTiers(MELODY), ["intrinsic", "free"]);
   });
-test("offsets fibre for dried fruit above 6 g fibre, even with honey", () => {
+test("offsets fibre for dried fruit above 5 g fibre, even with honey", () => {
     assert.equal(effectiveSugars(25.5, 7.2, MELODY), 12.75);
   });
-test("no offset at 6 g fibre or below", () => {
-    assert.equal(effectiveSugars(25.5, 6, MELODY), 25.5);
+test("no offset at 5 g fibre or below", () => {
+    assert.equal(effectiveSugars(25.5, 5, MELODY), 25.5);
   });
 test("refined sugar cancels the offset", () => {
     assert.equal(effectiveSugars(25.5, 8, "Dates, oats, sugar"), 25.5);

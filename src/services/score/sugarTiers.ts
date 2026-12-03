@@ -4,12 +4,12 @@
  * 2 Free sweeteners: honey, maple syrup, agave, fruit juice concentrate.
  * 3 Refined added sugars: sugar, glucose-fructose syrup, dextrose, maltodextrin...
  * Only the fibre offset changes the score: when the sweetness comes from whole
- * dried fruit, no refined sugar is listed and fibre is above 6 g per 100 g, the
+ * dried fruit, no refined sugar is listed and fibre is above 5 g per 100 g, the
  * sugar figure is halved before the nutrition points.
  */
 export type SugarTier = "intrinsic" | "free" | "refined";
 
-export const FIBRE_OFFSET_MIN_FIBRE = 6;
+export const FIBRE_OFFSET_MIN_FIBRE = 5;
 /** Share of label sugar scored when it sits in a whole dried-fruit fibre matrix. */
 export const FIBRE_OFFSET_SUGAR_SHARE = 0.5;
 

@@ -484,6 +484,41 @@ export function pasteIsPadded(product: Product): boolean {
 }
 
 /** Deterministic Sláinte Food Score. No AI involved in the calculation. */
+/**
+ * The ingredient list with every compound ingredient's brackets removed, at any
+ * nesting depth. A class label such as "Sweetener (Sucralose)" keeps its
+ * bracket, since there the bracket names the ingredient itself.
+ */
+function topLevelIngredients(text?: string): string | undefined {
+  if (!text) return undefined;
+  const parts: string[] = [];
+  let depth = 0;
+  let current = "";
+  for (const ch of text) {
+    if (ch === "(" || ch === "[") depth++;
+    if ((ch === ")" || ch === "]") && depth > 0) depth--;
+    if (ch === "," && depth === 0) {
+      parts.push(current);
+      current = "";
+    } else current += ch;
+  }
+  parts.push(current);
+  return parts
+    .map((part) => {
+      const t = part.trim();
+      if (/^(sweeteners?|edulcorants?)\b/i.test(t)) return t;
+      let out = "";
+      let d = 0;
+      for (const ch of t) {
+        if (ch === "(" || ch === "[") d++;
+        else if ((ch === ")" || ch === "]") && d > 0) d--;
+        else if (d === 0) out += ch;
+      }
+      return out;
+    })
+    .join(", ");
+}
+
 export function calculateFoodScore(product: Product): SláinteScoreResult {
   const resolved = resolveFoodCategory(product.category, product.nutriments.categoryTags);
   // A drink with no stored category was being read on the general food scale,
@@ -527,7 +562,16 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     : Math.max(0, ingredientScore(flagged) - industrialPenalty(industrial));
 
   const sweeteners = sweetenerCodes(additiveTags);
-  const penalty = sweetenerPenalty(sweeteners.length);
+  // A sweetener that appears only inside a compound ingredient's brackets
+  // (for example sucralose in a whey concentrate) is a trace carried in by a
+  // bought-in component, so it costs half the usual penalty. Caps still apply.
+  const topLevelSweeteners = sweetenerCodes([
+    ...product.additives,
+    ...additivesFromIngredients(topLevelIngredients(product.ingredientsText)),
+  ]);
+  const subIngredientOnly = sweeteners.length > 0 && topLevelSweeteners.length === 0;
+  const fullPenalty = sweetenerPenalty(sweeteners.length);
+  const penalty = subIngredientOnly ? Math.floor(fullPenalty / 2) : fullPenalty;
   const quality = qualitySignals(product);
 
   const weighted =

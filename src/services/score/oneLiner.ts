@@ -76,6 +76,10 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   // Nibbed Hot Cacao Starter Kit (Irish aunt-and-niece brand).
   "0299001000058": "Offaly milk and 17 live cultures doing the work, with no sweetener in sight.",
   "5099801003018": "Oats and nothing else, rolled in Kilmacthomas since 1785.",
+  // Jo's Absolute Nutrition Power Slice (owner-requested line).
+  "0299001000140": "Cocoa, raisins and honey do the heavy lifting, with only a pinch of sucralose hiding in the whey.",
+  // All Real Cashew Cookie Dough (owner-requested line).
+  "5391528850143": "Milk protein, cashews and dates, and not a sweetener or drop of palm oil in the wrapper.",
   "5391552510082": "Proper single-origin cacao from an aunt-and-niece team who actually know the farmers.",
   // Supernature, owner-chosen hooks.
   "5391534340027": "Four kitchen ingredients in a peanut butter cup, with zero palm oil or lab nonsense.",
