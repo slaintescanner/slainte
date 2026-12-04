@@ -192,6 +192,8 @@ function isAlcoholic(product: Product): boolean {
   // A pudding, pie or cake with a splash of brandy is still a baked good: the
   // sugar is the story there, not the alcohol. A real drink states its strength.
   if (isSweetBakery(product) && !ALCOHOL_STRENGTH_PATTERN.test(text)) return false;
+  // Whiskey or liqueur chocolates are chocolate first: score the bar, not the splash.
+  if (/chocolate|cocoa|cacao|truffle|praline/i.test(text) && !ALCOHOL_STRENGTH_PATTERN.test(text)) return false;
   if (ALCOHOL_PATTERN.test(text) || ALCOHOL_BRAND_PATTERN.test(text)) return true;
   // Some records carry a bare brand name ("Stonewell") and only the ingredients
   // reveal the drink. Cider vinegar in a food must not trigger this.

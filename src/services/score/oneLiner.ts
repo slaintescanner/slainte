@@ -81,6 +81,17 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   // All Real Cashew Cookie Dough (owner-requested line).
   "5391528850143": "Milk protein, cashews and dates, and not a sweetener or drop of palm oil in the wrapper.",
   "5391552510082": "Proper single-origin cacao from an aunt-and-niece team who actually know the farmers.",
+  // Irish chocolate brands added to the owner's history.
+  "5099466176195": "Dublin dark chocolate with a drop of Irish whiskey, and only a quarter of a percent of it is alcohol.",
+  "5390394017988": "Kildare's Lily O'Brien's piles caramel on two chocolates, so it's well over half sugar.",
+  "5391007016916": "Cocoa mass leads the way in this Kerry bar from out by the Skelligs, 70% cocoa and a short list.",
+  "5391530111256": "Wexford farm chocolate with ground coffee and cardamom, and nothing you'd need to look up.",
+  "5392000248106": "Pure grated cacao beans and that's the whole list. Bitter, but honest.",
+  "5391527260103": "Cocoa butter, coconut sugar and cashew butter: dairy free and no cheap fats.",
+  "0634158740350": "Cacao beans lead this Burren spread, well ahead of the sugar, with no palm oil.",
+  "5099872016955": "Real almonds and hazelnuts, but sugar still tops the list in these truffles.",
+  "5392000094352": "Five ingredients, no fillers, though sugar is still the biggest one.",
+  "5099877402661": "Cleeve's coconut macaroon in milk chocolate, a sweet old Irish classic.",
   // Supernature, owner-chosen hooks.
   "5391534340027": "Four kitchen ingredients in a peanut butter cup, with zero palm oil or lab nonsense.",
   "5391534340263": "Still a heavy treat, but about as clean as chocolate gets.",

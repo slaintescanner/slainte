@@ -1,0 +1,19 @@
+import { describe, expect, test } from "bun:test";
+import { calculateFoodScore } from "./foodScore";
+import type { Product } from "./types";
+
+const base = {
+  barcode: "1", name: "Dark Chocolate with Irish Whiskey", category: "chocolate",
+  ingredientsText: "cocoa mass, sugar, cocoa butter, irish whiskey (0.6%), soya lecithin",
+  additives: [],
+  nutriments: { energyKcal100g: 487, fat100g: 32, saturatedFat100g: 20, sugars100g: 40, salt100g: 0, protein100g: 7.2, categoryTags: ["liqueur chocolates"] },
+} as unknown as Product;
+
+describe("whiskey chocolate", () => {
+  test("is not given the 20 alcohol cap", () => {
+    expect(calculateFoodScore(base).score).toBeGreaterThan(20);
+  });
+  test("a chocolate liqueur stating % vol is still alcohol", () => {
+    expect(calculateFoodScore({ ...base, name: "Chocolate cream liqueur 17% vol" }).score).toBeLessThanOrEqual(20);
+  });
+});
