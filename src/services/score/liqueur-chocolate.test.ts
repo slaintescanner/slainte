@@ -1,6 +1,7 @@
-import { describe, expect, test } from "bun:test";
+import { describe, it as test } from "node:test";
+import { strict as assert } from "node:assert";
 import { calculateFoodScore } from "./foodScore";
-import type { Product } from "./types";
+import type { Product } from "@/services/products/types";
 
 const base = {
   barcode: "1", name: "Dark Chocolate with Irish Whiskey", category: "chocolate",
@@ -11,9 +12,9 @@ const base = {
 
 describe("whiskey chocolate", () => {
   test("is not given the 20 alcohol cap", () => {
-    expect(calculateFoodScore(base).score).toBeGreaterThan(20);
+    assert.ok(calculateFoodScore(base).score > 20);
   });
   test("a chocolate liqueur stating % vol is still alcohol", () => {
-    expect(calculateFoodScore({ ...base, name: "Chocolate cream liqueur 17% vol" }).score).toBeLessThanOrEqual(20);
+    assert.ok(calculateFoodScore({ ...base, name: "Chocolate cream liqueur 17% vol" }).score <= 20);
   });
 });
