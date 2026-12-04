@@ -78,6 +78,8 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   "5099801003018": "Oats and nothing else, rolled in Kilmacthomas since 1785.",
   // Jo's Absolute Nutrition Power Slice (owner-requested line).
   "0299001000140": "Cocoa, raisins and honey do the heavy lifting, with only a pinch of sucralose hiding in the whey.",
+  // O'Donnells Salt & Vinegar Crisps (owner-requested line, SuperValu pack label).
+  "5011096005898": "Hand cooked in Tipperary with cider vinegar from the farm next door, but that 2.2 g of salt still bites.",
   // All Real Cashew Cookie Dough (owner-requested line).
   "5391528850143": "Milk protein, cashews and dates, and not a sweetener or drop of palm oil in the wrapper.",
   "5391552510082": "Proper single-origin cacao from an aunt-and-niece team who actually know the farmers.",
