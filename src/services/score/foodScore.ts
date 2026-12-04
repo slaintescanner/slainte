@@ -280,20 +280,36 @@ function isWholeFood(product: Product, additiveTags: string[]): boolean {
 }
 
 /**
+ * Plain oats, honey and similar single-ingredient staples often leave salt off
+ * the panel altogether. Only those foods may score it as zero. A processed or
+ * multi-ingredient food still needs its declared salt figure.
+ */
+export function usesZeroSaltDefault(product: Product): boolean {
+  if (product.nutriments.salt100g !== undefined) return false;
+  if (isPlainWholeFood(product)) return true;
+  const additiveTags = [...product.additives, ...additivesFromIngredients(product.ingredientsText)];
+  if (isWholeFood(product, additiveTags)) return true;
+  return !(product.ingredientsText ?? "").trim() && isSingleIngredientStaple(product);
+}
+
+/**
  * Minimum label data a food needs before it gets a number: energy, sugars,
- * saturated fat and salt per 100 g, plus a usable ingredient list. A category
- * is required for source records, but a confirmed photo of the full label is
- * enough: the scorer already recognises drinks by name and otherwise uses the
- * general food scale. Missing values are never read as zero. A plain fresh
- * food has nothing to list, so it only needs the nutrition panel.
+ * saturated fat and normally salt per 100 g, plus a usable ingredient list. A
+ * category is required for source records, but a confirmed photo of the full
+ * label is enough: the scorer already recognises drinks by name and otherwise
+ * uses the general food scale. Undeclared salt defaults to zero only for plain
+ * single-ingredient foods. Other missing values are never read as zero. A
+ * plain fresh food has nothing to list, so it only needs the nutrition panel.
  */
 export function meetsFoodMinimumData(product: Product): boolean {
   if (isPetFood(product)) return false;
   const n = product.nutriments;
-  const panel = [n.energyKcal100g, n.sugars100g, n.saturatedFat100g, n.salt100g].every(
+  const basePanel = [n.energyKcal100g, n.sugars100g, n.saturatedFat100g].every(
     (value) => typeof value === "number" && Number.isFinite(value),
   );
-  if (!panel) return false;
+  const saltUsable =
+    (typeof n.salt100g === "number" && Number.isFinite(n.salt100g)) || usesZeroSaltDefault(product);
+  if (!basePanel || !saltUsable) return false;
   const hasCategory =
     Boolean(product.category?.trim()) || (n.categoryTags?.length ?? 0) > 0;
   if (!hasCategory && product.source !== "label_photo") return false;
@@ -533,7 +549,7 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
       sugars100g: effectiveSugars(product.nutriments.sugars100g, product.nutriments.fibre100g, product.ingredientsText),
       saturatedFat100g: effectiveSaturatedFat(product),
       fat100g: product.nutriments.fat100g,
-      salt100g: product.nutriments.salt100g,
+      salt100g: product.nutriments.salt100g ?? (usesZeroSaltDefault(product) ? 0 : undefined),
       fibre100g: product.nutriments.fibre100g,
       protein100g: product.nutriments.protein100g,
       fruitVegetablePulsePercent: product.nutriments.fruitVegetablePulse100g,

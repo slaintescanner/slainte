@@ -57,7 +57,7 @@ const frootLoopsScore = calculateFoodScore(frootLoops);
 const faqs = [
   {
     q: "What happens when product information is missing?",
-    a: "Sláinte does not treat missing information as a clean label. An unknown ingredient list receives a neutral value, confidence falls when core fields are absent, and a product with too little reliable information is left unscored rather than guessed.",
+    a: "Sláinte does not treat missing information as a clean label. An unknown ingredient list receives a neutral value, confidence falls when core fields are absent, and a product with too little reliable information is left unscored rather than guessed. The one exception is salt on a plain, single-ingredient food such as oats or honey: when the rest of the required panel is present but salt is undeclared, the score uses 0 g and says so. Processed and multi-ingredient foods still need a declared salt figure.",
   },
   {
     q: "Why can a product's score change?",

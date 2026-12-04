@@ -3,11 +3,12 @@
  * a photo of the label. Nothing is saved until they confirm what Sláinte read.
  */
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { Camera, Check, Loader2 } from "lucide-react";
+import { Camera, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { LabelPhotoPicker } from "@/components/nura/label-photo-picker";
 import { readLabelPhoto, saveLabelData, type LabelData } from "@/services/products/label.functions";
 import { saveScan } from "@/services/products/products.functions";
 
@@ -50,7 +51,6 @@ function summarise(label: LabelData): string[] {
 }
 
 export function LabelCapture({ barcode, missing }: { barcode: string; missing: string[] }) {
-  const inputRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [label, setLabel] = useState<LabelData | null>(null);
   const queryClient = useQueryClient();
@@ -60,7 +60,7 @@ export function LabelCapture({ barcode, missing }: { barcode: string; missing: s
 
   const readMutation = useMutation({
     mutationFn: async (files: File[]) => {
-      const images = await Promise.all(files.slice(0, 3).map(toDataUrl));
+      const images = await Promise.all(files.slice(0, 2).map(toDataUrl));
       return read({ data: { barcode, images } });
     },
     onSuccess: (result) => {
@@ -108,42 +108,12 @@ export function LabelCapture({ barcode, missing }: { barcode: string; missing: s
         </h2>
       </div>
 
-      <p className="text-sm text-muted-foreground">
-        {missing.length > 0
-          ? `The databases are missing ${missing.join(", ")} for this product. Snap the label and Sláinte will read it.`
-          : "Snap the ingredients and nutrition panels and Sláinte will read them straight off the pack."}
-      </p>
-
-      <input
-        ref={inputRef}
-        type="file"
-        accept="image/*"
-        capture="environment"
-        multiple
-        className="hidden"
-        onChange={(event) => {
-          const files = Array.from(event.target.files ?? []);
-          event.target.value = "";
-          if (files.length > 0) readMutation.mutate(files);
-        }}
-      />
-
       {!label && (
-        <Button
-          type="button"
-          onClick={() => inputRef.current?.click()}
-          disabled={readMutation.isPending}
-          className="h-11 rounded-full px-6 text-sm font-bold"
-        >
-          {readMutation.isPending ? (
-            <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden />
-              Reading the label
-            </>
-          ) : (
-            "Snap the label"
-          )}
-        </Button>
+        <LabelPhotoPicker
+          pending={readMutation.isPending}
+          onRead={(files) => readMutation.mutate(files)}
+          description={`${missing.length > 0 ? `The databases are missing ${missing.join(", ")} for this product. ` : ""}Take one clear photo with the ingredients and nutrition table in frame. They are usually beside each other on the back or side of the pack. If they are on different parts, you can add a second photo.`}
+        />
       )}
 
       {label && (

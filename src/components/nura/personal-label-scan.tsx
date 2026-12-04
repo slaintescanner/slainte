@@ -4,10 +4,10 @@
  * the product page then shows the score.
  */
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { Camera, Loader2 } from "lucide-react";
+import { Camera } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { readLabelPhoto, type LabelData } from "@/services/products/label.functions";
 import type { FrontRead } from "@/services/products/identify.functions";
@@ -16,6 +16,7 @@ import type { Product } from "@/services/products/types";
 import { ProductScoreView } from "@/components/nura/product-score-view";
 import { isIrishProduct } from "@/services/products/irish";
 import { IrishBadge } from "@/components/nura/irish-badge";
+import { LabelPhotoPicker } from "@/components/nura/label-photo-picker";
 
 
 const MAX_EDGE = 1280;
@@ -66,7 +67,6 @@ function toProduct(barcode: string, label: LabelData, front?: FrontRead | null):
 }
 
 export function PersonalLabelScan({ barcode, front }: { barcode: string; front?: FrontRead | null }) {
-  const inputRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [product, setProduct] = useState<Product | null>(null);
   const read = useServerFn(readLabelPhoto);
@@ -76,7 +76,7 @@ export function PersonalLabelScan({ barcode, front }: { barcode: string; front?:
 
   const readMutation = useMutation({
     mutationFn: async (files: File[]) => {
-      const images = await Promise.all(files.slice(0, 3).map(toDataUrl));
+      const images = await Promise.all(files.slice(0, 2).map(toDataUrl));
       return read({ data: { barcode, images } });
     },
     onSuccess: (result) => {
@@ -172,40 +172,11 @@ export function PersonalLabelScan({ barcode, front }: { barcode: string; front?:
           Read it off the pack
         </h2>
       </div>
-      <p className="text-sm text-muted-foreground">
-        Take a photo of the ingredients, and the nutrition panel if there is one. Sláinte will read it,
-        save it and score it straight away.
-      </p>
-
-      <input
-        ref={inputRef}
-        type="file"
-        accept="image/*"
-        capture="environment"
-        multiple
-        className="hidden"
-        onChange={(event) => {
-          const files = Array.from(event.target.files ?? []);
-          event.target.value = "";
-          if (files.length > 0) readMutation.mutate(files);
-        }}
+      <LabelPhotoPicker
+        pending={readMutation.isPending}
+        onRead={(files) => readMutation.mutate(files)}
+        centered
       />
-
-      <Button
-        type="button"
-        onClick={() => inputRef.current?.click()}
-        disabled={readMutation.isPending}
-        className="h-12 rounded-full px-7 text-base font-bold"
-      >
-        {readMutation.isPending ? (
-          <>
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden />
-            Reading the label
-          </>
-        ) : (
-          "Take a photo of the ingredients"
-        )}
-      </Button>
 
       {error && <p className="text-sm font-semibold text-destructive">{error}</p>}
     </section>

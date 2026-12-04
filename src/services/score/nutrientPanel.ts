@@ -164,6 +164,7 @@ export function buildNutrientPanel(
   product: Product,
   result: SláinteScoreResult,
   servingSize?: string,
+  zeroSaltDefault = false,
 ): NutrientPanel {
   const n = product.nutriments;
   const negatives: NutrientPanelRow[] = [];
@@ -252,25 +253,28 @@ export function buildNutrientPanel(
     });
   }
 
-  if (typeof n.salt100g === "number") {
+  const salt = typeof n.salt100g === "number" ? n.salt100g : zeroSaltDefault ? 0 : undefined;
+  if (salt !== undefined) {
     // Salt keeps its hard cutoff: past it the row is red whatever the segment.
-    const veryHigh = n.salt100g >= NUTRIENT_CUTOFFS.saltHigh;
+    const veryHigh = salt >= NUTRIENT_CUTOFFS.saltHigh;
     place({
       key: "salt",
       label: "Salt",
       icon: "salt",
-      value: `${round2(n.salt100g)} g`,
-      verdict: veryHigh
+      value: `${round2(salt)} g`,
+      verdict: zeroSaltDefault && n.salt100g === undefined
+        ? "Not declared, scored as 0 g"
+        : veryHigh
         ? "Salt is on the high side"
-        : segmentVerdict("salt", n.salt100g, [
+        : segmentVerdict("salt", salt, [
             "Low in salt",
             "A moderate amount of salt",
             "Fairly high in salt",
             "Salt is on the high side",
           ]),
-      concern: veryHigh ? "high" : segmentConcern("salt", n.salt100g),
-      daily: dailyLine(percentOfDay(n.salt100g, REFERENCE_INTAKE.salt), "salt limit"),
-      scale: scaleFor("salt", n.salt100g),
+      concern: veryHigh ? "high" : segmentConcern("salt", salt),
+      daily: dailyLine(percentOfDay(salt, REFERENCE_INTAKE.salt), "salt limit"),
+      scale: scaleFor("salt", salt),
     });
   }
 

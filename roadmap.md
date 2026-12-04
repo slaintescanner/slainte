@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Add a shared one-photo label picker with an optional second photo in both label flows, without manual nutrition fields.
+- [x] Allow undeclared salt to score as 0 g only for plain single-ingredient foods, with focused tests and public methodology copy.
+- [x] Verify the photo choices and scoring behaviour in the signed-in preview, then commit.
+
 - [x] Added Bánór Hand & Body Milk Wash 250ml with its official bottle photo and full 21-ingredient label. It scores 72 Good with all ingredients rated, four contact sensitizers grouped under the 8-point cap, no high-risk flags, an Irish badge and a maker-specific hook. Added exactly one owner history entry at the top; verified the signed-in history card, loaded photos, product score and contact-sensitizer guidance on mobile. Twenty-two focused tests pass; not published.
 
 - [x] Refined cosmetic scoring: non-high declared fragrance allergens share one 8-point capped deduction, the bottom third of an INCI list weighs 30%, and the ingredient breakdown separates contact sensitizers from systemic health hazards with patch-test guidance. Added Bánór Sheep Milk Hand Cream with its official photo, full 33-ingredient label, Irish badge and 79 Excellent score; verified the signed-in product page, one history entry, loaded history photo and public methodology. Twenty-one focused tests pass; not published.

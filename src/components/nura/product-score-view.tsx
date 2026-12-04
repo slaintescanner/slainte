@@ -6,7 +6,7 @@
 
 import { useState } from "react";
 import type { Product } from "@/services/products/types";
-import { calculateFoodScore, meetsFoodMinimumData } from "@/services/score/foodScore";
+import { calculateFoodScore, meetsFoodMinimumData, usesZeroSaltDefault } from "@/services/score/foodScore";
 import {
   calculateCosmeticScore,
   isCosmeticProduct,
@@ -80,7 +80,7 @@ export function ProductScoreView({
   const supplementPath = !cosmetic && isSupplementProduct(product);
   const supplement = supplementPath ? calculateSupplementScore(product) : null;
   const score = !cosmetic && !supplementPath && hasNutritionData(product) ? calculateFoodScore(product) : null;
-  const panel = score ? buildNutrientPanel(product, score, servingText) : null;
+  const panel = score ? buildNutrientPanel(product, score, servingText, usesZeroSaltDefault(product)) : null;
 
   if (cosmetic) {
     const household = isHouseholdProduct(product);
