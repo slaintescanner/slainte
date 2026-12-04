@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { z } from "zod";
 import { ArrowLeft, ArrowRight, Check, Loader2 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { useServerFn } from "@tanstack/react-start";
+import { submitContact } from "@/utils/contact.functions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -39,6 +40,7 @@ export function ContactForm() {
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const send = useServerFn(submitContact);
 
   const steps = topic?.needsProduct ? ["Topic", "Product", "Details", "Email"] : ["Topic", "Details", "Email"];
   const showProduct = Boolean(topic?.needsProduct);
@@ -80,23 +82,15 @@ export function ContactForm() {
       return;
     }
     setSending(true);
-    const { data: userData } = await supabase.auth.getUser();
-    if (!userData.user) {
-      setSending(false);
-      setError("Please sign in to send a message.");
-      return;
+    let result: { ok: boolean; error?: string };
+    try {
+      result = await send({ data: parsed.data });
+    } catch {
+      result = { ok: false };
     }
-    const { error: insertError } = await supabase.from("contact_messages").insert({
-      topic: parsed.data.topic,
-      product_name: parsed.data.productName || null,
-      brand: parsed.data.brand || null,
-      message: parsed.data.message,
-      email: parsed.data.email,
-      user_id: userData.user.id,
-    });
     setSending(false);
-    if (insertError) {
-      setError("That didn't send. Try again in a moment.");
+    if (!result.ok) {
+      setError(result.error ?? "That didn't send. Try again in a moment.");
       return;
     }
     setSent(true);
