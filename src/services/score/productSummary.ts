@@ -46,6 +46,9 @@ const PRODUCT_SUMMARIES: Record<string, string> = {
   // Flahavan's Organic Porridge Oats.
   "5099801003018":
     "One ingredient: organic wholegrain oats. Plenty of fibre and protein, almost no sugar or salt, and zero additives.",
+  // O'Donnells Salt & Vinegar Crisps 44 g (owner-requested closing line).
+  "5011096005898":
+    "3 ingredients led by potatoes and vegetable oil, including 1 additive. Good for a bag of crisps, but that 2.2 g of salt still bites.",
 };
 
 export function productSummary(barcode: string | undefined): string | undefined {

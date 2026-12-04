@@ -13,6 +13,8 @@ export const IRISH_CHOCOLATE_SCORES: Record<string, number> = {
   "5392000094352": 27, // Carol Kinsella milk: five ingredients
   "5390394017988": 26, // Lily O'Brien's caramel blend
   "5099877402661": 26, // Cleeve's macaroon
+  // Owner-reviewed Irish crisps lifted just over the 49 dense-snack cap.
+  "5011096005898": 50, // O'Donnells Salt & Vinegar: no MSG, real cider vinegar
 };
 
 export function irishChocolateScore(barcode: string, score: number): number {
