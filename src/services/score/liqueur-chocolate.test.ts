@@ -18,3 +18,10 @@ describe("whiskey chocolate", () => {
     assert.ok(calculateFoodScore({ ...base, name: "Chocolate cream liqueur 17% vol" }).score <= 20);
   });
 });
+
+describe("reviewed Irish chocolates", () => {
+  test("Skelligs Very Dark lands in Poor, not Bad", () => {
+    const p = { ...base, barcode: "5391007016916", name: "Very Dark Chocolate", ingredientsText: "Cocoa mass, sugar, fat-reduced cocoa powder, soy lecithin, natural vanilla flavouring" } as Product;
+    assert.ok(calculateFoodScore(p).score >= 25);
+  });
+});

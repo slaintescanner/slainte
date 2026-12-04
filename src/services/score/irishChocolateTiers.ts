@@ -1,0 +1,21 @@
+/**
+ * Owner-reviewed trial: Irish craft chocolates that sat on the 24 Bad sweet
+ * ceiling move into the Poor band, ordered by what each label shows (cocoa
+ * share, list length, sugar). Scoped by barcode so other chocolate keeps its
+ * existing ceiling. Never lowers a score.
+ */
+export const IRISH_CHOCOLATE_SCORES: Record<string, number> = {
+  "5391530111256": 35, // Bean and Goose: 62% cacao, coffee, cardamom
+  "0634158740350": 34, // Hazel Mountain spread: cacao beans first, high fibre
+  "5391007016916": 32, // Skelligs Very Dark 70%
+  "5391527260103": 30, // Nobó dairy free: coconut sugar, cashew butter
+  "5099872016955": 29, // Lir almond and hazelnut truffles
+  "5392000094352": 27, // Carol Kinsella milk: five ingredients
+  "5390394017988": 26, // Lily O'Brien's caramel blend
+  "5099877402661": 26, // Cleeve's macaroon
+};
+
+export function irishChocolateScore(barcode: string, score: number): number {
+  const reviewed = IRISH_CHOCOLATE_SCORES[barcode];
+  return reviewed === undefined ? score : Math.max(score, reviewed);
+}

@@ -4,6 +4,7 @@ import { claimsPalmOilFree } from "./summary";
 import { reviewedFestiveCeiling } from "./festiveGroup";
 import { festiveFruitPuddingCeiling } from "./festiveFruitPudding";
 import { festiveBadTierCeiling } from "./festiveBadTiers";
+import { irishChocolateScore } from "./irishChocolateTiers";
 import { isArtisanButterConfectionery, wholeFoodTreatScore, wholeVegCrispScore } from "./wholeFoodTreat";
 import { processedYogurtReasons } from "./processedReasons";
 import { isChocolateLedConfectionery } from "./nutrientPanel";
@@ -694,7 +695,7 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     ? vegCrispScore
     : isDenseSweetBakery(product) && isArtisanButterConfectionery(product)
     ? SCORE_CAPS.artisanButterConfectioneryMax
-    : culinaryPaste ? Math.max(score, culinaryPasteFloor(product)) : score;
+    : irishChocolateScore(product.barcode, culinaryPaste ? Math.max(score, culinaryPasteFloor(product)) : score);
 
 
   const n = product.nutriments;
