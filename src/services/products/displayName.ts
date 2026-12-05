@@ -28,9 +28,12 @@ function words(value: string): string[] {
 }
 
 export function shortProductName(product: {
+  barcode?: string | null | undefined;
   name?: string | null | undefined;
   brand?: string | null | undefined;
 }): string {
+  // Keep this verified flavour intact rather than stripping "Irish" as title noise.
+  if (product.barcode === "0299001000157") return "Irish Coffee";
   const brand = (product.brand ?? "").trim();
   let name = (product.name ?? "").trim();
 

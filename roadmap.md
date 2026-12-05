@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Restore the Irish Coffee Irish badge and exact flavour title; verified the product and owner's history on mobile with score 65 unchanged, no overflow or page errors. Fifteen focused tests pass; badge and title display changes need publishing.
+
 - [x] Add a shared one-photo label picker with an optional second photo in both label flows, without manual nutrition fields.
 - [x] Allow undeclared salt to score as 0 g only for plain single-ingredient foods, with focused tests and public methodology copy.
 - [x] Verify the photo choices and scoring behaviour in the signed-in preview, then commit.

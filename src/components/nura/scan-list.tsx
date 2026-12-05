@@ -37,7 +37,7 @@ export function ScanList({
   return (
     <ul className="space-y-3">
       {scans.map((scan) => {
-        const title = shortProductName({ name: scan.productName, brand: scan.brand });
+        const title = shortProductName({ barcode: scan.barcode, name: scan.productName, brand: scan.brand });
         const brandShown =
           scan.brand && !title.toLowerCase().includes(scan.brand.toLowerCase())
             ? scan.brand

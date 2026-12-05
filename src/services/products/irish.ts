@@ -19,7 +19,7 @@ const IRISH_SEAFOOD_BRANDS = /^(shines(?: seafood(?:s)?)?|shine['’]s(?: seafoo
 const IRISH_BARCODES = new Set([
   "0040835256937",
   // Emerald Irish Ice Cream tubs, stored under the short brand "Emerald" (bare "Emerald" is also a US nut brand).
-  "0299001000065", "0299001000072", "0299001000089", "0299001000096", "0299001000102", "0299001000119",
+  "0299001000065", "0299001000072", "0299001000089", "0299001000096", "0299001000102", "0299001000119", "0299001000157",
 ]);
 
 /** Production statements printed on the pack. Flavour or style words ("Irish cream", "Irish recipe") never match. */

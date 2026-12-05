@@ -71,6 +71,7 @@ test("Bánór is recognised as Irish without matching unrelated names", () => {
 
 test("Emerald ice cream tubs are Irish but the US Emerald nut brand is not", () => {
   assert.equal(isIrishProduct({ brand: "Emerald", barcode: "0299001000065" }), true);
+  assert.equal(isIrishProduct({ brand: "Emerald", barcode: "0299001000157" }), true);
   assert.equal(isIrishProduct({ brand: "Emerald Irish Ice Cream", barcode: "5391547820004" }), true);
   assert.equal(isIrishProduct({ brand: "Emerald", barcode: "0010300933649" }), false);
 });
