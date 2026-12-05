@@ -12,3 +12,19 @@ test("a long brand keeps the flavour in the heading", () => {
 test("headings never end on a dangling ampersand", () => {
   assert.ok(!shortProductName({ brand: "Aldi", name: "Salt & Vinegar & Cheese & Onion Crisps" }).endsWith("&"));
 });
+
+test("Emerald ice cream headings use the full flavour without the brand", () => {
+  const flavours: Array<[string, string]> = [
+    ["0299001000065", "Vanilla Bean Ice Cream"],
+    ["0299001000072", "Atlantic Sea Salt Ice Cream"],
+    ["0299001000089", "Brown Butter Ice Cream"],
+    ["0299001000096", "Honeycomb & Vanilla Ice Cream"],
+    ["0299001000102", "Chocolate Salted Caramel Ice Cream"],
+    ["0299001000119", "Salted Caramel Ice Cream"],
+    ["0299001000157", "Irish Coffee Ice Cream"],
+  ];
+
+  for (const [barcode, title] of flavours) {
+    assert.equal(shortProductName({ barcode, brand: "Emerald", name: `Emerald ${title}` }), title);
+  }
+});

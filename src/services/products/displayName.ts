@@ -16,6 +16,17 @@ const SPEC_TAIL = /^(fat|fats|sugar|sugars|salt|alcohol|abv)$/i;
 
 const SPEC = /^\d+([.,]\d+)?\s*(%|g|kg|ml|l|cl|oz|kcal)?$/i;
 
+const VERIFIED_FLAVOUR_TITLES: Record<string, string> = {
+  "0299001000065": "Vanilla Bean Ice Cream",
+  "0299001000072": "Atlantic Sea Salt Ice Cream",
+  "0299001000089": "Brown Butter Ice Cream",
+  "0299001000096": "Honeycomb & Vanilla Ice Cream",
+  "0299001000102": "Chocolate Salted Caramel Ice Cream",
+  "0299001000119": "Salted Caramel Ice Cream",
+  "0299001000157": "Irish Coffee Ice Cream",
+  "5391547820004": "Irish Ice Cream",
+};
+
 function bare(part: string): string {
   return part.replace(/[^\w%.,]/g, "");
 }
@@ -32,8 +43,9 @@ export function shortProductName(product: {
   name?: string | null | undefined;
   brand?: string | null | undefined;
 }): string {
-  // Keep this verified flavour intact rather than stripping "Irish" as title noise.
-  if (product.barcode === "0299001000157") return "Irish Coffee";
+  // Keep verified flavour titles intact rather than stripping meaningful words.
+  const verifiedTitle = product.barcode ? VERIFIED_FLAVOUR_TITLES[product.barcode] : undefined;
+  if (verifiedTitle) return verifiedTitle;
   const brand = (product.brand ?? "").trim();
   let name = (product.name ?? "").trim();
 
