@@ -338,7 +338,7 @@ export const BREADED_PATTERN =
  * these are always capped in the Bad band.
  */
 export const ALCOHOL_PATTERN =
-  /\bwine\b|\bwines\b|\bchianti\b|\bmerlot\b|\bshiraz\b|\bsyrah\b|\bcabernet\b|sauvignon|\bpinot\b|\brioja\b|\bmalbec\b|\bprosecco\b|\bchampagne\b|\bcava\b|\bsangria\b|\bport\b(?:\s|$)|\bsherry\b|\bvermouth\b|\bbeer\b|\blager\b|\bstout\b|\bale\b|\bipa\b|\bcider\b|\bvodka\b|\bgin\b|\bwhiske?y\b|\bbourbon\b|\brum\b|\btequila\b|\bbrandy\b|\bcognac\b|\bliqueur\b|\bspirit drink\b|\bschnapps\b|\bsake\b|\bmead\b|\balcoholic\b|\d+(?:[.,]\d+)?\s*%\s*vol|\bvol\.?\s*\d+(?:[.,]\d+)?\s*%/i;
+  /\bwine\b|\bwines\b|\bchianti\b|\bmerlot\b|\bshiraz\b|\bsyrah\b|\bcabernet\b|sauvignon|\bpinot\b|\brioja\b|\bmalbec\b|\bprosecco\b|\bchampagne\b|\bcava\b|\bsangria\b|\bport\b(?:\s|$)|\bsherry\b|\bvermouth\b|\bbeer\b|\blager\b|\bstout\b|\bale\b|\bipa\b|\bcider\b|\bvodka\b|\bgin\b|\bwhiske?y\b|\bbourbon\b|\brum\b|\btequila\b|\bbrandy\b|\bcognac\b|\bliqueur\b|\bcream liqueur\b|\bspirit drink\b|\bschnapps\b|\bsake\b|\bmead\b|\balcoholic\b|\d+(?:[.,]\d+)?\s*%\s*vol|\bvol\.?\s*\d+(?:[.,]\d+)?\s*%/i;
 
 /** A declared alcohol strength, the one figure that settles a baked good's case. */
 export const ALCOHOL_STRENGTH_PATTERN =
@@ -346,7 +346,7 @@ export const ALCOHOL_STRENGTH_PATTERN =
 
 /** Cider, beer and wine brands whose records often arrive without a category. */
 export const ALCOHOL_BRAND_PATTERN =
-  /\bstonewell\b|\bbulmers\b|\bmagners\b|\bkopparberg\b|\brekorderlig\b|\bstrongbow\b|orchard thieves|\bsomersby\b|\bguinness\b|\bheineken\b|\bcoors\b|\bbudweiser\b|\bcarlsberg\b|\bsmithwick'?s\b|\bhop house\b/i;
+  /\bstonewell\b|\bbulmers\b|\bmagners\b|\bkopparberg\b|\brekorderlig\b|\bstrongbow\b|orchard thieves|\bsomersby\b|\bguinness\b|\bheineken\b|\bcoors\b|\bbudweiser\b|\bcarlsberg\b|\bsmithwick'?s\b|\bhop house\b|\bbaileys\b/i;
 
 /** Ingredient lists that are plainly an alcoholic drink (not cider vinegar). */
 export const ALCOHOL_INGREDIENT_PATTERN =

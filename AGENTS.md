@@ -48,3 +48,4 @@
 - Artificial sweeteners found only inside a compound ingredient's brackets take half the sweetener penalty (foodScore.ts), and the dried-fruit fibre offset starts above 5 g; caps still apply, so trace sweeteners in bought-in components don't sink whole-food bars.
 - Reviewed Irish craft chocolate scores are a barcode-scoped floor in src/services/score/irishChocolateTiers.ts applied at the end of the food scorer; owner-reviewed, never lowers a score, other chocolate keeps its ceiling.
 - The contact form is open to everyone and submits through submitContact (src/utils/contact.functions.ts), which stores the row with server credentials and then emails the fixed owner template; the stored copy survives a failed send.
+- Alcohol brands with no category word (e.g. Baileys) go in ALCOHOL_BRAND_PATTERN so they take the alcohol cap; owner-reviewed exceptions lift above it only via barcode floors in irishChocolateTiers.ts.

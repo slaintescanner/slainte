@@ -79,6 +79,7 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   // Jo's Absolute Nutrition Power Slice (owner-requested line).
   "0299001000140": "Cocoa, raisins and honey do the heavy lifting, with only a pinch of sucralose hiding in the whey.",
   // O'Donnells Salt & Vinegar Crisps (owner-requested line, SuperValu pack label).
+  "5011013100156": "Irish whiskey and Irish cream, lovely at Christmas, but it's a liqueur, not a dessert.",
   "5011096005898": "Hand cooked in Tipperary with cider vinegar from the farm next door.",
   // All Real Cashew Cookie Dough (owner-requested line).
   "5391528850143": "Milk protein, cashews and dates, and not a sweetener or drop of palm oil in the wrapper.",
