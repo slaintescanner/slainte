@@ -175,7 +175,7 @@ export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS, coun
   const shelfIds = crispComparison
     ? ctx.categories.filter((c) => c.root === "snacks" && ["crisps", "tortilla_chips"].includes(c.slug)).map((c) => c.id)
     : [original.subcategory_id];
-  const preferred = preferredSwapBarcode(barcode);
+  const preferred = crispComparison ? preferredSwapBarcode(barcode, original.brand) : null;
 
   // Strict pass first; if nothing qualifies, relax the shelf rules and
   // confidence so there is nearly always a better choice to show.
@@ -210,7 +210,7 @@ export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS, coun
   if (preferred) {
     const choice = await ensureProfile(db, preferred);
     if (choice && choice.subcategory_id && shelfIds.includes(choice.subcategory_id)
-      && (choice.slainte_score ?? 0) >= original.slainte_score + minimumSwapGain(barcode, choice.barcode)
+      && (choice.slainte_score ?? 0) >= original.slainte_score + minimumSwapGain(barcode, choice.barcode, true, original.brand)
       && sameSwapKind(origProfile, choice.nutrition_profile, crispComparison)
       && passesRules(origProfile, choice.nutrition_profile, rules, shelf?.purpose ?? null)
       && !candidates.some((c) => c.barcode === preferred)) candidates.push(choice);

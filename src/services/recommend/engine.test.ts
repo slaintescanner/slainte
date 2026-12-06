@@ -52,6 +52,15 @@ test("reviewed Joe's pairing admits its seven point gain without lowering ordina
   assert.ok(60 - 53 >= minimumSwapGain("5011096012995", "0299001000027"));
   assert.ok(53 - 53 < minimumSwapGain("5011096012995", "0299001000027"));
 });
+test("Joe's is the reviewed alternative across O'Donnells brand spellings", () => {
+  for (const brand of ["O'Donnells", "O’Donnells", "O' Donnells", "O Donnell", "O'DONNELLS"]) {
+    assert.equal(preferredSwapBarcode("5011096005898", brand), "0299001000027");
+    assert.equal(minimumSwapGain("5011096012193", "0299001000027", true, brand), 1);
+    assert.equal(minimumSwapGain("5011096012193", "4061463701510", true, brand), 8);
+  }
+  assert.equal(preferredSwapBarcode("5098732001490", "McDonnells"), null);
+  assert.equal(preferredSwapBarcode("4061463701510", "Also"), null);
+});
 test("root veg crisps share the snack comparison, but other categories stay like for like", () => {
   const joe = { ...profile, score: 60, salt: 0.7, saturatedFat: 3.84, baseCategory: "vegetable crisps" };
   assert.equal(sameSwapKind(profile, joe, true), true);

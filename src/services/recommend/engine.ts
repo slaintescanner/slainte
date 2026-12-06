@@ -13,7 +13,7 @@ import { bandFor } from "@/services/score/thresholds";
 import { crispShelf } from "@/services/products/crispCategory";
 import { isIrishProduct } from "@/services/products/irish";
 
-export const ALGORITHM_VERSION = "v3";
+export const ALGORITHM_VERSION = "v4";
 /** A swap must beat the original by at least this many points. */
 export const MIN_SCORE_GAIN = 8;
 export const MAX_SWAPS = 5;
@@ -132,12 +132,13 @@ export function isIrishOrUk(barcode: string): boolean {
 }
 
 /** Owner-reviewed pairing; still requires a higher score and shelf safety rules. */
-export function preferredSwapBarcode(barcode: string): string | null {
-  return barcode === "5011096012995" ? "0299001000027" : null;
+export function preferredSwapBarcode(barcode: string, brand?: string | null): string | null {
+  const odonnells = /^odonnells?$/.test((brand ?? "").toLowerCase().replace(/[^a-z]/g, ""));
+  return barcode === "5011096012995" || odonnells ? "0299001000027" : null;
 }
 
-export function minimumSwapGain(originalBarcode: string, candidateBarcode: string, strict = true): number {
-  return preferredSwapBarcode(originalBarcode) === candidateBarcode || !strict ? 1 : MIN_SCORE_GAIN;
+export function minimumSwapGain(originalBarcode: string, candidateBarcode: string, strict = true, brand?: string | null): number {
+  return preferredSwapBarcode(originalBarcode, brand) === candidateBarcode || !strict ? 1 : MIN_SCORE_GAIN;
 }
 
 /** Origin affects ordering only, never the product score or eligibility. */
