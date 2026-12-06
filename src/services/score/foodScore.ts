@@ -230,7 +230,10 @@ export function isLiveFermentedDrink(product: Product): boolean {
 
 /** Beverage detection for records that arrive with no category of their own. */
 function looksLikeBeverage(product: Product): boolean {
-  return BEVERAGE_NAME_PATTERN.test([product.name, product.brand].filter(Boolean).join(" "));
+  return (
+    BEVERAGE_NAME_PATTERN.test([product.name, product.brand].filter(Boolean).join(" ")) ||
+    isLiveFermentedDrink(product)
+  );
 }
 
 const YOGURT_PATTERN = /\byog(?:h)?urts?\b|\bquark\b|\bskyr\b|\bfromage\s+frais\b/i;

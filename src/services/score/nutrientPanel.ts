@@ -1,5 +1,5 @@
 import type { Product } from "@/services/products/types";
-import { BEVERAGE_NAME_PATTERN, CHOCOLATE_LED_PATTERN, NUTRIENT_CUTOFFS, NUTRIENT_SCALES, SWEET_BAKERY_PATTERN } from "./thresholds";
+import { BEVERAGE_NAME_PATTERN, CHOCOLATE_LED_PATTERN, LIVE_FERMENTED_DRINK_PATTERN, NUTRIENT_CUTOFFS, NUTRIENT_SCALES, SWEET_BAKERY_PATTERN } from "./thresholds";
 import { REFERENCE_INTAKE, dailyLine, percentOfDay, servingLine } from "./dailyReference";
 import type { Concern, SláinteScoreResult } from "./types";
 
@@ -172,8 +172,13 @@ export function buildNutrientPanel(
 
   // A row is grouped by the colour it already has: green rows are positives,
   // anything with a level of concern is a negative.
+  // Drinks are not meant to carry fibre or protein, so low amounts are never a warning.
+  const drink =
+    BEVERAGE_NAME_PATTERN.test([product.name, product.brand].filter(Boolean).join(" ")) ||
+    LIVE_FERMENTED_DRINK_PATTERN.test(`${product.name} ${product.ingredientsText ?? ""}`);
   const place = (row: NutrientPanelRow) => {
     if (row.concern === "none") positives.push(row);
+    else if (drink && (row.key === "fibre" || row.key === "protein")) return;
     else negatives.push(row);
   };
 
