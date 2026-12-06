@@ -10,8 +10,10 @@ import { calculateCosmeticScore, isCosmeticProduct, isHouseholdProduct } from "@
 import { calculateSupplementScore, isSupplementProduct } from "@/services/score/supplementScore";
 import { additivesFromIngredients, sweetenerCodes } from "@/services/score/additives";
 import { bandFor } from "@/services/score/thresholds";
+import { crispShelf } from "@/services/products/crispCategory";
+import { isIrishProduct } from "@/services/products/irish";
 
-export const ALGORITHM_VERSION = "v2";
+export const ALGORITHM_VERSION = "v3";
 /** A swap must beat the original by at least this many points. */
 export const MIN_SCORE_GAIN = 8;
 export const MAX_SWAPS = 5;
@@ -46,6 +48,11 @@ export function categorise(
   const household = isHouseholdProduct(product);
   const cosmetic = !household && isCosmeticProduct(product);
   const wantRoot = household ? "household" : cosmetic ? "personal_care" : null;
+  const snack = !wantRoot && crispShelf(product);
+  if (snack) {
+    const category = categories.find((c) => c.slug === snack && c.root === "snacks");
+    if (category) return { category, confidence: "high" };
+  }
   const name = normalise(`${product.name} ${product.brand ?? ""}`);
   const extra = normalise(product.category ?? "");
 
@@ -114,7 +121,7 @@ export function profileOf(product: Product): SwapProfile | null {
     additiveCount: nonFood ? 0 : additives.length,
     sweetenerCount: nonFood ? 0 : sweetenerCodes(additives).length,
     nonFood,
-    baseCategory: product.category?.toLowerCase() ?? null,
+    baseCategory: crispShelf(product) ? "crisps" : product.category?.toLowerCase() ?? null,
   };
 }
 
@@ -122,6 +129,29 @@ export function profileOf(product: Product): SwapProfile | null {
 export function isIrishOrUk(barcode: string): boolean {
   const code = barcode.replace(/^0+/, "").padStart(13, "0");
   return code.startsWith("539") || code.startsWith("50");
+}
+
+/** Owner-reviewed pairing; still requires a higher score and shelf safety rules. */
+export function preferredSwapBarcode(barcode: string): string | null {
+  return barcode === "5011096012995" ? "0299001000027" : null;
+}
+
+export function minimumSwapGain(originalBarcode: string, candidateBarcode: string, strict = true): number {
+  return preferredSwapBarcode(originalBarcode) === candidateBarcode || !strict ? 1 : MIN_SCORE_GAIN;
+}
+
+/** Origin affects ordering only, never the product score or eligibility. */
+export function swapPriority(candidate: { barcode: string; brand: string | null; slainte_score: number | null }, country = "IE"): number {
+  const boost = country === "GB"
+    ? candidate.barcode.startsWith("50") ? 30 : isIrishOrUk(candidate.barcode) ? 10 : 0
+    : isIrishProduct(candidate) ? 30 : 0;
+  return (candidate.slainte_score ?? 0) + boost;
+}
+
+export function sameSwapKind(original: SwapProfile, candidate: SwapProfile, crispComparison: boolean): boolean {
+  if (original.nonFood !== candidate.nonFood) return false;
+  if (crispComparison) return true;
+  return !original.baseCategory || !candidate.baseCategory || original.baseCategory === candidate.baseCategory;
 }
 
 export type Rule = { metric: string; operator: string; threshold: number };

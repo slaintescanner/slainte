@@ -21,6 +21,7 @@ import {
   ALCOHOL_PATTERN,
   BEVERAGE_NAME_PATTERN,
 } from "@/services/score/thresholds";
+import { crispShelf } from "./crispCategory";
 
 
 
@@ -200,6 +201,10 @@ export function classifyCategory(input: {
       ALCOHOL_INGREDIENT_PATTERN.test(input.ingredientsText ?? ""))
   ) {
     return { category: "alcoholic_drinks", confidence: "high", matchedSource: nameAndBrand };
+  }
+
+  if (crispShelf({ name: input.productName, brand: input.brand })) {
+    return { category: "crisps", confidence: "high", matchedSource: nameAndBrand };
   }
 
   for (const rule of RULES) {

@@ -10,12 +10,17 @@ import {
   passesRules,
   profileOf,
   reasonsFor,
+  preferredSwapBarcode,
+  minimumSwapGain,
+  sameSwapKind,
+  swapPriority,
   type Rule,
   type SwapCategory,
   type SwapProfile,
   type Templates,
   type Swap,
 } from "./engine";
+import { crispShelf } from "@/services/products/crispCategory";
 export type { Swap } from "./engine";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -87,7 +92,22 @@ const STORED = "id, barcode, product_name, brand, image_url, subcategory_id, sla
 /** Stored profile, or build and save one from the catalogue row. */
 async function ensureProfile(db: Db, barcode: string): Promise<Stored | null> {
   const found = await db.from("recommendation_products").select(STORED).eq("barcode", barcode).maybeSingle();
-  if (found.data) return found.data as Stored;
+  if (found.data) {
+    const stored = found.data as Stored;
+    const snack = crispShelf({ name: stored.product_name, brand: stored.brand });
+    const ctx = snack ? await context(db) : null;
+    const shelf = ctx?.categories.find((c) => c.slug === snack && c.root === "snacks");
+    if (shelf && (stored.subcategory_id !== shelf.id || stored.nutrition_profile.baseCategory !== "crisps")) {
+      stored.subcategory_id = shelf.id;
+      stored.category_confidence = "high";
+      stored.nutrition_profile = { ...stored.nutrition_profile, baseCategory: "crisps" };
+      await db.from("recommendation_products").update({
+        category_id: ctx?.parentOf.get(shelf.id), subcategory_id: shelf.id,
+        category_confidence: "high", nutrition_profile: stored.nutrition_profile,
+      }).eq("barcode", barcode);
+    }
+    return stored;
+  }
   const row = await db.from("products").select(PRODUCT_COLUMNS).eq("barcode", barcode).maybeSingle();
   if (!row.data) return null;
   const product = rowToProduct(row.data as unknown as ProductRow);
@@ -141,12 +161,6 @@ export type SwapResult = {
 /** Own brands of shops with no Irish stores; hidden from Irish shoppers when an alternative exists. */
 const NOT_IN_IRELAND = /\b(asda|sainsbury'?s?|morrisons|waitrose|co-?op|great value|kroger|walmart|carrefour|auchan|leclerc|intermarch[eé])\b/i;
 
-/** Irish-first ranking: Irish barcodes lead in Ireland, UK barcodes lead in the UK. */
-export function localBoost(barcode: string, irishOrUk: boolean, country: string): number {
-  if (country === "GB") return barcode.startsWith("50") ? 30 : irishOrUk ? 10 : 0;
-  return barcode.startsWith("539") ? 30 : irishOrUk ? 10 : 0;
-}
-
 export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS, country = "IE"): Promise<SwapResult> {
   const original = await ensureProfile(db, barcode);
   // Only offer swaps when we're sure which shelf the product is on.
@@ -157,6 +171,11 @@ export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS, coun
   const shelf = ctx.categories.find((c) => c.id === original.subcategory_id);
   const origProfile = original.nutrition_profile;
   const rules = ctx.rules.get(original.subcategory_id) ?? [];
+  const crispComparison = shelf?.slug === "crisps" || shelf?.slug === "tortilla_chips";
+  const shelfIds = crispComparison
+    ? ctx.categories.filter((c) => c.root === "snacks" && ["crisps", "tortilla_chips"].includes(c.slug)).map((c) => c.id)
+    : [original.subcategory_id];
+  const preferred = preferredSwapBarcode(barcode);
 
   // Strict pass first; if nothing qualifies, relax the shelf rules and
   // confidence so there is nearly always a better choice to show.
@@ -164,19 +183,14 @@ export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS, coun
     let q = db
       .from("recommendation_products")
       .select(STORED)
-      .eq("subcategory_id", original.subcategory_id!)
+      .in("subcategory_id", shelfIds)
       .gte("slainte_score", (original.slainte_score ?? 0) + (strict ? MIN_SCORE_GAIN : 1))
       .neq("barcode", barcode);
     if (strict) q = q.eq("category_confidence", "high");
     const { data } = await q.order("slainte_score", { ascending: false }).limit(strict ? 80 : 150);
     const seen = new Set<string>();
     return ((data ?? []) as Stored[])
-      .filter((c) => c.nutrition_profile && c.nutrition_profile.nonFood === origProfile.nonFood)
-      .filter((c) => {
-        const a = origProfile.baseCategory;
-        const b = c.nutrition_profile.baseCategory;
-        return !a || !b || a === b;
-      })
+      .filter((c) => c.nutrition_profile && sameSwapKind(origProfile, c.nutrition_profile, crispComparison))
       // Same kind of thing: a drink never replaces a bar, so energy density must be in range.
       .filter((c) => {
         const a = origProfile.calories;
@@ -193,13 +207,21 @@ export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS, coun
   };
   let candidates = await search(true);
   if (candidates.length === 0) candidates = await search(false);
+  if (preferred) {
+    const choice = await ensureProfile(db, preferred);
+    if (choice && choice.subcategory_id && shelfIds.includes(choice.subcategory_id)
+      && (choice.slainte_score ?? 0) >= original.slainte_score + minimumSwapGain(barcode, choice.barcode)
+      && sameSwapKind(origProfile, choice.nutrition_profile, crispComparison)
+      && passesRules(origProfile, choice.nutrition_profile, rules, shelf?.purpose ?? null)
+      && !candidates.some((c) => c.barcode === preferred)) candidates.push(choice);
+  }
 
   const local = country === "IE" ? candidates.filter((c) => !NOT_IN_IRELAND.test(c.brand ?? "")) : candidates;
   if (local.length > 0) candidates = local;
 
   const ranked = candidates
-    .map((c) => ({ c, rank: (c.slainte_score ?? 0) + localBoost(c.barcode, c.irish_available, country) }))
-    .sort((a, b) => b.rank - a.rank)
+    .map((c) => ({ c, rank: swapPriority(c, country) }))
+    .sort((a, b) => Number(b.c.barcode === preferred) - Number(a.c.barcode === preferred) || b.rank - a.rank || a.c.barcode.localeCompare(b.c.barcode))
     .slice(0, limit)
     .map(({ c }) => ({
       barcode: c.barcode,
