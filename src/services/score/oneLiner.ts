@@ -27,6 +27,8 @@ import { energyHook } from "./energyHook";
  * the rule list cannot say what makes that exact product worth saying.
  */
 const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
+  // Cully & Sully Vegetable Soup 400 g.
+  "5391511420346": "Carrots, spuds, leeks and real butter. A grand bowl of soup on a cold day.",
   "0299001000126": "Irish sheep milk and jojoba for hands that have been through it.",
   "0299001000133": "Tipperary sheep milk, lavender and geranium for the sink or the shower.",
   // Recent photographed packs: casual hooks grounded in their own labels.

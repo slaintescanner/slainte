@@ -93,7 +93,14 @@ export function dynamicOneLiner(product: Product, score: SláinteScoreResult): s
     return `${cap(joinList(lead.slice(0, 2)))} lead the list, with ${additives} additives along for the ride.`;
   if (additives === 0 && all.length <= 6 && lead.length >= 2)
     return `${cap(joinList(lead))}, and not an additive in sight${tail}.`;
-  if (lead.length >= 2) return `${cap(joinList(lead.slice(0, 2)))} come first on the label${tail}. That's where to start.`;
+  if (/\bsoups?\b/.test(text) && additives === 0 && /butter|cream/.test(label))
+    return "Real vegetables, a bit of butter and stock. A proper bowl on a cold day.";
+  if (/\bsoups?\b/.test(text) && additives === 0)
+    return "Vegetables and stock with nothing odd added. A proper bowl on a cold day.";
+  if (lead.length >= 2)
+    return additives === 0
+      ? `${cap(joinList(lead.slice(0, 2)))} do most of the work here${tail}, with plain kitchen ingredients behind them.`
+      : `${cap(joinList(lead.slice(0, 2)))} lead the recipe${tail}, with little else getting in the way.`;
   return null;
 }
 
