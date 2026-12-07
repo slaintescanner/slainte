@@ -104,6 +104,16 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   "5391534340256": "Dublin-born chocolate made with just four real ingredients.",
   "5391534340010": "An Irish brand showing you only need four ingredients to make chocolate.",
   "5391534340270": "4 kitchen ingredients from a Dublin brand.",
+  // Recent snack batch, owner-approved lines grounded in each label.
+  "5391525160030": "Crisp puffed corn in a 60% dark chocolate coat. Made in Kildare with no palm oil, but still a sweet treat.",
+  "5022374043778": "100% sliced mango with no added sugar or oils. Pure fruit, with all the natural sweetness that comes with it.",
+  "5713388063073": "92% dates with a sharp sour apple kick. Rich in fibre and naturally sweet, with no refined sugar.",
+  "5392000227477": "Upcycled Offaly grains and oats packed with fibre. Real food with zero artificial junk.",
+  "5391546220119": "Upcycled Offaly grains and oats packed with fibre. Real food with zero artificial junk.",
+  "5026489483955": "Crunchy chickpea crisps with no artificial additives, though keep an eye on the salt.",
+  "5026489483962": "Crunchy chickpea crisps with no artificial additives, though keep an eye on the salt.",
+  "5060878780423": "Crunchy chickpea crisps with no artificial additives, though keep an eye on the salt.",
+  "5060088709689": "Plenty of plant protein, but held together with syrups, raw cane sugar and palm oil.",
 };
 
 /** Everything the pack calls itself, lowercased, for the claim rules. */
@@ -126,6 +136,8 @@ function ingredientCount(product: Product): number {
 
 interface Facts {
   text: string;
+  /** Lowercased ingredient list. */
+  label: string;
   /** Chocolate or cocoa genuinely declared on the pack or in the ingredients. */
   chocolate: boolean;
   junkProteinBar: boolean;
@@ -153,6 +165,7 @@ function factsFor(product: Product, score: SláinteScoreResult): Facts {
   const text = claimText(product);
   return {
     text,
+    label: (product.ingredientsText ?? "").toLowerCase(),
     chocolate: /chocolate|cocoa|cacao/i.test(`${text} ${product.ingredientsText ?? ""}`),
     junkProteinBar: isJunkProteinBar(text, product.ingredientsText ?? ""),
     sugars: n.sugars100g,
@@ -250,6 +263,17 @@ interface Rule {
  * the contradicting figure over a cutoff the scoring engine already uses.
  */
 const CLAIM_RULES: Rule[] = [
+  {
+    // Dried fruit with nothing added: its sugar is the fruit's own, so say so.
+    when: (f) =>
+      /\b(dried|mango|dates?|raisins?|sultanas?|apricots?|figs?|prunes?)\b/.test(f.text) &&
+      f.ingredients > 0 &&
+      f.ingredients <= 3 &&
+      f.additives === 0 &&
+      !f.chocolate &&
+      !/sugar|syrup|honey/.test(f.label),
+    line: () => "Just dried fruit, no added sugar. Sweet because the fruit is.",
+  },
   {
     when: (f) =>
       !f.bakedGood && !ALCOHOL_FREE_PATTERN.test(f.text) && ALCOHOL_PATTERN.test(f.text),

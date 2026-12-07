@@ -19,6 +19,9 @@ export function usesDynamicCopy(product: Product): boolean {
 /** Top-level label ingredients, sub-lists and percentages stripped. */
 export function leadingIngredients(text: string | undefined): string[] {
   if (!text) return [];
+  // Pack text after the list (allergy box, maker address, phone) is not an ingredient.
+  const end = text.search(/\b(?:allergens?\s*(?:advice)?\s*:?|tel\s*:|contains\s*:|may contain|gluten free\s*\/|store in|best before)/i);
+  if (end > 0) text = text.slice(0, end);
   const parts: string[] = [];
   let depth = 0;
   let start = 0;
