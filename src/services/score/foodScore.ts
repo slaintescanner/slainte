@@ -127,6 +127,8 @@ function isDenseSnack(product: Product): boolean {
 export function isSweetBakery(product: Product): boolean {
   // Protein bars named after a flavour ("Cookie Dough") are not bakery.
   if (/\bprotein bars?\b/i.test(classificationText(product)) && !isChocolateLedConfectionery(product)) return false;
+  // Puffed corn and rice cakes are crispbreads, even with a chocolate coating.
+  if (/\b(corn|rice) ?cakes?\b/i.test(classificationText(product)) && !isChocolateLedConfectionery(product)) return false;
   return (
     SWEET_BAKERY_PATTERN.test(classificationText(product)) ||
     isChocolateLedConfectionery(product)
