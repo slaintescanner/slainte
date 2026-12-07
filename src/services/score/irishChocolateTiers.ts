@@ -17,6 +17,8 @@ export const IRISH_CHOCOLATE_SCORES: Record<string, number> = {
   "5011096005898": 50, // O'Donnells Salt & Vinegar: no MSG, real cider vinegar
   // Owner-reviewed Irish cream liqueur lifted just over the 20 alcohol cap.
   "5011013100156": 29, // Baileys Original Irish Cream
+  // Owner-reviewed whole dried fruit: 92% dates, no refined sugar.
+  "5713388063073": 71, // True Dates Sour Apple
 };
 
 export function irishChocolateScore(barcode: string, score: number): number {
