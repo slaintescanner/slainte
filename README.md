@@ -35,6 +35,12 @@ The existing web application is the foundation for a production-ready iOS and An
 
 [Scoring methodology](docs/methodology/README.md) · [Product journeys](docs/product/user-journeys.md)
 
+## Mobile web reference
+
+[Mobile web screenshot index](docs/product/screenshots/mobile-web/README.md) · [Full user journeys](docs/product/user-journeys.md)
+
+The owner has supplied ten screenshots of the current mobile web flow. Original image uploads are pending; this is not a native app showcase.
+
 ## Product status
 
 | Existing web functionality | Planned / to be agreed |

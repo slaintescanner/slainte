@@ -26,7 +26,7 @@ The single forward-looking delivery plan for Sláinte. [Product strategy and Nor
 | 5 | 3,000,000 | Planned |
 
 - [ ] Establish a reproducible current baseline: distinct eligible records, scorable count, scoring coverage, verified-label coverage and unresolved records by category.
-- [ ] Expand Irish producers and retailer coverage first; extend UK coverage next.
+- [ ] Expand Irish producers and retailer coverage first; extend UK coverage next. Food Academy imports awaiting verified consumer-pack barcodes or conflicting-label clarification remain on hold; see [historical reconciliation](docs/history/development-logs/food-academy-follow-up-2026-12-08.md).
 - [ ] Develop repeat-safe ingestion, barcode/variant deduplication, source provenance, conflict resolution and automated label-quality checks.
 - [ ] Build supplier submission and correction workflows; preserve verified labels against external refresh and check data-use permissions.
 - [ ] Benchmark lookup, search, scoring, storage and recommendation performance as catalogue milestones grow.
