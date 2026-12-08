@@ -38,7 +38,7 @@
 | UI | Tailwind CSS v4, Radix UI |
 | Backend | Lovable Cloud (Postgres with row level security, auth, storage) |
 | Payments | Stripe |
-| Tests | Vitest |
+| Tests | bun test |
 
 ## Project structure
 
@@ -70,7 +70,7 @@ bun run dev
 Run the tests:
 
 ```sh
-bunx vitest run
+bun test
 ```
 
 ## Working on the code
