@@ -49,6 +49,17 @@ const PRODUCT_SUMMARIES: Record<string, string> = {
   // O'Donnells Salt & Vinegar Crisps 44 g (owner-requested closing line).
   "5011096005898":
     "3 ingredients led by potatoes and vegetable oil, including 1 additive. Good for a bag of crisps, but that 2.2 g of salt still bites.",
+  // OAC Snacks, Cork. Internal codes until real pack barcodes are scanned.
+  "2000000000015":
+    "Peanut and almond butter lead, with real pecans and a little maple. Over 10 g of fibre per 100 g and no additives, though honey and maple keep the sugar up.",
+  "2000000000022":
+    "Cashew butter, oats and dried cranberries with whey protein. 20 g of protein per 100 g and nothing artificial, but the fruit and honey push sugar past 23 g.",
+  "2000000000039":
+    "Peanut butter, oats and whey with real cocoa, cocoa nibs and date-sweetened chocolate chips. No additives, though honey and dates bring sugar to about 24 g per 100 g.",
+  "2000000000046":
+    "Peanuts make up 39% of the ball, with oats, honey and whey protein. 24 g of protein and almost 8 g of fibre per 100 g, and no additives.",
+  "2000000000053":
+    "Peanut butter, oats, whey and 7% collagen give it 26.6 g of protein per 100 g. Low in salt and additive free, with honey and dark chocolate behind the 18 g of sugar.",
 };
 
 export function productSummary(barcode: string | undefined): string | undefined {

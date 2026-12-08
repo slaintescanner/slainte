@@ -88,3 +88,9 @@ test("Irish flavour or style wording does not earn the badge", () => {
     assert.equal(isIrishProduct({ brand: "Unknown Maker", ingredientsText }), false, ingredientsText);
   }
 });
+
+test("OAC Snacks (Cork) is recognised as Irish by exact brand", () => {
+  assert.equal(isIrishProduct({ brand: "OAC" }), true);
+  assert.equal(isIrishProduct({ brand: "OAC Snacks" }), true);
+  assert.equal(isIrishProduct({ brand: "Goac Foods" }), false);
+});
