@@ -92,3 +92,7 @@ Keep Instagram/TikTok website footer and helper/tests unchanged; the accounts ar
 ## Follow-up — archive isolation
 
 ESLint and Prettier exclusions have been committed on the cleanup branch. The historical catalogue report is preserved at `docs/history/reports/catalogue-quality-2026-10-16.json` with the original blob SHA; the legacy copy remains temporarily until reference checks are complete. No archive files or dependencies removed. Runtime validation remains outstanding.
+
+## Repository-wide execution
+
+The full tracked-source static scan and isolated baseline were executed in GitHub Actions. See [8 December 2026 results](cleanup-audit-results-2026-12-08.md). Static scan, locked install and build passed; unit tests and lint did not. No candidate meets the owner's A− removal threshold. The reusable audit script and branch-only workflow were added; no dependencies or archived files were removed.
