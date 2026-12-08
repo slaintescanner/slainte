@@ -35,3 +35,19 @@ describe("reviewed festive Bad tiers", () => {
     assert.ok(score > 18, `got ${score}`);
   });
 });
+
+import { HOLIDAY_TUB_SCORES } from "./festiveBadTiers";
+import { calculateFoodScore as scoreTub } from "./foodScore";
+test("reviewed holiday tubs drop to the deep Bad tier", () => {
+  const tub = (barcode: string, sugars100g: number) => scoreTub({
+    id: barcode, barcode, name: "Celebrations chocolate tub", brand: "Mars", additives: [],
+    categories: ["en:chocolates", "en:confectioneries"],
+    ingredientsText: "sugar, glucose syrup, skimmed milk powder, cocoa butter, cocoa mass, palm fat, sunflower oil, emulsifier (soya lecithin), flavouring",
+    nutriments: { categoryTags: ["en:confectioneries"], energyKcal100g: 494, fat100g: 24, saturatedFat100g: 14, carbohydrates100g: 62, sugars100g, proteins100g: 5.6, salt100g: 0.42 },
+  } as never).score;
+  assert.equal(tub("5000159570701", 55), 12);
+  assert.equal(tub("7622210954695", 57), 12);
+  assert.equal(tub("50251100", 57.5), 11);
+  assert.equal(tub("7622201734862", 58), 11);
+  assert.equal(Object.keys(HOLIDAY_TUB_SCORES).length, 4);
+});

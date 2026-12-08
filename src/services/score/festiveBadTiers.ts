@@ -9,6 +9,19 @@ import type { Product } from "@/services/products/types";
  */
 const REVIEWED_PACKS = new Set(["85035935", "4069366123866", "4088600040219"]);
 
+/**
+ * Owner-reviewed mass-market holiday tubs (palm or vegetable fat, glucose
+ * syrup, 55 g+ sugar): fixed scores in the deep Bad tier so they sit well
+ * below Irish craft chocolate. Celebrations and Heroes 12, Quality Street
+ * and Roses 11.
+ */
+export const HOLIDAY_TUB_SCORES: Record<string, number> = {
+  "5000159570701": 12, // Celebrations tub 500 g
+  "7622210954695": 12, // Cadbury Heroes tub
+  "50251100": 11, // Quality Street
+  "7622201734862": 11, // Cadbury Roses
+};
+
 export const FESTIVE_BAD_TIERS = {
   palmSelection: { min: 10, max: 12 },
   sugaryChocolate: { min: 16, max: 18, sugarFrom: 45 },
@@ -23,6 +36,8 @@ const clamp = (value: number, range: { min: number; max: number }) =>
   Math.min(range.max, Math.max(range.min, Math.round(value)));
 
 export function festiveBadTierCeiling(product: Product, existingCeiling: number): number | null {
+  const tub = HOLIDAY_TUB_SCORES[product.barcode];
+  if (tub !== undefined && existingCeiling <= 24) return tub;
   if (!REVIEWED_PACKS.has(product.barcode) || existingCeiling > 24) return null;
   const text = product.ingredientsText ?? "";
   const { sugars100g: sugar, saturatedFat100g: saturatedFat } = product.nutriments;
