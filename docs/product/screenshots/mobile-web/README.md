@@ -77,4 +77,18 @@ Owner-supplied mobile web reference screenshots, 8 December 2026. These represen
   <img src="10-account-navigation.jpeg" width="520" alt="Account navigation" />
 </p>
 
+## Additional owner-supplied screens — upload pending
+
+These seven images have been labelled for this directory. Links to the live methodology pages work independently of the pending image uploads.
+
+| File | Screen |
+| --- | --- |
+| `11-macronutrients-and-ingredient-summary.jpeg` | Macronutrients and ingredient summary |
+| `12-the-good-stuff.jpeg` | The Good Stuff |
+| `13-watch-outs-and-additives.jpeg` | Watch outs and additives |
+| `14-score-reasoning-and-methodology-link.jpeg` | Score reasoning and methodology link |
+| `15-food-and-drink-methodology.jpeg` | [Food & drink methodology](https://tryslainte.com/methodology?category=food) |
+| `16-personal-care-and-household-methodology.jpeg` | [Personal care & household methodology](https://tryslainte.com/methodology?category=cosmetics) |
+| `17-supplement-methodology.jpeg` | [Supplement methodology](https://tryslainte.com/methodology?category=supplements) |
+
 [Return to user journeys](../../user-journeys.md).
