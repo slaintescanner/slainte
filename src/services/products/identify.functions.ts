@@ -236,7 +236,51 @@ export const identifyFromPhoto = createServerFn({ method: "POST" })
       ...(photoUrl ? { imageUrl: photoUrl } : {}),
     };
 
-    // 2. The open food databases, searched by brand and name.
+    // 2. Verified products already waiting for their barcode.
+    try {
+      const { findStagedProduct, linkStagedProduct } = await import("./staged.server");
+      const staged = await findStagedProduct({ ...(brand ? { brand } : {}), productName });
+      if (staged) {
+        const raw: Record<string, unknown> = {
+          code: barcode,
+          product_name: staged.product_name,
+          brands: staged.brand,
+          categories: staged.category,
+          ingredients_text: staged.ingredients_text,
+          nutriments: staged.nutriments,
+          image_front_url: staged.image_url ?? photoUrl ?? null,
+          countries_tags: ["en:ireland"],
+          last_modified_t: Math.floor(Date.now() / 1000),
+        };
+        const { mapOffProduct } = await import("./openFoodFactsAdapter");
+        const mapped = mapOffProduct(barcode, raw as never);
+        if (mapped) {
+          const product: Product = { ...mapped, source: "brand_published" };
+          await store({
+            barcode,
+            product,
+            raw,
+            source: "brand_published",
+            sourceName: `${staged.brand} product label`,
+            sourceUrl: staged.source_url ?? "",
+            fieldSources: { name: "brand_published", ingredients: "brand_published", nutrition: "brand_published" },
+          });
+          await linkStagedProduct(staged.id, barcode);
+          const sourceUrl = staged.source_url ?? undefined;
+          return {
+            ok: true,
+            product,
+            sourceName: sourceUrl ? new URL(sourceUrl).hostname.replace(/^www\./, "") : staged.brand,
+            ...(sourceUrl ? { sourceUrl } : {}),
+            readAs,
+          };
+        }
+      }
+    } catch (error) {
+      console.error("[slainte] staged match failed", error);
+    }
+
+    // 3. The open food databases, searched by brand and name.
     try {
       const { searchOpenFoodFacts } = await import("./sources/offSearch");
       const fragment = await searchOpenFoodFacts({ barcode, terms });
@@ -271,7 +315,7 @@ export const identifyFromPhoto = createServerFn({ method: "POST" })
       console.error("[slainte] name search failed", error);
     }
 
-    // 3. The open web.
+    // 4. The open web.
     try {
       const { findProductOnWeb, webLookupAvailable } = await import("./webIdentify.server");
       if (webLookupAvailable()) {

@@ -1521,6 +1521,49 @@ export type Database = {
         }
         Relationships: []
       }
+      staged_products: {
+        Row: {
+          brand: string
+          category: string | null
+          created_at: string
+          id: string
+          image_url: string | null
+          ingredients_text: string
+          linked_at: string | null
+          linked_barcode: string | null
+          nutriments: NonNullable<Json>
+          product_name: string
+          source_url: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          brand: string
+          category?: string | null
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          ingredients_text: string
+          linked_at?: string | null
+          linked_barcode?: string | null
+          nutriments?: NonNullable<Json>
+          product_name: string
+          source_url?: string | null
+        }
+        Update: {
+          brand?: string
+          category?: string | null
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          ingredients_text?: string
+          linked_at?: string | null
+          linked_barcode?: string | null
+          nutriments?: NonNullable<Json>
+          product_name?: string
+          source_url?: string | null
+        }
+        Relationships: []
+      }
       step_days: {
         Row: {
           day: string

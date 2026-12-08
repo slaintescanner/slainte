@@ -1,0 +1,45 @@
+/**
+ * Matches what the front photo of a pack says against verified products that
+ * are waiting for their barcode. Browser-safe and pure so it can be tested.
+ */
+
+export interface StagedCandidate {
+  id: string;
+  brand: string;
+  productName: string;
+}
+
+const GENERIC = new Set([
+  "the", "and", "with", "protein", "ball", "balls", "bar", "bars", "bite", "bites",
+  "snack", "snacks", "pack", "single", "g", "x",
+]);
+
+export function matchTokens(text: string | null | undefined): string[] {
+  return (text ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/&/g, " ")
+    .replace(/['’]/g, "")
+    .split(/[^a-z0-9]+/)
+    .filter((t) => t.length > 0 && !/^\d+$/.test(t))
+    .map((t) => (t.length > 3 && t.endsWith("s") ? t.slice(0, -1) : t));
+}
+
+/**
+ * Returns the one staged product whose brand and every distinctive name word
+ * appear on the pack front. Anything ambiguous returns null, so a wrong label
+ * is never attached to a barcode.
+ */
+export function findStagedMatch<T extends StagedCandidate>(
+  read: { brand?: string | undefined; productName: string },
+  candidates: T[],
+): T | null {
+  const seen = new Set(matchTokens(`${read.brand ?? ""} ${read.productName}`));
+  const hits = candidates.filter((c) => {
+    const brand = matchTokens(c.brand);
+    const words = matchTokens(c.productName).filter((t) => !GENERIC.has(t) && !brand.includes(t));
+    return brand.length > 0 && words.length > 0 && [...brand, ...words].every((t) => seen.has(t));
+  });
+  return hits.length === 1 ? hits[0]! : null;
+}
