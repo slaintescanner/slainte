@@ -7,7 +7,7 @@ Forward-looking work only. Historical notes are preserved in [the development lo
 - [ ] Agree mobile architecture and scope with the developer; preserve shared scoring, catalogue and authentication.
 - [ ] Establish a safe mobile development and release workflow alongside Lovable.
 - [ ] Review environment configuration, secret handling and developer access.
-- [ ] Validate archive and dependency cleanup before removing anything.
+- [ ] Complete the full reference scan and baseline build/tests before removing archive files or dependencies; see [cleanup audit](docs/engineering/cleanup-audit.md).
 - [ ] Review whether existing website social deep-link logic is necessary; keep social accounts documented in marketing and do not change footer behaviour without a separate approved scope.
 - [ ] Confirm scope for offline scanning and AI shopping assistance; currently placeholders.
 

@@ -12,3 +12,5 @@ The existing web application uses React 19, TypeScript, TanStack Start, Vite, Ta
 - [Security](security.md)
 
 Read [AGENTS.md](../../AGENTS.md) for detailed implementation rules. See the [methodology](../methodology/README.md) and [database](../database/README.md) for domain-specific guidance.
+
+[Repository cleanup audit](cleanup-audit.md) records the preliminary dependency and archive findings and the validation gates for removal.
