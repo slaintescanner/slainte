@@ -11,3 +11,4 @@
 Historical product and development work is in [development logs](docs/history/development-logs/README.md).
 
 - Recorded preliminary archive/dependency audit and reproducible validation steps; no source or packages removed.
+- Excluded retired archive files from ESLint and Prettier; active application checks remain unchanged.
