@@ -82,3 +82,7 @@ bun test
 ## Built with Lovable
 
 Changes made in the [Lovable editor](https://lovable.dev/projects/9730cdf0-a79d-468f-b036-4e28fd4b99a6) commit to this repository, and pushes to `main` sync back.
+
+## Repository organisation
+
+See the [repository guide](docs/README.md) for production code, marketing/editorial content, historical notes and technical documentation. The [mobile handover](docs/engineering/mobile-handover.md) records proposed mobile requirements and open decisions. The [roadmap](roadmap.md) is forward-looking; prior development notes are preserved in [history](docs/history/README.md).
