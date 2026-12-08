@@ -1,26 +1,84 @@
-# Sláinte
+<p align="center">
+  <img src="public/favicon.png" width="120" alt="Sláinte logo"/>
+</p>
 
-Ask questions first
+<h1 align="center">Sláinte</h1>
 
-This project was built with [Lovable](https://lovable.dev).
+<p align="center"><strong>Scan food, supplements, and cosmetics in Ireland.</strong></p>
 
-**Live app**: https://slainte.lovable.app
+<p align="center">
+  A barcode scanner that gives every product a clear, transparent score out of 100, with Irish brands recognised and better swaps suggested.
+</p>
 
-## Build with Lovable
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React"/>
+  <img src="https://img.shields.io/badge/TanStack%20Start-FF4154?style=for-the-badge" alt="TanStack Start"/>
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"/>
+  <img src="https://img.shields.io/badge/Tailwind-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind"/>
+</p>
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/9730cdf0-a79d-468f-b036-4e28fd4b99a6).
+<p align="center"><a href="https://tryslainte.com">tryslainte.com</a></p>
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+---
 
-## Development
+## Features
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+- **Barcode scanner** with instant catalogue lookup and photo label capture for unknown products
+- **Sláinte Score** for food, supplements and cosmetics, fully deterministic and published on the methodology page
+- **Irish badge** for verified Irish brands and producers
+- **Better Swaps** that favour suitable Irish alternatives
+- **Scan history**, Deeper Insights and Sláinte+ membership
+- **Journal** of nutrition articles with live scored examples
+
+## Tech stack
+
+| Layer | Tools |
+| --- | --- |
+| App | React 19, TanStack Start (file routing, server functions), Vite |
+| UI | Tailwind CSS v4, Radix UI |
+| Backend | Lovable Cloud (Postgres with row level security, auth, storage) |
+| Payments | Stripe |
+| Tests | Vitest |
+
+## Project structure
+
+```text
+src/
+  routes/          every page (file based routing)
+  components/      UI, shared Sláinte components in components/nura
+  services/
+    score/         the scoring engine (pure functions, heavily tested)
+    products/      lookup, catalogue, Irish brand rules
+    recommend/     Better Swaps engine
+  lib/ utils/      server functions and helpers
+  assets/          images (mostly CDN pointers)
+supabase/          database migrations
+scripts/           catalogue and swap maintenance scripts
+docs/              source data (additives master list)
+archive/           unused files kept for reference, not part of the app
+```
+
+## Getting started
 
 ```sh
 git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+cd slainte
+bun install
+bun run dev
 ```
+
+Run the tests:
+
+```sh
+bunx vitest run
+```
+
+## Working on the code
+
+- `AGENTS.md` lists the architecture rules. Read it before changing scoring, swaps or membership.
+- Scoring changes go in `src/services/score/` with a test beside them.
+- Member only data must be checked on the server, not just hidden in the UI.
+
+## Built with Lovable
+
+Changes made in the [Lovable editor](https://lovable.dev/projects/9730cdf0-a79d-468f-b036-4e28fd4b99a6) commit to this repository, and pushes to `main` sync back.
