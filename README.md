@@ -45,11 +45,17 @@ Current mobile web experience (8 December 2026), not a native application.
 | :---: | :---: | :---: | :---: |
 | <img src="docs/product/screenshots/mobile-web/02-user-dashboard.jpeg" width="175" alt="Dashboard and recent scans" /> | <img src="docs/product/screenshots/mobile-web/04-barcode-scanner.jpeg" width="175" alt="Active barcode scanner" /> | <img src="docs/product/screenshots/mobile-web/05-product-score.jpeg" width="175" alt="Product score" /> | <img src="docs/product/screenshots/mobile-web/08-better-swaps.jpeg" width="175" alt="Better Swaps" /> |
 
+### Product breakdown
+
+| Macronutrients & ingredient summary | The Good Stuff | Watch Outs & Additives | Score reasoning & methodology link |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/product/screenshots/mobile-web/11-macronutrients-and-ingredient-summary.jpeg" width="175" alt="Macronutrients & ingredient summary" /> | <img src="docs/product/screenshots/mobile-web/12-the-good-stuff.jpeg" width="175" alt="The Good Stuff" /> | <img src="docs/product/screenshots/mobile-web/13-watch-outs-and-additives.jpeg" width="175" alt="Watch Outs & Additives" /> | <img src="docs/product/screenshots/mobile-web/14-score-reasoning-and-methodology-link.jpeg" width="175" alt="Score reasoning & methodology link" /> |
+
 ## Live scoring methodologies
 
-- [Food & drink](https://tryslainte.com/methodology?category=food)
-- [Personal care & household](https://tryslainte.com/methodology?category=cosmetics)
-- [Supplements](https://tryslainte.com/methodology?category=supplements)
+| [Food & Drink](https://tryslainte.com/methodology?category=food) | [Personal Care & Household](https://tryslainte.com/methodology?category=cosmetics) | [Supplements](https://tryslainte.com/methodology?category=supplements) |
+| :---: | :---: | :---: |
+| <a href="https://tryslainte.com/methodology?category=food"><img src="docs/product/screenshots/mobile-web/15-food-and-drink-methodology.jpeg" width="230" alt="Food & Drink" /></a> | <a href="https://tryslainte.com/methodology?category=cosmetics"><img src="docs/product/screenshots/mobile-web/16-personal-care-and-household-methodology.jpeg" width="230" alt="Personal Care & Household" /></a> | <a href="https://tryslainte.com/methodology?category=supplements"><img src="docs/product/screenshots/mobile-web/17-supplement-methodology.jpeg" width="230" alt="Supplements" /></a> |
 
 [Technical scoring documentation](docs/methodology/README.md) · [Mobile web reference](docs/product/screenshots/mobile-web/README.md)
 

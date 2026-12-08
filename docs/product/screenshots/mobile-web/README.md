@@ -1,6 +1,6 @@
 # Mobile web screenshots
 
-Owner-supplied mobile web reference screenshots, 8 December 2026. These represent the existing web experience, not a native application. Preserve the originals without visual edits. The ten original screenshots are displayed below in the recorded journey order.
+Owner-supplied mobile web reference screenshots, 8 December 2026. These represent the existing web experience, not a native application. Preserve the originals without visual edits. All 17 screenshots are indexed below; the original ten appear in the recorded journey order, followed by detailed product panels and methodology screens.
 
 | File | Screen |
 | --- | --- |
@@ -77,9 +77,9 @@ Owner-supplied mobile web reference screenshots, 8 December 2026. These represen
   <img src="10-account-navigation.jpeg" width="520" alt="Account navigation" />
 </p>
 
-## Additional owner-supplied screens — upload pending
+## Additional owner-supplied screens
 
-These seven images have been labelled for this directory. Links to the live methodology pages work independently of the pending image uploads.
+These seven screenshots provide detailed visual references for the product breakdown and the three user-facing methodologies.
 
 | File | Screen |
 | --- | --- |
@@ -90,5 +90,17 @@ These seven images have been labelled for this directory. Links to the live meth
 | `15-food-and-drink-methodology.jpeg` | [Food & drink methodology](https://tryslainte.com/methodology?category=food) |
 | `16-personal-care-and-household-methodology.jpeg` | [Personal care & household methodology](https://tryslainte.com/methodology?category=cosmetics) |
 | `17-supplement-methodology.jpeg` | [Supplement methodology](https://tryslainte.com/methodology?category=supplements) |
+
+### Product breakdown
+
+| Macronutrients & ingredient summary | The Good Stuff | Watch Outs & Additives | Score reasoning & methodology link |
+| :---: | :---: | :---: | :---: |
+| <img src="11-macronutrients-and-ingredient-summary.jpeg" width="175" alt="Macronutrients & ingredient summary" /> | <img src="12-the-good-stuff.jpeg" width="175" alt="The Good Stuff" /> | <img src="13-watch-outs-and-additives.jpeg" width="175" alt="Watch Outs & Additives" /> | <img src="14-score-reasoning-and-methodology-link.jpeg" width="175" alt="Score reasoning & methodology link" /> |
+
+### Scoring methodologies
+
+| [Food & Drink](https://tryslainte.com/methodology?category=food) | [Personal Care & Household](https://tryslainte.com/methodology?category=cosmetics) | [Supplements](https://tryslainte.com/methodology?category=supplements) |
+| :---: | :---: | :---: |
+| <a href="https://tryslainte.com/methodology?category=food"><img src="15-food-and-drink-methodology.jpeg" width="230" alt="Food & Drink" /></a> | <a href="https://tryslainte.com/methodology?category=cosmetics"><img src="16-personal-care-and-household-methodology.jpeg" width="230" alt="Personal Care & Household" /></a> | <a href="https://tryslainte.com/methodology?category=supplements"><img src="17-supplement-methodology.jpeg" width="230" alt="Supplements" /></a> |
 
 [Return to user journeys](../../user-journeys.md).

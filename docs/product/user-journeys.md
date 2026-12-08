@@ -11,4 +11,4 @@ Mobile acceptance should cover camera permissions, lookup failure, poor connecti
 
 ## Mobile web reference
 
-See the [full illustrated mobile web flow](screenshots/mobile-web/README.md) for the ten owner-supplied screens, captured 8 December 2026. The Better Swaps screen is a separate example rather than a continuation of the same product scan.
+See the [full illustrated mobile web flow](screenshots/mobile-web/README.md) for the 17 owner-supplied screens, captured 8 December 2026. The Better Swaps screen is a separate example rather than a continuation of the same product scan.
