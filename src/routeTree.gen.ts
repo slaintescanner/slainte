@@ -14,7 +14,6 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as FamilyRouteImport } from './routes/family'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FoodScannerRouteImport } from './routes/food-scanner'
@@ -24,14 +23,12 @@ import { Route as HowToUseRouteImport } from './routes/how-to-use'
 import { Route as MediaRouteImport } from './routes/media'
 import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as PremiumRouteImport } from './routes/premium'
-import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RecommendationsRouteImport } from './routes/recommendations'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ScanRouteImport } from './routes/scan'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SovereigntyRouteImport } from './routes/sovereignty'
 import { Route as StoryRouteImport } from './routes/story'
-import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TogetherRouteImport } from './routes/together'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedHistoryRouteImport } from './routes/_authenticated/history'
@@ -133,11 +130,6 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CookiesRoute = CookiesRouteImport.update({
-  id: '/cookies',
-  path: '/cookies',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const FamilyRoute = FamilyRouteImport.update({
   id: '/family',
   path: '/family',
@@ -183,11 +175,6 @@ const PremiumRoute = PremiumRouteImport.update({
   path: '/premium',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PrivacyRoute = PrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const RecommendationsRoute = RecommendationsRouteImport.update({
   id: '/recommendations',
   path: '/recommendations',
@@ -216,11 +203,6 @@ const SovereigntyRoute = SovereigntyRouteImport.update({
 const StoryRoute = StoryRouteImport.update({
   id: '/story',
   path: '/story',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TermsRoute = TermsRouteImport.update({
-  id: '/terms',
-  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TogetherRoute = TogetherRouteImport.update({
@@ -638,7 +620,6 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRouteWithChildren
   '/contact': typeof ContactRoute
-  '/cookies': typeof CookiesRoute
   '/family': typeof FamilyRoute
   '/faq': typeof FaqRoute
   '/food-scanner': typeof FoodScannerRoute
@@ -648,14 +629,12 @@ export interface FileRoutesByFullPath {
   '/media': typeof MediaRoute
   '/methodology': typeof MethodologyRoute
   '/premium': typeof PremiumRouteWithChildren
-  '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scan': typeof ScanRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sovereignty': typeof SovereigntyRoute
   '/story': typeof StoryRoute
-  '/terms': typeof TermsRoute
   '/together': typeof TogetherRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/history': typeof AuthenticatedHistoryRoute
@@ -738,7 +717,6 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRouteWithChildren
   '/contact': typeof ContactRoute
-  '/cookies': typeof CookiesRoute
   '/family': typeof FamilyRoute
   '/faq': typeof FaqRoute
   '/food-scanner': typeof FoodScannerRoute
@@ -748,14 +726,12 @@ export interface FileRoutesByTo {
   '/media': typeof MediaRoute
   '/methodology': typeof MethodologyRoute
   '/premium': typeof PremiumRouteWithChildren
-  '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scan': typeof ScanRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sovereignty': typeof SovereigntyRoute
   '/story': typeof StoryRoute
-  '/terms': typeof TermsRoute
   '/together': typeof TogetherRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/history': typeof AuthenticatedHistoryRoute
@@ -839,7 +815,6 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRouteWithChildren
   '/contact': typeof ContactRoute
-  '/cookies': typeof CookiesRoute
   '/family': typeof FamilyRoute
   '/faq': typeof FaqRoute
   '/food-scanner': typeof FoodScannerRoute
@@ -849,14 +824,12 @@ export interface FileRoutesById {
   '/media': typeof MediaRoute
   '/methodology': typeof MethodologyRoute
   '/premium': typeof PremiumRouteWithChildren
-  '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scan': typeof ScanRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sovereignty': typeof SovereigntyRoute
   '/story': typeof StoryRoute
-  '/terms': typeof TermsRoute
   '/together': typeof TogetherRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/history': typeof AuthenticatedHistoryRoute
@@ -941,7 +914,6 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/contact'
-    | '/cookies'
     | '/family'
     | '/faq'
     | '/food-scanner'
@@ -951,14 +923,12 @@ export interface FileRouteTypes {
     | '/media'
     | '/methodology'
     | '/premium'
-    | '/privacy'
     | '/recommendations'
     | '/reset-password'
     | '/scan'
     | '/sitemap.xml'
     | '/sovereignty'
     | '/story'
-    | '/terms'
     | '/together'
     | '/dashboard'
     | '/history'
@@ -1041,7 +1011,6 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/contact'
-    | '/cookies'
     | '/family'
     | '/faq'
     | '/food-scanner'
@@ -1051,14 +1020,12 @@ export interface FileRouteTypes {
     | '/media'
     | '/methodology'
     | '/premium'
-    | '/privacy'
     | '/recommendations'
     | '/reset-password'
     | '/scan'
     | '/sitemap.xml'
     | '/sovereignty'
     | '/story'
-    | '/terms'
     | '/together'
     | '/dashboard'
     | '/history'
@@ -1141,7 +1108,6 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/contact'
-    | '/cookies'
     | '/family'
     | '/faq'
     | '/food-scanner'
@@ -1151,14 +1117,12 @@ export interface FileRouteTypes {
     | '/media'
     | '/methodology'
     | '/premium'
-    | '/privacy'
     | '/recommendations'
     | '/reset-password'
     | '/scan'
     | '/sitemap.xml'
     | '/sovereignty'
     | '/story'
-    | '/terms'
     | '/together'
     | '/_authenticated/dashboard'
     | '/_authenticated/history'
@@ -1243,7 +1207,6 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRouteWithChildren
   ContactRoute: typeof ContactRoute
-  CookiesRoute: typeof CookiesRoute
   FamilyRoute: typeof FamilyRoute
   FaqRoute: typeof FaqRoute
   FoodScannerRoute: typeof FoodScannerRoute
@@ -1253,14 +1216,12 @@ export interface RootRouteChildren {
   MediaRoute: typeof MediaRoute
   MethodologyRoute: typeof MethodologyRoute
   PremiumRoute: typeof PremiumRouteWithChildren
-  PrivacyRoute: typeof PrivacyRoute
   RecommendationsRoute: typeof RecommendationsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ScanRoute: typeof ScanRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SovereigntyRoute: typeof SovereigntyRoute
   StoryRoute: typeof StoryRoute
-  TermsRoute: typeof TermsRoute
   TogetherRoute: typeof TogetherRoute
   CompareCerealRoute: typeof CompareCerealRoute
   CompareProteinBarsRoute: typeof CompareProteinBarsRoute
@@ -1366,13 +1327,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/cookies': {
-      id: '/cookies'
-      path: '/cookies'
-      fullPath: '/cookies'
-      preLoaderRoute: typeof CookiesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/family': {
       id: '/family'
       path: '/family'
@@ -1436,13 +1390,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PremiumRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/privacy': {
-      id: '/privacy'
-      path: '/privacy'
-      fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/recommendations': {
       id: '/recommendations'
       path: '/recommendations'
@@ -1483,13 +1430,6 @@ declare module '@tanstack/react-router' {
       path: '/story'
       fullPath: '/story'
       preLoaderRoute: typeof StoryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/terms': {
-      id: '/terms'
-      path: '/terms'
-      fullPath: '/terms'
-      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/together': {
@@ -2088,7 +2028,6 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AuthRoute: AuthRouteWithChildren,
   ContactRoute: ContactRoute,
-  CookiesRoute: CookiesRoute,
   FamilyRoute: FamilyRoute,
   FaqRoute: FaqRoute,
   FoodScannerRoute: FoodScannerRoute,
@@ -2098,14 +2037,12 @@ const rootRouteChildren: RootRouteChildren = {
   MediaRoute: MediaRoute,
   MethodologyRoute: MethodologyRoute,
   PremiumRoute: PremiumRouteWithChildren,
-  PrivacyRoute: PrivacyRoute,
   RecommendationsRoute: RecommendationsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ScanRoute: ScanRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SovereigntyRoute: SovereigntyRoute,
   StoryRoute: StoryRoute,
-  TermsRoute: TermsRoute,
   TogetherRoute: TogetherRoute,
   CompareCerealRoute: CompareCerealRoute,
   CompareProteinBarsRoute: CompareProteinBarsRoute,

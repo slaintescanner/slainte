@@ -60,9 +60,6 @@ const paths = [
 
   "/faq",
   "/contact",
-  "/privacy",
-  "/terms",
-  "/cookies",
   ...BATCH.map((a) => a.slug),
   ...DAILY.map((a) => a.slug),
 ];
@@ -123,9 +120,6 @@ const lastmod: Record<string, string> = {
   "/story": "2026-09-21",
   "/faq": "2026-09-15",
   "/contact": "2026-09-17",
-  "/privacy": "2026-09-15",
-  "/terms": "2026-09-02",
-  "/cookies": "2026-09-15",
   ...Object.fromEntries(BATCH.map((a) => [a.slug, BATCH_PUBLISHED])),
   ...Object.fromEntries(DAILY.map((a) => [a.slug, a.updated ?? publishedOf(a)])),
   ...Object.fromEntries(BATCH.filter((a) => a.slug === "/learn/no-added-sugar-meaning" && a.updated).map((a) => [a.slug, a.updated as string])),
