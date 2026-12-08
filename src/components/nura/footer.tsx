@@ -31,102 +31,93 @@ const socialIcons: Record<SocialKey, typeof TikTokMark> = {
 
 const columns: { heading: string; links: { label: string; to: string }[] }[] = [
   {
-    heading: "SLÁINTE",
+    heading: "Sláinte",
     links: [
       { label: "How to use", to: "/how-to-use" },
-      { label: "Our Story", to: "/story" },
-      { label: "Journal", to: "/media" },
-
+      { label: "Our story", to: "/story" },
+      { label: "Methodology", to: "/methodology" },
     ],
   },
   {
-    heading: "LEARN MORE",
+    heading: "Support",
     links: [
-      { label: "Methodology", to: "/methodology" },
+      { label: "FAQ", to: "/faq" },
       { label: "Contact", to: "/contact" },
       { label: "Barcode.ie", to: "https://barcode1.ie/" },
     ],
   },
+  {
+    heading: "Read",
+    links: [{ label: "Journal", to: "/media" }],
+  },
+  {
+    heading: "Legal",
+    links: [
+      { label: "Privacy policy", to: "/privacy" },
+      { label: "Terms", to: "/terms" },
+      { label: "Cookies", to: "/cookies" },
+    ],
+  },
 ];
 
+const linkClass =
+  "inline-block py-1.5 text-[15px] font-semibold text-foreground underline decoration-border decoration-2 underline-offset-[6px] transition-colors hover:text-primary hover:decoration-primary";
+
 export function Footer() {
-  const visibleColumns = columns.map((c) => ({
-    ...c,
-    links: c.links,
-  }));
   return (
     <footer className="relative w-full border-t border-border/70 bg-background">
-      {/* Content row */}
-      <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-8 px-6 py-12 sm:flex-row sm:items-start sm:justify-between sm:gap-12 sm:px-8 sm:py-14">
-        {/* Left: logo + tagline + socials */}
-        <div className="flex flex-col items-center sm:items-start">
-          <SláinteLogo markClassName="h-8 w-8" wordClassName="text-xl sm:text-2xl" />
-          <p className="mt-3 text-sm font-semibold text-muted-foreground">
-             {"\n"}
-          </p>
-          <div className="flex items-center gap-2">
-            {SOCIAL_LINKS.map((social) => {
-              const Icon = socialIcons[social.key];
-              return (
-                <a
-                  key={social.key}
-                  href={social.web}
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  title={social.label}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
-                  onClick={(event) => {
-                    event.preventDefault();
-                    openSocialLinkInBrowser(social);
-                  }}
-                >
-                  <Icon className="h-[18px] w-[18px]" />
-                </a>
-              );
-            })}
-            <span className="ml-1 text-sm font-bold text-muted-foreground">
-              @slainte_scanner
-            </span>
+      <div className="mx-auto w-full max-w-6xl px-6 py-12 sm:px-8 sm:py-14">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-5">
+          <div className="col-span-2 sm:col-span-1">
+            <SláinteLogo markClassName="h-8 w-8" wordClassName="text-xl sm:text-2xl" />
+            <div className="mt-4 flex items-center gap-1 -ml-2">
+              {SOCIAL_LINKS.map((social) => {
+                const Icon = socialIcons[social.key];
+                return (
+                  <a
+                    key={social.key}
+                    href={social.web}
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    title={social.label}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-secondary hover:text-primary"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      openSocialLinkInBrowser(social);
+                    }}
+                  >
+                    <Icon className="h-5 w-5" />
+                  </a>
+                );
+              })}
+            </div>
           </div>
-        </div>
-
-        {/* Right: link columns + legal */}
-        <div className="flex flex-col items-center gap-6 sm:items-end">
-          <div className="flex justify-center gap-12 text-center sm:gap-16">
-            {visibleColumns.map((column) => (
-              <div key={column.heading}>
-                <h2 className="text-xs font-extrabold uppercase tracking-[0.18em] text-accent-foreground sm:text-sm">
-                  {column.heading}
-                </h2>
-                <ul className="mt-1.5">
-                  {column.links.map((link) => (
-                    <li key={link.to + link.label}>
-                      {link.to.startsWith("https://") ? (
-                        <a
-                          href={link.to}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-block py-2.5 text-sm font-bold text-muted-foreground transition-colors hover:text-primary"
-                        >
-                          {link.label}
-                        </a>
-                      ) : (
-                      <Link
-                        to={link.to}
-                        className="inline-block py-2.5 text-sm font-bold text-muted-foreground transition-colors hover:text-primary"
-                      >
+          {columns.map((column) => (
+            <div key={column.heading}>
+              <h2 className="text-lg font-extrabold tracking-tight text-foreground">
+                {column.heading}
+              </h2>
+              <ul className="mt-3 space-y-1">
+                {column.links.map((link) => (
+                  <li key={link.to + link.label}>
+                    {link.to.startsWith("https://") ? (
+                      <a href={link.to} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link to={link.to} className={linkClass}>
                         {link.label}
                       </Link>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-
-          <p className="text-xs font-semibold text-muted-foreground">
-            &copy; 2026 Sláinte
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div className="mt-12 border-t border-border/70 pt-6">
+          <p className="text-sm font-medium text-muted-foreground">
+            &copy; 2026 Sláinte. Made in Ireland.
           </p>
         </div>
       </div>
