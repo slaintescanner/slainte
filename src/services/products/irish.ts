@@ -15,6 +15,28 @@ const IRISH_EXACT_BRANDS = /^(?:all about\.?( kombucha)?|thirst(?: life)?|super 
 /** Verified Irish seafood businesses; exact matches avoid unrelated "Shine" cleaners. */
 const IRISH_SEAFOOD_BRANDS = /^(shines(?: seafood(?:s)?)?|shine['’]s(?: seafood(?:s)?)?|goatsbridge(?: trout(?: farm)?)?)$/i;
 
+/** Food Academy Batch 1 makers confirmed Irish by the owner. Exact aliases only. */
+const FOOD_ACADEMY_IRISH_BRANDS = new Set([
+  "all real", "all real nutrition", "homespun", "thanks plants", "synerchi", "synerchi kombucha",
+  "builin blasta", "kilbeggan organic", "kilbeggan organic foods", "nibbed", "joe's farm", "joe's farm crisps",
+  "feighery's", "feighery's farm", "cultured food co", "cultured food company", "the cultured food company",
+  "harry's nut butter", "dr coy's", "dr coy's positive eating", "drummully", "dromod",
+  "naturally cordial", "wicklow rapeseed", "wicklow rapeseed oil", "union hall", "union hall smoked fish",
+  "janet's just delicious", "janet's country fayre", "janets country fayre", "blakes always organic", "blake's always organic",
+  "sushi king", "mcniffe's", "goodbrew", "good brew", "jack & eddie's", "jack and eddie's",
+  "hassetts", "hassetts bakery", "durrus", "wild about", "king of kefir", "filligans", "rivesci",
+  "mella's", "mella's fudge", "mella's irish butter fudge", "kerry kefir", "cabots", "cabots of westport",
+  "isle of crackers", "otofu", "nutorious", "katie's kombucha", "nu infusions", "bia beirut",
+  "little red's", "foxcovert", "bay biotics", "openhive", "open hive", "zaeire",
+  "jo's absolute", "jo's absolute nutrition", "absolute nutrition", "roll it", "roll it pastry", "rosscarbery",
+  "highbank", "highbank orchards", "good dairy", "malay kitchen", "skellig jam",
+]);
+
+function foodAcademyBrandKey(brand: string): string {
+  return brand.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/’/g, "'").replace(/\./g, "").replace(/\s+/g, " ").trim();
+}
+
 /** Barcodes confirmed Irish by the owner while the brand is still unknown. */
 const IRISH_BARCODES = new Set([
   "0040835256937",
@@ -50,5 +72,5 @@ export function isIrishProduct(product: {
   if (product.barcode && IRISH_BARCODES.has(product.barcode)) return true;
   if (hasIrishOriginStatement(product.ingredientsText, product.nutriments?.labels)) return true;
   const brand = (product.brand ?? "").trim().replace(/['’]\s+/g, "'");
-  return makerProfile(brand)?.irish === true || IRISH_PRODUCED_BRANDS.test(brand) || IRISH_EXACT_BRANDS.test(brand) || IRISH_SEAFOOD_BRANDS.test(brand);
+  return FOOD_ACADEMY_IRISH_BRANDS.has(foodAcademyBrandKey(brand)) || makerProfile(brand)?.irish === true || IRISH_PRODUCED_BRANDS.test(brand) || IRISH_EXACT_BRANDS.test(brand) || IRISH_SEAFOOD_BRANDS.test(brand);
 }

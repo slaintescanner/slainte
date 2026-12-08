@@ -52,3 +52,12 @@
 - Alcohol brands with no category word (e.g. Baileys) go in ALCOHOL_BRAND_PATTERN so they take the alcohol cap; owner-reviewed exceptions lift above it only via barcode floors in irishChocolateTiers.ts.
 - Verified flavour title exceptions belong in shortProductName keyed by barcode, and scan cards pass that identity, so title shortening cannot remove meaningful flavour words.
 - `archive/` holds unused files outside `src` so they never build; keeps the repo clean.
+
+## Kaizen cleanup quality gate (owner requirement)
+
+- Preserve anything whose removal confidence is below A−. Grade safe removal, not aesthetic quality, age or file count.
+- Triple-check every candidate or coherent dependency group: (1) complete reference and usage checks, including aliases, generated routes, CSS/assets, dynamic imports and historical/tool-managed consumers; (2) dependency/peer, lockfile, build tooling and Lovable compatibility checks; (3) successful baseline and candidate-removal install, tests, lint, build and applicable preview/device smoke checks.
+- A− requires all relevant gates to pass with no unresolved material risk. B means plausible redundancy but incomplete validation; C or lower means unresolved or unsafe. Keep all B/C/D/F candidates in place. Never approve removal from an empty search result alone.
+- Work on the cleanup branch, use small reversible commits, preserve published history, and update package.json and bun.lock together only after verification. Never run production writes, deployments, migrations or ingestion merely to test.
+- Do not weaken assertions, change scores, disable lint rules or hide existing failures to reach a passing grade. Document and investigate baseline issues separately before removal.
+- Run `node scripts/audit-repository.mjs` for the read-only static inventory. See [audit results](docs/engineering/cleanup-audit-results-2026-12-08.md) and [cleanup procedure](docs/engineering/cleanup-audit.md).

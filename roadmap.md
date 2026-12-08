@@ -1,120 +1,99 @@
 # Roadmap
 
-- [x] Food Academy follow-up: imported four current label-validated products with real consumer-pack barcodes; all four product pages and photos checked without changing scoring or schema. Fifteen existing tests pass.
-- [x] Food Academy follow-up: saved per-producer reconciliation and 23 report-only scores; 52 existing listings, two duplicate recipes, 10 exclusions, 77 held listings and 170 unvalidated earlier leads retained without overwriting catalogue rows.
-- [x] Food Academy follow-up: added the four verified imports once to the owner's scan history; all four cards, scores and photos checked in the signed-in mobile preview. Explained the barcode requirement for remaining products.
-- [ ] Food Academy remaining imports: blocked pending published consumer-pack barcodes and producer clarification for held labels; the owner has no barcode photos to supply. Never invent identifiers or import conflicting panels.
+The single forward-looking delivery plan for Sláinte. [Product strategy and North Star](docs/product/product-strategy.md) explain why; the roadmap explains what must be delivered. [Current feature status](docs/product/current-features.md) describes the existing implementation. Dates and owners remain open until agreed; order below is a proposed dependency sequence, not a release commitment.
 
-- [x] Restore the Irish Coffee Irish badge and exact flavour title; verified the product and owner's history on mobile with score 65 unchanged, no overflow or page errors. Fifteen focused tests pass; badge and title display changes need publishing.
+## 1. Foundations — reliability and developer handover
 
-- [x] Add a shared one-photo label picker with an optional second photo in both label flows, without manual nutrition fields.
-- [x] Allow undeclared salt to score as 0 g only for plain single-ingredient foods, with focused tests and public methodology copy.
-- [x] Verify the photo choices and scoring behaviour in the signed-in preview, then commit.
+- [ ] Investigate the three baseline test failures and resolve them against verified labels and scoring rules; address lint findings incrementally.
+- [ ] Complete environment, credential, database access and privacy review before developer onboarding; establish staging and safe test fixtures.
+- [ ] Agree shared web/mobile architecture, release ownership and Lovable-compatible development workflow.
+- [ ] Establish repeatable CI, regression tests, monitoring and rollback; retain the A− minimum safe-removal confidence standard in AGENTS.md.
 
-- [x] Added Bánór Hand & Body Milk Wash 250ml with its official bottle photo and full 21-ingredient label. It scores 72 Good with all ingredients rated, four contact sensitizers grouped under the 8-point cap, no high-risk flags, an Irish badge and a maker-specific hook. Added exactly one owner history entry at the top; verified the signed-in history card, loaded photos, product score and contact-sensitizer guidance on mobile. Twenty-two focused tests pass; not published.
+**Done when:** baseline checks pass, development can proceed without production credentials, and the agreed architecture and release process are documented.
 
-- [x] Refined cosmetic scoring: non-high declared fragrance allergens share one 8-point capped deduction, the bottom third of an INCI list weighs 30%, and the ingredient breakdown separates contact sensitizers from systemic health hazards with patch-test guidance. Added Bánór Sheep Milk Hand Cream with its official photo, full 33-ingredient label, Irish badge and 79 Excellent score; verified the signed-in product page, one history entry, loaded history photo and public methodology. Twenty-one focused tests pass; not published.
+[Engineering](docs/engineering/README.md) · [Audit results](docs/engineering/cleanup-audit-results-2026-12-08.md) · [Mobile handover](docs/engineering/mobile-handover.md)
 
-- [x] Applied the maker's fibre estimate to Melody's Date Me Energy Bar: 7 g per 100 g stored and flagged as estimated, score raised from 53 to 63 Good, summary rewritten. Product page verified in the signed-in preview showing 63, "Good source of fibre (estimated)" and 3.5 g per bar; history card verified at 63. Four label tests pass; needs publishing.
+## 2. Catalogue — three million scored products
 
-- [x] Replace Melody's estimated nutrition with the supplied table, remove undeclared fibre and recalculate to 53 Good. Saved scan synced without duplicates; opened from signed-in history and verified preview and live product pages show 53, 212 kcal, 5 g sugars and 12.65 g protein per bar. Twenty tests pass. Updated summary needs publishing; declared fibre value requested.
+**Owner target: 3,000,000 distinct eligible products with valid scores.** Target 100% scoring coverage within the delivered three-million-product catalogue; keep incomplete or unsupported records in a separate unresolved queue. Never invent ingredients, nutrition, identity or origin to hit a target.
 
-- [x] Replace generic hooks on the seven recent photographed products and improve label-led wording for future scans; all seven product pages and signed-in history verified, eight existing tests pass, scores unchanged. Not published.
+| Milestone | Target scored products | Status |
+| --- | ---: | --- |
+| 1 | 250,000 | Planned |
+| 2 | 500,000 | Planned |
+| 3 | 1,000,000 | Planned |
+| 4 | 2,000,000 | Planned |
+| 5 | 3,000,000 | Planned |
 
-- [x] Recognise The Sibly Co as Irish and replace generic energy slogans with maker/label context; verify the product and signed-in history.
+- [ ] Establish a reproducible current baseline: distinct eligible records, scorable count, scoring coverage, verified-label coverage and unresolved records by category.
+- [ ] Expand Irish producers and retailer coverage first; extend UK coverage next. Food Academy imports awaiting verified consumer-pack barcodes or conflicting-label clarification remain on hold; see [historical reconciliation](docs/history/development-logs/food-academy-follow-up-2026-12-08.md).
+- [ ] Develop repeat-safe ingestion, barcode/variant deduplication, source provenance, conflict resolution and automated label-quality checks.
+- [ ] Build supplier submission and correction workflows; preserve verified labels against external refresh and check data-use permissions.
+- [ ] Benchmark lookup, search, scoring, storage and recommendation performance as catalogue milestones grow.
 
-- [x] Stop the empty "Watch out for" line on the GetPRO pouch from hiding its additives: the column now shows "Additives and sweeteners, 4 additives declared, including 2 artificial sweeteners" and opening it reveals the E950 and E955 breakdown. Restored the pouch's official 19-ingredient label after an external refresh had overwritten it with Open Food Facts figures. Four sweetener-count tests pass; 100 scoring tests pass; mobile checks on the pouch, Glenisk natural yogurt and chocolate almond clusters.
+**Done when:** count is independently reproducible, each counted record meets the current category scoring gate and has a valid versioned score, and duplicates/incomplete records are not counted. Scoring coverage and independently verified label coverage remain separate measures.
 
-- [x] Scored GetPRO Forest Fruits Yogurt Pouch 49 Poor with the official 19-ingredient label, supplied pack render and owner-chosen Leaving Cert hook. Added the repeat-safe owner scan and Irish Glenisk 91 Excellent swap; verified the mobile product page, loaded photo, first history card and 42-point swap gain. 105 scoring tests pass; repeat import retained one handoff scan.
+[Database guidance](docs/database/README.md) · [Data quality](docs/database/data-quality.md)
 
-- [x] Applied all six supplied Supernature labels to existing records, including exact catalogue-matched covered almonds 5391534340270. All calculate 24 Bad per 100 g. Corrected hazelnut cluster to 17 g in a 34 g pack, preserved unknown fibre and manufacture, recorded allergens and Irish brand status. Repeated the import safely and verified six new history entries, six product pages, Irish badges and the 106 kcal / 3.74 g sugar cluster display. 17 tests pass. Brand recognition needs publishing for the live site.
+## 3. Scoring — accuracy, transparency and versioning
 
-- [x] Cleaned up six photographed products with short pack-based names, supplied photos and fresh scans at the top of the owner's history. Rated anthocyanins, removed garbled whey text, aligned Bloom with its saved photographed panel and corrected both protein hooks. All six product pages and history checked on mobile with photos loading and unchanged scores 75, 62, 74, 70, 64, 57. No Irish badge inferred; Optimum Nutrition has an Irish parent but is not Irish-origin. Current physical back labels remain unverified; code changes not published.
+- [ ] Refine food, supplement and cosmetic methodologies separately using existing rules, evidence and representative label fixtures.
+- [ ] Expand ingredient/additive coverage and category-specific safeguards; document confidence, unknown data, exclusions and limitations.
+- [ ] Establish versioned scoring rules, change rationale, owner approval and expert review where appropriate.
+- [ ] Build controlled catalogue rescoring with before/after distributions, anomaly detection, rollback and regression comparisons.
+- [ ] Keep product pages, scan history, insights, swaps, editorial examples and mobile aligned to one authoritative scoring implementation.
 
-- [x] Give verified electrolyte mixes formulation scoring, keep normal soft drinks on food scoring, update Thirst catalogue/history/swap scores and verify Irish badges and scores: Orange 76, Lemon-Lime 75, Mixed Berry 74. Product pages, signed-in history and desktop checked; 95 tests pass.
-- [x] Correct Citrus Dream scan 5061071620769 to Naughty Boy electrolytes, assess all saved ingredients and verify product/history score 80, Excellent. Existing formula preserved rather than replacing it with the manufacturer's newer representative formula.
-- [x] Remove the approved stale Liquid I.V. recommendation barcode 00000437; confirmed no recommendation row remains, with catalogue and history untouched.
+**Done when:** each methodology version has reproducible tests, documented rationale and evidence, no unjustified changes in scores, and a validated migration/rescoring approach.
 
-- [x] Added Thirst Lemon-Lime, Mixed Berry and Orange with verified 30-stick box barcodes, pack photos, preserved dry labels and explicitly recorded calculations for 6 g in 480 ml water. All three product pages and signed-in history checked at 49, Poor. Fixed E960 stevia-family recognition so the existing sweetened-drink cap applies; ten drink tests pass.
+[Methodology](docs/methodology/README.md) · [Guardrails](docs/methodology/scoring-guardrails.md)
 
-- [x] Added Cassidy's Party Box 450 g (18 x 25 g), barcode 05397136018241, from the four supplied pack photos. Preserved both ingredient lists and exact nutrition panels, using their equal 9-bag average for the 49 Poor score and 25 g serving display. Added the pack photo, declared milk allergen and owner's scan; manual barcode lookup, product page, history, dashboard and swap profile verified at 49 with no browser errors.
+## 4. Mobile — production-ready iOS and Android
 
-- [x] Match the supplied photos to Specially Selected Organic Mexican Honey 350 g. Corrected its name, brand, single ingredient, organic claim, origin and 15 g serving; saved the pack photo and exact nutrition across product, history and richer label records. Verified both pages visibly show 55, Good, with the photo loading.
+- [ ] Validate native camera integration and barcode scanning, permission handling, search, unknown-label capture and poor-connectivity behaviour.
+- [ ] Reuse authoritative catalogue, score, identity, history and entitlements; avoid separate scoring logic.
+- [ ] Deliver accessible product screens, account lifecycle, scan history and consistent cross-platform experience.
+- [ ] Establish signing, testing, performance checks, privacy disclosures, store submissions and release/rollback procedures.
+- [ ] Agree which web changes can flow through Lovable and which require mobile builds or store reviews.
 
-- [x] Identify the "Aldi This" scan as Specially Selected Irish Vintage Christmas Pudding 800 g. Saved the supplied pack photo and exact per-100 g panel across product, history and richer nutrition records; verified the product page and history visibly show 24, Bad, with the photo loading.
+**Done when:** agreed journeys pass real-device testing on iOS and Android, security and accessibility checks are satisfied, and owner-controlled release and maintenance are documented.
 
-- [x] Fix scoring for every recent scan with both ingredients and the required nutrition values. Complete photographed labels no longer need a saved category, seasoned nuts are not misread as sauces, and Deeper Insights uses the same eligibility rule. Sweet Chilli Pistachios scores 64 with its supplied photo and Berry Infusion scores 74; both product pages and all six eligible recent history rows were checked. The newest "This product" scan has ingredients but an empty nutrition record, so no score was invented.
+[Mobile handover](docs/engineering/mobile-handover.md) · [User journeys](docs/product/user-journeys.md)
 
-- [x] Verify and fully score Velvet Cloud natural yogurt (84), Thanks Plants Thai Yellow Curry (79), Goatsbridge trout in olive oil (68) and BiaSol Apple & Cinnamon Oat Bites (74) with current rules; all four added to the owner's history and checked there and on their product pages. Exact retail barcodes and three matching pack photos saved; existing Velvet Cloud nutrition retained, with brand spelling corrected. No experimental scoring boosts applied.
+## 5. Sláinte+ — four outstanding premium deliverables
 
-- [x] Apply the approved density-based score spread only to the eleven reviewed festive packs; saved scans and existing swap scores synced, all eleven product pages and signed-in history rows checked, 74 scoring tests pass. Other products and nutrition unchanged.
+None of the four premium features is accepted as launch-ready by the owner. Better Swaps and Deeper Insights have existing code to audit and reuse; Offline Scanning and AI Shopping Assistance have placeholders. Do not build replacements without reviewing the existing implementation.
 
-- [x] Keep recognised Irish fish badges consistent in catalogue results, photo previews, history/dashboard, swaps and insights. Verified all three new Shines scans in the scanning account's history and dashboard, then opened the sardines and confirmed the Irish badge persists. Three brand tests pass and build OK; photo previews and premium cards checked in code, without changing product data or permissions.
+- [ ] **Better Swaps:** finish and validate relevant, higher-scoring alternatives, dietary filters, measured reasons and appropriate Irish prioritisation; retailer availability only where supported.
+- [ ] **Deeper Insights:** finish and validate score distributions, ingredient patterns, scan trends and meaningful comparisons, distinguishing scans from purchases or consumption.
+- [ ] **Offline Scanning:** agree offline catalogue scope, device storage budget, scoring version, freshness indicators and secure sync/conflict handling; test offline, reconnect and incomplete-data flows.
+- [ ] **AI Shopping Assistance:** deliver grounded product guidance, preferences, shopping lists and meal-planning support; validate accuracy, uncertainty, privacy controls, refusal boundaries and operating costs.
+- [ ] Complete membership lifecycle, entitlements, payments, restore/recovery flows and cross-platform synchronisation; agree mobile purchasing requirements separately.
 
-- [x] Verify four existing Shines tinned fish scan pages and Goatsbridge trout on mobile; Irish-brand badges and three macros visible, matching tests pass. No nutrition records changed; additional unlisted tins still need exact barcodes and labels.
+**Done when:** each feature has owner-approved acceptance criteria, validated server-side entitlement checks, relevant device/end-to-end tests, accurate product messaging and a supportable release process. Existing readiness flags do not replace acceptance.
 
-- [x] Save the carousel handoff as a Markdown file in Files with links to every image
-- [x] Make the Irish shamrock visible on the Flahavan's and Glenisk carousel mockups
-- [x] Show the Irish shamrock on Irish products in the homepage cards
+[Sláinte+](docs/product/slainte-plus.md) · [Recommendation engine](docs/methodology/recommendation-engine.md)
 
+## 6. Personalisation and repeat usage
 
-- [x] Cross-device QA: 17 pages at 320/375/768/1280 with touch and 3G. Fixed score rows overflowing, cramped methodology comparison, tablet slider arrow, small tap targets, cut-off scan names, and multi-megabyte illustrations. Before/after screenshots in Files. Not published.
-- [x] Close the gap before Days 38 to 44 so all 44 daily articles follow one consecutive publication schedule; preserve modification dates and strengthen the full-run regression check.
+- [ ] Define consent-based dietary preferences, ingredient avoidance, favourites and shopping lists as shared foundations for Plus.
+- [ ] Implement declared-label allergen information with clear uncertainty and no safety guarantees; do not infer personal medical needs or consumption from scans.
+- [ ] Instrument scored scans, repeat scanning and retention; agree the proposed returning-scanner metric and measure feature value before expanding scope.
 
-- [x] Add clearly labelled estimated protein-pot comparisons from photographed non-Irish panels and a calculated 176g Caesar wrap serving; verified data and scanner scores unchanged. Seven tests pass and both tables checked in preview without page errors. Exact Irish label verification remains outstanding as noted below.
+**Done when:** preferences are user-controlled and portable across platforms, analytics are privacy-reviewed, and returning usage can be measured consistently.
 
-- [x] Verify Days 38 to 44 against the original Irish retailer pages; correct sourdough nutrition, Irish versus international Kerrygold tubs, exact chicken declaration, wrap serving caveat and juice law. Add 17 label-verified examples alongside two matched barcode cards. Ten tests and all seven public pages checked; no scanner rule changes or publishing.
-- [x] Build Days 38 to 44 in preview with seven painted covers and fourteen responsive comparison graphics, corrected chicken figures and sterol cautions, cleaned copy, seven dedicated pages, FAQs and links. Two reviewed catalogue-matched spread cards calculate through the scanner engine; eight tests and desktop/mobile checks pass. Not published.
-- [x] Find independent Irish ProActiv Buttery Taste panels: SuperValu 250g and 450g agree on 12g saturated fat per 100g. Correct the article's older dairy-containing recipe and add the current vegan formulation to its table; page and tests checked, not published.
-- [ ] Resolve remaining exact labels: photographed Brooklea and Milbona panels were found, but current Irish formulation linkage remains unverified; the exact Tesco Caesar wrap has no usable pack image and retains contradictory weights. Both need readable current Irish physical labels or supplier clarification. Other unmatched barcode links stay omitted; 19 real label-based scores are shown without invented identities.
+[North Star and metrics](docs/product/product-strategy.md) · [Analytics](docs/marketing/analytics.md)
 
-- [x] Refine the existing no-added-sugar guide using the dedicated expansion, preserve original publication and URL, verify MiWadi ingredients and live dairy scores, eliminate repeated sections, and check metadata, sitemap and contextual links. Current Tesco label refetches blocked; existing reviewed sugar snapshots retained with exact-product caveats. Preview checked, not published.
+## 7. Scale and commercial extensions
 
-- [x] Build Days 33 to 37 from the supplied public copy with matching painted covers, source-captioned comparisons, FAQs, links and search metadata. Verified rice cake and Naked/cola examples calculate live; incomplete exact bar and pouch records are not assigned guessed scores.
-- [x] Upgrade the existing no-added-sugar guide in place with verified yoghurt score examples, MiWadi sweetener clarification, zero-added-sugar, squash and cereal FAQs, and contextual links.
-- [x] Check all six article pages, Journal navigation, working cross-links, cover images, scorecards, consecutive schedule and desktop/mobile rendering. Eight tests pass; no browser errors. Not published.
+- [ ] Validate database, search, storage, cache and recommendation throughput at catalogue milestones; add backup/restore drills and cost/performance monitoring.
+- [ ] Assess manufacturer verification and retailer-specific product availability, prioritising reliable sources and useful consumer coverage.
+- [ ] Explore retailer dashboards, product comparison APIs and B2B catalogue licensing after feasibility, data rights and customer demand are established.
 
-- [x] Daily blog dates made consecutive from 21 September to 19 October, review dates preserved and visible/structured dates verified; protein bar article confirmed to contain nutrition tables but no scored good/bad pair.
+**Done when:** infrastructure is benchmarked against agreed workload targets, commercial extensions have validated requirements, and commercial relationships cannot influence scores.
 
-- [x] Catalogue verified at 100,236 unique barcodes after removing two confirmed pet foods; future source/cache/manual imports excluded, full deterministic audit found 95,780 scorable and 4,456 unscored, 2,308 nutrition warnings; 48,480 swap profiles refreshed, 1,675 obsolete profiles removed; authenticated product score and excluded pet lookup checked. Label-by-label verification is not claimed.
+## Working rules
 
-- [x] Journal: 15 October honey, sugar and syrup comparison — full draft, three visuals, verified retailer figures with Clarks formulation caveat, Journal ordering, contextual links, metadata and sitemap; article, images, scan/back links and mobile layout checked in preview
-
-- [x] Journal: 13 October sugar guide — full draft, three illustrations, verified guidance and drink labels, Journal ordering, related links, metadata and sitemap; public article, images, scan/back links and mobile layout checked in preview
-
-- [x] Homepage corrections batch (routes /story + /media with redirects, single H1, slainte-apple logo rename, og:image share card, copy/typo fixes, comparison labels, mascot removed, Ireland meta description, Flahavan's Organic Porridge Oats 82 attached to the recommendation card) — done and verified
-- [x] Larger product database + faster scanner lookups (time-boxed parallel sources, instant cache answers, ~700 Irish/UK products pre-loaded; continued bulk load pending)
-- [x] Non-food coverage: ~1,540 cosmetic + household products loaded (paper/textile "ingredient" rows removed), open_products_facts routed to the ingredient path, household wording and verdicts added, ingredient reference expanded (unrated share 56% -> 22%), repeated findings of one issue no longer multiply the deduction, 11 verified non-food scans added to history
-- [x] One-line verdict on every product (rules-based, from each product's own numbers and pack wording; shown on food, cosmetic and household result pages and in scan history; 2% fall back to the generic band line)
-- [x] How to use page: premium CTA says "Become a member" and links to /premium
-- [x] Added a genuine Irish supermarkets Journal guide covering the major grocery groups, ownership, own labels, origin marks and fair comparisons
-- [x] Catalogue grown to 10,513 products (dairy, bakery, meats/potatoes, poultry/frozen/protein, personal care, cleaning), zero duplicate barcodes, every row with a name, brand and ingredient list
-- [x] Non-food guardrails: cleaning and personal-care wording plus INCI-list detection run before any food keyword, so shower milks, body butters, coconut milk shampoos, milk baths and cleaning sprays can never take the food path; new shelves for butter, cheese, cream, eggs, potatoes, deli meats, personal care, cleaning and other non-food; all 10,513 stored rows re-checked and corrected
-- [x] Added the ultra-processed foods Journal guide with NOVA groups, Irish/EU additive context, live scoring weights, FAQs and two original editorial illustrations
-- [x] Added the E numbers Journal guide with Irish/EU label guidance, eight FAQs, live scoring weights and original visual explainers
-- [x] Journal: Artificial Sweeteners Explained (/learn/artificial-sweeteners)
-- [x] Journal: Are Protein Bars Actually Healthy? (/learn/protein-bars)
-- [x] Journal: How to Read an Ingredients List in Ireland (/learn/ingredients-list-ireland)
-- [x] Journal: Emulsifiers in Food (/learn/emulsifiers)
-- [x] Journal: High Protein Doesn't Always Mean Healthy (/learn/high-protein)
-- [x] Sláinte+ members area skeleton (/plus, insights live, assistant + offline shells)
-- [x] Better Swaps engine: product-page card (1 free on Poor/Bad, all for members), /plus/swaps, backfill script
-- [x] 25-piece pack: 21 new pages built (19 Journal articles + /food-scanner + /food-scanner-ireland) with covers, FAQs, sitemap, Journal cards
-- [x] 25-piece pack: 4 UPDATE rewrites folded into existing pages
-- [x] Redo 21 batch covers in MSG style
-- [x] Fold UPDATE text into 4 existing articles (merge, don't break)
-- [x] Verify product figures + Yuka details; add scores where needed
-
-- [x] Journal: 7 October maltodextrin article, visuals, verified sources, daily-run ordering and search metadata
-
-- [x] Maltodextrin article: sports-use sentence and a verified powder example with live score
-- [x] Journal: 9 October protein yoghurt article, matching visuals, verified sources, daily-run ordering and links — preview and navigation verified; no unverified product score included
-- [x] Journal: 10 October breakfast cereal guide, matching visuals, verified sources, daily-run ordering and links
-- [x] Cereal article: two real cereal A/B score displays with verified labels and pack photos
-- [x] Journal: 11 October granola vs muesli article, two illustrations, label verification, Journal ordering, metadata and cereal-guide link — checked in preview; Tesco access blocked, alternative Irish listings verified and disclosed
-- [x] Day 23 article: /learn/how-much-protein-per-day (not yet published live)
-- [x] Day 30 finale: /learn/18-irish-supermarket-foods-scored, 18 live scores, bolognese pair awaiting ingredient lists
-- [x] Fixed three scoring faults the owner flagged: mince pies are now capped as a dense sweet bakery item at 24 Bad instead of being treated as an alcoholic drink, Peppermint Bark filed under snacks now takes the chocolate ceiling at 24 Bad, and the Irish Vintage Christmas Pudding now carries its pack's "made in Co. Carlow" statement so the Irish badge shows. Six new tests, 135 scoring tests pass, and the pudding, bark, mince pie and Moser Roth box pages were checked in preview.
-- [x] Put Moser Roth Classic Selection and the Specially Selected mince pies at the top of Dylan's scan history, both at 24 Bad with pack photos, and deleted the old October mince pie row so only one remains. Checked in the signed-in history screen.
-
-- [x] Fix meat-flavoured crisp classification and favour verified Irish brands without changing scores. Checked Joe's 60 Good first on Christmas Spiced Ham (53), tortilla tree on the snack shelf, and the signed-in members swap page on mobile. All 214 service tests pass. Eight saved snack profiles corrected; older scores and recommendation snapshots were not cleared or recalculated. Live site not checked; code needs publishing.
+- Keep this roadmap as the canonical delivery checklist; domain documents explain implementation, not separate copies of the backlog.
+- Reuse existing code before introducing new dependencies; apply the A− removal gate and small reversible changes.
+- Treat priorities as ongoing and status as evidence-based; update completed work only after validation.
+- Keep old completed work in [history](docs/history/README.md), not in the forward roadmap.

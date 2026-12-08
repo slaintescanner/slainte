@@ -9,7 +9,7 @@ test("Supernature is an Irish brand without matching unrelated names", () => {
   assert.equal(isIrishProduct({ brand: "Nobó" }), true);
   assert.equal(isIrishProduct({ brand: "Nibbed Cacao" }), true);
   assert.equal(isIrishProduct({ brand: "Nibbed Snacks Ltd" }), false);
-  assert.equal(isIrishProduct({ brand: "Joe's Farm" }), false);
+  assert.equal(isIrishProduct({ brand: "Joe's Farm" }), true);
   assert.equal(isIrishProduct({ brand: "Super Nature" }), true);
   assert.equal(isIrishProduct({ brand: "Supernature Other Company" }), false);
 });
@@ -86,5 +86,33 @@ test("pack text stating Irish production or an Irish county address earns the ba
 test("Irish flavour or style wording does not earn the badge", () => {
   for (const ingredientsText of ["Irish cream flavouring", "Traditional Irish recipe sausages", "Irish style stew", "Made in Northern Ireland", "Made with Irish milk", "Produced in the UK"]) {
     assert.equal(isIrishProduct({ brand: "Unknown Maker", ingredientsText }), false, ingredientsText);
+  }
+});
+
+test("all owner-confirmed Food Academy Batch 1 producers are Irish", () => {
+  const brands = [
+    "All Real", "Homespun", "Thanks Plants", "SynerChi", "Builín Blasta", "Kilbeggan Organic", "Nibbed",
+    "Joe's Farm", "Feighery's", "Cultured Food Co", "Harry's Nut Butter", "Dr Coy's", "Drummully", "Dromod",
+    "Naturally Cordial", "Wicklow Rapeseed", "Union Hall", "Janet's Just Delicious", "Blakes Always Organic",
+    "Sushi King", "McNiffe's", "GoodBrew", "Jack & Eddie's", "Hassetts", "Durrus", "Wild About", "King of Kefir",
+    "Filligans", "Rívesci", "Mella's", "Kerry Kefir", "Cabots", "Isle of Crackers", "OTOFU", "Nutorious",
+    "Katie's Kombucha", "NU Infusions", "Bia Beirut", "Little Red's", "Foxcovert", "Bay Biotics", "OpenHive",
+    "Zaeire", "Jo's Absolute", "Roll It", "Rosscarbery", "Highbank", "Good Dairy", "Malay Kitchen", "Skellig Jam",
+  ];
+  for (const brand of brands) assert.equal(isIrishProduct({ brand }), true, brand);
+});
+
+test("Food Academy catalogue aliases keep Irish identity across punctuation and fada variants", () => {
+  for (const brand of ["Builin Blasta", "Janet's Country Fayre", "Janets Country Fayre", "Jo’s Absolute Nutrition",
+    "Dr. Coy's Positive Eating", "Hassetts Bakery", "Highbank Orchards", "Kilbeggan Organic Foods",
+    "Mella's Irish Butter Fudge", "The Cultured Food Company", "Union Hall Smoked Fish", "synerchi kombucha"]) {
+    assert.equal(isIrishProduct({ brand }), true, brand);
+  }
+});
+
+test("unrelated names and Irish barcode prefixes do not inherit Food Academy identity", () => {
+  for (const brand of ["Builin Blasta Other Company", "Janet's Cosmetics", "Absolute Nutrition Other Company",
+    "Wild About Travel", "Union Hall Cleaning", "Highbank Other Company", "Unknown Maker"]) {
+    assert.equal(isIrishProduct({ brand, barcode: "5390000000000" }), false, brand);
   }
 });
