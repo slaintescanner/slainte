@@ -1,99 +1,151 @@
 <p align="center">
-  <img src="public/favicon.png" width="120" alt="Sláinte logo"/>
+  <img src="public/favicon.png" width="100" alt="Sláinte logo" />
 </p>
 
 <h1 align="center">Sláinte</h1>
 
-<p align="center"><strong>Scan food, supplements, and cosmetics in Ireland.</strong></p>
+<p align="center"><strong>Know what's inside the products you buy.</strong></p>
 
 <p align="center">
-  A barcode scanner that gives products with sufficient information a clear, transparent score out of 100, with Irish brands recognised and better swaps suggested.
+  <a href="https://tryslainte.com/">Website</a> ·
+  <a href="docs/README.md">Documentation</a> ·
+  <a href="docs/engineering/mobile-handover.md">Mobile handover</a> ·
+  <a href="roadmap.md">Roadmap</a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React"/>
-  <img src="https://img.shields.io/badge/TanStack%20Start-FF4154?style=for-the-badge" alt="TanStack Start"/>
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"/>
-  <img src="https://img.shields.io/badge/Tailwind-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind"/>
+  <img src="src/assets/steps/potato-magnify.webp" width="120" alt="Sláinte potato mascot with a magnifying glass" />
+  <img src="src/assets/steps/carrot-score.webp" width="120" alt="Sláinte carrot score mascot" />
+  <img src="src/assets/steps/milk-carton.webp" width="120" alt="Sláinte milk carton mascot" />
 </p>
 
-<p align="center"><a href="https://tryslainte.com">tryslainte.com</a></p>
+## Overview
 
----
+Sláinte is an Irish-first product intelligence platform for food, supplements and cosmetics. It makes product labels easier to understand through barcode lookup, transparent scoring, ingredient explanations and better-scoring alternatives, while recognising verified Irish producers.
 
-## Features
+The existing web application is the foundation for a production-ready iOS and Android experience. The goal is to share catalogue, scoring, accounts and membership infrastructure while preserving the founder's ability to develop independently through Lovable.
 
-- **Barcode scanner** with instant catalogue lookup and photo label capture for unknown products
-- **Sláinte Score** for food, supplements and cosmetics, fully deterministic and published on the methodology page
-- **Irish badge** for verified Irish brands and producers
-- **Better Swaps** that favour suitable Irish alternatives
-- **Scan history**, Deeper Insights and Sláinte+ membership
-- **Journal** of nutrition articles with live scored examples
+## How it works
 
-## Tech stack
+| Scan | Understand | Discover better options |
+| :---: | :---: | :---: |
+| <img src="src/assets/steps/potato-magnify.webp" width="88" alt="Product discovery" /> | <img src="src/assets/steps/carrot-score.webp" width="88" alt="Product scoring" /> | <img src="src/assets/premium/swaps-apple.webp" width="88" alt="Better Swaps" /> |
+| Look up a product or capture an unknown label. | See its score and ingredient information when data is sufficient. | Find suitable higher-scoring alternatives. |
 
-| Layer | Tools |
+[Scoring methodology](docs/methodology/README.md) · [Product journeys](docs/product/user-journeys.md)
+
+## Product status
+
+| Existing web functionality | Planned / to be agreed |
 | --- | --- |
-| App | React 19, TanStack Start (file routing, server functions), Vite |
-| UI | Tailwind CSS v4, Radix UI |
-| Backend | Lovable Cloud (Postgres with row level security, auth, storage) |
-| Payments | Stripe |
-| Tests | bun test |
+| Barcode lookup and photo label capture | Native mobile scanner (placeholder exists) |
+| Deterministic food, supplement and cosmetic scoring | iOS and Android architecture and releases |
+| Irish product identification | Offline scanning |
+| Product pages, dashboard and scan history | AI shopping assistance |
+| Better Swaps and Deeper Insights | Mobile payments and entitlement strategy |
+| Membership, web checkout and Journal | Shared mobile/web editing workflow |
 
-## Project structure
+This inventory describes repository functionality, not a guarantee of live end-to-end availability. See [current features](docs/product/current-features.md) and [Sláinte+](docs/product/slainte-plus.md).
+
+## Technology
+
+| Layer | Stack |
+| --- | --- |
+| Application | React 19, TypeScript, TanStack Start |
+| UI and build | Tailwind CSS 4, Radix UI, Vite, Nitro |
+| Backend | Lovable Cloud / Supabase (Postgres, authentication, storage) |
+| Database tooling | Supabase and Drizzle migrations |
+| Scanning | Barcode Detector API, ZXing, shared scanner interface |
+| Payments | Stripe |
+| Analytics | PostHog |
+| Package manager and tests | Bun |
+| Validation | GitHub Actions on the cleanup branch |
+| Mobile | Architecture not yet selected; native scanner interface and Capacitor placeholder exist |
+
+## Repository map
 
 ```text
-src/
-  routes/          every page (file based routing)
-  components/      UI, shared Sláinte components in components/nura
-  services/
-    score/         the scoring engine (pure functions, heavily tested)
-    products/      lookup, catalogue, Irish brand rules
-    recommend/     Better Swaps engine
-  lib/ utils/      server functions and helpers
-  assets/          images (mostly CDN pointers)
-supabase/          database migrations
-scripts/           catalogue and swap maintenance scripts
-docs/              engineering, methodology, database, product, marketing and history
-mobile/            reserved workspace; no native build yet
-archive/           unused files kept for reference, not part of the app
+slainte/
+├── src/
+│   ├── routes/           Web pages and server endpoints
+│   ├── components/       Shared product UI and UI primitives
+│   ├── features/         Scanner and runtime-specific adapters
+│   ├── services/
+│   │   ├── score/        Shared deterministic scoring
+│   │   ├── products/     Catalogue, sources and verification
+│   │   └── recommend/    Better Swaps
+│   ├── integrations/     Backend and Lovable connectors
+│   ├── hooks/            Reusable application hooks
+│   ├── lib/              Shared application helpers
+│   ├── utils/            Server functions and utilities
+│   └── assets/           Runtime imagery
+├── mobile/               Reserved workspace; no native build yet
+├── docs/                 Engineering, methodology, data and product guides
+├── supabase/             Backend configuration and migrations
+├── drizzle/              Database tooling and migration history
+├── scripts/              Catalogue maintenance and repository audits
+├── public/               Public assets
+├── archive/              Historical material pending safe removal
+├── .github/              Repository audit workflow
+├── .lovable/             Lovable-managed development files
+├── AGENTS.md             Development rules and invariants
+├── CHANGELOG.md          Completed repository improvements
+├── roadmap.md            Forward priorities
+└── Configuration files
 ```
+
+Shared product components currently live in `src/components/nura/` (a legacy internal name). Runtime paths, migration history and required root configuration are intentionally preserved.
 
 ## Getting started
 
+Read [AGENTS.md](AGENTS.md) before making changes. Use an authorised GitHub account, a development branch and approved non-production environment settings.
+
 ```sh
-git clone <this-repository-url>
+git clone https://github.com/slaintescanner/slainte.git
 cd slainte
-bun install
+bun install --frozen-lockfile
 bun run dev
 ```
 
-Run the tests:
+Bun 1.3.5 was used for the documented audit baseline. See [development setup](docs/engineering/development-setup.md) for environment requirements. [.env.example](.env.example) is a placeholder-only, partial reference, not a complete runtime configuration.
+
+Do not use production service credentials for local testing, commit secrets or run database migrations, ingestion or backfills without approval. See [security and access](docs/engineering/security.md).
+
+## Validation
 
 ```sh
 bun test
+bun run lint
+bun run build
+node scripts/audit-repository.mjs
 ```
 
-## Working on the code
+The [8 December 2026 audit baseline](docs/engineering/cleanup-audit-results-2026-12-08.md) recorded a successful locked installation and production build, 253 passing and 3 failing unit tests, and outstanding lint failures. Native-device and end-to-end validation remain outstanding. These results apply to the audited commit; rerun checks against the branch being developed.
 
-- `AGENTS.md` lists the architecture rules. Read it before changing scoring, swaps or membership.
-- Scoring changes go in `src/services/score/` with a test beside them.
-- Member only data must be checked on the server, not just hidden in the UI.
+No file or package should be removed unless reference, dependency and regression checks establish at least A− confidence in safe removal. Investigate existing failures rather than weakening checks.
 
-## Built with Lovable
-
-Changes made in the [Lovable editor](https://lovable.dev/projects/9730cdf0-a79d-468f-b036-4e28fd4b99a6) commit to this repository, and pushes to `main` sync back.
-
-## Repository organisation
+## Documentation
 
 | Area | Start here |
 | --- | --- |
-| Engineering and onboarding | [Engineering](docs/engineering/README.md) |
-| Scoring and Better Swaps | [Methodology](docs/methodology/README.md) |
-| Catalogue and data quality | [Database](docs/database/README.md) |
-| Product status and journeys | [Product](docs/product/README.md) |
-| Brand, socials and editorial | [Marketing](docs/marketing/README.md) |
-| Historical development | [History](docs/history/README.md) |
+| Architecture, setup, testing and releases | [Engineering](docs/engineering/README.md) |
 | Mobile development | [Mobile handover](docs/engineering/mobile-handover.md) |
+| Scoring and Better Swaps | [Methodology](docs/methodology/README.md) |
+| Catalogue, verification and data quality | [Database](docs/database/README.md) |
+| Product features and user journeys | [Product](docs/product/README.md) |
+| Brand, social accounts and editorial | [Marketing](docs/marketing/README.md) |
+| Development history and decisions | [History](docs/history/README.md) |
 
-See the [full documentation index](docs/README.md), [roadmap](roadmap.md), [changelog](CHANGELOG.md) and [agent rules](AGENTS.md). The [environment example](.env.example) is a partial reference, not a complete configuration. Existing runtime paths are intentionally preserved.
+## Working together
+
+- Preserve one authoritative scoring engine and verified label provenance.
+- Enforce membership and authentication on the server, not just in the UI.
+- Keep changes small, reversible and covered by relevant tests.
+- The [Lovable project](https://lovable.dev/projects/9730cdf0-a79d-468f-b036-4e28fd4b99a6) syncs with main. Develop on separate branches, reconcile concurrent changes and never rewrite published history.
+- Record decisions in the relevant documentation and update the [roadmap](roadmap.md) and [changelog](CHANGELOG.md).
+
+<p align="center">
+  <img src="src/assets/slainte-apple-mark.webp" width="44" alt="Sláinte apple mark" />
+</p>
+
+<p align="center"><a href="https://tryslainte.com/">tryslainte.com</a></p>

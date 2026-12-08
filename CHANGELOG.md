@@ -14,3 +14,4 @@ Historical product and development work is in [development logs](docs/history/de
 - Excluded retired archive files from ESLint and Prettier; active application checks remain unchanged.
 - Preserved the historical catalogue-quality report in documentation using its original Git blob; retained the legacy path pending reference validation.
 - Executed repository-wide static audit and isolated build/test/lint baseline in GitHub Actions; documented failures and adopted the A− removal gate. No removals approved.
+- Refined root README for developer onboarding and reused existing mascot illustrations; verified local documentation and image paths.
