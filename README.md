@@ -11,7 +11,7 @@
   <a href="docs/README.md">Documentation</a> ·
   <a href="docs/engineering/mobile-handover.md">Mobile handover</a> ·
   <a href="roadmap.md">Roadmap</a> ·
-  <a href=".lovable/north-star/product-strategy.md">Product strategy</a>
+  <a href="docs/product/product-strategy.md">Product strategy</a>
 </p>
 
 <p align="center">

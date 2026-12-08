@@ -6,4 +6,4 @@ Defined events cover scanner opens/closes, permission outcomes, barcode detectio
 
 Suggested reporting separates acquisition, signup, scan activation, repeat use and membership conversion. Use consistent campaign attribution and never include private user identifiers in public campaign reports. No live analytics account has been audited here.
 
-The [North Star and proposed habit metric](../../.lovable/north-star/product-strategy.md#success-measures) are defined in the product strategy; review instrumentation and metric definitions before adoption.
+The [North Star and proposed habit metric](../product/product-strategy.md#success-measures) are defined in the product strategy; review instrumentation and metric definitions before adoption.

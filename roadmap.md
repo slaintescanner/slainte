@@ -1,6 +1,6 @@
 # Roadmap
 
-The single forward-looking delivery plan for Sláinte. [Product strategy and North Star](.lovable/north-star/product-strategy.md) explain why; the roadmap explains what must be delivered. [Current feature status](docs/product/current-features.md) describes the existing implementation. Dates and owners remain open until agreed; order below is a proposed dependency sequence, not a release commitment.
+The single forward-looking delivery plan for Sláinte. [Product strategy and North Star](docs/product/product-strategy.md) explain why; the roadmap explains what must be delivered. [Current feature status](docs/product/current-features.md) describes the existing implementation. Dates and owners remain open until agreed; order below is a proposed dependency sequence, not a release commitment.
 
 ## 1. Foundations — reliability and developer handover
 
@@ -81,7 +81,7 @@ None of the four premium features is accepted as launch-ready by the owner. Bett
 
 **Done when:** preferences are user-controlled and portable across platforms, analytics are privacy-reviewed, and returning usage can be measured consistently.
 
-[North Star and metrics](.lovable/north-star/product-strategy.md) · [Analytics](docs/marketing/analytics.md)
+[North Star and metrics](docs/product/product-strategy.md) · [Analytics](docs/marketing/analytics.md)
 
 ## 7. Scale and commercial extensions
 
