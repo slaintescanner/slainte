@@ -10,7 +10,8 @@
   <a href="https://tryslainte.com/">Website</a> ·
   <a href="docs/README.md">Documentation</a> ·
   <a href="docs/engineering/mobile-handover.md">Mobile handover</a> ·
-  <a href="roadmap.md">Roadmap</a>
+  <a href="roadmap.md">Roadmap</a> ·
+  <a href=".lovable/north-star/product-strategy.md">Product strategy</a>
 </p>
 
 <p align="center">
@@ -42,10 +43,10 @@ The existing web application is the foundation for a production-ready iOS and An
 | Deterministic food, supplement and cosmetic scoring | iOS and Android architecture and releases |
 | Irish product identification | Offline scanning |
 | Product pages, dashboard and scan history | AI shopping assistance |
-| Better Swaps and Deeper Insights | Mobile payments and entitlement strategy |
+| Better Swaps and Deeper Insights code (not accepted for launch) | Complete and validate all four premium features |
 | Membership, web checkout and Journal | Shared mobile/web editing workflow |
 
-This inventory describes repository functionality, not a guarantee of live end-to-end availability. See [current features](docs/product/current-features.md) and [Sláinte+](docs/product/slainte-plus.md).
+All four premium deliverables remain outstanding for owner acceptance. The catalogue target is three million validly scored products; see the [roadmap](roadmap.md) for milestones and acceptance criteria. This inventory describes repository functionality, not a guarantee of live end-to-end availability. See [current features](docs/product/current-features.md) and [Sláinte+](docs/product/slainte-plus.md).
 
 ## Technology
 
