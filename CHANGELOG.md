@@ -18,4 +18,4 @@ Historical product and development work is in [development logs](docs/history/de
 - Consolidated North Star strategy and roadmap, restored the original Lovable-managed North Star, and distinguished premium code presence from owner-accepted delivery. No runtime changes.
 - Moved the canonical product strategy to docs/product; retained a compatibility pointer at its previous Lovable location and updated navigation.
 - Reconciled concurrent main documentation changes, preserving Food Academy notes and unresolved verification requirements without restoring a duplicate backlog.
-- Added an index for the owner-supplied mobile web screenshots; original image uploads remain pending.
+- Added the owner-supplied mobile web screenshots and inline gallery; normalised five uploaded filenames without altering their image contents. The root README showcases four screens using the same files.

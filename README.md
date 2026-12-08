@@ -39,7 +39,11 @@ The existing web application is the foundation for a production-ready iOS and An
 
 [Mobile web screenshot index](docs/product/screenshots/mobile-web/README.md) · [Full user journeys](docs/product/user-journeys.md)
 
-The owner has supplied ten screenshots of the current mobile web flow. Original image uploads are pending; this is not a native app showcase.
+Current mobile web experience (8 December 2026), not a native application.
+
+| Dashboard | Scanner | Product score | Better Swaps |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/product/screenshots/mobile-web/02-user-dashboard.jpeg" width="175" alt="Dashboard and recent scans" /> | <img src="docs/product/screenshots/mobile-web/04-barcode-scanner.jpeg" width="175" alt="Active barcode scanner" /> | <img src="docs/product/screenshots/mobile-web/05-product-score.jpeg" width="175" alt="Product score" /> | <img src="docs/product/screenshots/mobile-web/08-better-swaps.jpeg" width="175" alt="Better Swaps" /> |
 
 ## Product status
 
