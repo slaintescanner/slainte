@@ -1,0 +1,11 @@
+# Changelog
+
+## Unreleased — repository organisation
+
+- Grouped engineering, methodology, database, product, marketing and development history into dedicated documentation sections.
+- Added a mobile workspace README, environment placeholder reference and developer onboarding index.
+- Preserved the previous development roadmap verbatim in historical logs and retained its outstanding work.
+- Documented Instagram and TikTok as marketing assets; existing footer behaviour unchanged.
+- No application, database, scoring, migration or Lovable configuration changes in this pass.
+
+Historical product and development work is in [development logs](docs/history/development-logs/README.md).

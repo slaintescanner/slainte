@@ -16,3 +16,7 @@ Barcode lookup, photo label capture, product scoring where sufficient data exist
 - Website-only marketing/editorial routes and social profile links should not be required for the native scanner experience.
 
 Architecture and release approach remain proposals until agreed and validated; no native framework has been selected in this change.
+
+## Existing scanner boundary
+
+`src/features/scanner/services/nativeScanner.ts` explicitly describes a future Capacitor ML Kit implementation. Its support and permission methods currently return false. `scanner.ts` selects it in a native Capacitor runtime. Implement and test this boundary before treating native scanning as ready. See [mobile workspace](../../mobile/README.md).

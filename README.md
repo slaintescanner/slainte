@@ -7,7 +7,7 @@
 <p align="center"><strong>Scan food, supplements, and cosmetics in Ireland.</strong></p>
 
 <p align="center">
-  A barcode scanner that gives every product a clear, transparent score out of 100, with Irish brands recognised and better swaps suggested.
+  A barcode scanner that gives products with sufficient information a clear, transparent score out of 100, with Irish brands recognised and better swaps suggested.
 </p>
 
 <p align="center">
@@ -54,7 +54,8 @@ src/
   assets/          images (mostly CDN pointers)
 supabase/          database migrations
 scripts/           catalogue and swap maintenance scripts
-docs/              source data (additives master list)
+docs/              engineering, methodology, database, product, marketing and history
+mobile/            reserved workspace; no native build yet
 archive/           unused files kept for reference, not part of the app
 ```
 
@@ -85,4 +86,14 @@ Changes made in the [Lovable editor](https://lovable.dev/projects/9730cdf0-a79d-
 
 ## Repository organisation
 
-See the [repository guide](docs/README.md) for production code, marketing/editorial content, historical notes and technical documentation. The [mobile handover](docs/engineering/mobile-handover.md) records proposed mobile requirements and open decisions. The [roadmap](roadmap.md) is forward-looking; prior development notes are preserved in [history](docs/history/README.md).
+| Area | Start here |
+| --- | --- |
+| Engineering and onboarding | [Engineering](docs/engineering/README.md) |
+| Scoring and Better Swaps | [Methodology](docs/methodology/README.md) |
+| Catalogue and data quality | [Database](docs/database/README.md) |
+| Product status and journeys | [Product](docs/product/README.md) |
+| Brand, socials and editorial | [Marketing](docs/marketing/README.md) |
+| Historical development | [History](docs/history/README.md) |
+| Mobile development | [Mobile handover](docs/engineering/mobile-handover.md) |
+
+See the [full documentation index](docs/README.md), [roadmap](roadmap.md), [changelog](CHANGELOG.md) and [agent rules](AGENTS.md). The [environment example](.env.example) is a partial reference, not a complete configuration. Existing runtime paths are intentionally preserved.

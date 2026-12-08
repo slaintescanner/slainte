@@ -1,6 +1,6 @@
 # Roadmap
 
-Forward-looking work only. Historical notes are preserved in [the development log](docs/history/development-log-2026-12-08.md).
+Forward-looking work only. Historical notes are preserved in [the development log](docs/history/development-logs/development-log-2026-12-08.md).
 
 ## Proposed next priorities (not yet implemented)
 
@@ -8,7 +8,7 @@ Forward-looking work only. Historical notes are preserved in [the development lo
 - [ ] Establish a safe mobile development and release workflow alongside Lovable.
 - [ ] Review environment configuration, secret handling and developer access.
 - [ ] Validate archive and dependency cleanup before removing anything.
-- [ ] Review simplification of website social profile navigation without affecting acquisition or core app functionality.
+- [ ] Review whether existing website social deep-link logic is necessary; keep social accounts documented in marketing and do not change footer behaviour without a separate approved scope.
 - [ ] Confirm scope for offline scanning and AI shopping assistance; currently placeholders.
 
 ## Outstanding work retained from previous roadmap
