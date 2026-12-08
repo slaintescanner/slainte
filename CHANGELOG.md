@@ -12,3 +12,4 @@ Historical product and development work is in [development logs](docs/history/de
 
 - Recorded preliminary archive/dependency audit and reproducible validation steps; no source or packages removed.
 - Excluded retired archive files from ESLint and Prettier; active application checks remain unchanged.
+- Preserved the historical catalogue-quality report in documentation using its original Git blob; retained the legacy path pending reference validation.

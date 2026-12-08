@@ -88,3 +88,7 @@ Search CSS, JSON, asset pointer URLs, dynamic imports, generated routes, config 
 ## Explicit non-removal decisions
 
 Keep Instagram/TikTok website footer and helper/tests unchanged; the accounts are documented under marketing. Keep all existing scoring tests, historical Lovable plans, environment files, migrations and runtime source paths until their own review. No files or packages were deleted during this audit.
+
+## Follow-up — archive isolation
+
+ESLint and Prettier exclusions have been committed on the cleanup branch. The historical catalogue report is preserved at `docs/history/reports/catalogue-quality-2026-10-16.json` with the original blob SHA; the legacy copy remains temporarily until reference checks are complete. No archive files or dependencies removed. Runtime validation remains outstanding.
