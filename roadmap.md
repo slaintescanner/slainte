@@ -3,7 +3,7 @@
 - [x] Food Academy follow-up: imported four current label-validated products with real consumer-pack barcodes; all four product pages and photos checked without changing scoring or schema. Fifteen existing tests pass.
 - [x] Food Academy follow-up: saved per-producer reconciliation and 23 report-only scores; 52 existing listings, two duplicate recipes, 10 exclusions, 77 held listings and 170 unvalidated earlier leads retained without overwriting catalogue rows.
 - [x] Food Academy follow-up: added the four verified imports once to the owner's scan history; all four cards, scores and photos checked in the signed-in mobile preview. Explained the barcode requirement for remaining products.
-- [ ] Food Academy remaining imports: wait for consumer-pack barcode photos for the report-only products and label clarification for held records. Never invent identifiers or import conflicting panels.
+- [ ] Food Academy remaining imports: blocked pending published consumer-pack barcodes and producer clarification for held labels; the owner has no barcode photos to supply. Never invent identifiers or import conflicting panels.
 
 - [x] Restore the Irish Coffee Irish badge and exact flavour title; verified the product and owner's history on mobile with score 65 unchanged, no overflow or page errors. Fifteen focused tests pass; badge and title display changes need publishing.
 
