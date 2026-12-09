@@ -27,6 +27,7 @@ export default defineTool({
     protein: grams.describe("Protein g per 100 g."),
     salt: z.number().min(0).max(100).describe("Salt g per 100 g."),
     servingSize: z.string().trim().max(60).optional().describe("Serving size as printed on the pack, e.g. '2 slices (67 g)'."),
+    estimated: z.boolean().optional().describe("True when sugars, saturates or salt were estimated from the ingredients because the seller (e.g. a meal-prep website) does not publish them. Estimated scores are shown as estimates and never queued for the catalogue."),
     sourceUrl: z.string().url().max(500).optional().describe("Link to the brand's product page, if known."),
   },
   outputSchema: {
@@ -35,6 +36,7 @@ export default defineTool({
     summary: z.string().nullable(),
     irish: z.boolean(),
     queuedForReview: z.boolean(),
+    estimated: z.boolean(),
   },
   annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
   handler: async (a, ctx) => {
@@ -64,7 +66,7 @@ export default defineTool({
     const irish = isIrishProduct(product);
 
     let queued = false;
-    if (result) {
+    if (result && !a.estimated) {
       const { error } = await supabaseForUser(ctx).from("staged_products").insert({
         brand: a.brand,
         product_name: a.name,
@@ -81,7 +83,7 @@ export default defineTool({
     }
 
     const text = result
-      ? productAnswerMarkdown(product, result)
+      ? productAnswerMarkdown(product, result, { estimated: a.estimated })
       : "Not enough label data to score this product.";
     return {
       content: [{ type: "text", text }],
@@ -91,6 +93,7 @@ export default defineTool({
         summary: result?.summary ?? null,
         irish,
         queuedForReview: queued,
+        estimated: a.estimated ?? false,
       },
     };
   },

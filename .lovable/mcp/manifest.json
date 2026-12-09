@@ -563,6 +563,10 @@
               "type": "string",
               "maxLength": 60
             },
+            "estimated": {
+              "description": "True when sugars, saturates or salt were estimated from the ingredients because the seller (e.g. a meal-prep website) does not publish them. Estimated scores are shown as estimates and never queued for the catalogue.",
+              "type": "boolean"
+            },
             "sourceUrl": {
               "description": "Link to the brand's product page, if known.",
               "type": "string",
@@ -620,6 +624,9 @@
             },
             "queuedForReview": {
               "type": "boolean"
+            },
+            "estimated": {
+              "type": "boolean"
             }
           },
           "required": [
@@ -627,7 +634,8 @@
             "band",
             "summary",
             "irish",
-            "queuedForReview"
+            "queuedForReview",
+            "estimated"
           ]
         }
       }

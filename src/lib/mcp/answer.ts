@@ -82,7 +82,7 @@ export function bottomLine(product: Product): string {
 export function productAnswerMarkdown(
   product: Product,
   score: AnswerScore,
-  options: { productUrl?: boolean | undefined } = {},
+  options: { productUrl?: boolean | undefined; estimated?: boolean | undefined } = {},
 ): string {
   const title = [product.brand, product.name].filter(Boolean).join(" ").trim() || "Product";
 
@@ -95,9 +95,14 @@ export function productAnswerMarkdown(
   const lines = [
     `### ${title}`,
     "",
-    `**Sláinte Score · ${score.score}/100 (${score.band})**  `,
+    options.estimated
+      ? `**Sláinte Score · Estimated ~${score.score}/100 (${score.band})**  `
+      : `**Sláinte Score · ${score.score}/100 (${score.band})**  `,
     "",
   ];
+  if (options.estimated) {
+    lines.push("*(Estimated from website ingredients and macros; back label needed for a verified score)*", "");
+  }
   if (options.productUrl && /^\d{6,14}$/.test(product.barcode)) {
     lines.push(`*[Full breakdown on Sláinte →](${SITE_ORIGIN}/product/${product.barcode})*`, "");
   }

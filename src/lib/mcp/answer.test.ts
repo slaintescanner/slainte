@@ -75,3 +75,13 @@ test("structured assistant answers share the bottom line without changing the sc
   assert.equal(result.summary, bottomLine(p));
   assert.equal(toProductJson(p).summary, bottomLine(p));
 });
+
+test("estimated meals are labelled as estimates on the score line", () => {
+  const md = productAnswerMarkdown(
+    { barcode: "0000000000000", name: "Chicken & Rice", brand: "Meals", nutriments: {}, ingredientsText: "chicken, rice" } as never,
+    { score: 72, band: "Good", summary: null },
+    { estimated: true },
+  );
+  assert.match(md, /Sláinte Score · Estimated ~72\/100 \(Good\)/);
+  assert.match(md, /back label needed/);
+});
