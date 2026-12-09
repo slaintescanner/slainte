@@ -26,5 +26,14 @@ test("garbled ingredients are flagged", () => {
   const p = { ...(base as object), ingredientsText: "(67g)\n758 kJ\n181 kcal" } as never;
   const md = productAnswerMarkdown(p, { score: 91, band: "Excellent", summary: null });
   assert.match(md, /Ingredients unavailable to verify/);
-  assert.match(md, /⚠️/);
+  assert.doesNotMatch(md, /⚠️/);
+});
+
+test("score line has nothing after it; additives one per line; palm named", () => {
+  const p = { ...(base as object), ingredientsText: "Sugar, glucose syrup, palm fat, emulsifiers (E471), raising agents (E500)",
+    nutriments: { sugars100g: 55, saturatedFat100g: 14, protein100g: 5 } } as never;
+  const md = productAnswerMarkdown(p, { score: 24, band: "Bad", summary: null }, { productUrl: true });
+  assert.match(md, /\*\*Sláinte Score · 24\/100 \(Bad\)\*\*  \n/);
+  assert.match(md, /\*\*Additives\*\*\n- .*E471.*\n- .*E500/);
+  assert.match(md, /Bottom line\*\* · .*palm fat/);
 });

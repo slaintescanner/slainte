@@ -17,6 +17,12 @@ const REVIEWED_PACKS = new Set(["85035935", "4069366123866", "4088600040219"]);
  */
 export const HOLIDAY_TUB_SCORES: Record<string, number> = {
   "5000159570701": 12, // Celebrations tub 500 g
+  "5000159542753": 12, // Celebrations gift box
+  "5000159542777": 12, // Celebrations carton 185 g
+  "5000159418843": 12, // Celebrations
+  "5000159562034": 12, // Celebrations
+  "5000159553308": 12, // Celebrations
+  "5000159524322": 12, // Celebrations sharing pouch
   "7622210954695": 12, // Cadbury Heroes tub
   "50251100": 11, // Quality Street
   "7622201734862": 11, // Cadbury Roses

@@ -22,7 +22,7 @@ export function ingredientsReadable(text?: string | null): boolean {
 }
 
 function additivesLine(product: Product): string {
-  if (!ingredientsReadable(product.ingredientsText)) return "Ingredients unavailable to verify.";
+  if (!ingredientsReadable(product.ingredientsText)) return " · Ingredients unavailable to verify.";
   const codes = [...new Set([...(product.additives ?? []), ...additivesFromIngredients(product.ingredientsText)])];
   const items = codes
     .map((code) => {
@@ -30,16 +30,32 @@ function additivesLine(product: Product): string {
       if (!record) return null;
       const name = record.name.split(";")[0]!.trim();
       const role = record.functionalClass.replace(/_/g, " ").toLowerCase();
-      return `${name} (${record.code}), used as ${/^[aeiou]/.test(role) ? "an" : "a"} ${role}`;
+      return `- ${name} (${record.code}), ${role}`;
     })
     .filter((x): x is string => x !== null);
-  return items.length ? items.join("; ") + "." : "No additives listed.";
+  return items.length ? "\n" + items.join("\n") : " · No additives listed.";
 }
 
-function bottomLine(summary: string | null): string {
-  if (!summary) return "Scored from the pack's own nutrition panel and ingredients.";
-  const s = summary.split(/(?<=[.!?])\s+/)[0]!.trim();
-  return /[.!?]$/.test(s) ? s : `${s}.`;
+const PALM = /\bpalm(?:\s*kernel)?\s*(?:oil|fat)\b|\bvegetable\s+(?:oil|fat)s?\s*\([^)]*\bpalm\b|\bpaim fat\b/i;
+const REFINED = /^(?:sugar|glucose(?:[- ]fructose)? syrup|glucose|dextrose|syrup|invert sugar)$/i;
+
+/** One short, critical verdict built from the label: biggest problems first. */
+export function bottomLine(product: Product): string {
+  const text = product.ingredientsText ?? "";
+  const n = product.nutriments;
+  const first = (text.split(/[,;(]/)[0] ?? "").replace(/^\s*ingredients?\s*:/i, "").trim().toLowerCase();
+  const problems: string[] = [];
+  if (REFINED.test(first) && (n.sugars100g ?? 0) >= 22.5) problems.push(`sugar is the main ingredient (${Math.round(n.sugars100g!)} g per 100 g)`);
+  else if ((n.sugars100g ?? 0) >= 22.5) problems.push(`it is ${Math.round(n.sugars100g!)}% sugar`);
+  if (PALM.test(text)) problems.push("it uses palm fat, a cheap refined fat high in saturated fat used in place of real cocoa butter or dairy");
+  if ((n.salt100g ?? 0) >= 1.5) problems.push(`salt is high at ${n.salt100g} g per 100 g`);
+  if (!problems.length && (n.saturatedFat100g ?? 0) >= 5) problems.push(`it carries ${n.saturatedFat100g} g of saturated fat per 100 g`);
+  if (problems.length) {
+    const joined = problems.length === 1 ? problems[0]! : `${problems.slice(0, -1).join(", ")} and ${problems.at(-1)}`;
+    return `${(n.sugars100g ?? 0) >= 22.5 ? "A treat, not a snack" : "Worth limiting"}: ${joined}.`;
+  }
+  if ((n.fibre100g ?? 0) >= 6 || (n.protein100g ?? 0) >= 10) return "A solid choice: real protein or fibre, without heavy sugar, salt or saturated fat.";
+  return "Nothing major to worry about on this label.";
 }
 
 export function productAnswerMarkdown(
@@ -48,11 +64,6 @@ export function productAnswerMarkdown(
   options: { productUrl?: boolean | undefined } = {},
 ): string {
   const title = [product.brand, product.name].filter(Boolean).join(" ").trim() || "Product";
-  const warnings: string[] = [...(product.dataWarnings ?? [])];
-  if (product.ingredientsText && !ingredientsReadable(product.ingredientsText)) {
-    warnings.push("catalogue ingredients look garbled, score may be off");
-  }
-  const flag = warnings.length ? ` · ⚠️ ${warnings.join("; ")}` : "";
 
   const servingText = product.nutriments.servingSize ?? defaultServingSize(product);
   const grams = parseServingGrams(servingText);
@@ -63,7 +74,7 @@ export function productAnswerMarkdown(
   const lines = [
     `### ${title}`,
     "",
-    `**Sláinte Score · ${score.score}/100 (${score.band})**${flag}  `,
+    `**Sláinte Score · ${score.score}/100 (${score.band})**  `,
     "",
   ];
   if (options.productUrl && /^\d{6,14}$/.test(product.barcode)) {
@@ -76,9 +87,9 @@ export function productAnswerMarkdown(
     "|---|---:|",
     ...macros.map((m) => `| ${m.label} | ${m.value ?? "Not listed"} |`),
     "",
-    `**Additives** · ${additivesLine(product)}`,
+    `**Additives**${additivesLine(product)}`,
     "",
-    `**Bottom line** · ${bottomLine(score.summary)}`,
+    `**Bottom line** · ${bottomLine(product)}`,
   );
   return lines.join("\n");
 }

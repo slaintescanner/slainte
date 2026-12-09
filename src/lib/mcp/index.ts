@@ -13,7 +13,7 @@ export default defineMcp({
   title: "Sláinte",
   version: "0.1.0",
   instructions:
-    "Read product ingredients, nutrition and Sláinte Scores, search the catalogue, and read the connected user's own scan history. Score any food from its pack label with score_product, even without a barcode; scored labels are queued for review before joining the catalogue. When answering about a product (from a name, barcode or photo), reply with the Markdown answer the tool returns, keeping its layout, order and link exactly; never invent a Sláinte URL.",
+    "Read product ingredients, nutrition and Sláinte Scores, search the catalogue, and read the connected user's own scan history. Score any food from its pack label with score_product, even without a barcode; scored labels are queued for review before joining the catalogue. When answering about a product (from a name, barcode or photo), reply with the Markdown answer the tool returns, keeping its layout, order, line breaks and link exactly; add nothing after the score line; never invent a Sláinte URL.",
   auth: auth.oauth.issuer({
     issuer: `https://${projectRef}.supabase.co/auth/v1`,
     acceptedAudiences: "authenticated",

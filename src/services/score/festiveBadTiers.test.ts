@@ -49,5 +49,6 @@ test("reviewed holiday tubs drop to the deep Bad tier", () => {
   assert.equal(tub("7622210954695", 57), 12);
   assert.equal(tub("50251100", 57.5), 11);
   assert.equal(tub("7622201734862", 58), 11);
-  assert.equal(Object.keys(HOLIDAY_TUB_SCORES).length, 4);
+  assert.equal(Object.keys(HOLIDAY_TUB_SCORES).length, 10);
+  assert.equal(tub("5000159542753", 55), 12);
 });
