@@ -94,3 +94,9 @@ test("OAC Snacks (Cork) is recognised as Irish by exact brand", () => {
   assert.equal(isIrishProduct({ brand: "OAC Snacks" }), true);
   assert.equal(isIrishProduct({ brand: "Goac Foods" }), false);
 });
+
+test("The Merry Mill is recognised as Irish by exact brand", () => {
+  assert.equal(isIrishProduct({ brand: "The Merry Mill" }), true);
+  assert.equal(isIrishProduct({ brand: "Merry Mill" }), true);
+  assert.equal(isIrishProduct({ brand: "Merry Christmas" }), false);
+});
