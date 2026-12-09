@@ -51,4 +51,5 @@
 - The contact form is open to everyone and submits through submitContact (src/utils/contact.functions.ts), which stores the row with server credentials and then emails the fixed owner template; the stored copy survives a failed send.
 - Alcohol brands with no category word (e.g. Baileys) go in ALCOHOL_BRAND_PATTERN so they take the alcohol cap; owner-reviewed exceptions lift above it only via barcode floors in irishChocolateTiers.ts.
 - Verified flavour title exceptions belong in shortProductName keyed by barcode, and scan cards pass that identity, so title shortening cannot remove meaningful flavour words.
-- `archive/` holds unused files outside `src` so they never build; keeps the repo clean.
+- `archive/`: unused files kept out of the build.
+- MCP label submissions stage as reviewed=false; only reviewed rows match on scan, keeping unvetted labels out.

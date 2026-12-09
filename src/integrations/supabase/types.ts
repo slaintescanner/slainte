@@ -1533,7 +1533,10 @@ export type Database = {
           linked_barcode: string | null
           nutriments: NonNullable<Json>
           product_name: string
+          reviewed: boolean
           source_url: string | null
+          submission_source: string
+          submitted_by: string | null
         }
         ComputedFields: never
         Insert: {
@@ -1547,7 +1550,10 @@ export type Database = {
           linked_barcode?: string | null
           nutriments?: NonNullable<Json>
           product_name: string
+          reviewed?: boolean
           source_url?: string | null
+          submission_source?: string
+          submitted_by?: string | null
         }
         Update: {
           brand?: string
@@ -1560,7 +1566,10 @@ export type Database = {
           linked_barcode?: string | null
           nutriments?: NonNullable<Json>
           product_name?: string
+          reviewed?: boolean
           source_url?: string | null
+          submission_source?: string
+          submitted_by?: string | null
         }
         Relationships: []
       }

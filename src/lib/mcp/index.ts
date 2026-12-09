@@ -2,6 +2,7 @@ import { auth, defineMcp } from "@lovable.dev/mcp-js";
 import getProductTool from "./tools/get-product";
 import searchProductsTool from "./tools/search-products";
 import listMyScansTool from "./tools/list-my-scans";
+import scoreProductTool from "./tools/score-product";
 
 // Vite inlines the stable project ref. The runtime database URL may be a proxy,
 // but OAuth issuer matching requires the direct issuer below.
@@ -12,11 +13,11 @@ export default defineMcp({
   title: "Sláinte",
   version: "0.1.0",
   instructions:
-    "Read product ingredients, nutrition and Sláinte Scores, search the catalogue, and read the connected user's own scan history. All tools are read-only.",
+    "Read product ingredients, nutrition and Sláinte Scores, search the catalogue, and read the connected user's own scan history. Score any food from its pack label with score_product, even without a barcode; scored labels are queued for review before joining the catalogue.",
   auth: auth.oauth.issuer({
     issuer: `https://${projectRef}.supabase.co/auth/v1`,
     acceptedAudiences: "authenticated",
     requireOAuthClientClaim: true,
   }),
-  tools: [getProductTool, searchProductsTool, listMyScansTool],
+  tools: [getProductTool, searchProductsTool, listMyScansTool, scoreProductTool],
 });

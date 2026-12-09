@@ -43,6 +43,13 @@
       "when": 1796812286956,
       "tag": "0005_allow_connected_product_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796813978925,
+      "tag": "0006_assistant_submissions_review_queue",
+      "breakpoints": true
     }
   ]
 }

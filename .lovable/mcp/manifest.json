@@ -472,6 +472,159 @@
             "scans"
           ]
         }
+      },
+      {
+        "name": "score_product",
+        "title": "Score a product from its label",
+        "description": "Calculate the Sláinte Score for any food from its pack label, no barcode needed. The label is also queued for review so the product can join the catalogue when someone scans it.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 160,
+              "description": "Product name as printed on the pack."
+            },
+            "brand": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "description": "Brand on the pack."
+            },
+            "category": {
+              "description": "Product type, e.g. protein balls, crisps, yogurt.",
+              "type": "string",
+              "maxLength": 80
+            },
+            "ingredients": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 4000,
+              "description": "Full ingredient list exactly as printed."
+            },
+            "energyKcal": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 900,
+              "description": "Energy in kcal per 100 g or 100 ml."
+            },
+            "fat": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Fat g per 100 g."
+            },
+            "saturatedFat": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Saturates g per 100 g."
+            },
+            "carbohydrates": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Carbohydrate g per 100 g."
+            },
+            "sugars": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Sugars g per 100 g."
+            },
+            "fibre": {
+              "description": "Fibre g per 100 g, if declared.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "protein": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Protein g per 100 g."
+            },
+            "salt": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Salt g per 100 g."
+            },
+            "sourceUrl": {
+              "description": "Link to the brand's product page, if known.",
+              "type": "string",
+              "maxLength": 500,
+              "format": "uri"
+            }
+          },
+          "required": [
+            "name",
+            "brand",
+            "ingredients",
+            "energyKcal",
+            "fat",
+            "saturatedFat",
+            "carbohydrates",
+            "sugars",
+            "protein",
+            "salt"
+          ]
+        },
+        "outputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "score": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "band": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "Excellent",
+                    "Good",
+                    "Poor",
+                    "Bad"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "summary": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "irish": {
+              "type": "boolean"
+            },
+            "queuedForReview": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "score",
+            "band",
+            "summary",
+            "irish",
+            "queuedForReview"
+          ]
+        }
       }
     ]
   }

@@ -1,0 +1,94 @@
+import { defineTool, ToolError } from "@lovable.dev/mcp-js";
+import { z } from "zod";
+import { mapOffProduct } from "@/services/products/openFoodFactsAdapter";
+import { isIrishProduct } from "@/services/products/irish";
+import { supabaseForUser } from "../supabase";
+import { isExcludedProduct, productScore } from "../product";
+
+const grams = z.number().min(0).max(100);
+
+export default defineTool({
+  name: "score_product",
+  title: "Score a product from its label",
+  description:
+    "Calculate the Sláinte Score for any food from its pack label, no barcode needed. The label is also queued for review so the product can join the catalogue when someone scans it.",
+  inputSchema: {
+    name: z.string().trim().min(2).max(160).describe("Product name as printed on the pack."),
+    brand: z.string().trim().min(1).max(80).describe("Brand on the pack."),
+    category: z.string().trim().max(80).optional().describe("Product type, e.g. protein balls, crisps, yogurt."),
+    ingredients: z.string().trim().min(3).max(4000).describe("Full ingredient list exactly as printed."),
+    energyKcal: z.number().min(0).max(900).describe("Energy in kcal per 100 g or 100 ml."),
+    fat: grams.describe("Fat g per 100 g."),
+    saturatedFat: grams.describe("Saturates g per 100 g."),
+    carbohydrates: grams.describe("Carbohydrate g per 100 g."),
+    sugars: grams.describe("Sugars g per 100 g."),
+    fibre: grams.optional().describe("Fibre g per 100 g, if declared."),
+    protein: grams.describe("Protein g per 100 g."),
+    salt: z.number().min(0).max(100).describe("Salt g per 100 g."),
+    sourceUrl: z.string().url().max(500).optional().describe("Link to the brand's product page, if known."),
+  },
+  outputSchema: {
+    score: z.number().nullable(),
+    band: z.enum(["Excellent", "Good", "Poor", "Bad"]).nullable(),
+    summary: z.string().nullable(),
+    irish: z.boolean(),
+    queuedForReview: z.boolean(),
+  },
+  annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+  handler: async (a, ctx) => {
+    if (!ctx.isAuthenticated()) throw new ToolError("Please sign in to Sláinte first.");
+    const nutriments: Record<string, number> = {
+      "energy-kcal_100g": a.energyKcal,
+      fat_100g: a.fat,
+      "saturated-fat_100g": a.saturatedFat,
+      carbohydrates_100g: a.carbohydrates,
+      sugars_100g: a.sugars,
+      proteins_100g: a.protein,
+      salt_100g: a.salt,
+      ...(a.fibre === undefined ? {} : { fiber_100g: a.fibre }),
+    };
+    const raw = {
+      code: "0000000000000",
+      product_name: a.name,
+      brands: a.brand,
+      categories: a.category ?? "",
+      ingredients_text: a.ingredients,
+      nutriments,
+    };
+    const product = mapOffProduct("0000000000000", raw as never);
+    if (!product || isExcludedProduct(product)) throw new ToolError("Sláinte only scores food for people.");
+    const result = productScore(product);
+    const irish = isIrishProduct(product);
+
+    let queued = false;
+    if (result) {
+      const { error } = await supabaseForUser(ctx).from("staged_products").insert({
+        brand: a.brand,
+        product_name: a.name,
+        category: a.category ?? null,
+        ingredients_text: a.ingredients,
+        nutriments,
+        source_url: a.sourceUrl ?? null,
+        submitted_by: ctx.getUserId() ?? null,
+        submission_source: "assistant",
+        reviewed: false,
+      });
+      if (error) console.error("[mcp] staging failed", error.message);
+      queued = !error;
+    }
+
+    const text = result
+      ? `${a.brand} ${a.name}: ${result.score} out of 100, ${result.band}. ${result.summary ?? ""}`.trim()
+      : "Not enough label data to score this product.";
+    return {
+      content: [{ type: "text", text }],
+      structuredContent: {
+        score: result?.score ?? null,
+        band: result?.band ?? null,
+        summary: result?.summary ?? null,
+        irish,
+        queuedForReview: queued,
+      },
+    };
+  },
+});

@@ -17,7 +17,8 @@ export async function findStagedProduct(read: { brand?: string | undefined; prod
   const { data, error } = await supabaseAdmin
     .from("staged_products")
     .select("id, brand, product_name, category, ingredients_text, nutriments, image_url, source_url")
-    .is("linked_barcode", null);
+    .is("linked_barcode", null)
+    .eq("reviewed", true);
   if (error || !data) return null;
   const rows = (data as unknown as StagedRow[]).map((r) => ({ ...r, productName: r.product_name }));
   return findStagedMatch(read, rows);
