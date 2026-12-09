@@ -60,6 +60,14 @@ const PRODUCT_SUMMARIES: Record<string, string> = {
     "Peanuts make up 39% of the ball, with oats, honey and whey protein. 24 g of protein and almost 8 g of fibre per 100 g, and no additives.",
   "2000000000053":
     "Peanut butter, oats, whey and 7% collagen give it 26.6 g of protein per 100 g. Low in salt and additive free, with honey and dark chocolate behind the 18 g of sugar.",
+  "2000000000060":
+    "Nothing but organic gluten free porridge oats, with 10.8 g of fibre per 100 g and no added sugar or salt, from an Irish mill.",
+  "2000000000077":
+    "Nothing but organic gluten free porridge oats, with 10.8 g of fibre per 100 g and no added sugar or salt, from an Irish mill.",
+  "2000000000084":
+    "Oats with chia, sunflower and flax seeds give it 14.6 g of fibre per 100 g, with no added sugar and nothing artificial.",
+  "2000000000091":
+    "A dry mix of oats, chia, sunflower and flax seeds with 14.6 g of fibre per 100 g and no additives, from an Irish mill.",
 };
 
 export function productSummary(barcode: string | undefined): string | undefined {
