@@ -119,6 +119,15 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   "2000000000077": "Proper organic oats grown and milled in Laois. Bags of fibre and not an additive in sight.",
   "2000000000084": "Oats tumbled with chia, sunflower and flax seeds, and that is your lot.",
   "2000000000091": "Just oats and seeds ready for the loaf tin, straight from an Irish family mill.",
+  // Aldi Lacura skincare: hooks from each pack's own ingredient list.
+  "2000000000107": "Three proper ceramides and niacinamide in a gentle wash, with no perfume at all.",
+  "2000000000114": "Eight ingredients, loads of glycerin and not a drop of perfume. Grand for dry hands.",
+  "2000000000121": "A gentle form of vitamin C, but the perfume has no business in a face serum.",
+  "2000000000138": "Plain hyaluronic acid for a drink of water on dry skin, and no perfume.",
+  "2000000000145": "Gold, glitter and a load of perfume. More show than skincare.",
+  "2000000000152": "Shea, peptides and vitamin A do the work, but the perfume holds it back.",
+  "2000000000169": "Cooling aloe and seaweed gel with gentle preservatives, and a touch of shimmer.",
+  "4088600517889": "Bamboo powder scrubs instead of plastic beads, but SLES and perfume come along too.",
 };
 
 /** Everything the pack calls itself, lowercased, for the claim rules. */

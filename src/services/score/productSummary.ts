@@ -68,6 +68,22 @@ const PRODUCT_SUMMARIES: Record<string, string> = {
     "Oats tumbled with chia, sunflower and flax seeds, and that is your lot. Massive on fibre with no added sugar or artificial junk.",
   "2000000000091":
     "Just oats and seeds ready for the loaf tin. Heaps of fibre and clean as a whistle, straight from an Irish family mill.",
+  "2000000000107":
+    "Ceramides NP, AP and EOP with cholesterol help mend your skin barrier while you wash, and mild sugar-based cleansers do the foaming. PEG-150 thickener and phenoxyethanol are the only things holding it back.",
+  "2000000000114":
+    "A short list built on glycerin and dimethicone to pull in moisture and seal it there. No fragrance, no essential oils, which is exactly what cracked hands want.",
+  "2000000000121":
+    "Sodium ascorbyl phosphate is a kind, stable vitamin C, but it sits in 31 ingredients with perfume, linalool and sodium metabisulfite. Scent on a brightening serum is a risk for sensitive faces.",
+  "2000000000138":
+    "Sodium hyaluronate and rice extract hold water in the skin, with no perfume. PEG-40 and propylene glycol cost it a few points, but it's a solid, gentle serum.",
+  "2000000000145":
+    "Forty ingredients, with gold, mica and tin oxide there for sparkle rather than skin. Perfume plus eight declared scent allergens make it a poor pick if your skin reacts easily.",
+  "2000000000152":
+    "Shea butter, jojoba, peptides and retinyl palmitate make a decent rich night cream. Added perfume and five declared scent allergens are what keep it out of the top band.",
+  "2000000000169":
+    "Seaweed gel, aloe and hyaluronic acid cool and hydrate, kept fresh with gentle 1,2-hexanediol instead of phenoxyethanol. A bit of synthetic shimmer and green colour are the only marks against it.",
+  "4088600517889":
+    "Bamboo stem powder gives a gentle scrub with no plastic microbeads. The foam comes from SLES, which can dry skin out, and it's scented with perfume, so it sits mid-table.",
 };
 
 export function productSummary(barcode: string | undefined): string | undefined {
