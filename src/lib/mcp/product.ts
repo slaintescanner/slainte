@@ -9,7 +9,7 @@ import {
 } from "@/services/score/cosmeticScore";
 import { calculateSupplementScore, isSupplementProduct } from "@/services/score/supplementScore";
 import { isMedicineProduct } from "@/services/score/medicine";
-import { summaryFor } from "@/services/score/productSummary";
+import { bottomLine } from "./answer";
 import { bandFor } from "@/services/score/thresholds";
 import {
   cosmeticOneLiner,
@@ -50,7 +50,7 @@ export function productScore(product: Product) {
 
   if (!meetsFoodMinimumData(product)) return null;
   const food = calculateFoodScore(product);
-  return { score: food.score, band: food.band, summary: summaryFor(product, food) };
+  return { score: food.score, band: food.band, summary: bottomLine(product) };
 }
 
 export function toProductJson(product: Product) {

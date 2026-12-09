@@ -39,23 +39,44 @@ function additivesLine(product: Product): string {
 const PALM = /\bpalm(?:\s*kernel)?\s*(?:oil|fat)\b|\bvegetable\s+(?:oil|fat)s?\s*\([^)]*\bpalm\b|\bpaim fat\b/i;
 const REFINED = /^(?:sugar|glucose(?:[- ]fructose)? syrup|glucose|dextrose|syrup|invert sugar)$/i;
 
-/** One short, critical verdict built from the label: biggest problems first. */
+/** Display-only explanation: declared figures plus why the main concerns matter. */
 export function bottomLine(product: Product): string {
   const text = product.ingredientsText ?? "";
   const n = product.nutriments;
-  const first = (text.split(/[,;(]/)[0] ?? "").replace(/^\s*ingredients?\s*:/i, "").trim().toLowerCase();
-  const problems: string[] = [];
-  if (REFINED.test(first) && (n.sugars100g ?? 0) >= 22.5) problems.push(`sugar is the main ingredient (${Math.round(n.sugars100g!)} g per 100 g)`);
-  else if ((n.sugars100g ?? 0) >= 22.5) problems.push(`it is ${Math.round(n.sugars100g!)}% sugar`);
-  if (PALM.test(text)) problems.push("it uses palm fat, a cheap refined fat high in saturated fat used in place of real cocoa butter or dairy");
-  if ((n.salt100g ?? 0) >= 1.5) problems.push(`salt is high at ${n.salt100g} g per 100 g`);
-  if (!problems.length && (n.saturatedFat100g ?? 0) >= 5) problems.push(`it carries ${n.saturatedFat100g} g of saturated fat per 100 g`);
-  if (problems.length) {
-    const joined = problems.length === 1 ? problems[0]! : `${problems.slice(0, -1).join(", ")} and ${problems.at(-1)}`;
-    return `${(n.sugars100g ?? 0) >= 22.5 ? "A treat, not a snack" : "Worth limiting"}: ${joined}.`;
+  const grams = parseServingGrams(n.servingSize);
+  const factor = grams === undefined ? 1 : grams / 100;
+  const amount = (value: number) => `${Number((value * factor).toFixed(1))} g`;
+  const basis = grams === undefined ? "Per 100 g" : `Each ${Number(grams.toFixed(1))} g serving`;
+  const first = (text.replace(/<[^>]*>/g, "").split(/[,;(]/)[0] ?? "").replace(/^\s*ingredients?\s*:/i, "").trim().toLowerCase();
+  const hasPalm = ingredientsReadable(text) && PALM.test(text);
+  const highSugar = (n.sugars100g ?? 0) >= 22.5;
+  const highSaturates = (n.saturatedFat100g ?? 0) >= 5;
+  const highSalt = (n.salt100g ?? 0) >= 1.5;
+  const facts: string[] = [];
+  const reasons: string[] = [];
+  if (highSugar) {
+    facts.push(`${amount(n.sugars100g!)} of sugar`);
+    reasons.push(REFINED.test(first)
+      ? "frequent sugary snacks increase tooth-decay risk"
+      : "frequent sugary foods can increase tooth-decay risk");
   }
-  if ((n.fibre100g ?? 0) >= 6 || (n.protein100g ?? 0) >= 10) return "A solid choice: real protein or fibre, without heavy sugar, salt or saturated fat.";
-  return "Nothing major to worry about on this label.";
+  if (highSaturates) {
+    facts.push(`${amount(n.saturatedFat100g!)} of saturated fat`);
+    reasons.push("too much saturated fat can raise LDL cholesterol");
+  }
+  if (highSalt && facts.length < 2) {
+    facts.push(`${amount(n.salt100g!)} of salt`);
+    reasons.push("too much salt can raise blood pressure");
+  }
+  if (facts.length) {
+    const palm = hasPalm ? ", with palm fat among the ingredients" : "";
+    return `${basis} has ${facts.join(" and ")}${palm}; ${reasons.join(", and ")}.`;
+  }
+  if (hasPalm) return "It contains palm fat, which adds saturated fat; too much saturated fat can raise LDL cholesterol, so keep an eye on portions.";
+  if (!ingredientsReadable(text)) return "The ingredients are unavailable to verify, so the nutrition figures alone cannot give the full picture.";
+  if ((n.fibre100g ?? 0) >= 6) return `${basis} provides ${amount(n.fibre100g!)} of fibre, which supports digestion and helps make it more filling.`;
+  if ((n.protein100g ?? 0) >= 10) return `${basis} provides ${amount(n.protein100g!)} of protein, which supports muscle maintenance, but the rest of your diet still matters.`;
+  return "The declared figures do not show high sugar, salt or saturated fat, but that alone does not make it a nutritious choice.";
 }
 
 export function productAnswerMarkdown(
