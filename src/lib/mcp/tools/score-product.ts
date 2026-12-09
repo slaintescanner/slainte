@@ -4,7 +4,7 @@ import { mapOffProduct } from "@/services/products/openFoodFactsAdapter";
 import { isIrishProduct } from "@/services/products/irish";
 import { supabaseForUser } from "../supabase";
 import { isExcludedProduct, productScore } from "../product";
-import { scoreCardMarkdown } from "../scoreCard";
+import { productAnswerMarkdown } from "../answer";
 
 const grams = z.number().min(0).max(100);
 
@@ -26,6 +26,7 @@ export default defineTool({
     fibre: grams.optional().describe("Fibre g per 100 g, if declared."),
     protein: grams.describe("Protein g per 100 g."),
     salt: z.number().min(0).max(100).describe("Salt g per 100 g."),
+    servingSize: z.string().trim().max(60).optional().describe("Serving size as printed on the pack, e.g. '2 slices (67 g)'."),
     sourceUrl: z.string().url().max(500).optional().describe("Link to the brand's product page, if known."),
   },
   outputSchema: {
@@ -55,6 +56,7 @@ export default defineTool({
       categories: a.category ?? "",
       ingredients_text: a.ingredients,
       nutriments,
+      ...(a.servingSize ? { serving_size: a.servingSize } : {}),
     };
     const product = mapOffProduct("0000000000000", raw as never);
     if (!product || isExcludedProduct(product)) throw new ToolError("Sláinte only scores food for people.");
@@ -79,7 +81,7 @@ export default defineTool({
     }
 
     const text = result
-      ? scoreCardMarkdown(result.score) + `${a.brand} ${a.name}: ${result.score} out of 100, ${result.band}. ${result.summary ?? ""}`.trim()
+      ? productAnswerMarkdown(product, result)
       : "Not enough label data to score this product.";
     return {
       content: [{ type: "text", text }],

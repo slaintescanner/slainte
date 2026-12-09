@@ -558,6 +558,11 @@
               "maximum": 100,
               "description": "Salt g per 100 g."
             },
+            "servingSize": {
+              "description": "Serving size as printed on the pack, e.g. '2 slices (67 g)'.",
+              "type": "string",
+              "maxLength": 60
+            },
             "sourceUrl": {
               "description": "Link to the brand's product page, if known.",
               "type": "string",

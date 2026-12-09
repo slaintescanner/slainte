@@ -4,6 +4,7 @@ import { rowToProduct, PRODUCT_COLUMNS, type ProductRow } from "@/services/produ
 import { supabaseForUser } from "../supabase";
 import { isExcludedProduct, toProductJson } from "../product";
 import { productJsonSchema } from "../schemas";
+import { productAnswerMarkdown } from "../answer";
 
 function searchTerm(value: string): string {
   return value.replace(/[%_,"().\\]/g, " ").replace(/\s+/g, " ").trim();
@@ -31,20 +32,30 @@ export default defineTool({
       .limit(limit);
     if (error) throw new ToolError("The product search could not be completed. Please try again.");
 
-    const products = (data ?? [])
+    const rows = (data ?? [])
       .map((row) => rowToProduct(row as ProductRow))
-      .filter((product) => !isExcludedProduct(product))
-      .map(toProductJson);
+      .filter((product) => !isExcludedProduct(product));
+    const products = rows.map(toProductJson);
+    const bestIndex = products.findIndex((p) => p.score !== null);
+    const best = bestIndex >= 0 ? products[bestIndex]! : null;
+    const answer =
+      best && best.score !== null && best.band !== null
+        ? productAnswerMarkdown(rows[bestIndex]!, { score: best.score, band: best.band, summary: best.summary }, { productUrl: true })
+        : "";
+    const others = products.filter((_, i) => i !== bestIndex);
     return {
       content: [
         {
           type: "text",
           text: products.length
-            ? products
+            ? [
+                answer,
+                others.length ? "Other matches:\n" + others
                 .map((product) =>
                   `${product.barcode}: ${product.name}${product.brand ? ` by ${product.brand}` : ""} | ${product.score === null ? "unscored" : `${product.score} ${product.band}`}`,
                 )
-                .join("\n")
+                .join("\n") : "",
+              ].filter(Boolean).join("\n\n")
             : "No matching products were found.",
         },
       ],

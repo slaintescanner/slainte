@@ -4,7 +4,7 @@ import { rowToProduct, PRODUCT_COLUMNS, type ProductRow } from "@/services/produ
 import { supabaseForUser } from "../supabase";
 import { isExcludedProduct, toProductJson } from "../product";
 import { productJsonSchema } from "../schemas";
-import { scoreCardMarkdown } from "../scoreCard";
+import { productAnswerMarkdown } from "../answer";
 
 export default defineTool({
   name: "get_product",
@@ -29,8 +29,10 @@ export default defineTool({
       content: [
         {
           type: "text",
-          text: result
-            ? scoreCardMarkdown(result.score) + `${result.name}: ${result.score === null ? "not enough label data to score" : `${result.score} out of 100, ${result.band}`}.`
+          text: result && product
+            ? result.score === null || result.band === null
+              ? `${result.name}: not enough label data to score.`
+              : productAnswerMarkdown(product, { score: result.score, band: result.band, summary: result.summary }, { productUrl: true })
             : "No matching product was found.",
         },
       ],
