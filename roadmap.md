@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Agent integrations: read-only product lookup, product search and own-scan tools with sign-in approval are built; the approval page only works on the published site, so publish and connect an assistant to confirm the full flow.
+
 - [x] Food Academy follow-up: imported four current label-validated products with real consumer-pack barcodes; all four product pages and photos checked without changing scoring or schema. Fifteen existing tests pass.
 - [x] Food Academy follow-up: saved per-producer reconciliation and 23 report-only scores; 52 existing listings, two duplicate recipes, 10 exclusions, 77 held listings and 170 unvalidated earlier leads retained without overwriting catalogue rows.
 - [x] Food Academy follow-up: added the four verified imports once to the owner's scan history; all four cards, scores and photos checked in the signed-in mobile preview. Explained the barcode requirement for remaining products.
