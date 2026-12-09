@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import { resolvePostSignIn, authRedirectUri } from "@/lib/app-origin";
+import { oauthReturnPath } from "@/lib/oauth-return-path";
 import { SláinteLogo } from "@/components/nura/logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -38,8 +39,9 @@ export const Route = createFileRoute("/auth")({
 type Mode = "signup" | "signin" | "forgot";
 
 function safePath(value: string | undefined): string {
-  if (!value || !value.startsWith("/") || value.startsWith("//")) return "/dashboard";
-  return value;
+  if (value === undefined) return "/dashboard";
+  const validated = oauthReturnPath(value);
+  return validated === "/" && value !== "/" ? "/dashboard" : validated;
 }
 
 function AuthPage() {

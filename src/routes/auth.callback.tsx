@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { createFileRoute, useNavigate, useSearch } from "@tanstack/react-router";
 import { z } from "zod";
 import { useSession } from "@/hooks/use-session";
+import { oauthReturnPath } from "@/lib/oauth-return-path";
 import { AppleMark } from "@/components/nura/logo";
 
 const searchSchema = z.object({
@@ -26,8 +27,9 @@ export const Route = createFileRoute("/auth/callback")({
 });
 
 function safePath(value: string | undefined): string {
-  if (!value || !value.startsWith("/") || value.startsWith("//")) return "/dashboard";
-  return value;
+  if (value === undefined) return "/dashboard";
+  const validated = oauthReturnPath(value);
+  return validated === "/" && value !== "/" ? "/dashboard" : validated;
 }
 
 function AuthCallbackPage() {

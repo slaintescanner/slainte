@@ -22,6 +22,7 @@ import { FrontPhotoIdentify } from "@/components/nura/front-photo-identify";
 import { LabelCapture } from "@/components/nura/label-capture";
 import { BetterSwaps } from "@/components/nura/better-swaps";
 import { productShareImage } from "@/lib/productShareImage";
+import { ProductAgentTools } from "@/components/integrations/product-agent-tools";
 
 
 const productQuery = (barcode: string) =>
@@ -150,8 +151,18 @@ function ProductPage() {
       ? calculateFoodScore(product)
       : null;
 
+  const displayedScore = cosmetic ?? supplement ?? score;
+
   return (
     <Shell>
+      <ProductAgentTools
+        barcode={product.barcode}
+        name={shortProductName(product)}
+        brand={product.brand}
+        score={displayedScore?.score ?? null}
+        band={displayedScore?.band ?? null}
+        irish={isIrishProduct(product)}
+      />
       <article className="space-y-8">
         <header className="space-y-5 text-center">
           <ProductImage

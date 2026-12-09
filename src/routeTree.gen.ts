@@ -20,6 +20,7 @@ import { Route as FoodScannerRouteImport } from './routes/food-scanner'
 import { Route as FoodScannerIrelandRouteImport } from './routes/food-scanner-ireland'
 import { Route as HowSlainteWorksRouteImport } from './routes/how-slainte-works'
 import { Route as HowToUseRouteImport } from './routes/how-to-use'
+import { Route as McpRouteImport } from './routes/mcp'
 import { Route as MediaRouteImport } from './routes/media'
 import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as PremiumRouteImport } from './routes/premium'
@@ -30,6 +31,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SovereigntyRouteImport } from './routes/sovereignty'
 import { Route as StoryRouteImport } from './routes/story'
 import { Route as TogetherRouteImport } from './routes/together'
+import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedHistoryRouteImport } from './routes/_authenticated/history'
 import { Route as AuthenticatedPlusRouteImport } from './routes/_authenticated/plus'
@@ -96,6 +98,7 @@ import { Route as SupplementsCreatineRouteImport } from './routes/supplements.cr
 import { Route as SupplementsMineralsRouteImport } from './routes/supplements.minerals'
 import { Route as SupplementsProteinPowderRouteImport } from './routes/supplements.protein-powder'
 import { Route as SupplementsVitaminsRouteImport } from './routes/supplements.vitamins'
+import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as AuthenticatedPlusIndexRouteImport } from './routes/_authenticated/plus.index'
 import { Route as AuthenticatedPlusAssistantRouteImport } from './routes/_authenticated/plus.assistant'
 import { Route as AuthenticatedPlusInsightsRouteImport } from './routes/_authenticated/plus.insights'
@@ -160,6 +163,11 @@ const HowToUseRoute = HowToUseRouteImport.update({
   path: '/how-to-use',
   getParentRoute: () => rootRouteImport,
 } as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MediaRoute = MediaRouteImport.update({
   id: '/media',
   path: '/media',
@@ -210,6 +218,12 @@ const TogetherRoute = TogetherRouteImport.update({
   path: '/together',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Char91DotwellKnownChar93OauthProtectedResourceRoute =
+  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
+    id: '/.well-known/oauth-protected-resource',
+    path: '/.well-known/oauth-protected-resource',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -564,6 +578,11 @@ const SupplementsVitaminsRoute = SupplementsVitaminsRouteImport.update({
   path: '/supplements/vitamins',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
+  id: '/.lovable/oauth/consent',
+  path: '/.lovable/oauth/consent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedPlusIndexRoute = AuthenticatedPlusIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -626,6 +645,7 @@ export interface FileRoutesByFullPath {
   '/food-scanner-ireland': typeof FoodScannerIrelandRoute
   '/how-slainte-works': typeof HowSlainteWorksRoute
   '/how-to-use': typeof HowToUseRoute
+  '/mcp': typeof McpRoute
   '/media': typeof MediaRoute
   '/methodology': typeof MethodologyRoute
   '/premium': typeof PremiumRouteWithChildren
@@ -636,6 +656,7 @@ export interface FileRoutesByFullPath {
   '/sovereignty': typeof SovereigntyRoute
   '/story': typeof StoryRoute
   '/together': typeof TogetherRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/history': typeof AuthenticatedHistoryRoute
   '/plus': typeof AuthenticatedPlusRouteWithChildren
@@ -702,6 +723,7 @@ export interface FileRoutesByFullPath {
   '/food/': typeof FoodIndexRoute
   '/slainte-score/': typeof SlainteScoreIndexRoute
   '/supplements/': typeof SupplementsIndexRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/plus/assistant': typeof AuthenticatedPlusAssistantRoute
   '/plus/insights': typeof AuthenticatedPlusInsightsRoute
   '/plus/offline': typeof AuthenticatedPlusOfflineRoute
@@ -723,6 +745,7 @@ export interface FileRoutesByTo {
   '/food-scanner-ireland': typeof FoodScannerIrelandRoute
   '/how-slainte-works': typeof HowSlainteWorksRoute
   '/how-to-use': typeof HowToUseRoute
+  '/mcp': typeof McpRoute
   '/media': typeof MediaRoute
   '/methodology': typeof MethodologyRoute
   '/premium': typeof PremiumRouteWithChildren
@@ -733,6 +756,7 @@ export interface FileRoutesByTo {
   '/sovereignty': typeof SovereigntyRoute
   '/story': typeof StoryRoute
   '/together': typeof TogetherRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/history': typeof AuthenticatedHistoryRoute
   '/auth/callback': typeof AuthCallbackRoute
@@ -798,6 +822,7 @@ export interface FileRoutesByTo {
   '/food': typeof FoodIndexRoute
   '/slainte-score': typeof SlainteScoreIndexRoute
   '/supplements': typeof SupplementsIndexRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/plus/assistant': typeof AuthenticatedPlusAssistantRoute
   '/plus/insights': typeof AuthenticatedPlusInsightsRoute
   '/plus/offline': typeof AuthenticatedPlusOfflineRoute
@@ -821,6 +846,7 @@ export interface FileRoutesById {
   '/food-scanner-ireland': typeof FoodScannerIrelandRoute
   '/how-slainte-works': typeof HowSlainteWorksRoute
   '/how-to-use': typeof HowToUseRoute
+  '/mcp': typeof McpRoute
   '/media': typeof MediaRoute
   '/methodology': typeof MethodologyRoute
   '/premium': typeof PremiumRouteWithChildren
@@ -831,6 +857,7 @@ export interface FileRoutesById {
   '/sovereignty': typeof SovereigntyRoute
   '/story': typeof StoryRoute
   '/together': typeof TogetherRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/history': typeof AuthenticatedHistoryRoute
   '/_authenticated/plus': typeof AuthenticatedPlusRouteWithChildren
@@ -897,6 +924,7 @@ export interface FileRoutesById {
   '/food/': typeof FoodIndexRoute
   '/slainte-score/': typeof SlainteScoreIndexRoute
   '/supplements/': typeof SupplementsIndexRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/_authenticated/plus/assistant': typeof AuthenticatedPlusAssistantRoute
   '/_authenticated/plus/insights': typeof AuthenticatedPlusInsightsRoute
   '/_authenticated/plus/offline': typeof AuthenticatedPlusOfflineRoute
@@ -920,6 +948,7 @@ export interface FileRouteTypes {
     | '/food-scanner-ireland'
     | '/how-slainte-works'
     | '/how-to-use'
+    | '/mcp'
     | '/media'
     | '/methodology'
     | '/premium'
@@ -930,6 +959,7 @@ export interface FileRouteTypes {
     | '/sovereignty'
     | '/story'
     | '/together'
+    | '/.well-known/oauth-protected-resource'
     | '/dashboard'
     | '/history'
     | '/plus'
@@ -996,6 +1026,7 @@ export interface FileRouteTypes {
     | '/food/'
     | '/slainte-score/'
     | '/supplements/'
+    | '/.lovable/oauth/consent'
     | '/plus/assistant'
     | '/plus/insights'
     | '/plus/offline'
@@ -1017,6 +1048,7 @@ export interface FileRouteTypes {
     | '/food-scanner-ireland'
     | '/how-slainte-works'
     | '/how-to-use'
+    | '/mcp'
     | '/media'
     | '/methodology'
     | '/premium'
@@ -1027,6 +1059,7 @@ export interface FileRouteTypes {
     | '/sovereignty'
     | '/story'
     | '/together'
+    | '/.well-known/oauth-protected-resource'
     | '/dashboard'
     | '/history'
     | '/auth/callback'
@@ -1092,6 +1125,7 @@ export interface FileRouteTypes {
     | '/food'
     | '/slainte-score'
     | '/supplements'
+    | '/.lovable/oauth/consent'
     | '/plus/assistant'
     | '/plus/insights'
     | '/plus/offline'
@@ -1114,6 +1148,7 @@ export interface FileRouteTypes {
     | '/food-scanner-ireland'
     | '/how-slainte-works'
     | '/how-to-use'
+    | '/mcp'
     | '/media'
     | '/methodology'
     | '/premium'
@@ -1124,6 +1159,7 @@ export interface FileRouteTypes {
     | '/sovereignty'
     | '/story'
     | '/together'
+    | '/.well-known/oauth-protected-resource'
     | '/_authenticated/dashboard'
     | '/_authenticated/history'
     | '/_authenticated/plus'
@@ -1190,6 +1226,7 @@ export interface FileRouteTypes {
     | '/food/'
     | '/slainte-score/'
     | '/supplements/'
+    | '/.lovable/oauth/consent'
     | '/_authenticated/plus/assistant'
     | '/_authenticated/plus/insights'
     | '/_authenticated/plus/offline'
@@ -1213,6 +1250,7 @@ export interface RootRouteChildren {
   FoodScannerIrelandRoute: typeof FoodScannerIrelandRoute
   HowSlainteWorksRoute: typeof HowSlainteWorksRoute
   HowToUseRoute: typeof HowToUseRoute
+  McpRoute: typeof McpRoute
   MediaRoute: typeof MediaRoute
   MethodologyRoute: typeof MethodologyRoute
   PremiumRoute: typeof PremiumRouteWithChildren
@@ -1223,6 +1261,7 @@ export interface RootRouteChildren {
   SovereigntyRoute: typeof SovereigntyRoute
   StoryRoute: typeof StoryRoute
   TogetherRoute: typeof TogetherRoute
+  Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   CompareCerealRoute: typeof CompareCerealRoute
   CompareProteinBarsRoute: typeof CompareProteinBarsRoute
   CompareProteinPowderRoute: typeof CompareProteinPowderRoute
@@ -1284,6 +1323,7 @@ export interface RootRouteChildren {
   FoodIndexRoute: typeof FoodIndexRoute
   SlainteScoreIndexRoute: typeof SlainteScoreIndexRoute
   SupplementsIndexRoute: typeof SupplementsIndexRoute
+  DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
@@ -1369,6 +1409,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HowToUseRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/media': {
       id: '/media'
       path: '/media'
@@ -1437,6 +1484,13 @@ declare module '@tanstack/react-router' {
       path: '/together'
       fullPath: '/together'
       preLoaderRoute: typeof TogetherRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.well-known/oauth-protected-resource': {
+      id: '/.well-known/oauth-protected-resource'
+      path: '/.well-known/oauth-protected-resource'
+      fullPath: '/.well-known/oauth-protected-resource'
+      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/dashboard': {
@@ -1901,6 +1955,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SupplementsVitaminsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/.lovable/oauth/consent': {
+      id: '/.lovable/oauth/consent'
+      path: '/.lovable/oauth/consent'
+      fullPath: '/.lovable/oauth/consent'
+      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/plus/': {
       id: '/_authenticated/plus/'
       path: '/'
@@ -2034,6 +2095,7 @@ const rootRouteChildren: RootRouteChildren = {
   FoodScannerIrelandRoute: FoodScannerIrelandRoute,
   HowSlainteWorksRoute: HowSlainteWorksRoute,
   HowToUseRoute: HowToUseRoute,
+  McpRoute: McpRoute,
   MediaRoute: MediaRoute,
   MethodologyRoute: MethodologyRoute,
   PremiumRoute: PremiumRouteWithChildren,
@@ -2044,6 +2106,8 @@ const rootRouteChildren: RootRouteChildren = {
   SovereigntyRoute: SovereigntyRoute,
   StoryRoute: StoryRoute,
   TogetherRoute: TogetherRoute,
+  Char91DotwellKnownChar93OauthProtectedResourceRoute:
+    Char91DotwellKnownChar93OauthProtectedResourceRoute,
   CompareCerealRoute: CompareCerealRoute,
   CompareProteinBarsRoute: CompareProteinBarsRoute,
   CompareProteinPowderRoute: CompareProteinPowderRoute,
@@ -2112,6 +2176,7 @@ const rootRouteChildren: RootRouteChildren = {
   FoodIndexRoute: FoodIndexRoute,
   SlainteScoreIndexRoute: SlainteScoreIndexRoute,
   SupplementsIndexRoute: SupplementsIndexRoute,
+  DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,

@@ -1,0 +1,22 @@
+import { auth, defineMcp } from "@lovable.dev/mcp-js";
+import getProductTool from "./tools/get-product";
+import searchProductsTool from "./tools/search-products";
+import listMyScansTool from "./tools/list-my-scans";
+
+// Vite inlines the stable project ref. The runtime database URL may be a proxy,
+// but OAuth issuer matching requires the direct issuer below.
+const projectRef = import.meta.env["VITE_SUPABASE_PROJECT_ID"] ?? "project-ref-unset";
+
+export default defineMcp({
+  name: "sl-inte",
+  title: "Sláinte",
+  version: "0.1.0",
+  instructions:
+    "Read product ingredients, nutrition and Sláinte Scores, search the catalogue, and read the connected user's own scan history. All tools are read-only.",
+  auth: auth.oauth.issuer({
+    issuer: `https://${projectRef}.supabase.co/auth/v1`,
+    acceptedAudiences: "authenticated",
+    requireOAuthClientClaim: true,
+  }),
+  tools: [getProductTool, searchProductsTool, listMyScansTool],
+});

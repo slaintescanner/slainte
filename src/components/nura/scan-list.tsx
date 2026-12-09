@@ -9,6 +9,10 @@ import { bandFor } from "@/services/score/thresholds";
 import type { ScanRecord } from "@/services/products/types";
 import { isIrishProduct } from "@/services/products/irish";
 import { IrishBadge } from "@/components/nura/irish-badge";
+import { useWebMCP } from "use-webmcp-tool";
+import { runWebMCPTool } from "@/lib/webmcp-telemetry";
+
+const NO_ARGUMENTS = { type: "object", properties: {}, additionalProperties: false } as const;
 
 export function ScanList({
   scans,
@@ -18,6 +22,23 @@ export function ScanList({
   removable?: boolean;
 }) {
   const queryClient = useQueryClient();
+  useWebMCP({
+    name: "list_visible_scans",
+    description: "List the scan cards currently shown on this Sláinte page, including their scores.",
+    inputSchema: NO_ARGUMENTS,
+    annotations: { readOnlyHint: true, untrustedContentHint: true },
+    execute: () =>
+      runWebMCPTool("list_visible_scans", () => {
+        if (scans.length === 0) return "No scans are shown.";
+        const lines = scans.slice(0, 30).map((scan) => {
+          const title = shortProductName({ barcode: scan.barcode, name: scan.productName, brand: scan.brand });
+          const score = typeof scan.score === "number" ? `${scan.score} ${scan.band ?? ""}`.trim() : "unscored";
+          return `${scan.id} | ${scan.barcode} | ${title} | ${score} | ${scan.createdAt}`;
+        });
+        const remaining = scans.length - lines.length;
+        return `${lines.join("\n")}${remaining > 0 ? `\n${remaining} more scans are shown.` : ""}`;
+      }),
+  });
   const remove = useMutation({
     mutationFn: (id: string) => deleteScan({ data: { id } }),
     onSuccess: () => {
