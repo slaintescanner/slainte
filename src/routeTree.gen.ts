@@ -104,6 +104,7 @@ import { Route as AuthenticatedPlusAssistantRouteImport } from './routes/_authen
 import { Route as AuthenticatedPlusInsightsRouteImport } from './routes/_authenticated/plus.insights'
 import { Route as AuthenticatedPlusOfflineRouteImport } from './routes/_authenticated/plus.offline'
 import { Route as AuthenticatedPlusSwapsRouteImport } from './routes/_authenticated/plus.swaps'
+import { Route as ApiPublicScoreCardRouteImport } from './routes/api/public/score-card'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
@@ -611,6 +612,11 @@ const AuthenticatedPlusSwapsRoute = AuthenticatedPlusSwapsRouteImport.update({
   path: '/swaps',
   getParentRoute: () => AuthenticatedPlusRoute,
 } as any)
+const ApiPublicScoreCardRoute = ApiPublicScoreCardRouteImport.update({
+  id: '/api/public/score-card',
+  path: '/api/public/score-card',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -728,6 +734,7 @@ export interface FileRoutesByFullPath {
   '/plus/insights': typeof AuthenticatedPlusInsightsRoute
   '/plus/offline': typeof AuthenticatedPlusOfflineRoute
   '/plus/swaps': typeof AuthenticatedPlusSwapsRoute
+  '/api/public/score-card': typeof ApiPublicScoreCardRoute
   '/plus/': typeof AuthenticatedPlusIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -827,6 +834,7 @@ export interface FileRoutesByTo {
   '/plus/insights': typeof AuthenticatedPlusInsightsRoute
   '/plus/offline': typeof AuthenticatedPlusOfflineRoute
   '/plus/swaps': typeof AuthenticatedPlusSwapsRoute
+  '/api/public/score-card': typeof ApiPublicScoreCardRoute
   '/plus': typeof AuthenticatedPlusIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -929,6 +937,7 @@ export interface FileRoutesById {
   '/_authenticated/plus/insights': typeof AuthenticatedPlusInsightsRoute
   '/_authenticated/plus/offline': typeof AuthenticatedPlusOfflineRoute
   '/_authenticated/plus/swaps': typeof AuthenticatedPlusSwapsRoute
+  '/api/public/score-card': typeof ApiPublicScoreCardRoute
   '/_authenticated/plus/': typeof AuthenticatedPlusIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -1031,6 +1040,7 @@ export interface FileRouteTypes {
     | '/plus/insights'
     | '/plus/offline'
     | '/plus/swaps'
+    | '/api/public/score-card'
     | '/plus/'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
@@ -1130,6 +1140,7 @@ export interface FileRouteTypes {
     | '/plus/insights'
     | '/plus/offline'
     | '/plus/swaps'
+    | '/api/public/score-card'
     | '/plus'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
@@ -1231,6 +1242,7 @@ export interface FileRouteTypes {
     | '/_authenticated/plus/insights'
     | '/_authenticated/plus/offline'
     | '/_authenticated/plus/swaps'
+    | '/api/public/score-card'
     | '/_authenticated/plus/'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
@@ -1324,6 +1336,7 @@ export interface RootRouteChildren {
   SlainteScoreIndexRoute: typeof SlainteScoreIndexRoute
   SupplementsIndexRoute: typeof SupplementsIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
+  ApiPublicScoreCardRoute: typeof ApiPublicScoreCardRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
@@ -1997,6 +2010,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPlusSwapsRouteImport
       parentRoute: typeof AuthenticatedPlusRoute
     }
+    '/api/public/score-card': {
+      id: '/api/public/score-card'
+      path: '/api/public/score-card'
+      fullPath: '/api/public/score-card'
+      preLoaderRoute: typeof ApiPublicScoreCardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -2177,6 +2197,7 @@ const rootRouteChildren: RootRouteChildren = {
   SlainteScoreIndexRoute: SlainteScoreIndexRoute,
   SupplementsIndexRoute: SupplementsIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
+  ApiPublicScoreCardRoute: ApiPublicScoreCardRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,

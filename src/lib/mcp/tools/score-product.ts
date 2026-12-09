@@ -4,6 +4,7 @@ import { mapOffProduct } from "@/services/products/openFoodFactsAdapter";
 import { isIrishProduct } from "@/services/products/irish";
 import { supabaseForUser } from "../supabase";
 import { isExcludedProduct, productScore } from "../product";
+import { scoreCardMarkdown } from "../scoreCard";
 
 const grams = z.number().min(0).max(100);
 
@@ -78,7 +79,7 @@ export default defineTool({
     }
 
     const text = result
-      ? `${a.brand} ${a.name}: ${result.score} out of 100, ${result.band}. ${result.summary ?? ""}`.trim()
+      ? scoreCardMarkdown(result.score) + `${a.brand} ${a.name}: ${result.score} out of 100, ${result.band}. ${result.summary ?? ""}`.trim()
       : "Not enough label data to score this product.";
     return {
       content: [{ type: "text", text }],
