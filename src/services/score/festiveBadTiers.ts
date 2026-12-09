@@ -61,3 +61,11 @@ export function festiveBadTierCeiling(product: Product, existingCeiling: number)
   }
   return null;
 }
+
+/**
+ * Owner-reviewed sauces whose sugar content earns a fixed score below the
+ * general condiment cap. Barcode-scoped so other sauces keep their scores.
+ */
+export const REVIEWED_SAUCE_SCORES: Record<string, number> = {
+  "5000157140869": 21, // Heinz Tomato Ketchup (22.8 g sugar per 100 g)
+};

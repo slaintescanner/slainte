@@ -52,3 +52,8 @@ test("reviewed holiday tubs drop to the deep Bad tier", () => {
   assert.equal(Object.keys(HOLIDAY_TUB_SCORES).length, 10);
   assert.equal(tub("5000159542753", 55), 12);
 });
+
+test("Heinz Tomato Ketchup is reviewed at 21", async () => {
+  const { REVIEWED_SAUCE_SCORES } = await import("./festiveBadTiers");
+  assert.equal(REVIEWED_SAUCE_SCORES["5000157140869"], 21);
+});

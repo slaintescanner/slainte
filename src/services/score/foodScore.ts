@@ -3,7 +3,7 @@ import { isPetFood } from "@/services/products/petFood";
 import { claimsPalmOilFree } from "./summary";
 import { reviewedFestiveCeiling } from "./festiveGroup";
 import { festiveFruitPuddingCeiling } from "./festiveFruitPudding";
-import { festiveBadTierCeiling } from "./festiveBadTiers";
+import { festiveBadTierCeiling, REVIEWED_SAUCE_SCORES } from "./festiveBadTiers";
 import { irishChocolateScore } from "./irishChocolateTiers";
 import { isArtisanButterConfectionery, wholeFoodTreatScore, wholeVegCrispScore } from "./wholeFoodTreat";
 import { processedYogurtReasons } from "./processedReasons";
@@ -630,6 +630,8 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
   const doubleSweetenedYogurt = isDoubleSweetenedProcessedYogurt(product, sweeteners.length, industrial.length);
   if (doubleSweetenedYogurt) ceilings.push(SCORE_CAPS.sweetenedYogurtMax);
   if (isDenseCondiment(product)) ceilings.push(SCORE_CAPS.condimentMax);
+  const reviewedSauce = REVIEWED_SAUCE_SCORES[product.barcode];
+  if (reviewedSauce !== undefined) ceilings.push(reviewedSauce);
   if (isDenseSnack(product)) ceilings.push(SCORE_CAPS.snackMax);
   if (isDenseSweetBakery(product)) {
     const n = product.nutriments;
