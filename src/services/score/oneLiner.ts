@@ -114,6 +114,11 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   "5026489483962": "Crunchy chickpea crisps with no artificial additives, though keep an eye on the salt.",
   "5060878780423": "Crunchy chickpea crisps with no artificial additives, though keep an eye on the salt.",
   "5060088709689": "Plenty of plant protein, but held together with syrups, raw cane sugar and palm oil.",
+  // The Merry Mill, Laois. Internal codes until real pack barcodes are scanned.
+  "2000000000060": "Proper organic oats grown and milled in Laois. Bags of fibre and not an additive in sight.",
+  "2000000000077": "Proper organic oats grown and milled in Laois. Bags of fibre and not an additive in sight.",
+  "2000000000084": "Oats tumbled with chia, sunflower and flax seeds, and that is your lot.",
+  "2000000000091": "Just oats and seeds ready for the loaf tin, straight from an Irish family mill.",
 };
 
 /** Everything the pack calls itself, lowercased, for the claim rules. */
