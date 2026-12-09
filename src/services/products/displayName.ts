@@ -26,6 +26,10 @@ const VERIFIED_FLAVOUR_TITLES: Record<string, string> = {
   "0299001000119": "Salted Caramel Ice Cream",
   "0299001000157": "Irish Coffee Ice Cream",
   "5391547820004": "Irish Ice Cream",
+  "2000000000060": "Gluten Free Porridge Oats (5kg)",
+  "2000000000077": "Gluten Free Porridge Oats",
+  "2000000000084": "Organic Overnight Oats",
+  "2000000000091": "Gluten Free Bread Mix",
 };
 
 function bare(part: string): string {
