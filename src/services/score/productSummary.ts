@@ -61,13 +61,13 @@ const PRODUCT_SUMMARIES: Record<string, string> = {
   "2000000000053":
     "Peanut butter, oats, whey and 7% collagen give it 26.6 g of protein per 100 g. Low in salt and additive free, with honey and dark chocolate behind the 18 g of sugar.",
   "2000000000060":
-    "Nothing but organic gluten free porridge oats, with 10.8 g of fibre per 100 g and no added sugar or salt, from an Irish mill.",
+    "Proper organic oats grown and milled in Laois. Bags of fibre, zero sugar or salt, and not an additive in sight.",
   "2000000000077":
-    "Nothing but organic gluten free porridge oats, with 10.8 g of fibre per 100 g and no added sugar or salt, from an Irish mill.",
+    "Proper organic oats grown and milled in Laois. Bags of fibre, zero sugar or salt, and not an additive in sight.",
   "2000000000084":
-    "Oats with chia, sunflower and flax seeds give it 14.6 g of fibre per 100 g, with no added sugar and nothing artificial.",
+    "Oats tumbled with chia, sunflower and flax seeds, and that is your lot. Massive on fibre with no added sugar or artificial junk.",
   "2000000000091":
-    "A dry mix of oats, chia, sunflower and flax seeds with 14.6 g of fibre per 100 g and no additives, from an Irish mill.",
+    "Just oats and seeds ready for the loaf tin. Heaps of fibre and clean as a whistle, straight from an Irish family mill.",
 };
 
 export function productSummary(barcode: string | undefined): string | undefined {
