@@ -26,7 +26,10 @@ export function Steps() {
   return (
     <Section tone="card" className="relative overflow-hidden">
       <Reveal className="mx-auto max-w-2xl text-center">
-        <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
+        <h2 className="text-3xl font-extrabold leading-tight text-primary sm:text-4xl">
+          How the Sláinte scanner actually works
+        </h2>
+        <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
           Scan a product and get an instant Sláinte Score from 0 to 100.
         </p>
       </Reveal>
