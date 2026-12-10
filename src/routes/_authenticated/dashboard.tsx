@@ -1,12 +1,14 @@
-import { Suspense } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { ScanLine } from "lucide-react";
+import { ScanLine, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Header } from "@/components/nura/header";
 import { listScans } from "@/services/products/products.functions";
 import { ScanList } from "@/components/nura/scan-list";
+import { filterScansByQuery } from "@/services/products/scanSearch";
 
 const scansQuery = queryOptions({
   queryKey: ["scans"],
@@ -70,18 +72,85 @@ function Dashboard() {
 function RecentScans() {
   const { data: scans } = useSuspenseQuery(scansQuery);
   const recent = scans.slice(0, 6);
+  const [searching, setSearching] = useState(false);
+  const [query, setQuery] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (searching) inputRef.current?.focus();
+  }, [searching]);
+
+  // Searching covers the whole history, not just the six shown by default.
+  const matches = useMemo(
+    () => (searching && query.trim() ? filterScansByQuery(scans, query) : null),
+    [searching, query, scans],
+  );
+
+  function closeSearch() {
+    setSearching(false);
+    setQuery("");
+  }
+
   return (
     <>
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-3">
         <h2 className="text-lg font-bold sm:text-xl">Recent scans</h2>
-        {scans.length > recent.length && (
-          <Link to="/history" className="text-sm font-bold underline underline-offset-4">
-            See all
-          </Link>
-        )}
+        <div className="flex items-center gap-1">
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label="Search your scans"
+            aria-expanded={searching}
+            title="Search your scans"
+            onClick={() => (searching ? closeSearch() : setSearching(true))}
+            className="size-9 text-muted-foreground hover:text-foreground [&_svg]:size-4"
+          >
+            {searching ? <X aria-hidden="true" /> : <Search aria-hidden="true" />}
+          </Button>
+          {scans.length > recent.length && (
+            <Link to="/history" className="px-1 text-sm font-bold underline underline-offset-4">
+              See all
+            </Link>
+          )}
+        </div>
       </div>
+
+      {searching && (
+        <div className="pt-4">
+          <label className="sr-only" htmlFor="scan-search">
+            Search your scans
+          </label>
+          <Input
+            id="scan-search"
+            ref={inputRef}
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") closeSearch();
+            }}
+            placeholder="Search your scans"
+            className="h-11 rounded-full bg-card px-4 text-base"
+          />
+        </div>
+      )}
+
       <div className="pt-6">
-        <ScanList scans={recent} removable />
+        {matches === null ? (
+          <ScanList scans={recent} removable />
+        ) : matches.length === 0 ? (
+          <p className="rounded-2xl border border-dashed border-border bg-card p-8 text-center text-base text-muted-foreground">
+            No scans match "{query.trim()}".
+          </p>
+        ) : (
+          <>
+            <p className="pb-4 text-sm text-muted-foreground">
+              {matches.length === 1 ? "1 match" : `${matches.length} matches`} in your scans
+            </p>
+            <ScanList scans={matches} removable />
+          </>
+        )}
       </div>
     </>
   );
