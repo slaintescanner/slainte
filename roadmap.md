@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Bánór five-product import: published INCI calculated at 92, 88, 91, 92 and 82, all Excellent; official photos saved and label evidence retained. Awaiting owner choice of internal catalogue codes or real pack barcodes before catalogue/history writes. Scrub uses maker collection INCI; lip balm uses The Skin Nerd full INCI; 1 litre oil uses the maker-confirmed same 100 ml formulation.
+
 - [ ] Agent integrations: read-only product lookup, product search and own-scan tools with sign-in approval are built; the approval page only works on the published site, so publish and connect an assistant to confirm the full flow.
 
 - [x] Food Academy follow-up: imported four current label-validated products with real consumer-pack barcodes; all four product pages and photos checked without changing scoring or schema. Fifteen existing tests pass.
