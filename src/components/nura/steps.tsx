@@ -16,9 +16,7 @@ export function Steps() {
         <h2 className="text-3xl font-extrabold leading-tight text-primary sm:text-4xl">
           How the Sláinte scanner actually works
         </h2>
-        <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-          Scan a product and get an instant Sláinte Score from 0 to 100.
-        </p>
+        <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">{"\n"}</p>
       </Reveal>
       <div className="mt-14 grid gap-4 sm:grid-cols-3">
         {steps.map((step, index) => (
