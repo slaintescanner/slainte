@@ -27,6 +27,7 @@ import { energyHook } from "./energyHook";
  * the rule list cannot say what makes that exact product worth saying.
  */
 const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
+  "5391530050890": "Unflavoured whey concentrate and isolate with lecithin to help it mix, and no added sugar.",
   // Cully & Sully Vegetable Soup 400 g.
   "5391511420346": "Carrots, spuds, leeks and real butter. A grand bowl of soup on a cold day.",
   "0299001000126": "Irish sheep milk and jojoba for hands that have been through it.",

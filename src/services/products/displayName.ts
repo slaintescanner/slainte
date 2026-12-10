@@ -17,6 +17,7 @@ const SPEC_TAIL = /^(fat|fats|sugar|sugars|salt|alcohol|abv)$/i;
 const SPEC = /^\d+([.,]\d+)?\s*(%|g|kg|ml|l|cl|oz|kcal)?$/i;
 
 const VERIFIED_FLAVOUR_TITLES: Record<string, string> = {
+  "5391530050890": "Unflavoured Whey Protein",
   "5391525160030": "Dark Chocolate Corn Cakes",
   "0299001000065": "Vanilla Bean Ice Cream",
   "0299001000072": "Atlantic Sea Salt Ice Cream",

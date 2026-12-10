@@ -9,6 +9,8 @@ import { dynamicSummary } from "./dynamicCopy";
  * written from their own label instead.
  */
 const PRODUCT_SUMMARIES: Record<string, string> = {
+  "5391530050890":
+    "A blend of whey concentrate and isolate with sunflower and soya lecithin. The maker declares 26 g of protein per 30 g scoop, with no added sugar, 0.5 g saturated fat and 0.3 g salt per 100 g. Contains milk and soya.",
   // Emerald Irish Ice Cream. Sugars and saturates estimated from declared carbs and fat except Vanilla Bean.
   "0299001000065":
     "Whole milk and cream make up over two thirds of the tub, with egg yolk and real vanilla beans. No palm or vegetable fat, just sugar and a stabiliser, so it is an honest treat.",
