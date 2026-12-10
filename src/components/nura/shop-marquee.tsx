@@ -6,8 +6,13 @@ const NAMES: Record<string, string> = {
   centra: "Centra", spar: "Spar", boots: "Boots", hollandbarrett: "Holland & Barrett", mccabes: "McCabes Pharmacy", dealz: "Dealz",
 };
 
+const SQUARE = new Set(["lidl", "aldi", "mccabes"]);
+
 const logos = ORDER.flatMap((id) => {
-  const entry = Object.entries(files).find(([path]) => path.endsWith(`shop-${id}.png.asset.json`));
+  const all = Object.entries(files);
+  const entry =
+    all.find(([path]) => path.endsWith(`logo-${id}.png.asset.json`)) ??
+    all.find(([path]) => path.endsWith(`shop-${id}.png.asset.json`));
   return entry ? [{ id, url: entry[1].default.url, name: NAMES[id] ?? id }] : [];
 });
 
@@ -19,7 +24,7 @@ export function ShopMarquee() {
           {[0, 1].map((copy) =>
             logos.map((l) => (
               <li key={`${copy}-${l.id}`} className="shrink-0 px-8 sm:px-16" aria-hidden={copy === 1}>
-                <img src={l.url} alt={copy === 0 ? l.name : ""} loading="lazy" className="h-5 w-auto" />
+                <img src={l.url} alt={copy === 0 ? l.name : ""} loading="lazy" className={`w-auto opacity-60 ${SQUARE.has(l.id) ? "h-9" : l.id === "dunnes" ? "h-7" : "h-5"}`} />
               </li>
             )),
           )}
