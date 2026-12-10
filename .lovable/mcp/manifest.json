@@ -476,7 +476,7 @@
       {
         "name": "score_product",
         "title": "Score a product from its label",
-        "description": "Calculate the Sláinte Score for any food from its pack label, no barcode needed. The label is also queued for review so the product can join the catalogue when someone scans it.",
+        "description": "Calculate the Sláinte Score from a pack label, no barcode needed. Works for food, skincare and personal care (ingredients only, leave nutrition out) and supplements (capsules, tablets, gummies, powders; ingredients plus any nutrition shown). The label is also queued for review so the product can join the catalogue when someone scans it.",
         "annotations": {
           "readOnlyHint": false,
           "destructiveHint": false,
@@ -500,7 +500,7 @@
               "description": "Brand on the pack."
             },
             "category": {
-              "description": "Product type, e.g. protein balls, crisps, yogurt.",
+              "description": "Product type, e.g. protein balls, crisps, yogurt, eye mask, serum, capsules. Always set it for skincare and supplements.",
               "type": "string",
               "maxLength": 80
             },
@@ -511,34 +511,34 @@
               "description": "Full ingredient list exactly as printed."
             },
             "energyKcal": {
+              "description": "Energy in kcal per 100 g or 100 ml.",
               "type": "number",
               "minimum": 0,
-              "maximum": 900,
-              "description": "Energy in kcal per 100 g or 100 ml."
+              "maximum": 900
             },
             "fat": {
+              "description": "Fat g per 100 g.",
               "type": "number",
               "minimum": 0,
-              "maximum": 100,
-              "description": "Fat g per 100 g."
+              "maximum": 100
             },
             "saturatedFat": {
+              "description": "Saturates g per 100 g.",
               "type": "number",
               "minimum": 0,
-              "maximum": 100,
-              "description": "Saturates g per 100 g."
+              "maximum": 100
             },
             "carbohydrates": {
+              "description": "Carbohydrate g per 100 g.",
               "type": "number",
               "minimum": 0,
-              "maximum": 100,
-              "description": "Carbohydrate g per 100 g."
+              "maximum": 100
             },
             "sugars": {
+              "description": "Sugars g per 100 g.",
               "type": "number",
               "minimum": 0,
-              "maximum": 100,
-              "description": "Sugars g per 100 g."
+              "maximum": 100
             },
             "fibre": {
               "description": "Fibre g per 100 g, if declared.",
@@ -547,16 +547,16 @@
               "maximum": 100
             },
             "protein": {
+              "description": "Protein g per 100 g.",
               "type": "number",
               "minimum": 0,
-              "maximum": 100,
-              "description": "Protein g per 100 g."
+              "maximum": 100
             },
             "salt": {
+              "description": "Salt g per 100 g.",
               "type": "number",
               "minimum": 0,
-              "maximum": 100,
-              "description": "Salt g per 100 g."
+              "maximum": 100
             },
             "servingSize": {
               "description": "Serving size as printed on the pack, e.g. '2 slices (67 g)'.",
@@ -577,14 +577,7 @@
           "required": [
             "name",
             "brand",
-            "ingredients",
-            "energyKcal",
-            "fat",
-            "saturatedFat",
-            "carbohydrates",
-            "sugars",
-            "protein",
-            "salt"
+            "ingredients"
           ]
         },
         "outputSchema": {
