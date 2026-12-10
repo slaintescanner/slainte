@@ -22,7 +22,7 @@ export function ShopMarquee() {
           {[0, 1].map((copy) =>
             logos.map((l) => (
               <li key={`${copy}-${l.id}`} className="shrink-0 px-8 sm:px-16" aria-hidden={copy === 1}>
-                <img src={l.url} alt={copy === 0 ? l.name : ""} loading="lazy" className="h-8 w-auto sm:h-11" />
+                <img src={l.url} alt={copy === 0 ? l.name : ""} loading="lazy" className="h-5 w-auto" />
               </li>
             )),
           )}
