@@ -14,7 +14,7 @@ const logos = ORDER.flatMap((id) => {
 export function ShopMarquee() {
   return (
     <section className="bg-background py-12 sm:py-16" aria-labelledby="shops-heading">
-      <h2 id="shops-heading" className="px-5 text-center text-2xl font-extrabold text-primary sm:text-3xl">
+      <h2 id="shops-heading" className="px-5 text-center text-lg font-extrabold text-primary sm:text-xl">
         Scan products from your <span className="text-accent">favourite shops.</span>
       </h2>
       <div className="shop-marquee mt-10 overflow-hidden">
