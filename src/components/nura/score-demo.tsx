@@ -1,13 +1,19 @@
 import { Beaker, Box, Leaf } from "lucide-react";
 import { Reveal, Section } from "./section";
+import allreal from "@/assets/packs/allreal.webp.asset.json";
+import flahavans from "@/assets/packs/flahavans.webp.asset.json";
+import fulfil from "@/assets/packs/fulfil.webp.asset.json";
+import glenisk from "@/assets/packs/glenisk.webp.asset.json";
+import krave from "@/assets/packs/krave.webp.asset.json";
+import naturevalley from "@/assets/packs/naturevalley.webp.asset.json";
 
 const products = [
-  { name: "Kellogg's Krave Milk Chocolate", score: 24 },
-  { name: "Fulfil Chocolate Brownie", score: 24 },
-  { name: "Nature Valley Protein Peanut", score: 45 },
-  { name: "Glenisk Raspberry Organic Yogurt", score: 64 },
-  { name: "All Real Almond Vanilla", score: 74 },
-  { name: "Flahavan's Organic Porridge Oats", score: 92 },
+  { name: "Kellogg's Krave Milk Chocolate", score: 24, img: krave.url },
+  { name: "Fulfil Chocolate Brownie", score: 24, img: fulfil.url },
+  { name: "Nature Valley Protein Peanut", score: 45, img: naturevalley.url },
+  { name: "Glenisk Raspberry Organic Yogurt", score: 64, img: glenisk.url },
+  { name: "All Real Almond Vanilla", score: 74, img: allreal.url },
+  { name: "Flahavan's Organic Porridge Oats", score: 92, img: flahavans.url },
 ];
 
 const flags = [
@@ -46,7 +52,8 @@ export function ScoreDemo() {
         <Reveal>
           <ul className="space-y-5">
             {products.map((p) => (
-              <li key={p.name} className="grid grid-cols-[minmax(0,9rem)_1fr_2.5rem] items-center gap-4 sm:grid-cols-[minmax(0,12rem)_1fr_2.5rem]">
+              <li key={p.name} className="grid grid-cols-[3.5rem_minmax(0,7rem)_1fr_2.5rem] items-center gap-3 sm:grid-cols-[4.5rem_minmax(0,11rem)_1fr_2.5rem] sm:gap-4">
+                <img src={p.img} alt="" loading="lazy" width={72} height={48} className="h-12 w-full object-contain" />
                 <span className="min-w-0 text-sm font-bold leading-snug text-primary">{p.name}</span>
                 <span className="h-3 rounded-full bg-muted">
                   <span className={`block h-3 rounded-full ${barColour(p.score)}`} style={{ width: `${p.score}%` }} />
@@ -60,14 +67,13 @@ export function ScoreDemo() {
 
       <div className="mt-20 grid items-center gap-12 lg:grid-cols-2">
         <Reveal>
-          <div className="relative mx-auto max-w-md rounded-3xl bg-card p-6 shadow-lift">
-            <div className="flex items-baseline justify-between gap-3">
-              <p className="min-w-0 font-extrabold text-primary">Kellogg's Krave Milk Chocolate</p>
-              <p className="shrink-0 rounded-full bg-risk-high/10 px-3 py-1 font-extrabold text-risk-high">
-                24<span className="text-sm text-muted-foreground">/100</span>
-              </p>
-            </div>
-            <ul className="mt-5 divide-y divide-border">
+          <div className="relative mx-auto flex max-w-xl items-end pt-14">
+            <img src={krave.url} alt="Kellogg's Krave Milk Chocolate cereal box" loading="lazy" width={268} height={360} className="relative z-0 w-36 shrink-0 drop-shadow-xl sm:w-48" />
+            <p className="absolute left-28 top-0 z-20 rounded-2xl bg-risk-high/10 px-4 py-1.5 text-3xl font-extrabold text-risk-high sm:left-40">
+              24<span className="text-lg text-primary">/100</span>
+            </p>
+            <div className="relative z-10 -ml-4 mb-2 min-w-0 flex-1 rounded-3xl bg-card p-5 shadow-lift">
+            <ul className="divide-y divide-border">
               {flags.map((f) => (
                 <li key={f.label} className="flex items-center gap-4 py-3">
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-surface text-primary">
@@ -79,6 +85,7 @@ export function ScoreDemo() {
                 </li>
               ))}
             </ul>
+            </div>
           </div>
         </Reveal>
         <Reveal>
