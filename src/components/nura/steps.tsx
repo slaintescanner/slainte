@@ -5,9 +5,9 @@ import { SCORE_BANDS } from "@/services/score/thresholds";
 import { Reveal, Section } from "./section";
 
 const steps: Array<{ number: string; title: string; copy: string; image: string }> = [
-  { number: "01", title: "Scan", copy: "Point your phone at a product.", image: milkCarton },
-  { number: "02", title: "Score", copy: "Sláinte gives it a score from 0 to 100.", image: carrotScore },
-  { number: "03", title: "Understand", copy: "See what matters and why.", image: potatoMagnify },
+  { number: "01", title: "Scan your food", copy: "Point your camera at a barcode\nand discover what's really inside\nthe products you buy.", image: milkCarton },
+  { number: "02", title: "Understand your score", copy: "Get a Sláinte Score out of 100.\nWith a clear breakdown of nutrition,\ningredients, additives and processing.", image: carrotScore },
+  { number: "03", title: "Discover better swaps", copy: "Not happy with the score?\nFind higher scoring alternatives\nand see exactly why they score better.", image: potatoMagnify },
 ];
 
 const widths = ["100%", "72%", "48%", "26%"];
