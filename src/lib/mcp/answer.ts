@@ -1,4 +1,5 @@
-import { meetsFoodMinimumData } from "@/services/score/foodScore";
+import { isCosmeticProduct } from "@/services/score/cosmeticScore";
+import { isSupplementProduct } from "@/services/score/supplementScore";
 /**
  * The default Markdown answer assistants show for one product. Display only:
  * it reads the score already calculated and never changes it.
@@ -107,7 +108,7 @@ export function productAnswerMarkdown(
   if (options.productUrl && /^\d{6,14}$/.test(product.barcode)) {
     lines.push(`*[Full breakdown on Sláinte →](${SITE_ORIGIN}/product/${product.barcode})*`, "");
   }
-  if (!meetsFoodMinimumData(product)) {
+  if (isCosmeticProduct(product) || isSupplementProduct(product)) {
     // Skincare and supplements: no nutrition panel, so no macro table or food additive line.
     lines.push(`**Bottom line** · ${score.summary ?? "Scored from the full ingredient list."}`);
     return lines.join("\n");
