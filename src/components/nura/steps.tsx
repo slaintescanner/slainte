@@ -24,7 +24,7 @@ const levels = SCORE_BANDS.map((entry, index) => ({
 
 export function Steps() {
   return (
-    <Section tone="card" className="relative overflow-hidden">
+    <Section tone="card" className="relative overflow-hidden pt-6 sm:pt-8">
       <Reveal className="mx-auto max-w-2xl text-center">
         <h2 className="text-3xl font-extrabold leading-tight text-primary sm:text-4xl">
           How the Sláinte scanner actually works
