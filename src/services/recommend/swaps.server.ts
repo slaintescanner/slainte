@@ -21,6 +21,8 @@ import {
   type Swap,
 } from "./engine";
 import { crispShelf } from "@/services/products/crispCategory";
+import { isIrishProduct } from "@/services/products/irish";
+import { IRISH_PROTEIN_ORIGINAL, IRISH_PROTEIN_CANDIDATES, qualifiesIrishProteinSwap, diverseProteinSwaps } from "./irishProteinSwaps";
 export type { Swap } from "./engine";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -90,9 +92,9 @@ type Stored = {
 const STORED = "id, barcode, product_name, brand, image_url, subcategory_id, slainte_score, slainte_band, category_confidence, irish_available, nutrition_profile";
 
 /** Stored profile, or build and save one from the catalogue row. */
-async function ensureProfile(db: Db, barcode: string): Promise<Stored | null> {
+async function ensureProfile(db: Db, barcode: string, reviewedShelf?: SwapCategory): Promise<Stored | null> {
   const found = await db.from("recommendation_products").select(STORED).eq("barcode", barcode).maybeSingle();
-  if (found.data) {
+  if (found.data && !reviewedShelf) {
     const stored = found.data as Stored;
     const snack = crispShelf({ name: stored.product_name, brand: stored.brand });
     const ctx = snack ? await context(db) : null;
@@ -112,7 +114,7 @@ async function ensureProfile(db: Db, barcode: string): Promise<Stored | null> {
   if (!row.data) return null;
   const product = rowToProduct(row.data as unknown as ProductRow);
   const ctx = await context(db);
-  const match = categorise(product, ctx.categories);
+  const match = reviewedShelf ? { category: reviewedShelf, confidence: "high" as const } : categorise(product, ctx.categories);
   const profile = profileOf(product);
   if (!match || !profile) return null;
   const saved = await db
@@ -162,6 +164,34 @@ export type SwapResult = {
 const NOT_IN_IRELAND = /\b(asda|sainsbury'?s?|morrisons|waitrose|co-?op|great value|kroger|walmart|carrefour|auchan|leclerc|intermarch[eé])\b/i;
 
 export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS, country = "IE"): Promise<SwapResult> {
+  if (barcode === IRISH_PROTEIN_ORIGINAL && country === "IE") {
+    const ctx = await context(db);
+    const shelf = ctx.categories.find((c) => c.slug === "protein_bars" && c.root === "bars")
+      ?? ctx.categories.find((c) => c.slug === "protein_bars");
+    if (shelf) {
+      // Refresh only this reviewed pool through the current product-page scorer.
+      // Balls can serve the same snack purpose, but must retain at least 80% protein.
+      const original = await ensureProfile(db, barcode, shelf);
+      if (original?.slainte_score != null) {
+        const pool = await Promise.all(IRISH_PROTEIN_CANDIDATES.map((code) => ensureProfile(db, code, shelf)));
+        const eligible = pool.filter((c): c is Stored => c !== null
+          && isIrishProduct(c) && qualifiesIrishProteinSwap(original.nutrition_profile, c.nutrition_profile));
+        const ranked = diverseProteinSwaps(eligible.sort((a, b) => swapPriority(b, country) - swapPriority(a, country)
+          || a.barcode.localeCompare(b.barcode))).slice(0, limit);
+        return {
+          status: ranked.length ? "ok" : "no_match",
+          shelf: "Protein snacks",
+          original: { score: original.slainte_score, band: original.slainte_band ?? "" },
+          swaps: ranked.map((c) => ({
+            barcode: c.barcode, name: c.product_name, brand: c.brand, imageUrl: c.image_url,
+            score: c.slainte_score ?? 0, band: c.slainte_band ?? "",
+            gain: (c.slainte_score ?? 0) - original.slainte_score!,
+            reasons: reasonsFor(original.nutrition_profile, c.nutrition_profile, ctx.templates),
+          })),
+        };
+      }
+    }
+  }
   const original = await ensureProfile(db, barcode);
   // Only offer swaps when we're sure which shelf the product is on.
   if (!original || !original.subcategory_id || original.slainte_score === null || original.category_confidence !== "high") {
