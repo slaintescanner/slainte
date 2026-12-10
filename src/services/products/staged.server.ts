@@ -12,7 +12,7 @@ export interface StagedRow {
 }
 
 /** Finds a verified product waiting for its barcode that matches the pack front. */
-export async function findStagedProduct(read: { brand?: string | undefined; productName: string }) {
+export async function findStagedProduct(read: { brand?: string | undefined; productName: string; sizeText?: string | undefined }) {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data, error } = await supabaseAdmin
     .from("staged_products")

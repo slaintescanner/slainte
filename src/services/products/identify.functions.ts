@@ -239,7 +239,7 @@ export const identifyFromPhoto = createServerFn({ method: "POST" })
     // 2. Verified products already waiting for their barcode.
     try {
       const { findStagedProduct, linkStagedProduct } = await import("./staged.server");
-      const staged = await findStagedProduct({ ...(brand ? { brand } : {}), productName });
+      const staged = await findStagedProduct({ ...(brand ? { brand } : {}), productName, ...(front.sizeText ? { sizeText: front.sizeText } : {}) });
       if (staged) {
         const raw: Record<string, unknown> = {
           code: barcode,

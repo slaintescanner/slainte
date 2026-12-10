@@ -1,6 +1,7 @@
 # Roadmap
 
-- [ ] Bánór five-product import: published INCI calculated at 92, 88, 91, 92 and 82, all Excellent; official photos saved and label evidence retained. Awaiting owner choice of internal catalogue codes or real pack barcodes before catalogue/history writes. Scrub uses maker collection INCI; lip balm uses The Skin Nerd full INCI; 1 litre oil uses the maker-confirmed same 100 ml formulation.
+- [x] Bánór ingredient-first matching: saved all five reviewed INCI labels and official photos for the existing scan/front-photo match flow. Scores remain 92, 88, 91, 92 and 82, all Excellent. Pack names and separately read sizes match in 15 passing scoring/matching tests; no barcodes invented.
+- [ ] Bánór actual-scan verification and history entries: await the first real pack scan and front photo. No barcode list required from the owner; actual phone-camera matching and saved history have not been exercised for these five products.
 
 - [ ] Agent integrations: read-only product lookup, product search and own-scan tools with sign-in approval are built; the approval page only works on the published site, so publish and connect an assistant to confirm the full flow.
 

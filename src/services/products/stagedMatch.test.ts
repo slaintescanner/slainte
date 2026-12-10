@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { findStagedMatch } from "./stagedMatch";
+import { BANOR_LABELS } from "./banor-labels";
 
 const staged = [
   { id: "1", brand: "OAC", productName: "Maple & Toasted Pecan Protein Ball" },
@@ -18,4 +19,27 @@ test("a different brand with the same flavour never matches", () => {
 
 test("a front missing a flavour word does not match", () => {
   assert.equal(findStagedMatch({ brand: "OAC", productName: "Cashew Protein Ball" }, staged), null);
+});
+
+const banor = BANOR_LABELS.map((label) => ({ id: label.slug, brand: "Bánór", productName: label.packName }));
+const reads = [
+  { productName: "Body & Hair Oil", sizeText: "100 ml" },
+  { productName: "Lip Balm with Lanolin", sizeText: "5 g" },
+  { productName: "Body Scrub", sizeText: "180 ml" },
+  { productName: "Body & Hair Oil", sizeText: "1L" },
+  { productName: "Milk Lotion", sizeText: "250 ml" },
+];
+reads.forEach((read, index) => {
+  test(`Bánór pack ${index + 1} matches its reviewed ingredient label using the separately read size`, () => {
+    assert.equal(findStagedMatch({ brand: "BANOR", ...read }, banor)?.id, BANOR_LABELS[index]?.slug);
+  });
+});
+
+test("Bánór oils cannot match when the pack size is unreadable or different", () => {
+  assert.equal(findStagedMatch({ brand: "Bánór", productName: "Body & Hair Oil" }, banor), null);
+  assert.equal(findStagedMatch({ brand: "Bánór", productName: "Body & Hair Oil", sizeText: "500ml" }, banor), null);
+});
+
+test("another maker cannot receive a Bánór ingredient label", () => {
+  assert.equal(findStagedMatch({ brand: "Other", productName: "Milk Lotion", sizeText: "250ml" }, banor), null);
 });

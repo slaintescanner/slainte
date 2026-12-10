@@ -21,6 +21,11 @@ export function matchTokens(text: string | null | undefined): string[] {
     .toLowerCase()
     .replace(/&/g, " ")
     .replace(/['’]/g, "")
+    .replace(/\b(\d+(?:\.\d+)?)\s*(millilitres?|milliliters?|ml|litres?|liters?|l|grams?|g)\b/g, (_match, amount: string, unit: string) => {
+      const value = Number(amount);
+      if (unit === "l" || unit.startsWith("lit")) return `${value * 1000}ml`;
+      return `${value}${unit === "g" || unit.startsWith("gram") ? "g" : "ml"}`;
+    })
     .split(/[^a-z0-9]+/)
     .filter((t) => t.length > 0 && !/^\d+$/.test(t))
     .map((t) => (t.length > 3 && t.endsWith("s") ? t.slice(0, -1) : t));
@@ -32,10 +37,10 @@ export function matchTokens(text: string | null | undefined): string[] {
  * is never attached to a barcode.
  */
 export function findStagedMatch<T extends StagedCandidate>(
-  read: { brand?: string | undefined; productName: string },
+  read: { brand?: string | undefined; productName: string; sizeText?: string | undefined },
   candidates: T[],
 ): T | null {
-  const seen = new Set(matchTokens(`${read.brand ?? ""} ${read.productName}`));
+  const seen = new Set(matchTokens(`${read.brand ?? ""} ${read.productName} ${read.sizeText ?? ""}`));
   const hits = candidates.filter((c) => {
     const brand = matchTokens(c.brand);
     const words = matchTokens(c.productName).filter((t) => !GENERIC.has(t) && !brand.includes(t));
