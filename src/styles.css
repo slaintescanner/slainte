@@ -376,3 +376,18 @@
   }
 }
 
+
+@keyframes shop-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.shop-marquee {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+.shop-marquee-track {
+  animation: shop-marquee-scroll 45s linear infinite;
+}
+.shop-marquee:hover .shop-marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .shop-marquee-track { animation: none; }
+}

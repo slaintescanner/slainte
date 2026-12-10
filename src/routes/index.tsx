@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/nura/header";
 import { Hero } from "@/components/nura/hero";
+import { ShopMarquee } from "@/components/nura/shop-marquee";
 import { Steps } from "@/components/nura/steps";
 import { ScoreDemo } from "@/components/nura/score-demo";
 import { CosmeticsSection } from "@/components/nura/cosmetics-section";
@@ -30,6 +31,7 @@ function Index() {
       <main>
         <h2 className="sr-only">Sláinte: scan food and supplements</h2>
         <Hero />
+        <ShopMarquee />
         <Steps />
         <ScoreDemo />
         <CosmeticsSection />
