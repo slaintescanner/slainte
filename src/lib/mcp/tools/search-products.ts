@@ -10,6 +10,8 @@ function searchTerm(value: string): string {
   return value.replace(/[%_,"().\\]/g, " ").replace(/\s+/g, " ").trim();
 }
 
+const STOP_WORDS = new Set(["with", "and", "the", "for", "pairs", "pack", "infused"]);
+
 export default defineTool({
   name: "search_products",
   title: "Search products",
@@ -24,12 +26,18 @@ export default defineTool({
     const term = searchTerm(query);
     if (term.length < 2) throw new ToolError("Enter at least two letters or numbers to search.");
 
-    const { data, error } = await supabaseForUser(ctx)
-      .from("products")
-      .select(PRODUCT_COLUMNS)
-      .or(`name.ilike.%${term}%,brand.ilike.%${term}%`)
-      .order("name", { ascending: true })
-      .limit(limit);
+    // Match every meaningful word in name or brand, so "Dr. Wellness Collagen Under Eye Masks"
+    // finds a row named "UNDER EYE MASKS COLLAGEN" by brand "Dr. Wellness".
+    const words = [...new Set(term.toLowerCase().split(" ").filter((w) => w.length >= 3 && !STOP_WORDS.has(w)))];
+    const run = async (parts: string[]) => {
+      let q = supabaseForUser(ctx).from("products").select(PRODUCT_COLUMNS);
+      for (const w of parts) q = q.or(`name.ilike.%${w}%,brand.ilike.%${w}%`);
+      return q.order("name", { ascending: true }).limit(limit);
+    };
+    let { data, error } = await run(words.length ? words.slice(0, 6) : [term]);
+    if (!error && !(data ?? []).length && words.length > 3) {
+      ({ data, error } = await run([...words].sort((a, b) => b.length - a.length).slice(0, 3)));
+    }
     if (error) throw new ToolError("The product search could not be completed. Please try again.");
 
     const rows = (data ?? [])
