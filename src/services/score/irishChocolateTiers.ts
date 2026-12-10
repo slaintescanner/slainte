@@ -19,6 +19,8 @@ export const IRISH_CHOCOLATE_SCORES: Record<string, number> = {
   "5011013100156": 29, // Baileys Original Irish Cream
   // Owner-reviewed whole dried fruit: 92% dates, no refined sugar.
   "5713388063073": 71, // True Dates Sour Apple
+  // Owner-reviewed Irish whey: move the published unflavoured label into Excellent.
+  "5391530050890": 75, // Nuvion Unflavoured Whey Protein
 };
 
 export function irishChocolateScore(barcode: string, score: number): number {

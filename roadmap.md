@@ -124,3 +124,5 @@
 - [x] Verified targeted Irish swaps on the Nature Valley Peanut and Chocolate page: All Real and OAC alternate with higher scores and adequate protein. Jo's Nutrition and Sibly checked but excluded for insufficient protein; existing scoring unchanged. Seventeen tests pass; members' swaps page also loads. Needs publishing.
 
 - [x] Added Jo’s Power Slice and Sibly Cacao & Orange to the reviewed Nature Valley alternatives with explicit protein comparisons. See more opens a compact grid of the reviewed brands, no categories. Nine tests pass; signed-in desktop and phone navigation checked. Needs publishing.
+
+- [x] Moved only Nuvion Unflavoured Whey Protein to the owner-reviewed 75 Excellent score; synced its catalogue row, saved scan and swap profile, and verified the product page and one signed-in history card. Full scoring tests pass.
