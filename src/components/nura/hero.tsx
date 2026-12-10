@@ -18,11 +18,11 @@ export function Hero() {
           <span className="inline-block rounded-xl bg-surface px-4 py-2 text-base font-extrabold text-primary sm:text-lg">
             Food Scanner
           </span>
-          <h1 className="mt-5 text-[2.6rem] font-extrabold leading-[1.08] text-foreground sm:text-6xl lg:text-[3.3rem] xl:text-[3.6rem]">
-            <span className="relative z-10">Know what's really</span>{" "}
+          <h1 className="mt-5 text-[2.6rem] font-extrabold leading-[1.1] text-primary sm:text-6xl lg:text-[3.3rem] xl:text-[3.6rem]">
+            Know what's really{" "}
             <br className="hidden sm:block" />
             in{" "}
-            <span className="whitespace-nowrap relative z-0 rounded-2xl bg-surface px-3 text-primary">your food.</span>
+            <span className="whitespace-nowrap text-accent">your food.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground lg:mx-0">
             Scan any product, get a clear Sláinte Score and see what's inside. We break down the
