@@ -122,3 +122,5 @@
 - [x] Fix meat-flavoured crisp classification and favour verified Irish brands without changing scores. Checked Joe's 60 Good first on Christmas Spiced Ham (53), tortilla tree on the snack shelf, and the signed-in members swap page on mobile. All 214 service tests pass. Eight saved snack profiles corrected; older scores and recommendation snapshots were not cleared or recalculated. Live site not checked; code needs publishing.
 
 - [x] Verified targeted Irish swaps on the Nature Valley Peanut and Chocolate page: All Real and OAC alternate with higher scores and adequate protein. Jo's Nutrition and Sibly checked but excluded for insufficient protein; existing scoring unchanged. Seventeen tests pass; members' swaps page also loads. Needs publishing.
+
+- [x] Added Jo’s Power Slice and Sibly Cacao & Orange to the reviewed Nature Valley alternatives with explicit protein comparisons. See more opens a compact grid of the reviewed brands, no categories. Nine tests pass; signed-in desktop and phone navigation checked. Needs publishing.

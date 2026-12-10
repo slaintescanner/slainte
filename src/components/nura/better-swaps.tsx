@@ -37,7 +37,10 @@ export function BetterSwaps({ barcode }: { barcode: string }) {
 
   return (
     <section className="rounded-[2rem] border border-border bg-card p-6 sm:p-8">
-      <h2 className="text-xl font-extrabold text-primary">Better swaps</h2>
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+        <h2 className="text-xl font-extrabold text-primary">Better swaps</h2>
+        <Link to="/alternatives/$barcode" params={{ barcode }} className="text-sm font-bold text-primary underline underline-offset-4">See more</Link>
+      </div>
       {data.shelf ? (
         <p className="mt-1 text-sm text-muted-foreground">Compared with other {data.shelf.toLowerCase()}.</p>
       ) : null}

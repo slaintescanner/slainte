@@ -170,14 +170,14 @@ export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS, coun
       ?? ctx.categories.find((c) => c.slug === "protein_bars");
     if (shelf) {
       // Refresh only this reviewed pool through the current product-page scorer.
-      // Balls can serve the same snack purpose, but must retain at least 80% protein.
+      // Owner-reviewed moderate-protein snacks include an explicit comparison.
       const original = await ensureProfile(db, barcode, shelf);
       if (original?.slainte_score != null) {
         const pool = await Promise.all(IRISH_PROTEIN_CANDIDATES.map((code) => ensureProfile(db, code, shelf)));
         const eligible = pool.filter((c): c is Stored => c !== null
-          && isIrishProduct(c) && qualifiesIrishProteinSwap(original.nutrition_profile, c.nutrition_profile));
+          && isIrishProduct(c) && qualifiesIrishProteinSwap(original.nutrition_profile, c.nutrition_profile, c.barcode));
         const ranked = diverseProteinSwaps(eligible.sort((a, b) => swapPriority(b, country) - swapPriority(a, country)
-          || a.barcode.localeCompare(b.barcode))).slice(0, limit);
+          || a.barcode.localeCompare(b.barcode))).slice(0, limit === MAX_SWAPS ? pool.length : limit);
         return {
           status: ranked.length ? "ok" : "no_match",
           shelf: "Protein snacks",
@@ -186,7 +186,13 @@ export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS, coun
             barcode: c.barcode, name: c.product_name, brand: c.brand, imageUrl: c.image_url,
             score: c.slainte_score ?? 0, band: c.slainte_band ?? "",
             gain: (c.slainte_score ?? 0) - original.slainte_score!,
-            reasons: reasonsFor(original.nutrition_profile, c.nutrition_profile, ctx.templates),
+            reasons: [
+              ...(c.nutrition_profile.protein !== null && original.nutrition_profile.protein !== null
+                && c.nutrition_profile.protein < original.nutrition_profile.protein * 0.8
+                ? [`${c.nutrition_profile.protein.toFixed(1)} g protein per 100 g, versus ${original.nutrition_profile.protein.toFixed(1)} g in your bar`]
+                : []),
+              ...reasonsFor(original.nutrition_profile, c.nutrition_profile, ctx.templates),
+            ],
           })),
         };
       }

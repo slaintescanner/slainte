@@ -37,6 +37,7 @@ import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } fr
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedHistoryRouteImport } from './routes/_authenticated/history'
 import { Route as AuthenticatedPlusRouteImport } from './routes/_authenticated/plus'
+import { Route as AlternativesBarcodeRouteImport } from './routes/alternatives.$barcode'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as CompareIndexRouteImport } from './routes/compare.index'
 import { Route as CompareCerealRouteImport } from './routes/compare.cereal'
@@ -251,6 +252,11 @@ const AuthenticatedPlusRoute = AuthenticatedPlusRouteImport.update({
   id: '/plus',
   path: '/plus',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AlternativesBarcodeRoute = AlternativesBarcodeRouteImport.update({
+  id: '/alternatives/$barcode',
+  path: '/alternatives/$barcode',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
   id: '/callback',
@@ -680,6 +686,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/history': typeof AuthenticatedHistoryRoute
   '/plus': typeof AuthenticatedPlusRouteWithChildren
+  '/alternatives/$barcode': typeof AlternativesBarcodeRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/compare/cereal': typeof CompareCerealRoute
   '/compare/protein-bars': typeof CompareProteinBarsRoute
@@ -782,6 +789,7 @@ export interface FileRoutesByTo {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/history': typeof AuthenticatedHistoryRoute
+  '/alternatives/$barcode': typeof AlternativesBarcodeRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/compare/cereal': typeof CompareCerealRoute
   '/compare/protein-bars': typeof CompareProteinBarsRoute
@@ -887,6 +895,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/history': typeof AuthenticatedHistoryRoute
   '/_authenticated/plus': typeof AuthenticatedPlusRouteWithChildren
+  '/alternatives/$barcode': typeof AlternativesBarcodeRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/compare/cereal': typeof CompareCerealRoute
   '/compare/protein-bars': typeof CompareProteinBarsRoute
@@ -992,6 +1001,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/history'
     | '/plus'
+    | '/alternatives/$barcode'
     | '/auth/callback'
     | '/compare/cereal'
     | '/compare/protein-bars'
@@ -1094,6 +1104,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/dashboard'
     | '/history'
+    | '/alternatives/$barcode'
     | '/auth/callback'
     | '/compare/cereal'
     | '/compare/protein-bars'
@@ -1198,6 +1209,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/_authenticated/history'
     | '/_authenticated/plus'
+    | '/alternatives/$barcode'
     | '/auth/callback'
     | '/compare/cereal'
     | '/compare/protein-bars'
@@ -1300,6 +1312,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   TogetherRoute: typeof TogetherRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  AlternativesBarcodeRoute: typeof AlternativesBarcodeRoute
   CompareCerealRoute: typeof CompareCerealRoute
   CompareProteinBarsRoute: typeof CompareProteinBarsRoute
   CompareProteinPowderRoute: typeof CompareProteinPowderRoute
@@ -1566,6 +1579,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/plus'
       preLoaderRoute: typeof AuthenticatedPlusRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/alternatives/$barcode': {
+      id: '/alternatives/$barcode'
+      path: '/alternatives/$barcode'
+      fullPath: '/alternatives/$barcode'
+      preLoaderRoute: typeof AlternativesBarcodeRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/auth/callback': {
       id: '/auth/callback'
@@ -2170,6 +2190,7 @@ const rootRouteChildren: RootRouteChildren = {
   TogetherRoute: TogetherRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
+  AlternativesBarcodeRoute: AlternativesBarcodeRoute,
   CompareCerealRoute: CompareCerealRoute,
   CompareProteinBarsRoute: CompareProteinBarsRoute,
   CompareProteinPowderRoute: CompareProteinPowderRoute,

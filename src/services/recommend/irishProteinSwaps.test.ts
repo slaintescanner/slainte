@@ -18,3 +18,12 @@ test('Jo’s current protein balls and Power Slice cannot replace the Nature Val
  for (const protein of [11.93,17.7]) assert.equal(qualifiesIrishProteinSwap(original,{...original,score:74,protein}),false);
 });
 test('makers alternate throughout the visible choices',()=>assert.deepEqual(diverseProteinSwaps([{brand:'All Real',id:1},{brand:'All Real',id:2},{brand:'All Real',id:3},{brand:'OAC',id:4},{brand:'OAC',id:5}]).map(p=>p.id),[1,4,2,5,3]));
+test('reviewed highest-protein Jo’s and Sibly snacks qualify without changing other brands',()=>{
+ assert.ok(qualifiesIrishProteinSwap(original,{...original,score:55,protein:17.7},'0299001000140'));
+ assert.ok(qualifiesIrishProteinSwap(original,{...original,score:73,protein:16.67},'0781005099663'));
+ assert.equal(qualifiesIrishProteinSwap(original,{...original,score:73,protein:16.67},'other'),false);
+});
+test('reviewed snacks still need score gain, minimum protein and food eligibility',()=>{
+ for (const changes of [{score:52},{protein:15.9},{nonFood:true},{protein:null}])
+  assert.equal(qualifiesIrishProteinSwap(original,{...original,score:73,protein:17.7,...changes},'0299001000140'),false);
+});
