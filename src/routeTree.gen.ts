@@ -24,12 +24,14 @@ import { Route as McpRouteImport } from './routes/mcp'
 import { Route as MediaRouteImport } from './routes/media'
 import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as PremiumRouteImport } from './routes/premium'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RecommendationsRouteImport } from './routes/recommendations'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ScanRouteImport } from './routes/scan'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SovereigntyRouteImport } from './routes/sovereignty'
 import { Route as StoryRouteImport } from './routes/story'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TogetherRouteImport } from './routes/together'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
@@ -184,6 +186,11 @@ const PremiumRoute = PremiumRouteImport.update({
   path: '/premium',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RecommendationsRoute = RecommendationsRouteImport.update({
   id: '/recommendations',
   path: '/recommendations',
@@ -212,6 +219,11 @@ const SovereigntyRoute = SovereigntyRouteImport.update({
 const StoryRoute = StoryRouteImport.update({
   id: '/story',
   path: '/story',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TogetherRoute = TogetherRouteImport.update({
@@ -655,12 +667,14 @@ export interface FileRoutesByFullPath {
   '/media': typeof MediaRoute
   '/methodology': typeof MethodologyRoute
   '/premium': typeof PremiumRouteWithChildren
+  '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scan': typeof ScanRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sovereignty': typeof SovereigntyRoute
   '/story': typeof StoryRoute
+  '/terms': typeof TermsRoute
   '/together': typeof TogetherRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -756,12 +770,14 @@ export interface FileRoutesByTo {
   '/media': typeof MediaRoute
   '/methodology': typeof MethodologyRoute
   '/premium': typeof PremiumRouteWithChildren
+  '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scan': typeof ScanRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sovereignty': typeof SovereigntyRoute
   '/story': typeof StoryRoute
+  '/terms': typeof TermsRoute
   '/together': typeof TogetherRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -858,12 +874,14 @@ export interface FileRoutesById {
   '/media': typeof MediaRoute
   '/methodology': typeof MethodologyRoute
   '/premium': typeof PremiumRouteWithChildren
+  '/privacy': typeof PrivacyRoute
   '/recommendations': typeof RecommendationsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scan': typeof ScanRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sovereignty': typeof SovereigntyRoute
   '/story': typeof StoryRoute
+  '/terms': typeof TermsRoute
   '/together': typeof TogetherRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
@@ -961,12 +979,14 @@ export interface FileRouteTypes {
     | '/media'
     | '/methodology'
     | '/premium'
+    | '/privacy'
     | '/recommendations'
     | '/reset-password'
     | '/scan'
     | '/sitemap.xml'
     | '/sovereignty'
     | '/story'
+    | '/terms'
     | '/together'
     | '/.well-known/oauth-protected-resource'
     | '/dashboard'
@@ -1062,12 +1082,14 @@ export interface FileRouteTypes {
     | '/media'
     | '/methodology'
     | '/premium'
+    | '/privacy'
     | '/recommendations'
     | '/reset-password'
     | '/scan'
     | '/sitemap.xml'
     | '/sovereignty'
     | '/story'
+    | '/terms'
     | '/together'
     | '/.well-known/oauth-protected-resource'
     | '/dashboard'
@@ -1163,12 +1185,14 @@ export interface FileRouteTypes {
     | '/media'
     | '/methodology'
     | '/premium'
+    | '/privacy'
     | '/recommendations'
     | '/reset-password'
     | '/scan'
     | '/sitemap.xml'
     | '/sovereignty'
     | '/story'
+    | '/terms'
     | '/together'
     | '/.well-known/oauth-protected-resource'
     | '/_authenticated/dashboard'
@@ -1266,12 +1290,14 @@ export interface RootRouteChildren {
   MediaRoute: typeof MediaRoute
   MethodologyRoute: typeof MethodologyRoute
   PremiumRoute: typeof PremiumRouteWithChildren
+  PrivacyRoute: typeof PrivacyRoute
   RecommendationsRoute: typeof RecommendationsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ScanRoute: typeof ScanRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SovereigntyRoute: typeof SovereigntyRoute
   StoryRoute: typeof StoryRoute
+  TermsRoute: typeof TermsRoute
   TogetherRoute: typeof TogetherRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   CompareCerealRoute: typeof CompareCerealRoute
@@ -1450,6 +1476,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PremiumRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/recommendations': {
       id: '/recommendations'
       path: '/recommendations'
@@ -1490,6 +1523,13 @@ declare module '@tanstack/react-router' {
       path: '/story'
       fullPath: '/story'
       preLoaderRoute: typeof StoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/together': {
@@ -2119,12 +2159,14 @@ const rootRouteChildren: RootRouteChildren = {
   MediaRoute: MediaRoute,
   MethodologyRoute: MethodologyRoute,
   PremiumRoute: PremiumRouteWithChildren,
+  PrivacyRoute: PrivacyRoute,
   RecommendationsRoute: RecommendationsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ScanRoute: ScanRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SovereigntyRoute: SovereigntyRoute,
   StoryRoute: StoryRoute,
+  TermsRoute: TermsRoute,
   TogetherRoute: TogetherRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,

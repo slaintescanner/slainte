@@ -1,0 +1,181 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { LegalPage, LegalSection } from "@/components/nura/legal-page";
+
+const title = "Privacy Policy: Sláinte";
+const description = "How Sláinte collects, uses, stores and protects personal information across the app and website.";
+
+export const Route = createFileRoute("/privacy")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "https://tryslainte.com/privacy" }],
+  }),
+  component: PrivacyPage,
+});
+
+const contact = <Link to="/contact">contact form</Link>;
+
+function PrivacyPage() {
+  return (
+    <LegalPage title="Privacy Policy" updated="10 December 2026">
+      <p>
+        This Privacy Policy explains how Sláinte ("we", "us" or "our") collects, uses, stores, shares and protects
+        personal information when you use the Sláinte website at tryslainte.com, the Sláinte web app, Sláinte+ and any
+        related services, including Sláinte inside AI assistants (together, the "Service").
+      </p>
+
+      <LegalSection heading="1. Who we are">
+        <p>
+          Sláinte is a food, skincare and supplement scanner based in Ireland. We are the data controller for the
+          personal data described here. You can reach us at any time through our {contact}.
+        </p>
+      </LegalSection>
+
+      <LegalSection heading="2. Information we collect">
+        <h3>2.1 Information you give us</h3>
+        <ul>
+          <li><strong>Account details:</strong> your email address and name when you sign up with email or with Google.</li>
+          <li><strong>Scans and photos:</strong> the barcodes you scan and any pack or label photos you upload so we can score a product.</li>
+          <li><strong>Messages:</strong> your name, email address and message when you use the contact form.</li>
+          <li><strong>Payments:</strong> when you join Sláinte+, our payment provider Stripe collects your card details. We never see or store your full card number.</li>
+        </ul>
+        <h3>2.2 Information collected automatically</h3>
+        <ul>
+          <li><strong>Usage data:</strong> pages visited, features used and how you move through the app.</li>
+          <li><strong>Device data:</strong> browser, operating system, device type and country.</li>
+          <li><strong>Technical data:</strong> page speed and error reports that help us fix problems.</li>
+        </ul>
+        <h3>2.3 Camera access</h3>
+        <p>
+          Sláinte asks for camera access only to read barcodes and take label photos you choose to send. We do not
+          record video, and we only store a photo when you submit it.
+        </p>
+      </LegalSection>
+
+      <LegalSection heading="3. How we use your information">
+        <ul>
+          <li>To provide the Service: scanning, Sláinte Scores, your scan history and Better Swaps.</li>
+          <li>To run Sláinte+ subscriptions, billing and cancellations.</li>
+          <li>To grow and correct our product catalogue from labels you submit.</li>
+          <li>To answer your messages and send account and service emails.</li>
+          <li>To understand how the Service is used, fix bugs and build new features.</li>
+          <li>To keep the Service secure and prevent abuse.</li>
+          <li>To meet our legal obligations.</li>
+        </ul>
+        <p>We do not sell, rent or trade your personal data.</p>
+      </LegalSection>
+
+      <LegalSection heading="4. Legal bases (GDPR)">
+        <ul>
+          <li><strong>Contract:</strong> to provide the account, scans and subscription you asked for.</li>
+          <li><strong>Legitimate interests:</strong> to improve the Service, keep it secure and understand usage, where your rights do not override those interests.</li>
+          <li><strong>Consent:</strong> where we ask for it, which you can withdraw at any time.</li>
+          <li><strong>Legal obligation:</strong> for tax, accounting and other legal requirements.</li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection heading="5. Who we share data with">
+        <ul>
+          <li><strong>Hosting and database:</strong> Lovable, which hosts the site and stores account and scan data for us.</li>
+          <li><strong>Sign in:</strong> Google, if you choose to sign in with Google.</li>
+          <li><strong>Payments:</strong> Stripe, for Sláinte+ purchases.</li>
+          <li><strong>Product analytics:</strong> PostHog, which helps us understand how the app is used.</li>
+          <li><strong>Product databases:</strong> barcode numbers may be sent to public product databases such as Open Food Facts to look up a product. No personal data is sent with them.</li>
+          <li><strong>AI assistants:</strong> if you connect Sláinte to an assistant such as ChatGPT, that assistant can read the product data and scan history you allow it to.</li>
+          <li><strong>Legal reasons:</strong> where the law requires it, or to protect our rights and users' safety.</li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection heading="6. Cookies and analytics">
+        <p>
+          Our hosting provider sets one strictly necessary cookie. It makes sure every page you load comes from the same
+          version of the site. It holds no information about you and expires within 7 days. Signing in stores a session
+          in your browser so you stay signed in.
+        </p>
+        <p>
+          We use Lovable's visitor analytics, which uses no cookies, stores nothing on your device, doesn't keep IP
+          addresses and doesn't identify you. It records the pages visited, where visitors came from, their country,
+          browser, operating system and device type, how long they stay, how fast pages load, errors and clicks.
+          Detailed data is kept for 90 days and daily summaries for a year. We record clicks and other actions for every
+          visitor, unless your browser sends a Global Privacy Control signal. Lovable collects this data for us.{" "}
+          <a href="https://lovable.dev/privacy" target="_blank" rel="noopener noreferrer">Lovable's privacy policy</a>{" "}
+          explains how it handles it.
+        </p>
+        <p>
+          PostHog may store an identifier in your browser to link visits, and when you are signed in it is linked to your
+          account so we can understand how features are used.
+        </p>
+      </LegalSection>
+
+      <LegalSection heading="7. International transfers">
+        <p>
+          Some of our providers process data outside the European Economic Area, including in the United States. Where
+          that happens we rely on safeguards recognised by law, such as the European Commission's Standard Contractual
+          Clauses or adequacy decisions.
+        </p>
+      </LegalSection>
+
+      <LegalSection heading="8. How long we keep data">
+        <ul>
+          <li><strong>Account and scan history:</strong> for as long as your account is open, then deleted when you ask us to close it.</li>
+          <li><strong>Label photos and submitted product data:</strong> product details may stay in our catalogue after your account closes, without any link to you.</li>
+          <li><strong>Payment records:</strong> for as long as Irish tax and accounting law requires, usually 6 years.</li>
+          <li><strong>Messages:</strong> for as long as needed to deal with your request.</li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection heading="9. Your rights">
+        <p>Under the GDPR you can ask us to:</p>
+        <ul>
+          <li>give you a copy of your personal data;</li>
+          <li>correct data that is wrong or incomplete;</li>
+          <li>delete your data;</li>
+          <li>limit or object to how we use it;</li>
+          <li>send your data to you in a portable format;</li>
+          <li>withdraw consent you gave us.</li>
+        </ul>
+        <p>Send any request through our {contact}. We reply within 30 days and may ask you to confirm your identity.</p>
+      </LegalSection>
+
+      <LegalSection heading="10. Security">
+        <p>
+          We use encryption in transit, access controls and row-level security in our database so each person can only
+          reach their own data. No system is completely secure, but we will tell affected users and the authorities
+          about a breach where the law requires it.
+        </p>
+      </LegalSection>
+
+      <LegalSection heading="11. Children">
+        <p>
+          The Service is not aimed at children under 16, and we do not knowingly collect their data. If you think a child
+          has given us personal data, let us know and we will delete it.
+        </p>
+      </LegalSection>
+
+      <LegalSection heading="12. Changes to this policy">
+        <p>
+          We may update this policy from time to time. We will post the new version here with a new "Last updated" date
+          and let you know about significant changes by email or in the app.
+        </p>
+      </LegalSection>
+
+      <LegalSection heading="13. Complaints">
+        <p>
+          If you are unhappy with how we handle your data, you can complain to the Data Protection Commission, 21 Fitzwilliam
+          Square South, Dublin 2, D02 RD28, Ireland, or to the authority where you live. We would appreciate the chance to
+          sort it out first.
+        </p>
+      </LegalSection>
+
+      <LegalSection heading="14. Contact">
+        <p>Questions about this policy or your data? Get in touch through our {contact}.</p>
+      </LegalSection>
+    </LegalPage>
+  );
+}
