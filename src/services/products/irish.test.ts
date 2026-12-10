@@ -95,6 +95,15 @@ test("OAC Snacks (Cork) is recognised as Irish by exact brand", () => {
   assert.equal(isIrishProduct({ brand: "Goac Foods" }), false);
 });
 
+test("Nuvion is recognised as Irish across its confirmed brand aliases", () => {
+  for (const brand of ["Nuvion", "Nuvion Nutrition", "NUVION NUTRITION", " Nuvion "]) {
+    assert.equal(isIrishProduct({ brand }), true, brand);
+  }
+  for (const brand of ["Nuvion Other Company", "Nuviona", "Novion"]) {
+    assert.equal(isIrishProduct({ brand }), false, brand);
+  }
+});
+
 test("The Merry Mill is recognised as Irish by exact brand", () => {
   assert.equal(isIrishProduct({ brand: "The Merry Mill" }), true);
   assert.equal(isIrishProduct({ brand: "Merry Mill" }), true);

@@ -24,6 +24,14 @@ const MAKERS = [
     irish: true,
     origin: "a maker in Farranfore, Co. Kerry",
   },
+  {
+    // Owner-confirmed Irish; the maker's own site says products are developed
+    // and made in Navan, Co. Meath.
+    id: "nuvion",
+    aliases: /^nuvion(?: nutrition)?$/i,
+    irish: true,
+    origin: "a maker in Navan, Co. Meath",
+  },
 ] as const;
 
 export function makerProfile(brand: string | null | undefined) {
