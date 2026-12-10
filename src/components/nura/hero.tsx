@@ -12,17 +12,17 @@ const points = [
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-background px-5 pb-12 pt-12 sm:px-8 sm:pt-16">
+    <section className="relative overflow-hidden bg-background px-5 pb-2 pt-12 sm:px-8 sm:pt-16">
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <Reveal className="text-center lg:text-left">
           <span className="inline-block rounded-xl bg-surface px-4 py-2 text-base font-extrabold text-primary sm:text-lg">
             Food Scanner
           </span>
-          <h1 className="mt-5 text-[2.6rem] font-extrabold leading-[1.18] text-primary sm:text-6xl lg:text-[3.3rem] xl:text-[3.6rem]">
+          <h1 className="mt-5 text-[2.6rem] font-extrabold leading-[1.08] text-foreground sm:text-6xl lg:text-[3.3rem] xl:text-[3.6rem]">
             <span className="relative z-10">Know what's really</span>{" "}
             <br className="hidden sm:block" />
             in{" "}
-            <span className="whitespace-nowrap rounded-2xl bg-surface px-2 py-0.5 text-primary">your food.</span>
+            <span className="whitespace-nowrap relative z-0 rounded-2xl bg-surface px-3 text-primary">your food.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground lg:mx-0">
             Scan any product, get a clear Sláinte Score and see what's inside. We break down the
