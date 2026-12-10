@@ -1,6 +1,6 @@
 const files = import.meta.glob<{ default: { url: string } }>("@/assets/shops/*.asset.json", { eager: true });
 
-const ORDER = ["tesco", "supervalu", "aldi", "lidl", "dunnes", "ms", "centra", "spar", "boots", "hollandbarrett", "mccabes", "dealz"];
+const ORDER = ["tesco", "supervalu", "aldi", "lidl", "dunnes", "ms", "centra", "spar", "boots", "hollandbarrett", "mccabes"];
 const NAMES: Record<string, string> = {
   tesco: "Tesco", supervalu: "SuperValu", aldi: "Aldi", lidl: "Lidl", dunnes: "Dunnes Stores", ms: "M&S",
   centra: "Centra", spar: "Spar", boots: "Boots", hollandbarrett: "Holland & Barrett", mccabes: "McCabes Pharmacy", dealz: "Dealz",
