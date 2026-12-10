@@ -1,14 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeftRight, BarChart3, ScanLine } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import phones from "@/assets/hero-phones-nature-valley.webp.asset.json";
 import { Reveal } from "./section";
-
-const points = [
-  { icon: ScanLine, label: "Scan products in seconds" },
-  { icon: BarChart3, label: "Get a Sláinte Score" },
-  { icon: ArrowLeftRight, label: "Find better swaps" },
-];
 
 export function Hero() {
   return (
@@ -33,14 +26,6 @@ export function Hero() {
               <Link to="/dashboard">Scan your first product</Link>
             </Button>
           </div>
-          <ul className="mt-9 grid grid-cols-3 gap-3 text-left sm:gap-5">
-            {points.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex min-w-0 items-center gap-2">
-                <Icon className="h-6 w-6 shrink-0 text-primary" aria-hidden />
-                <span className="min-w-0 text-sm font-bold leading-tight text-primary">{label}</span>
-              </li>
-            ))}
-          </ul>
         </Reveal>
         <Reveal delay={120} className="relative">
           <div className="pointer-events-none absolute inset-x-8 inset-y-10 rounded-full bg-surface" />
