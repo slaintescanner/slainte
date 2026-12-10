@@ -15,7 +15,7 @@ export function Hero() {
             Know what's really{" "}
             <br className="hidden sm:block" />
             in{" "}
-            <span className="whitespace-nowrap text-accent">your food.</span>
+            <span className="whitespace-nowrap">your food.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground lg:mx-0">
             Scan any product, get a clear Sláinte Score and see what's inside. We break down the
