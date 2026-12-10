@@ -82,6 +82,8 @@ const PRODUCT_SUMMARIES: Record<string, string> = {
     "Shea butter, jojoba, peptides and retinyl palmitate make a decent rich night cream. Added perfume and five declared scent allergens are what keep it out of the top band.",
   "2000000000169":
     "Seaweed gel, aloe and hyaluronic acid cool and hydrate, kept fresh with gentle 1,2-hexanediol instead of phenoxyethanol. A bit of synthetic shimmer and green colour are the only marks against it.",
+  "0729016979987":
+    "Glycerin and collagen hold water under the eyes, but perfume, methylparaben and a blue dye sit right beside your eyes.",
   "4088600517889":
     "Bamboo stem powder gives a gentle scrub with no plastic microbeads. The foam comes from SLES, which can dry skin out, and it's scented with perfume, so it sits mid-table.",
 };

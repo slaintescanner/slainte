@@ -127,6 +127,7 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   "2000000000145": "Gold, glitter and a load of perfume. More show than skincare.",
   "2000000000152": "Shea, peptides and vitamin A do the work, but the perfume holds it back.",
   "2000000000169": "Cooling aloe and seaweed gel with gentle preservatives, and a touch of shimmer.",
+  "0729016979987": "A cooling gel with collagen and vitamin E, let down by perfume, a paraben and blue dye.",
   "4088600517889": "Bamboo powder scrubs instead of plastic beads, but SLES and perfume come along too.",
 };
 

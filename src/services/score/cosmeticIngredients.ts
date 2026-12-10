@@ -1039,7 +1039,7 @@ const KNOWN: KnownCosmeticIngredient[] = [
   },
   {
     match:
-      /\b(?:sucrose|rhamnose|xylitol|sorbitol|glyceryl glucoside|saccharide isomerate|sodium hyaluronate|glucomannan|betaine)\b/i,
+      /\b(?:sucrose|rhamnose|xylitol|sorbitol|glyceryl glucoside|saccharide isomerate|sodium hyaluronate|glucomannan|mannan|betaine)\b/i,
     name: "Sugar-based moisture binder",
     concern: "none",
     role: "Draws water into skin or hair",
