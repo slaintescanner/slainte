@@ -13,11 +13,8 @@ const logos = ORDER.flatMap((id) => {
 
 export function ShopMarquee() {
   return (
-    <section className="bg-background pt-4 pb-12 sm:pt-6 sm:pb-16" aria-labelledby="shops-heading">
-      <h2 id="shops-heading" className="px-5 text-center text-lg font-extrabold text-primary sm:text-xl">
-        Scan products from your <span className="text-accent">favourite shops.</span>
-      </h2>
-      <div className="shop-marquee mt-10 overflow-hidden">
+    <section className="bg-background pt-4 pb-12 sm:pt-6 sm:pb-16" aria-label="Shops you can scan products from">
+      <div className="shop-marquee overflow-hidden">
         <ul className="shop-marquee-track flex w-max items-center">
           {[0, 1].map((copy) =>
             logos.map((l) => (
