@@ -9,7 +9,7 @@ export function Hero() {
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <Reveal className="text-center lg:text-left">
           <span className="inline-block rounded-xl bg-surface px-4 py-2 text-base font-extrabold text-primary sm:text-lg">
-            Food Scanner
+            The Food Scanner for Ireland
           </span>
           <h1 className="mt-5 text-[2.6rem] font-extrabold leading-[1.1] text-primary sm:text-6xl lg:text-[3.3rem] xl:text-[3.6rem]">
             Know what's really{" "}
