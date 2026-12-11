@@ -32,7 +32,7 @@ function AdditiveCheckerPage() {
               </h1>
               <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground lg:mx-0">
                 Scan a barcode and Sláinte lists every additive on the label, with its E number,
-                what it does and whether it needs your attention. No guesswork, no scary jargon.
+                what it does and whether it needs your attention.
               </p>
               <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
                 <Button asChild size="lg" className="h-14 rounded-full px-8 text-base font-bold shadow-soft">
