@@ -227,6 +227,14 @@ export const submitProduct = createServerFn({ method: "POST" })
       source: data.source ?? "community",
     };
 
+    // A typed or auto-submitted entry never replaces a fuller label already on
+    // file (for example when a slow lookup lands first): keep the stored one.
+    const current = await supabaseAdmin.from("products").select(PRODUCT_COLUMNS).eq("barcode", barcode).maybeSingle();
+    if (current.data) {
+      const stored = rowToProduct(current.data as ProductRow);
+      if (freshLosesLabelData(stored, product)) return { found: true, product: stored };
+    }
+
     const { error } = await supabaseAdmin.from("products").upsert(
       {
         barcode,
