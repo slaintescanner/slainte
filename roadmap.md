@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Add nine exact label-based scores to Irish maker cards. Current scanner calculations and all nine badges checked on desktop and phone, with ten cards and no overflow or page errors.
+- [ ] Nuvion Vanilla score awaits its ingredients and nutrition panel. Its card shows Label needed; never substitute the Unflavoured score.
+
 - [x] Irish makers homepage showcase: ten supplied packs added after scoring guidance. Desktop and phone checked with all photos loaded, no overflow and a working scanner link.
 - [x] Replaced the temporary Irish maker crops with the nine supplied individual photos, optimized and checked on desktop and phone. Flahavan’s retains its existing individual pack image; no photos remain missing.
 

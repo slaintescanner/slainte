@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import { bandFor } from "@/services/score/thresholds";
 import glenisk from "@/assets/makers/glenisk-pack.webp.asset.json";
 import flahavans from "@/assets/packs/flahavans-organic-oats.webp.asset.json";
 import odonnells from "@/assets/makers/odonnells-pack.webp.asset.json";
@@ -13,17 +14,19 @@ import supernature from "@/assets/makers/supernature-pack.webp.asset.json";
 import { IrishBadge } from "./irish-badge";
 import { Reveal, Section } from "./section";
 
+// Exact catalogue labels recalculated with rowToProduct and the current food/cosmetic
+// scorers. Vanilla Nuvion is not the reviewed Unflavoured product; do not reuse its score.
 const makers = [
-  { name: "Glenisk", category: "Dairy", pack: "Organic natural kefir", image: glenisk },
-  { name: "Flahavan’s", category: "Oats & cereals", pack: "Organic porridge oats", image: flahavans },
-  { name: "O’Donnells", category: "Crisps", pack: "Irish cider vinegar & sea salt crisps", image: odonnells },
-  { name: "Nuvion Nutrition", category: "Protein", pack: "Vanilla whey protein", image: nuvion },
-  { name: "The Merry Mill", category: "Oats", pack: "Organic gluten free porridge oats", image: merryMill },
-  { name: "Bánór", category: "Skincare", pack: "Body scrub", image: banor },
-  { name: "All Real", category: "Protein bars", pack: "Choc sea salt protein bar", image: allReal },
-  { name: "OAC", category: "Snacks", pack: "Maple & toasted pecan protein ball", image: oac },
-  { name: "Emerald", category: "Ice cream", pack: "Atlantic sea salt ice cream", image: emerald },
-  { name: "Supernature", category: "Treats", pack: "Peanut butter cups", image: supernature },
+  { name: "Glenisk", category: "Dairy", pack: "Organic natural kefir", image: glenisk, score: 90 },
+  { name: "Flahavan’s", category: "Oats & cereals", pack: "Organic porridge oats", image: flahavans, score: 92 },
+  { name: "O’Donnells", category: "Crisps", pack: "Irish cider vinegar & sea salt crisps", image: odonnells, score: 50 },
+  { name: "Nuvion Nutrition", category: "Protein", pack: "Vanilla whey protein", image: nuvion, score: null },
+  { name: "The Merry Mill", category: "Oats", pack: "Organic gluten free porridge oats", image: merryMill, score: 92 },
+  { name: "Bánór", category: "Skincare", pack: "Body scrub", image: banor, score: 91 },
+  { name: "All Real", category: "Protein bars", pack: "Choc sea salt protein bar", image: allReal, score: 74 },
+  { name: "OAC", category: "Snacks", pack: "Maple & toasted pecan protein ball", image: oac, score: 74 },
+  { name: "Emerald", category: "Ice cream", pack: "Atlantic sea salt ice cream", image: emerald, score: 63 },
+  { name: "Supernature", category: "Treats", pack: "Peanut butter cups", image: supernature, score: 57 },
 ];
 
 export function IrishMakers() {
@@ -58,12 +61,22 @@ export function IrishMakers() {
                 <div className="mt-5 flex flex-1 flex-col text-center">
                   <h3 className="text-base font-extrabold leading-tight text-primary">{maker.name}</h3>
                   <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{maker.pack}</p>
+                  <div className="mt-4 flex justify-center">
+                    {maker.score === null ? (
+                      <span className="rounded-full bg-muted px-3 py-2 text-xs font-semibold text-muted-foreground" title="The exact vanilla label is needed before this product can be scored">Label needed</span>
+                    ) : (
+                      <span className={`inline-flex flex-wrap items-center justify-center gap-x-1.5 rounded-full px-3 py-2 ${bandFor(maker.score).soft} ${bandFor(maker.score).text}`} aria-label={`${maker.score} out of 100, ${bandFor(maker.score).band}`}>
+                        <span className="text-lg font-extrabold leading-none">{maker.score}<span className="text-xs font-medium">/100</span></span>
+                        <span className="text-xs font-bold">{bandFor(maker.score).band}</span>
+                      </span>
+                    )}
+                  </div>
                   <span className="mx-auto mt-auto pt-4"><span className="inline-block rounded-full bg-surface px-3 py-1 text-[11px] font-semibold text-primary">{maker.category}</span></span>
                 </div>
               </li>
             ))}
           </ul>
-          <p className="mt-7 text-center text-xs leading-relaxed text-muted-foreground">The Irish badge identifies the brand. Every product is scored on its own label.</p>
+          <p className="mt-7 text-center text-xs leading-relaxed text-muted-foreground">The Irish badge identifies the brand. Scores use each product’s own label. Bánór uses our skincare method.</p>
         </Reveal>
       </div>
     </Section>
