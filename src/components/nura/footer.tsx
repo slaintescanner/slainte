@@ -39,6 +39,10 @@ const columns: { heading: string; links: { label: string; to: string }[] }[] = [
     ],
   },
   {
+    heading: "Scanners",
+    links: [{ label: "Additive checker", to: "/additive-checker" }],
+  },
+  {
     heading: "Support",
     links: [
       { label: "FAQ", to: "/faq" },
@@ -59,7 +63,7 @@ export function Footer() {
   return (
     <footer className="relative w-full border-t border-border/70 bg-background">
       <div className="mx-auto w-full max-w-6xl px-6 py-12 sm:px-8 sm:py-14">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-5">
           <div className="col-span-2 sm:col-span-1">
             <SláinteLogo markClassName="h-8 w-8" wordClassName="text-xl sm:text-2xl" />
             <div className="mt-4 flex items-center gap-1 -ml-2">

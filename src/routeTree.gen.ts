@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdditiveCheckerRouteImport } from './routes/additive-checker'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FamilyRouteImport } from './routes/family'
@@ -125,6 +126,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdditiveCheckerRoute = AdditiveCheckerRouteImport.update({
+  id: '/additive-checker',
+  path: '/additive-checker',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -661,6 +667,7 @@ const LovableEmailTransactionalPreviewRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/additive-checker': typeof AdditiveCheckerRoute
   '/auth': typeof AuthRouteWithChildren
   '/contact': typeof ContactRoute
   '/family': typeof FamilyRoute
@@ -765,6 +772,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/additive-checker': typeof AdditiveCheckerRoute
   '/auth': typeof AuthRouteWithChildren
   '/contact': typeof ContactRoute
   '/family': typeof FamilyRoute
@@ -870,6 +878,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/additive-checker': typeof AdditiveCheckerRoute
   '/auth': typeof AuthRouteWithChildren
   '/contact': typeof ContactRoute
   '/family': typeof FamilyRoute
@@ -976,6 +985,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/additive-checker'
     | '/auth'
     | '/contact'
     | '/family'
@@ -1080,6 +1090,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/additive-checker'
     | '/auth'
     | '/contact'
     | '/family'
@@ -1184,6 +1195,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/about'
+    | '/additive-checker'
     | '/auth'
     | '/contact'
     | '/family'
@@ -1290,6 +1302,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
+  AdditiveCheckerRoute: typeof AdditiveCheckerRoute
   AuthRoute: typeof AuthRouteWithChildren
   ContactRoute: typeof ContactRoute
   FamilyRoute: typeof FamilyRoute
@@ -1403,6 +1416,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/additive-checker': {
+      id: '/additive-checker'
+      path: '/additive-checker'
+      fullPath: '/additive-checker'
+      preLoaderRoute: typeof AdditiveCheckerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -2167,6 +2187,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
+  AdditiveCheckerRoute: AdditiveCheckerRoute,
   AuthRoute: AuthRouteWithChildren,
   ContactRoute: ContactRoute,
   FamilyRoute: FamilyRoute,
