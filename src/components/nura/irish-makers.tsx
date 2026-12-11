@@ -41,10 +41,10 @@ export function IrishMakers() {
           <div className="mt-4 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
               <h2 className="text-3xl font-extrabold leading-[1.15] tracking-tight text-primary sm:text-5xl">
-                Discover the makers behind <span className="rounded-xl bg-accent/20 px-2 box-decoration-clone">Irish products</span>
+                Discover&nbsp;<span className="rounded-xl bg-accent/20 px-2 box-decoration-clone">Irish products</span>
               </h2>
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Familiar favourites and smaller Irish brands, from your breakfast bowl to your bathroom shelf.
+                Familiar favourites &amp; smaller Irish brands, from breakfast to the bathroom shelf.
               </p>
             </div>
             <Link to="/scan" className="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90">
