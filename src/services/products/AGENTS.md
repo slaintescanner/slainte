@@ -2,3 +2,4 @@
 
 - Keep reviewed label fixtures with their source links and separate source product IDs from retail barcodes, so imports never invent a scannable identity.
 - Reviewed waiting labels use actual front-pack names and the separately read pack size; normalize equivalent units before matching, so different pack sizes never share a guessed barcode.
+- Homepage label-only examples calculate through the existing scorer and its minimum-data gate without a retail barcode, so flavour variants cannot inherit barcode-specific review floors.

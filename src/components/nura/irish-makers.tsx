@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { bandFor } from "@/services/score/thresholds";
+import { NUVION_VANILLA_SCORE } from "@/services/products/nuvion-vanilla-label";
 import glenisk from "@/assets/makers/glenisk-pack.webp.asset.json";
 import flahavans from "@/assets/packs/flahavans-organic-oats.webp.asset.json";
 import odonnells from "@/assets/makers/odonnells-pack.webp.asset.json";
@@ -15,12 +16,12 @@ import { IrishBadge } from "./irish-badge";
 import { Reveal, Section } from "./section";
 
 // Exact catalogue labels recalculated with rowToProduct and the current food/cosmetic
-// scorers. Vanilla Nuvion is not the reviewed Unflavoured product; do not reuse its score.
+// scorers. Vanilla Nuvion uses its supplied label, not the Unflavoured score.
 const makers = [
   { name: "Glenisk", category: "Dairy", pack: "Organic natural kefir", image: glenisk, score: 90 },
   { name: "Flahavan’s", category: "Oats & cereals", pack: "Organic porridge oats", image: flahavans, score: 92 },
   { name: "O’Donnells", category: "Crisps", pack: "Irish cider vinegar & sea salt crisps", image: odonnells, score: 50 },
-  { name: "Nuvion Nutrition", category: "Protein", pack: "Vanilla whey protein", image: nuvion, score: null },
+  { name: "Nuvion Nutrition", category: "Protein", pack: "Vanilla whey protein", image: nuvion, score: NUVION_VANILLA_SCORE },
   { name: "The Merry Mill", category: "Oats", pack: "Organic gluten free porridge oats", image: merryMill, score: 92 },
   { name: "Bánór", category: "Skincare", pack: "Body scrub", image: banor, score: 91 },
   { name: "All Real", category: "Protein bars", pack: "Choc sea salt protein bar", image: allReal, score: 74 },
