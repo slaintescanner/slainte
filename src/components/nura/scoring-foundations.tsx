@@ -22,7 +22,7 @@ export function ScoringFoundations() {
           <span className="mt-2 inline-block rounded-2xl bg-surface px-3 pb-1">A method you can read.</span>
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-          Sláinte brings nutrition, ingredient safety and processing together using published models and food safety guidance. Here’s what informs the result.
+          {"\n"}
         </p>
       </Reveal>
 
