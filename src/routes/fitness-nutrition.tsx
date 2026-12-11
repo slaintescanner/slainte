@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowLeftRight, Dumbbell, Leaf } from "lucide-react";
 import { Header } from "@/components/nura/header";
 import { Footer } from "@/components/nura/footer";
+import { FitnessInsights } from "@/components/nura/fitness-insights";
 import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/seo";
 import showcase from "@/assets/fitness-nutrition/nutrition-showcase.webp.asset.json";
@@ -58,6 +59,7 @@ function FitnessNutritionPage() {
             </figure>
           </div>
         </section>
+        <FitnessInsights />
       </main>
       <Footer />
     </>

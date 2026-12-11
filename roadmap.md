@@ -1,5 +1,6 @@
 # Roadmap
 
+- [x] Add the Fitness & nutrition insights section from the supplied direction, using the reviewed Nuvion Vanilla serving figures and ingredients; desktop, phone and scanner link checked with no overflow or page errors.
 - [x] Create the Fitness & nutrition opening section at /fitness-nutrition from the supplied mockup, with its Scanners & Tools footer link. Desktop and phone appearance, image loading, scanner and calculator links checked; no overflow or page errors.
 
 - [x] Add the sixth additive checker section: five FAQ answers, keyboard controls, existing resource links and methodology link checked on desktop and phone with no overflow or page errors.
