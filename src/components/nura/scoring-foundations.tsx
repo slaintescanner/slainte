@@ -70,7 +70,7 @@ export function ScoringFoundations() {
           See how Sláinte scores food <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
         <p className="mx-auto mt-5 max-w-2xl text-xs leading-relaxed text-muted-foreground">
-          Sláinte’s score is our own interpretation, with published weights and category limits. It is not an official Nutri-Score rating or an endorsement by any of these organisations.
+          {"\n"}
         </p>
       </Reveal>
     </Section>
