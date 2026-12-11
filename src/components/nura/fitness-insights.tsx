@@ -86,9 +86,7 @@ export function FitnessInsights() {
 
         <div className="relative">
           <h2 id="fitness-insights-title" className="mx-auto max-w-4xl text-center text-[2rem] font-extrabold leading-[1.15] tracking-tight text-primary-foreground sm:text-5xl">
-            What Sláinte does for your{" "}
-            <span className="box-decoration-clone rounded-xl bg-primary-foreground px-2 py-0.5 text-primary">fitness &amp; nutrition</span>{" "}
-            routine
+            What Sláinte does for your fitness &amp; nutrition routine
           </h2>
 
           <div className="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
