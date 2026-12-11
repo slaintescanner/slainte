@@ -5,7 +5,7 @@ import { Footer } from "@/components/nura/footer";
 import { Reveal } from "@/components/nura/section";
 import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/seo";
-import taytoScan from "@/assets/additive-checker/tayto-additive-scan-clean.webp.asset.json";
+import taytoScan from "@/assets/additive-checker/tayto-additive-phone.webp.asset.json";
 
 const title = "Additive checker for Irish food | Sláinte";
 const description =
@@ -50,7 +50,7 @@ function AdditiveCheckerPage() {
                 src={taytoScan.url}
                 alt="Sláinte scanning a bag of Tayto Cheese & Onion, listing 6 additives including E621, E330 and E160c"
                 width={900}
-                height={1183}
+                height={1140}
                 fetchPriority="high"
                 className="relative mx-auto w-full max-w-[460px] object-contain drop-shadow-xl"
               />
