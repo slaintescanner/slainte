@@ -52,7 +52,7 @@ export function FlaggedIngredients() {
               <Search className="size-5" aria-hidden="true" /> INGREDIENT INSIGHTS
             </p>
             <h2 className="mt-7 text-3xl font-extrabold leading-[1.12] text-primary sm:text-5xl">
-              Spot the ingredients<br />
+              Spot ingredients<br />
               <span className="mt-2 inline-block rounded-xl bg-risk-free/15 px-2 pb-1">you’d rather avoid</span>
             </h2>
             <ul className="mt-8 space-y-6">
