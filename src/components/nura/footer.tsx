@@ -40,7 +40,10 @@ const columns: { heading: string; links: { label: string; to: string }[] }[] = [
   },
   {
     heading: "Scanners &\u00a0Tools",
-    links: [{ label: "Additive checker", to: "/additive-checker" }],
+    links: [
+      { label: "Additive checker", to: "/additive-checker" },
+      { label: "Protein calculator", to: "/learn/how-much-protein-do-i-need" },
+    ],
   },
   {
     heading: "Support",
