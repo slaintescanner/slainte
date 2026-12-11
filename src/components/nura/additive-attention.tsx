@@ -26,6 +26,7 @@ const text: Record<Tone, string> = {
 };
 
 const featured = byE("E250");
+const featuredExplanation = `${featured.x}\n\nE250 (sodium nitrite) is flagged red because it can contribute to the formation of nitrosamines, some of which are carcinogenic.`;
 const examples = ["E300", "E100", "E330", "E322", "E471", "E250", "E102"].map(byE);
 const groups = (["green", "amber", "red"] as Tone[]).map((tone) => ({
   tone,
@@ -67,7 +68,7 @@ export function AdditiveAttention() {
                 <p className={cn("mt-2 font-bold", text[ft])}>
                   {bandLabel[ft]} · {cap(featured.c)}
                 </p>
-                <p className="mt-2 leading-relaxed text-muted-foreground">{featured.x}</p>
+                <p className="mt-2 whitespace-pre-line leading-relaxed text-muted-foreground">{featuredExplanation}</p>
               </div>
             </div>
             <ol className="mt-8 grid grid-cols-3 gap-2 text-center">
