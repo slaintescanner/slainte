@@ -1,5 +1,5 @@
 import { Reveal, Section } from "./section";
-import irishPrideWhite from "@/assets/packs/irishpride-white.webp.asset.json";
+import lidlBrioche from "@/assets/packs/lidl-deluxe-brioche-buns.webp.asset.json";
 import brennansWholemeal from "@/assets/packs/brennans-wholemeal.webp.asset.json";
 import mccambridge from "@/assets/packs/mccambridge-spelt.webp.asset.json";
 import gallaghers from "@/assets/packs/gallaghers-multigrain.webp.asset.json";
@@ -13,12 +13,17 @@ const alternatives = [
   { name: "Brennans White Sourdough", score: 73, img: brennansSourdough.url },
 ];
 
-function ScorePill({ score }: { score: number }) {
+function ScorePill({ score, band = "Good", tone = "amber" }: { score: number; band?: string; tone?: "amber" | "red" | "green" }) {
+  const colours = {
+    amber: "bg-amber-100 text-amber-500",
+    red: "bg-risk-high/10 text-risk-high",
+    green: "bg-surface text-primary",
+  };
   return (
-    <span className="inline-flex shrink-0 items-baseline whitespace-nowrap gap-1 rounded-2xl bg-amber-100 px-4 py-1.5 font-extrabold text-amber-500">
+    <span className={`inline-flex shrink-0 items-baseline whitespace-nowrap gap-1 rounded-2xl px-4 py-1.5 font-extrabold ${colours[tone]}`}>
       <span className="text-2xl">{score}</span>
       <span className="text-xs">/100</span>
-      <span className="text-sm">• Good</span>
+      <span className="text-sm">• {band}</span>
     </span>
   );
 }
@@ -48,16 +53,12 @@ export function BreadCompare() {
       <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-8">
         <Reveal>
           <div className="flex items-center justify-center gap-3 sm:gap-4">
-            <div className="flex flex-col items-end gap-3">
-              <Chip tone="red">Refined wheat flour</Chip>
-              <Chip tone="red">Emulsifiers</Chip>
-              <Chip tone="red">Preservative</Chip>
-            </div>
             <div className="flex flex-col items-center gap-3">
               <div>
-                <ScorePill score={65} />
+                <ScorePill score={24} band="Bad" tone="red" />
               </div>
-              <img src={irishPrideWhite.url} alt="Irish Pride White Sliced Bread" loading="lazy" width={640} height={349} className="mt-10 w-36 object-contain sm:w-44" />
+              <img src={lidlBrioche.url} alt="Lidl Deluxe Brioche Burger Buns" loading="lazy" width={772} height={580} className="mt-10 w-52 object-contain sm:w-64" />
+              <span className="max-w-64 text-center font-bold text-primary">Lidl Deluxe Brioche Burger Buns</span>
             </div>
           </div>
         </Reveal>
@@ -65,7 +66,7 @@ export function BreadCompare() {
           <div className="flex items-center justify-center gap-3 sm:gap-4">
             <div className="flex flex-col items-center gap-3">
               <div>
-                <ScorePill score={74} />
+                <ScorePill score={75} band="Excellent" tone="green" />
               </div>
               <img src={brennansWholemeal.url} alt="Brennans Irish Wholemeal Bread" loading="lazy" width={640} height={272} className="mt-12 w-44 object-contain sm:w-64" />
             </div>
