@@ -25,9 +25,9 @@ const screens = [
 
 // Static fan: score in front, scan on the left, alternatives on the right.
 const slots = [
-  { screen: screens[0], className: "left-[8%] w-[31%] h-[80%] z-20 -rotate-6" },
-  { screen: screens[2], className: "right-[8%] w-[31%] h-[80%] z-20 rotate-6" },
-  { screen: screens[1], className: "left-1/2 -translate-x-1/2 w-[36%] h-[96%] z-30" },
+  { screen: screens[0]!, className: "left-[8%] w-[31%] h-[80%] z-20 -rotate-6" },
+  { screen: screens[2]!, className: "right-[8%] w-[31%] h-[80%] z-20 rotate-6" },
+  { screen: screens[1]!, className: "left-1/2 -translate-x-1/2 w-[36%] h-[96%] z-30" },
 ];
 
 export function Hero() {
