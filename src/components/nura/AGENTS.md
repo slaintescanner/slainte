@@ -1,0 +1,1 @@
+Scoring weight illustrations read SCORE_WEIGHTS from the shared scorer thresholds so public explanations stay consistent with the scoring engine; illustrative graphics must be labelled as examples.

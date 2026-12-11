@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add the fifth additive checker section with shared scoring weights; desktop/phone appearance, no overflow and food methodology link checked.
+
 - [x] Add the additive checker three-step section with Tayto and Joe's packs, current calculated scores and working product/scanner links; checked on desktop and phone.
 - [x] Add the ingredient-list explanation section from the fourth reference; all five expandable rows, keyboard controls and desktop/phone layouts checked.
 
