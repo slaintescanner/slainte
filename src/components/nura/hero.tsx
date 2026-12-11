@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -24,27 +23,14 @@ const screens = [
   },
 ];
 
-const CYCLE_MS = 2600;
+// Static fan: score in front, scan on the left, alternatives on the right.
+const slots = [
+  { screen: screens[0], className: "left-[8%] w-[31%] h-[80%] z-20 -rotate-6" },
+  { screen: screens[2], className: "right-[8%] w-[31%] h-[80%] z-20 rotate-6" },
+  { screen: screens[1], className: "left-1/2 -translate-x-1/2 w-[36%] h-[96%] z-30" },
+];
 
 export function Hero() {
-  const [step, setStep] = useState(0);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => setStep((v) => (v + 1) % screens.length), CYCLE_MS);
-    return () => window.clearInterval(id);
-  }, []);
-
-  const slots = [
-    { key: "left", index: (step + 1) % screens.length, className: "left-[9%] w-[31%] h-[82%] z-20" },
-    {
-      key: "center",
-      index: step,
-      className: "left-1/2 -translate-x-1/2 w-[34%] h-[95%] z-30",
-    },
-    { key: "right", index: (step + 2) % screens.length, className: "right-[9%] w-[31%] h-[82%] z-20" },
-  ];
-
   return (
     <section className="relative overflow-hidden bg-background px-5 pb-2 pt-12 sm:px-8 sm:pt-16">
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
@@ -66,6 +52,23 @@ export function Hero() {
             <Button asChild size="lg" className="h-14 rounded-full px-8 text-base font-bold shadow-soft">
               <Link to="/dashboard">Scan your first product</Link>
             </Button>
+          </div>
+        </Reveal>
+        <Reveal delay={120} className="relative">
+          <div className="relative mx-auto aspect-[1463/1075] w-full max-w-[660px]">
+            <div className="pointer-events-none absolute inset-x-8 inset-y-10 rounded-full bg-surface" />
+            {slots.map((slot) => (
+              <img
+                key={slot.screen.src}
+                src={slot.screen.src}
+                alt={slot.screen.alt}
+                fetchPriority="high"
+                className={cn(
+                  "absolute top-1/2 -translate-y-1/2 object-contain drop-shadow-xl",
+                  slot.className,
+                )}
+              />
+            ))}
           </div>
         </Reveal>
         <Reveal delay={120} className="relative">
