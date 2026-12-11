@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import nutriScoreLogo from "@/assets/foundations/nutri-score.webp.asset.json";
 import efsaLogo from "@/assets/foundations/efsa.webp.asset.json";
-import whoLogo from "@/assets/foundations/who.webp.asset.json";
+import whoLogo from "@/assets/foundations/who.png.asset.json";
 import { SCORE_BANDS } from "@/services/score/thresholds";
 import { Reveal, Section } from "./section";
 
