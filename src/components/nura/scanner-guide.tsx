@@ -19,12 +19,12 @@ const steps = [
   {
     icon: Gauge,
     title: "Get the score and the reasons",
-    copy: "See nutrition, ingredients, additives and processing brought together in one clear result.",
+    copy: "See nutrition, ingredients, additives and processing brought together in 1 clear result.",
   },
   {
     icon: ArrowLeftRight,
     title: "Find a better swap",
-    copy: "Compare higher-scoring alternatives and see exactly what makes them different.",
+    copy: "Compare higher scoring alternatives and see exactly what makes them different.",
   },
 ];
 
@@ -53,10 +53,10 @@ export function ScannerGuide() {
           A real scan, explained
         </p>
         <h2 className="mt-3 text-3xl font-extrabold leading-tight text-primary sm:text-5xl">
-          See what one scan tells you
+          How the scanner actually works
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          From the barcode to the details behind the score, everything you need is in one place.
+          From the barcode to the details behind the score, everything you need is in 1 place.
         </p>
       </Reveal>
 
