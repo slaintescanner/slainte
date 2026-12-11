@@ -18,16 +18,16 @@ import { Reveal, Section } from "./section";
 // Exact catalogue labels recalculated with rowToProduct and the current food/cosmetic
 // scorers. Vanilla Nuvion uses its supplied label, not the Unflavoured score.
 const makers = [
-  { name: "Glenisk", category: "Dairy", pack: "Organic\nnatural kefir", image: glenisk, score: 90 },
-  { name: "Flahavan’s", category: "Oats & cereals", pack: "Organic\nporridge oats", image: flahavans, score: 92 },
-  { name: "O’Donnells", category: "Crisps", pack: "Irish cider vinegar\n& sea salt crisps", image: odonnells, score: 50 },
-  { name: "Nuvion Nutrition", category: "Protein", pack: "Vanilla\nwhey protein", image: nuvion, score: NUVION_VANILLA_SCORE },
-  { name: "The Merry Mill", category: "Oats", pack: "Organic gluten free porridge oats", image: merryMill, score: 92 },
-  { name: "Bánór", category: "Skincare", pack: "Body\nscrub", image: banor, score: 91 },
-  { name: "All Real", category: "Protein bars", pack: "Choc sea salt\nprotein bar", image: allReal, score: 74 },
-  { name: "OAC", category: "Snacks", pack: "Maple & toasted pecan protein ball", image: oac, score: 74 },
-  { name: "Emerald", category: "Ice cream", pack: "Atlantic sea salt\nice cream", image: emerald, score: 63 },
-  { name: "Supernature", category: "Treats", pack: "Peanut butter\ncups", image: supernature, score: 57 },
+  { name: "Glenisk", category: "Dairy", pack: "Organic\nNatural Kefir", image: glenisk, score: 90 },
+  { name: "Flahavan’s", category: "Oats & cereals", pack: "Organic\nPorridge Oats", image: flahavans, score: 92 },
+  { name: "O’Donnells", category: "Crisps", pack: "Irish Cider Vinegar\n& Sea Salt Crisps", image: odonnells, score: 50 },
+  { name: "Nuvion Nutrition", category: "Protein", pack: "Vanilla\nWhey Protein", image: nuvion, score: NUVION_VANILLA_SCORE },
+  { name: "The Merry Mill", category: "Oats", pack: "Organic Gluten Free\nPorridge Oats", image: merryMill, score: 92 },
+  { name: "Bánór", category: "Skincare", pack: "Butter\nBody Scrub", image: banor, score: 91 },
+  { name: "All Real", category: "Protein bars", pack: "Choc Sea Salt\nProtein Bar", image: allReal, score: 74 },
+  { name: "OAC", category: "Snacks", pack: "Maple & Pecan\nProtein Ball", image: oac, score: 74 },
+  { name: "Emerald", category: "Ice cream", pack: "Atlantic Sea Salt\nIce Cream", image: emerald, score: 63 },
+  { name: "Supernature", category: "Treats", pack: "Peanut Butter\nCups", image: supernature, score: 57 },
 ];
 
 export function IrishMakers() {
@@ -61,7 +61,7 @@ export function IrishMakers() {
                 </div>
                 <div className="mt-5 flex flex-1 flex-col text-center">
                   <h3 className="text-base font-extrabold leading-tight text-primary">{maker.name}</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{maker.pack}</p>
+                  <p className="mt-2 whitespace-pre-line text-xs leading-relaxed text-muted-foreground">{maker.pack}</p>
                   <div className="mt-4 flex justify-center">
                     {maker.score === null ? (
                       <span className="rounded-full bg-muted px-3 py-2 text-xs font-semibold text-muted-foreground" title="The exact vanilla label is needed before this product can be scored">Label needed</span>
