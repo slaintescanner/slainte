@@ -5,6 +5,7 @@ import { Footer } from "@/components/nura/footer";
 import { FitnessInsights } from "@/components/nura/fitness-insights";
 import { FitnessChoiceGuide } from "@/components/nura/fitness-choice-guide";
 import { FitnessWheyComparison } from "@/components/nura/fitness-whey-comparison";
+import { FitnessPowderIngredients } from "@/components/nura/fitness-powder-ingredients";
 import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/seo";
 import showcase from "@/assets/fitness-nutrition/nutrition-showcase.webp.asset.json";
@@ -64,6 +65,7 @@ function FitnessNutritionPage() {
         <FitnessInsights />
         <FitnessChoiceGuide />
         <FitnessWheyComparison />
+        <FitnessPowderIngredients />
       </main>
       <Footer />
     </>

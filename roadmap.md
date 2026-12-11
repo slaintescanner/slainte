@@ -1,5 +1,6 @@
 # Roadmap
 
+- [x] Add the Fitness & nutrition protein-powder ingredient guide with protein sources, sweeteners, texture ingredients and supplement scanner link; checked on desktop and phone with no overflow or page errors.
 - [x] Add the Fitness & nutrition whey concentrate versus isolate comparison, including lactose and milk-allergy clarification; responsive table and scanner link checked on desktop and phone with no overflow or page errors.
 - [x] Add the Fitness & nutrition three-step choice guide with clean pack photos, Nuvion's reviewed serving panel and linked Fulfil/All Real scores; desktop, phone, all photos, both product pages and scanner button checked with no overflow or page errors.
 - [x] Add the Fitness & nutrition insights section from the supplied direction, using the reviewed Nuvion Vanilla serving figures and ingredients; desktop, phone and scanner link checked with no overflow or page errors.
