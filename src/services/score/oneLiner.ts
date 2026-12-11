@@ -27,6 +27,8 @@ import { energyHook } from "./energyHook";
  * the rule list cannot say what makes that exact product worth saying.
  */
 const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
+  // Glenisk High Protein Strawberry, label from glenisk.com.
+  "5099649004468": "Strained Irish yogurt with 20 g of protein a pot, and a little sugar in the fruit layer.",
   "5391530050890": "Made in Navan, Co. Meath, from whey concentrate and isolate with lecithin to help it mix and no added sugar.",
   // Cully & Sully Vegetable Soup 400 g.
   "5391511420346": "Carrots, spuds, leeks and real butter. A grand bowl of soup on a cold day.",

@@ -9,6 +9,9 @@ import { dynamicSummary } from "./dynamicCopy";
  * written from their own label instead.
  */
 const PRODUCT_SUMMARIES: Record<string, string> = {
+  // Glenisk High Protein Strawberry 215 g, label from glenisk.com.
+  "5099649004468":
+    "91% strained yogurt made from skimmed milk, with an 8% strawberry layer thickened with pectin and guar gum. Per 100 g it has 9.4 g of protein, 6.6 g of sugar and no fat. Contains milk.",
   "5391530050890":
     "Made in Navan, Co. Meath. A blend of whey concentrate and isolate with sunflower and soya lecithin. The maker declares 26 g of protein per 30 g scoop, with no added sugar, 0.5 g saturated fat and 0.3 g salt per 100 g. Contains milk and soya.",
   // Emerald Irish Ice Cream. Sugars and saturates estimated from declared carbs and fat except Vanilla Bean.
