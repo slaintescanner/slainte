@@ -26,7 +26,7 @@ const text: Record<Tone, string> = {
 };
 
 const featured = byE("E250");
-const featuredExplanation = `Sodium nitrite is a preservative. It cures meats, preventing bacterial growth and enhancing colour and flavour.\n\n\nHowever, it can contribute to formation of cancer causing compounds called nitrosamines.\n\nMaking it an additive worth limiting.`;
+const featuredExplanation = `Sodium nitrite is a preservative. It cures meats, preventing bacterial growth and enhancing colour and flavour.\n\nHowever, it can contribute to formation of cancer causing compounds called nitrosamines.\n\nMaking it an additive worth limiting.`;
 const examples = ["E300", "E100", "E330", "E322", "E471", "E250", "E102"].map(byE);
 const groups = (["green", "amber", "red"] as Tone[]).map((tone) => ({
   tone,
