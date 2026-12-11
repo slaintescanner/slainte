@@ -183,6 +183,7 @@ const NAME_ALIASES: Array<[RegExp, string]> = [
   [/calcium\s+hexacyanoferrate|calcium\s+ferrocyanide/i, "E538"],
   [/magnesium\s+carbonate/i, "E504"],
   [/silicon\s+dioxide|anti[- ]?caking\s+agent\s*\(?\s*silica/i, "E551"],
+  [/^pectin$/i, "E440"],
 ];
 
 /**
@@ -198,7 +199,8 @@ export function additivesFromIngredients(text?: string): string[] {
     if (code) found.add(code);
   }
 
-  for (const part of text.split(/[,;()]/)) {
+  // "Gelling Agent: Pectin" prints the function class before the additive name.
+  for (const part of text.split(/[,;()[\]:]/)) {
     const name = part.trim();
     if (!name) continue;
     const byName = additiveByName(name);
