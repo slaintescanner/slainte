@@ -7,6 +7,7 @@ import { FitnessChoiceGuide } from "@/components/nura/fitness-choice-guide";
 import { FitnessWheyComparison } from "@/components/nura/fitness-whey-comparison";
 import { FitnessPowderIngredients } from "@/components/nura/fitness-powder-ingredients";
 import { FitnessFaqTools } from "@/components/nura/fitness-faq-tools";
+import { FitnessFinalCta } from "@/components/nura/fitness-final-cta";
 import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/seo";
 import showcase from "@/assets/fitness-nutrition/nutrition-showcase.webp.asset.json";
@@ -68,6 +69,7 @@ function FitnessNutritionPage() {
         <FitnessWheyComparison />
         <FitnessPowderIngredients />
         <FitnessFaqTools />
+        <FitnessFinalCta />
       </main>
       <Footer />
     </>
