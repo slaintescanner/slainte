@@ -17,6 +17,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FamilyRouteImport } from './routes/family'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as FitnessNutritionRouteImport } from './routes/fitness-nutrition'
 import { Route as FoodScannerRouteImport } from './routes/food-scanner'
 import { Route as FoodScannerIrelandRouteImport } from './routes/food-scanner-ireland'
 import { Route as HowSlainteWorksRouteImport } from './routes/how-slainte-works'
@@ -151,6 +152,11 @@ const FamilyRoute = FamilyRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FitnessNutritionRoute = FitnessNutritionRouteImport.update({
+  id: '/fitness-nutrition',
+  path: '/fitness-nutrition',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FoodScannerRoute = FoodScannerRouteImport.update({
@@ -672,6 +678,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/family': typeof FamilyRoute
   '/faq': typeof FaqRoute
+  '/fitness-nutrition': typeof FitnessNutritionRoute
   '/food-scanner': typeof FoodScannerRoute
   '/food-scanner-ireland': typeof FoodScannerIrelandRoute
   '/how-slainte-works': typeof HowSlainteWorksRoute
@@ -777,6 +784,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/family': typeof FamilyRoute
   '/faq': typeof FaqRoute
+  '/fitness-nutrition': typeof FitnessNutritionRoute
   '/food-scanner': typeof FoodScannerRoute
   '/food-scanner-ireland': typeof FoodScannerIrelandRoute
   '/how-slainte-works': typeof HowSlainteWorksRoute
@@ -883,6 +891,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/family': typeof FamilyRoute
   '/faq': typeof FaqRoute
+  '/fitness-nutrition': typeof FitnessNutritionRoute
   '/food-scanner': typeof FoodScannerRoute
   '/food-scanner-ireland': typeof FoodScannerIrelandRoute
   '/how-slainte-works': typeof HowSlainteWorksRoute
@@ -990,6 +999,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/family'
     | '/faq'
+    | '/fitness-nutrition'
     | '/food-scanner'
     | '/food-scanner-ireland'
     | '/how-slainte-works'
@@ -1095,6 +1105,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/family'
     | '/faq'
+    | '/fitness-nutrition'
     | '/food-scanner'
     | '/food-scanner-ireland'
     | '/how-slainte-works'
@@ -1200,6 +1211,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/family'
     | '/faq'
+    | '/fitness-nutrition'
     | '/food-scanner'
     | '/food-scanner-ireland'
     | '/how-slainte-works'
@@ -1307,6 +1319,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FamilyRoute: typeof FamilyRoute
   FaqRoute: typeof FaqRoute
+  FitnessNutritionRoute: typeof FitnessNutritionRoute
   FoodScannerRoute: typeof FoodScannerRoute
   FoodScannerIrelandRoute: typeof FoodScannerIrelandRoute
   HowSlainteWorksRoute: typeof HowSlainteWorksRoute
@@ -1451,6 +1464,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fitness-nutrition': {
+      id: '/fitness-nutrition'
+      path: '/fitness-nutrition'
+      fullPath: '/fitness-nutrition'
+      preLoaderRoute: typeof FitnessNutritionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/food-scanner': {
@@ -2192,6 +2212,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   FamilyRoute: FamilyRoute,
   FaqRoute: FaqRoute,
+  FitnessNutritionRoute: FitnessNutritionRoute,
   FoodScannerRoute: FoodScannerRoute,
   FoodScannerIrelandRoute: FoodScannerIrelandRoute,
   HowSlainteWorksRoute: HowSlainteWorksRoute,
