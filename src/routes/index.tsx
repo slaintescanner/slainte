@@ -5,6 +5,7 @@ import { ShopMarquee } from "@/components/nura/shop-marquee";
 import { ScoreDemo } from "@/components/nura/score-demo";
 import { BreadCompare } from "@/components/nura/bread-compare";
 import { ScannerGuide } from "@/components/nura/scanner-guide";
+import { FlaggedIngredients } from "@/components/nura/flagged-ingredients";
 import { CosmeticsSection } from "@/components/nura/cosmetics-section";
 
 import { Categories } from "@/components/nura/categories";
@@ -36,6 +37,7 @@ function Index() {
         <ScoreDemo />
         <BreadCompare />
         <ScannerGuide />
+        <FlaggedIngredients />
         <CosmeticsSection />
 
         

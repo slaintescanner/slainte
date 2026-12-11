@@ -391,3 +391,76 @@
 @media (prefers-reduced-motion: reduce) {
   .shop-marquee-track { animation: none; }
 }
+
+
+/*
+ * Flagged ingredients panel: two columns of ingredient pills float through in a
+ * continuous cycle, one up and one down. Each track holds two identical copies,
+ * so translating by half its height loops with no visible seam.
+ */
+@keyframes slainte-flag-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes slainte-flag-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slainte-flag-dot {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+.slainte-flag-panel {
+  mask-image: linear-gradient(to bottom, transparent, black 16%, black 84%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 16%, black 84%, transparent);
+}
+
+.slainte-flag-track {
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.slainte-flag-up {
+  animation-name: slainte-flag-up;
+  animation-duration: 34s;
+}
+
+.slainte-flag-down {
+  animation-name: slainte-flag-down;
+  animation-duration: 42s;
+}
+
+.slainte-flag-dot {
+  animation: slainte-flag-dot 2.8s ease-in-out infinite;
+}
+
+.slainte-flag-panel:hover .slainte-flag-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slainte-flag-up,
+  .slainte-flag-down,
+  .slainte-flag-dot {
+    animation: none;
+  }
+}
