@@ -1,5 +1,5 @@
 import { Reveal, Section } from "./section";
-import lidlBrioche from "@/assets/packs/lidl-deluxe-brioche-buns.webp.asset.json";
+import irishPrideWhite from "@/assets/packs/irishpride-white.webp.asset.json";
 import brennansWholemeal from "@/assets/packs/brennans-wholemeal.webp.asset.json";
 import mccambridge from "@/assets/packs/mccambridge-spelt.webp.asset.json";
 import gallaghers from "@/assets/packs/gallaghers-multigrain.webp.asset.json";
@@ -57,8 +57,8 @@ export function BreadCompare() {
               <div>
                 <ScorePill score={24} band="Bad" tone="red" />
               </div>
-              <img src={lidlBrioche.url} alt="Lidl Deluxe Brioche Burger Buns" loading="lazy" width={772} height={580} className="mt-10 w-52 object-contain sm:w-64" />
-              <span className="max-w-64 text-center font-bold text-primary">Lidl Deluxe Brioche Burger Buns</span>
+              <img src={irishPrideWhite.url} alt="Irish Pride White Sliced Bread" loading="lazy" width={640} height={349} className="mt-10 w-36 object-contain sm:w-44" />
+              <span className="max-w-64 text-center font-bold text-primary">Irish Pride White Sliced Bread</span>
             </div>
           </div>
         </Reveal>
