@@ -1,7 +1,7 @@
 # Roadmap
 
 - [x] Add the sixth additive checker section: five FAQ answers, keyboard controls, existing resource links and methodology link checked on desktop and phone with no overflow or page errors.
-- [ ] Related resource choice awaits the owner: currently uses the existing protein calculator, scanner and nutrition guide rather than unbuilt checker pages.
+- [x] Owner confirmed the existing protein calculator, scanner and nutrition guide as the related resources below the FAQ.
 
 - [x] Add the fifth additive checker section with shared scoring weights; desktop/phone appearance, no overflow and food methodology link checked.
 
