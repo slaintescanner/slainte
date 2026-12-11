@@ -39,7 +39,7 @@ const columns: { heading: string; links: { label: string; to: string }[] }[] = [
     ],
   },
   {
-    heading: "Scanners",
+    heading: "Scanners &\u00a0Tools",
     links: [{ label: "Additive checker", to: "/additive-checker" }],
   },
   {
