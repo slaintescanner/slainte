@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Add the additive checker three-step section with Tayto and Joe's packs, current calculated scores and working product/scanner links; checked on desktop and phone.
+- [x] Add the ingredient-list explanation section from the fourth reference; all five expandable rows, keyboard controls and desktop/phone layouts checked.
+
 - [x] Add nine exact label-based scores to Irish maker cards. Current scanner calculations and all nine badges checked on desktop and phone, with ten cards and no overflow or page errors.
 - [x] Nuvion Vanilla’s supplied ingredients and nutrition calculate 64 Good, independently of the Unflavoured exception. Homepage badge visibly checked after its entrance animation on desktop and phone; focused label test passes. No retail barcode was supplied or invented.
 
