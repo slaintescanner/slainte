@@ -15,7 +15,7 @@ export function ScoringFoundations() {
     <Section id="scoring-foundations">
       <Reveal className="mx-auto max-w-3xl text-center">
         <p className="inline-flex items-center gap-2 rounded-full bg-surface px-4 py-2 text-xs font-extrabold uppercase tracking-[0.14em] text-primary">
-          <BookOpen className="size-4" aria-hidden="true" /> Behind the Sláinte Score
+          <BookOpen className="size-4" aria-hidden="true" />
         </p>
         <h2 className="mt-6 text-3xl font-extrabold leading-tight text-primary sm:text-5xl">
           A clear score.<br />
