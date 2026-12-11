@@ -1,1 +1,2 @@
 Scoring weight illustrations read SCORE_WEIGHTS from the shared scorer thresholds so public explanations stay consistent with the scoring engine; illustrative graphics must be labelled as examples.
+Additive landing-page FAQs use native details/summary controls and related resource cards link only to existing pages, keeping answers keyboard operable and navigation honest.

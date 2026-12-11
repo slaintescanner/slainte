@@ -8,6 +8,7 @@ import { AdditiveAttention } from "@/components/nura/additive-attention";
 import { AdditiveHowItWorks } from "@/components/nura/additive-how-it-works";
 import { AdditiveIngredientList } from "@/components/nura/additive-ingredient-list";
 import { AdditiveScorePicture } from "@/components/nura/additive-score-picture";
+import { AdditiveFaq } from "@/components/nura/additive-faq";
 import { pageHead } from "@/lib/seo";
 import taytoScan from "@/assets/additive-checker/tayto-additive-phone.webp.asset.json";
 
@@ -65,6 +66,7 @@ function AdditiveCheckerPage() {
         <AdditiveHowItWorks />
         <AdditiveIngredientList />
         <AdditiveScorePicture />
+        <AdditiveFaq />
       </main>
       <Footer />
     </>
