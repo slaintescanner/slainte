@@ -469,3 +469,36 @@
     animation: none;
   }
 }
+
+/* Two identical logo groups make a seamless horizontal loop. */
+@keyframes fitness-logo-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.fitness-logo-track {
+  animation: fitness-logo-scroll 38s linear infinite;
+  will-change: transform;
+}
+
+.fitness-logo-viewport:hover .fitness-logo-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fitness-logo-viewport {
+    overflow-x: auto;
+  }
+
+  .fitness-logo-track {
+    animation: none;
+  }
+
+  .fitness-logo-duplicate {
+    display: none;
+  }
+}
