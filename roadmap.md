@@ -3,6 +3,8 @@
 - [x] Add nine exact label-based scores to Irish maker cards. Current scanner calculations and all nine badges checked on desktop and phone, with ten cards and no overflow or page errors.
 - [x] Nuvion Vanilla’s supplied ingredients and nutrition calculate 64 Good, independently of the Unflavoured exception. Homepage badge visibly checked after its entrance animation on desktop and phone; focused label test passes. No retail barcode was supplied or invented.
 
+- [x] Made the Irish makers cards clickable: eight open their own product score page, each showing the same number as its card. OAC and Nuvion Vanilla stay static until their exact packs are in the catalogue. Checked by clicking a card and on desktop and phone with no overflow or page errors.
+
 - [x] Irish makers homepage showcase: ten supplied packs added after scoring guidance. Desktop and phone checked with all photos loaded, no overflow and a working scanner link.
 - [x] Replaced the temporary Irish maker crops with the nine supplied individual photos, optimized and checked on desktop and phone. Flahavan’s retains its existing individual pack image; no photos remain missing.
 
