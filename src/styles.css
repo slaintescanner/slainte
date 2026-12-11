@@ -457,6 +457,11 @@
   animation-play-state: paused;
 }
 
+.slainte-flag-panel[data-paused="true"] .slainte-flag-track,
+.slainte-flag-panel[data-paused="true"] .slainte-flag-dot {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .slainte-flag-up,
   .slainte-flag-down,
