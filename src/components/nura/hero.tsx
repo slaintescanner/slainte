@@ -71,31 +71,6 @@ export function Hero() {
             ))}
           </div>
         </Reveal>
-        <Reveal delay={120} className="relative">
-          <div className="relative mx-auto aspect-[1463/1075] w-full max-w-[660px]">
-            <div className="pointer-events-none absolute inset-x-8 inset-y-10 rounded-full bg-surface" />
-            {slots.map((slot) => (
-              <div
-                key={slot.key}
-                className={cn("absolute top-1/2 -translate-y-1/2", slot.className)}
-              >
-                {screens.map((screen, i) => (
-                  <img
-                    key={screen.src}
-                    src={screen.src}
-                    alt={i === slot.index ? screen.alt : ""}
-                    aria-hidden={i === slot.index ? undefined : true}
-                    fetchPriority={i === 0 && slot.key === "center" ? "high" : undefined}
-                    className={cn(
-                      "absolute inset-0 m-auto h-full w-auto object-contain transition-opacity duration-700 ease-in-out",
-                      i === slot.index ? "opacity-100" : "opacity-0",
-                    )}
-                  />
-                ))}
-              </div>
-            ))}
-          </div>
-        </Reveal>
       </div>
     </section>
   );
