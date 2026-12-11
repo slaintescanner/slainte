@@ -20,17 +20,17 @@ const logos = [
   { name: "Revive Active", image: reviveActive, width: 398, height: 160 },
   { name: "Seven Seas", image: sevenSeas, width: 193, height: 140 },
   { name: "Kinetica", image: kinetica, width: 285, height: 141 },
-  { name: "Nuvion Nutrition", image: nuvion, width: 68, height: 160, className: "max-h-20 sm:max-h-24" },
+  { name: "Nuvion Nutrition", image: nuvion, width: 68, height: 160 },
 ];
 
 function LogoList({ duplicate = false }: { duplicate?: boolean }) {
   return (
     <ul
       aria-hidden={duplicate || undefined}
-      className={cn("flex shrink-0 items-center gap-12 pr-12 sm:gap-20 sm:pr-20", duplicate && "fitness-logo-duplicate")}
+      className={cn("flex shrink-0 items-center", duplicate && "fitness-logo-duplicate")}
     >
       {logos.map((logo) => (
-        <li key={logo.name} className="flex h-24 w-44 shrink-0 items-center justify-center sm:w-52">
+        <li key={logo.name} className="shrink-0 px-8 sm:px-14">
           <img
             src={logo.image.url}
             alt={duplicate ? "" : logo.name}
@@ -38,7 +38,7 @@ function LogoList({ duplicate = false }: { duplicate?: boolean }) {
             height={logo.height}
             loading="eager"
             decoding="async"
-            className={cn("h-auto max-h-14 w-auto max-w-40 object-contain sm:max-w-48", logo.className)}
+            className="h-7 w-auto object-contain opacity-60 sm:h-9"
           />
         </li>
       ))}
@@ -48,8 +48,8 @@ function LogoList({ duplicate = false }: { duplicate?: boolean }) {
 
 export function FitnessBrandLogos() {
   return (
-    <section aria-label="Supplement and sports nutrition brands" className="bg-background pb-14 pt-2 sm:pb-20" data-testid="fitness-brand-logos">
-      <div className="fitness-logo-viewport overflow-hidden border-y border-border/70 py-5 sm:py-7">
+    <section aria-label="Supplement and sports nutrition brands" className="bg-background py-4 sm:py-6" data-testid="fitness-brand-logos">
+      <div className="fitness-logo-viewport overflow-hidden py-2 sm:py-3">
         <div className="fitness-logo-track flex w-max">
           <LogoList />
           <LogoList duplicate />

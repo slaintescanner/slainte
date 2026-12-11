@@ -481,8 +481,12 @@
 }
 
 .fitness-logo-track {
-  animation: fitness-logo-scroll 38s linear infinite;
+  animation: fitness-logo-scroll 45s linear infinite;
   will-change: transform;
+}
+
+.fitness-logo-viewport {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }
 
 .fitness-logo-viewport:hover .fitness-logo-track {

@@ -1,6 +1,7 @@
 # Roadmap
 
 - [x] Add the untitled moving Fitness & nutrition brand banner using all ten supplied logos converted to monochrome PNGs; verified animation, hover pause, reduced motion, image loading and desktop/phone layouts with no overflow or page errors.
+- [x] Move the Fitness & nutrition brand banner directly under the hero and shrink it to homepage marquee scale (28 px phone, 36 px desktop, edge fade, no border); verified position, loading, motion, hover pause and reduced motion on desktop and phone.
 - [x] Add the Fitness & nutrition closing scan invitation with platform, supplement-methodology, scanner and sign-in links; omitted unverified shopper counts and app-store badges, and checked settled desktop/phone layouts, every link and no overflow or page errors.
 - [x] Add the Fitness & nutrition FAQ and tools section with five keyboard-accessible answers, working Product Scoring, Better Swaps and Your Insights links, and clear Sláinte+ labels; desktop, phone, keyboard controls and signed-out member gating checked with no overflow or page errors.
 - [x] Add the Fitness & nutrition protein-powder ingredient guide with protein sources, sweeteners, texture ingredients and supplement scanner link; checked on desktop and phone with no overflow or page errors.

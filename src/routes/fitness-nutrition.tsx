@@ -65,12 +65,12 @@ function FitnessNutritionPage() {
             </figure>
           </div>
         </section>
+        <FitnessBrandLogos />
         <FitnessInsights />
         <FitnessChoiceGuide />
         <FitnessWheyComparison />
         <FitnessPowderIngredients />
         <FitnessFaqTools />
-        <FitnessBrandLogos />
         <FitnessFinalCta />
       </main>
       <Footer />
