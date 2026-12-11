@@ -89,7 +89,7 @@ export function ScoreDemo() {
           </div>
         </Reveal>
         <Reveal className="lg:pt-12">
-          <h3 className="text-2xl font-extrabold text-primary sm:text-4xl">Every flag has a reason</h3>
+          <h3 className="text-2xl font-extrabold text-primary sm:text-4xl">Every red flag has a reason</h3>
           <p className="mt-4 max-w-md text-lg text-muted-foreground">
             See the nutrition and ingredients behind the score, with simple explanations of what
             they are and why they matter.
