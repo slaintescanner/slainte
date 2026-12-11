@@ -1,15 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import glenisk from "@/assets/makers/glenisk-kefir.webp.asset.json";
+import glenisk from "@/assets/makers/glenisk-pack.webp.asset.json";
 import flahavans from "@/assets/packs/flahavans-organic-oats.webp.asset.json";
-import odonnells from "@/assets/makers/odonnells-cider-vinegar.webp.asset.json";
-import nuvion from "@/assets/makers/nuvion-vanilla.webp.asset.json";
-import merryMill from "@/assets/makers/merry-mill-organic.webp.asset.json";
-import banor from "@/assets/banor-butter-body-scrub.jpg.asset.json";
-import allReal from "@/assets/makers/all-real-choc-sea-salt.webp.asset.json";
-import oac from "@/assets/makers/oac-maple-pecan.webp.asset.json";
-import emerald from "@/assets/makers/emerald-sea-salt.webp.asset.json";
-import supernature from "@/assets/makers/supernature-peanut-cups.webp.asset.json";
+import odonnells from "@/assets/makers/odonnells-pack.webp.asset.json";
+import nuvion from "@/assets/makers/nuvion-photo.webp.asset.json";
+import merryMill from "@/assets/makers/merry-mill-pack.webp.asset.json";
+import banor from "@/assets/makers/banor-photo.webp.asset.json";
+import allReal from "@/assets/makers/all-real-pack.webp.asset.json";
+import oac from "@/assets/makers/oac-pack.webp.asset.json";
+import emerald from "@/assets/makers/emerald-pack.webp.asset.json";
+import supernature from "@/assets/makers/supernature-pack.webp.asset.json";
 import { IrishBadge } from "./irish-badge";
 import { Reveal, Section } from "./section";
 
