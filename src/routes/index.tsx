@@ -8,6 +8,7 @@ import { ScannerGuide } from "@/components/nura/scanner-guide";
 import { FlaggedIngredients } from "@/components/nura/flagged-ingredients";
 import { ScoringFoundations } from "@/components/nura/scoring-foundations";
 import { IrishMakers } from "@/components/nura/irish-makers";
+import { FaqCta } from "@/components/nura/faq-cta";
 import { Footer } from "@/components/nura/footer";
 import { BetaGiveawayBubble } from "@/components/nura/beta-giveaway-bubble";
 import { pageHead } from "@/lib/seo";
@@ -35,6 +36,7 @@ function Index() {
         <FlaggedIngredients />
         <ScoringFoundations />
         <IrishMakers />
+        <FaqCta />
       </main>
       <Footer />
       <BetaGiveawayBubble />
