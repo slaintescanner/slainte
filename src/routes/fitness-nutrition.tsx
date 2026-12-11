@@ -54,7 +54,7 @@ function FitnessNutritionPage() {
             </div>
             <figure className="mx-auto w-full max-w-[640px]">
               <img src={showcase.url} width={1200} height={900} fetchPriority="high" alt="Illustrative Sláinte nutrition screen showing Nuvion whey protein alongside Bloom, Optimum Nutrition and Myprotein packs" className="w-full rounded-[2rem] object-contain" />
-              <figcaption className="mx-auto mt-4 max-w-md text-center text-xs leading-relaxed text-muted-foreground">Illustrative screen supplied for this page. Scan your exact pack for its current score and declared nutrition.</figcaption>
+              <figcaption className="mx-auto mt-4 max-w-md text-center text-xs leading-relaxed text-muted-foreground">{"\n"}</figcaption>
             </figure>
           </div>
         </section>
