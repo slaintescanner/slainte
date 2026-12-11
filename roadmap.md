@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Create the Fitness & nutrition landing page at /fitness-nutrition section by section and add its Scanners & Tools footer link. Waiting for the owner's first mockup or choice to let us design it.
+- [x] Create the Fitness & nutrition opening section at /fitness-nutrition from the supplied mockup, with its Scanners & Tools footer link. Desktop and phone appearance, image loading, scanner and calculator links checked; no overflow or page errors.
 
 - [x] Add the sixth additive checker section: five FAQ answers, keyboard controls, existing resource links and methodology link checked on desktop and phone with no overflow or page errors.
 - [x] Owner confirmed the existing protein calculator, scanner and nutrition guide as the related resources below the FAQ.

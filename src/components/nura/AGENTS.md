@@ -1,3 +1,4 @@
 Scoring weight illustrations read SCORE_WEIGHTS from the shared scorer thresholds so public explanations stay consistent with the scoring engine; illustrative graphics must be labelled as examples.
 Additive landing-page FAQs use native details/summary controls and related resource cards link only to existing pages, keeping answers keyboard operable and navigation honest.
 The additive landing page keeps its closing scan invitation in AdditiveFinalCta after the FAQ and before the footer, so the final action stays consistent with the page's section order.
+Fitness & nutrition has a dedicated public route at /fitness-nutrition linked from Scanners & Tools; supplied mockup scores are labelled illustrative rather than treated as live product data.
