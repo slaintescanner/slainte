@@ -7,6 +7,7 @@ import { BreadCompare } from "@/components/nura/bread-compare";
 import { ScannerGuide } from "@/components/nura/scanner-guide";
 import { FlaggedIngredients } from "@/components/nura/flagged-ingredients";
 import { ScoringFoundations } from "@/components/nura/scoring-foundations";
+import { IrishMakers } from "@/components/nura/irish-makers";
 import { CosmeticsSection } from "@/components/nura/cosmetics-section";
 
 import { Categories } from "@/components/nura/categories";
@@ -40,6 +41,7 @@ function Index() {
         <ScannerGuide />
         <FlaggedIngredients />
         <ScoringFoundations />
+        <IrishMakers />
         <CosmeticsSection />
 
         

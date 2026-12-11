@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Irish makers homepage showcase: ten supplied packs added after scoring guidance. Desktop and phone checked with all photos loaded, no overflow and a working scanner link. Eight packs temporarily use reference crops.
+- [ ] Sharper Irish maker artwork awaits eight exact photos: Glenisk kefir, O’Donnells cider vinegar crisps, Nuvion vanilla whey, Merry Mill organic oats, All Real choc sea salt, OAC maple pecan, Emerald sea salt ice cream and Supernature peanut butter cups. Matching Flahavan’s and Bánór photos already available; missing photo list delivered.
+
 - [x] Bánór ingredient-first matching: saved all five reviewed INCI labels and official photos for the existing scan/front-photo match flow. Scores remain 92, 88, 91, 92 and 82, all Excellent. Pack names and separately read sizes match in 15 passing scoring/matching tests; no barcodes invented.
 - [x] Added the five Bánór products to the owner's history on request with clearly marked internal catalogue references, reviewed ingredients and official photos. Verified exactly one card each, scores 92/88/91/92/82, loaded images and all five product pages in the signed-in preview. Waiting labels remain unlinked for later real barcode scans.
 - [ ] Bánór actual camera-to-barcode matching remains unverified until a real pack is scanned with its front photo; internal history references are not retail barcodes.
