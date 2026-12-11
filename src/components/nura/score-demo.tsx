@@ -65,14 +65,14 @@ export function ScoreDemo() {
         </Reveal>
       </div>
 
-      <div className="mt-20 grid items-center gap-12 lg:grid-cols-2">
+      <div className="mt-8 grid items-center gap-12 lg:grid-cols-2">
         <Reveal>
-          <div className="relative mx-auto flex max-w-xl items-end pt-14">
+          <div className="relative mx-auto flex max-w-xl items-end pt-8">
             <img src={krave.url} alt="Kellogg's Krave Milk Chocolate cereal box" loading="lazy" width={268} height={360} className="relative z-0 w-36 shrink-0 drop-shadow-xl sm:w-48" />
-            <p className="absolute left-28 top-0 z-20 rounded-2xl bg-risk-high/10 px-4 py-1.5 text-3xl font-extrabold text-risk-high sm:left-40">
+            <div className="relative z-10 -ml-4 mb-2 min-w-0 flex-1 rounded-3xl bg-card p-5 shadow-lift">
+            <p className="absolute -right-3 -top-7 z-20 rounded-2xl bg-[#fde8e6] px-4 py-1.5 text-3xl font-extrabold text-risk-high shadow-lift">
               24<span className="text-lg text-primary">/100</span>
             </p>
-            <div className="relative z-10 -ml-4 mb-2 min-w-0 flex-1 rounded-3xl bg-card p-5 shadow-lift">
             <ul className="divide-y divide-border">
               {flags.map((f) => (
                 <li key={f.label} className="flex items-center gap-4 py-3">
