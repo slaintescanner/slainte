@@ -4,6 +4,7 @@ import { Header } from "@/components/nura/header";
 import { Footer } from "@/components/nura/footer";
 import { Reveal } from "@/components/nura/section";
 import { Button } from "@/components/ui/button";
+import { AdditiveAttention } from "@/components/nura/additive-attention";
 import { pageHead } from "@/lib/seo";
 import taytoScan from "@/assets/additive-checker/tayto-additive-phone.webp.asset.json";
 
@@ -57,6 +58,7 @@ function AdditiveCheckerPage() {
             </Reveal>
           </div>
         </section>
+        <AdditiveAttention />
       </main>
       <Footer />
     </>
