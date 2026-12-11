@@ -36,7 +36,7 @@ export function ScoreDemo() {
         <h2 className="text-center text-3xl font-extrabold leading-tight text-primary sm:text-5xl">
           Every food gets a score.
           <span className="mt-2 block">
-            <span className="rounded-2xl bg-surface px-4">Every score has a reason.</span>
+            <span className="rounded-2xl bg-surface px-4">And every score has a reason.</span>
           </span>
         </h2>
       </Reveal>
