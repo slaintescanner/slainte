@@ -38,7 +38,7 @@ export function BreadCompare() {
     <Section>
       <Reveal>
         <h2 className="text-center text-3xl font-extrabold text-primary sm:text-5xl">
-          Compare two products <span className="rounded-2xl bg-surface px-3">in seconds</span>
+          Comparetwo products in seconds
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-center text-lg text-muted-foreground">
           Two loaves can look similar on the shelf. See what sets them apart before you buy.
