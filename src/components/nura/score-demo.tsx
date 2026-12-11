@@ -65,8 +65,8 @@ export function ScoreDemo() {
         </Reveal>
       </div>
 
-      <div className="mt-8 grid items-center gap-12 lg:grid-cols-2">
-        <Reveal>
+      <div className="mt-8 grid items-start gap-x-12 gap-y-10 lg:grid-cols-2">
+        <Reveal className="lg:-mt-16">
           <div className="relative mx-auto flex max-w-xl items-end pt-8">
             <img src={krave.url} alt="Kellogg's Krave Milk Chocolate cereal box" loading="lazy" width={268} height={360} className="relative z-0 w-36 shrink-0 drop-shadow-xl sm:w-48" />
             <div className="relative z-10 -ml-4 mb-2 min-w-0 flex-1 rounded-3xl bg-card p-5 shadow-lift">
@@ -88,7 +88,7 @@ export function ScoreDemo() {
             </div>
           </div>
         </Reveal>
-        <Reveal>
+        <Reveal className="lg:pt-12">
           <h3 className="text-2xl font-extrabold text-primary sm:text-4xl">Every flag has a reason</h3>
           <p className="mt-4 max-w-md text-lg text-muted-foreground">
             See the nutrition and ingredients behind the score, with simple explanations of what
