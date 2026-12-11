@@ -18,16 +18,16 @@ import { Reveal, Section } from "./section";
 // Exact catalogue labels recalculated with rowToProduct and the current food/cosmetic
 // scorers. Vanilla Nuvion uses its supplied label, not the Unflavoured score.
 const makers = [
-  { name: "Glenisk", category: "Dairy", pack: "Organic natural kefir", image: glenisk, score: 90 },
-  { name: "Flahavan’s", category: "Oats & cereals", pack: "Organic porridge oats", image: flahavans, score: 92 },
-  { name: "O’Donnells", category: "Crisps", pack: "Irish cider vinegar & sea salt crisps", image: odonnells, score: 50 },
-  { name: "Nuvion Nutrition", category: "Protein", pack: "Vanilla whey protein", image: nuvion, score: NUVION_VANILLA_SCORE },
+  { name: "Glenisk", category: "Dairy", pack: "Organic\nnatural kefir", image: glenisk, score: 90 },
+  { name: "Flahavan’s", category: "Oats & cereals", pack: "Organic\nporridge oats", image: flahavans, score: 92 },
+  { name: "O’Donnells", category: "Crisps", pack: "Irish cider vinegar\n& sea salt crisps", image: odonnells, score: 50 },
+  { name: "Nuvion Nutrition", category: "Protein", pack: "Vanilla\nwhey protein", image: nuvion, score: NUVION_VANILLA_SCORE },
   { name: "The Merry Mill", category: "Oats", pack: "Organic gluten free porridge oats", image: merryMill, score: 92 },
-  { name: "Bánór", category: "Skincare", pack: "Body scrub", image: banor, score: 91 },
-  { name: "All Real", category: "Protein bars", pack: "Choc sea salt protein bar", image: allReal, score: 74 },
+  { name: "Bánór", category: "Skincare", pack: "Body\nscrub", image: banor, score: 91 },
+  { name: "All Real", category: "Protein bars", pack: "Choc sea salt\nprotein bar", image: allReal, score: 74 },
   { name: "OAC", category: "Snacks", pack: "Maple & toasted pecan protein ball", image: oac, score: 74 },
-  { name: "Emerald", category: "Ice cream", pack: "Atlantic sea salt ice cream", image: emerald, score: 63 },
-  { name: "Supernature", category: "Treats", pack: "Peanut butter cups", image: supernature, score: 57 },
+  { name: "Emerald", category: "Ice cream", pack: "Atlantic sea salt\nice cream", image: emerald, score: 63 },
+  { name: "Supernature", category: "Treats", pack: "Peanut butter\ncups", image: supernature, score: 57 },
 ];
 
 export function IrishMakers() {
