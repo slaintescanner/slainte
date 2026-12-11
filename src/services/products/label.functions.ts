@@ -5,6 +5,7 @@
  */
 
 import { createServerFn } from "@tanstack/react-start";
+import { sourceAfterLabelPhoto } from "./protectedSources";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { normalizeBarcode, type ProductLookupResult } from "./types";
@@ -185,7 +186,9 @@ export const saveLabelData = createServerFn({ method: "POST" })
       nutriments: raw["nutriments"] as never,
       additives: existing.data?.additives ?? [],
       nova_group: existing.data?.nova_group ?? null,
-      source: existing.data?.source && existing.data.source !== "community" ? existing.data.source : "label_photo",
+      // A photographed pack outranks any open database record, so a later refresh
+      // can never replace what the person read off the label.
+      source: sourceAfterLabelPhoto(existing.data?.source),
       updated_at: new Date().toISOString(),
     };
 

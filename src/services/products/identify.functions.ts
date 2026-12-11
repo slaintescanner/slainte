@@ -9,6 +9,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { normalizeBarcode, type Product } from "./types";
+import { isProtectedSource } from "./protectedSources";
 import { isPetFood } from "./petFood";
 
 const VISION_MODEL = "openai/gpt-6-astra";
@@ -96,6 +97,11 @@ async function store(input: {
   if (isPetFood(input.product)) throw new Error("Pet food is not included in Sláinte.");
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const product = input.product;
+
+  // A pack someone already photographed or the owner verified is never
+  // replaced by a front-of-pack web match.
+  const current = await supabaseAdmin.from("products").select("source").eq("barcode", product.barcode).maybeSingle();
+  if (isProtectedSource(current.data?.source)) return;
 
   const { error } = await supabaseAdmin.from("products").upsert(
     {

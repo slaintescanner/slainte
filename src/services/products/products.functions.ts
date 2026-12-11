@@ -4,6 +4,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 import { checkNutriments } from "@/services/score/plausibility";
 import { isPetFood } from "./petFood";
+import { freshLosesLabelData, isProtectedSource } from "./protectedSources";
 import { resolveProduct } from "./sources/resolver";
 import { normalizeBarcode, type Product, type ProductDataLayer, type ProductLookupResult, type ScanRecord } from "./types";
 
@@ -144,14 +145,15 @@ export const getProductByBarcode = createServerFn({ method: "POST" })
       // never waits on the live sources for a product Sláinte already knows.
       // Verified labels (scans, community edits, manufacturer handoffs) never get
       // overwritten by a scrape of an older or incomplete record.
-      const userWritten =
-        row.source === "community" ||
-        row.source === "label_photo" ||
-        row.source === "brand_published";
-      if (data.forceRefresh && !userWritten) {
+      // A refresh is also skipped when the fresh read is thinner than what is
+      // stored (no ingredient list, fewer panel figures), so an older source
+      // revision can never wipe a score.
+      if (data.forceRefresh && !isProtectedSource(row.source)) {
         try {
           const fresh = await resolveProduct(barcode);
-          if (fresh) return await storeResolved(barcode, fresh);
+          if (fresh && !freshLosesLabelData(rowToProduct(row), fresh.product)) {
+            return await storeResolved(barcode, fresh);
+          }
         } catch (error) {
           // A failed refresh must never break a scan: fall through to the cache.
           console.error("[nura] product cache refresh failed", error);
