@@ -8,13 +8,6 @@ import { ScannerGuide } from "@/components/nura/scanner-guide";
 import { FlaggedIngredients } from "@/components/nura/flagged-ingredients";
 import { ScoringFoundations } from "@/components/nura/scoring-foundations";
 import { IrishMakers } from "@/components/nura/irish-makers";
-import { CosmeticsSection } from "@/components/nura/cosmetics-section";
-
-import { Categories } from "@/components/nura/categories";
-import { AiSection } from "@/components/nura/ai-section";
-import { Comparison } from "@/components/nura/comparison";
-
-import { FinalCta } from "@/components/nura/final-cta";
 import { Footer } from "@/components/nura/footer";
 import { BetaGiveawayBubble } from "@/components/nura/beta-giveaway-bubble";
 import { pageHead } from "@/lib/seo";
@@ -42,14 +35,6 @@ function Index() {
         <FlaggedIngredients />
         <ScoringFoundations />
         <IrishMakers />
-        <CosmeticsSection />
-
-        
-        <Categories />
-        <AiSection />
-        <Comparison />
-        
-        <FinalCta />
       </main>
       <Footer />
       <BetaGiveawayBubble />
