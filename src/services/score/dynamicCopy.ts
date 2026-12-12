@@ -40,6 +40,7 @@ export function leadingIngredients(text: string | undefined): string[] {
         .replace(/^\s*ingredients?\s*:/i, "")
         .replace(/[([].*?[)\]]/g, "")
         .replace(/\d+(?:[.,]\d+)?\s*%/g, "")
+        .replace(/&/g, " and ")
         .replace(/[*.:_]/g, "")
         .replace(/\s+/g, " ")
         .trim()
@@ -49,7 +50,7 @@ export function leadingIngredients(text: string | undefined): string[] {
 }
 
 /** Only short, plain names are printed, so a messy label never reads badly. */
-const printable = (name: string) => /^[a-zà-ÿ' -]+$/i.test(name) && name.split(" ").length <= 3;
+const printable = (name: string) => /^[a-zà-ÿ' -]+$/i.test(name) && name.split(" ").length <= 5;
 
 const joinList = (items: string[]) =>
   items.length <= 1 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
@@ -62,22 +63,35 @@ function origin(product: Product): string | null {
   return makerProfile(product.brand)?.origin ?? (isIrishProduct(product) ? "an Irish brand" : null);
 }
 
+function labelFacts(product: Product) {
+  const all = leadingIngredients(product.ingredientsText);
+  // Water is a real ingredient, but rarely the useful part of a food's story.
+  const lead = all.filter((item) => printable(item) && item !== "water").slice(0, 3);
+  const text = [product.name, product.category, ...(product.nutriments.categoryTags ?? [])].join(" ").toLowerCase();
+  const label = product.ingredientsText?.toLowerCase() ?? "";
+  const ingredientLabel = label.replace(/\b(?:no|without|free from)\s+palm(?:\s+(?:oil|fat))?|\bpalm(?:\s+(?:oil|fat))?[- ]free\b/g, "");
+  return { all, lead, text, label, palm: /\bpalm(?:\s+kernel)?\s+(?:oil|fat)\b/.test(ingredientLabel) };
+}
+
 /** A one-liner written from this product's own label, or null to fall back. */
 export function dynamicOneLiner(product: Product, score: SláinteScoreResult): string | null {
   if (score.criticalFlag) return null;
-  const all = leadingIngredients(product.ingredientsText);
+  const { all, lead, text, label, palm } = labelFacts(product);
   if (all.length === 0) return null;
-  const lead = all.slice(0, 3).filter(printable);
   const n = product.nutriments;
-  const additives = score.additives.length;
   const from = origin(product);
   const tail = from ? `, from ${from}` : "";
-  const text = `${product.name} ${product.category ?? ""}`.toLowerCase();
-  const label = product.ingredientsText?.toLowerCase() ?? "";
 
   if (all.length === 1 && lead.length === 1) return `Just ${lead[0]} and nothing else${tail}.`;
   if (score.sweetenerCount >= 2)
-    return `${score.sweetenerCount} sweeteners on this label. Worth a look past the low sugar figure.`;
+    return `${score.sweetenerCount} sweeteners in this one. The sugar figure doesn't tell the whole story.`;
+  if (palm) return lead.length >= 1
+    ? `${cap(joinList(lead.slice(0, 2)))} in this one, with palm fat further down the label.`
+    : "Palm fat is on this label. Worth knowing before it goes in the trolley.";
+  if (/\bmayonnaise\b/.test(text) && /\begg\b/.test(label) && /\boil\b/.test(lead.join(" ")))
+    return "Oil and eggs for the sandwich. A dollop does the job; no need to drown it.";
+  if (/\b(?:soft drinks?|cola|lemonade)\b/.test(text) && num(n.sugars100g) && n.sugars100g >= 8)
+    return `A sweet fizzy drink at ${g(n.sugars100g)} of sugar per 100 ml. Easy to drink more than you'd think.`;
   if (/\bgranola\b/.test(text) && /white chocolate/.test(label))
     return "Oats with white chocolate mixed in. Fairly fancy company for your morning milk.";
   if (/\bmince pies?\b/.test(text) && /\bbutter\b/.test(label))
@@ -88,53 +102,58 @@ export function dynamicOneLiner(product: Product, score: SláinteScoreResult): s
     return "Ginger with a chocolate coat, and sugar tucked into the recipe. Still very much a sweet.";
   if (/\bpeppermint\b/.test(text) && /\bchocolate\b/.test(label))
     return "Chocolate with a peppermint kick. Easy to keep picking at after dinner.";
+  if (/\bsoups?\b/.test(text) && /\b(?:carrots?|potatoes?|leeks?|tomatoes?|peas)\b/.test(lead.join(" ")))
+    return `${cap(joinList(lead.slice(0, 2)))} in the bowl${tail}. Grand with a bit of bread.`;
+  if (/\b(?:crisps?|chips)\b/.test(text) && /\bpotatoes\b/.test(lead.join(" ")))
+    return num(n.salt100g) && n.salt100g >= 1.5
+      ? "Spuds with a salty crunch. A sharing bag can be fairly optimistic naming."
+      : "Spuds and seasoning for a bit of crunch. Still a bag of crisps, mind.";
+  if (/\b(?:yogurt|yoghurt|kefir)\b/.test(text) && /\bmilk\b/.test(lead.join(" ")))
+    return score.sweetenerCount > 0
+      ? "Milk at the heart of it, with a sweetener doing some of the flavour work."
+      : `Milk in this one${tail}. ${/\b(?:strawberry|raspberry|blueberry|peach)\b/.test(label) ? "Fruit in the mix for the spoonful." : "A handy spoonful for breakfast."}`;
   if (num(n.sugars100g) && n.sugars100g >= 22.5)
     return lead.length >= 2
-      ? `${cap(joinList(lead.slice(0, 2)))} lead the list. Fairly sweet at ${g(n.sugars100g)} of sugar per 100 g.`
+      ? `${cap(joinList(lead.slice(0, 2)))} in this one. Fairly sweet at ${g(n.sugars100g)} of sugar per 100 g.`
       : `${g(n.sugars100g)} of sugar per 100 g in this one. A small helping is the way to go.`;
-  if (additives >= 3 && lead.length >= 2)
-    return `${cap(joinList(lead.slice(0, 2)))} lead the list, with ${additives} additives along for the ride.`;
-  if (additives === 0 && all.length <= 6 && lead.length >= 2)
-    return `${cap(joinList(lead))}, and not an additive in sight${tail}.`;
-  if (/\bsoups?\b/.test(text) && additives === 0 && /butter|cream/.test(label))
-    return "Real vegetables, a bit of butter and stock. A proper bowl on a cold day.";
-  if (/\bsoups?\b/.test(text) && additives === 0)
-    return "Vegetables and stock with nothing odd added. A proper bowl on a cold day.";
-  if (lead.length >= 2)
-    return additives === 0
-      ? `${cap(joinList(lead.slice(0, 2)))} do most of the work here${tail}, with plain kitchen ingredients behind them.`
-      : `${cap(joinList(lead.slice(0, 2)))} lead the recipe${tail}, with little else getting in the way.`;
-  return null;
+  if (/\b(?:bread|loaf)\b/.test(text) && /\bflour\b/.test(lead.join(" ")))
+    return `${cap(joinList(lead.slice(0, 2)))} for the toast or sandwich${tail}.`;
+  if (lead.length >= 1)
+    return `${cap(joinList(lead.slice(0, 2)))} at the heart of this one${tail}.`;
+  return "The label has a bit going on. The breakdown below is worth a look.";
 }
 
-/** A two-sentence summary of what is in it and what stands out, or null. */
+/** One label-based sentence, with the useful figures and their context. */
 export function dynamicSummary(product: Product, score: SláinteScoreResult): string | null {
-  const all = leadingIngredients(product.ingredientsText);
+  const { all, lead, text, palm } = labelFacts(product);
   if (all.length === 0) return null;
-  const lead = all.slice(0, 3).filter(printable);
   const additives = score.additives.length;
-  const addLine = additives === 0 ? "with no additives" : `including ${additives} additive${additives === 1 ? "" : "s"}`;
   const first =
     all.length === 1 && lead.length === 1
-      ? `One ingredient: ${lead[0]}, ${addLine}.`
-      : lead.length >= 2
-        ? `${all.length} ingredients led by ${joinList(lead)}, ${addLine}.`
-        : `${all.length} ingredients, ${addLine}.`;
-
+      ? `Just ${lead[0]}`
+      : lead.length >= 1 ? `Made with ${joinList(lead)}` : "A mixed recipe";
+  const recipeNotes = [
+    ...(palm ? ["palm fat"] : []),
+    ...(additives > 0 ? [`${additives} additive${additives === 1 ? "" : "s"}${score.sweetenerCount ? ` (${score.sweetenerCount} artificial sweetener${score.sweetenerCount === 1 ? "" : "s"})` : ""}`] : []),
+  ];
+  const recipe = first + (recipeNotes.length ? `, including ${joinList(recipeNotes)}` : "");
   const n = product.nutriments;
+  const liquid = /\b(?:drinks?|cola|lemonade|water|juice|kombucha)\b/.test(text) && !/\b(?:powder|mix|syrup)\b/.test(text);
+  const unit = liquid ? "100 ml" : "100 g";
   const good: string[] = [];
   const watch: string[] = [];
-  if (num(n.fibre100g) && n.fibre100g >= 6) good.push(`${g(n.fibre100g)} of fibre`);
+  if (num(n.fibre100g) && n.fibre100g >= 6) good.push(`${g(n.fibre100g)} of ${n.fibre100gEstimated ? "estimated " : ""}fibre`);
   if (num(n.protein100g) && n.protein100g >= 10) good.push(`${g(n.protein100g)} of protein`);
-  if (num(n.sugars100g) && n.sugars100g >= 22.5) watch.push(`${g(n.sugars100g)} of sugar`);
+  if (num(n.sugars100g) && n.sugars100g >= (liquid ? 2.5 : 22.5)) watch.push(`${g(n.sugars100g)} of sugar`);
   if (num(n.saturatedFat100g) && n.saturatedFat100g >= 5) watch.push(`${g(n.saturatedFat100g)} of saturated fat`);
-  if (num(n.salt100g) && n.salt100g >= 1.5) watch.push(`${g(n.salt100g)} of salt`);
-  if (good.length === 0 && watch.length === 0 && num(n.sugars100g) && n.sugars100g < 5)
-    good.push(`only ${g(n.sugars100g)} of sugar`);
-
-  let second = "";
-  if (good.length && watch.length) second = ` Per 100 g it has ${joinList(good)}, but also ${joinList(watch)}.`;
-  else if (good.length) second = ` Per 100 g it has ${joinList(good)}.`;
-  else if (watch.length) second = ` Watch the ${joinList(watch)} per 100 g.`;
-  return first + second;
+  if (num(n.salt100g) && n.salt100g >= (/\b(?:sauce|mayonnaise|dressing)\b/.test(text) ? 1 : 1.5)) watch.push(`${g(n.salt100g)} of salt`);
+  if (watch.length) {
+    const context = liquid ? "easy to take in quickly in a drink" : /\b(?:sauce|mayonnaise|dressing)\b/.test(text)
+      ? "worth keeping in mind when you pour or squeeze" : "worth keeping in mind when you're helping yourself";
+    return `${recipe}; ${good.length ? `${joinList(good)} alongside ` : ""}${joinList(watch)} per ${unit} ${watch.length > 1 || good.length ? "are" : "is"} ${context}.`;
+  }
+  if (good.length) return `${recipe}, with ${joinList(good)} per ${unit}.`;
+  if (num(n.sugars100g)) return `${recipe}, with ${g(n.sugars100g)} of sugar per ${unit}.`;
+  if (num(n.energyKcal100g)) return `${recipe}, at ${Math.round(n.energyKcal100g)} kcal per ${unit}.`;
+  return `${recipe}; check the declared nutrition below for the rest of the picture.`;
 }

@@ -17,7 +17,7 @@ import {
   panelForServing,
   parseServingGrams,
 } from "@/services/score/nutrientPanel";
-import { productSummary, summaryFor } from "@/services/score/productSummary";
+import { ingredientSummaryFor, summaryFor } from "@/services/score/productSummary";
 import { bandFor } from "@/services/score/thresholds";
 import { naturalSugarSources, whyThisScore } from "@/services/score/summary";
 import { wholeFoodRowNotes } from "@/services/score/wholeFoodSignals";
@@ -92,10 +92,9 @@ export function ProductScoreView({
           oneLiner={cosmeticTypeLine(cosmetic, product) ?? cosmeticOneLiner(cosmetic, household, bandFor(cosmetic.score).verdict)}
         />
         {(() => {
-          const curated = productSummary(product.barcode);
-          const summary: { lead: string; note?: string } | null = curated
-            ? { lead: curated }
-            : fragranceSummary(cosmetic.ingredients);
+          const lead = ingredientSummaryFor(product, cosmetic);
+          const fragrance = fragranceSummary(cosmetic.ingredients);
+          const summary = lead ? { lead, note: fragrance ? `${fragrance.lead} ${fragrance.note}` : undefined } : fragrance;
           return summary ? (
             <div className="rounded-2xl border border-border bg-muted px-4 py-3 text-sm leading-relaxed text-foreground">
               <p>{summary.lead}</p>
@@ -112,9 +111,15 @@ export function ProductScoreView({
 
   if (supplement) {
     const oneLiner = supplementOneLiner(supplement, product);
+    const summary = ingredientSummaryFor(product, supplement, true);
     return (
       <div className="space-y-4">
         <CosmeticScoreHero result={supplement} oneLiner={oneLiner} supplement electrolyte={isElectrolyteProduct(product)} />
+        {summary ? (
+          <div className="rounded-2xl border border-border bg-muted px-4 py-3 text-sm leading-relaxed text-foreground">
+            {summary}
+          </div>
+        ) : null}
         <CosmeticWhatsInside result={supplement} />
         {preview ? null : <CosmeticIngredients items={supplement.ingredients} />}
         {preview ? null : <MethodologyLink category="supplements" />}

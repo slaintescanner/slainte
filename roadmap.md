@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Improve automatic food and drink copy with Irish product-use hooks and label context; preserve reviewed copy and food rollout. Mayonnaise and cola pages checked, with 38 and 49 unchanged.
+- [x] Improve supplement and cosmetic hooks and add label-based summaries, retaining fragrance guidance and avoiding efficacy promises. Supplement, serum and shampoo pages checked on desktop, supplement also on phone; 28 focused tests pass. Recognised three missing supplement ingredients with no score change. Needs publishing.
+
 - [x] Add the untitled moving Fitness & nutrition brand banner using all ten supplied logos converted to monochrome PNGs; verified animation, hover pause, reduced motion, image loading and desktop/phone layouts with no overflow or page errors.
 - [x] Move the Fitness & nutrition brand banner directly under the hero and shrink it to homepage marquee scale (28 px phone, 36 px desktop, edge fade, no border); verified position, loading, motion, hover pause and reduced motion on desktop and phone.
 - [x] Add the Fitness & nutrition closing scan invitation with platform, supplement-methodology, scanner and sign-in links; omitted unverified shopper counts and app-store badges, and checked settled desktop/phone layouts, every link and no overflow or page errors.

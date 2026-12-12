@@ -21,7 +21,7 @@ test("only products added after the cutoff use dynamic copy", () => {
 test("a single-ingredient food is described from its label", () => {
   const score = calculateFoodScore(oats);
   assert.equal(dynamicOneLiner(oats, score), "Just wholegrain rolled oats and nothing else.");
-  assert.equal(dynamicSummary(oats, score), "One ingredient: wholegrain rolled oats, with no additives. Per 100 g it has 8.3 g of fibre and 11 g of protein.");
+  assert.equal(dynamicSummary(oats, score), "Just wholegrain rolled oats, with 8.3 g of fibre and 11 g of protein per 100 g.");
 });
 
 test("no label means no dynamic copy", () => {

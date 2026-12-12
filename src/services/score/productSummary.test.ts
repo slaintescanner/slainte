@@ -31,8 +31,8 @@ test("an older product with no curated copy still gets a summary", () => {
   };
   const summary = summaryFor(bark, calculateFoodScore(bark));
   assert.ok(summary);
-  assert.match(summary, /5 ingredients led by sugar, cocoa mass and cocoa butter/);
-  assert.match(summary, /Watch the 49.7 g of sugar/);
+  assert.match(summary, /Made with sugar, cocoa mass and cocoa butter/);
+  assert.match(summary, /49.7 g of sugar and 20.7 g of saturated fat per 100 g/);
 });
 
 test("curated barcode copy wins over the label-written summary", () => {

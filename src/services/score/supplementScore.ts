@@ -211,6 +211,22 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
   },
   // ---- No concern: shells, natural antioxidants, actives ----
   {
+    match: /^sodium (?:hydrogen )?carbonates?$|^sodium bicarbonate$|^e\s?500(?:\s*\([iv]+\))?$/i,
+    name: "Sodium carbonates",
+    concern: "none",
+    pillar: "excipient",
+    role: "Regulates acidity and helps an effervescent tablet fizz",
+    explanation: "Sodium carbonates (E500) are established food acidity regulators. In a fizzy tablet they react with the food acid; this formulation assessment adds no deduction for the declared ingredient.",
+  },
+  {
+    match: /^(?:organic )?beetroot juice(?: powder| from concentrate)?$/i,
+    name: "Beetroot juice ingredient",
+    concern: "none",
+    pillar: "excipient",
+    role: "Adds colour from beetroot",
+    explanation: "A declared beetroot juice ingredient used for colour. It receives the same no-deduction assessment as the existing fruit and vegetable colour entries, without assuming an active dose or extra health benefit.",
+  },
+  {
     match: /gelatin|gelatine|hydroxypropyl ?methyl ?cellulose|hypromellose|\bhpmc\b|pullulan|vegetable capsule|vegetarian capsule|softgel|capsule shell|\bpectin\b|agar/i,
     name: "Capsule shell",
     concern: "none",

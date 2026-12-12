@@ -9,3 +9,9 @@ test("ingredient reading ignores the maker address and allergy box", () => {
   assert.ok(!list.includes("caragh"));
   assert.equal(list.length, 2);
 });
+
+test("ampersands retain the declared egg ingredient instead of filtering it out", () => {
+  assert.deepEqual(leadingIngredients("Rapeseed Oil (78%), EGG & EGG Yolk (7.9%), Water"), [
+    "rapeseed oil", "egg and egg yolk", "water",
+  ]);
+});

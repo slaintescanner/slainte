@@ -492,15 +492,15 @@ const MILD_RULES: Rule[] = [
   },
   {
     when: (f) => at(f.fibre, 3) && under(f.sugars, sugarsHigh),
-    line: () => "Decent fibre, and nothing here stands out as a problem.",
+    line: () => "A bit of fibre in this one. Worth a look at the rest of the label too.",
   },
   {
     when: (f) => f.additives <= 1 && f.ingredients > 0 && f.ingredients <= 8,
-    line: () => "A simple label with little to flag.",
+    line: () => "A short ingredient list. The breakdown below shows what's in it.",
   },
   {
     when: (f) => f.additives >= 2 && f.additives <= 4,
-    line: (f) => `${f.additives} additives, and nothing worse than that.`,
+    line: (f) => `${f.additives} additives on the label. Each has its own explanation below.`,
   },
   {
     when: (f) => at(f.protein, 10),
@@ -580,7 +580,7 @@ export function cosmeticOneLiner(
   if (counts.moderate >= 3) {
     return household
       ? "No single harsh ingredient, but plenty worth handling with care."
-      : "No single bad actor, just a lot of ingredients worth watching.";
+      : "A few ingredients are worth a closer look, even without a high attention flag.";
   }
 
   if (counts.moderate > 0) {
@@ -592,11 +592,11 @@ export function cosmeticOneLiner(
   }
 
   if (total > 0 && total <= 8 && unratedCount === 0) {
-    return "A short, mild list.";
+    return "A short ingredient list. Handy to read before it goes in the basket.";
   }
 
   if (counts.high === 0 && counts.moderate === 0 && total > 0) {
-    return "Nothing on this label needs a second look.";
+    return "No high or moderate flags in the rated ingredients. Your own skin still gets a say.";
   }
 
   return fallback;
@@ -636,49 +636,29 @@ const countGroup = (items: Entry[], pattern: RegExp) =>
 
 /** The headline sentence for a supplement, in plain words. */
 export function supplementOneLiner(result: CosmeticScoreResult, product?: Product): string {
-  const { counts, ingredients } = result;
   const override = product ? PRODUCT_LINE_OVERRIDES[product.barcode] : undefined;
   if (override) return override;
+  const { counts, ingredients } = result;
   const worst = ingredients.find((entry) => entry.known && entry.concern === "high");
-  const worstName = findingName(worst) ?? worst?.displayName;
-  const fillers = counts.low;
-  const name = `${product?.name ?? ""} ${product?.brand ?? ""}`.toLowerCase();
-  const gummy = /gumm|chew|jelly/.test(name);
-  const kids = /kid|child|flintstone|junior|toddler/.test(name);
+  if (worst) return `${worst.displayName} is on this label. Worth checking its explanation before making this a daily habit.`;
+  const name = `${product?.name ?? ""} ${product?.category ?? ""}`.toLowerCase();
   const sugars = countGroup(ingredients, /added sugar/i);
-  const azo = hasGroup(ingredients, /azo colour/i, "high");
-  const weakMinerals = countGroup(ingredients, /low-absorption mineral/i);
-
-  if (azo && kids) return "Sold to kids, coloured with dyes that need a warning label in Europe.";
-  if (azo) return "The vitamins are fine. The artificial colouring is the problem.";
-  if (counts.high >= 2) return `${counts.high} ingredients in here we'd rather not swallow daily.`;
-  if (worst) return `The vitamins are fine. The ${worstName?.toLowerCase()} is the problem.`;
+  const sweetener = hasGroup(ingredients, /artificial sweetener/i);
   if (product && isElectrolyteProduct(product)) {
-    if (hasGroup(ingredients, /Electrolyte filler/)) return "Minerals for hydration, with maltodextrin padding out the stick.";
-    if (hasGroup(ingredients, /Artificial sweetener/)) return "A mineral mix, with artificial sweetener doing the flavour work.";
-    if (weakMinerals > 0) return "An electrolyte mix, with a less well-absorbed mineral form.";
-    return "An electrolyte mix with little padding. Whether you need it is another question.";
+    if (hasGroup(ingredients, /Electrolyte filler/)) return "Minerals for the water bottle, with maltodextrin in the mix too.";
+    if (sweetener) return "A mineral mix for the water bottle, with a sweetener doing the flavour work.";
+    return "A mineral mix for the water bottle. Whether you need it depends on the day you're having.";
   }
-  if (gummy && sugars >= 2 && /hair|skin|nail|biotin|beauty/.test(name))
-    return "Sweets for your hair, basically. The biotin's real, and so is the sugar.";
-  if (gummy && sugars >= 2) return "A sweet with vitamins in it, rather than the other way round.";
-  if (gummy && sugars === 1 && /ashwagandha/.test(name))
-    return "The ashwagandha is the real deal, it just comes wrapped in a sweet.";
-  if (gummy && sugars === 1 && /vinegar/.test(name))
-    return "All the vinegar, none of the wince, and a spoon of sugar to get it down.";
-  if (gummy && sugars === 1) return "Proper actives, wrapped in a sweet.";
-  if (weakMinerals >= 2)
-    return "Covers the basics, but some of the minerals are the cheap kind your body barely absorbs.";
-  if (counts.moderate >= 2) return "The vitamins are fine, but there's a fair bit of padding riding along with them.";
-  if (fillers >= 6) return `The vitamins are fine, but there are ${fillers} fillers and binders padding out the pill.`;
-  if (counts.moderate === 1) {
+  if (/gumm|chew|jelly/.test(name) && sugars > 0) return "A chewy way to take a supplement, with added sugar coming along too.";
+  if (sweetener) return "A sweetener helps this one go down. The dose and the rest of the label still matter.";
+  if (hasGroup(ingredients, /low-absorption mineral/i)) return "The mineral form matters here. Worth a look beyond the name on the front.";
+  if (counts.moderate > 0) {
     const note = ingredients.find((entry) => entry.known && entry.concern === "moderate");
-    const noteName = findingName(note);
-    return noteName ? `Decent pill, with ${noteName.toLowerCase()} the only thing worth a look.` : "Decent pill, with one ingredient worth a look.";
+    return note ? `${note.displayName} is worth a look on this label. Its job is explained below.` : "A few details on this label are worth a closer look.";
   }
-  if (fillers >= 3) return "Good stuff inside, with a few fillers to hold it together.";
-  if (/ashwagandha/.test(name)) return "Ashwagandha in a capsule, and very little else. That's how it should be.";
-  return "Does what it says, without padding.";
+  const lead = ingredients.find((entry) => entry.known && entry.concern === "none");
+  if (lead) return `${lead.displayName} in this one. Check the dose as well as the ingredient list.`;
+  return "The formulation is one part of the picture. Worth checking what you actually need before buying.";
 }
 
 /**
@@ -688,38 +668,26 @@ export function supplementOneLiner(result: CosmeticScoreResult, product?: Produc
 export function cosmeticTypeLine(result: CosmeticScoreResult, product: Product): string | null {
   const override = PRODUCT_LINE_OVERRIDES[product.barcode];
   if (override) return override;
-  const items = result.ingredients;
+  // A product-use hook never overrides a high ingredient attention flag.
+  if (result.counts.high > 0) return null;
   const text = `${product.name} ${product.category ?? ""}`.toLowerCase();
+  const items = result.ingredients;
   const fragrance = hasGroup(items, /fragrance/i);
   const allergens = countGroup(items, /fragrance allergen/i);
-  const dye = hasGroup(items, /colourant/i);
-  const paraben = hasGroup(items, /paraben/i, "high");
-  const bht = hasGroup(items, /^bht$/i, "high");
-  const mit = hasGroup(items, /isothiazolinone/i, "high");
-  const sunFilter = hasGroup(items, /sun filter under review/i, "high");
-  const aluminium = hasGroup(items, /aluminium antiperspirant/i);
-
-  if (/intimate|feminine|femfresh|vagisil|v-wash|lactacyd/.test(text) && (fragrance || dye))
-    return dye && fragrance
-      ? "Perfume and dye, on the most sensitive skin you have."
-      : "Perfumed, for skin that really doesn't need perfume.";
-  if (/sun|spf/.test(text) && (sunFilter || paraben))
-    return /kid|child|baby/.test(text)
-      ? "Keeps small skin from burning, with filters we'd rather keep off it."
-      : "Does the sun-blocking job, with filters and preservatives we'd rather skip.";
-  if (/dry shampoo/.test(text) && allergens >= 3)
-    return "Mostly propellant and perfume, sprayed straight onto your scalp.";
-  if (/shampoo|conditioner|wash/.test(text) && mit)
-    return "Nice lather, but the preservative is one the EU bans from leave-on products.";
-  if (/micellar|cleansing water|make-?up remover/.test(text) && bht)
-    return "Takes the make-up off, leaves the BHT on.";
-  if (/wipe/.test(text) && fragrance) return "Handy for a quick clean, but you're wiping perfume across your face.";
-  if (/lotion|moisturi|cream|body milk|balm/.test(text) && paraben)
-    return "Soft skin, with a paraben preservative rubbed in every day.";
-  if (/lotion|moisturi|cream|body milk/.test(text) && bht)
-    return "Soft skin, with BHT rubbed in every day.";
-  if (/deodorant|antiperspirant|anti-perspirant/.test(text) && aluminium && allergens >= 3)
-    return "Stops the sweat with aluminium, then piles on the perfume.";
-  if (/shampoo|conditioner/.test(text) && allergens >= 4) return "Smells gorgeous, which is exactly the problem.";
+  const glycerin = items.some((item) => item.known && /glycerin|glycerol/i.test(item.displayName));
+  if (/shampoo|conditioner/.test(text)) return fragrance || allergens > 0
+    ? "A scented one for wash day. Worth checking the fragrance list if your scalp is fussy."
+    : "One for wash day. The ingredient list tells you more than the front of the bottle.";
+  if (/deodorant|antiperspirant|anti-perspirant/.test(text)) return fragrance || allergens > 0
+    ? "Scent in the daily routine. Worth a look if your underarms get easily irritated."
+    : "A daily underarm product. Your own skin still gets the final say.";
+  if (/sun|spf/.test(text)) return "Worth reading the filters as well as the SPF. Follow the pack's application instructions too.";
+  if (/serum/.test(text) && glycerin) return "Glycerin in the mix for moisture. A serum doesn't need a fancy story to explain its ingredients.";
+  if (/wash|soap|cleanser/.test(text)) return fragrance || allergens > 0
+    ? "A scented wash for the sink or shower. Handy to know if perfume bothers your skin."
+    : "One for the sink or shower. The ingredient breakdown is there if your skin is choosy.";
+  if (/lotion|moisturi|cream|body milk|balm/.test(text)) return fragrance || allergens > 0
+    ? "A scented one for the skin. Worth checking before slathering it on if perfume bothers you."
+    : glycerin ? "Glycerin helps hold moisture. Your skin will tell you how it gets on with the rest." : "One for the skin-care shelf. The label is worth more than the sales pitch.";
   return null;
 }
