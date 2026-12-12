@@ -9,6 +9,8 @@ import { dynamicSummary } from "./dynamicCopy";
  * written from their own label instead.
  */
 const PRODUCT_SUMMARIES: Record<string, string> = {
+  "8722700479475":
+    "Made with 78% rapeseed oil, eggs and vinegar, with two additives and very little sugar; at 79 g of fat, 6.2 g of saturated fat and 1.2 g of salt per 100 g, a dollop on the sandwich goes a long way.",
   // Glenisk High Protein Strawberry 215 g, label from glenisk.com.
   "5099649004468":
     "91% strained yogurt made from skimmed milk, with an 8% strawberry layer thickened with pectin and guar gum. Per 100 g it has 9.4 g of protein, 6.6 g of sugar and no fat. Contains milk.",
