@@ -13,7 +13,7 @@ const base = {
 test("per serving macros in Protein, Carbs, Fat order with link", () => {
   const md = productAnswerMarkdown(base, { score: 91, band: "Excellent", summary: "Two slices give 6.8 g of fibre." }, { productUrl: true });
   assert.match(md, /\| Protein \| 7\.2 g \|\n\| Carbs \| 23 g \|\n\| Fat \| 5\.3 g \|/);
-  assert.match(md, /\*\[Full breakdown on Sláinte →\]\(https:\/\/tryslainte\.com\/product\/5391526416129\)\*/);
+  assert.match(md, /\*\[Full breakdown on Sláinte →\]\(https:\/\/tryslainte\.ie\/product\/5391526416129\)\*/);
   assert.match(md, /\*\*Additives\*\* · No additives listed\./);
 });
 
