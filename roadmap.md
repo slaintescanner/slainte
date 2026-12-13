@@ -6,6 +6,7 @@
 - [ ] Collect SuperValu's complete Chilled Food department across every subcategory; score usable food labels and save them for ingredient-first scan matching without inventing barcodes.
 - [ ] Collect SuperValu's complete Food Cupboard department across every subcategory; score usable food labels and save them for ingredient-first scan matching without inventing barcodes.
 - [ ] Collect SuperValu's complete Frozen Foods department across every subcategory; score usable food labels and save them for ingredient-first scan matching without inventing barcodes.
+- [ ] Collect SuperValu's complete Drinks department across every subcategory; score usable drink labels and save them for ingredient-first scan matching without inventing barcodes.
 
 - [x] Improve automatic food and drink copy with Irish product-use hooks and label context; preserve reviewed copy and food rollout. Mayonnaise and cola pages checked, with 38 and 49 unchanged.
 - [x] Improve supplement and cosmetic hooks and add label-based summaries, retaining fragrance guidance and avoiding efficacy promises. Supplement, serum and shampoo pages checked on desktop, supplement also on phone; 28 focused tests pass. Recognised three missing supplement ingredients with no score change. Needs publishing.
