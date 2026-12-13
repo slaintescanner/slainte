@@ -1200,6 +1200,20 @@ const KNOWN: KnownCosmeticIngredient[] = [
     explanation: "A preservative that can release small amounts of formaldehyde as it breaks down, restricted in EU cosmetics.",
   },
   {
+    match: /^glyoxal$/i,
+    name: "Glyoxal",
+    concern: "moderate",
+    role: "Formula stabiliser",
+    explanation: "A reactive aldehyde with skin-sensitising potential. Its presence is worth checking if your skin reacts to cosmetics.",
+  },
+  {
+    match: /^hydroxybenzomorpholine$/i,
+    name: "Hydroxybenzomorpholine",
+    concern: "low",
+    role: "Hair dye coupler",
+    explanation: "A hair dye coupler assessed for use at cosmetic concentrations. Hair colour products still need their pack's allergy-test precautions.",
+  },
+  {
     match: /\bresorcinol\b|aminophenol|phenylenediamine|toluene-2,?5-diamine/i,
     name: "Hair dye precursor",
     concern: "moderate",
