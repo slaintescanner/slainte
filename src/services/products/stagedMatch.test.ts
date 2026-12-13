@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { findStagedMatch } from "./stagedMatch";
+import { findStagedMatch, findPagedStagedMatch } from "./stagedMatch";
 import { BANOR_LABELS } from "./banor-labels";
 
 const staged = [
@@ -42,4 +42,23 @@ test("Bánór oils cannot match when the pack size is unreadable or different", 
 
 test("another maker cannot receive a Bánór ingredient label", () => {
   assert.equal(findStagedMatch({ brand: "Other", productName: "Milk Lotion", sizeText: "250ml" }, banor), null);
+});
+
+test("a reviewed cleaner after the first thousand labels still matches", async () => {
+  const rows = Array.from({ length: 1100 }, (_, i) => ({ id: `${i}`, brand: "Other", productName: `Unrelated ${i}` }));
+  rows.push({ id: "cleaner", brand: "Ecover", productName: "Toilet Cleaner Pine & Mint 750ml" });
+  const match = await findPagedStagedMatch({ brand: "Ecover", productName: "Toilet Cleaner Pine and Mint", sizeText: "750 ml" }, async (offset, limit) => rows.slice(offset, offset + limit));
+  assert.equal(match?.id, "cleaner");
+});
+
+test("ambiguous cleaner labels on different pages cannot attach to a barcode", async () => {
+  const rows = [
+    { id: "one", brand: "Ecover", productName: "Toilet Cleaner Pine Mint 750ml" },
+    { id: "two", brand: "Ecover", productName: "Toilet Cleaner Pine Mint 750ml" },
+  ];
+  assert.equal(await findPagedStagedMatch({ brand: "Ecover", productName: "Toilet Cleaner Pine Mint 750ml" }, async (offset, limit) => rows.slice(offset, offset + limit), 1), null);
+});
+
+test("a failed catalogue page never turns a partial search into a match", async () => {
+  assert.equal(await findPagedStagedMatch({ brand: "Ecover", productName: "Toilet Cleaner Pine Mint 750ml" }, async (offset) => offset === 0 ? [{ id: "one", brand: "Ecover", productName: "Toilet Cleaner Pine Mint 750ml" }] : null, 1), null);
 });

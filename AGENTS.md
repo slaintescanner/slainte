@@ -51,4 +51,5 @@
 - Verified flavour title exceptions belong in shortProductName keyed by barcode, and scan cards pass that identity, so title shortening cannot remove meaningful flavour words.
 - `archive/`: unused files kept out of the build.
 - MCP label submissions stage as reviewed=false; only reviewed rows match on scan, keeping unvetted labels out.
+- Verified pack matching reads ordered pages of names and fetches only the unique matching label, so growing imports cannot hide matches beyond the first response or load every ingredient list into memory.
 - Automatic copy is deterministic and label-led in dynamicCopy.ts, oneLiner.ts and productSummary.ts; preserve curated lines, maker hooks, food rollout and fragrance notes, never change scores or infer origin, safety, efficacy or unlisted ingredients.

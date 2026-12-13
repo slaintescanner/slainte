@@ -48,3 +48,22 @@ export function findStagedMatch<T extends StagedCandidate>(
   });
   return hits.length === 1 ? hits[0]! : null;
 }
+
+/** Check pages without retaining the catalogue; ambiguity on any page rejects the match. */
+export async function findPagedStagedMatch<T extends StagedCandidate>(
+  read: { brand?: string | undefined; productName: string; sizeText?: string | undefined },
+  fetchPage: (offset: number, limit: number) => Promise<T[] | null>,
+  pageSize = 500,
+): Promise<T | null> {
+  let match: T | null = null;
+  for (let offset = 0; ; offset += pageSize) {
+    const rows = await fetchPage(offset, pageSize);
+    if (!rows) return null;
+    for (const candidate of rows) {
+      if (!findStagedMatch(read, [candidate])) continue;
+      if (match) return null;
+      match = candidate;
+    }
+    if (rows.length < pageSize) return match;
+  }
+}
