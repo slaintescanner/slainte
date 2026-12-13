@@ -4,6 +4,7 @@
 - [x] Collected all 17 SuperValu Cheese leaf subcategories: 245 scored labels saved after retries; sample pack matching verified. Forty-six listings had no ingredients, 13 pages still failed and nine more lacked a valid scoreable panel.
 - [ ] Collect SuperValu's complete Milk, Yogurt, Butter & Eggs department across every subcategory; score usable food labels and save them for ingredient-first scan matching without inventing barcodes.
 - [ ] Collect SuperValu's complete Chilled Food department across every subcategory; score usable food labels and save them for ingredient-first scan matching without inventing barcodes.
+- [ ] Collect SuperValu's complete Food Cupboard department across every subcategory; score usable food labels and save them for ingredient-first scan matching without inventing barcodes.
 
 - [x] Improve automatic food and drink copy with Irish product-use hooks and label context; preserve reviewed copy and food rollout. Mayonnaise and cola pages checked, with 38 and 49 unchanged.
 - [x] Improve supplement and cosmetic hooks and add label-based summaries, retaining fragrance guidance and avoiding efficacy promises. Supplement, serum and shampoo pages checked on desktop, supplement also on phone; 28 focused tests pass. Recognised three missing supplement ingredients with no score change. Needs publishing.
