@@ -479,7 +479,7 @@ const KNOWN: KnownCosmeticIngredient[] = [
     explanation: "A standard low-concern ingredient used to keep the formula stable.",
   },
   {
-    match: /(?:hibiscus|aphanizomenon|camellia|chamomilla|calendula|rosa|citrus)[a-z ]*extract|\bfruit extract\b|\bflower extract\b|\bleaf extract\b/i,
+    match: /(?:hibiscus|aphanizomenon|camellia|chamomilla|calendula|rosa|citrus)[a-z ]*extract|^gossypium herbaceum$|\bfruit extract\b|\bflower extract\b|\bleaf extract\b/i,
     name: "Plant extract",
     concern: "none",
     role: "Botanical additive",

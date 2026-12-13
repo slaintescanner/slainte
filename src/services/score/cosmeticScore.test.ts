@@ -79,6 +79,16 @@ test("declared fragrance allergens share one deduction capped at 8 points", () =
   assert.equal(result.score, 92);
 });
 
+test("declared cotton botanical is rated without treating damaged label text as an ingredient", () => {
+  const result = calculateCosmeticScore(cosmeticProduct("Aqua, Glycerin, Gossypium Herbaceum (cotton), Aurate"));
+  assert.ok(result);
+  const cotton = result.ingredients.find((entry) => entry.name === "Gossypium Herbaceum");
+  assert.ok(cotton);
+  assert.equal(cotton.known, true);
+  assert.equal(cotton.concern, "none");
+  assert.equal(result.ingredients.find((entry) => entry.name === "Aurate")?.known, false);
+});
+
 test("the bottom third of an INCI list carries a 0.3 position weight", () => {
   assert.equal(positionWeight(0, 33), 1);
   assert.equal(positionWeight(5, 33), 0.85);

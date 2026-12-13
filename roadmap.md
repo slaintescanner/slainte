@@ -8,7 +8,7 @@
 - [ ] Frozen Foods: 502 scored labels collected, all three category failures and 34 failed label pages recovered; import and product-specific matching checks remain. Eighteen listings have no ingredients and seven more lack a valid scoring panel.
 - [ ] Collect SuperValu's complete Drinks department across every subcategory; score usable drink labels and save them for ingredient-first scan matching without inventing barcodes.
 - [ ] Collect all 54 SuperValu Beauty & Personal Care leaf subcategories; validate ingredient labels, use non-food scoring and exclude medicines and accessories without ingredient lists before saving for scan matching.
-- [ ] Collect all 41 SuperValu Baby leaf subcategories; preserve feeding-stage context and validate food and care labels separately, without inventing barcodes or scoring accessories.
+- [ ] Baby: all 41 leaf subcategories collected, 376 unique products retained. Initial validation yields 182 scored labels (144 food, 38 care), with no unrated care ingredients; failed pages are being retried. Formula handling awaits the owner's choice, while medicines, accessories and two damaged retailer ingredient lists remain excluded. Import and scan-matching checks remain.
 - [ ] Collect all 77 SuperValu Household & Cleaning leaf subcategories; validate available cleaner ingredient lists and exclude accessories without ingredient labels before saving for scan matching.
 
 - [x] Improve automatic food and drink copy with Irish product-use hooks and label context; preserve reviewed copy and food rollout. Mayonnaise and cola pages checked, with 38 and 49 unchanged.
