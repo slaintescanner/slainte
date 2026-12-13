@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { categorise, minimumSwapGain, passesRules, preferredSwapBarcode, sameSwapKind, swapPriority, type SwapCategory, type SwapProfile } from "./engine";
+import { categorise, minimumSwapGain, passesRules, preferredSwapBarcode, reviewedSwapCautions, sameSwapKind, swapPriority, type SwapCategory, type SwapProfile } from "./engine";
 import { classifyCategory } from "@/services/products/categories";
 import { crispShelf } from "@/services/products/crispCategory";
 import type { Product } from "@/services/products/types";
@@ -61,6 +61,19 @@ test("Joe's is the reviewed alternative across O'Donnells brand spellings", () =
   assert.equal(preferredSwapBarcode("5098732001490", "McDonnells"), null);
   assert.equal(preferredSwapBarcode("4061463701510", "Also"), null);
 });
+test("Ballymaloe is the reviewed first alternative for Hellmann's Real Mayonnaise", () => {
+  assert.equal(preferredSwapBarcode("8722700479475", "Hellmann's"), "5099229003317");
+  assert.equal(preferredSwapBarcode("8722700479475", "Another brand"), "5099229003317");
+  assert.equal(preferredSwapBarcode("5099229003317", "Ballymaloe"), null);
+});
+
+test("the reviewed mayonnaise swap discloses its saturated-fat increase", () => {
+  const hellmanns = { ...profile, score: 38, saturatedFat: 6.2, baseCategory: "groceries" };
+  const ballymaloe = { ...profile, score: 46, saturatedFat: 9.3, baseCategory: "sauces" };
+  assert.equal(reviewedSwapCautions("8722700479475", "5099229003317", hellmanns, ballymaloe).length, 1);
+  assert.deepEqual(reviewedSwapCautions("5011096012995", "0299001000027", hellmanns, ballymaloe), []);
+});
+
 test("root veg crisps share the snack comparison, but other categories stay like for like", () => {
   const joe = { ...profile, score: 60, salt: 0.7, saturatedFat: 3.84, baseCategory: "vegetable crisps" };
   assert.equal(sameSwapKind(profile, joe, true), true);

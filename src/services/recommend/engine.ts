@@ -131,8 +131,12 @@ export function isIrishOrUk(barcode: string): boolean {
   return code.startsWith("539") || code.startsWith("50");
 }
 
-/** Owner-reviewed pairing; still requires a higher score and shelf safety rules. */
+export const HELLMANNS_MAYO_BARCODE = "8722700479475";
+export const BALLYMALOE_MAYO_BARCODE = "5099229003317";
+
+/** Owner-reviewed pairing; still requires a higher score on the same shelf. */
 export function preferredSwapBarcode(barcode: string, brand?: string | null): string | null {
+  if (barcode === HELLMANNS_MAYO_BARCODE) return BALLYMALOE_MAYO_BARCODE;
   const odonnells = /^odonnells?$/.test((brand ?? "").toLowerCase().replace(/[^a-z]/g, ""));
   return barcode === "5011096012995" || odonnells ? "0299001000027" : null;
 }
@@ -222,6 +226,14 @@ export function reasonsFor(original: SwapProfile, candidate: SwapProfile, templa
   return [...(headline ? [headline] : []), ...ranked];
 }
 
+/** Disclose the tradeoff in the owner-reviewed mayonnaise pairing. */
+export function reviewedSwapCautions(originalBarcode: string, candidateBarcode: string, original: SwapProfile, candidate: SwapProfile): string[] {
+  if (originalBarcode !== HELLMANNS_MAYO_BARCODE || candidateBarcode !== BALLYMALOE_MAYO_BARCODE) return [];
+  if (original.saturatedFat === null || candidate.saturatedFat === null) return [];
+  const increase = candidate.saturatedFat - original.saturatedFat;
+  return increase > 0 ? [`${fmt(increase)} g more saturated fat per 100 g`] : [];
+}
+
 export type Swap = {
   barcode: string;
   name: string;
@@ -231,4 +243,5 @@ export type Swap = {
   band: string;
   gain: number;
   reasons: string[];
+  cautions?: string[];
 };

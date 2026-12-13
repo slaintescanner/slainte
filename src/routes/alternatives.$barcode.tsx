@@ -51,6 +51,7 @@ function AlternativesPage() {
             {isIrishProduct(swap) ? <IrishBadge className="mt-2" /> : null}
             <p className={`mt-2 text-lg font-extrabold ${tier.text}`}>{swap.score}<span className="text-xs font-normal"> / 100 · {tier.band}</span></p>
             {swap.reasons.filter((reason) => reason.includes("versus")).map((reason) => <p key={reason} className="mt-2 text-xs text-muted-foreground">{reason}</p>)}
+            {swap.cautions?.map((caution) => <p key={caution} className="mt-2 text-xs font-semibold text-risk-moderate">{caution}</p>)}
           </Link>
         </li>;
       })}

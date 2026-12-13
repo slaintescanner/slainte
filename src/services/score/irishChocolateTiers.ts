@@ -21,6 +21,8 @@ export const IRISH_CHOCOLATE_SCORES: Record<string, number> = {
   "5713388063073": 71, // True Dates Sour Apple
   // Owner-reviewed Irish whey: move the published unflavoured label into Excellent.
   "5391530050890": 75, // Nuvion Unflavoured Whey Protein
+  // Owner-reviewed clean-recipe mayonnaise: kitchen ingredients, no additives.
+  "5099229003317": 46, // Ballymaloe Squeezy Mayo 300 g
 };
 
 export function irishChocolateScore(barcode: string, score: number): number {

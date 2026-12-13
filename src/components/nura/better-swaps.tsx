@@ -97,6 +97,15 @@ function SwapCard({ swap }: { swap: Swap }) {
             </li>
           ))}
         </ul>
+        {swap.cautions?.length ? (
+          <ul className="mt-2 flex flex-wrap justify-center gap-2">
+            {swap.cautions.map((caution) => (
+              <li key={caution} className="rounded-full bg-risk-moderate/10 px-3 py-1.5 text-xs font-bold text-risk-moderate">
+                {caution}
+              </li>
+            ))}
+          </ul>
+        ) : null}
         <p className="mt-5 flex items-center justify-center gap-2 rounded-full bg-surface px-4 py-2.5 text-sm font-extrabold text-primary">
           <AppleMark className="h-5 w-5 shrink-0" />
           Sláinte pick
@@ -124,6 +133,11 @@ export function SwapRow({ swap }: { swap: Swap }) {
               <li key={r}>{r}</li>
             ))}
           </ul>
+          {swap.cautions?.length ? (
+            <ul className="mt-2 space-y-0.5 text-xs font-semibold text-risk-moderate">
+              {swap.cautions.map((caution) => <li key={caution}>{caution}</li>)}
+            </ul>
+          ) : null}
         </div>
         <span className={`text-2xl font-extrabold tabular-nums ${bandFor(swap.score).text}`}>{swap.score}</span>
       </Link>

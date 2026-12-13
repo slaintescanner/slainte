@@ -10,6 +10,7 @@ import {
   passesRules,
   profileOf,
   reasonsFor,
+  reviewedSwapCautions,
   preferredSwapBarcode,
   minimumSwapGain,
   sameSwapKind,
@@ -211,7 +212,7 @@ export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS, coun
   const shelfIds = crispComparison
     ? ctx.categories.filter((c) => c.root === "snacks" && ["crisps", "tortilla_chips"].includes(c.slug)).map((c) => c.id)
     : [original.subcategory_id];
-  const preferred = crispComparison ? preferredSwapBarcode(barcode, original.brand) : null;
+  const preferred = preferredSwapBarcode(barcode, original.brand);
 
   // Strict pass first; if nothing qualifies, relax the shelf rules and
   // confidence so there is nearly always a better choice to show.
@@ -245,10 +246,11 @@ export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS, coun
   if (candidates.length === 0) candidates = await search(false);
   if (preferred) {
     const choice = await ensureProfile(db, preferred);
+    // The owner has reviewed this exact pairing on the same shelf. It can
+    // override legacy category labels and general nutrient filters, but never
+    // the requirement for a genuinely higher score. Any tradeoff is disclosed.
     if (choice && choice.subcategory_id && shelfIds.includes(choice.subcategory_id)
       && (choice.slainte_score ?? 0) >= original.slainte_score + minimumSwapGain(barcode, choice.barcode, true, original.brand)
-      && sameSwapKind(origProfile, choice.nutrition_profile, crispComparison)
-      && passesRules(origProfile, choice.nutrition_profile, rules, shelf?.purpose ?? null)
       && !candidates.some((c) => c.barcode === preferred)) candidates.push(choice);
   }
 
@@ -268,6 +270,7 @@ export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS, coun
       band: c.slainte_band ?? "",
       gain: (c.slainte_score ?? 0) - (original.slainte_score ?? 0),
       reasons: reasonsFor(origProfile, c.nutrition_profile, ctx.templates),
+      cautions: reviewedSwapCautions(barcode, c.barcode, origProfile, c.nutrition_profile),
       id: c.id,
     }));
 

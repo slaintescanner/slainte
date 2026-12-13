@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Set Ballymaloe Squeezy Mayo to the owner-reviewed 46, made it Hellmann's first Better Swap with the 3.1 g saturated-fat tradeoff visible, synced the catalogue and owner's history, and verified both product pages plus the alternatives page. Twenty focused tests pass; recommendation rank 1 and 8-point gain saved.
+
 - [x] Collected all 31 SuperValu Health & Wellness subcategories: 596 scored labels saved (537 foods, 59 supplements), all collected supplement ingredients rated, 39 focused tests pass, wrong-size/flavour match checks reject safely. Sixteen pages had no usable ingredient list and 61 more lacked a valid scoreable panel.
 - [x] Collected all 17 SuperValu Cheese leaf subcategories: 245 scored labels saved after retries; sample pack matching verified. Forty-six listings had no ingredients, 13 pages still failed and nine more lacked a valid scoreable panel.
 - [ ] Milk, Yogurt, Butter & Eggs: 436 scored labels collected after retries, with four pages still failing; import and product-specific matching checks remain.
