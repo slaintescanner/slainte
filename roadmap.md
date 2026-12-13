@@ -1,8 +1,9 @@
 # Roadmap
 
-- [ ] Collect SuperValu Health & Wellness across every subcategory; classify and score food, supplements, cosmetics and household products, saving only usable labels without inventing barcodes.
-- [ ] Collect SuperValu's complete Cheese department across every subcategory; score usable food labels and save them for ingredient-first scan matching without inventing barcodes.
+- [x] Collected all 31 SuperValu Health & Wellness subcategories: 596 scored labels saved (537 foods, 59 supplements), all collected supplement ingredients rated, 39 focused tests pass, wrong-size/flavour match checks reject safely. Sixteen pages had no usable ingredient list and 61 more lacked a valid scoreable panel.
+- [x] Collected all 17 SuperValu Cheese leaf subcategories: 245 scored labels saved after retries; sample pack matching verified. Forty-six listings had no ingredients, 13 pages still failed and nine more lacked a valid scoreable panel.
 - [ ] Collect SuperValu's complete Milk, Yogurt, Butter & Eggs department across every subcategory; score usable food labels and save them for ingredient-first scan matching without inventing barcodes.
+- [ ] Collect SuperValu's complete Chilled Food department across every subcategory; score usable food labels and save them for ingredient-first scan matching without inventing barcodes.
 
 - [x] Improve automatic food and drink copy with Irish product-use hooks and label context; preserve reviewed copy and food rollout. Mayonnaise and cola pages checked, with 38 and 49 unchanged.
 - [x] Improve supplement and cosmetic hooks and add label-based summaries, retaining fragrance guidance and avoiding efficacy promises. Supplement, serum and shampoo pages checked on desktop, supplement also on phone; 28 focused tests pass. Recognised three missing supplement ingredients with no score change. Needs publishing.

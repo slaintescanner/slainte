@@ -92,7 +92,7 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
       "Sugar is a food, not a hazard, but when it is near the top of a supplement label the product is closer to a sweet with vitamins added.",
   },
   {
-    match: /\bpolyethylene glycol\b|\bpeg[- ]?\d/i,
+    match: /\bpolyethylene glycol\b|\bpolyethy\s*leneglycol\b|\bpeg[- ]?\d|\be ?1521\b/i,
     name: "Polyethylene glycol",
     concern: "moderate",
     pillar: "excipient",
@@ -130,7 +130,7 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
       "Permitted in food, but it is a mined mineral used only to help tablets slide out of the press. Many brands now leave it out.",
   },
   {
-    match: /maltodextrin|microcrystalline cellulose|dicalcium phosphate|calcium phosphate|croscarmellose|carboxymethyl ?cellulose|\bstarch\b|triacetin|crospovidone|hydroxypropyl ?cellulose|polyvinylpyrrolidone|povidone|shellac|\be ?(460|341|468|1201|904)\b/i,
+    match: /maltodextrin|microcrystalline cellulose|dicalcium phosphate|calcium phosphate|croscarmellose|carboxymeth(?:yl|ly) ?cellulose|cross-?linked sodium carboxy ?methyl ?cellulose|\bstarch\b|triacetin|crospovidone|hydroxypropyl ?cellulose|polyvinylpyrrolidone|polivinylpyrrolidone|polyvinylprrolid one|polydextrose|povidone|shellac|\be ?(460|341|468|1200|1201|904)\b/i,
     name: "Tablet filler or binder",
     concern: "low",
     pillar: "excipient",
@@ -139,7 +139,7 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
       "Standard tableting aids. Safe at these amounts, but a long list of them is a sign of a heavily processed tablet.",
   },
   {
-    match: /sorbitol|maltitol|xylitol|isomalt|erythritol|\be ?(420|965|967|953|968)\b/i,
+    match: /sorbitol|maltitol|mannitol|xylitol|isomalt|erythritol|\be ?(420|421|965|967|953|968)\b/i,
     name: "Sugar alcohol",
     concern: "low",
     pillar: "delivery",
@@ -173,7 +173,7 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
       "A cheap, dense form that the body absorbs less of than citrate, bisglycinate or gluconate forms. Not harmful, just less of it reaches you.",
   },
   {
-    match: /dl-alpha[- ]tocopher/i,
+    match: /dl[-\s]*alpha[-\s]*tocopher/i,
     name: "Synthetic vitamin E (dl-alpha)",
     concern: "low",
     pillar: "form",
@@ -211,6 +211,14 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
   },
   // ---- No concern: shells, natural antioxidants, actives ----
   {
+    match: /potassium sorbate/i,
+    name: "Food preservative",
+    concern: "none",
+    pillar: "excipient",
+    role: "Protects the liquid formula",
+    explanation: "An established food preservative declared in the liquid supplement, assessed without a formulation deduction.",
+  },
+  {
     match: /^sodium (?:hydrogen )?carbonates?$|^sodium bicarbonate$|^e\s?500(?:\s*\([iv]+\))?$/i,
     name: "Sodium carbonates",
     concern: "none",
@@ -227,7 +235,7 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
     explanation: "A declared beetroot juice ingredient used for colour. It receives the same no-deduction assessment as the existing fruit and vegetable colour entries, without assuming an active dose or extra health benefit.",
   },
   {
-    match: /gelatin|gelatine|hydroxypropyl ?methyl ?cellulose|hypromellose|\bhpmc\b|pullulan|vegetable capsule|vegetarian capsule|softgel|capsule shell|\bpectin\b|agar/i,
+    match: /gelatin|gelatine|hydroxypropyl ?methyl ?cellulose|hydroxproplmethylcellulose|hydroxymethyl cellulose|hypromellose|\bhpmc\b|\be ?464\b|pullulan|vegetable capsule|vegetarian capsule|softgel|capsule shell|\bpectin\b|agar/i,
     name: "Capsule shell",
     concern: "none",
     pillar: "excipient",
@@ -243,7 +251,7 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
     explanation: "Protects oils from oxidising, which is a good sign in a fish oil.",
   },
   {
-    match: /^(?:citric acid|carnauba wax|coconut oil|medium chain triglycerides|mct oil|glycerin|glycerol|triglycerides|acacia gum|gum arabic|water|purified water|rice flour|rice bran|cellulose|sunflower oil|olive oil|beeswax|sunflower lecithin|soy lecithin|lecithin)$/i,
+    match: /^(?:citric acid|carnauba wax|coconut oil|medium chain triglycerides|mct oil|mct|glycerin|glycerol|triglycerides|acacia gum|gum arabic|water|purified water|rice flour|stone-ground rice flour|rice bran|cellulose|sunflower oil|sunflower seed oil|olive oil|beeswax|sunflower lecithin|soy lecithin|lecithins?|salt|sodium|sodium hydrogen)$/i,
     name: "Simple carrier",
     concern: "none",
     pillar: "excipient",
@@ -267,7 +275,7 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
     explanation: "The active ingredient. Its quality depends on freshness, which the antioxidant helps protect.",
   },
   {
-    match: /vitamin|thiamin|riboflavin|niacin|pantothen|pyridoxine|biotin|folic acid|folate|cobalamin|retinol|retinyl|beta[- ]carotene|ascorbic acid|ascorbate|phylloquinone|phytomenadione|nicotinamide|pteroylmonoglutamic|magnesium|zinc|iron|ferrous|ferric|calcium|selenium|iodine|potassium iodide|copper|manganese|chromium|molybdenum|probiotic|lactobacillus|bifidobacterium|bacillus|collagen|glucosamine|chondroitin|turmeric|curcumin|ashwagandha|coenzyme q10|ubiquinol|lutein|creatine/i,
+    match: /vitamin|thiamin|riboflavin|niacin|nicotinic acid amide|pantothen|pyridoxine|biotin|folic acid|folate|cobalamin|retinol|retinyl|beta[-\s]*carotene|betacarotene|ascorbic acid|ascorbate|phylloquinone|phytomenadione|nicotinamide|pteroylmonoglutamic|magnesium|zinc|iron|ferrous|ferric|calcium|selenium|iodine|potassium iodide|copper|cupric|manganese|chromium|molybdenum|sodium molybdate|probiotic|lactobacillus|lactococcus|bifidobacterium|bacillus|collagen|glucosamine|chondroitin|turmeric|curcumin|curcuma longa|ashwagandha|co-?enzyme q10|ubiquinol|lutein|creatine|evening primrose|flaxseed oil|ginseng|guarana|garlic|quercetin|acerola|elderflower|sambucus|tagete|seacal|inulin|fructooligosaccharides|\bfos fibres\b|\be ?101\b/i,
     name: "Active nutrient",
     concern: "none",
     pillar: "active",
@@ -275,7 +283,7 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
     explanation: "The declared active ingredient. Sláinte scores what surrounds it, not whether you need it.",
   },
   {
-    match: /phosphorus|chloride|potassium|boron|silicon|nickel|vanadium|choline|inositol|lycopene|ferrochel|ksm-66|withania|black pepper extract|piperine|melatonin|passion ?flower|chamomile|lemon balm|valerian|floraglo|superfood|antioxidant (?:powder )?blend|bioperine|apple cider vinegar|herbal extract|proprietary blend|amino acids? blend/i,
+    match: /phosphorus|chloride|potassium|boron|silicon|nickel|vanadium|choline|inositol|lycopene|ferrochel|ksm-66|withania|black pepper extract|piperine|melatonin|passion ?flower|chamomile|lemon balm|valerian|floraglo|superfood|antioxidant (?:powder )?blend|bioperine|apple cider vinegar|herbal extract|proprietary blend|amino acids? blend|caffeine/i,
     name: "Active nutrient",
     concern: "none",
     pillar: "active",
@@ -357,10 +365,85 @@ export const SUPPLEMENT_REFERENCE: KnownSupplementIngredient[] = [
     role: "Colours the gummy naturally",
     explanation: "Juice or extract from real fruit and vegetables, used for colour.",
   },
+  {
+    match: /steviol glycosides|\bstevia\b|\be ?960[a-z]?\b/i,
+    name: "Stevia sweetener",
+    concern: "moderate",
+    pillar: "delivery",
+    role: "Sweetens a chewable, gummy or fizzy tablet",
+    effect: "Adds sweetness without using sugar.",
+    explanation: "A non-sugar sweetener used to make the format palatable. It receives the same formulation deduction as other non-sugar sweeteners.",
+  },
+  {
+    match: /^fructose$/i,
+    name: "Added sugar",
+    concern: "moderate",
+    pillar: "delivery",
+    role: "Sweetens the supplement",
+    effect: "Adds sugar that a plain capsule would not contain.",
+    explanation: "A declared sugar. Near the top of a supplement label, it makes the product closer to a sweet with vitamins added.",
+  },
+  {
+    match: /^(?:coconut|canola|palm|coconut (?:&|and) palm(?: kernel)?|palm and palm kernel)$/i,
+    name: "Coating oil or wax",
+    concern: "low",
+    pillar: "excipient",
+    role: "Stops gummies sticking together",
+    explanation: "A thin coat of plant oil. Safe and used in tiny amounts.",
+  },
+  {
+    match: /sulphite ammonia caramel|mono- and diglycerides of fatty acids|xanthan gum/i,
+    name: "Colour, emulsifier or thickener",
+    concern: "low",
+    pillar: "excipient",
+    role: "Controls colour or texture",
+    explanation: "A formulation aid used for colour or texture, with a small formulation deduction.",
+  },
+  {
+    match: /sodium salts of o(?:rto|rho)phosphoric acid/i,
+    name: "Food acid",
+    concern: "low",
+    pillar: "delivery",
+    role: "Regulates acidity",
+    explanation: "A declared acidity regulator used in the effervescent formula.",
+  },
+  {
+    match: /natural peppermint oil|orange oil/i,
+    name: "Flavouring",
+    concern: "low",
+    pillar: "delivery",
+    role: "Adds flavour",
+    explanation: "A declared flavouring oil used to make the supplement palatable.",
+  },
+  {
+    match: /natural rice extract|\bnu ?mag\b/i,
+    name: "Plant-based flow agent",
+    concern: "low",
+    pillar: "excipient",
+    role: "Stops powder sticking to the machine",
+    explanation: "A rice-derived manufacturing aid used instead of a mineral flow agent. It has no active benefit in the formula.",
+  },
+  {
+    match: /^(?:beetroot (?:powder|concentrate|red)|beetroot juice powder concentrate|red beet juice concentrate in powder|black carrot (?:powder|juice concentrate)|carrot concentrate in powder|concentrate of carrot and paprika|orange juice in powder(?: - \d+(?:\.\d+)?%)?|carotenes?|e ?160a)$/i,
+    name: "Fruit or vegetable colour",
+    concern: "none",
+    pillar: "excipient",
+    role: "Adds colour from fruit or vegetables",
+    explanation: "A declared fruit or vegetable ingredient used for colour, with no formulation deduction or added health claim.",
+  },
+  {
+    match: /^e ?170$/i,
+    name: "Mineral colour",
+    concern: "none",
+    pillar: "excipient",
+    role: "Colours the tablet",
+    explanation: "Calcium carbonate used as a declared white mineral colour, with no formulation deduction.",
+  },
 ];
 
 /** Label headings such as "Contains less than 2% of" are not ingredients. */
 const LABEL_HEADING = /^(?:(?:contains|may also contain|may contain)\b.*)?(?:less than|<)\s*2\s*%/i;
+const NON_INGREDIENT_HEADING = /^(?:acidity regulators?|preservatives?|antioxidants?|sweeteners?|tablet coating|coating|diluent|emulsifier|thickener|colou?ring agents?|colou?ring food|salts|acid|ingredients per capsule\b.*|\d+\s*×\s*\d+|nano|fish\)?|soya|crustaceans?|sunflower|[ivx]+\)?(?:\s+(?:sulphate|sulfate))?)$/i;
 
 const QUALIFIER =
   /^(?:bovine|porcine|fish|marine|halal|kosher|from .*|and\/or .*|or .*|rspo.*|.*certified|palm and palm kernel oils|\d+(?:\.\d+)?\s*%|\d+.*(?:mg|mcg|µg|iu))$/i;
@@ -370,7 +453,7 @@ export function splitSupplementIngredients(text: string): string[] {
   const parts: string[] = [];
   let depth = 0;
   let current = "";
-  for (const char of text.replace(/\.$/, "")) {
+  for (const char of text.replace(/(\d),(?=\d)/g, "$1.").replace(/\.$/, "")) {
     if (char === "(" || char === "[") depth += 1;
     if (char === ")" || char === "]") depth = Math.max(0, depth - 1);
     if ((char === "," || char === ";") && depth === 0) {
@@ -401,6 +484,7 @@ export function splitSupplementIngredients(text: string): string[] {
     // Sourcing notes in brackets ("bovine", "RSPO certified") describe, they are not ingredients.
     .filter((item) => !QUALIFIER.test(item))
     .filter((item) => !LABEL_HEADING.test(item))
+    .filter((item) => !NON_INGREDIENT_HEADING.test(item))
     .filter((item) => item.length > 1);
 }
 
