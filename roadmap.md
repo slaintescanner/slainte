@@ -2,10 +2,10 @@
 
 - [x] Collected all 31 SuperValu Health & Wellness subcategories: 596 scored labels saved (537 foods, 59 supplements), all collected supplement ingredients rated, 39 focused tests pass, wrong-size/flavour match checks reject safely. Sixteen pages had no usable ingredient list and 61 more lacked a valid scoreable panel.
 - [x] Collected all 17 SuperValu Cheese leaf subcategories: 245 scored labels saved after retries; sample pack matching verified. Forty-six listings had no ingredients, 13 pages still failed and nine more lacked a valid scoreable panel.
-- [ ] Collect SuperValu's complete Milk, Yogurt, Butter & Eggs department across every subcategory; score usable food labels and save them for ingredient-first scan matching without inventing barcodes.
-- [ ] Collect SuperValu's complete Chilled Food department across every subcategory; score usable food labels and save them for ingredient-first scan matching without inventing barcodes.
+- [ ] Milk, Yogurt, Butter & Eggs: 436 scored labels collected after retries, with four pages still failing; import and product-specific matching checks remain.
+- [ ] Chilled Food: 445 scored labels collected after retries, with three pages still failing; import and product-specific matching checks remain.
 - [ ] Collect SuperValu's complete Food Cupboard department across every subcategory; score usable food labels and save them for ingredient-first scan matching without inventing barcodes.
-- [ ] Collect SuperValu's complete Frozen Foods department across every subcategory; score usable food labels and save them for ingredient-first scan matching without inventing barcodes.
+- [ ] Frozen Foods: 502 scored labels collected, all three category failures and 34 failed label pages recovered; import and product-specific matching checks remain. Eighteen listings have no ingredients and seven more lack a valid scoring panel.
 - [ ] Collect SuperValu's complete Drinks department across every subcategory; score usable drink labels and save them for ingredient-first scan matching without inventing barcodes.
 - [ ] Collect all 54 SuperValu Beauty & Personal Care leaf subcategories; validate ingredient labels, use non-food scoring and exclude medicines and accessories without ingredient lists before saving for scan matching.
 - [ ] Collect all 41 SuperValu Baby leaf subcategories; preserve feeding-stage context and validate food and care labels separately, without inventing barcodes or scoring accessories.
