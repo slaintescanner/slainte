@@ -4,6 +4,9 @@
  * carries the same concern and explanation. Generated from real catalogue labels.
  */
 export const EXTRA_COSMETIC_GROUPS: Record<string, string> = {
+  "cucumis sat i vus fru it ex tract": "Plant extract",
+  "cucumber fruit ex tract": "Plant extract",
+  "hydrox yace tophenone": "Mild formulation ingredient",
   "(1 73360": "Synthetic colour",
   "(stearate": "Soap or fatty acid",
   "- acid": "pH adjuster",

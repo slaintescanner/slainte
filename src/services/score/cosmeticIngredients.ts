@@ -1129,7 +1129,7 @@ const KNOWN: KnownCosmeticIngredient[] = [
       "A naturally sourced colour, antioxidant or nutrient. No attention flags; carmine and honey come from animals, if that matters to you.",
   },
   {
-    match: /\btartaric acid\b|\bmalic acid\b|\bacetic acid\b|\bphosphoric acid\b|\bpotassium (?:citrate|nitrate|chloride|sorbate)\b|\bsodium citrate\b|\bammonium chloride\b/i,
+    match: /\btartaric acid\b|\bmalic acid\b|\bacetic acid\b|\b(?:phosphoric|prosphoric) acid\b|\bpotassium (?:citrate|nitrate|chloride|sorbate)\b|\bsodium citrate\b|\bammonium chloride\b/i,
     name: "Mineral, buffer or humectant",
     concern: "none",
     role: "pH balance or sensitivity relief",
@@ -1342,7 +1342,7 @@ const KNOWN: KnownCosmeticIngredient[] = [
     explanation: "A synthetic polymer that thickens or forms a film. Low concern for skin, though many are persistent plastics once washed away.",
   },
   {
-    match: /ozokerite|ceresin|paraffin|petrolatum|isoparaffin|mineral oil/i,
+    match: /ozokerite|ceresin|paraffin|petrolatum|isoparaffin|isoalkane|mineral oil/i,
     name: "Mineral wax or oil",
     concern: "low",
     role: "Softens and seals",
@@ -1520,7 +1520,7 @@ const KNOWN: KnownCosmeticIngredient[] = [
 ];
 /** Label fragments that are not ingredients: percentages, headings, addresses, disclaimers. */
 const NOISE_TOKEN =
-  /^(?:\d+\s*%\s*(?:or more|and over)?|less than \d+\s*%|ingredients?|extract|oil|may contain|\*.*|.*certified organic.*|.*organically grown.*|balsamic additives\*?|\+\/-|\d{4,}.*|.*\bmerci\b.*|.*schwalbach.*|cincinnati.*|g\d{5,}.*)$/i;
+  /^(?:\d+\s*%\s*(?:or more|and over)?|less than \d+\s*%|ingredients?|extract|oil|may contain|\*.*|.*certified organic.*|.*organically grown.*|balsamic additives\*?|\+\/-|\d{4,}.*|.*\bmerci\b.*|.*schwalbach.*|cincinnati.*|g\d{5,}.*|as we are always looking to improve our products|our formulations? (?:change|may change) from time to time|so please always check the product packaging before use|please see back of pack for the latest ingredients list.*)$/i;
 
 /** Splits an INCI list the way it is printed on the pack. */
 export function splitCosmeticIngredients(text: string): string[] {

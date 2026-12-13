@@ -89,6 +89,34 @@ test("declared cotton botanical is rated without treating damaged label text as 
   assert.equal(result.ingredients.find((entry) => entry.name === "Aurate")?.known, false);
 });
 
+test("retailer toothpaste labels rate the phosphoric acid typo and ignore formulation disclaimers", () => {
+  const result = calculateCosmeticScore(cosmeticProduct(
+    "Aqua, Glycerin, Prosphoric Acid, As we are always looking to improve our products, our formulations change from time to time, so please always check the product packaging before use",
+  ));
+  assert.ok(result);
+  assert.equal(result.unratedCount, 0);
+  assert.equal(result.ingredients.find((entry) => entry.name === "Prosphoric Acid")?.concern, "none");
+  assert.equal(result.ingredients.some((entry) => /formulations|packaging|improve our products/i.test(entry.name)), false);
+});
+
+test("retailer spacing damage is rated only through exact known-ingredient aliases", () => {
+  const result = calculateCosmeticScore(cosmeticProduct(
+    "Aqua, Cucumis Sat I Vus Fru It Ex Tract / Cucumber Fruit Ex Tract, Hydrox Yace Tophenone, Please See Back Of Pack For The Latest Ingredients List Country Country of Origin China",
+  ));
+  assert.ok(result);
+  assert.equal(result.unratedCount, 0);
+  assert.equal(result.ingredients.find((entry) => entry.name === "Cucumis Sat I Vus Fru It Ex Tract")?.concern, "none");
+  assert.equal(result.ingredients.find((entry) => entry.name === "Hydrox Yace Tophenone")?.concern, "none");
+  assert.equal(result.ingredients.some((entry) => /latest ingredients|country of origin/i.test(entry.name)), false);
+});
+
+test("C13-14 Isoalkane is rated as a low-concern mineral oil", () => {
+  const result = calculateCosmeticScore(cosmeticProduct("Aqua, C13-14 Isoalkane"));
+  assert.ok(result);
+  assert.equal(result.unratedCount, 0);
+  assert.equal(result.ingredients.find((entry) => entry.name === "C13-14 Isoalkane")?.concern, "low");
+});
+
 test("the bottom third of an INCI list carries a 0.3 position weight", () => {
   assert.equal(positionWeight(0, 33), 1);
   assert.equal(positionWeight(5, 33), 0.85);
