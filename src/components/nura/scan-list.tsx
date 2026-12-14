@@ -76,7 +76,7 @@ export function ScanList({
               className="h-14 w-14 shrink-0 rounded-xl"
             />
 
-            {/^\d{6,14}$/.test(scan.barcode) ? (
+            {/^(?:\d{6,14}|label-[a-z0-9-]+)$/.test(scan.barcode) ? (
               <Link
                 to="/product/$barcode"
                 params={{ barcode: scan.barcode }}
@@ -95,7 +95,7 @@ export function ScanList({
               </p>
               </Link>
             ) : (
-              // Label-only entries have no barcode yet, so there is no product page to open.
+              // Other non-barcode keys have no product page to open.
               <div className="min-w-0 flex-1">
               <p className="line-clamp-2 break-words text-base font-bold leading-snug">{title}</p>
               {brandShown && (

@@ -13,8 +13,10 @@ const barcodeSchema = z.object({
   barcode: z
     .string()
     .trim()
-    .transform((value) => value.replace(/\D/g, ""))
-    .refine((value) => value.length >= 6 && value.length <= 14, "Barcode must be 6 to 14 digits"),
+    // Label-only entries (scored from a verified label before any barcode is
+    // known) use a "label-..." key that is read from the catalogue only.
+    .transform((value) => (/^label-[a-z0-9-]{3,80}$/.test(value) ? value : value.replace(/\D/g, "")))
+    .refine((value) => value.startsWith("label-") || (value.length >= 6 && value.length <= 14), "Barcode must be 6 to 14 digits"),
   /** Set when the person on the product page asks for a fresh source read. */
   forceRefresh: z.boolean().optional(),
 });
@@ -106,7 +108,8 @@ async function storeResolved(barcode: string, found: ResolvedProduct): Promise<P
 export const getProductByBarcode = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => barcodeSchema.parse(input))
   .handler(async ({ data }): Promise<ProductLookupResult> => {
-    const barcode = normalizeBarcode(data.barcode);
+    const labelOnly = data.barcode.startsWith("label-");
+    const barcode = labelOnly ? data.barcode : normalizeBarcode(data.barcode);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     const cached = await supabaseAdmin
@@ -162,6 +165,8 @@ export const getProductByBarcode = createServerFn({ method: "POST" })
 
       return { found: true, product: rowToProduct(row), dataLayer: await safeReadLayer(barcode) };
     }
+
+    if (labelOnly) return { found: false, reason: "not_found" };
 
     let found: Awaited<ReturnType<typeof resolveProduct>> = null;
     try {
