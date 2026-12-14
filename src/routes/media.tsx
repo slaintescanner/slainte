@@ -286,7 +286,7 @@ export const Route = createFileRoute("/media")({
           "@type": "CollectionPage",
           name: "The Sláinte Journal",
           description,
-          url: "https://tryslainte.com/media",
+          url: "https://tryslainte.ie/media",
           mainEntity: {
             "@type": "ItemList",
             numberOfItems: posts.length,
@@ -294,7 +294,7 @@ export const Route = createFileRoute("/media")({
               "@type": "ListItem",
               position: index + 1,
               name: post.title,
-              url: `https://tryslainte.com${post.to}`,
+              url: `https://tryslainte.ie${post.to}`,
             })),
           },
         }),

@@ -47,7 +47,6 @@ const paths = [
   "/learn/how-much-protein-per-day",
   "/learn/how-much-protein-do-i-need",
   "/learn/acesulfame-k-e950",
-  "/methodology",
   "/learn/sucralose-e955",
   "/learn/aspartame-e951",
   "/learn/high-protein",
@@ -60,6 +59,13 @@ const paths = [
 
   "/faq",
   "/contact",
+  "/additive-checker",
+  "/fitness-nutrition",
+  "/how-to-use",
+  "/premium",
+  "/sovereignty",
+  "/terms",
+  "/privacy",
   ...BATCH.map((a) => a.slug),
   ...DAILY.map((a) => a.slug),
 ];
@@ -129,10 +135,10 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: () => {
-        const origin = "https://tryslainte.com";
+        const origin = "https://tryslainte.ie";
         const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paths
+${[...new Set(paths)]
   .map((path) => `  <url><loc>${origin}${path}</loc>${lastmod[path] ? `<lastmod>${lastmod[path]}</lastmod>` : ""}</url>`)
   .join("\n")}
 </urlset>`;

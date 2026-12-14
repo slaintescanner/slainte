@@ -31,7 +31,9 @@ export const Route = createFileRoute("/scan")({
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
+      { property: "og:url", content: "https://tryslainte.ie/scan" },
     ],
+    links: [{ rel: "canonical", href: "https://tryslainte.ie/scan" }],
   }),
   component: ScanRoute,
 });

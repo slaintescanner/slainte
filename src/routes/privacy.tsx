@@ -12,9 +12,10 @@ export const Route = createFileRoute("/privacy")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "article" },
+      { property: "og:url", content: "https://tryslainte.ie/privacy" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://tryslainte.com/privacy" }],
+    links: [{ rel: "canonical", href: "https://tryslainte.ie/privacy" }],
   }),
   component: PrivacyPage,
 });

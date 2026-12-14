@@ -12,9 +12,10 @@ export const Route = createFileRoute("/terms")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "article" },
+      { property: "og:url", content: "https://tryslainte.ie/terms" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://tryslainte.com/terms" }],
+    links: [{ rel: "canonical", href: "https://tryslainte.ie/terms" }],
   }),
   component: TermsPage,
 });

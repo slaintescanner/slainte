@@ -42,7 +42,7 @@ export const Route = createFileRoute("/product/$barcode")({
         ? `What is inside ${name}${loaderData.product.brand ? ` by ${loaderData.product.brand}` : ""}, shown by Sláinte.`
         : "Sláinte does not have this product yet.";
     const image = productShareImage(loaderData?.found ? loaderData.product.imageUrl : undefined);
-    const url = `https://tryslainte.com/product/${encodeURIComponent(params.barcode)}`;
+    const url = `https://tryslainte.ie/product/${encodeURIComponent(params.barcode)}`;
     return {
       meta: [
         { title },

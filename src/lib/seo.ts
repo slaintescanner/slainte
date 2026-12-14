@@ -1,7 +1,7 @@
 import shareCard from "@/assets/slainte-share-mascots.jpg.asset.json";
 import { JOURNAL } from "@/lib/journal";
 
-const SITE_ORIGIN = "https://tryslainte.com";
+const SITE_ORIGIN = "https://tryslainte.ie";
 const SHARE_IMAGE = `${SITE_ORIGIN}${shareCard.url}`;
 
 export type MetaEntry = Record<string, string>;

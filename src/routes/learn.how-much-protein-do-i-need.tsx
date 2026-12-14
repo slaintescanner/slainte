@@ -18,7 +18,7 @@ import glenisk from "@/assets/journal/protein-calculator/scan-5099649001405.webp
 import fulfil from "@/assets/journal/protein-calculator/scan-5391532122168.webp.asset.json";
 
 const path = "/learn/how-much-protein-do-i-need";
-const url = `https://tryslainte.com${path}`;
+const url = `https://tryslainte.ie${path}`;
 const headline = "How Much Protein Do You Actually Need?";
 const title = "How Much Protein Do I Need? Free Protein Calculator | Sláinte";
 const description =
@@ -86,7 +86,7 @@ export const Route = createFileRoute("/learn/how-much-protein-do-i-need")({
             url,
             name: title,
             description,
-            primaryImageOfPage: { "@type": "ImageObject", url: new URL(hero16x9.url, "https://tryslainte.com").toString(), width: 1600, height: 900 },
+            primaryImageOfPage: { "@type": "ImageObject", url: new URL(hero16x9.url, "https://tryslainte.ie").toString(), width: 1600, height: 900 },
           }),
         },
       ],

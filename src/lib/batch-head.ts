@@ -1,7 +1,7 @@
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, pageHead } from "@/lib/seo";
 import { publishedOf, type BatchArticle } from "@/lib/journal-batch";
 
-const SITE = "https://tryslainte.com";
+const SITE = "https://tryslainte.ie";
 
 export function batchHead(article: BatchArticle) {
   const crumbs = article.landing
