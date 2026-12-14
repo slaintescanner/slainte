@@ -44,6 +44,9 @@ import {
   ADDED_SUGAR_PATTERN,
   DAIRY_DRINK_PATTERN,
   LIVE_FERMENTED_DRINK_PATTERN,
+  LIVE_SODA_PATTERN,
+  LIVE_SODA_MAX_SUGARS,
+  LIVE_SODA_EXCLUDED_PATTERN,
   SUGARY_DRINK_SUGARS,
   isJunkProteinBar,
   SWEET_BAKERY_PATTERN,
@@ -221,7 +224,17 @@ function sugaryDrinkSugars(product: Product, category: string): number | null {
   // A real ferment is judged on its panel like kefir, unless it is still in the
   // higher sugar-tax band, where it drinks like a sweetened soda.
   if (isLiveFermentedDrink(product) && sugars < SUGARY_DRINK_SUGARS.higher) return null;
+  if (isCleanLiveSoda(product)) return null;
   return sugars;
+}
+
+/** A low-sugar soda with live cultures or prebiotic fibre and no artificial sweeteners or preservatives. */
+export function isCleanLiveSoda(product: Product): boolean {
+  if (isAlcoholic(product)) return false;
+  const ingredients = product.ingredientsText ?? "";
+  const sugars = product.nutriments.sugars100g;
+  if (sugars === undefined || sugars >= LIVE_SODA_MAX_SUGARS) return false;
+  return LIVE_SODA_PATTERN.test(ingredients) && !LIVE_SODA_EXCLUDED_PATTERN.test(ingredients);
 }
 
 /** Kombucha or water kefir brewed with a live culture. */
@@ -755,6 +768,11 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     ).concat(category === "beverage" && drinkSugars === null && isLiveFermentedDrink(product)
       ? [
           `Live fermented drink: brewed with live cultures, and the sugar feeds the ferment, leaving ${round2(product.nutriments.sugars100g ?? 0)}g per 100ml.`,
+        ]
+      : []
+    ).concat(category === "beverage" && drinkSugars === null && !isLiveFermentedDrink(product) && isCleanLiveSoda(product)
+      ? [
+          `Live or prebiotic soda: live cultures or prebiotic fibre, no artificial sweeteners or preservatives, and ${round2(product.nutriments.sugars100g ?? 0)}g of sugar per 100ml.`,
         ]
       : []
     ).concat(drinkSugars !== null

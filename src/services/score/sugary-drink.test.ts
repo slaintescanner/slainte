@@ -58,9 +58,24 @@ describe("live fermented drinks", () => {
 
   it("do not exempt a sweetened soda just because the brand is called Kombucha", () => {
     const soda = {
-      ...drink("Lemon Live Soda", 3.94, "Water, Organic Lemon juice, Organic Cane Sugar, Citric acid, Stevia extract, Live cultures (lactobacillus rhamnosus)"),
+      ...drink("Lemon Soda", 3.94, "Water, Organic Lemon juice, Organic Cane Sugar, Citric acid, Natural flavouring"),
       brand: "All About Kombucha",
     };
+    assert.ok(calculateFoodScore(soda).score <= 49);
+  });
+
+  it("let a clean live soda under 5 g sugar escape the soda cap", () => {
+    const soda = drink("Lemon Live Soda", 3.94, "Water, Organic Lemon juice, Organic Cane Sugar, Chicory Root Fibre, Citric acid, Stevia extract, Live cultures (lactobacillus rhamnosus)");
+    assert.ok(calculateFoodScore(soda).score > 49);
+  });
+
+  it("keep a live soda capped when it has an artificial sweetener", () => {
+    const soda = drink("Live Soda", 3.94, "Water, Cane Sugar, Sucralose, Live cultures (lactobacillus rhamnosus)");
+    assert.ok(calculateFoodScore(soda).score <= 49);
+  });
+
+  it("keep a live soda capped at 5 g sugar or more", () => {
+    const soda = drink("Live Soda", 6, "Water, Cane Sugar, Lemon juice, Live cultures (lactobacillus rhamnosus)");
     assert.ok(calculateFoodScore(soda).score <= 49);
   });
 });

@@ -182,6 +182,17 @@ export const ADDED_SUGAR_PATTERN =
 export const LIVE_FERMENTED_DRINK_PATTERN =
   /\bkombucha\b|water kefir|\bscoby\b|\btibicos\b/i;
 
+/**
+ * Live probiotic or prebiotic sodas: verified live bacteria or prebiotic plant
+ * fibre on the label. Under LIVE_SODA_MAX_SUGARS with no artificial sweeteners
+ * or synthetic preservatives they are judged on their own panel.
+ */
+export const LIVE_SODA_PATTERN =
+  /\blive (?:and active )?(?:cultures?|bacteria)\b|\blactobacill|\bbifidobacteri|\bbacillus coagulans\b|\binulin\b|chicory root fib(?:re|er)|\bprebiotic fib(?:re|er)\b/i;
+export const LIVE_SODA_MAX_SUGARS = 5;
+export const LIVE_SODA_EXCLUDED_PATTERN =
+  /sucralose|aspartame|acesulfame|saccharin|cyclamate|neotame|advantame|sorbate|benzoate|\bsulphite|\bsulfite|\bE ?9(?:50|51|52|54|55|61|62)\b|\bE ?2[01]\d\b/i;
+
 /** Milk-based drinks sit outside the sugar tax and are scored on their own panel. */
 export const DAIRY_DRINK_PATTERN =
   /\bmilk\b|milkshake|\bkefir\b|yog(?:h)?urt|\blassi\b|\blatte\b|cappuccino|\bwhey\b|protein shake|\bdairy\b|\bquark\b|\bskyr\b/i;
