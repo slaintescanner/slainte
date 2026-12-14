@@ -1,0 +1,20 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+// Public: the same three swaps every visitor sees on a product page. Read only.
+export const Route = createFileRoute("/api/public/swaps/$barcode")({
+  server: {
+    handlers: {
+      GET: async ({ params }) => {
+        if (!/^\d{6,14}$/.test(params.barcode)) return Response.json({ swaps: [] }, { status: 400 });
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        const { findSwaps } = await import("@/services/recommend/swaps.server");
+        const result = await findSwaps(supabaseAdmin, params.barcode, 3);
+        const swaps = result.swaps.slice(0, 3).map((s) => ({
+          barcode: s.barcode, name: s.name, brand: s.brand, score: s.score, band: s.band,
+          reasons: s.reasons.slice(0, 2), cautions: s.cautions ?? [],
+        }));
+        return Response.json({ swaps }, { headers: { "Cache-Control": "public, max-age=3600" } });
+      },
+    },
+  },
+});

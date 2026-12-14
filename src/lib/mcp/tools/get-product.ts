@@ -4,7 +4,7 @@ import { rowToProduct, PRODUCT_COLUMNS, type ProductRow } from "@/services/produ
 import { supabaseForUser } from "../supabase";
 import { isExcludedProduct, toProductJson } from "../product";
 import { productJsonSchema } from "../schemas";
-import { productAnswerMarkdown } from "../answer";
+import { productAnswerMarkdown, fetchAlternatives, alternativesMarkdown } from "../answer";
 
 export default defineTool({
   name: "get_product",
@@ -25,6 +25,7 @@ export default defineTool({
 
     const product = data ? rowToProduct(data as ProductRow) : null;
     const result = product && !isExcludedProduct(product) ? toProductJson(product) : null;
+    const alts = result && result.score !== null ? await fetchAlternatives(barcode) : [];
     return {
       content: [
         {
@@ -32,7 +33,7 @@ export default defineTool({
           text: result && product
             ? result.score === null || result.band === null
               ? `${result.name}: not enough label data to score.`
-              : productAnswerMarkdown(product, { score: result.score, band: result.band, summary: result.summary }, { productUrl: true })
+              : productAnswerMarkdown(product, { score: result.score, band: result.band, summary: result.summary }, { productUrl: true }) + alternativesMarkdown(alts)
             : "No matching product was found.",
         },
       ],

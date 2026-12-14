@@ -126,3 +126,31 @@ export function productAnswerMarkdown(
   );
   return lines.join("\n");
 }
+
+export interface AnswerAlternative {
+  barcode: string; name: string; brand: string | null; score: number; band: string;
+  reasons: string[]; cautions: string[];
+}
+
+/** "Better alternatives" block appended under a product answer; empty when none. */
+export function alternativesMarkdown(alts: AnswerAlternative[]): string {
+  if (alts.length === 0) return "";
+  const rows = alts.slice(0, 3).map((a, i) => {
+    const title = [a.brand, a.name].filter(Boolean).join(" ").trim();
+    const why = [...a.reasons, ...a.cautions].join("; ");
+    return `${i + 1}. **[${title}](${SITE_ORIGIN}/product/${a.barcode})** · ${a.score}/100 (${a.band})${why ? `  \n   ${why}` : ""}`;
+  });
+  return ["", "**Better alternatives**", "", ...rows].join("\n");
+}
+
+/** Fetches the public swaps for a barcode; any failure just means no alternatives. */
+export async function fetchAlternatives(barcode: string, signal?: AbortSignal): Promise<AnswerAlternative[]> {
+  try {
+    const res = await fetch(`${SITE_ORIGIN}/api/public/swaps/${barcode}`, { signal: signal ?? AbortSignal.timeout(8000) });
+    if (!res.ok) return [];
+    const body = (await res.json()) as { swaps?: AnswerAlternative[] };
+    return Array.isArray(body.swaps) ? body.swaps.slice(0, 3) : [];
+  } catch {
+    return [];
+  }
+}

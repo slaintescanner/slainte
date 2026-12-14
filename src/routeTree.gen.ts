@@ -111,6 +111,7 @@ import { Route as AuthenticatedPlusOfflineRouteImport } from './routes/_authenti
 import { Route as AuthenticatedPlusSwapsRouteImport } from './routes/_authenticated/plus.swaps'
 import { Route as ApiPublicScoreCardRouteImport } from './routes/api/public/score-card'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
+import { Route as ApiPublicSwapsBarcodeRouteImport } from './routes/api/public/swaps.$barcode'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -653,6 +654,11 @@ const ApiPublicPaymentsWebhookRoute =
     path: '/api/public/payments/webhook',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicSwapsBarcodeRoute = ApiPublicSwapsBarcodeRouteImport.update({
+  id: '/api/public/swaps/$barcode',
+  path: '/api/public/swaps/$barcode',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
   id: '/lovable/email/auth/preview',
   path: '/lovable/email/auth/preview',
@@ -772,6 +778,7 @@ export interface FileRoutesByFullPath {
   '/api/public/score-card': typeof ApiPublicScoreCardRoute
   '/plus/': typeof AuthenticatedPlusIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/api/public/swaps/$barcode': typeof ApiPublicSwapsBarcodeRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -877,6 +884,7 @@ export interface FileRoutesByTo {
   '/api/public/score-card': typeof ApiPublicScoreCardRoute
   '/plus': typeof AuthenticatedPlusIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/api/public/swaps/$barcode': typeof ApiPublicSwapsBarcodeRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -985,6 +993,7 @@ export interface FileRoutesById {
   '/api/public/score-card': typeof ApiPublicScoreCardRoute
   '/_authenticated/plus/': typeof AuthenticatedPlusIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/api/public/swaps/$barcode': typeof ApiPublicSwapsBarcodeRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -1093,6 +1102,7 @@ export interface FileRouteTypes {
     | '/api/public/score-card'
     | '/plus/'
     | '/api/public/payments/webhook'
+    | '/api/public/swaps/$barcode'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -1198,6 +1208,7 @@ export interface FileRouteTypes {
     | '/api/public/score-card'
     | '/plus'
     | '/api/public/payments/webhook'
+    | '/api/public/swaps/$barcode'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -1305,6 +1316,7 @@ export interface FileRouteTypes {
     | '/api/public/score-card'
     | '/_authenticated/plus/'
     | '/api/public/payments/webhook'
+    | '/api/public/swaps/$barcode'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -1403,6 +1415,7 @@ export interface RootRouteChildren {
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   ApiPublicScoreCardRoute: typeof ApiPublicScoreCardRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
+  ApiPublicSwapsBarcodeRoute: typeof ApiPublicSwapsBarcodeRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
@@ -2124,6 +2137,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/swaps/$barcode': {
+      id: '/api/public/swaps/$barcode'
+      path: '/api/public/swaps/$barcode'
+      fullPath: '/api/public/swaps/$barcode'
+      preLoaderRoute: typeof ApiPublicSwapsBarcodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/auth/preview': {
       id: '/lovable/email/auth/preview'
       path: '/lovable/email/auth/preview'
@@ -2304,6 +2324,7 @@ const rootRouteChildren: RootRouteChildren = {
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   ApiPublicScoreCardRoute: ApiPublicScoreCardRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
+  ApiPublicSwapsBarcodeRoute: ApiPublicSwapsBarcodeRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
