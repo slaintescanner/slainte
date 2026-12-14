@@ -55,4 +55,12 @@ describe("live fermented drinks", () => {
     const lemonade = drink("Lemonade", 2.9, "Carbonated water, sugar, citric acid, lemon flavouring");
     assert.ok(calculateFoodScore(lemonade).score <= 49);
   });
+
+  it("do not exempt a sweetened soda just because the brand is called Kombucha", () => {
+    const soda = {
+      ...drink("Lemon Live Soda", 3.94, "Water, Organic Lemon juice, Organic Cane Sugar, Citric acid, Stevia extract, Live cultures (lactobacillus rhamnosus)"),
+      brand: "All About Kombucha",
+    };
+    assert.ok(calculateFoodScore(soda).score <= 49);
+  });
 });

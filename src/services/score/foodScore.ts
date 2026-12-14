@@ -227,7 +227,11 @@ function sugaryDrinkSugars(product: Product, category: string): number | null {
 /** Kombucha or water kefir brewed with a live culture. */
 export function isLiveFermentedDrink(product: Product): boolean {
   if (isAlcoholic(product)) return false;
-  return LIVE_FERMENTED_DRINK_PATTERN.test(`${classificationText(product)} ${product.ingredientsText ?? ""}`);
+  // The brand is left out: a maker called "... Kombucha" also sells unfermented sodas.
+  const text = [product.name, product.category, ...(product.nutriments.categoryTags ?? []), product.ingredientsText]
+    .filter(Boolean)
+    .join(" ");
+  return LIVE_FERMENTED_DRINK_PATTERN.test(text);
 }
 
 /** Beverage detection for records that arrive with no category of their own. */
