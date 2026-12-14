@@ -631,6 +631,182 @@
             "estimated"
           ]
         }
+      },
+      {
+        "name": "find_alternatives",
+        "title": "Find better alternatives",
+        "description": "Find up to 3 higher-scoring Sláinte swaps of the same product type for a product, by barcode or name, with optional shop and label-backed filters.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "barcode": {
+              "description": "Barcode of the product to replace.",
+              "type": "string",
+              "pattern": "^\\d{6,14}$"
+            },
+            "name": {
+              "description": "Product or brand name when the barcode is unknown.",
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 80
+            },
+            "retailer": {
+              "description": "Shop the user wants to buy in, e.g. SuperValu.",
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 40
+            },
+            "constraints": {
+              "description": "Filters every swap must meet.",
+              "maxItems": 2,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "palm_oil_free",
+                  "irish_made"
+                ]
+              }
+            }
+          }
+        },
+        "outputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "ok",
+                "choose_variant",
+                "not_found",
+                "no_match"
+              ]
+            },
+            "original": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "barcode": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "score": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "barcode",
+                    "name",
+                    "score",
+                    "url"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "candidates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "barcode": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "score": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "barcode",
+                  "name",
+                  "score"
+                ]
+              }
+            },
+            "swaps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "barcode": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "brand": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "score": {
+                    "type": "number"
+                  },
+                  "band": {
+                    "type": "string"
+                  },
+                  "pointsHigher": {
+                    "type": "number"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "cautions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "url": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "barcode",
+                  "name",
+                  "brand",
+                  "score",
+                  "band",
+                  "pointsHigher",
+                  "reason",
+                  "cautions",
+                  "url"
+                ]
+              }
+            }
+          },
+          "required": [
+            "status",
+            "original",
+            "candidates",
+            "swaps"
+          ]
+        }
       }
     ]
   }
