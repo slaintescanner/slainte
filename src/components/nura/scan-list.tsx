@@ -76,11 +76,12 @@ export function ScanList({
               className="h-14 w-14 shrink-0 rounded-xl"
             />
 
-            <Link
-              to="/product/$barcode"
-              params={{ barcode: scan.barcode }}
-              className="min-w-0 flex-1"
-            >
+            {/^\d{6,14}$/.test(scan.barcode) ? (
+              <Link
+                to="/product/$barcode"
+                params={{ barcode: scan.barcode }}
+                className="min-w-0 flex-1"
+              >
               <p className="line-clamp-2 break-words text-base font-bold leading-snug">{title}</p>
               {brandShown && (
                 <p className="truncate text-sm font-semibold text-muted-foreground">{brandShown}</p>
@@ -92,7 +93,23 @@ export function ScanList({
               <p className="pt-1 text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">
                 {new Date(scan.createdAt).toLocaleDateString()}
               </p>
-            </Link>
+              </Link>
+            ) : (
+              // Label-only entries have no barcode yet, so there is no product page to open.
+              <div className="min-w-0 flex-1">
+              <p className="line-clamp-2 break-words text-base font-bold leading-snug">{title}</p>
+              {brandShown && (
+                <p className="truncate text-sm font-semibold text-muted-foreground">{brandShown}</p>
+              )}
+              {isIrishProduct(scan) ? <IrishBadge className="mt-1.5" /> : null}
+              {scan.oneLiner && (
+                <p className="line-clamp-2 pt-0.5 text-sm leading-snug text-muted-foreground">{scan.oneLiner}</p>
+              )}
+              <p className="pt-1 text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">
+                {new Date(scan.createdAt).toLocaleDateString()}
+              </p>
+              </div>
+            )}
 
             <div className="flex shrink-0 items-center gap-2">
               {band ? (
