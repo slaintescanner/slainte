@@ -14,6 +14,8 @@ const NOISE = /^(natural|irish|british|pure|new|milk|product|pack|value|range|br
 /** Words that only exist to qualify a spec, e.g. the "fat" in "0% fat". */
 const SPEC_TAIL = /^(fat|fats|sugar|sugars|salt|alcohol|abv)$/i;
 
+const UNIT = /^(%|g|kg|ml|l|cl|oz|kcal|litres?|liters?|grams?|pack|pk)$/i;
+
 const SPEC = /^\d+([.,]\d+)?\s*(%|g|kg|ml|l|cl|oz|kcal)?$/i;
 
 const VERIFIED_FLAVOUR_TITLES: Record<string, string> = {
@@ -61,36 +63,38 @@ export function shortProductName(product: {
   const brand = (product.brand ?? "").trim();
   let name = (product.name ?? "").trim();
 
-  // Do not repeat the brand when the source name already leads with it.
-  if (brand && name.toLowerCase().startsWith(brand.toLowerCase())) {
-    name = name.slice(brand.length).trim();
+  // The heading names the product, not the company: the brand shows on its own
+  // line, so strip it wherever the source name repeats it.
+  if (brand) {
+    const escaped = brand.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
+    const stripped = name.replace(new RegExp(`(^|\\s)${escaped}(?=\\s|$)`, "gi"), " ").replace(/\s+/g, " ").trim();
+    if (/[a-z]/i.test(stripped)) name = stripped;
   }
 
-  const parts = words([brand, name].filter(Boolean).join(" "));
+  const parts = words(name);
   const kept: string[] = [];
   parts.forEach((part, index) => {
     const token = bare(part);
-    if (index >= 1) {
-      // Drop spec fragments such as "0%" and the qualifier that follows them.
-      if (SPEC.test(token)) return;
-      const previous = bare(parts[index - 1] ?? "");
-      if (SPEC.test(previous) && SPEC_TAIL.test(token)) return;
-      if (NOISE.test(token)) return;
-    }
+    // Drop pack sizes and specs such as "330ml" or "0%" and the qualifier after them.
+    const previous = bare(parts[index - 1] ?? "");
+    const next = bare(parts[index + 1] ?? "");
+    // A bare number stays ("Omega 3") unless a unit follows it ("430 ml").
+    if (SPEC.test(token) && (!/^\d+([.,]\d+)?$/.test(token) || UNIT.test(next))) return;
+    if (/^\d+([.,]\d+)?$/.test(previous) && UNIT.test(token)) return;
+    if (/^x\d+$/i.test(token)) return;
+    if (SPEC.test(previous) && SPEC_TAIL.test(token)) return;
+    if (index >= 1 && NOISE.test(token)) return;
     kept.push(part);
   });
 
-  let short = kept.length >= 2 ? kept : parts;
-  // Long brand names ("The Happy Pear") should not eat the product's own words.
-  const brandWords = words(brand).length;
-  const limit = MAX_WORDS + Math.max(0, brandWords - 2);
-  if (short.length > limit) short = short.slice(0, limit);
+  let short = kept.length >= 1 ? kept : parts;
+  if (short.length > MAX_WORDS) short = short.slice(0, MAX_WORDS);
   // Never end a heading on a dangling connector such as "&" or "and".
-  while (short.length > 2 && /^(&|and|\+|with|in|of|,)$/i.test(short[short.length - 1] ?? "")) {
+  while (short.length > 1 && /^(&|and|\+|with|in|of|,)$/i.test(short[short.length - 1] ?? "")) {
     short = short.slice(0, -1);
   }
 
-  let result = short.join(" ");
+  let result = short.join(" ").replace(/[,;:\s]+$/, "");
   if (result.length > MAX_CHARS) {
     const cut = result.slice(0, MAX_CHARS);
     const boundary = cut.lastIndexOf(" ");

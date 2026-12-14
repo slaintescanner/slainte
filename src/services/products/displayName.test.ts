@@ -2,11 +2,19 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { shortProductName } from "./displayName";
 
-test("a long brand keeps the flavour in the heading", () => {
+test("headings name the product, never the company", () => {
   assert.equal(
     shortProductName({ brand: "The Happy Pear", name: "Peanut & Cranberry Energy Balls" }),
-    "The Happy Pear Peanut & Cranberry",
+    "Peanut & Cranberry Energy Balls",
   );
+  assert.equal(
+    shortProductName({ brand: "All About Kombucha", name: "All About Kombucha Organic Blueberry + Mint 330ml" }),
+    "Organic Blueberry + Mint",
+  );
+});
+
+test("a name that is only the brand still shows something", () => {
+  assert.equal(shortProductName({ brand: "Baileys", name: "Baileys" }), "Baileys");
 });
 
 test("headings never end on a dangling ampersand", () => {
