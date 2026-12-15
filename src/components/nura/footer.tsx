@@ -92,7 +92,7 @@ function FooterSignup() {
     };
   }, []);
 
-  return <div ref={container} data-testid="footer-signup" className="min-w-0 w-full" />;
+  return <div ref={container} data-testid="footer-signup" className="flow-root min-w-0 w-full overflow-hidden [&_iframe]:-m-20 [&_iframe]:w-[calc(100%_+_160px)]!" />;
 }
 
 export function Footer() {
