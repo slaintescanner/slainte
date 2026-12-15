@@ -10,6 +10,7 @@ export type BatchBlock =
   | { t: "flow"; steps: string[] }
   | { t: "cta"; x: string; to: string }
   | { t: "scores"; key: string }
+  | { t: "image"; src: string; alt: string; caption: string }
   | { t: "visual"; title: string; items: string[]; caption: string };
 
 export type BatchArticle = {
@@ -26,6 +27,8 @@ export type BatchArticle = {
   related: string[];
   img: string;
   heroAlt?: string;
+  heroSrc?: string;
+  heroCaption?: string;
   /** Daily-run articles carry their own publish date and journal card text. */
   published?: string;
   /** Label review date, kept separate from the editorial publication schedule. */
@@ -48,6 +51,7 @@ export const DAILY: BatchArticle[] = [...days as BatchArticle[], ...NEXT_DAILY, 
 export const publishedOf = (a: BatchArticle) => a.published ?? BATCH_PUBLISHED;
 
 export function batchImage(article: BatchArticle): string {
+  if (article.heroSrc) return article.heroSrc;
   const key = Object.keys(images).find((k) => k.endsWith(`/${article.img}.jpg`));
   return key ? (images[key] ?? "") : "";
 }
