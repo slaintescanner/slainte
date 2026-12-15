@@ -1,6 +1,6 @@
 # Roadmap
 
-- [x] Keep compact footer text and remove the newsletter signup.
+- [x] Restore the supplied beehiiv signup at the far right with compact footer text; verify the updated email field and Sign Up for Free button.
 
 - [x] Set Ballymaloe Squeezy Mayo to the owner-reviewed 46, made it Hellmann's first Better Swap with the 3.1 g saturated-fat tradeoff visible, synced the catalogue and owner's history, and verified both product pages plus the alternatives page. Twenty focused tests pass; recommendation rank 1 and 8-point gain saved.
 
