@@ -2,3 +2,4 @@ Scoring weight illustrations read SCORE_WEIGHTS from the shared scorer threshold
 Additive landing-page FAQs use native details/summary controls and related resource cards link only to existing pages, keeping answers keyboard operable and navigation honest.
 The additive landing page keeps its closing scan invitation in AdditiveFinalCta after the FAQ and before the footer, so the final action stays consistent with the page's section order.
 Fitness & nutrition has a dedicated public route at /fitness-nutrition linked from Scanners & Tools; supplied mockup scores are labelled illustrative rather than treated as live product data.
+Footer newsletter signup uses the supplied beehiiv embed with effect-time loading and teardown; appearance inside its cross-origin iframe is controlled in beehiiv, not host-page CSS.
