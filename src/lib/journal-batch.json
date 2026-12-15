@@ -669,7 +669,7 @@
    },
    {
     "t": "p",
-    "x": "The Yuka and shelf checks are still pending. Twelve items can tell you what happened in this basket, not which app has better coverage across Ireland."
+    "x": "We did not use Yuka or check shelves for this guide. A Sláinte catalogue result is evidence about that one record, not about Yuka’s database or what a shop has in stock."
    },
    {
     "t": "h2",
@@ -678,6 +678,10 @@
    {
     "t": "p",
     "x": "One app may have an older record. Even with identical label data, Sláinte and Yuka can weigh the same information differently. Check the label match first and the scoring rules second. Neither score is an official Irish or EU health rating."
+   },
+   {
+    "t": "p",
+    "x": "Yuka says its base food score weights nutrition at 60%, additives at 30% and certified organic status at 10%, with a cap for additives it classifies as high risk. Sláinte’s published weights are 55% nutrition, 30% ingredients and 15% processing and quality. So, for example, a certified organic label gives a product a specific bonus under Yuka’s published method, while Sláinte sets aside part of its score for processing and quality."
    }
   ],
   "faq": [
@@ -703,7 +707,7 @@
    },
    {
     "q": "Which app covers more Irish supermarket products?",
-    "a": "This guide verifies Sláinte catalogue records for 12 chosen barcodes. Side-by-side Yuka and physical label checks are still pending. This is not a national coverage estimate."
+    "a": "This guide verifies Sláinte catalogue records for 12 chosen barcodes. It does not include Yuka scans or physical label checks. This is not a national coverage estimate."
    },
    {
     "q": "Can I check Dunnes Stores and SuperValu own-brand products?",
@@ -713,7 +717,7 @@
   "short": [
    "Yuka is available in Ireland.",
    "Sláinte returned scored records for all 12 chosen barcodes on 15 December 2026.",
-   "The Yuka, current pack and shelf checks are still pending.",
+   "No Yuka scores or shop availability claims are included.",
    "Check the exact barcode and label before comparing two scores."
   ],
   "sources": [
