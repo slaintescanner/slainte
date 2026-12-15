@@ -526,173 +526,158 @@
  },
  {
   "slug": "/learn/slainte-vs-yuka",
-  "seoTitle": "Sláinte vs Yuka: What’s Actually Different?",
-  "description": "Sláinte vs Yuka: compare their published features, food-scoring approaches, product information and relevance for shoppers in Ireland.",
-  "h1": "Sláinte vs Yuka: What’s Actually Different?",
+  "seoTitle": "Sláinte vs Yuka in Ireland: An Irish Shopping Basket",
+  "description": "Compare Sláinte and Yuka for an Irish weekly shop. See 12 exact barcodes checked in Sláinte, what a fair comparison measures and which results still need testing.",
+  "h1": "Sláinte vs Yuka: An Irish Shopping Basket",
   "blocks": [
    {
     "t": "p",
-    "x": "If you scan the same food in Sláinte and Yuka, you should not assume the two numbers are supposed to match."
+    "x": "A scanner that knows a bar of Dairy Milk is useful. But the real test is whether it knows the own-brand wheat biscuits you buy every week, or the beetroot juice from a farm in Offaly."
    },
    {
     "t": "p",
-    "x": "Food-scanner scores are not universal measurements. They are outputs from different methodologies."
-   },
-   {
-    "t": "p",
-    "x": "That makes the useful question less “Which number is correct?” and more “What information is each product using, and what is it trying to tell me?”"
-   },
-   {
-    "t": "p",
-    "x": "Sláinte publishes this comparison, so that interest should be clear from the beginning."
+    "x": "Yuka works in Ireland. Sláinte was built around Irish shopping. That tells you where each app starts, not which one knows your shop better. Sláinte publishes this guide, so we’ve separated what we checked from what we still need to test."
    },
    {
     "t": "h2",
-    "x": "Is Yuka available in Ireland?"
+    "x": "12 Irish shopping-basket products we checked in Sláinte"
    },
    {
     "t": "p",
-    "x": "Yes."
+    "x": "We looked up the exact barcodes below in the Sláinte catalogue on 15 December 2026. All 12 returned scored records. This was a chosen set of products, not a random sample, a physical shopping trip or a test of Yuka. These are catalogue snapshots, not independent checks against the latest packs."
+   },
+   {
+    "t": "table",
+    "rows": [
+     [
+      "Basket group",
+      "Product",
+      "Barcode",
+      "Sláinte catalogue score"
+     ],
+     [
+      "Irish producer",
+      "Flahavan’s Organic Porridge Oats",
+      "5099801003018",
+      "92/100"
+     ],
+     [
+      "Irish producer",
+      "Feighery’s Farm Beetroot Juice with Irish Apples, 250 ml",
+      "5391507731470",
+      "94/100"
+     ],
+     [
+      "Irish producer",
+      "All Real Almond Vanilla Protein Bar",
+      "5391528850006",
+      "74/100"
+     ],
+     [
+      "Irish producer",
+      "Glenisk Irish Strained Protein Yogurt",
+      "5099649001405",
+      "74/100"
+     ],
+     [
+      "Own label",
+      "Dunnes Stores 24 Wheat Biscuits",
+      "5099874173984",
+      "90/100"
+     ],
+     [
+      "Own label",
+      "Dunnes Stores Unsweetened Almond Drink",
+      "5099874261292",
+      "64/100"
+     ],
+     [
+      "Own label",
+      "SuperValu Vanilla Protein Yoghurt",
+      "5099839731211",
+      "74/100"
+     ],
+     [
+      "Own label",
+      "SuperValu Baked Beans in Tomato Sauce",
+      "5099839042027",
+      "74/100"
+     ],
+     [
+      "International brand",
+      "Nature Valley Protein Peanut & Chocolate",
+      "8410076610355",
+      "45/100"
+     ],
+     [
+      "International brand",
+      "Kellogg’s Krave Milk Chocolate, 410 g",
+      "5059319015279",
+      "24/100"
+     ],
+     [
+      "International brand",
+      "Cadbury Dairy Milk",
+      "7622210170507",
+      "24/100"
+     ],
+     [
+      "International brand",
+      "Heinz Beanz in Tomato Sauce",
+      "5000157024671",
+      "74/100"
+     ]
+    ]
    },
    {
     "t": "p",
-    "x": "Yuka’s official support documentation includes Ireland among its supported store countries. That establishes availability. It does not tell us the percentage of Irish grocery products for which Yuka has a complete, current result."
-   },
-   {
-    "t": "p",
-    "x": "Coverage needs to be measured separately."
+    "x": "Barcode matters. Two Nature Valley Peanut & Chocolate records with almost identical names returned 45/100 for the barcode in this basket and 43/100 for 8410076611437. That doesn’t tell us why they differ. It tells us not to compare scores on the name alone."
    },
    {
     "t": "h2",
-    "x": "What does Yuka score?"
+    "x": "When I’d use Sláinte for an Irish shop"
    },
    {
     "t": "p",
-    "x": "Yuka publishes its food-scoring methodology."
+    "x": "Start with Sláinte if you want to check familiar products from Irish producers and Irish supermarkets. This basket gives you examples you can look up, rather than a promise that every product from Dunnes or SuperValu is covered."
    },
    {
     "t": "p",
-    "x": "The important principle is that Yuka’s number represents Yuka’s methodology. It is not an official Irish or EU health score."
+    "x": "If Yuka already recognises the packs you actually buy and gives you a clear explanation, there’s no reason to switch on the strength of a higher number alone. An exact label match matters more than a nicer-looking score."
+   },
+   {
+    "t": "cta",
+    "x": "Scan a product with Sláinte",
+    "to": "/scan"
    },
    {
     "t": "h2",
-    "x": "What does Sláinte do differently?"
+    "x": "What a fair Sláinte vs Yuka test looks like"
    },
    {
     "t": "p",
-    "x": "Sláinte is designed around explaining products to Irish shoppers using a Sláinte Score alongside product information."
+    "x": "Use the same physical pack in each app. Photograph the front, barcode and back label, and note the shop and date. Scan the 12 packs under the same conditions and record the results before swapping anything out."
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Exact match: does it find the right size, flavour and variant? Record a missing result separately from a result for the wrong pack.",
+     "Label match: compare the full ingredients and the nutrition per 100 g or 100 ml with the current pack. A correct product name doesn’t prove the recipe is current.",
+     "Explanation: write down why each app gave its score. Don’t judge the explanation by how high the score is.",
+     "Swaps: record what the app suggests, whether it serves the same purpose, and whether it was on that shop’s shelf that day. No suggestion and not checked are different results."
+    ]
    },
    {
     "t": "p",
-    "x": "Sláinte’s methodology can change as the product improves. The public method is the source of truth."
+    "x": "The Yuka and shelf checks are still pending. Twelve items can tell you what happened in this basket, not which app has better coverage across Ireland."
    },
    {
     "t": "h2",
-    "x": "Why might the same food receive different scores?"
-   },
-   {
-    "t": "h3",
-    "x": "The product record could be different"
+    "x": "Why the same barcode can get two different scores"
    },
    {
     "t": "p",
-    "x": "One app could have a newer ingredients list. Another could be looking at an older formulation."
-   },
-   {
-    "t": "h3",
-    "x": "The apps could value nutrients differently"
-   },
-   {
-    "t": "p",
-    "x": "Different nutrient-profile systems do not necessarily use the same thresholds or weights."
-   },
-   {
-    "t": "h3",
-    "x": "Ingredients could be interpreted differently"
-   },
-   {
-    "t": "p",
-    "x": "One scoring system might impose a strong penalty for an ingredient that another treats more neutrally."
-   },
-   {
-    "t": "h3",
-    "x": "Processing can be treated differently"
-   },
-   {
-    "t": "p",
-    "x": "Some systems explicitly incorporate processing or product category. Others focus more heavily on nutrition."
-   },
-   {
-    "t": "h3",
-    "x": "Caps and special rules can change the result"
-   },
-   {
-    "t": "p",
-    "x": "A methodology can limit the maximum score a certain product type can receive. Another app without that rule may score the same numbers differently."
-   },
-   {
-    "t": "h2",
-    "x": "Does Sláinte have better Irish coverage?"
-   },
-   {
-    "t": "p",
-    "x": "Sláinte is designed with Irish shoppers in mind, but demonstrating superior coverage requires testing."
-   },
-   {
-    "t": "p",
-    "x": "A fair test would use the same fixed sample of Irish brands, supermarket own labels and international products across both services."
-   },
-   {
-    "t": "p",
-    "x": "Until that happens, the accurate claim is that Sláinte is Irish-focused, not that it has been proven to have the best Irish database."
-   },
-   {
-    "t": "h2",
-    "x": "Is either score an official health rating?"
-   },
-   {
-    "t": "p",
-    "x": "No."
-   },
-   {
-    "t": "p",
-    "x": "Both are product interpretations created by private services."
-   },
-   {
-    "t": "p",
-    "x": "That does not make them useless. It means they should be understood for what they are. The underlying label still matters."
-   },
-   {
-    "t": "h2",
-    "x": "Which one should you use?"
-   },
-   {
-    "t": "p",
-    "x": "Try the products you buy."
-   },
-   {
-    "t": "p",
-    "x": "Check whether the product identity is correct. Check whether the ingredients match. Check whether the nutrition matches. Then look at what the score adds."
-   },
-   {
-    "t": "p",
-    "x": "A scanner that gives you an impressive number attached to the wrong formulation is not useful. Likewise, a scanner with the correct data but no understandable explanation may not solve the problem you have."
-   },
-   {
-    "t": "h2",
-    "x": "How Sláinte helps"
-   },
-   {
-    "t": "p",
-    "x": "Sláinte is built to make product information easier to understand, particularly for Irish shoppers."
-   },
-   {
-    "t": "p",
-    "x": "That is the standard we should be judged against."
-   },
-   {
-    "t": "p",
-    "x": "Try Sláinte →"
+    "x": "One app may have an older record. Even with identical label data, Sláinte and Yuka can weigh the same information differently. Check the label match first and the scoring rules second. Neither score is an official Irish or EU health rating."
    }
   ],
   "faq": [
@@ -713,23 +698,23 @@
     "a": "No."
    },
    {
-    "q": "Which has better Irish coverage?",
-    "a": "A controlled current Irish product test is needed before making that claim."
-   },
-   {
     "q": "Can either app replace allergy checking?",
     "a": "No scanner should replace checking the current allergen information on the physical product where allergy safety matters."
+   },
+   {
+    "q": "Which app covers more Irish supermarket products?",
+    "a": "This guide verifies Sláinte catalogue records for 12 chosen barcodes. Side-by-side Yuka and physical label checks are still pending. This is not a national coverage estimate."
+   },
+   {
+    "q": "Can I check Dunnes Stores and SuperValu own-brand products?",
+    "a": "Sláinte returned records for the four own-label products listed above. Try the exact barcode on your own product and check the result against the current pack."
    }
   ],
   "short": [
-   "Yuka works in Ireland.",
-   "Sláinte is designed around Irish product understanding.",
-   "Both can interpret products differently.",
-   "Their scores are not universal measurements.",
-   "Different product data can change results.",
-   "Different methodology can change results.",
-   "Neither score is an official government health rating.",
-   "We should not claim Sláinte has better coverage until that is tested."
+   "Yuka is available in Ireland.",
+   "Sláinte returned scored records for all 12 chosen barcodes on 15 December 2026.",
+   "The Yuka, current pack and shelf checks are still pending.",
+   "Check the exact barcode and label before comparing two scores."
   ],
   "sources": [
    {
@@ -739,6 +724,14 @@
    {
     "label": "Yuka availability",
     "href": "https://help.yuka.io/l/en/article/v7vndx8ivc-availability-countries"
+   },
+   {
+    "label": "Yuka: how to scan a pack",
+    "href": "https://help.yuka.io/l/en/article/it3abac47h-how-scan"
+   },
+   {
+    "label": "Sláinte: how scores are calculated",
+    "href": "https://tryslainte.ie/methodology"
    }
   ],
   "category": "Food scanners",
@@ -749,7 +742,9 @@
    "/learn/why-food-scanner-scores-differ",
    "/methodology"
   ],
-  "img": "slainte-vs-yuka"
+  "img": "slainte-vs-yuka",
+  "card": "What does a scanner make of the products you actually buy? Start with 12 exact barcodes, from Irish producers to supermarket own brands.",
+  "updated": "2026-12-15"
  },
  {
   "slug": "/learn/yuka-alternative-ireland",

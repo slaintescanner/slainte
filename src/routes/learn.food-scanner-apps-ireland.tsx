@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   AlertTriangle,
   ArrowLeftRight,
@@ -116,7 +116,7 @@ export const Route = createFileRoute("/learn/food-scanner-apps-ireland")({
       articleJsonLd({
         headline: "Best Food Scanner Apps in Ireland: A 2026 Guide",
         description,
-        path: "/learn/food-scanner-apps-ireland", reviewed: "2026-10-05",
+        path: "/learn/food-scanner-apps-ireland", reviewed: "2026-12-15",
       }),
       faqJsonLd(faqs),
     ],
@@ -250,6 +250,12 @@ function FoodScannerAppsIrelandPage() {
           result. The four bands run from Excellent to Bad, and products without enough reliable
           information remain unscored. The aim is not to replace the label with a verdict. It is
           to make the label quicker to understand and make alternatives easier to compare.
+        </p>
+        <p>
+          <Link to="/scan" className="font-semibold text-primary underline underline-offset-4">
+            Scan a product
+          </Link>{" "}
+          from your own shop and check whether the result matches the pack in your hand.
         </p>
       </Prose>
 

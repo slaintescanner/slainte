@@ -345,14 +345,14 @@ export const JOURNAL: Record<string, JournalEntry> = {
     ],
   },
   "/learn/food-scanner-apps-ireland": {
-    image: scanners, published: "2026-09-21", updated: "2026-10-05",
+    image: scanners, published: "2026-09-21", updated: "2026-12-15",
     related: [L.methodology, L.labels, L.score, L.list, L.scan],
     sources: [
       { label: "Yuka: how products are scored (official help centre)", href: "https://help.yuka.io/l/en/article/ijzgfvi1jq-how-are-food-products-scored" },
       { label: "Open Food Facts: about the project", href: "https://world.openfoodfacts.org/discover" },
       { label: "Open Food Facts: data and API documentation", href: "https://openfoodfacts.github.io/openfoodfacts-server/api/" },
       { label: "Fooducate: official website", href: "https://www.fooducate.com/" },
-      { label: "Sláinte: scoring methodology", href: "https://tryslainte.com/methodology" },
+      { label: "Sláinte: scoring methodology", href: "https://tryslainte.ie/methodology" },
       S.fic,
     ],
   },
