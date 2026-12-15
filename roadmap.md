@@ -1,7 +1,6 @@
 # Roadmap
 
-- [x] Move footer columns left, reduce link text to 13 px and load the supplied beehiiv signup at the far right. Embed controls and mobile overflow checked in the browser; no signup submitted.
-- [ ] Match signup to the compact screenshot: beehiiv's current form includes a heading, description and 80 px internal spacing. Requires changing that form's appearance settings in beehiiv; cross-origin iframe cannot be restyled by this site.
+- [x] Keep compact footer text and remove the newsletter signup.
 
 - [x] Set Ballymaloe Squeezy Mayo to the owner-reviewed 46, made it Hellmann's first Better Swap with the 3.1 g saturated-fat tradeoff visible, synced the catalogue and owner's history, and verified both product pages plus the alternatives page. Twenty focused tests pass; recommendation rank 1 and 8-point gain saved.
 
