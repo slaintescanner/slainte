@@ -1,0 +1,1 @@
+- Cosmetic and household summaries come from cosmeticPlainSummary.ts: product type from its name, main ingredients in everyday words, then flagged ingredients; supplements keep their own line, so shoppers learn what the product is before label jargon.
