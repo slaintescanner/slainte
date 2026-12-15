@@ -246,9 +246,11 @@ export function Sources({
             </li>
           ))}
         </ul>
-        <p className="mt-8 text-sm font-bold uppercase tracking-[0.2em] text-muted-foreground">
-          Last reviewed: {reviewed}
-        </p>
+        {reviewed ? (
+          <p className="mt-8 text-sm font-bold uppercase tracking-[0.2em] text-muted-foreground">
+            Last reviewed: {reviewed}
+          </p>
+        ) : null}
       </Reveal>
     </Section>
   );

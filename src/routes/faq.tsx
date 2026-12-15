@@ -98,7 +98,7 @@ function FaqPage() {
       />
 
       <Sources
-        reviewed="August 2026"
+        reviewed=""
         sources={[
           {
             label: "Regulation (EU) No 1169/2011 on food information to consumers",
