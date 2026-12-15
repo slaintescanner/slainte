@@ -65,8 +65,18 @@ function origin(product: Product): string | null {
 
 function labelFacts(product: Product) {
   const all = leadingIngredients(product.ingredientsText);
+  // Keep the ingredient inside the role brackets for display. The raw label
+  // and ingredient count remain unchanged, as does all scoring.
+  const displayIngredients = leadingIngredients(product.ingredientsText?.replace(
+    /\bhumectants?\s*[:]?\s*\(([^)]+)\)/gi, "$1",
+  ));
   // Water is a real ingredient, but rarely the useful part of a food's story.
-  const lead = all.filter((item) => printable(item) && item !== "water").slice(0, 3);
+  const lead = displayIngredients.filter((item) => printable(item) && item !== "water").slice(0, 3).map((item) => {
+    if (/^(?:glycerol|glycerin|glycerine)$/.test(item)) return `${item} (which holds moisture and stops it drying out)`;
+    if (item === "humectant" || item === "humectants") return "an ingredient that holds moisture and stops it drying out";
+    if (/^hydroly[sz]ed collagen$/.test(item)) return "collagen protein broken down into smaller pieces";
+    return item;
+  });
   const text = [product.name, product.category, ...(product.nutriments.categoryTags ?? [])].join(" ").toLowerCase();
   const label = product.ingredientsText?.toLowerCase() ?? "";
   const ingredientLabel = label.replace(/\b(?:no|without|free from)\s+palm(?:\s+(?:oil|fat))?|\bpalm(?:\s+(?:oil|fat))?[- ]free\b/g, "");
@@ -131,7 +141,7 @@ export function dynamicSummary(product: Product, score: SláinteScoreResult): st
   const first =
     all.length === 1 && lead.length === 1
       ? `Just ${lead[0]}`
-      : lead.length >= 1 ? `Made with ${joinList(lead)}` : "A mixed recipe";
+      : lead.length >= 1 ? `${/\bprotein\s+bars?\b/.test(text) ? "A protein bar made" : "Made"} with ${joinList(lead)}` : "A mixed recipe";
   const recipeNotes = [
     ...(palm ? ["palm fat"] : []),
     ...(additives > 0 ? [`${additives} additive${additives === 1 ? "" : "s"}${score.sweetenerCount ? ` (${score.sweetenerCount} artificial sweetener${score.sweetenerCount === 1 ? "" : "s"})` : ""}`] : []),
