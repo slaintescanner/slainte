@@ -107,6 +107,23 @@ function renderBlock(block: BatchBlock, key: number): ReactNode {
       if (block.key === "day30-board") return <Day30Board key={key} />;
       if (block.key.startsWith("day30-")) return <Day30PairBlock key={key} id={block.key.slice(6)} />;
       return <DayScoreExamples key={key} id={block.key} />;
+    case "image":
+      return (
+        <figure key={key} className="space-y-3">
+          <img
+            src={block.src}
+            alt={block.alt}
+            width={1440}
+            height={840}
+            loading="lazy"
+            decoding="async"
+            className="h-auto w-full rounded-2xl"
+          />
+          <figcaption className="text-sm leading-relaxed text-muted-foreground">
+            <InlineText text={block.caption} />
+          </figcaption>
+        </figure>
+      );
     case "visual":
       return <JournalComparisonVisual key={key} title={block.title} items={block.items} caption={block.caption} />;
     default:
@@ -136,7 +153,7 @@ export function BatchArticleView({ article }: { article: BatchArticle }) {
           <p key={i}>{"x" in b ? <InlineText text={b.x} /> : null}</p>
         ))}
       />
-      {hero ? <ArticleImage src={hero} alt={article.heroAlt?.split(";")[0] ?? `Illustration for ${article.h1}`} eager ratio="aspect-[40/21]" /> : null}
+      {hero ? <ArticleImage src={hero} alt={article.heroAlt?.split(";")[0] ?? `Illustration for ${article.h1}`} caption={article.heroCaption} eager ratio={article.heroSrc ? "aspect-[3/2]" : "aspect-[40/21]"} /> : null}
       {introRest.length ? (
         <Section>
           <Reveal className={`mx-auto max-w-3xl ${prose}`}>{introRest.map(renderBlock)}</Reveal>

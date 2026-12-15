@@ -630,6 +630,12 @@
     ]
    },
    {
+    "t": "image",
+    "src": "/journal/dunnes-wheat-biscuits-score.webp",
+    "alt": "Photographs of the Dunnes Stores 24 Wheat Biscuits pack and ingredients alongside a Sláinte catalogue score of 90 out of 100. Barcode 5099874173984.",
+    "caption": "[See the Dunnes wheat biscuits result](/product/5099874173984). Pack photos: [Open Food Facts contributors](https://world.openfoodfacts.org/product/5099874173984), CC BY-SA."
+   },
+   {
     "t": "p",
     "x": "Barcode matters. Two Nature Valley Peanut & Chocolate records with almost identical names returned 45/100 for the barcode in this basket and 43/100 for 8410076611437. That doesn’t tell us why they differ. It tells us not to compare scores on the name alone."
    },
@@ -748,7 +754,10 @@
   ],
   "img": "slainte-vs-yuka",
   "card": "What does a scanner make of the products you actually buy? Start with 12 exact barcodes, from Irish producers to supermarket own brands.",
-  "updated": "2026-12-15"
+  "updated": "2026-12-15",
+  "heroSrc": "/journal/irish-weekly-shop-hero.webp",
+  "heroAlt": "Illustration of Flahavan’s oats, Feighery’s beetroot juice and Dunnes wheat biscuits on a kitchen counter.",
+  "heroCaption": "Illustrative Irish shopping basket. The catalogue checks below use the exact barcodes listed."
  },
  {
   "slug": "/learn/yuka-alternative-ireland",
