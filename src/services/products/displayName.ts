@@ -24,6 +24,7 @@ const VERIFIED_FLAVOUR_TITLES: Record<string, string> = {
   "5392001006316": "Organic Raspberry Kombucha",
   "label-aak-ginger-lemon-kombucha": "Ginger Lemon Kombucha",
   "label-aak-guava-grapefruit-kombucha": "Guava Grapefruit Kombucha",
+  "5391524930245": "Organic Light Coconut Milk",
   "5391530050890": "Unflavoured Whey Protein",
   "5099649004468": "High Protein Strawberry Yogurt",
   "5391525160030": "Dark Chocolate Corn Cakes",

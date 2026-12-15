@@ -17,6 +17,13 @@ test("a name that is only the brand still shows something", () => {
   assert.equal(shortProductName({ brand: "Baileys", name: "Baileys" }), "Baileys");
 });
 
+test("the verified Frontier heading keeps coconut milk intact", () => {
+  assert.equal(
+    shortProductName({ barcode: "5391524930245", brand: "Frontier Foods", name: "Organic Light Coconut Milk" }),
+    "Organic Light Coconut Milk",
+  );
+});
+
 test("headings never end on a dangling ampersand", () => {
   assert.ok(!shortProductName({ brand: "Aldi", name: "Salt & Vinegar & Cheese & Onion Crisps" }).endsWith("&"));
 });
