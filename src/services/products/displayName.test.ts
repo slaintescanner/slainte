@@ -43,3 +43,10 @@ test("Emerald ice cream headings use the full flavour without the brand", () => 
     assert.equal(shortProductName({ barcode, brand: "Emerald", name: `Emerald ${title}` }), title);
   }
 });
+
+test("video comparison products keep their real names", () => {
+  assert.equal(shortProductName({ barcode: "7622201726065", brand: "Cadbury", name: "Milk Tray" }), "Milk Tray");
+  assert.equal(shortProductName({ barcode: "5054267015890", brand: "Lucozade", name: "Sport Orange" }), "Sport Orange");
+  assert.equal(shortProductName({ barcode: "5034033001166", brand: "Vit Hit", name: "Detox Mandarin & Orange" }), "Detox Mandarin & Orange");
+  assert.equal(shortProductName({ brand: "Killowen Farm", name: "Strawberry Live Cultured Yogurt" }), "Strawberry Live Cultured Yogurt");
+});

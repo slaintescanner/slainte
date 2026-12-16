@@ -109,3 +109,10 @@ test("The Merry Mill is recognised as Irish by exact brand", () => {
   assert.equal(isIrishProduct({ brand: "Merry Mill" }), true);
   assert.equal(isIrishProduct({ brand: "Merry Christmas" }), false);
 });
+
+test("Vit Hit and Killowen Farm are recognised as Irish by exact brand", () => {
+  for (const brand of ["Vit Hit", "VitHit", "Killowen Farm", "Killowen"]) {
+    assert.equal(isIrishProduct({ brand }), true, brand);
+  }
+  assert.equal(isIrishProduct({ brand: "Vit Hitters Co" }), false);
+});
