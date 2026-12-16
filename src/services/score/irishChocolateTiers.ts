@@ -15,6 +15,7 @@ export const IRISH_CHOCOLATE_SCORES: Record<string, number> = {
   "5099877402661": 26, // Cleeve's macaroon
   // Owner-reviewed Irish crisps lifted just over the 49 dense-snack cap.
   "5011096005898": 50, // O'Donnells Salt & Vinegar: no MSG, real cider vinegar
+  "5391528040292": 57, // Blanco Niño Chilli & Lime: owner-reviewed tortilla chips
   // Owner-reviewed Irish cream liqueur lifted just over the 20 alcohol cap.
   "5011013100156": 29, // Baileys Original Irish Cream
   // Owner-reviewed whole dried fruit: 92% dates, no refined sugar.

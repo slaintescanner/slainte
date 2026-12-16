@@ -50,5 +50,5 @@ export function isIrishProduct(product: {
   if (product.barcode && IRISH_BARCODES.has(product.barcode)) return true;
   if (hasIrishOriginStatement(product.ingredientsText, product.nutriments?.labels)) return true;
   const brand = (product.brand ?? "").trim().replace(/['’]\s+/g, "'");
-  return makerProfile(brand)?.irish === true || IRISH_PRODUCED_BRANDS.test(brand) || IRISH_EXACT_BRANDS.test(brand) || IRISH_SEAFOOD_BRANDS.test(brand);
+  return /^blanco ni[ñn]o$/i.test(brand) || makerProfile(brand)?.irish === true || IRISH_PRODUCED_BRANDS.test(brand) || IRISH_EXACT_BRANDS.test(brand) || IRISH_SEAFOOD_BRANDS.test(brand);
 }

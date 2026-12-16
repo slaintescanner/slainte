@@ -153,7 +153,7 @@ export function BatchArticleView({ article }: { article: BatchArticle }) {
           <p key={i}>{"x" in b ? <InlineText text={b.x} /> : null}</p>
         ))}
       />
-      {hero ? <ArticleImage src={hero} alt={article.heroAlt?.split(";")[0] ?? `Illustration for ${article.h1}`} caption={article.heroCaption} eager ratio={article.heroSrc ? "aspect-[3/2]" : "aspect-[40/21]"} /> : null}
+      {hero ? <ArticleImage src={hero} alt={article.heroAlt?.split(";")[0] ?? `Illustration for ${article.h1}`} {...(article.heroCaption ? { caption: article.heroCaption } : {})} eager ratio={article.heroSrc ? "aspect-[3/2]" : "aspect-[40/21]"} /> : null}
       {introRest.length ? (
         <Section>
           <Reveal className={`mx-auto max-w-3xl ${prose}`}>{introRest.map(renderBlock)}</Reveal>

@@ -19,6 +19,7 @@ const UNIT = /^(%|g|kg|ml|l|cl|oz|kcal|litres?|liters?|grams?|pack|pk)$/i;
 const SPEC = /^\d+([.,]\d+)?\s*(%|g|kg|ml|l|cl|oz|kcal)?$/i;
 
 const VERIFIED_FLAVOUR_TITLES: Record<string, string> = {
+  "5391528040292": "Chilli & Lime Tortilla Chips",
   "5392001006750": "Live Lemon Soda",
   "5392001006354": "Exotic Tropical Soda",
   "5392001006316": "Organic Raspberry Kombucha",

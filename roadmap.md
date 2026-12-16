@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Apply Blanco Niño Chilli & Lime's owner-reviewed 57, correct its retailer label and Irish badge, and sync existing scans and swap profile. Preview page and reload show 57 Good; Doritos remains 49 Poor. Twenty-nine focused tests pass; score override and badge need publishing.
+
 - [x] Corrected Frontier Foods Organic Light Coconut Milk barcode 5391524930245 to the supplied SuperValu label, removed the unrelated guar gum record, protected the reviewed label and synced both saved scans at 78 Excellent. Preview and live product pages show zero additives with no stabiliser claim; the full title exception is preview-verified and needs publishing. Five title tests pass.
 - [x] Restore the supplied beehiiv signup at the far right with compact footer text; verify the updated email field and Sign Up for Free button.
 
