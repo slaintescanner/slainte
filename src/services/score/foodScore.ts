@@ -5,6 +5,7 @@ import { reviewedFestiveCeiling } from "./festiveGroup";
 import { festiveFruitPuddingCeiling } from "./festiveFruitPudding";
 import { festiveBadTierCeiling, REVIEWED_SAUCE_SCORES } from "./festiveBadTiers";
 import { irishChocolateScore } from "./irishChocolateTiers";
+import { SHELF_STABLE_FERMENT_REASON, shelfStableFermentCeiling } from "./shelfStableFerments";
 import { isArtisanButterConfectionery, wholeFoodTreatScore, wholeVegCrispScore } from "./wholeFoodTreat";
 import { processedYogurtReasons } from "./processedReasons";
 import { isChocolateLedConfectionery } from "./nutrientPanel";
@@ -649,6 +650,8 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
   if (isDenseCondiment(product)) ceilings.push(SCORE_CAPS.condimentMax);
   const reviewedSauce = REVIEWED_SAUCE_SCORES[product.barcode];
   if (reviewedSauce !== undefined) ceilings.push(reviewedSauce);
+  const shelfStableFerment = shelfStableFermentCeiling(product.barcode);
+  if (shelfStableFerment !== undefined) ceilings.push(shelfStableFerment);
   if (isDenseSnack(product)) ceilings.push(SCORE_CAPS.snackMax);
   if (isDenseSweetBakery(product)) {
     const n = product.nutriments;
@@ -761,11 +764,12 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     ).concat(vegCrispScore !== null
       ? ["Whole-vegetable crisps: just sliced vegetables, oil and salt with no additives, so it is not capped like flavoured industrial crisps."]
       : []
+    ).concat(shelfStableFerment !== undefined ? [SHELF_STABLE_FERMENT_REASON] : []
     ).concat(wholeFoodReasons(product)
     ).concat(culinaryPaste
       ? ["Clean culinary paste: real aromatics with no flagged additives, used by the spoonful, so its salt is spread across the whole dish."]
       : []
-    ).concat(category === "beverage" && drinkSugars === null && isLiveFermentedDrink(product)
+    ).concat(category === "beverage" && drinkSugars === null && shelfStableFerment === undefined && isLiveFermentedDrink(product)
       ? [
           `Live fermented drink: brewed with live cultures, and the sugar feeds the ferment, leaving ${round2(product.nutriments.sugars100g ?? 0)}g per 100ml.`,
         ]

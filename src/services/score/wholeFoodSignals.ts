@@ -1,3 +1,4 @@
+import { shelfStableFermentCeiling } from "./shelfStableFerments";
 import type { Product } from "@/services/products/types";
 
 /**
@@ -83,7 +84,7 @@ export function isTraditionalCure(product: Product): boolean {
 export function wholeFoodSignals(product: Product): WholeFoodSignal[] {
   const out: WholeFoodSignal[] = [];
   if (isKitchenIngredientsOnly(product)) out.push("kitchen");
-  if (hasLiveCultures(product)) out.push("liveCultures");
+  if (hasLiveCultures(product) && shelfStableFermentCeiling(product.barcode) === undefined) out.push("liveCultures");
   if (isFreshDairyFat(product)) out.push("dairyFat");
   if (isRealSourdough(product)) out.push("sourdough");
   if (isTraditionalCure(product)) out.push("traditionalCure");
