@@ -50,6 +50,13 @@
       "when": 1796813978925,
       "tag": "0006_assistant_submissions_review_queue",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797517280600,
+      "tag": "0007_product_name_search_index",
+      "breakpoints": true
     }
   ]
 }

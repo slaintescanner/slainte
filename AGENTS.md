@@ -53,3 +53,4 @@
 - MCP label submissions stage as reviewed=false; only reviewed rows match on scan, keeping unvetted labels out.
 - Verified pack matching reads ordered pages of names and fetches only the unique matching label, so growing imports cannot hide matches beyond the first response or load every ingredient list into memory.
 - Automatic copy is deterministic and label-led in dynamicCopy.ts, oneLiner.ts and productSummary.ts; preserve curated lines, maker hooks, food rollout and fragrance notes, never change scores or infer origin, safety, efficacy or unlisted ingredients.
+- The phone app lives in `expo/` and reads the catalogue only through zod-declared operations under src/routes/api/public/app.* (shapes in src/lib/api-schemas, mapping in services/products/phoneProduct.server.ts, lookup shared via lookup.server.ts), so installed builds keep working and the app scores with the same code as the site.

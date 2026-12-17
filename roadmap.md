@@ -179,3 +179,6 @@
 - [x] Added Jo’s Power Slice and Sibly Cacao & Orange to the reviewed Nature Valley alternatives with explicit protein comparisons. See more opens a compact grid of the reviewed brands, no categories. Nine tests pass; signed-in desktop and phone navigation checked. Needs publishing.
 
 - [x] Moved only Nuvion Unflavoured Whey Protein to the owner-reviewed 75 Excellent score; synced its catalogue row, saved scan and swap profile, and verified the product page and one signed-in history card. Full scoring tests pass.
+
+- [x] Phone app (iPhone and Android) first version: scanner, typed barcode, search, product page with score, summary, flagged ingredients, nutrition and Better Swaps, and scans kept on the phone. Checked in Quick view against this workspace's catalogue; camera scanning itself is unverified until run on a phone.
+- [ ] Phone app sign-in so scans sync with the website account, then Sláinte+ (insights, member swaps, assistant) and label photos for unknown barcodes. Waits on the phone's account connection being generated on the next run, and on a decision about how Sláinte+ is sold inside the app stores.
