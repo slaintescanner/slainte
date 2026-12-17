@@ -31,6 +31,8 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   // Christmas tubs: Mars Celebrations and Cadbury Roses.
   "5000159570701": "Sure it wouldn't be Christmas without the tub going around. The Bounties will still be there on Stephen's Day.",
   "7622201734862": "The tin that does the rounds after the Christmas dinner. Ah go on, but sugar and palm fat are doing a lot of the work.",
+  // Nestle Quality Street.
+  "8445291609181": "Someone in the house always gets to the purple ones first. Sure you'll be left with the toffees by Christmas night.",
   // Glenisk High Protein Strawberry, label from glenisk.com.
   "5099649004468": "Strained Irish yogurt with 20 g of protein a pot, and a little sugar in the fruit layer.",
   "5391530050890": "Made in Navan, Co. Meath, from whey concentrate and isolate with lecithin to help it mix and no added sugar.",
