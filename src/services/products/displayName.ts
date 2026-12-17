@@ -27,6 +27,7 @@ const VERIFIED_FLAVOUR_TITLES: Record<string, string> = {
   "label-aak-guava-grapefruit-kombucha": "Guava Grapefruit Kombucha",
   "5391524930245": "Organic Light Coconut Milk",
   "7622201726065": "Milk Tray",
+  "5000159570701": "Celebrations",
   "5054267015890": "Sport Orange",
   "5034033001166": "Detox Mandarin & Orange",
   "5391530050890": "Unflavoured Whey Protein",
