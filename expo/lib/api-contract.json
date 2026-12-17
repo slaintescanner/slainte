@@ -3,6 +3,262 @@
   "unknownEnumValue": "__unknown__",
   "operations": [
     {
+      "name": "deleteMyAccount",
+      "method": "DELETE",
+      "path": "/api/public/app/me",
+      "file": "src/routes/api/public/app.me.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "deleteMyScan",
+      "method": "DELETE",
+      "path": "/api/public/app/scans/$id",
+      "file": "src/routes/api/public/app.scans.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getAppLinks",
+      "method": "GET",
+      "path": "/api/public/app/links",
+      "file": "src/routes/api/public/app.links.ts",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "privacy": {
+            "type": "string"
+          },
+          "terms": {
+            "type": "string"
+          },
+          "contact": {
+            "type": "string"
+          },
+          "methodology": {
+            "type": "string"
+          },
+          "resetPassword": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "privacy",
+          "terms",
+          "contact",
+          "methodology",
+          "resetPassword"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getMe",
+      "method": "GET",
+      "path": "/api/public/app/me",
+      "file": "src/routes/api/public/app.me.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "isMember": {
+            "type": "boolean"
+          },
+          "isAdmin": {
+            "type": "boolean"
+          },
+          "plan": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "yearly",
+                  "lifetime"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "periodEnd": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cancelAtPeriodEnd": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "isMember",
+          "isAdmin",
+          "plan",
+          "periodEnd",
+          "cancelAtPeriodEnd"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getMyInsights",
+      "method": "GET",
+      "path": "/api/public/app/insights",
+      "file": "src/routes/api/public/app.insights.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number"
+          },
+          "scored": {
+            "type": "number"
+          },
+          "average": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "bands": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "band": {
+                  "type": "string",
+                  "enum": [
+                    "Excellent",
+                    "Good",
+                    "Poor",
+                    "Bad"
+                  ]
+                },
+                "count": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "band",
+                "count"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "category": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "category",
+                "count"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "lowest": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "barcode": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "brand": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "score": {
+                  "type": "number"
+                },
+                "irish": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "barcode",
+                "name",
+                "brand",
+                "score",
+                "irish"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "total",
+          "scored",
+          "average",
+          "bands",
+          "categories",
+          "lowest"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "getProduct",
       "method": "GET",
       "path": "/api/public/app/product/$barcode",
@@ -286,6 +542,9 @@
                   "items": {
                     "type": "string"
                   }
+                },
+                "irish": {
+                  "type": "boolean"
                 }
               },
               "required": [
@@ -297,14 +556,313 @@
                 "band",
                 "gain",
                 "reasons",
-                "cautions"
+                "cautions",
+                "irish"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "isMember": {
+            "type": "boolean"
+          },
+          "shelf": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "swaps",
+          "total",
+          "isMember",
+          "shelf"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listMyScans",
+      "method": "GET",
+      "path": "/api/public/app/scans",
+      "file": "src/routes/api/public/app.scans.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "scans": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "barcode": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "brand": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "imageUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "score": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "band": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "Excellent",
+                        "Good",
+                        "Poor",
+                        "Bad"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "id": {
+                  "type": "string"
+                },
+                "irish": {
+                  "type": "boolean"
+                },
+                "oneLiner": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "scannedAt": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "barcode",
+                "name",
+                "brand",
+                "imageUrl",
+                "score",
+                "band",
+                "id",
+                "irish",
+                "oneLiner",
+                "scannedAt"
               ],
               "additionalProperties": false
             }
           }
         },
         "required": [
-          "swaps"
+          "scans"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listMySwaps",
+      "method": "GET",
+      "path": "/api/public/app/my-swaps",
+      "file": "src/routes/api/public/app.my-swaps.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "original": {
+                  "type": "object",
+                  "properties": {
+                    "barcode": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "brand": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "score": {
+                      "type": "number"
+                    },
+                    "band": {
+                      "type": "string",
+                      "enum": [
+                        "Excellent",
+                        "Good",
+                        "Poor",
+                        "Bad"
+                      ]
+                    },
+                    "irish": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "barcode",
+                    "name",
+                    "brand",
+                    "score",
+                    "band",
+                    "irish"
+                  ],
+                  "additionalProperties": false
+                },
+                "swap": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "barcode": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "brand": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "imageUrl": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "score": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "band": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "enum": [
+                                "Excellent",
+                                "Good",
+                                "Poor",
+                                "Bad"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "gain": {
+                          "type": "number"
+                        },
+                        "reasons": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "cautions": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "irish": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "barcode",
+                        "name",
+                        "brand",
+                        "imageUrl",
+                        "score",
+                        "band",
+                        "gain",
+                        "reasons",
+                        "cautions",
+                        "irish"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "original",
+                "swap"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "saveMyScan",
+      "method": "POST",
+      "path": "/api/public/app/scans",
+      "file": "src/routes/api/public/app.scans.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "barcode": {
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 90
+          }
+        },
+        "required": [
+          "barcode"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "saved": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "saved"
         ],
         "additionalProperties": false
       }
@@ -403,21 +961,33 @@
     "src/integrations/supabase/client.server.ts": "sha256:56ec7f9ac40ccdf96d8aba4f7fe33a586590ac63420b81e6cd5dc1e4777ee28e",
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
-    "src/lib/api-schemas/product.ts": "sha256:3f9d3c8476736ca0ba3cb45e4447761b376f9a1a37701ce406dc031b6baff032",
+    "src/lib/api-schemas/product.ts": "sha256:8dd5ea8b24312bf10baf3fd9ba6406203b0e0f7aa96f5f3e70125320521887c7",
     "src/lib/stripe.server.ts": "sha256:258a194fdd3f677474a94db315c824a5e442488b09b95a6efc506f6a917730dd",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
+    "src/routes/api/public/app.insights.ts": "sha256:60ad8035d9b674980ef4d90f7411e8483874ea0100946e618af8268023804f6b",
+    "src/routes/api/public/app.links.ts": "sha256:23ffae052a02d3e4b36ae1d0f70a5408719904fa4a2b02175e82564e9adf7f9b",
+    "src/routes/api/public/app.me.ts": "sha256:817601eb1d8f86b5c2ef1b8de331753d5651e459dc895330aafc24c6c9017162",
+    "src/routes/api/public/app.my-swaps.ts": "sha256:65e0af7fb1fd78e5e900bfb3d8cce3aa7cd6d5fdd2ee13898adf1e860a07bb90",
     "src/routes/api/public/app.product.$barcode.ts": "sha256:36dcc953cf8858b97d995daff1f84a761b53ae2c7c2fcd9d3d85520098bc73bf",
+    "src/routes/api/public/app.scans.$id.ts": "sha256:83149a12bb8c5cceaa210294d596b584fa48be389fbd7e8b5de7d31f6df72a8c",
+    "src/routes/api/public/app.scans.ts": "sha256:97adb81df83bec81887e605e080bab940f6e072202c4eec617229833d73aebdf",
     "src/routes/api/public/app.search.ts": "sha256:e35b34f0580a895bacec16ca9453580482a341a1bebaa013aa87ce8353e6c621",
-    "src/routes/api/public/app.swaps.$barcode.ts": "sha256:d357890df8e2eae7fcac977e4509d31cd2bb55b2fd5d820fdc3d2afbecc275c7",
+    "src/routes/api/public/app.swaps.$barcode.ts": "sha256:6ccc17cd8270ce6595d6dd4d75ba424c037aa594e4e7c4735ee98bddf49e2cc1",
     "src/routes/api/public/payments/webhook.ts": "sha256:5e86d69770e360c54b53bfb68d0605674b455776109d8e7cd137c38dbd251896",
     "src/routes/api/public/score-card.ts": "sha256:b5ca95b87d585e906e806c41b39a865251a3e6cb49a056d4d42e7a45f225358d",
     "src/routes/api/public/swaps.$barcode.ts": "sha256:fdcebbedd559a93b05d0dfec006a35b22651e4995476c9bf68731d01c725d7f5",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b",
+    "src/services/insights.server.ts": "sha256:b80404fd2107de1dc45ab2c0524792a31b1781f94347bd6ba4311c39c3542d75",
+    "src/services/membership.server.ts": "sha256:4a637ac507ffad5ce227dc04cfbe8480f1320b4ada9abc97752050dac76738b3",
     "src/services/products/displayName.ts": "sha256:fafb96b57443f616661560e60696c0ea84a0c8d11988950167f5998ee66692f2",
+    "src/services/products/irish.ts": "sha256:7163bcad98c1d395016a3939a910dfb1aa8a227c628d110294a63b6216801d2c",
     "src/services/products/lookup.server.ts": "sha256:25aab5b00adfe8c67625efcae05b07366a0442ba9c081e206a4b242dc4859250",
     "src/services/products/petFood.ts": "sha256:4f441ee6c3b39ac378b48f795281a04f3e175313f35b2f1d10a3a230a10198f8",
     "src/services/products/phoneProduct.server.ts": "sha256:759754fd24bda03eada810f690cb8114988dc52fde134fc922705bf19d845fb5",
+    "src/services/products/phoneSwap.server.ts": "sha256:e384dbdf6ae5c56e755f07a8793fdeb254acd824dcc21a93f8fb18ac43239eff",
     "src/services/products/productRow.ts": "sha256:cdc1ffd700abbf6c1b891a50549f312451d0a2d8c94d5c7b3d3328d4a3d8de07",
+    "src/services/products/scans.server.ts": "sha256:5425a1eef9e6e31fd3da8903e0147a285887b5770c1f5936ddd9636f05396d8c",
+    "src/services/recommend/mySwaps.server.ts": "sha256:26a521aba809fd70866865ba8466a004426cffc8a31e0de74f185b4d96c760eb",
     "src/services/recommend/swaps.server.ts": "sha256:e1c835554b1fe6e612c91b4c473eef9c5097bc566eefad862fce8543a8b87cf0",
     "src/services/score/thresholds.ts": "sha256:5e8ebd30e4fe849c9c2c5bd13c057f4b977cbbea1f098ac39fcb8bd85f7e3b8f"
   }

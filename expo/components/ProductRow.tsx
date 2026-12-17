@@ -1,6 +1,7 @@
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import { SymbolView } from "expo-symbols";
+import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 
 import type { Band } from "@/lib/bands";
@@ -20,10 +21,12 @@ export interface RowProduct {
 
 export function ProductThumb({ uri, size = 56 }: { uri: string | null; size?: number }) {
   const c = useThemeColors();
+  // A photo that will not load falls back to the mark, as the site does.
+  const [broken, setBroken] = useState<string | null>(null);
   return (
     <View style={{ width: size, height: size, borderRadius: 14, overflow: "hidden", backgroundColor: c.muted, alignItems: "center", justifyContent: "center" }}>
-      {uri ? (
-        <Image source={{ uri }} style={{ width: size, height: size }} contentFit="cover" transition={200} />
+      {uri && broken !== uri ? (
+        <Image source={{ uri }} style={{ width: size, height: size }} contentFit="cover" transition={200} onError={() => setBroken(uri)} />
       ) : (
         <SymbolView {...symbolProps("barcode.viewfinder", { android: "barcode_scanner" })} tintColor={c.mutedForeground} size={size * 0.45} />
       )}

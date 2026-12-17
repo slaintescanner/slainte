@@ -1,0 +1,65 @@
+import { useCallback, useEffect, useSyncExternalStore } from "react";
+
+import { type GetMeOutput, getMe } from "./api.gen";
+import { useSession } from "./supabase-auth";
+
+export type Membership = GetMeOutput;
+
+// One membership answer per signed-in person, shared by every screen.
+let cached: { userId: string; membership: Membership } | null = null;
+let pending: string | null = null;
+const listeners = new Set<() => void>();
+
+function emit() {
+  for (const l of listeners) l();
+}
+
+function load(userId: string) {
+  if (pending === userId) return;
+  pending = userId;
+  getMe()
+    .then((membership) => {
+      cached = { userId, membership };
+    })
+    .catch(() => {})
+    .finally(() => {
+      pending = null;
+      emit();
+    });
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+/** Who is signed in on this phone and whether they have Sláinte+, checked by the server. */
+export function useAccount() {
+  const { session, loading } = useSession();
+  const userId = session?.user.id ?? null;
+  const snapshot = useSyncExternalStore(subscribe, () => cached, () => cached);
+  const membership = userId && snapshot?.userId === userId ? snapshot.membership : null;
+
+  useEffect(() => {
+    if (!userId) {
+      cached = null;
+      return;
+    }
+    if (cached?.userId !== userId) load(userId);
+  }, [userId]);
+
+  const refresh = useCallback(() => {
+    if (userId) load(userId);
+  }, [userId]);
+
+  return {
+    loading,
+    signedIn: !!userId,
+    userId,
+    email: session?.user.email ?? null,
+    membership,
+    /** True while a signed-in person's membership is still being checked. */
+    membershipLoading: !!userId && membership === null,
+    refresh,
+  };
+}

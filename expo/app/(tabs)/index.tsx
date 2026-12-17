@@ -1,98 +1,132 @@
-import { router } from "expo-router";
-import { useEffect, useState } from "react";
-import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from "react-native";
+import { router, useFocusEffect } from "expo-router";
+import { useCallback, useMemo, useState } from "react";
+import { FlatList, KeyboardAvoidingView, Platform, Pressable, Text, View } from "react-native";
 
-import { ProductRow, type RowProduct, RowSkeleton } from "@/components/ProductRow";
-import { Scanner } from "@/components/Scanner";
+import { ScanCard, ScanCardSkeleton } from "@/components/ScanCard";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { getProduct } from "@/lib/api.gen";
-import { useScans } from "@/lib/history";
+import { useToast } from "@/components/ui/Toast";
 import { readable } from "@/lib/layout";
+import { matchesScan, removeScan, type ScanItem, useMyScans } from "@/lib/my-scans";
 import { useTabInsets } from "@/lib/tab-insets";
 
-// Real catalogue products shown until this phone has scans of its own.
-const EXAMPLES = ["5099229003317", "5392001006354", "5099649004468"];
-let exampleCache: RowProduct[] | null = null;
+const RECENT = 6;
 
-function open(barcode: string) {
-  router.push({ pathname: "/product/[barcode]", params: { barcode } });
-}
-
-export default function ScanScreen() {
+// The site's dashboard: the invitation to scan, then the recent scans.
+export default function DashboardScreen() {
   const pad = useTabInsets();
-  const { scans, loaded } = useScans();
-  const [typed, setTyped] = useState("");
-  const [examples, setExamples] = useState<RowProduct[] | null>(exampleCache);
-  const digits = typed.replace(/\D/g, "");
-  const valid = digits.length >= 6 && digits.length <= 14;
-  const showExamples = loaded && scans.length === 0;
+  const toast = useToast();
+  const { scans, loaded, failed, synced, refresh } = useMyScans();
+  const [query, setQuery] = useState("");
+  const term = query.trim();
 
-  useEffect(() => {
-    if (!showExamples || exampleCache) return;
-    let live = true;
-    Promise.all(EXAMPLES.map((b) => getProduct({ barcode: b }).then((r) => r.product).catch(() => null))).then((found) => {
-      const rows = found.filter((p) => p !== null);
-      if (rows.length) exampleCache = rows;
-      if (live) setExamples(rows);
-    });
-    return () => {
-      live = false;
-    };
-  }, [showExamples]);
+  useFocusEffect(
+    useCallback(() => {
+      refresh();
+    }, [refresh]),
+  );
 
-  const recent = scans.slice(0, 4);
+  // Searching covers the whole history, not just the six shown by default.
+  const shown = useMemo(() => (term ? scans.filter((s) => matchesScan(s, term)) : scans.slice(0, RECENT)), [scans, term]);
+
+  const remove = (scan: ScanItem) => {
+    const undo = removeScan(scan);
+    if (undo) toast.show({ message: "Removed from your scans", action: { label: "Undo", onPress: undo } });
+  };
+
+  const header = (
+    <View>
+      <View className="items-center gap-item px-margin pt-group">
+        <Text accessibilityRole="header" className="text-center text-[34px] font-extrabold text-foreground" style={{ lineHeight: 41, letterSpacing: -0.6 }}>
+          Know what's inside
+        </Text>
+        <Text className="text-center text-[17px] text-muted-foreground" style={{ lineHeight: 23 }}>
+          Point your phone at a barcode and Sláinte does the rest.
+        </Text>
+        <Button className="mt-stack min-h-[52px] rounded-full px-[32px]" onPress={() => router.navigate("/scan")}>
+          Scan a product
+        </Button>
+      </View>
+
+      <View className="mt-pause flex-row items-center justify-between px-margin">
+        <Text accessibilityRole="header" className="flex-1 text-[22px] font-bold text-foreground">
+          Recent scans
+        </Text>
+        {scans.length > RECENT ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="See all your scans"
+            onPress={() => router.push("/history")}
+            className="min-h-[44px] min-w-[44px] items-end justify-center active:opacity-60"
+          >
+            <Text className="text-[15px] font-bold text-primary underline">See all</Text>
+          </Pressable>
+        ) : null}
+      </View>
+      {scans.length > 0 ? (
+        <View className="px-margin pb-inset pt-stack">
+          <Input
+            className="rounded-full"
+            value={query}
+            onChangeText={setQuery}
+            placeholder="Search your scans"
+            autoCorrect={false}
+            returnKeyType="search"
+            clearButtonMode="while-editing"
+            accessibilityLabel="Search your scans"
+          />
+          {term && shown.length > 0 ? (
+            <Text className="pt-item text-[15px] text-muted-foreground">
+              {shown.length === 1 ? "1 match" : `${shown.length} matches`} in your scans
+            </Text>
+          ) : null}
+        </View>
+      ) : (
+        <View className="h-item" />
+      )}
+    </View>
+  );
+
+  const empty = failed ? (
+    <View className="items-center gap-item px-margin">
+      <Text className="text-center text-[17px] text-foreground">Your scans could not be loaded.</Text>
+      <Button variant="tinted" onPress={refresh}>
+        Try again
+      </Button>
+    </View>
+  ) : !loaded ? (
+    <View>
+      <ScanCardSkeleton />
+      <ScanCardSkeleton />
+      <ScanCardSkeleton />
+    </View>
+  ) : term ? (
+    <Text className="px-margin text-center text-[17px] text-muted-foreground">No scans match “{term}”.</Text>
+  ) : (
+    <View className="mx-margin items-center gap-item rounded-card bg-card p-group">
+      <Text className="text-center text-[17px] text-muted-foreground">No scans yet. Your first scan will show up here.</Text>
+      {synced ? null : (
+        <Button variant="tinted" onPress={() => router.navigate("/account")}>
+          Sign in to see your account's scans
+        </Button>
+      )}
+    </View>
+  );
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
-      <ScrollView
+      <FlatList
         className="bg-background"
+        data={shown}
+        keyExtractor={(s) => s.key}
+        renderItem={({ item }) => <ScanCard scan={item} onRemove={remove} />}
+        ListHeaderComponent={header}
+        ListEmptyComponent={empty}
         contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
         contentContainerStyle={{ ...readable, paddingTop: pad.top + 12, paddingBottom: pad.bottom + 32 }}
-      >
-        <View className="px-margin">
-          <Text accessibilityRole="header" className="text-[34px] font-extrabold text-foreground" style={{ lineHeight: 41, letterSpacing: -0.6 }}>
-            Scan
-          </Text>
-          <Text className="mb-inset text-[15px] text-muted-foreground">Food, supplements and personal care.</Text>
-          <Scanner onScan={open} />
-          <View className="mt-inset flex-row items-center gap-stack">
-            <Input
-              className="flex-1"
-              value={typed}
-              onChangeText={setTyped}
-              placeholder="Or type the barcode"
-              keyboardType="number-pad"
-              returnKeyType="done"
-              accessibilityLabel="Barcode"
-              onSubmitEditing={() => valid && open(digits)}
-            />
-            <Button disabled={!valid} className={valid ? "" : "opacity-40"} onPress={() => open(digits)}>
-              Check
-            </Button>
-          </View>
-        </View>
-
-        <Text accessibilityRole="header" className="mb-stack mt-group px-margin text-[22px] font-bold text-foreground">
-          {showExamples ? "Try one" : "Recent"}
-        </Text>
-        {!loaded || (showExamples && examples === null) ? (
-          <>
-            <RowSkeleton />
-            <RowSkeleton />
-            <RowSkeleton />
-          </>
-        ) : showExamples ? (
-          examples && examples.length > 0 ? (
-            examples.map((p) => <ProductRow key={p.barcode} product={p} />)
-          ) : (
-            <Text className="px-margin text-[15px] text-muted-foreground">Your scans will appear here.</Text>
-          )
-        ) : (
-          recent.map((s) => <ProductRow key={s.barcode} product={s} />)
-        )}
-      </ScrollView>
+      />
     </KeyboardAvoidingView>
   );
 }

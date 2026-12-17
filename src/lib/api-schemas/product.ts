@@ -29,3 +29,14 @@ export const Swap = ProductCard.extend({
   reasons: z.array(z.string()),
   cautions: z.array(z.string()),
 });
+
+/** One Better Swap as the product page and the alternatives list show it. */
+export const SwapCard = Swap.extend({ irish: z.boolean() });
+
+/** One row of a signed-in person's scan history. */
+export const ScanRow = ProductCard.extend({
+  id: z.string(),
+  irish: z.boolean(),
+  oneLiner: z.string().nullable(),
+  scannedAt: z.string(),
+});

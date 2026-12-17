@@ -1,17 +1,19 @@
 import { Image } from "expo-image";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { Platform, ScrollView, Share, Text, View } from "react-native";
+import { Platform, Pressable, ScrollView, Share, Text, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { ProductRow } from "@/components/ProductRow";
+import { IrishBadge } from "@/components/IrishBadge";
+import { SwapCard } from "@/components/SwapCard";
 import { ScoreRing } from "@/components/ScoreRing";
 import { Button } from "@/components/ui/Button";
 import { type GetProductOutput, type GetSwapsOutput, getProduct, getSwaps } from "@/lib/api.gen";
 import { bandColor, bandInk, bandLabel } from "@/lib/bands";
-import { recordScan } from "@/lib/history";
-import { readable } from "@/lib/layout";
-import { hairline, useThemeColors } from "@/lib/theme";
+import { useAccount } from "@/lib/account";
+import { READABLE_WIDTH, readable } from "@/lib/layout";
+import { recordScan } from "@/lib/my-scans";
+import { hairline, space, useThemeColors } from "@/lib/theme";
 
 type Product = NonNullable<GetProductOutput["product"]>;
 type State = { status: "loading" } | { status: "failed" } | { status: "missing" } | { status: "ready"; product: Product };
@@ -31,17 +33,18 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export default function ProductScreen() {
-  const { barcode } = useLocalSearchParams<{ barcode: string }>();
+  const { barcode, scanned } = useLocalSearchParams<{ barcode: string; scanned?: string }>();
+  const { userId } = useAccount();
   const insets = useSafeAreaInsets();
   const c = useThemeColors();
   const [state, setState] = useState<State>({ status: "loading" });
-  const [swaps, setSwaps] = useState<GetSwapsOutput["swaps"]>([]);
+  const [swaps, setSwaps] = useState<GetSwapsOutput | null>(null);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let live = true;
     setState({ status: "loading" });
-    setSwaps([]);
+    setSwaps(null);
     getProduct({ barcode })
       .then((r) => {
         if (!live) return;
@@ -51,18 +54,27 @@ export default function ProductScreen() {
         }
         const p = r.product;
         setState({ status: "ready", product: p });
-        recordScan({ barcode: p.barcode, name: p.name, brand: p.brand, imageUrl: p.imageUrl, score: p.score, band: p.band });
-        if (p.score !== null) {
-          getSwaps({ barcode: p.barcode })
-            .then((s) => live && setSwaps(s.swaps))
-            .catch(() => {});
-        }
+        // Only a scan is kept in "Your scans"; opening a swap or an old scan is not one.
+        if (scanned === "1") void recordScan({ barcode: p.barcode, name: p.name, brand: p.brand, imageUrl: p.imageUrl, score: p.score, band: p.band });
       })
       .catch(() => live && setState({ status: "failed" }));
     return () => {
       live = false;
     };
-  }, [barcode, attempt]);
+  }, [barcode, scanned, attempt]);
+
+  // Asked again when someone signs in or out, since members get the full list.
+  const scoredBarcode = state.status === "ready" && state.product.score !== null ? state.product.barcode : null;
+  useEffect(() => {
+    if (!scoredBarcode) return;
+    let live = true;
+    getSwaps({ barcode: scoredBarcode })
+      .then((s) => live && setSwaps(s))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [scoredBarcode, userId]);
 
   const share = useCallback((p: Product) => {
     const line = p.score === null ? p.name : `${p.name} scores ${p.score} on Sláinte`;
@@ -114,7 +126,63 @@ export default function ProductScreen() {
   );
 }
 
-function Ready({ product: p, swaps, onShare }: { product: Product; swaps: GetSwapsOutput["swaps"]; onShare: (p: Product) => void }) {
+function BetterSwaps({ barcode, data }: { barcode: string; data: GetSwapsOutput }) {
+  const { width } = useWindowDimensions();
+  const { signedIn } = useAccount();
+  const card = Math.min(Math.round(Math.min(width, READABLE_WIDTH) * 0.8), 320);
+  if (data.swaps.length === 0) {
+    return data.isMember ? (
+      <View className="mx-margin mt-group items-center gap-stack rounded-[28px] bg-card p-margin">
+        <Text accessibilityRole="header" className="text-[22px] font-extrabold text-primary">
+          Better swaps
+        </Text>
+        <Text className="text-center text-[15px] text-muted-foreground">No better match in our catalogue yet.</Text>
+      </View>
+    ) : null;
+  }
+  const locked = !data.isMember && data.total > data.swaps.length;
+  return (
+    <View className="mt-group">
+      <View className="flex-row items-center justify-between gap-item px-margin">
+        <Text accessibilityRole="header" className="flex-1 text-[22px] font-extrabold text-primary">
+          Better swaps
+        </Text>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="See more better swaps"
+          onPress={() => router.push({ pathname: "/alternatives/[barcode]", params: { barcode } })}
+          className="min-h-[44px] min-w-[44px] items-end justify-center active:opacity-60"
+        >
+          <Text className="text-[15px] font-bold text-primary underline">See more</Text>
+        </Pressable>
+      </View>
+      {data.shelf ? <Text className="px-margin text-[15px] text-muted-foreground">Compared with other {data.shelf.toLowerCase()}.</Text> : null}
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        snapToInterval={card + space.item}
+        decelerationRate="fast"
+        contentContainerStyle={{ paddingHorizontal: space.margin, paddingTop: space.inset, gap: space.item }}
+      >
+        {data.swaps.map((s) => (
+          <SwapCard key={s.barcode} swap={s} width={card} />
+        ))}
+        {locked ? (
+          <View className="items-center justify-center gap-item rounded-[28px] border-2 border-[#79d32f] bg-background p-margin" style={{ width: card }}>
+            <Text className="text-center text-[17px] font-extrabold text-primary">Sláinte+ members see all {data.total} better options</Text>
+            {signedIn ? null : (
+              <Button className="rounded-full" onPress={() => router.navigate("/account")}>
+                Sign in
+              </Button>
+            )}
+          </View>
+        ) : null}
+      </ScrollView>
+    </View>
+  );
+}
+
+function Ready({ product: p, swaps, onShare }: { product: Product; swaps: GetSwapsOutput | null; onShare: (p: Product) => void }) {
   return (
     <View>
       <View className="flex-row items-center gap-inset px-margin">
@@ -127,11 +195,7 @@ function Ready({ product: p, swaps, onShare }: { product: Product; swaps: GetSwa
             {p.name}
           </Text>
           {p.brand ? <Text className="text-[15px] text-muted-foreground">{p.brand}</Text> : null}
-          {p.irish ? (
-            <View className="self-start rounded-full bg-secondary px-[10px] py-[4px]">
-              <Text className="text-[13px] font-semibold text-secondary-foreground">Irish</Text>
-            </View>
-          ) : null}
+          {p.irish ? <IrishBadge /> : null}
         </View>
       </View>
 
@@ -156,16 +220,7 @@ function Ready({ product: p, swaps, onShare }: { product: Product; swaps: GetSwa
         </View>
       ) : null}
 
-      {swaps.length > 0 ? (
-        <View className="mt-group">
-          <Text accessibilityRole="header" className="mb-stack px-margin text-[22px] font-bold text-foreground">
-            Better swaps
-          </Text>
-          {swaps.map((s) => (
-            <ProductRow key={s.barcode} product={s} detail={[s.brand, s.reasons[0]].filter(Boolean).join(" · ")} />
-          ))}
-        </View>
-      ) : null}
+      {swaps ? <BetterSwaps barcode={p.barcode} data={swaps} /> : null}
 
       {p.flagged.length > 0 ? (
         <Section title="Worth knowing">

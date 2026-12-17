@@ -1,0 +1,82 @@
+import { router, Stack } from "expo-router";
+import type { ReactElement } from "react";
+import { Platform, ScrollView, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { ScreenTitle } from "@/components/ScreenTitle";
+import { Button } from "@/components/ui/Button";
+import { useAccount } from "@/lib/account";
+import { readable } from "@/lib/layout";
+import { useThemeColors } from "@/lib/theme";
+
+/** The frame of a Sláinte+ page. The server checks membership again before it sends any data. */
+export function MemberScreen({ title, lead, children }: { title: string; lead: string; children: () => ReactElement }) {
+  const insets = useSafeAreaInsets();
+  const c = useThemeColors();
+  const { loading, signedIn, membership, membershipLoading } = useAccount();
+  const waiting = loading || membershipLoading;
+
+  return (
+    <>
+      <Stack.Screen
+        options={{
+          headerShown: true,
+          title: "",
+          headerBackTitle: "Sláinte+",
+          headerShadowVisible: false,
+          headerTintColor: c.primary,
+          headerStyle: Platform.OS === "web" ? { backgroundColor: c.background } : undefined,
+        }}
+      />
+      <ScrollView
+        className="bg-background"
+        contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={{ ...readable, paddingTop: 8, paddingBottom: insets.bottom + 40 }}
+      >
+        <ScreenTitle title={title} lead={lead} />
+        {waiting ? (
+          <View className="mx-margin gap-item rounded-[28px] bg-card p-margin">
+            <View className="h-[16px] w-1/2 rounded-full bg-muted" />
+            <View className="h-[12px] w-full rounded-full bg-muted" />
+            <View className="h-[12px] w-3/4 rounded-full bg-muted" />
+          </View>
+        ) : membership?.isMember ? (
+          children()
+        ) : (
+          <View className="items-center gap-item px-margin">
+            <Text className="text-center text-[17px] text-muted-foreground">This is part of Sláinte+.</Text>
+            {signedIn ? null : <Button onPress={() => router.navigate("/account")}>Sign in</Button>}
+          </View>
+        )}
+      </ScrollView>
+    </>
+  );
+}
+
+/** The loading, failed and empty lines the member pages share. */
+export function MemberNote({ text, onRetry }: { text: string; onRetry?: (() => void) | undefined }) {
+  return (
+    <View className="items-center gap-item px-margin">
+      <Text className="text-center text-[17px] text-muted-foreground">{text}</Text>
+      {onRetry ? (
+        <Button variant="tinted" onPress={onRetry}>
+          Try again
+        </Button>
+      ) : null}
+    </View>
+  );
+}
+
+export function MemberSkeleton() {
+  return (
+    <View>
+      {[0, 1, 2].map((i) => (
+        <View key={i} className="mx-margin mb-item gap-item rounded-[28px] bg-card p-margin">
+          <View className="h-[16px] w-1/2 rounded-full bg-muted" />
+          <View className="h-[12px] w-full rounded-full bg-muted" />
+          <View className="h-[12px] w-2/3 rounded-full bg-muted" />
+        </View>
+      ))}
+    </View>
+  );
+}

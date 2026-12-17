@@ -35,6 +35,70 @@ function _knownEnums(value: unknown, shape: EnumShape): unknown {
   return value;
 }
 
+export interface DeleteMyAccountOutput {
+  ok: boolean;
+}
+export function deleteMyAccount(): Promise<DeleteMyAccountOutput> {
+  return api.delete<DeleteMyAccountOutput>(`/api/public/app/me`);
+}
+
+export interface DeleteMyScanInput {
+  id: string;
+}
+export interface DeleteMyScanOutput {
+  ok: boolean;
+}
+export function deleteMyScan(input: DeleteMyScanInput): Promise<DeleteMyScanOutput> {
+  const { id, ...rest } = input;
+  return api.delete<DeleteMyScanOutput>(`/api/public/app/scans/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface GetAppLinksOutput {
+  privacy: string;
+  terms: string;
+  contact: string;
+  methodology: string;
+  resetPassword: string;
+}
+export function getAppLinks(): Promise<GetAppLinksOutput> {
+  return api.get<GetAppLinksOutput>(`/api/public/app/links`);
+}
+
+export interface GetMeOutput {
+  isMember: boolean;
+  isAdmin: boolean;
+  plan: ("yearly" | "lifetime" | "__unknown__") | null;
+  periodEnd: string | null;
+  cancelAtPeriodEnd: boolean;
+}
+export function getMe(): Promise<GetMeOutput> {
+  return api.get<GetMeOutput>(`/api/public/app/me`).then((data) => _knownEnums(data, {"props":{"plan":{"anyOf":{"string":{"enum":["yearly","lifetime"]}}}}}) as GetMeOutput);
+}
+
+export interface GetMyInsightsOutput {
+  total: number;
+  scored: number;
+  average: number | null;
+  bands: {
+    band: "Excellent" | "Good" | "Poor" | "Bad" | "__unknown__";
+    count: number;
+  }[];
+  categories: {
+    category: string;
+    count: number;
+  }[];
+  lowest: {
+    barcode: string;
+    name: string;
+    brand: string | null;
+    score: number;
+    irish: boolean;
+  }[];
+}
+export function getMyInsights(): Promise<GetMyInsightsOutput> {
+  return api.get<GetMyInsightsOutput>(`/api/public/app/insights`).then((data) => _knownEnums(data, {"props":{"bands":{"items":{"props":{"band":{"enum":["Excellent","Good","Poor","Bad"]}}}}}}) as GetMyInsightsOutput);
+}
+
 export interface GetProductInput {
   barcode: string;
 }
@@ -85,11 +149,71 @@ export interface GetSwapsOutput {
     gain: number;
     reasons: string[];
     cautions: string[];
+    irish: boolean;
   }[];
+  total: number;
+  isMember: boolean;
+  shelf: string | null;
 }
 export function getSwaps(input: GetSwapsInput): Promise<GetSwapsOutput> {
   const { barcode, ...rest } = input;
   return api.get<GetSwapsOutput>(`/api/public/app/swaps/${encodeURIComponent(String(barcode))}` + "?input=" + encodeURIComponent(JSON.stringify(rest))).then((data) => _knownEnums(data, {"props":{"swaps":{"items":{"props":{"band":{"anyOf":{"string":{"enum":["Excellent","Good","Poor","Bad"]}}}}}}}}) as GetSwapsOutput);
+}
+
+export interface ListMyScansOutput {
+  scans: {
+    barcode: string;
+    name: string;
+    brand: string | null;
+    imageUrl: string | null;
+    score: number | null;
+    band: ("Excellent" | "Good" | "Poor" | "Bad" | "__unknown__") | null;
+    id: string;
+    irish: boolean;
+    oneLiner: string | null;
+    scannedAt: string;
+  }[];
+}
+export function listMyScans(): Promise<ListMyScansOutput> {
+  return api.get<ListMyScansOutput>(`/api/public/app/scans`).then((data) => _knownEnums(data, {"props":{"scans":{"items":{"props":{"band":{"anyOf":{"string":{"enum":["Excellent","Good","Poor","Bad"]}}}}}}}}) as ListMyScansOutput);
+}
+
+export interface ListMySwapsOutput {
+  items: {
+    original: {
+      barcode: string;
+      name: string;
+      brand: string | null;
+      score: number;
+      band: "Excellent" | "Good" | "Poor" | "Bad" | "__unknown__";
+      irish: boolean;
+    };
+    swap: {
+      barcode: string;
+      name: string;
+      brand: string | null;
+      imageUrl: string | null;
+      score: number | null;
+      band: ("Excellent" | "Good" | "Poor" | "Bad" | "__unknown__") | null;
+      gain: number;
+      reasons: string[];
+      cautions: string[];
+      irish: boolean;
+    } | null;
+  }[];
+}
+export function listMySwaps(): Promise<ListMySwapsOutput> {
+  return api.get<ListMySwapsOutput>(`/api/public/app/my-swaps`).then((data) => _knownEnums(data, {"props":{"items":{"items":{"props":{"original":{"props":{"band":{"enum":["Excellent","Good","Poor","Bad"]}}},"swap":{"anyOf":{"object":{"props":{"band":{"anyOf":{"string":{"enum":["Excellent","Good","Poor","Bad"]}}}}}}}}}}}}) as ListMySwapsOutput);
+}
+
+export interface SaveMyScanInput {
+  barcode: string;
+}
+export interface SaveMyScanOutput {
+  saved: boolean;
+}
+export function saveMyScan(input: SaveMyScanInput): Promise<SaveMyScanOutput> {
+  return api.post<SaveMyScanOutput>(`/api/public/app/scans`, input);
 }
 
 export interface SearchProductsInput {

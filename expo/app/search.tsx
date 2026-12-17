@@ -1,3 +1,4 @@
+import { Stack } from "expo-router";
 import { useEffect, useState } from "react";
 import { FlatList, KeyboardAvoidingView, Platform, Text, View } from "react-native";
 
@@ -6,13 +7,16 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { type SearchProductsOutput, searchProducts } from "@/lib/api.gen";
 import { readable } from "@/lib/layout";
-import { useTabInsets } from "@/lib/tab-insets";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { useThemeColors } from "@/lib/theme";
 
 type Result = SearchProductsOutput["products"][number];
 type State = { status: "idle" | "loading" | "failed" } | { status: "done"; products: Result[] };
 
 export default function SearchScreen() {
-  const pad = useTabInsets();
+  const insets = useSafeAreaInsets();
+  const c = useThemeColors();
   const [query, setQuery] = useState("");
   const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState<State>({ status: "idle" });
@@ -76,6 +80,16 @@ export default function SearchScreen() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
+      <Stack.Screen
+        options={{
+          headerShown: true,
+          title: "",
+          headerBackTitle: "Back",
+          headerShadowVisible: false,
+          headerTintColor: c.primary,
+          headerStyle: Platform.OS === "web" ? { backgroundColor: c.background } : undefined,
+        }}
+      />
       <FlatList
         className="bg-background"
         data={state.status === "done" ? state.products : []}
@@ -86,7 +100,7 @@ export default function SearchScreen() {
         contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
-        contentContainerStyle={{ ...readable, paddingTop: pad.top + 12, paddingBottom: pad.bottom + 32 }}
+        contentContainerStyle={{ ...readable, paddingTop: 8, paddingBottom: insets.bottom + 40 }}
       />
     </KeyboardAvoidingView>
   );

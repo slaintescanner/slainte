@@ -47,50 +47,19 @@ export const getSwaps = createServerFn({ method: "GET" })
     };
   });
 
-export type MySwap = {
-  original: { barcode: string; name: string; brand: string | null; score: number };
-  swap: Swap | null;
-};
+export type { MySwap } from "@/services/recommend/mySwaps.server";
+import type { MySwap } from "@/services/recommend/mySwaps.server";
 
 /** Members only: best swap for each of the user's lowest-scoring scanned products. */
 export const getMySwaps = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<MySwap[]> => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { findSwaps, isMemberOrAdmin } = await import("@/services/recommend/swaps.server");
+    const { isMemberOrAdmin } = await import("@/services/recommend/swaps.server");
     if (!(await isMemberOrAdmin(supabaseAdmin, context.userId))) {
       throw new Response("Members only", { status: 403 });
     }
 
-    const { data: scans } = await context.supabase
-      .from("scans")
-      .select("barcode")
-      .eq("user_id", context.userId)
-      .order("created_at", { ascending: false })
-      .limit(500);
-    const barcodes = [...new Set((scans ?? []).map((s) => s.barcode))];
-    if (barcodes.length === 0) return [];
-
-    const profiles: { barcode: string; product_name: string; brand: string | null; slainte_score: number | null }[] = [];
-    for (let i = 0; i < barcodes.length; i += 150) {
-      const { data } = await supabaseAdmin
-        .from("recommendation_products")
-        .select("barcode, product_name, brand, slainte_score")
-        .in("barcode", barcodes.slice(i, i + 150));
-      profiles.push(...(data ?? []));
-    }
-    const lowest = profiles
-      .filter((p) => typeof p.slainte_score === "number" && p.slainte_score < 75)
-      .sort((a, b) => (a.slainte_score ?? 0) - (b.slainte_score ?? 0))
-      .slice(0, 10);
-
-    return Promise.all(
-      lowest.map(async (p) => {
-        const result = await findSwaps(supabaseAdmin, p.barcode, 1);
-        return {
-          original: { barcode: p.barcode, name: p.product_name, brand: p.brand, score: p.slainte_score ?? 0 },
-          swap: result.swaps[0] ?? null,
-        };
-      }),
-    );
+    const { mySwapsFor } = await import("@/services/recommend/mySwaps.server");
+    return mySwapsFor(supabaseAdmin, context.supabase, context.userId);
   });

@@ -2,9 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/v4";
 
 import { apiGet, apiHandlers } from "@/lib/api-route";
-import { Band, Swap } from "@/lib/api-schemas/product";
+import { SwapCard } from "@/lib/api-schemas/product";
 
-// The same three Better Swaps every visitor sees on a product page.
+// Better Swaps for one product, on the site's rule: three for everyone, the
+// full list for Sláinte+ members (checked here, not on the phone).
 export const Route = createFileRoute("/api/public/app/swaps/$barcode")({
   server: {
     handlers: apiHandlers(
@@ -12,26 +13,23 @@ export const Route = createFileRoute("/api/public/app/swaps/$barcode")({
         name: "getSwaps",
         public: true,
         input: z.object({ barcode: z.string() }),
-        output: z.object({ swaps: z.array(Swap) }),
-        handler: async ({ input }) => {
-          if (!/^\d{6,14}$/.test(input.barcode)) return { swaps: [] };
+        output: z.object({
+          swaps: z.array(SwapCard),
+          total: z.number(),
+          isMember: z.boolean(),
+          shelf: z.string().nullable(),
+        }),
+        handler: async ({ input, userId }) => {
+          if (!/^\d{6,14}$/.test(input.barcode)) return { swaps: [], total: 0, isMember: false, shelf: null };
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-          const { findSwaps } = await import("@/services/recommend/swaps.server");
-          const { shortProductName } = await import("@/services/products/displayName");
-          const result = await findSwaps(supabaseAdmin, input.barcode, 3);
-          return {
-            swaps: result.swaps.slice(0, 3).map((s) => ({
-              barcode: s.barcode,
-              name: shortProductName(s) || s.name,
-              brand: s.brand,
-              imageUrl: s.imageUrl?.startsWith("https://") ? s.imageUrl : null,
-              score: s.score,
-              band: Band.safeParse(s.band).success ? (s.band as z.infer<typeof Band>) : null,
-              gain: s.gain,
-              reasons: s.reasons.slice(0, 2),
-              cautions: s.cautions ?? [],
-            })),
-          };
+          const { findSwaps, isMemberOrAdmin } = await import("@/services/recommend/swaps.server");
+          const { toSwapCard } = await import("@/services/products/phoneSwap.server");
+          const [isMember, result] = await Promise.all([
+            userId ? isMemberOrAdmin(supabaseAdmin, userId) : Promise.resolve(false),
+            findSwaps(supabaseAdmin, input.barcode),
+          ]);
+          const shown = isMember ? result.swaps : result.swaps.slice(0, 3);
+          return { swaps: shown.map(toSwapCard), total: result.swaps.length, isMember, shelf: result.shelf };
         },
       }),
     ),
