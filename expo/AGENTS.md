@@ -1,0 +1,1 @@
+- Phone app in `expo/` reads data only via zod operations in src/routes/api/public/app.*, mapped by phoneProduct.server.ts, so installed builds keep working and scores match the site.
