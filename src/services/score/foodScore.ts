@@ -6,6 +6,7 @@ import { festiveFruitPuddingCeiling } from "./festiveFruitPudding";
 import { festiveBadTierCeiling, REVIEWED_SAUCE_SCORES } from "./festiveBadTiers";
 import { irishChocolateScore } from "./irishChocolateTiers";
 import { SHELF_STABLE_FERMENT_REASON, shelfStableFermentCeiling } from "./shelfStableFerments";
+import { reviewedWaterKefirScore } from "./reviewedWaterKefir";
 import { isArtisanButterConfectionery, wholeFoodTreatScore, wholeVegCrispScore } from "./wholeFoodTreat";
 import { processedYogurtReasons } from "./processedReasons";
 import { isChocolateLedConfectionery } from "./nutrientPanel";
@@ -722,7 +723,10 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
     ? vegCrispScore
     : isDenseSweetBakery(product) && isArtisanButterConfectionery(product)
     ? SCORE_CAPS.artisanButterConfectioneryMax
-    : irishChocolateScore(product.barcode, culinaryPaste ? Math.max(score, culinaryPasteFloor(product)) : score);
+    : reviewedWaterKefirScore(
+        product.barcode,
+        irishChocolateScore(product.barcode, culinaryPaste ? Math.max(score, culinaryPasteFloor(product)) : score),
+      );
 
 
   const n = product.nutriments;

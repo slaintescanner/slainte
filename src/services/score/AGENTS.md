@@ -2,3 +2,4 @@
 - Food copy in dynamicCopy.ts retains ingredients inside humectant brackets and explains their moisture-holding role in plain language; display transformations never modify the raw label or scoring.
 - Reviewed crisp score floors stay barcode-scoped in irishChocolateTiers.ts, so owner reviews reach every shared scorer consumer without changing the general snack cap.
 - Reviewed shelf-stable ferments (shelfStableFerments.ts) take a barcode-scoped ceiling and lose the live-ferment reasons; storage cannot be read from a label, so chilled raw ferments keep their own scores.
+- Reviewed King of Kefir scores (reviewedWaterKefir.ts) are exact and barcode-scoped, applied last in the food scorer, because the five labels compute identically and the owner wants them ranked.
