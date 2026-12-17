@@ -54,6 +54,8 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   // Monster Ultra Strawberry Dreams.
   "5056784901359": "Zero sugar, but sure look at the rest of the can.",
   // Tayto Mighty Munch, both records.
+  // Doritos Tangy Cheese.
+  "5000328028651": "Grand with a bit of dip for the match. Sure it's fried corn under a long cheesy dusting.",
   "5011096010717": "A grand bag of nostalgia, not much of a dinner.",
   "5011096004877": "A grand bag of nostalgia, not much of a dinner.",
   // Kellogg's Rice Krispies Squares Caramel & Chocolate, all records.
@@ -338,6 +340,11 @@ const CLAIM_RULES: Rule[] = [
         f.text,
       ),
     line: () => "Fun to eat, but there's not much real food left after all that processing.",
+  },
+  {
+    // Corn chips are filed with crisps, but there is no potato in the bag.
+    when: (f) => f.score < 75 && /doritos|tortilla|corn chips|nachos/.test(f.text),
+    line: () => "Grand with a bit of dip for the match, but it's fried corn under a long list of flavour dust.",
   },
   {
     when: (f) =>
