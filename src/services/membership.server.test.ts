@@ -5,7 +5,7 @@ import { membershipFor } from "./membership.server";
 type Sub = { status: string; current_period_end: string | null; product_id: string; cancel_at_period_end: boolean; created_at: string };
 
 /** A stand-in for the two own-row reads membershipFor makes. */
-function db(admin: boolean, subs: Sub[]) {
+function db(admin: boolean, subs: Sub[], error: unknown = null) {
   const chain = (result: unknown) => {
     const q: Record<string, unknown> = {};
     for (const m of ["select", "eq", "order"]) q[m] = () => q;
@@ -14,7 +14,7 @@ function db(admin: boolean, subs: Sub[]) {
     return q;
   };
   return {
-    from: (table: string) => chain(table === "user_roles" ? { data: admin ? { role: "admin" } : null } : { data: subs }),
+    from: (table: string) => chain(table === "user_roles" ? { data: admin ? { role: "admin" } : null, error: null } : { data: error ? null : subs, error }),
   } as never;
 }
 
@@ -45,4 +45,13 @@ test("a lifetime membership never renews", async () => {
 test("an expired purchase is not a membership", async () => {
   const m = await membershipFor(db(false, [sub({ current_period_end: past })]), "u");
   assert.deepEqual([m.isMember, m.plan], [false, null]);
+});
+
+test("a yearly plan still renews when a newer lifetime purchase sits beside it", async () => {
+  const m = await membershipFor(db(false, [sub({ product_id: "slainte_lifetime", current_period_end: null }), sub({})]), "u");
+  assert.deepEqual([m.plan, m.renews], ["lifetime", true]);
+});
+
+test("a failed membership read throws, so deletion cannot slip through", async () => {
+  await assert.rejects(membershipFor(db(false, [], { message: "down" }), "u"));
 });

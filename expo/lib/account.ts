@@ -8,6 +8,7 @@ export type Membership = GetMeOutput;
 // One membership answer per signed-in person, shared by every screen.
 let cached: { userId: string; membership: Membership } | null = null;
 let pending: string | null = null;
+let failed = false;
 const listeners = new Set<() => void>();
 
 function emit() {
@@ -20,8 +21,11 @@ function load(userId: string) {
   getMe()
     .then((membership) => {
       cached = { userId, membership };
+      failed = false;
     })
-    .catch(() => {})
+    .catch(() => {
+      failed = true;
+    })
     .finally(() => {
       pending = null;
       emit();
@@ -38,6 +42,7 @@ export function useAccount() {
   const { session, loading } = useSession();
   const userId = session?.user.id ?? null;
   const snapshot = useSyncExternalStore(subscribe, () => cached, () => cached);
+  const didFail = useSyncExternalStore(subscribe, () => failed, () => failed);
   const membership = userId && snapshot?.userId === userId ? snapshot.membership : null;
 
   useEffect(() => {
@@ -49,7 +54,10 @@ export function useAccount() {
   }, [userId]);
 
   const refresh = useCallback(() => {
-    if (userId) load(userId);
+    if (!userId) return;
+    failed = false;
+    emit();
+    load(userId);
   }, [userId]);
 
   return {
@@ -59,7 +67,9 @@ export function useAccount() {
     email: session?.user.email ?? null,
     membership,
     /** True while a signed-in person's membership is still being checked. */
-    membershipLoading: !!userId && membership === null,
+    membershipLoading: !!userId && membership === null && !didFail,
+    /** The membership check did not come back; `refresh` asks again. */
+    membershipFailed: !!userId && membership === null && didFail,
     refresh,
   };
 }

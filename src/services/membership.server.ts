@@ -24,15 +24,22 @@ export async function membershipFor(db: SupabaseClient<Database>, userId: string
       .eq("user_id", userId)
       .order("created_at", { ascending: false }),
   ]);
+  // A failed read must never look like "nothing to cancel".
+  if (role.error || subs.error) throw new Error("Could not read membership");
   const now = Date.now();
   const future = (end: string | null) => !end || new Date(end).getTime() > now;
-  const live = (subs.data ?? []).find(
-    (s) =>
-      (["active", "trialing", "past_due"].includes(s.status) && future(s.current_period_end)) ||
-      (s.status === "canceled" && !!s.current_period_end && future(s.current_period_end)),
+  type Row = NonNullable<typeof subs.data>[number];
+  const isLive = (s: Row) =>
+    (["active", "trialing", "past_due"].includes(s.status) && future(s.current_period_end)) ||
+    (s.status === "canceled" && !!s.current_period_end && future(s.current_period_end));
+  const rows = subs.data ?? [];
+  const live = rows.find(isLive);
+  // Any live yearly plan still set to charge counts, even beside a newer lifetime purchase.
+  const renews = rows.some(
+    (s) => isLive(s) && s.product_id !== "slainte_lifetime" && !s.cancel_at_period_end && s.status !== "canceled",
   );
   if (role.data) {
-    return { isMember: true, isAdmin: true, plan: "lifetime", periodEnd: null, cancelAtPeriodEnd: false, renews: false };
+    return { isMember: true, isAdmin: true, plan: "lifetime", periodEnd: null, cancelAtPeriodEnd: false, renews };
   }
   if (!live) return { isMember: false, isAdmin: false, plan: null, periodEnd: null, cancelAtPeriodEnd: false, renews: false };
   const lifetime = live.product_id === "slainte_lifetime";
@@ -43,6 +50,6 @@ export async function membershipFor(db: SupabaseClient<Database>, userId: string
     plan: lifetime ? "lifetime" : "yearly",
     periodEnd: lifetime ? null : live.current_period_end,
     cancelAtPeriodEnd: ending,
-    renews: !lifetime && !ending,
+    renews,
   };
 }

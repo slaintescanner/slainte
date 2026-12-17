@@ -21,7 +21,7 @@ function Line({ label, value }: { label: string; value: string }) {
 // The site's Sláinte+ members area: the features, then "Your membership".
 export default function PlusScreen() {
   const pad = useTabInsets();
-  const { loading, signedIn, membership, membershipLoading, refresh } = useAccount();
+  const { loading, signedIn, membership, membershipLoading, membershipFailed, refresh } = useAccount();
   const member = membership?.isMember === true;
 
   useFocusEffect(
@@ -57,7 +57,14 @@ export default function PlusScreen() {
         <>
           {member ? null : (
             <View className="mx-margin mb-group items-center gap-item">
-              {signedIn ? (
+              {membershipFailed ? (
+                <>
+                  <Text className="text-center text-[15px] text-foreground">Your membership could not be checked.</Text>
+                  <Button variant="tinted" onPress={refresh}>
+                    Try again
+                  </Button>
+                </>
+              ) : signedIn ? (
                 <Text className="text-center text-[15px] text-muted-foreground" style={{ lineHeight: 21 }}>
                   This account does not have Sláinte+. If you are a member, sign in with the account you joined with and it carries over.
                 </Text>

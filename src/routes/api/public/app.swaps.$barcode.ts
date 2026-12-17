@@ -19,14 +19,20 @@ export const Route = createFileRoute("/api/public/app/swaps/$barcode")({
           isMember: z.boolean(),
           shelf: z.string().nullable(),
         }),
-        handler: async ({ input, userId }) => {
+        handler: async ({ input, userId, request }) => {
           if (!/^\d{6,14}$/.test(input.barcode)) return { swaps: [], total: 0, isMember: false, shelf: null };
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           const { findSwaps, isMemberOrAdmin } = await import("@/services/recommend/swaps.server");
           const { toSwapCard } = await import("@/services/products/phoneSwap.server");
           const [isMember, result] = await Promise.all([
             userId ? isMemberOrAdmin(supabaseAdmin, userId) : Promise.resolve(false),
-            findSwaps(supabaseAdmin, input.barcode),
+            // Visitor country from the edge, as the site does; Ireland by default.
+            findSwaps(
+              supabaseAdmin,
+              input.barcode,
+              undefined,
+              (request.headers.get("cf-ipcountry") ?? "IE").toUpperCase() === "GB" ? "GB" : "IE",
+            ),
           ]);
           const shown = isMember ? result.swaps : result.swaps.slice(0, 3);
           return { swaps: shown.map(toSwapCard), total: result.swaps.length, isMember, shelf: result.shelf };

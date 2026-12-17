@@ -13,7 +13,7 @@ import { useThemeColors } from "@/lib/theme";
 export function MemberScreen({ title, lead, children }: { title: string; lead: string; children: () => ReactElement }) {
   const insets = useSafeAreaInsets();
   const c = useThemeColors();
-  const { loading, signedIn, membership, membershipLoading } = useAccount();
+  const { loading, signedIn, membership, membershipLoading, membershipFailed, refresh } = useAccount();
   const waiting = loading || membershipLoading;
 
   return (
@@ -40,6 +40,8 @@ export function MemberScreen({ title, lead, children }: { title: string; lead: s
             <View className="h-[12px] w-full rounded-full bg-muted" />
             <View className="h-[12px] w-3/4 rounded-full bg-muted" />
           </View>
+        ) : membershipFailed ? (
+          <MemberNote text="Your membership could not be checked." onRetry={refresh} />
         ) : membership?.isMember ? (
           children()
         ) : (
