@@ -10,6 +10,7 @@ const G = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fil
 const light = { backgroundColor: "#FFFFFF", borderColor: "#747775", color: "#1F1F1F" };
 const dark = { backgroundColor: "#131314", borderColor: "#8E918F", color: "#E3E3E3" };
 
+// The logo and title are sized to match the Apple button beneath it, whose sizes Apple fixes.
 /** "Continue with Google", drawn to Google's branding rules in the app's pill shape. */
 export function GoogleButton({ onPress, disabled }: { onPress: () => void; disabled?: boolean }) {
   const t = useAppColorScheme() === "dark" ? dark : light;
@@ -29,8 +30,8 @@ export function GoogleButton({ onPress, disabled }: { onPress: () => void; disab
         gap: ios ? 12 : 10,
       }}
     >
-      <SvgXml xml={G} width={18} height={18} accessible={false} />
-      <Text style={{ color: t.color, fontSize: 14, lineHeight: 20, fontWeight: "500" }}>Continue with Google</Text>
+      <SvgXml xml={G} width={22} height={22} accessible={false} />
+      <Text style={{ color: t.color, fontSize: 22, fontWeight: "500" }}>Continue with Google</Text>
     </Pressable>
   );
 }
