@@ -2,7 +2,7 @@
   "expo": {
     "name": "Sláinte",
     "slug": "p9730cdf0a79d468fb0364e28fd4b99a6",
-    "version": "1.0.0",
+    "version": "1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
