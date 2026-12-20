@@ -4,7 +4,7 @@ import type { SFSymbol } from "sf-symbols-typescript";
 export const tabs: { name: string; title: string; sf: { default: SFSymbol; selected: SFSymbol }; md: string; centre?: boolean }[] = [
   { name: "index", title: "Home", sf: { default: "house", selected: "house.fill" }, md: "home" },
   { name: "scan", title: "Scan", sf: { default: "barcode.viewfinder", selected: "barcode.viewfinder" }, md: "barcode_scanner" },
-  { name: "shops", title: "My Shops", sf: { default: "bag", selected: "bag.fill" }, md: "shopping_bag", centre: true },
+  { name: "shops", title: "Shop", sf: { default: "bag", selected: "bag.fill" }, md: "shopping_bag", centre: true },
   { name: "agent", title: "Agent", sf: { default: "sparkles", selected: "sparkles" }, md: "auto_awesome" },
   { name: "account", title: "Me", sf: { default: "person", selected: "person.fill" }, md: "person" },
 ];
