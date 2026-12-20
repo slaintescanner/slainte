@@ -3,6 +3,7 @@ import { useState } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { AppleButton } from "@/components/AppleButton";
 import { GoogleButton } from "@/components/GoogleButton";
 import { ScreenTitle } from "@/components/ScreenTitle";
 import { Button } from "@/components/ui/Button";
@@ -61,17 +62,17 @@ function SignInForm({ initial }: { initial: Mode }) {
     }
   };
 
-  const google = async () => {
+  // The same Google and Apple sign-in as the site, so an existing account comes back with its scans and Sláinte+.
+  const social = async (provider: "google" | "apple") => {
     if (busy) return;
     setBusy(true);
     setNote(null);
-    // The same Google sign-in as the site, so an existing Google account comes back with its scans and Sláinte+.
-    const result = await lovable.auth.signInWithOAuth("google");
+    const result = await lovable.auth.signInWithOAuth(provider);
     setBusy(false);
     if (!result.error) return;
     // Closing the browser is a change of mind, not a failure.
     if (result.error instanceof NativeSignInError && result.error.code === "cancelled") return;
-    setNote({ text: "Google sign-in did not complete. Please try again.", bad: true });
+    setNote({ text: `${provider === "apple" ? "Apple" : "Google"} sign-in did not complete. Please try again.`, bad: true });
   };
 
   const title = mode === "signup" ? "Create your account" : mode === "forgot" ? "Reset your password" : "Welcome back";
@@ -128,7 +129,8 @@ function SignInForm({ initial }: { initial: Mode }) {
               <Text className="text-[13px] text-muted-foreground">or</Text>
               <View className="h-px flex-1 bg-border" />
             </View>
-            <GoogleButton disabled={busy} onPress={google} />
+            <GoogleButton disabled={busy} onPress={() => void social("google")} />
+            <AppleButton disabled={busy} onPress={() => void social("apple")} />
           </>
         )}
         <Button variant="ghost" onPress={() => (setMode(mode === "signin" ? "signup" : "signin"), setNote(null))}>

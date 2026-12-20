@@ -9,6 +9,7 @@ import { useToast } from "@/components/ui/Toast";
 import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/lib/account";
 import { ApiError, deleteMyAccount } from "@/lib/api.gen";
+import { disconnectApple } from "@/lib/apple-disconnect";
 import { readable } from "@/lib/layout";
 import { type AppLink, openLink } from "@/lib/links";
 import { symbolProps } from "@/lib/symbols";
@@ -65,9 +66,18 @@ function SignedIn({ email }: { email: string | null }) {
     setDeleting(true);
     setProblem(null);
     try {
+      const { data } = await supabase.auth.getSession();
+      const providers: unknown = data.session?.user.app_metadata["providers"];
+      const usedApple = Array.isArray(providers) && providers.includes("apple");
       await deleteMyAccount();
+      // Apple accounts also get the page that disconnects Sláinte from their Apple account.
+      if (usedApple) await disconnectApple();
       await signOut();
-      toast.show({ message: "Your account was deleted" });
+      toast.show({
+        message: usedApple
+          ? "Your account was deleted. You can also remove Sláinte under Sign in with Apple in your Apple Account settings."
+          : "Your account was deleted",
+      });
     } catch (error) {
       setProblem(
         error instanceof ApiError && error.status === 409
