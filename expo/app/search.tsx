@@ -1,4 +1,4 @@
-import { Stack } from "expo-router";
+import { Stack, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { FlatList, KeyboardAvoidingView, Platform, Text, View } from "react-native";
 
@@ -17,7 +17,9 @@ type State = { status: "idle" | "loading" | "failed" } | { status: "done"; produ
 export default function SearchScreen() {
   const insets = useSafeAreaInsets();
   const c = useThemeColors();
-  const [query, setQuery] = useState("");
+  // Opened from a shop page that could not be scored, with that product's name already typed.
+  const { q } = useLocalSearchParams<{ q?: string }>();
+  const [query, setQuery] = useState(q ?? "");
   const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState<State>({ status: "idle" });
   const term = query.trim();

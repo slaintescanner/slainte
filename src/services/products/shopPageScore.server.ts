@@ -1,5 +1,5 @@
 import type { z } from "zod/v4";
-import type { PhoneProduct, SwapCard } from "@/lib/api-schemas/product";
+import type { PhoneProduct, ProductCard, SwapCard } from "@/lib/api-schemas/product";
 import { mapOffProduct } from "./openFoodFactsAdapter";
 import { isPetFood } from "./petFood";
 import { canConfirmShopProduct } from "@/services/recommend/shopStock";
@@ -16,6 +16,8 @@ export type ShopPageInput = {
   text?: string | undefined;
   /** True when the page's own data says it is a product page. */
   product?: boolean | undefined;
+  /** Look the product up by the name the page gives it, for a page with no label to read. */
+  byName?: boolean | undefined;
 };
 
 type Phone = z.input<typeof PhoneProduct>;
@@ -36,6 +38,10 @@ export type ShopPageScore = {
   swapInShop: boolean | null;
   /** Where to find the swap in this shop: its page there when known, otherwise the shop's search. */
   swapUrl: string | null;
+  /** True when the product was found by the page's name, not by a link, a barcode or its label. */
+  byName?: boolean;
+  /** Scored catalogue products with nearly the same name, when the name alone did not settle it. */
+  near?: z.input<typeof ProductCard>[];
 };
 
 const NONE = { basis: null, barcode: null, name: null, brand: null, imageUrl: null, score: null, band: null, headline: null, summary: null, swap: null, swapInShop: null, swapUrl: null };
@@ -57,14 +63,15 @@ function barcodesFrom(gtins: string[] | undefined): string[] {
  * The Sláinte Score for the product page open in a shop, and its best swap. Order: a page already
  * linked to a catalogue product, then the barcode the page states, then the ingredient list and
  * per 100 g table the page shows, scored by the same code as a scanned label. A page that states
- * neither is left unscored: nothing is inferred from the name or the photo.
+ * neither is left unscored by this path. Asked with byName, it instead finds the product whose
+ * name the page states, in the catalogue and Open Food Facts: an exact name only, never a guess.
  */
 export async function scoreShopPage(input: ShopPageInput, country: string): Promise<ShopPageScore> {
   const shop = shopOfUrl(input.url);
   const page = shopPageKey(input.url);
   // A product page is one of the shop's known product addresses, or a page of that shop whose
   // own data says it is a product and that came with its text.
-  if (!shop || (!page && !(input.product && input.text))) return { status: "not_product", ...NONE };
+  if (!shop || (!page && !(input.product && (input.text || input.byName)))) return { status: "not_product", ...NONE };
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { toPhoneProduct } = await import("./phoneProduct.server");
   const { toSwapCard } = await import("./phoneSwap.server");
@@ -123,7 +130,17 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
   };
 
   const { barcodeForShopPage } = await import("./shopPage.server");
-  const linked = page ? await barcodeForShopPage(input.url) : null;
+  const linked = page && !input.byName ? await barcodeForShopPage(input.url) : null;
+  if (input.byName) {
+    const named = shopPageProductName(input.name ?? "");
+    if (named.length < 4) return { status: "unscored", ...NONE };
+    const { findByName } = await import("./shopNameMatch.server");
+    const { toProductCard } = await import("./phoneProduct.server");
+    const found = await findByName({ name: named, brand: input.brand });
+    const scored = found.product ? await done(found.product, "catalogue") : null;
+    if (scored) return { ...scored, byName: true };
+    return { status: "unscored", ...NONE, name: named, near: found.near.map(toProductCard) };
+  }
   const stated = barcodesFrom(input.gtins);
   const known = [...(linked ? [linked] : []), ...stated];
   if (known.length) {

@@ -15,7 +15,7 @@ import {
 import { getProduct, getShopPage, scoreShopPage, type ScoreShopPageOutput } from "@/lib/api.gen";
 import { bandColor, bandInk } from "@/lib/bands";
 import { siteLabel } from "@/lib/shop-address";
-import { setShopResult, type ShopResult, takeShopVisit } from "@/lib/shop-result";
+import { setShopMiss, setShopResult, type ShopResult, takeShopVisit } from "@/lib/shop-result";
 import { shopById } from "@/lib/shops";
 import { symbolProps } from "@/lib/symbols";
 import { barShadow } from "@/lib/tabs";
@@ -24,8 +24,9 @@ import { useThemeColors } from "@/lib/theme";
 // One shop's own website inside Sláinte. The site is not changed: Sláinte adds only the top bar
 // and the floating bubble. Every product page is scored the moment its label shows: from the
 // catalogue when the page is a product Sláinte already holds, otherwise from the ingredients and
-// nutrition the page itself states. A page that states neither says "Check product"; no score is
-// ever guessed.
+// nutrition the page itself states. A page that states neither is looked up by its name, in the
+// catalogue and Open Food Facts together. Only when that finds no exact product does the bubble
+// say "Check product"; no score is ever guessed.
 const samePage = (a: string, b: string) => a.split(/[?#]/)[0] === b.split(/[?#]/)[0];
 
 function toResult(r: ScoreShopPageOutput): ShopResult | null {
@@ -33,6 +34,7 @@ function toResult(r: ScoreShopPageOutput): ShopResult | null {
   return {
     barcode: r.barcode,
     fromPage: r.basis === "page",
+    byName: r.byName === true,
     score: r.score,
     band: r.band,
     name: r.name,
@@ -89,10 +91,13 @@ export default function ShopBrowser() {
   // Score the open page at once, without waiting for it to finish loading. Two things run side
   // by side: the address alone, which answers straight away for a product Sláinte already holds,
   // and each report the page sends of its own label, scored the moment it arrives. A fuller
-  // report replaces an earlier one. Any failure leaves "Check product".
+  // report replaces an earlier one. A page still unscored a moment later is looked up by its
+  // name, once; a score from the page's own label always replaces one found by name. Any failure
+  // leaves "Check product".
   useEffect(() => {
     setMatch(null);
     setShopResult(null);
+    setShopMiss(null);
     setLooking(true);
     if (!/^https?:/i.test(address)) {
       setLooking(false);
@@ -102,13 +107,17 @@ export default function ShopBrowser() {
     const patience = shopWebAvailable ? 4000 : 0;
     let stale = false;
     let held = false;
+    let rank = 0;
+    let named: ReturnType<typeof setTimeout> | null | undefined;
     let busy = false;
     let waiting = 0;
     let next: ShopPageDetails | null = null;
     const show = (result: ShopResult | null) => {
       // A product Sláinte already holds is never replaced by a reading of the page.
-      if (stale || !result || (held && result.fromPage)) return;
-      held = !result.fromPage;
+      const level = result ? (result.byName ? 1 : result.fromPage ? 2 : 3) : 0;
+      if (stale || !result || level < rank) return;
+      rank = level;
+      held = level === 3;
       setMatch(result);
       setShopResult(result);
       setLooking(false);
@@ -145,8 +154,33 @@ export default function ShopBrowser() {
       busy = false;
       settle();
     };
+    const byName = async () => {
+      named = null;
+      const d = latest.current;
+      if (stale || rank > 0 || !d || !d.name || !samePage(d.url, address)) return;
+      waiting += 1;
+      try {
+        const r = await scoreShopPage({
+          url: address,
+          name: d.name.slice(0, 400),
+          brand: d.brand.slice(0, 200),
+          product: d.product,
+          byName: true,
+        });
+        if (r.status === "unscored" && !stale && rank === 0) setShopMiss({ name: r.name ?? d.name, near: r.near ?? [] });
+        show(toResult(r));
+      } catch {
+        // Leaves "Check product".
+      } finally {
+        waiting -= 1;
+        settle();
+      }
+    };
     feed.current = (d) => {
       if (held || !samePage(d.url, address)) return;
+      // The label gets a head start; the name is only asked about when it has not scored.
+      if (d.name && named === undefined) named = setTimeout(() => void byName(), Math.max(0, 1200 - (Date.now() - started)));
+      if (!d.text && d.gtins.length === 0) return;
       next = d;
       void run();
     };
@@ -167,6 +201,7 @@ export default function ShopBrowser() {
               band: product.band,
               name: product.name,
               brand: product.brand,
+              byName: false,
               imageUrl: product.imageUrl,
               headline: product.headline,
               summary: product.summary,
@@ -188,6 +223,7 @@ export default function ShopBrowser() {
     return () => {
       stale = true;
       clearTimeout(timer);
+      if (named) clearTimeout(named);
       feed.current = null;
     };
   }, [address]);

@@ -104,3 +104,31 @@ export async function searchOpenFoodFacts(input: {
     provides,
   };
 }
+
+/**
+ * Irish records whose brand or name carry the given words, for a caller that judges the names
+ * itself. Open Food Facts limits how often it may be searched, so a refusal is an empty list.
+ */
+export async function searchOpenFoodFactsNames(terms: string, timeoutMs = 5000): Promise<{ code: string; name: string; brand: string }[]> {
+  if (terms.trim().length < 4) return [];
+  const url = new URL("https://world.openfoodfacts.org/cgi/search.pl");
+  url.searchParams.set("search_terms", terms.trim());
+  url.searchParams.set("search_simple", "1");
+  url.searchParams.set("action", "process");
+  url.searchParams.set("json", "1");
+  url.searchParams.set("page_size", "20");
+  url.searchParams.set("lc", "en");
+  url.searchParams.set("cc", "ie");
+  url.searchParams.set("tagtype_0", "countries");
+  url.searchParams.set("tag_contains_0", "contains");
+  url.searchParams.set("tag_0", "ireland");
+  url.searchParams.set("fields", "code,product_name,product_name_en,brands");
+  const response = await fetch(url, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(timeoutMs) });
+  if (!response.ok) return [];
+  const payload = (await response.json()) as { products?: SearchProduct[] };
+  return (payload.products ?? []).map((p) => ({
+    code: String(p.code ?? ""),
+    name: p.product_name_en || p.product_name || "",
+    brand: p.brands ?? "",
+  }));
+}

@@ -2,11 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/v4";
 
 import { apiHandlers, apiPost } from "@/lib/api-route";
-import { Band, SwapCard } from "@/lib/api-schemas/product";
+import { Band, ProductCard, SwapCard } from "@/lib/api-schemas/product";
 
 // The phone's shop browser sends what the open product page states (its name, any barcode in its
 // product data and its visible text) and gets the Sláinte Score and the best swap back. The text
-// is read for the label and thrown away: nothing from the page is stored.
+// is read for the label and thrown away: nothing from the page is stored. With byName the phone
+// asks for the product the page names, for a page that prints no label.
 export const Route = createFileRoute("/api/public/app/shop-score")({
   server: {
     handlers: apiHandlers(
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/api/public/app/shop-score")({
           gtins: z.array(z.string().max(40)).max(8).optional(),
           text: z.string().max(60000).optional(),
           product: z.boolean().optional(),
+          byName: z.boolean().optional(),
         }),
         output: z.object({
           status: z.enum(["scored", "unscored", "not_product"]),
@@ -34,6 +36,8 @@ export const Route = createFileRoute("/api/public/app/shop-score")({
           swap: SwapCard.nullable(),
           swapInShop: z.boolean().nullable().optional(),
           swapUrl: z.string().nullable().optional(),
+          byName: z.boolean().optional(),
+          near: z.array(ProductCard).max(4).optional(),
         }),
         handler: async ({ input, request }) => {
           const { scoreShopPage } = await import("@/services/products/shopPageScore.server");

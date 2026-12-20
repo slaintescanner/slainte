@@ -2,7 +2,8 @@
 // and reports what it states about its product: the name, any barcode in the page's own product
 // data and its text, so Sláinte can find the ingredient list and nutrition table. It reports the
 // instant a label shows up, wherever it sits: the page, a drawer or pop-up over it, or a section
-// the shop keeps folded away. It does not wait for the page to finish loading, and it follows
+// the shop keeps folded away. A page that shows no label still reports its name once, a moment
+// after it opens, so the product can be looked up by name. It does not wait for the page to finish loading, and it follows
 // moves between products that do not reload the page. The only thing it ever touches is a closed
 // "Ingredients" or "Nutrition" section whose text the shop has not put on the page yet, which it
 // opens once. Injecting it again is safe: the copy already running just looks again.
@@ -103,6 +104,8 @@ export const WATCH_SHOP_PAGE = `(function () {
     // Nothing to read after the page has had a moment: open a closed label section, once.
     if (!(now & 2) && text.length > 400 && Date.now() - born > 1200) open();
     var grew = (now & 6) && Math.abs(text.length - size) > Math.max(200, size * 0.15);
+    // No label after a moment: the name alone still goes out, once.
+    if (Date.now() - born > 1500) now |= 8;
     if (!force && !(now & ~mask) && !grew) return;
     if (!now && !force) return;
     // A product opened in a pop-up over a list is named by the pop-up, never by a cookie notice.
@@ -123,7 +126,7 @@ export const WATCH_SHOP_PAGE = `(function () {
       brand: own ? String(d.brand || "").slice(0, 200) : "",
       gtins: own ? d.gtins.slice(0, 8) : [],
       product: d.product,
-      text: trimmed(text)
+      text: now === 8 ? "" : trimmed(text)
     });
   }
   function soon() {

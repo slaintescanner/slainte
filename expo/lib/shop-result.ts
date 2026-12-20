@@ -6,6 +6,8 @@ export type ShopResult = {
   /** Null when the score comes from the label the shop page states, not a catalogue product. */
   barcode: string | null;
   fromPage: boolean;
+  /** True when the product was found by the page's name: the page lists no label of its own. */
+  byName: boolean;
   score: number;
   band: Band | null;
   name: string;
@@ -29,6 +31,29 @@ export function setShopResult(result: ShopResult | null) {
 
 export function shopResult(): ShopResult | null {
   return current;
+}
+
+/** A product page Sláinte could not score: the name it gives and catalogue products named much like it. */
+export type ShopMiss = { name: string; near: NonNullable<ScoreShopPageOutput["near"]> };
+let miss: ShopMiss | null = null;
+
+export function setShopMiss(next: ShopMiss | null) {
+  miss = next;
+}
+
+export function shopMiss(): ShopMiss | null {
+  return miss;
+}
+
+/** A shop's product name as a catalogue search: no pack size, no shop name after it. */
+export function searchTerm(name: string): string {
+  return name
+    .replace(/\s+[|:-]\s+.*$/, "")
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/\b\d+(?:[.,]\d+)?\s*(?:kg|g|ml|cl|l|pack|pk|piece|pieces|bags)?\b/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 80);
 }
 
 // The sheet asks the shop browser behind it to go to another page of the shop.
