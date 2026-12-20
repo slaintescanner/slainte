@@ -103,6 +103,7 @@ export default function RootLayout() {
                           <Stack.Screen name="(tabs)" />
                           <Stack.Screen name="history" />
                           <Stack.Screen name="search" />
+                          <Stack.Screen name="settings" />
                           <Stack.Screen name="product/[barcode]" />
                           <Stack.Screen name="alternatives/[barcode]" />
                           <Stack.Screen name="plus/insights" />

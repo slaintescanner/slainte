@@ -1,8 +1,9 @@
 import { router } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Share, Text, View } from "react-native";
 
+import { MenuRow } from "@/components/MenuRow";
 import { ScreenTitle } from "@/components/ScreenTitle";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
@@ -11,52 +12,24 @@ import { useAccount } from "@/lib/account";
 import { ApiError, deleteMyAccount } from "@/lib/api.gen";
 import { disconnectApple } from "@/lib/apple-disconnect";
 import { readable } from "@/lib/layout";
-import { type AppLink, openLink } from "@/lib/links";
 import { symbolProps } from "@/lib/symbols";
 import { useTabInsets } from "@/lib/tab-insets";
-import { hairline, useThemeColors } from "@/lib/theme";
+import { useThemeColors } from "@/lib/theme";
 
 // Signs out this phone only: the default would also end the person's session on the site and their other devices.
 async function signOut() {
   await supabase.auth.signOut({ scope: "local" });
 }
 
-function Row({ label, detail, onPress, last }: { label: string; detail?: string | undefined; onPress: () => void; last?: boolean }) {
-  const c = useThemeColors();
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={detail ? `${label}, ${detail}` : label}
-      onPress={onPress}
-      className="min-h-[52px] flex-row items-center gap-item border-border px-inset active:bg-secondary"
-      style={{ borderBottomWidth: last ? 0 : hairline }}
-    >
-      <Text className="flex-1 text-[17px] text-foreground">{label}</Text>
-      {detail ? <Text className="text-[15px] text-muted-foreground">{detail}</Text> : null}
-      <SymbolView {...symbolProps("chevron.right", { android: "chevron_right" })} tintColor={c.mutedForeground} size={16} />
-    </Pressable>
-  );
-}
-
-function AccountLinks() {
-  const toast = useToast();
-  const open = (link: AppLink) => {
-    void openLink(link).then((ok) => {
-      if (!ok) toast.show({ message: "That page could not be opened" });
-    });
-  };
-  return (
-    <View className="mx-margin overflow-hidden rounded-card bg-card">
-      <Row label="How scores work" onPress={() => open("methodology")} />
-      <Row label="Privacy" onPress={() => open("privacy")} />
-      <Row label="Terms" onPress={() => open("terms")} />
-      <Row label="Contact us" onPress={() => open("contact")} last />
-    </View>
-  );
+// Opens the phone's own share sheet with the site's address. Nothing is sent until the person picks where.
+function invite() {
+  const url = "https://tryslainte.ie";
+  void Share.share(Platform.OS === "ios" ? { url } : { message: url }).catch(() => {});
 }
 
 function SignedIn({ email }: { email: string | null }) {
   const toast = useToast();
+  const c = useThemeColors();
   const { membership, membershipLoading } = useAccount();
   const [confirming, setConfirming] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -91,19 +64,32 @@ function SignedIn({ email }: { email: string | null }) {
 
   return (
     <View>
+      <View className="flex-row justify-end px-margin">
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Settings"
+          onPress={() => router.push("/settings")}
+          className="h-[44px] w-[44px] items-center justify-center rounded-full bg-card active:bg-secondary"
+        >
+          <SymbolView {...symbolProps("gearshape", { android: "settings" })} tintColor={c.primary} size={22} />
+        </Pressable>
+      </View>
       <ScreenTitle title="Account" lead={email ?? undefined} />
       <View className="mx-margin mb-group overflow-hidden rounded-card bg-card">
-        <Row label="Dashboard" onPress={() => router.navigate("/")} />
-        <Row label="History" onPress={() => router.push("/history")} />
-        <Row
+        <MenuRow label="Dashboard" onPress={() => router.navigate("/")} />
+        <MenuRow label="History" onPress={() => router.push("/history")} />
+        <MenuRow
           label="Sláinte+"
           detail={membershipLoading ? undefined : membership?.isMember ? "Member" : "Not a member"}
           onPress={() => router.navigate("/plus")}
           last
         />
       </View>
-      <View className="mb-group">
-        <AccountLinks />
+      <View className="mx-margin mb-group gap-item rounded-card bg-card p-inset">
+        <Text className="text-[17px] text-foreground">Know someone who’d give Sláinte a go?</Text>
+        <Button variant="tinted" className="rounded-full" onPress={invite}>
+          Invite a friend
+        </Button>
       </View>
       <View className="mx-margin gap-item">
         <Button variant="tinted" className="min-h-[52px] rounded-full" onPress={() => void signOut()}>
@@ -142,7 +128,7 @@ function SignedIn({ email }: { email: string | null }) {
   );
 }
 
-// The site's Account menu: dashboard, history, Sláinte+ and sign out. Only signed-in people reach it.
+// The site's Account menu: dashboard, history, Sláinte+, inviting a friend and sign out; the gear opens Settings. Only signed-in people reach it.
 export default function AccountScreen() {
   const pad = useTabInsets();
   const { loading, signedIn, email } = useAccount();
@@ -153,7 +139,7 @@ export default function AccountScreen() {
         className="bg-background"
         contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ ...readable, paddingTop: pad.top + 32, paddingBottom: pad.bottom + 32 }}
+        contentContainerStyle={{ ...readable, paddingTop: pad.top + 8, paddingBottom: pad.bottom + 32 }}
       >
         {loading || !signedIn ? (
           <View className="mx-margin gap-item rounded-[28px] bg-card p-margin">
