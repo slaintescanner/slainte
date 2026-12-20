@@ -1,42 +1,21 @@
 import { Image } from "expo-image";
 import { SymbolView } from "expo-symbols";
-import { ScrollView, Text, View } from "react-native";
+import { router } from "expo-router";
+import { Pressable, ScrollView, Text, View } from "react-native";
 
 import { ScreenTitle } from "@/components/ScreenTitle";
 import { bandColor, bandInk } from "@/lib/bands";
 import { readable } from "@/lib/layout";
+import { siteLabel } from "@/lib/shop-address";
+import { SHOPS } from "@/lib/shops";
 import { symbolProps } from "@/lib/symbols";
 import { useTabInsets } from "@/lib/tab-insets";
 import { useThemeColors } from "@/lib/theme";
 
-// Each shop's own logo, unaltered, on a white plate so it reads the same in light and dark.
-// width / height of each file, so every logo is drawn at its true shape.
-const SHOPS = [
-  [
-    {
-      name: "Dunnes Stores",
-      logo: require("../../assets/shops/dunnes.svg"),
-      ratio: 581.51 / 171.74,
-    },
-    { name: "Tesco", logo: require("../../assets/shops/tesco.svg"), ratio: 678 / 192.46 },
-  ],
-  [
-    {
-      name: "SuperValu",
-      logo: require("../../assets/shops/supervalu.svg"),
-      ratio: 591.58 / 132.01,
-    },
-    { name: "Aldi", logo: require("../../assets/shops/aldi.svg"), ratio: 82.4 / 98.9 },
-  ],
-  [
-    { name: "Boots", logo: require("../../assets/shops/boots.svg"), ratio: 250 / 133 },
-    { name: "Amazon", logo: require("../../assets/shops/amazon.svg"), ratio: 603 / 182 },
-  ],
-];
+const ROWS = [SHOPS.slice(0, 2), SHOPS.slice(2, 4), SHOPS.slice(4, 6)];
 const PLATE = { width: 120, height: 44 };
 
-// The shops that will open inside Sláinte. None of them is active yet, so the tiles are not buttons,
-// and the Browse Web bar is a picture of what is coming, not a control.
+// Each tile opens that shop's own Irish website inside Sláinte. The Browse Web bar is a picture of what is coming, not a control.
 export default function ShopsScreen() {
   const pad = useTabInsets();
   const c = useThemeColors();
@@ -52,16 +31,17 @@ export default function ShopsScreen() {
     >
       <ScreenTitle title="My Shops" lead="Your usual shops, inside Sláinte." />
       <View className="mx-margin gap-item">
-        {SHOPS.map((row) => (
+        {ROWS.map((row) => (
           <View key={row[0].name} className="flex-row gap-item">
             {row.map((shop) => {
               const h = Math.min(PLATE.height, PLATE.width / shop.ratio);
               return (
-                <View
-                  key={shop.name}
-                  accessible
-                  accessibilityLabel={`${shop.name}, coming soon`}
-                  className="min-h-[116px] flex-1 items-center justify-center gap-stack rounded-card border border-border bg-card p-item"
+                <Pressable
+                  key={shop.id}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Open ${shop.name}`}
+                  onPress={() => router.push({ pathname: "/shop/[id]", params: { id: shop.id } })}
+                  className="min-h-[116px] flex-1 items-center justify-center gap-stack rounded-card border border-border bg-card p-item active:opacity-70"
                 >
                   <View
                     className="w-full items-center justify-center rounded-[12px] bg-white px-[10px]"
@@ -73,8 +53,10 @@ export default function ShopsScreen() {
                       style={{ height: h, width: h * shop.ratio }}
                     />
                   </View>
-                  <Text className="text-center text-[13px] text-muted-foreground">Coming soon</Text>
-                </View>
+                  <Text className="text-center text-[13px] text-muted-foreground" numberOfLines={1}>
+                    {siteLabel(shop.url)}
+                  </Text>
+                </Pressable>
               );
             })}
           </View>

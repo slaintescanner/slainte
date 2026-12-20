@@ -48,7 +48,9 @@ function findHomeRoute(routeFiles: string[]): string | undefined {
   const group = groups[0];
   // Expo Router splits an array group such as "(home,search)" into routes named per member.
   if (group?.includes(",")) return undefined;
-  return routeFiles.some((file) => file.startsWith(`./${group}/_layout.`)) ? group : `${group}/index`;
+  return routeFiles.some((file) => file.startsWith(`./${group}/_layout.`))
+    ? group
+    : `${group}/index`;
 }
 
 export const unstable_settings = {
@@ -109,6 +111,17 @@ export default function RootLayout() {
                           <Stack.Screen name="plus/index" />
                           <Stack.Screen name="plus/insights" />
                           <Stack.Screen name="plus/swaps" />
+                          <Stack.Screen name="shop/[id]" />
+                          <Stack.Screen
+                            name="shop-check"
+                            options={{
+                              presentation: "formSheet",
+                              sheetAllowedDetents: "fitToContents",
+                              sheetGrabberVisible: true,
+                              headerShown: true,
+                              title: "Check product",
+                            }}
+                          />
                         </Stack.Protected>
                         {/* The way in: only without a session. Signing in lands on Home. */}
                         <Stack.Protected guard={!signedIn} redirectTo="(tabs)">
