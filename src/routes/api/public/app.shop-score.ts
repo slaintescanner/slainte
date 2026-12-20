@@ -18,6 +18,7 @@ export const Route = createFileRoute("/api/public/app/shop-score")({
           brand: z.string().max(200).optional(),
           gtins: z.array(z.string().max(40)).max(8).optional(),
           text: z.string().max(60000).optional(),
+          product: z.boolean().optional(),
         }),
         output: z.object({
           status: z.enum(["scored", "unscored", "not_product"]),
@@ -31,6 +32,8 @@ export const Route = createFileRoute("/api/public/app/shop-score")({
           headline: z.string().nullable(),
           summary: z.string().nullable(),
           swap: SwapCard.nullable(),
+          swapInShop: z.boolean().nullable().optional(),
+          swapUrl: z.string().nullable().optional(),
         }),
         handler: async ({ input, request }) => {
           const { scoreShopPage } = await import("@/services/products/shopPageScore.server");

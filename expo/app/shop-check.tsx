@@ -5,17 +5,18 @@ import { ScrollView, Text, View } from "react-native";
 import { ScoreRing } from "@/components/ScoreRing";
 import { SwapRow } from "@/components/SwapCard";
 import { Button } from "@/components/ui/Button";
-import { shopResult } from "@/lib/shop-result";
+import { requestShopVisit, shopResult } from "@/lib/shop-result";
 
 // The sheet behind the floating bubble. For a scored page it shows the score, where it came from,
 // and the best alternative. For a page with no label to read it says so and offers the scanner;
 // it never shows a score it does not have.
 export default function ShopCheck() {
-  const { shop } = useLocalSearchParams<{ shop?: string }>();
+  const { shop, shopId } = useLocalSearchParams<{ shop?: string; shopId?: string }>();
   const [result] = useState(shopResult);
 
   if (result) {
-    const { barcode, swap } = result;
+    const { barcode, swap, swapUrl } = result;
+    const here = shop ?? "this shop";
     return (
       <ScrollView className="bg-background" contentInsetAdjustmentBehavior="automatic">
         <View className="items-center gap-item p-margin">
@@ -53,15 +54,29 @@ export default function ShopCheck() {
               Better alternative
             </Text>
             {swap ? (
-              <View className="gap-inline">
+              <View className="gap-stack">
                 <SwapRow swap={swap} />
                 <Text className="text-[13px] text-muted-foreground" style={{ lineHeight: 18 }}>
-                  Sláinte can’t tell yet whether {shop ?? "this shop"} stocks it.
+                  {result.swapInShop
+                    ? `Sold in ${here}.`
+                    : `Sláinte hasn’t seen this one on the ${here} website yet. Search the shop to check it’s on the shelf.`}
                 </Text>
+                {swapUrl ? (
+                  <Button
+                    variant="tinted"
+                    className="rounded-full"
+                    onPress={() => {
+                      requestShopVisit(swapUrl);
+                      router.back();
+                    }}
+                  >
+                    {`Find it in ${here}`}
+                  </Button>
+                ) : null}
               </View>
             ) : (
               <Text className="text-[15px] text-muted-foreground" style={{ lineHeight: 21 }}>
-                Sláinte has no higher-scoring product of the same type yet.
+                Sláinte has no higher-scoring product of the same type for {here} yet.
               </Text>
             )}
           </View>
@@ -82,7 +97,10 @@ export default function ShopCheck() {
                 variant="tinted"
                 className="rounded-full"
                 onPress={() =>
-                  router.replace({ pathname: "/alternatives/[barcode]", params: { barcode } })
+                  router.replace({
+                    pathname: "/alternatives/[barcode]",
+                    params: { barcode, ...(shopId && shop ? { shop: shopId, shopName: shop } : {}) },
+                  })
                 }
               >
                 More alternatives
@@ -101,12 +119,13 @@ export default function ShopCheck() {
     <ScrollView className="bg-background" contentInsetAdjustmentBehavior="automatic">
       <View className="gap-item p-margin">
         <Text className="text-[17px] text-foreground" style={{ lineHeight: 23 }}>
-          Sláinte couldn’t score this page{shop ? ` on the ${shop} website` : ""}. It scores a
-          product page from the ingredients and nutrition the shop lists, and this page doesn’t
-          list them.
+          Sláinte hasn’t found an ingredient list on this page
+          {shop ? ` of the ${shop} website` : ""}, so there is no score to show.
         </Text>
         <Text className="text-[15px] text-muted-foreground" style={{ lineHeight: 21 }}>
-          Open another product, or scan the barcode or search for this one.
+          If the shop keeps the ingredients behind a button, open them and the score appears by
+          itself. Food also needs its nutrition per 100 g. Otherwise scan the barcode or search
+          for this one.
         </Text>
         <Button className="rounded-full" onPress={() => router.dismissTo("/scan")}>
           Scan a product

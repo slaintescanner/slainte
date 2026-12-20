@@ -24,6 +24,8 @@ import {
 } from "./engine";
 import { crispShelf } from "@/services/products/crispCategory";
 import { isIrishProduct } from "@/services/products/irish";
+import type { ShopId } from "@/services/products/shopPage";
+import { offeredInShop, shopStock } from "./shopStock";
 import { IRISH_PROTEIN_ORIGINAL, IRISH_PROTEIN_CANDIDATES, qualifiesIrishProteinSwap, diverseProteinSwaps } from "./irishProteinSwaps";
 export type { Swap } from "./engine";
 
@@ -165,8 +167,9 @@ export type SwapResult = {
 /** Own brands of shops with no Irish stores; hidden from Irish shoppers when an alternative exists. */
 const NOT_IN_IRELAND = /\b(asda|sainsbury'?s?|morrisons|waitrose|co-?op|great value|kroger|walmart|carrefour|auchan|leclerc|intermarch[eé])\b/i;
 
-export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS, country = "IE"): Promise<SwapResult> {
-  if (barcode === IRISH_PROTEIN_ORIGINAL && country === "IE") {
+/** `shop` keeps the swaps to what that in-app shop sells, for someone browsing its website. */
+export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS, country = "IE", shop: ShopId | null = null): Promise<SwapResult> {
+  if (barcode === IRISH_PROTEIN_ORIGINAL && country === "IE" && !shop) {
     const ctx = await context(db);
     const shelf = ctx.categories.find((c) => c.slug === "protein_bars" && c.root === "bars")
       ?? ctx.categories.find((c) => c.slug === "protein_bars");
@@ -200,14 +203,14 @@ export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS, coun
       }
     }
   }
-  return rankSwaps(db, await ensureProfile(db, barcode), barcode, limit, country);
+  return rankSwaps(db, await ensureProfile(db, barcode), barcode, limit, country, shop);
 }
 
 /**
  * Swaps for a product that is not in the catalogue yet, such as a label read from a shop's
  * product page. Same shelf, scoring and ranking as findSwaps; nothing is saved.
  */
-export async function findSwapsForProduct(db: Db, product: Product, limit = MAX_SWAPS, country = "IE"): Promise<SwapResult> {
+export async function findSwapsForProduct(db: Db, product: Product, limit = MAX_SWAPS, country = "IE", shop: ShopId | null = null): Promise<SwapResult> {
   const ctx = await context(db);
   const match = categorise(product, ctx.categories);
   const profile = profileOf(product);
@@ -226,10 +229,10 @@ export async function findSwapsForProduct(db: Db, product: Product, limit = MAX_
         nutrition_profile: profile,
       }
     : null;
-  return rankSwaps(db, original, "", limit, country);
+  return rankSwaps(db, original, "", limit, country, shop);
 }
 
-async function rankSwaps(db: Db, original: Stored | null, barcode: string, limit: number, country: string): Promise<SwapResult> {
+async function rankSwaps(db: Db, original: Stored | null, barcode: string, limit: number, country: string, shop: ShopId | null = null): Promise<SwapResult> {
   // Only offer swaps when we're sure which shelf the product is on.
   if (!original || !original.subcategory_id || original.slainte_score === null || original.category_confidence !== "high") {
     return { status: "no_shelf", shelf: null, original: null, swaps: [] };
@@ -254,7 +257,8 @@ async function rankSwaps(db: Db, original: Stored | null, barcode: string, limit
       .gte("slainte_score", (original.slainte_score ?? 0) + (strict ? MIN_SCORE_GAIN : 1))
       .neq("barcode", barcode);
     if (strict) q = q.eq("category_confidence", "high");
-    const { data } = await q.order("slainte_score", { ascending: false }).limit(strict ? 80 : 150);
+    // A shop's shelf is a small part of the catalogue, so look further down the list for it.
+    const { data } = await q.order("slainte_score", { ascending: false }).limit(shop ? 300 : strict ? 80 : 150);
     const seen = new Set<string>();
     return ((data ?? []) as Stored[])
       .filter((c) => c.nutrition_profile && sameSwapKind(origProfile, c.nutrition_profile, crispComparison))
@@ -287,11 +291,33 @@ async function rankSwaps(db: Db, original: Stored | null, barcode: string, limit
   const local = country === "IE" ? candidates.filter((c) => !NOT_IN_IRELAND.test(c.brand ?? "")) : candidates;
   if (local.length > 0) candidates = local;
 
+  // In a shop, only what that shop sells: its own brands and products scored on its own site
+  // first, then brands it is not known to lack. Another retailer's own brand is never offered,
+  // and there is no falling back to the wider catalogue when nothing is left.
+  const seenIn = new Map<string, string | null>();
+  if (shop) {
+    const ids = candidates.map((c) => c.id).filter(Boolean);
+    const pages = await Promise.all(
+      Array.from({ length: Math.ceil(ids.length / 100) }, (_, i) =>
+        db.from("recommendation_product_retailers").select("product_id, retailer_url").eq("retailer", shop).in("product_id", ids.slice(i * 100, i * 100 + 100)),
+      ),
+    );
+    for (const { data } of pages) {
+      for (const row of (data ?? []) as { product_id: string; retailer_url: string | null }[]) seenIn.set(row.product_id, row.retailer_url);
+    }
+    candidates = candidates
+      .filter((c) => offeredInShop(shop, c.brand, seenIn.has(c.id), shelf?.root ?? ""))
+      // A pack with a barcode from outside Ireland and Britain is rarely on an Irish shelf.
+      .filter((c) => shop === "amazon" || c.irish_available || isIrishProduct(c) || seenIn.has(c.id) || shopStock(shop, c.brand) === "own");
+  }
+  const inShop = (c: Stored) => !!shop && (seenIn.has(c.id) || shopStock(shop, c.brand) === "own");
+
   const ranked = candidates
     .map((c) => ({ c, rank: swapPriority(c, country) }))
-    .sort((a, b) => Number(b.c.barcode === preferred) - Number(a.c.barcode === preferred) || b.rank - a.rank || a.c.barcode.localeCompare(b.c.barcode))
+    .sort((a, b) => Number(b.c.barcode === preferred) - Number(a.c.barcode === preferred) || Number(inShop(b.c)) - Number(inShop(a.c)) || b.rank - a.rank || a.c.barcode.localeCompare(b.c.barcode))
     .slice(0, limit)
     .map(({ c }) => ({
+      ...(shop ? { inShop: inShop(c), shopUrl: seenIn.get(c.id) ?? null } : {}),
       barcode: c.barcode,
       name: c.product_name,
       brand: c.brand,
@@ -305,7 +331,7 @@ async function rankSwaps(db: Db, original: Stored | null, barcode: string, limit
     }));
 
   // Cache for later reads and the assistant; best effort only.
-  if (ranked.length > 0 && original.id) {
+  if (ranked.length > 0 && original.id && !shop) {
     await db.from("product_recommendations").upsert(
       ranked.map((s, i) => ({
         original_product_id: original.id,

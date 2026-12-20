@@ -1,18 +1,28 @@
-// Runs inside the shop's page on the phone. It only reads: the product's name, any barcode in the
-// page's own product data, and the visible text of the page's main area, so Sláinte can find the
-// ingredient list and nutrition table. It changes nothing on the page. Reading waits until the
-// text stops changing, because shops load the product details after the page itself.
-export const COLLECT_SHOP_PAGE = `(function () {
+// Runs inside the shop's page on the phone, from the moment the page starts. It watches the page
+// and reports what it states about its product: the name, any barcode in the page's own product
+// data and its text, so Sláinte can find the ingredient list and nutrition table. It reports the
+// instant a label shows up, wherever it sits: the page, a drawer or pop-up over it, or a section
+// the shop keeps folded away. It does not wait for the page to finish loading, and it follows
+// moves between products that do not reload the page. The only thing it ever touches is a closed
+// "Ingredients" or "Nutrition" section whose text the shop has not put on the page yet, which it
+// opens once. Injecting it again is safe: the copy already running just looks again.
+export const WATCH_SHOP_PAGE = `(function () {
   if (!window.ReactNativeWebView) return;
-  var started = location.href, last = -1, tries = 0;
+  if (window.__slainte) { window.__slainte(false); return; }
+  var page = "", mask = 0, size = 0, sends = 0, timer = 0, lastRun = 0, opened = 0, born = 0;
+  var LABEL = /ingredients?/i, PER100 = /per\\s*100\\s*(g|ml)/i;
+  var SECTION = /^(ingredients?|nutrition(al)?( information| info| values| facts)?|ingredients? (&|and) (nutrition|allergens)( information| info)?|product (details|information|info))$/i;
+  function here() { return location.href.split(/[?#]/)[0]; }
+  function post(o) { try { window.ReactNativeWebView.postMessage(JSON.stringify(o)); } catch (e) {} }
   function productData() {
-    var out = { name: "", brand: "", gtins: [] };
+    var out = { name: "", brand: "", gtins: [], product: false };
     function walk(n) {
       if (!n || typeof n !== "object") return;
       if (Array.isArray(n)) { n.forEach(walk); return; }
       if (n["@graph"]) walk(n["@graph"]);
       var t = n["@type"];
       if (t === "Product" || (Array.isArray(t) && t.indexOf("Product") >= 0)) {
+        out.product = true;
         if (!out.name && typeof n.name === "string") out.name = n.name;
         var b = n.brand;
         if (!out.brand && b) out.brand = typeof b === "string" ? b : (b.name || "");
@@ -21,27 +31,119 @@ export const COLLECT_SHOP_PAGE = `(function () {
     }
     var scripts = document.querySelectorAll('script[type="application/ld+json"]');
     for (var i = 0; i < scripts.length; i++) { try { walk(JSON.parse(scripts[i].textContent || "")); } catch (e) {} }
+    var og = document.querySelector('meta[property="og:type"]');
+    if (og && /product/i.test(og.content || "")) out.product = true;
     return out;
   }
-  function root() { return document.querySelector("main") || document.querySelector('[role="main"]') || document.body; }
-  function send() {
-    var d = productData(), h1 = document.querySelector("h1"), og = document.querySelector('meta[property="og:title"]');
-    var r = root();
-    window.ReactNativeWebView.postMessage(JSON.stringify({
+  function shown(el) { return el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden"; }
+  // Text of a section the page holds but is not showing, laid out the way shown text reads.
+  function flat(n) {
+    if (n.nodeType === 3) return n.nodeValue || "";
+    if (n.nodeType !== 1 || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|SVG)$/i.test(n.tagName)) return "";
+    var s = "";
+    for (var c = n.firstChild; c; c = c.nextSibling) s += flat(c);
+    if (/^(TD|TH)$/.test(n.tagName)) return s + "\\t";
+    if (/^(TR|P|DIV|LI|BR|H[1-6]|TABLE|SECTION|DT|DD|UL|OL|DL|ARTICLE|SUMMARY|DETAILS)$/.test(n.tagName)) return "\\n" + s + "\\n";
+    return s;
+  }
+  function folded() {
+    var out = "", kept = [];
+    var els = document.querySelectorAll('[hidden],[aria-hidden="true"],details:not([open]),[role="tabpanel"],[role="region"],[class*="ollaps"],[class*="ccordion"],[class*="tab-pane"],[class*="anel"]');
+    for (var i = 0; i < els.length && kept.length < 6; i++) {
+      var el = els[i], tc = el.textContent || "";
+      if (tc.length < 20 || tc.length > 12000 || !(LABEL.test(tc) || PER100.test(tc))) continue;
+      if (shown(el) && !(el.tagName === "DETAILS" && !el.open)) continue;
+      var inside = false;
+      for (var k = 0; k < kept.length; k++) if (kept[k].contains(el)) inside = true;
+      if (inside) continue;
+      kept.push(el);
+      out += "\\n" + flat(el) + "\\n";
+    }
+    return out;
+  }
+  // A closed section named for the label, whose text is not on the page until it is opened.
+  function open() {
+    if (opened >= 3) return;
+    var els = document.querySelectorAll('button[aria-expanded="false"],[role="button"][aria-expanded="false"],summary');
+    for (var i = 0; i < els.length && opened < 3; i++) {
+      var el = els[i];
+      if (el.__slainte || el.getAttribute("aria-haspopup") || !shown(el)) continue;
+      if (!SECTION.test(String(el.innerText || el.textContent || "").replace(/\\s+/g, " ").trim())) continue;
+      el.__slainte = 1;
+      opened++;
+      try { el.click(); } catch (e) {}
+    }
+  }
+  function trimmed(text) {
+    if (text.length <= 60000) return text;
+    var out = text.slice(0, 16000), re = /ingredients?|per\\s*100\\s*(?:g|ml)/gi, m, end = 16000;
+    while ((m = re.exec(text)) && out.length < 56000) {
+      if (m.index < end) continue;
+      var from = Math.max(end, m.index - 600);
+      end = Math.min(text.length, m.index + 3500);
+      out += "\\n" + text.slice(from, end);
+      re.lastIndex = end;
+    }
+    return out.slice(0, 60000);
+  }
+  function scan(force) {
+    timer = 0;
+    lastRun = Date.now();
+    var at = here();
+    if (at !== page) {
+      page = at; mask = 0; size = 0; sends = 0; opened = 0; born = Date.now();
+      post({ slainte: 2, url: location.href });
+    }
+    if (!document.body) return;
+    if (!force && sends >= 6) return;
+    var text = document.body.innerText || "";
+    if (!(LABEL.test(text) && PER100.test(text))) text += folded();
+    var d = productData();
+    var now = (d.gtins.length ? 1 : 0) | (LABEL.test(text) ? 2 : 0) | (PER100.test(text) ? 4 : 0);
+    // Nothing to read after the page has had a moment: open a closed label section, once.
+    if (!(now & 2) && text.length > 400 && Date.now() - born > 1200) open();
+    var grew = (now & 6) && Math.abs(text.length - size) > Math.max(200, size * 0.15);
+    if (!force && !(now & ~mask) && !grew) return;
+    if (!now && !force) return;
+    // A product opened in a pop-up over a list is named by the pop-up, never by a cookie notice.
+    var layer = null, layers = document.querySelectorAll('dialog[open],[role="dialog"],[aria-modal="true"]');
+    for (var i = 0; i < layers.length && !layer; i++) {
+      var lt = layers[i].innerText || "";
+      if (shown(layers[i]) && LABEL.test(lt) && !/cookie|privacy|consent/i.test(lt.slice(0, 300))) layer = layers[i].querySelector("h1,h2");
+    }
+    var h1 = document.querySelector("h1"), og = document.querySelector('meta[property="og:title"]');
+    var title = String((layer && layer.innerText) || (h1 && h1.innerText) || d.name || (og && og.content) || document.title || "").replace(/\\s+/g, " ").trim();
+    // Product data left over from the last product, on a shop that swaps pages without reloading.
+    var own = !d.name || !h1 || !title || d.name.toLowerCase().indexOf(title.toLowerCase().slice(0, 12)) >= 0 || title.toLowerCase().indexOf(d.name.toLowerCase().slice(0, 12)) >= 0;
+    mask |= now; size = text.length; sends++;
+    post({
       slainte: 1,
       url: location.href,
-      name: String(d.name || (h1 && h1.innerText) || (og && og.content) || document.title || "").slice(0, 400),
-      brand: String(d.brand || "").slice(0, 200),
-      gtins: d.gtins.slice(0, 8),
-      text: String((r && r.innerText) || "").slice(0, 60000)
-    }));
+      name: title.slice(0, 400),
+      brand: own ? String(d.brand || "").slice(0, 200) : "",
+      gtins: own ? d.gtins.slice(0, 8) : [],
+      product: d.product,
+      text: trimmed(text)
+    });
   }
-  (function tick() {
-    if (location.href !== started) return;
-    var r = root(), size = ((r && r.innerText) || "").length;
-    tries++;
-    if ((tries > 2 && size > 200 && size === last) || tries > 16) { send(); return; }
-    last = size;
-    setTimeout(tick, 350);
-  })();
+  function soon() {
+    if (here() !== page) { if (timer) clearTimeout(timer); timer = 0; scan(false); return; }
+    if (timer || sends >= 6) return;
+    timer = setTimeout(function () { scan(false); }, Math.max(0, 250 - (Date.now() - lastRun)));
+  }
+  window.__slainte = function (force) { if (force) scan(true); else soon(); };
+  ["pushState", "replaceState"].forEach(function (k) {
+    var orig = history[k];
+    history[k] = function () { var r = orig.apply(this, arguments); setTimeout(soon, 0); return r; };
+  });
+  window.addEventListener("popstate", soon);
+  window.addEventListener("hashchange", soon);
+  document.addEventListener("DOMContentLoaded", soon);
+  window.addEventListener("load", soon);
+  try { new MutationObserver(soon).observe(document, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+  setInterval(soon, 1000);
+  soon();
 })(); true;`;
+
+/** Makes the watcher report the open page now, whatever it has already sent. */
+export const READ_SHOP_PAGE = `${WATCH_SHOP_PAGE} if (window.__slainte) window.__slainte(true); true;`;

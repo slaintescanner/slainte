@@ -147,6 +147,7 @@ export function getShopPage(input: GetShopPageInput): Promise<GetShopPageOutput>
 
 export interface GetSwapsInput {
   barcode: string;
+  shop?: string;
 }
 export interface GetSwapsOutput {
   swaps: {
@@ -235,6 +236,7 @@ export interface ScoreShopPageInput {
    */
   gtins?: string[];
   text?: string;
+  product?: boolean;
 }
 export interface ScoreShopPageOutput {
   status: "scored" | "unscored" | "not_product" | "__unknown__";
@@ -259,6 +261,8 @@ export interface ScoreShopPageOutput {
     cautions: string[];
     irish: boolean;
   } | null;
+  swapInShop?: boolean | null;
+  swapUrl?: string | null;
 }
 export function scoreShopPage(input: ScoreShopPageInput): Promise<ScoreShopPageOutput> {
   return api.post<ScoreShopPageOutput>(`/api/public/app/shop-score`, input).then((data) => _knownEnums(data, {"props":{"status":{"enum":["scored","unscored","not_product"]},"basis":{"anyOf":{"string":{"enum":["catalogue","page"]}}},"band":{"anyOf":{"string":{"enum":["Excellent","Good","Poor","Bad"]}}},"swap":{"anyOf":{"object":{"props":{"band":{"anyOf":{"string":{"enum":["Excellent","Good","Poor","Bad"]}}}}}}}}}) as ScoreShopPageOutput);

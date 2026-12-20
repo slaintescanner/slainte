@@ -16,7 +16,8 @@ type State = { status: "loading" } | { status: "failed" } | { status: "ready"; d
 
 // The site's "Better alternatives" page: every swap in a grid.
 export default function AlternativesScreen() {
-  const { barcode } = useLocalSearchParams<{ barcode: string }>();
+  // Opened from a shop, the list keeps to what that shop sells.
+  const { barcode, shop, shopName } = useLocalSearchParams<{ barcode: string; shop?: string; shopName?: string }>();
   const insets = useSafeAreaInsets();
   const c = useThemeColors();
   const { columns, width } = useColumns(150);
@@ -26,13 +27,13 @@ export default function AlternativesScreen() {
   useEffect(() => {
     let live = true;
     setState({ status: "loading" });
-    getSwaps({ barcode })
+    getSwaps(shop ? { barcode, shop } : { barcode })
       .then((data) => live && setState({ status: "ready", data }))
       .catch(() => live && setState({ status: "failed" }));
     return () => {
       live = false;
     };
-  }, [barcode, attempt]);
+  }, [barcode, shop, attempt]);
 
   const data = state.status === "ready" ? state.data : null;
   const more = data && !data.isMember && data.total > data.swaps.length ? data.total : null;
@@ -58,7 +59,7 @@ export default function AlternativesScreen() {
         contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={{ ...readable, paddingTop: 8, paddingBottom: insets.bottom + 40 }}
         columnWrapperStyle={columns > 1 ? { gap: space.item, paddingHorizontal: space.margin } : undefined}
-        ListHeaderComponent={<ScreenTitle title="Better alternatives" lead="Better-scoring choices for the product you scanned." />}
+        ListHeaderComponent={<ScreenTitle title="Better alternatives" lead={shopName ? `Better-scoring choices to look for in ${shopName}.` : "Better-scoring choices for the product you scanned."} />}
         renderItem={({ item }) => (
           <Pressable
             accessibilityRole="button"

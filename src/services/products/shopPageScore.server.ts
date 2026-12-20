@@ -3,7 +3,7 @@ import type { PhoneProduct, SwapCard } from "@/lib/api-schemas/product";
 import { mapOffProduct } from "./openFoodFactsAdapter";
 import { isPetFood } from "./petFood";
 import { PRODUCT_COLUMNS, rowToProduct, type ProductRow } from "./productRow";
-import { shopPageKey } from "./shopPage";
+import { shopOfUrl, shopPageKey, shopSearchUrl } from "./shopPage";
 import { readShopPageLabel, shopPageProductName } from "./shopPageLabel";
 import type { Product } from "./types";
 
@@ -13,6 +13,8 @@ export type ShopPageInput = {
   brand?: string | undefined;
   gtins?: string[] | undefined;
   text?: string | undefined;
+  /** True when the page's own data says it is a product page. */
+  product?: boolean | undefined;
 };
 
 type Phone = z.input<typeof PhoneProduct>;
@@ -29,9 +31,13 @@ export type ShopPageScore = {
   headline: string | null;
   summary: string | null;
   swap: z.input<typeof SwapCard> | null;
+  /** True when the swap is the shop's own brand or was scored on the shop's own site. */
+  swapInShop: boolean | null;
+  /** Where to find the swap in this shop: its page there when known, otherwise the shop's search. */
+  swapUrl: string | null;
 };
 
-const NONE = { basis: null, barcode: null, name: null, brand: null, imageUrl: null, score: null, band: null, headline: null, summary: null, swap: null };
+const NONE = { basis: null, barcode: null, name: null, brand: null, imageUrl: null, score: null, band: null, headline: null, summary: null, swap: null, swapInShop: null, swapUrl: null };
 
 /** Retail barcodes a page's product data states, as the catalogue keys them. */
 function barcodesFrom(gtins: string[] | undefined): string[] {
@@ -53,7 +59,11 @@ function barcodesFrom(gtins: string[] | undefined): string[] {
  * neither is left unscored: nothing is inferred from the name or the photo.
  */
 export async function scoreShopPage(input: ShopPageInput, country: string): Promise<ShopPageScore> {
-  if (!shopPageKey(input.url)) return { status: "not_product", ...NONE };
+  const shop = shopOfUrl(input.url);
+  const page = shopPageKey(input.url);
+  // A product page is one of the shop's known product addresses, or a page of that shop whose
+  // own data says it is a product and that came with its text.
+  if (!shop || (!page && !(input.product && input.text))) return { status: "not_product", ...NONE };
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { toPhoneProduct } = await import("./phoneProduct.server");
   const { toSwapCard } = await import("./phoneSwap.server");
@@ -63,9 +73,12 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
     if (isPetFood(product)) return null;
     const phone = toPhoneProduct(product);
     if (phone.score === null) return null;
-    const result = basis === "catalogue"
-      ? await findSwaps(supabaseAdmin, product.barcode, 1, country)
-      : await findSwapsForProduct(supabaseAdmin, product, 1, country);
+    const [result] = await Promise.all([
+      basis === "catalogue"
+        ? findSwaps(supabaseAdmin, product.barcode, 1, country, shop)
+        : findSwapsForProduct(supabaseAdmin, product, 1, country, shop),
+      basis === "catalogue" && page ? seenInShop(product.barcode) : null,
+    ]);
     const top = result.swaps[0];
     return {
       status: "scored",
@@ -80,11 +93,36 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
       headline: phone.headline,
       summary: phone.summary,
       swap: top ? toSwapCard(top) : null,
+      swapInShop: top ? top.inShop === true : null,
+      swapUrl: top ? top.shopUrl ?? shopSearchUrl(shop, [top.brand, toSwapCard(top).name].filter(Boolean).join(" ")) : null,
     };
   };
 
+  // A catalogue product scored on a shop's own product page is sold in that shop: remember it,
+  // so it can be offered as an alternative there. Best effort; only the address is kept.
+  const seenInShop = async (barcode: string) => {
+    try {
+      const found = await supabaseAdmin.from("recommendation_products").select("id").eq("barcode", barcode).maybeSingle();
+      if (!found.data) return;
+      await supabaseAdmin.from("recommendation_product_retailers").upsert(
+        {
+          product_id: found.data.id,
+          retailer: shop,
+          country: "IE",
+          irish_available: true,
+          online_available: true,
+          retailer_url: (input.url.split(/[?#]/)[0] ?? "").slice(0, 500),
+          data_source: "shop_page",
+        },
+        { onConflict: "product_id,retailer" },
+      );
+    } catch {
+      // The score matters more than the note.
+    }
+  };
+
   const { barcodeForShopPage } = await import("./shopPage.server");
-  const linked = await barcodeForShopPage(input.url);
+  const linked = page ? await barcodeForShopPage(input.url) : null;
   const stated = barcodesFrom(input.gtins);
   const known = [...(linked ? [linked] : []), ...stated];
   if (known.length) {

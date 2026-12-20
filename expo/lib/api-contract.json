@@ -509,6 +509,10 @@
         "properties": {
           "barcode": {
             "type": "string"
+          },
+          "shop": {
+            "type": "string",
+            "maxLength": 20
           }
         },
         "required": [
@@ -936,6 +940,9 @@
           "text": {
             "type": "string",
             "maxLength": 60000
+          },
+          "product": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -1108,6 +1115,18 @@
                 "type": "null"
               }
             ]
+          },
+          "swapInShop": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "swapUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -1232,8 +1251,8 @@
     "src/routes/api/public/app.scans.ts": "sha256:97adb81df83bec81887e605e080bab940f6e072202c4eec617229833d73aebdf",
     "src/routes/api/public/app.search.ts": "sha256:e35b34f0580a895bacec16ca9453580482a341a1bebaa013aa87ce8353e6c621",
     "src/routes/api/public/app.shop-page.ts": "sha256:bbcbe59a43f05077a38bbf9bd128cab207204edf7d9f317586df0977b7850933",
-    "src/routes/api/public/app.shop-score.ts": "sha256:8b43eb795642cb5b348b1d66a86ef4080efb472c914d76979ff5b0b6413e352c",
-    "src/routes/api/public/app.swaps.$barcode.ts": "sha256:0e336cbe1f8946749716f616e7196d90b8866ee95e6d075ab816746fb0716736",
+    "src/routes/api/public/app.shop-score.ts": "sha256:2a78365c0de26df133256933bcfcc2137c0fe1e22c94e297a6d4ac1acd04a279",
+    "src/routes/api/public/app.swaps.$barcode.ts": "sha256:39c66bd38f3ec81649a361b87efa121a42b481ac3ca2c04d9175a41531afb6d6",
     "src/routes/api/public/payments/webhook.ts": "sha256:5e86d69770e360c54b53bfb68d0605674b455776109d8e7cd137c38dbd251896",
     "src/routes/api/public/score-card.ts": "sha256:b5ca95b87d585e906e806c41b39a865251a3e6cb49a056d4d42e7a45f225358d",
     "src/routes/api/public/swaps.$barcode.ts": "sha256:fdcebbedd559a93b05d0dfec006a35b22651e4995476c9bf68731d01c725d7f5",
@@ -1249,9 +1268,10 @@
     "src/services/products/productRow.ts": "sha256:cdc1ffd700abbf6c1b891a50549f312451d0a2d8c94d5c7b3d3328d4a3d8de07",
     "src/services/products/scans.server.ts": "sha256:5425a1eef9e6e31fd3da8903e0147a285887b5770c1f5936ddd9636f05396d8c",
     "src/services/products/shopPage.server.ts": "sha256:3c656689f041cca9270443cb4061aeaf7a07afbce24787244d08386084ea9764",
-    "src/services/products/shopPageScore.server.ts": "sha256:d7f43bac412e8a1abcfc910495b4d6ad44a2936bd13683e0bd92517423a9b667",
+    "src/services/products/shopPage.ts": "sha256:ed35bbdd93dc6f39574568ad2fb6bafbe1ff4ebfa7ef9cfc5c6791a13d07df4c",
+    "src/services/products/shopPageScore.server.ts": "sha256:455cc2f30881b554aa4a5e10e7080dd2c2e5dcd220eecb104b392ac489eeb849",
     "src/services/recommend/mySwaps.server.ts": "sha256:26a521aba809fd70866865ba8466a004426cffc8a31e0de74f185b4d96c760eb",
-    "src/services/recommend/swaps.server.ts": "sha256:f650d732cf87a5ef0aa15b58cefa6eaecef8649a1290d58e875aedbe61b27d8e",
+    "src/services/recommend/swaps.server.ts": "sha256:5faa6dfddd188148f4913468ffced88ce330edfd23b04c7e9f5930b8b515372d",
     "src/services/score/thresholds.ts": "sha256:5e8ebd30e4fe849c9c2c5bd13c057f4b977cbbea1f098ac39fcb8bd85f7e3b8f"
   }
 }

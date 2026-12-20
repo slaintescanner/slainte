@@ -14,6 +14,10 @@ export type ShopResult = {
   headline: string | null;
   summary: string | null;
   swap: ScoreShopPageOutput["swap"];
+  /** True when the swap is the shop's own brand or Sláinte has scored it on the shop's site. */
+  swapInShop: boolean;
+  /** Where to find the swap in this shop: its page there, or the shop's own search for it. */
+  swapUrl: string | null;
 };
 
 // The shop browser hands the open page's result to the sheet behind its bubble.
@@ -25,4 +29,17 @@ export function setShopResult(result: ShopResult | null) {
 
 export function shopResult(): ShopResult | null {
   return current;
+}
+
+// The sheet asks the shop browser behind it to go to another page of the shop.
+let visit: string | null = null;
+
+export function requestShopVisit(url: string) {
+  visit = url;
+}
+
+export function takeShopVisit(): string | null {
+  const url = visit;
+  visit = null;
+  return url;
 }

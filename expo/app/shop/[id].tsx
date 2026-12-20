@@ -1,7 +1,7 @@
 import { Image } from "expo-image";
-import { router, useLocalSearchParams } from "expo-router";
+import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { SymbolView } from "expo-symbols";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -15,16 +15,17 @@ import {
 import { getProduct, getShopPage, scoreShopPage, type ScoreShopPageOutput } from "@/lib/api.gen";
 import { bandColor, bandInk } from "@/lib/bands";
 import { siteLabel } from "@/lib/shop-address";
-import { setShopResult, type ShopResult } from "@/lib/shop-result";
+import { setShopResult, type ShopResult, takeShopVisit } from "@/lib/shop-result";
 import { shopById } from "@/lib/shops";
 import { symbolProps } from "@/lib/symbols";
 import { barShadow } from "@/lib/tabs";
 import { useThemeColors } from "@/lib/theme";
 
 // One shop's own website inside Sláinte. The site is not changed: Sláinte adds only the top bar
-// and the floating bubble. Every product page is scored as it opens: from the catalogue when the
-// page is a product Sláinte already holds, otherwise from the ingredients and nutrition the page
-// itself states. A page that states neither says "Check product"; no score is ever guessed.
+// and the floating bubble. Every product page is scored the moment its label shows: from the
+// catalogue when the page is a product Sláinte already holds, otherwise from the ingredients and
+// nutrition the page itself states. A page that states neither says "Check product"; no score is
+// ever guessed.
 const samePage = (a: string, b: string) => a.split(/[?#]/)[0] === b.split(/[?#]/)[0];
 
 function toResult(r: ScoreShopPageOutput): ShopResult | null {
@@ -40,6 +41,8 @@ function toResult(r: ScoreShopPageOutput): ShopResult | null {
     headline: r.headline,
     summary: r.summary,
     swap: r.swap,
+    swapInShop: r.swapInShop === true,
+    swapUrl: r.swapUrl ?? null,
   };
 }
 
@@ -57,12 +60,36 @@ export default function ShopBrowser() {
   });
   const [match, setMatch] = useState<ShopResult | null>(null);
   const [looking, setLooking] = useState(true);
-  const loading = useRef(page.loading);
-  loading.current = page.loading;
-  const details = useRef<((d: ShopPageDetails) => void) | null>(null);
+  // The page being scored. It follows the shop's own moves between products, which often happen
+  // without a reload, so it comes from the page itself as well as from the browser.
+  const [address, setAddress] = useState(first);
+  const current = useRef(address);
+  const latest = useRef<ShopPageDetails | null>(null);
+  const feed = useRef<((d: ShopPageDetails) => void) | null>(null);
+  const moved = (url: string) => {
+    const next = url.split("#")[0] ?? "";
+    if (samePage(next, current.current)) return;
+    current.current = next;
+    setAddress(next);
+  };
+  const onDetails = (d: ShopPageDetails) => {
+    latest.current = d;
+    moved(d.url);
+    feed.current?.(d);
+  };
 
-  // Score the open page a moment after the address settles. Any failure leaves "Check product".
-  const address = page.url.split("#")[0] ?? "";
+  // Coming back from the sheet with "Find it in this shop": go there.
+  useFocusEffect(
+    useCallback(() => {
+      const url = takeShopVisit();
+      if (url) web.current?.open(url);
+    }, []),
+  );
+
+  // Score the open page at once, without waiting for it to finish loading. Two things run side
+  // by side: the address alone, which answers straight away for a product Sláinte already holds,
+  // and each report the page sends of its own label, scored the moment it arrives. A fuller
+  // report replaces an earlier one. Any failure leaves "Check product".
   useEffect(() => {
     setMatch(null);
     setShopResult(null);
@@ -71,49 +98,62 @@ export default function ShopBrowser() {
       setLooking(false);
       return;
     }
+    const started = Date.now();
+    const patience = shopWebAvailable ? 4000 : 0;
     let stale = false;
+    let held = false;
+    let busy = false;
+    let waiting = 0;
+    let next: ShopPageDetails | null = null;
     const show = (result: ShopResult | null) => {
-      if (stale) return;
+      // A product Sláinte already holds is never replaced by a reading of the page.
+      if (stale || !result || (held && result.fromPage)) return;
+      held = !result.fromPage;
       setMatch(result);
       setShopResult(result);
+      setLooking(false);
     };
-    // What the page itself states, once it has finished loading; null when it never answers.
-    const readPage = () =>
-      new Promise<ShopPageDetails | null>((resolve) => {
-        let asked = 0;
-        const started = Date.now();
-        const poll = setInterval(() => {
-          const waited = Date.now() - started;
-          if (stale || waited > 12000) {
-            clearInterval(poll);
-            resolve(null);
-          } else if (!loading.current && (asked === 0 || (asked === 1 && waited > 6000))) {
-            asked += 1;
-            web.current?.readDetails();
-          }
-        }, 200);
-        details.current = (d) => {
-          if (!samePage(d.url, address)) return;
-          clearInterval(poll);
-          resolve(d);
-        };
-      });
-    const timer = setTimeout(async () => {
-      try {
-        let answer = await scoreShopPage({ url: address });
-        if (!stale && answer.status === "unscored" && shopWebAvailable) {
-          const d = await readPage();
-          if (d && !stale) {
-            answer = await scoreShopPage({
-              url: address,
-              name: d.name.slice(0, 400),
-              brand: d.brand.slice(0, 200),
-              gtins: d.gtins.slice(0, 8).map((g) => g.slice(0, 40)),
-              text: d.text.slice(0, 60000),
-            });
-          }
+    const settle = () => {
+      if (!stale && waiting === 0 && !next && Date.now() - started >= patience) setLooking(false);
+    };
+    const run = async () => {
+      if (busy) return;
+      busy = true;
+      while (next && !stale && !held) {
+        const d = next;
+        next = null;
+        waiting += 1;
+        try {
+          show(
+            toResult(
+              await scoreShopPage({
+                url: address,
+                name: d.name.slice(0, 400),
+                brand: d.brand.slice(0, 200),
+                gtins: d.gtins.slice(0, 8).map((g) => g.slice(0, 40)),
+                text: d.text.slice(0, 60000),
+                product: d.product,
+              }),
+            ),
+          );
+        } catch {
+          // The next report tries again.
+        } finally {
+          waiting -= 1;
         }
-        show(toResult(answer));
+      }
+      busy = false;
+      settle();
+    };
+    feed.current = (d) => {
+      if (held || !samePage(d.url, address)) return;
+      next = d;
+      void run();
+    };
+    waiting += 1;
+    void (async () => {
+      try {
+        show(toResult(await scoreShopPage({ url: address })));
       } catch {
         // An older server only knows linked pages: fall back to those. No score rather than a wrong one.
         try {
@@ -131,19 +171,24 @@ export default function ShopBrowser() {
               headline: product.headline,
               summary: product.summary,
               swap: null,
+              swapInShop: false,
+              swapUrl: null,
             });
           }
         } catch {
           // Leaves "Check product".
         }
       } finally {
-        if (!stale) setLooking(false);
+        waiting -= 1;
+        settle();
       }
-    }, 400);
+    })();
+    if (latest.current) feed.current(latest.current);
+    const timer = setTimeout(settle, patience + 100);
     return () => {
       stale = true;
       clearTimeout(timer);
-      details.current = null;
+      feed.current = null;
     };
   }, [address]);
 
@@ -225,7 +270,16 @@ export default function ShopBrowser() {
       </View>
 
       {shopWebAvailable ? (
-        <ShopWeb ref={web} url={first} onPage={setPage} onDetails={(d) => details.current?.(d)} />
+        <ShopWeb
+          ref={web}
+          url={first}
+          onPage={(p) => {
+            setPage(p);
+            moved(p.url);
+          }}
+          onMoved={moved}
+          onDetails={onDetails}
+        />
       ) : (
         <PreviewStandIn shop={shop.name} match={match} looking={looking} />
       )}
@@ -234,7 +288,7 @@ export default function ShopBrowser() {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={`Better alternative, ${match.swap.name}, score ${match.swap.score ?? ""}`}
-          onPress={() => router.push({ pathname: "/shop-check", params: { shop: shop.name } })}
+          onPress={() => router.push({ pathname: "/shop-check", params: { shop: shop.name, shopId: shop.id } })}
           className="absolute right-[16px] min-h-[44px] flex-row items-center gap-stack rounded-full border border-border bg-card px-inset active:opacity-80"
           style={{ bottom: insets.bottom + 20 + 56, ...barShadow }}
         >
@@ -266,7 +320,7 @@ export default function ShopBrowser() {
               ? "Sláinte, scoring this product"
               : "Sláinte, check product"
         }
-        onPress={() => router.push({ pathname: "/shop-check", params: { shop: shop.name } })}
+        onPress={() => router.push({ pathname: "/shop-check", params: { shop: shop.name, shopId: shop.id } })}
         className={`absolute right-[16px] min-h-[48px] flex-row items-center gap-stack rounded-full px-inset active:opacity-80 ${match ? "" : "bg-primary"}`}
         style={{
           bottom: insets.bottom + 20,

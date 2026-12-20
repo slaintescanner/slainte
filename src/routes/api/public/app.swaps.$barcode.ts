@@ -12,7 +12,8 @@ export const Route = createFileRoute("/api/public/app/swaps/$barcode")({
       apiGet({
         name: "getSwaps",
         public: true,
-        input: z.object({ barcode: z.string() }),
+        // `shop` keeps the list to what one in-app shop sells, for someone browsing its website.
+        input: z.object({ barcode: z.string(), shop: z.string().max(20).optional() }),
         output: z.object({
           swaps: z.array(SwapCard),
           total: z.number(),
@@ -24,6 +25,7 @@ export const Route = createFileRoute("/api/public/app/swaps/$barcode")({
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           const { findSwaps, isMemberOrAdmin } = await import("@/services/recommend/swaps.server");
           const { toSwapCard } = await import("@/services/products/phoneSwap.server");
+          const { asShopId } = await import("@/services/products/shopPage");
           const [isMember, result] = await Promise.all([
             userId ? isMemberOrAdmin(supabaseAdmin, userId) : Promise.resolve(false),
             // Visitor country from the edge, as the site does; Ireland by default.
@@ -32,6 +34,7 @@ export const Route = createFileRoute("/api/public/app/swaps/$barcode")({
               input.barcode,
               undefined,
               (request.headers.get("cf-ipcountry") ?? "IE").toUpperCase() === "GB" ? "GB" : "IE",
+              asShopId(input.shop),
             ),
           ]);
           const shown = isMember ? result.swaps : result.swaps.slice(0, 3);

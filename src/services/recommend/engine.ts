@@ -244,4 +244,8 @@ export type Swap = {
   gain: number;
   reasons: string[];
   cautions?: string[];
+  /** Set only for a swap ranked for one shop: its own brand, or a product scored on its site. */
+  inShop?: boolean;
+  /** That product's page on the shop's site, when Sláinte has scored it there. */
+  shopUrl?: string | null;
 };

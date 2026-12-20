@@ -3,7 +3,7 @@ import { Platform, Text, TurboModuleRegistry, View } from "react-native";
 import type { WebView as WebViewType, WebViewMessageEvent, WebViewNavigation, WebViewProps } from "react-native-webview";
 
 import { Button } from "@/components/ui/Button";
-import { COLLECT_SHOP_PAGE } from "@/lib/shop-collect";
+import { READ_SHOP_PAGE, WATCH_SHOP_PAGE } from "@/lib/shop-collect";
 
 // The shop's own site needs the phone's web view. It is missing in Quick view and in an app
 // installed before this was added, so it is only loaded where the phone has it.
@@ -20,12 +20,38 @@ export type ShopWebHandle = {
   reload(): void;
   /** Ask the open page for its product details; the answer arrives through onDetails. */
   readDetails(): void;
+  /** Go to another page of the shop. */
+  open(url: string): void;
 };
 export type ShopPage = { url: string; canGoBack: boolean; loading: boolean };
 /** What the open page states about its product: read only, the page is not changed. */
-export type ShopPageDetails = { url: string; name: string; brand: string; gtins: string[]; text: string };
+export type ShopPageDetails = {
+  url: string;
+  name: string;
+  brand: string;
+  gtins: string[];
+  text: string;
+  /** True when the page's own data says it is a product page. */
+  product: boolean;
+};
 
-type Props = { url: string; onPage(page: ShopPage): void; onDetails(details: ShopPageDetails): void };
+type Props = {
+  url: string;
+  onPage(page: ShopPage): void;
+  /** The page moved to another address, with or without a reload. */
+  onMoved(url: string): void;
+  onDetails(details: ShopPageDetails): void;
+};
+
+/** The address the page reports when it moves to another product without reloading. */
+function movedTo(data: string): string | null {
+  try {
+    const d = JSON.parse(data) as Record<string, unknown>;
+    return d["slainte"] === 2 && typeof d["url"] === "string" ? d["url"] : null;
+  } catch {
+    return null;
+  }
+}
 
 function detailsFrom(data: string): ShopPageDetails | null {
   try {
@@ -33,20 +59,34 @@ function detailsFrom(data: string): ShopPageDetails | null {
     if (d["slainte"] !== 1 || typeof d["url"] !== "string") return null;
     const text = (v: unknown) => (typeof v === "string" ? v : "");
     const gtins = Array.isArray(d["gtins"]) ? d["gtins"].filter((g): g is string => typeof g === "string") : [];
-    return { url: d["url"], name: text(d["name"]), brand: text(d["brand"]), gtins, text: text(d["text"]) };
+    return {
+      url: d["url"],
+      name: text(d["name"]),
+      brand: text(d["brand"]),
+      gtins,
+      text: text(d["text"]),
+      product: d["product"] === true,
+    };
   } catch {
     return null;
   }
 }
 
 /** The retailer's real website, untouched: its own pages, basket and checkout. */
-export const ShopWeb = forwardRef<ShopWebHandle, Props>(function ShopWeb({ url, onPage, onDetails }, ref) {
+export const ShopWeb = forwardRef<ShopWebHandle, Props>(function ShopWeb(
+  { url, onPage, onMoved, onDetails },
+  ref,
+) {
   const web = useRef<WebViewType>(null);
   useImperativeHandle(ref, () => ({
     goBack: () => web.current?.goBack(),
     reload: () => web.current?.reload(),
-    readDetails: () => web.current?.injectJavaScript(COLLECT_SHOP_PAGE),
+    readDetails: () => web.current?.injectJavaScript(READ_SHOP_PAGE),
+    open: (to: string) => web.current?.injectJavaScript(`location.href = ${JSON.stringify(to)}; true;`),
   }));
+  // The watcher starts with the page and is started again at each stage of loading, in case the
+  // phone skipped the first start. A second start only makes the running one look again.
+  const watch = () => web.current?.injectJavaScript(WATCH_SHOP_PAGE);
 
   if (!WebView) {
     return (
@@ -72,7 +112,14 @@ export const ShopWeb = forwardRef<ShopWebHandle, Props>(function ShopWeb({ url, 
       sharedCookiesEnabled
       allowsBackForwardNavigationGestures
       setSupportMultipleWindows={false}
+      injectedJavaScriptBeforeContentLoaded={WATCH_SHOP_PAGE}
+      injectedJavaScript={WATCH_SHOP_PAGE}
+      onLoadStart={watch}
+      onLoadProgress={watch}
+      onLoadEnd={watch}
       onMessage={(e: WebViewMessageEvent) => {
+        const moved = movedTo(e.nativeEvent.data);
+        if (moved) return onMoved(moved);
         const details = detailsFrom(e.nativeEvent.data);
         if (details) onDetails(details);
       }}

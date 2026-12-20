@@ -6,6 +6,42 @@ export type ShopPageKey = {
   key: string;
 };
 
+export type ShopId = ShopPageKey["shop"];
+
+const HOSTS: Readonly<Record<string, ShopId>> = {
+  "tesco.ie": "tesco",
+  "dunnesstoresgrocery.com": "dunnes",
+  "shop.supervalu.ie": "supervalu",
+  "aldi.ie": "aldi",
+  "boots.ie": "boots",
+  "amazon.ie": "amazon",
+};
+
+/** A shop id the phone sent, checked against the shops Sláinte opens. */
+export function asShopId(value: string | null | undefined): ShopId | null {
+  return Object.values(HOSTS).find((id) => id === value) ?? null;
+}
+
+/** The in-app shop a web address belongs to, whatever page of it this is. */
+export function shopOfUrl(url: string): ShopId | null {
+  const host = /^https?:\/\/([^/?#:]+)/i.exec(url.trim())?.[1]?.toLowerCase().replace(/^www\./, "") ?? "";
+  return HOSTS[host] ?? null;
+}
+
+const SEARCH: Readonly<Record<ShopId, string>> = {
+  tesco: "https://www.tesco.ie/shop/en-IE/search?query=",
+  dunnes: "https://www.dunnesstoresgrocery.com/sm/delivery/rsid/400/results?q=",
+  supervalu: "https://shop.supervalu.ie/sm/delivery/rsid/5550/results?q=",
+  aldi: "https://www.aldi.ie/results?q=",
+  boots: "https://www.boots.ie/sitesearch?searchTerm=",
+  amazon: "https://www.amazon.ie/s?k=",
+};
+
+/** The shop's own search results for a product, so a shopper can look for it without leaving the shop. */
+export function shopSearchUrl(shop: ShopId, query: string): string {
+  return SEARCH[shop] + encodeURIComponent(query.replace(/\s+/g, " ").trim().slice(0, 80));
+}
+
 const TRAILING_ID = /\/product\/[^/?#]*?-(\d{6,})(?:[/?#]|$)/i;
 
 /** The shop and product number of a retailer product page, or null when the page is not one. */
