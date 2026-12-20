@@ -115,7 +115,15 @@ export const WATCH_SHOP_PAGE = `(function () {
       var lt = layers[i].innerText || "";
       if (shown(layers[i]) && LABEL.test(lt) && !/cookie|privacy|consent/i.test(lt.slice(0, 300))) layer = layers[i].querySelector("h1,h2");
     }
-    var h1 = document.querySelector("h1"), og = document.querySelector('meta[property="og:title"]');
+    // The heading that names the product: a shop can put a helper heading first, so the one the
+    // page's own title repeats wins over the first on the page.
+    var h1 = null, hs = document.querySelectorAll("h1"), og = document.querySelector('meta[property="og:title"]');
+    var tab = String(document.title || "").replace(/\\s+/g, " ").toLowerCase();
+    for (var j = 0; j < hs.length && !h1; j++) {
+      var ht = String(hs[j].innerText || "").replace(/\\s+/g, " ").trim().toLowerCase();
+      if (ht.length >= 4 && shown(hs[j]) && tab.indexOf(ht.slice(0, 16)) >= 0) h1 = hs[j];
+    }
+    if (!h1) h1 = hs[0] || null;
     var title = String((layer && layer.innerText) || (h1 && h1.innerText) || d.name || (og && og.content) || document.title || "").replace(/\\s+/g, " ").trim();
     // Product data left over from the last product, on a shop that swaps pages without reloading.
     var own = !d.name || !h1 || !title || d.name.toLowerCase().indexOf(title.toLowerCase().slice(0, 12)) >= 0 || title.toLowerCase().indexOf(d.name.toLowerCase().slice(0, 12)) >= 0;
