@@ -2,6 +2,7 @@ import type { z } from "zod/v4";
 import type { PhoneProduct, SwapCard } from "@/lib/api-schemas/product";
 import { mapOffProduct } from "./openFoodFactsAdapter";
 import { isPetFood } from "./petFood";
+import { canConfirmShopProduct } from "@/services/recommend/shopStock";
 import { PRODUCT_COLUMNS, rowToProduct, type ProductRow } from "./productRow";
 import { shopOfUrl, shopPageKey, shopSearchUrl } from "./shopPage";
 import { readShopPageLabel, shopPageProductName } from "./shopPageLabel";
@@ -77,7 +78,7 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
       basis === "catalogue"
         ? findSwaps(supabaseAdmin, product.barcode, 1, country, shop)
         : findSwapsForProduct(supabaseAdmin, product, 1, country, shop),
-      basis === "catalogue" && page ? seenInShop(product.barcode) : null,
+      basis === "catalogue" && canConfirmShopProduct(linked, product.barcode) ? seenInShop(product.barcode) : null,
     ]);
     const top = result.swaps[0];
     return {
@@ -98,7 +99,7 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
     };
   };
 
-  // A catalogue product scored on a shop's own product page is sold in that shop: remember it,
+  // Only a server-verified page-to-barcode link confirms shop stock: remember it,
   // so it can be offered as an alternative there. Best effort; only the address is kept.
   const seenInShop = async (barcode: string) => {
     try {

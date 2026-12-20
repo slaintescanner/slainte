@@ -145,5 +145,3 @@ export const WATCH_SHOP_PAGE = `(function () {
   soon();
 })(); true;`;
 
-/** Makes the watcher report the open page now, whatever it has already sent. */
-export const READ_SHOP_PAGE = `${WATCH_SHOP_PAGE} if (window.__slainte) window.__slainte(true); true;`;

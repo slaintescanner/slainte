@@ -3,7 +3,7 @@ import { Platform, Text, TurboModuleRegistry, View } from "react-native";
 import type { WebView as WebViewType, WebViewMessageEvent, WebViewNavigation, WebViewProps } from "react-native-webview";
 
 import { Button } from "@/components/ui/Button";
-import { READ_SHOP_PAGE, WATCH_SHOP_PAGE } from "@/lib/shop-collect";
+import { WATCH_SHOP_PAGE } from "@/lib/shop-collect";
 
 // The shop's own site needs the phone's web view. It is missing in Quick view and in an app
 // installed before this was added, so it is only loaded where the phone has it.
@@ -18,8 +18,6 @@ export const shopWebAvailable = available;
 export type ShopWebHandle = {
   goBack(): void;
   reload(): void;
-  /** Ask the open page for its product details; the answer arrives through onDetails. */
-  readDetails(): void;
   /** Go to another page of the shop. */
   open(url: string): void;
 };
@@ -81,7 +79,6 @@ export const ShopWeb = forwardRef<ShopWebHandle, Props>(function ShopWeb(
   useImperativeHandle(ref, () => ({
     goBack: () => web.current?.goBack(),
     reload: () => web.current?.reload(),
-    readDetails: () => web.current?.injectJavaScript(READ_SHOP_PAGE),
     open: (to: string) => web.current?.injectJavaScript(`location.href = ${JSON.stringify(to)}; true;`),
   }));
   // The watcher starts with the page and is started again at each stage of loading, in case the

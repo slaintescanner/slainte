@@ -25,7 +25,7 @@ import {
 import { crispShelf } from "@/services/products/crispCategory";
 import { isIrishProduct } from "@/services/products/irish";
 import type { ShopId } from "@/services/products/shopPage";
-import { offeredInShop, shopStock } from "./shopStock";
+import { offeredInShop, shopStock, strictThenRelaxed } from "./shopStock";
 import { IRISH_PROTEIN_ORIGINAL, IRISH_PROTEIN_CANDIDATES, qualifiesIrishProteinSwap, diverseProteinSwaps } from "./irishProteinSwaps";
 export type { Swap } from "./engine";
 
@@ -247,6 +247,24 @@ async function rankSwaps(db: Db, original: Stored | null, barcode: string, limit
     : [original.subcategory_id];
   const preferred = preferredSwapBarcode(barcode, original.brand);
 
+  const seenIn = new Map<string, string | null>();
+  const filterShop = async (candidates: Stored[]): Promise<Stored[]> => {
+    if (!shop) return candidates;
+    const ids = candidates.map((c) => c.id).filter(Boolean);
+    const pages = await Promise.all(
+      Array.from({ length: Math.ceil(ids.length / 100) }, (_, i) =>
+        db.from("recommendation_product_retailers").select("product_id, retailer_url").eq("retailer", shop).in("product_id", ids.slice(i * 100, i * 100 + 100)),
+      ),
+    );
+    for (const { data } of pages) {
+      for (const row of (data ?? []) as { product_id: string; retailer_url: string | null }[]) seenIn.set(row.product_id, row.retailer_url);
+    }
+    return candidates
+      .filter((c) => offeredInShop(shop, c.brand, seenIn.has(c.id), shelf?.root ?? ""))
+      // A pack with a barcode from outside Ireland and Britain is rarely on an Irish shelf.
+      .filter((c) => shop === "amazon" || c.irish_available || isIrishProduct(c) || seenIn.has(c.id) || shopStock(shop, c.brand) === "own");
+  };
+
   // Strict pass first; if nothing qualifies, relax the shelf rules and
   // confidence so there is nearly always a better choice to show.
   const search = async (strict: boolean) => {
@@ -260,7 +278,7 @@ async function rankSwaps(db: Db, original: Stored | null, barcode: string, limit
     // A shop's shelf is a small part of the catalogue, so look further down the list for it.
     const { data } = await q.order("slainte_score", { ascending: false }).limit(shop ? 300 : strict ? 80 : 150);
     const seen = new Set<string>();
-    return ((data ?? []) as Stored[])
+    return filterShop(((data ?? []) as Stored[])
       .filter((c) => c.nutrition_profile && sameSwapKind(origProfile, c.nutrition_profile, crispComparison))
       // Same kind of thing: a drink never replaces a bar, so energy density must be in range.
       .filter((c) => {
@@ -274,10 +292,9 @@ async function rankSwaps(db: Db, original: Stored | null, barcode: string, limit
         if (seen.has(key)) return false;
         seen.add(key);
         return true;
-      });
+      }));
   };
-  let candidates = await search(true);
-  if (candidates.length === 0) candidates = await search(false);
+  let candidates = await strictThenRelaxed(search);
   if (preferred) {
     const choice = await ensureProfile(db, preferred);
     // The owner has reviewed this exact pairing on the same shelf. It can
@@ -285,31 +302,13 @@ async function rankSwaps(db: Db, original: Stored | null, barcode: string, limit
     // the requirement for a genuinely higher score. Any tradeoff is disclosed.
     if (choice && choice.subcategory_id && shelfIds.includes(choice.subcategory_id)
       && (choice.slainte_score ?? 0) >= original.slainte_score + minimumSwapGain(barcode, choice.barcode, true, original.brand)
-      && !candidates.some((c) => c.barcode === preferred)) candidates.push(choice);
+      && !candidates.some((c) => c.barcode === preferred)) candidates.push(...await filterShop([choice]));
   }
 
   const local = country === "IE" ? candidates.filter((c) => !NOT_IN_IRELAND.test(c.brand ?? "")) : candidates;
   if (local.length > 0) candidates = local;
 
-  // In a shop, only what that shop sells: its own brands and products scored on its own site
-  // first, then brands it is not known to lack. Another retailer's own brand is never offered,
-  // and there is no falling back to the wider catalogue when nothing is left.
-  const seenIn = new Map<string, string | null>();
-  if (shop) {
-    const ids = candidates.map((c) => c.id).filter(Boolean);
-    const pages = await Promise.all(
-      Array.from({ length: Math.ceil(ids.length / 100) }, (_, i) =>
-        db.from("recommendation_product_retailers").select("product_id, retailer_url").eq("retailer", shop).in("product_id", ids.slice(i * 100, i * 100 + 100)),
-      ),
-    );
-    for (const { data } of pages) {
-      for (const row of (data ?? []) as { product_id: string; retailer_url: string | null }[]) seenIn.set(row.product_id, row.retailer_url);
-    }
-    candidates = candidates
-      .filter((c) => offeredInShop(shop, c.brand, seenIn.has(c.id), shelf?.root ?? ""))
-      // A pack with a barcode from outside Ireland and Britain is rarely on an Irish shelf.
-      .filter((c) => shop === "amazon" || c.irish_available || isIrishProduct(c) || seenIn.has(c.id) || shopStock(shop, c.brand) === "own");
-  }
+  // Both search passes and any reviewed choice have already passed shop eligibility.
   const inShop = (c: Stored) => !!shop && (seenIn.has(c.id) || shopStock(shop, c.brand) === "own");
 
   const ranked = candidates

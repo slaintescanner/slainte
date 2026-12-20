@@ -46,3 +46,14 @@ export function offeredInShop(shop: ShopId, brand: string | null | undefined, co
   if (shop === "boots") return PHARMACY_ROOTS.has(shelfRoot);
   return true;
 }
+
+/** Client-stated barcodes may be scored, but cannot confirm shared retailer stock. */
+export function canConfirmShopProduct(linked: string | null, barcode: string): boolean {
+  return linked !== null && linked === barcode;
+}
+
+/** The relaxed pass runs after eligibility filtering, not before it. */
+export async function strictThenRelaxed<T>(search: (strict: boolean) => Promise<T[]>): Promise<T[]> {
+  const strict = await search(true);
+  return strict.length ? strict : search(false);
+}
