@@ -38,7 +38,7 @@
     "android": {
       "package": "app.slainte.tth9gq",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/icon.png"
+        "foregroundImage": "./assets/icon-android.png"
       }
     }
   }
