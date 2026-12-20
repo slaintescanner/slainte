@@ -1,11 +1,15 @@
 import { router } from "expo-router";
-import { ScrollView, Text, View } from "react-native";
+import { StatusBar } from "expo-status-bar";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import Animated from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { Button } from "@/components/ui/Button";
 import { readable } from "@/lib/layout";
 import { useEntrance } from "@/lib/motion";
+import { palette } from "@/lib/theme";
+
+// The welcome is always the dark green look, whatever the phone's appearance is set to.
+const c = palette.dark;
 
 // What a signed-out person opens on: sign in, or create an account.
 export default function WelcomeScreen() {
@@ -14,7 +18,7 @@ export default function WelcomeScreen() {
 
   return (
     <ScrollView
-      className="bg-background"
+      style={{ backgroundColor: c.background }}
       contentContainerStyle={{
         ...readable,
         flexGrow: 1,
@@ -22,35 +26,43 @@ export default function WelcomeScreen() {
         paddingBottom: insets.bottom + 20,
       }}
     >
+      <StatusBar style="light" />
       <Animated.View entering={enter(0)} style={{ flex: 1 }}>
-        <View className="flex-1 items-center justify-center gap-item px-margin py-pause">
+        <View className="flex-1 items-center justify-center gap-inline px-margin py-pause">
           <Text
             accessibilityRole="header"
-            className="text-center text-[34px] font-extrabold text-foreground"
-            style={{ lineHeight: 41, letterSpacing: -0.6 }}
+            className="text-center font-black"
+            style={{ color: c.foreground, fontSize: 60, lineHeight: 70, letterSpacing: -1.8 }}
           >
-            Welcome to Sláinte
+            Sláinte
           </Text>
-          <Text className="text-center text-[17px] text-muted-foreground" style={{ lineHeight: 23 }}>
-            See what’s in the products you buy.
+          <Text className="text-center text-[22px]" style={{ color: c.foreground, lineHeight: 28 }}>
+            Conas atá tú?
           </Text>
         </View>
       </Animated.View>
       <Animated.View entering={enter(1)}>
         <View className="gap-item px-margin">
-          <Button
-            className="min-h-[52px] rounded-full"
+          <Pressable
+            accessibilityRole="button"
+            className="min-h-[52px] items-center justify-center rounded-full px-4 active:opacity-80"
+            style={{ backgroundColor: c.primary }}
             onPress={() => router.push({ pathname: "/sign-in", params: { mode: "signin" } })}
           >
-            Sign in
-          </Button>
-          <Button
-            variant="tinted"
-            className="min-h-[52px] rounded-full"
+            <Text className="text-[17px] font-semibold" style={{ color: c.background }}>
+              Sign in
+            </Text>
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            className="min-h-[52px] items-center justify-center rounded-full px-4 active:opacity-80"
+            style={{ backgroundColor: c.card }}
             onPress={() => router.push({ pathname: "/sign-in", params: { mode: "signup" } })}
           >
-            Create an account
-          </Button>
+            <Text className="text-[17px] font-semibold" style={{ color: c.primary }}>
+              Create an account
+            </Text>
+          </Pressable>
         </View>
       </Animated.View>
     </ScrollView>
