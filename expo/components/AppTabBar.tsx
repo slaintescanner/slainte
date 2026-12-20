@@ -12,6 +12,8 @@ const BAR_GAP = 12;
 const CENTRE = 72;
 // How far the centre button stands above the bar.
 const LIFT = 16;
+// Clear space kept either side of the centre button, so Scan and Agent sit away from it.
+const CENTRE_ROOM = 40;
 
 /** Bottom space a tab screen's scroll content needs to clear the tab bar and its raised button. */
 export function useTabBarClearance(): number {
@@ -68,7 +70,7 @@ export function AppTabBar({ state, descriptors, emitter, navigateToTab }: Bottom
               const fill = focused ? c.primary : centreQuiet[scheme].fill;
               const ink = focused ? c.primaryForeground : centreQuiet[scheme].ink;
               return (
-                <View key={route.key} pointerEvents="box-none" style={{ flex: 1, alignItems: "center", height: BAR_HEIGHT + LIFT }}>
+                <View key={route.key} pointerEvents="box-none" style={{ width: CENTRE + CENTRE_ROOM, alignItems: "center", height: BAR_HEIGHT + LIFT }}>
                   <Pressable
                     accessibilityRole="tab"
                     aria-selected={focused}
