@@ -1,3 +1,4 @@
+import { isPlainWater } from "./plainWater";
 import { dynamicOneLiner, usesDynamicCopy } from "./dynamicCopy";
 /**
  * One-line verdicts. Every line is picked by an ordered rule list that reads
@@ -566,6 +567,7 @@ const MILD_RULES: Rule[] = [
 
 /** The headline sentence for a food or drink product. */
 export function productOneLiner(product: Product, score: SláinteScoreResult): string {
+  if (isPlainWater(product)) return "Plain water, nothing added.";
   const override = PRODUCT_LINE_OVERRIDES[product.barcode];
   if (override) return override;
   // Maker/recipe context comes before generic marketing-word rules, never scoring.
@@ -672,6 +674,7 @@ function glutenGrain(product: Product): string | null {
  * a gluten grain says so in the same breath, because the score stays universal.
  */
 export function foodHeadline(product: Product, score: SláinteScoreResult): string {
+  if (isPlainWater(product)) return "Plain water, nothing added.";
   const grain = glutenGrain(product);
   const simpleStaple = score.additives.length < 3 && !/protein|\bbar\b/i.test(product.name);
   if (grain && simpleStaple && score.score >= 70) {

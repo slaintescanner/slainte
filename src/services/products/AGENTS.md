@@ -4,3 +4,4 @@
 - Reviewed waiting labels use actual front-pack names and the separately read pack size; normalize equivalent units before matching, so different pack sizes never share a guessed barcode.
 - Homepage label-only examples calculate through the existing scorer and its minimum-data gate without a retail barcode, so flavour variants cannot inherit barcode-specific review floors.
 - Label protection lives in protectedSources.ts: photo saves promote rows to label_photo, refresh skips protected rows and thinner fresh reads, and every products writer checks it, so verified labels survive external scrapes.
+- Shop pages with a nutrition table and no ingredient list score only when shopPlainFood.ts names the single ingredient from a strict end-of-name match; this keeps the shared scoring gate intact for mixed or flavoured foods.

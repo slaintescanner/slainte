@@ -104,7 +104,8 @@ export const WATCH_SHOP_PAGE = `(function () {
     // Nothing to read after the page has had a moment: open a closed label section, once.
     if (!(now & 2) && text.length > 400 && Date.now() - born > 1200) open();
     var grew = (now & 6) && Math.abs(text.length - size) > Math.max(200, size * 0.15);
-    // No label after a moment: the name alone still goes out, once.
+    // No label seen after a moment: the name and the page text still go out, once, since a
+    // fresh food shows a nutrition table under no "Ingredients" heading.
     if (Date.now() - born > 1500) now |= 8;
     if (!force && !(now & ~mask) && !grew) return;
     if (!now && !force) return;
@@ -126,7 +127,7 @@ export const WATCH_SHOP_PAGE = `(function () {
       brand: own ? String(d.brand || "").slice(0, 200) : "",
       gtins: own ? d.gtins.slice(0, 8) : [],
       product: d.product,
-      text: now === 8 ? "" : trimmed(text)
+      text: trimmed(text)
     });
   }
   function soon() {

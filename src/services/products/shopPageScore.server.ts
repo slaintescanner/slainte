@@ -6,6 +6,7 @@ import { canConfirmShopProduct } from "@/services/recommend/shopStock";
 import { PRODUCT_COLUMNS, rowToProduct, type ProductRow } from "./productRow";
 import { shopOfUrl, shopPageKey, shopSearchUrl } from "./shopPage";
 import { readShopPageLabel, shopPageProductName } from "./shopPageLabel";
+import { singleIngredientFood, withTraceSaturates } from "./shopPlainFood";
 import type { Product } from "./types";
 
 export type ShopPageInput = {
@@ -44,7 +45,20 @@ export type ShopPageScore = {
   near?: z.input<typeof ProductCard>[];
 };
 
-const NONE = { basis: null, barcode: null, name: null, brand: null, imageUrl: null, score: null, band: null, headline: null, summary: null, swap: null, swapInShop: null, swapUrl: null };
+const NONE = {
+  basis: null,
+  barcode: null,
+  name: null,
+  brand: null,
+  imageUrl: null,
+  score: null,
+  band: null,
+  headline: null,
+  summary: null,
+  swap: null,
+  swapInShop: null,
+  swapUrl: null,
+};
 
 /** Retail barcodes a page's product data states, as the catalogue keys them. */
 function barcodesFrom(gtins: string[] | undefined): string[] {
@@ -71,13 +85,17 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
   const page = shopPageKey(input.url);
   // A product page is one of the shop's known product addresses, or a page of that shop whose
   // own data says it is a product and that came with its text.
-  if (!shop || (!page && !(input.product && (input.text || input.byName)))) return { status: "not_product", ...NONE };
+  if (!shop || (!page && !(input.product && (input.text || input.byName))))
+    return { status: "not_product", ...NONE };
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { toPhoneProduct } = await import("./phoneProduct.server");
   const { toSwapCard } = await import("./phoneSwap.server");
   const { findSwaps, findSwapsForProduct } = await import("@/services/recommend/swaps.server");
 
-  const done = async (product: Product, basis: "catalogue" | "page"): Promise<ShopPageScore | null> => {
+  const done = async (
+    product: Product,
+    basis: "catalogue" | "page",
+  ): Promise<ShopPageScore | null> => {
     if (isPetFood(product)) return null;
     const phone = toPhoneProduct(product);
     if (phone.score === null) return null;
@@ -85,7 +103,9 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
       basis === "catalogue"
         ? findSwaps(supabaseAdmin, product.barcode, 1, country, shop)
         : findSwapsForProduct(supabaseAdmin, product, 1, country, shop),
-      basis === "catalogue" && canConfirmShopProduct(linked, product.barcode) ? seenInShop(product.barcode) : null,
+      basis === "catalogue" && canConfirmShopProduct(linked, product.barcode)
+        ? seenInShop(product.barcode)
+        : null,
     ]);
     const top = result.swaps[0];
     return {
@@ -102,7 +122,10 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
       summary: phone.summary,
       swap: top ? toSwapCard(top) : null,
       swapInShop: top ? top.inShop === true : null,
-      swapUrl: top ? top.shopUrl ?? shopSearchUrl(shop, [top.brand, toSwapCard(top).name].filter(Boolean).join(" ")) : null,
+      swapUrl: top
+        ? (top.shopUrl ??
+          shopSearchUrl(shop, [top.brand, toSwapCard(top).name].filter(Boolean).join(" ")))
+        : null,
     };
   };
 
@@ -110,7 +133,11 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
   // so it can be offered as an alternative there. Best effort; only the address is kept.
   const seenInShop = async (barcode: string) => {
     try {
-      const found = await supabaseAdmin.from("recommendation_products").select("id").eq("barcode", barcode).maybeSingle();
+      const found = await supabaseAdmin
+        .from("recommendation_products")
+        .select("id")
+        .eq("barcode", barcode)
+        .maybeSingle();
       if (!found.data) return;
       await supabaseAdmin.from("recommendation_product_retailers").upsert(
         {
@@ -144,7 +171,10 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
   const stated = barcodesFrom(input.gtins);
   const known = [...(linked ? [linked] : []), ...stated];
   if (known.length) {
-    const { data, error } = await supabaseAdmin.from("products").select(PRODUCT_COLUMNS).in("barcode", known);
+    const { data, error } = await supabaseAdmin
+      .from("products")
+      .select(PRODUCT_COLUMNS)
+      .in("barcode", known);
     if (error) throw error;
     const rows = (data ?? []) as unknown as ProductRow[];
     for (const code of known) {
@@ -156,14 +186,18 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
 
   const name = shopPageProductName(input.name ?? "");
   const label = readShopPageLabel(input.text ?? "", name);
-  if (label.ingredients && name.length >= 2) {
+  const hasTable = Object.keys(label.nutriments).length > 0;
+  // A fresh single-ingredient food shows its table under no ingredient list: the name is the ingredient.
+  const ingredients = label.ingredients ?? (hasTable ? singleIngredientFood(name) : null);
+  if (name.length >= 2 && (ingredients || !hasTable)) {
+    // With neither a list nor a table, only plain bottled water gets through the scoring gate.
     const product = mapOffProduct("0000000000000", {
       code: "0000000000000",
       product_name: name,
       brands: (input.brand ?? "").trim().slice(0, 80),
       categories: "",
-      ingredients_text: label.ingredients,
-      nutriments: label.nutriments,
+      ingredients_text: ingredients ?? "",
+      nutriments: withTraceSaturates(label.nutriments),
     } as never);
     const scored = product ? await done(product, "page") : null;
     if (scored) return scored;

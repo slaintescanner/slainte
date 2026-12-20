@@ -1,3 +1,4 @@
+import { isPlainWater, plainWaterReasons } from "./plainWater";
 import type { Product } from "@/services/products/types";
 import type { SláinteScoreResult } from "./types";
 import { dynamicSummary } from "./dynamicCopy";
@@ -107,20 +108,30 @@ export function productSummary(barcode: string | undefined): string | undefined 
  * offered one, whatever date it joined the catalogue.
  */
 export function summaryFor(product: Product, score: SláinteScoreResult): string | null {
-  return productSummary(product.barcode) ?? dynamicSummary(product, score) ?? null;
+  const curated = productSummary(product.barcode);
+  if (curated) return curated;
+  if (isPlainWater(product)) return plainWaterReasons(product).join(" ");
+  return dynamicSummary(product, score) ?? null;
 }
 
 /** Ingredient-scored products describe the label, never promise efficacy or suitability. */
-export function ingredientSummaryFor(product: Product, result: CosmeticScoreResult, supplement = false): string | null {
+export function ingredientSummaryFor(
+  product: Product,
+  result: CosmeticScoreResult,
+  supplement = false,
+): string | null {
   const curated = productSummary(product.barcode);
   if (curated) return curated;
   if (!supplement) return plainCosmeticSummary(product, result);
   if (result.ingredients.length === 0) return null;
   const names = result.ingredients.slice(0, 3).map((item) => item.displayName.toLowerCase());
-  const joined = names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
-  const flagged = result.ingredients.find((item) => item.known && item.concern === "high")
-    ?? result.ingredients.find((item) => item.known && item.concern === "moderate");
+  const joined =
+    names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+  const flagged =
+    result.ingredients.find((item) => item.known && item.concern === "high") ??
+    result.ingredients.find((item) => item.known && item.concern === "moderate");
   const start = `The label starts with ${joined}`;
-  if (flagged) return `${start}; ${flagged.displayName.toLowerCase()} is one of the ingredients behind the attention flags, with its role explained below.`;
+  if (flagged)
+    return `${start}; ${flagged.displayName.toLowerCase()} is one of the ingredients behind the attention flags, with its role explained below.`;
   return `${start}; this score looks at the formulation, so check the dose on the pack and whether it suits your needs too.`;
 }

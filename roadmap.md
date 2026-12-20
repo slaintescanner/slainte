@@ -191,3 +191,5 @@
 - [x] Phone launch and sign-in review: retained older phone-only scans alongside account history without uploading them, tied local backups to their account, removed unreachable sign-in prompts. Six focused tests and Quick view launch, forms, saved session, membership, sign-out, legacy scan reload and Undo checks pass. Google completion and real-device/TestFlight launch remain unverified.
 
 - [x] Shop browser: pages with no readable label are looked up by name in the catalogue and Open Food Facts together. On the 68 SuperValu pages that did not score, 8 now score by name and 12 more offer close matches; all 68 now send their name. The new sheet and the phone flow are not checked on a phone or in Quick view (Quick view cannot open shop sites). Needs website publish and a new phone build.
+
+- [x] Shop browser misses fixed: fresh single-ingredient foods score from their nutrition table, a missing saturates row is read from near-zero fat, the page text is always sent, and plain bottled water scores 91. Of the 68 SuperValu misses, 37 now score (334 of 365 overall); the rest show no nutrition table or a table with an impossible figure.
