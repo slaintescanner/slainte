@@ -29,13 +29,18 @@ import { energyHook } from "./energyHook";
 const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   "8722700479475": "A grand dollop for the leftover turkey sandwich. Easy on the squeeze, though.",
   // Christmas tubs: Mars Celebrations and Cadbury Roses.
-  "5000159570701": "Sure it wouldn't be Christmas without the tub going around. The Bounties will still be there on Stephen's Day.",
-  "7622201734862": "The tin that does the rounds after the Christmas dinner. Ah go on, but sugar and palm fat are doing a lot of the work.",
+  "5000159570701":
+    "Sure it wouldn't be Christmas without the tub going around. The Bounties will still be there on Stephen's Day.",
+  "7622201734862":
+    "The tin that does the rounds after the Christmas dinner. Ah go on, but sugar and palm fat are doing a lot of the work.",
   // Nestle Quality Street.
-  "8445291609181": "Someone in the house always gets to the purple ones first. Sure you'll be left with the toffees by Christmas night.",
+  "8445291609181":
+    "Someone in the house always gets to the purple ones first. Sure you'll be left with the toffees by Christmas night.",
   // Glenisk High Protein Strawberry, label from glenisk.com.
-  "5099649004468": "Strained Irish yogurt with 20 g of protein a pot, and a little sugar in the fruit layer.",
-  "5391530050890": "Made in Navan, Co. Meath, from whey concentrate and isolate with lecithin to help it mix and no added sugar.",
+  "5099649004468":
+    "Strained Irish yogurt with 20 g of protein a pot, and a little sugar in the fruit layer.",
+  "5391530050890":
+    "Made in Navan, Co. Meath, from whey concentrate and isolate with lecithin to help it mix and no added sugar.",
   // Cully & Sully Vegetable Soup 400 g.
   "5391511420346": "Carrots, spuds, leeks and real butter. A grand bowl of soup on a cold day.",
   "0299001000126": "Irish sheep milk and jojoba for hands that have been through it.",
@@ -43,10 +48,13 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   // Recent photographed packs: casual hooks grounded in their own labels.
   "85035935": "A grand box to bring visiting, if you can leave the lid on until you get there.",
   "4069366158585": "Made in Carlow, packed with sultanas. A Christmas slice with the kettle on.",
-  "4069366123866": "Dark chocolate, white chocolate and peppermint. Easy to keep picking at after dinner.",
+  "4069366123866":
+    "Dark chocolate, white chocolate and peppermint. Easy to keep picking at after dinner.",
   "4088600040219": "Real butter, fruit and a splash of brandy. Put the kettle on for one of these.",
-  "4061461330392": "Oats with white chocolate and biscuit flavour. Fairly fancy company for your morning milk.",
-  "4069366180913": "Ginger with a dark chocolate coat. It's candied underneath, so there's sugar in both layers.",
+  "4061461330392":
+    "Oats with white chocolate and biscuit flavour. Fairly fancy company for your morning milk.",
+  "4069366180913":
+    "Ginger with a dark chocolate coat. It's candied underneath, so there's sugar in both layers.",
   "4069366371854": "Organic honey from Mexico. A spoon in the porridge does the job nicely.",
   // Feighery's Farm Irish Homegrown Beetroot Juice with Irish Apples, both sizes.
   "5391507731500": "Proper homegrown beetroot and apple juice.",
@@ -55,7 +63,8 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   "5056784901359": "Zero sugar, but sure look at the rest of the can.",
   // Tayto Mighty Munch, both records.
   // Doritos Tangy Cheese.
-  "5000328028651": "Grand with a bit of dip for the match. Sure it's fried corn under a long cheesy dusting.",
+  "5000328028651":
+    "Grand with a bit of dip for the match. Sure it's fried corn under a long cheesy dusting.",
   "5011096010717": "A grand bag of nostalgia, not much of a dinner.",
   "5011096004877": "A grand bag of nostalgia, not much of a dinner.",
   // Kellogg's Rice Krispies Squares Caramel & Chocolate, all records.
@@ -84,62 +93,90 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   "5000213027738": "Goes well with a packet of crisps, according to Paddy Losty.",
   "5060360507750": "More chemistry than a Leaving Cert exam.",
   // Owner-chosen hook.
-  "0299001000010": "Handmade in Clonakilty with real Irish butter instead of cheap industrial vegetable fats.",
+  "0299001000010":
+    "Handmade in Clonakilty with real Irish butter instead of cheap industrial vegetable fats.",
   "0299001000027": "Grown in Joe's own East Cork fields, sliced, and cooked right on the farm.",
   // Nibbed Hot Cacao Starter Kit (Irish aunt-and-niece brand).
   "0299001000058": "Offaly milk and 17 live cultures doing the work, with no sweetener in sight.",
   "5099801003018": "Oats and nothing else, rolled in Kilmacthomas since 1785.",
   // Jo's Absolute Nutrition Power Slice (owner-requested line).
-  "0299001000140": "Cocoa, raisins and honey do the heavy lifting, with only a pinch of sucralose hiding in the whey.",
+  "0299001000140":
+    "Cocoa, raisins and honey do the heavy lifting, with only a pinch of sucralose hiding in the whey.",
   // O'Donnells Salt & Vinegar Crisps (owner-requested line, SuperValu pack label).
-  "5011013100156": "Irish whiskey and Irish cream, lovely at Christmas, but it's a liqueur, not a dessert.",
+  "5011013100156":
+    "Irish whiskey and Irish cream, lovely at Christmas, but it's a liqueur, not a dessert.",
   "5011096005898": "Hand cooked in Tipperary with cider vinegar from the farm next door.",
   // All Real Cashew Cookie Dough (owner-requested line).
-  "5391528850143": "Milk protein, cashews and dates, and not a sweetener or drop of palm oil in the wrapper.",
-  "5391552510082": "Proper single-origin cacao from an aunt-and-niece team who actually know the farmers.",
+  "5391528850143":
+    "Milk protein, cashews and dates, and not a sweetener or drop of palm oil in the wrapper.",
+  "5391552510082":
+    "Proper single-origin cacao from an aunt-and-niece team who actually know the farmers.",
   // Irish chocolate brands added to the owner's history.
-  "5099466176195": "Dublin dark chocolate with a drop of Irish whiskey, and only a quarter of a percent of it is alcohol.",
-  "5390394017988": "Kildare's Lily O'Brien's piles caramel on two chocolates, so it's well over half sugar.",
-  "5391007016916": "Cocoa mass leads the way in this Kerry bar from out by the Skelligs, 70% cocoa and a short list.",
-  "5391530111256": "Wexford farm chocolate with ground coffee and cardamom, and nothing you'd need to look up.",
+  "5099466176195":
+    "Dublin dark chocolate with a drop of Irish whiskey, and only a quarter of a percent of it is alcohol.",
+  "5390394017988":
+    "Kildare's Lily O'Brien's piles caramel on two chocolates, so it's well over half sugar.",
+  "5391007016916":
+    "Cocoa mass leads the way in this Kerry bar from out by the Skelligs, 70% cocoa and a short list.",
+  "5391530111256":
+    "Wexford farm chocolate with ground coffee and cardamom, and nothing you'd need to look up.",
   "5392000248106": "Pure grated cacao beans and that's the whole list. Bitter, but honest.",
   "5391527260103": "Cocoa butter, coconut sugar and cashew butter: dairy free and no cheap fats.",
-  "0634158740350": "Cacao beans lead this Burren spread, well ahead of the sugar, with no palm oil.",
+  "0634158740350":
+    "Cacao beans lead this Burren spread, well ahead of the sugar, with no palm oil.",
   "5099872016955": "Real almonds and hazelnuts, but sugar still tops the list in these truffles.",
   "5392000094352": "Five ingredients, no fillers, though sugar is still the biggest one.",
   "5099877402661": "Cleeve's coconut macaroon in milk chocolate, a sweet old Irish classic.",
   // Supernature, owner-chosen hooks.
-  "5391534340027": "Four kitchen ingredients in a peanut butter cup, with zero palm oil or lab nonsense.",
+  "5391534340027":
+    "Four kitchen ingredients in a peanut butter cup, with zero palm oil or lab nonsense.",
   "5391534340263": "Still a heavy treat, but about as clean as chocolate gets.",
   "5391534340003": "Just 4 real ingredients and zero junk. A proper treat done right.",
   "5391534340256": "Dublin-born chocolate made with just four real ingredients.",
   "5391534340010": "An Irish brand showing you only need four ingredients to make chocolate.",
   "5391534340270": "4 kitchen ingredients from a Dublin brand.",
   // Recent snack batch, owner-approved lines grounded in each label.
-  "5391525160030": "Crisp puffed corn in a 60% dark chocolate coat. Made in Kildare with no palm oil, but still a sweet treat.",
-  "5022374043778": "100% sliced mango with no added sugar or oils. Pure fruit, with all the natural sweetness that comes with it.",
-  "5713388063073": "92% dates with a sharp sour apple kick. Rich in fibre and naturally sweet, with no refined sugar.",
-  "5392000227477": "Upcycled Offaly grains and oats packed with fibre. Real food with zero artificial junk.",
-  "5391546220119": "Upcycled Offaly grains and oats packed with fibre. Real food with zero artificial junk.",
-  "5026489483955": "Crunchy chickpea crisps with no artificial additives, though keep an eye on the salt.",
-  "5026489483962": "Crunchy chickpea crisps with no artificial additives, though keep an eye on the salt.",
-  "5060878780423": "Crunchy chickpea crisps with no artificial additives, though keep an eye on the salt.",
-  "5060088709689": "Plenty of plant protein, but held together with syrups, raw cane sugar and palm oil.",
+  "5391525160030":
+    "Crisp puffed corn in a 60% dark chocolate coat. Made in Kildare with no palm oil, but still a sweet treat.",
+  "5022374043778":
+    "100% sliced mango with no added sugar or oils. Pure fruit, with all the natural sweetness that comes with it.",
+  "5713388063073":
+    "92% dates with a sharp sour apple kick. Rich in fibre and naturally sweet, with no refined sugar.",
+  "5392000227477":
+    "Upcycled Offaly grains and oats packed with fibre. Real food with zero artificial junk.",
+  "5391546220119":
+    "Upcycled Offaly grains and oats packed with fibre. Real food with zero artificial junk.",
+  "5026489483955":
+    "Crunchy chickpea crisps with no artificial additives, though keep an eye on the salt.",
+  "5026489483962":
+    "Crunchy chickpea crisps with no artificial additives, though keep an eye on the salt.",
+  "5060878780423":
+    "Crunchy chickpea crisps with no artificial additives, though keep an eye on the salt.",
+  "5060088709689":
+    "Plenty of plant protein, but held together with syrups, raw cane sugar and palm oil.",
   // The Merry Mill, Laois. Internal codes until real pack barcodes are scanned.
-  "2000000000060": "Proper organic oats grown and milled in Laois. Bags of fibre and not an additive in sight.",
-  "2000000000077": "Proper organic oats grown and milled in Laois. Bags of fibre and not an additive in sight.",
+  "2000000000060":
+    "Proper organic oats grown and milled in Laois. Bags of fibre and not an additive in sight.",
+  "2000000000077":
+    "Proper organic oats grown and milled in Laois. Bags of fibre and not an additive in sight.",
   "2000000000084": "Oats tumbled with chia, sunflower and flax seeds, and that is your lot.",
-  "2000000000091": "Just oats and seeds ready for the loaf tin, straight from an Irish family mill.",
+  "2000000000091":
+    "Just oats and seeds ready for the loaf tin, straight from an Irish family mill.",
   // Aldi Lacura skincare: hooks from each pack's own ingredient list.
-  "2000000000107": "Three proper ceramides and niacinamide in a gentle wash, with no perfume at all.",
-  "2000000000114": "Eight ingredients, loads of glycerin and not a drop of perfume. Grand for dry hands.",
+  "2000000000107":
+    "Three proper ceramides and niacinamide in a gentle wash, with no perfume at all.",
+  "2000000000114":
+    "Eight ingredients, loads of glycerin and not a drop of perfume. Grand for dry hands.",
   "2000000000121": "A gentle form of vitamin C, but the perfume has no business in a face serum.",
   "2000000000138": "Plain hyaluronic acid for a drink of water on dry skin, and no perfume.",
   "2000000000145": "Gold, glitter and a load of perfume. More show than skincare.",
   "2000000000152": "Shea, peptides and vitamin A do the work, but the perfume holds it back.",
-  "2000000000169": "Cooling aloe and seaweed gel with gentle preservatives, and a touch of shimmer.",
-  "0729016979987": "A cooling gel with collagen and vitamin E, let down by perfume, a paraben and blue dye.",
-  "4088600517889": "Bamboo powder scrubs instead of plastic beads, but SLES and perfume come along too.",
+  "2000000000169":
+    "Cooling aloe and seaweed gel with gentle preservatives, and a touch of shimmer.",
+  "0729016979987":
+    "A cooling gel with collagen and vitamin E, let down by perfume, a paraben and blue dye.",
+  "4088600517889":
+    "Bamboo powder scrubs instead of plastic beads, but SLES and perfume come along too.",
 };
 
 /** Everything the pack calls itself, lowercased, for the claim rules. */
@@ -301,8 +338,7 @@ const CLAIM_RULES: Rule[] = [
     line: () => "Just dried fruit, no added sugar. Sweet because the fruit is.",
   },
   {
-    when: (f) =>
-      !f.bakedGood && !ALCOHOL_FREE_PATTERN.test(f.text) && ALCOHOL_PATTERN.test(f.text),
+    when: (f) => !f.bakedGood && !ALCOHOL_FREE_PATTERN.test(f.text) && ALCOHOL_PATTERN.test(f.text),
     line: () => "Alcohol is the whole health story here.",
   },
   {
@@ -343,19 +379,27 @@ const CLAIM_RULES: Rule[] = [
   },
   {
     // Corn chips are filed with crisps, but there is no potato in the bag.
-    when: (f) => f.score < 75 && /doritos|tortilla|corn chips|nachos/.test(f.text),
-    line: () => "Grand with a bit of dip for the match, but it's fried corn under a long list of flavour dust.",
+    when: (f) =>
+      f.score < 75 &&
+      /doritos|tortilla|corn chips|nachos/.test(f.text) &&
+      !/\bwraps?\b/.test(f.text),
+    line: () =>
+      "Grand with a bit of dip for the match, but it's fried corn under a long list of flavour dust.",
   },
   {
     when: (f) =>
       f.score < 75 &&
       /crisps|\btayto\b|potato chips|keogh|o'donnell|king crisps|walkers/.test(f.text) &&
-      !/popcorn/.test(f.text),
-    line: () => "Tastes great and hits the spot, but it's a salty processed spud at the end of the day.",
+      !/popcorn|\bwraps?\b/.test(f.text),
+    line: () =>
+      "Tastes great and hits the spot, but it's a salty processed spud at the end of the day.",
   },
   {
     when: (f) =>
-      (/protein/.test(f.text) && at(f.sugars, sugarsHigh) && /\bbar\b/.test(f.text) && f.chocolate) ||
+      (/protein/.test(f.text) &&
+        at(f.sugars, sugarsHigh) &&
+        /\bbar\b/.test(f.text) &&
+        f.chocolate) ||
       (f.junkProteinBar && f.score < 50),
     line: () => "A chocolate bar in protein clothing.",
   },
@@ -365,7 +409,8 @@ const CLAIM_RULES: Rule[] = [
   },
   {
     when: (f) => /protein/.test(f.text) && f.score < 60 && f.additives >= 5,
-    line: (f) => `Plenty of protein, but ${f.additives} additives say it was built in a lab, not a kitchen.`,
+    line: (f) =>
+      `Plenty of protein, but ${f.additives} additives say it was built in a lab, not a kitchen.`,
   },
   {
     when: (f) => /protein/.test(f.text) && at(f.sugars, sugarsHigh),
@@ -389,8 +434,7 @@ const CLAIM_RULES: Rule[] = [
     line: () => "Natural on the front, a lab list on the back.",
   },
   {
-    when: (f) =>
-      /\bkids?\b|junior|children|toddler/.test(f.text) && at(f.sugars, sugarsHigh),
+    when: (f) => /\bkids?\b|junior|children|toddler/.test(f.text) && at(f.sugars, sugarsHigh),
     line: () => "Sold for children, sweetened like a dessert.",
   },
   {
@@ -407,8 +451,7 @@ const CLAIM_RULES: Rule[] = [
     line: () => "Breakfast with a dessert's sugar load.",
   },
   {
-    when: (f) =>
-      /yog(?:h)?urt|\bskyr\b|fromage frais/.test(f.text) && at(f.sugars, sugarsHigh),
+    when: (f) => /yog(?:h)?urt|\bskyr\b|fromage frais/.test(f.text) && at(f.sugars, sugarsHigh),
     line: () => "Yogurt with the sugar of a pudding.",
   },
   {
@@ -427,7 +470,8 @@ const CLAIM_RULES: Rule[] = [
     line: () => "Wellness wording, weak numbers.",
   },
   {
-    when: (f) => /energy|boost|sport|isotonic|recovery/.test(f.text) && at(f.sugars, DRINK_SUGARS_HIGH),
+    when: (f) =>
+      /energy|boost|sport|isotonic|recovery/.test(f.text) && at(f.sugars, DRINK_SUGARS_HIGH),
     line: (f) => `Contains ${Number((f.sugars ?? 0).toFixed(1))}g of sugar per 100g.`,
   },
 ];
@@ -616,7 +660,8 @@ export function cosmeticOneLiner(
 
 /** Pure wheat, barley, rye or spelt on the label, and no gluten-free claim. */
 function glutenGrain(product: Product): string | null {
-  const text = `${product.name} ${product.ingredientsText ?? ""} ${(product.nutriments.labels ?? []).join(" ")}`.toLowerCase();
+  const text =
+    `${product.name} ${product.ingredientsText ?? ""} ${(product.nutriments.labels ?? []).join(" ")}`.toLowerCase();
   if (/gluten[- ]?free|sans gluten/.test(text)) return null;
   const match = (product.ingredientsText ?? "").toLowerCase().match(/\b(wheat|barley|rye|spelt)\b/);
   return match?.[1] ?? null;
@@ -633,8 +678,10 @@ export function foodHeadline(product: Product, score: SláinteScoreResult): stri
     return `Grand for most of us, but it's ${grain} through and through, so steer clear if you're coeliac.`;
   }
   if (score.culinaryPaste) {
-    if (/miso/i.test(product.name)) return "Fermented beans and salt, the way it's been made for centuries. A spoon does the pot.";
-    if (pasteIsPadded(product)) return "Real chilli and lemongrass in there, padded out with oil and a bit of starch. A spoon still does the job.";
+    if (/miso/i.test(product.name))
+      return "Fermented beans and salt, the way it's been made for centuries. A spoon does the pot.";
+    if (pasteIsPadded(product))
+      return "Real chilli and lemongrass in there, padded out with oil and a bit of starch. A spoon still does the job.";
     return "Proper aromatics, nothing to hide. Salty, sure, but half a jar does a curry for four.";
   }
   return productOneLiner(product, score);
@@ -652,24 +699,33 @@ export function supplementOneLiner(result: CosmeticScoreResult, product?: Produc
   if (override) return override;
   const { counts, ingredients } = result;
   const worst = ingredients.find((entry) => entry.known && entry.concern === "high");
-  if (worst) return `${worst.displayName} is on this label. Worth checking its explanation before making this a daily habit.`;
+  if (worst)
+    return `${worst.displayName} is on this label. Worth checking its explanation before making this a daily habit.`;
   const name = `${product?.name ?? ""} ${product?.category ?? ""}`.toLowerCase();
   const sugars = countGroup(ingredients, /added sugar/i);
   const sweetener = hasGroup(ingredients, /artificial sweetener/i);
   if (product && isElectrolyteProduct(product)) {
-    if (hasGroup(ingredients, /Electrolyte filler/)) return "Minerals for the water bottle, with maltodextrin in the mix too.";
-    if (sweetener) return "A mineral mix for the water bottle, with a sweetener doing the flavour work.";
+    if (hasGroup(ingredients, /Electrolyte filler/))
+      return "Minerals for the water bottle, with maltodextrin in the mix too.";
+    if (sweetener)
+      return "A mineral mix for the water bottle, with a sweetener doing the flavour work.";
     return "A mineral mix for the water bottle. Whether you need it depends on the day you're having.";
   }
-  if (/gumm|chew|jelly/.test(name) && sugars > 0) return "A chewy way to take a supplement, with added sugar coming along too.";
-  if (sweetener) return "A sweetener helps this one go down. The dose and the rest of the label still matter.";
-  if (hasGroup(ingredients, /low-absorption mineral/i)) return "The mineral form matters here. Worth a look beyond the name on the front.";
+  if (/gumm|chew|jelly/.test(name) && sugars > 0)
+    return "A chewy way to take a supplement, with added sugar coming along too.";
+  if (sweetener)
+    return "A sweetener helps this one go down. The dose and the rest of the label still matter.";
+  if (hasGroup(ingredients, /low-absorption mineral/i))
+    return "The mineral form matters here. Worth a look beyond the name on the front.";
   if (counts.moderate > 0) {
     const note = ingredients.find((entry) => entry.known && entry.concern === "moderate");
-    return note ? `${note.displayName} is worth a look on this label. Its job is explained below.` : "A few details on this label are worth a closer look.";
+    return note
+      ? `${note.displayName} is worth a look on this label. Its job is explained below.`
+      : "A few details on this label are worth a closer look.";
   }
   const lead = ingredients.find((entry) => entry.known && entry.concern === "none");
-  if (lead) return `${lead.displayName} in this one. Check the dose as well as the ingredient list.`;
+  if (lead)
+    return `${lead.displayName} in this one. Check the dose as well as the ingredient list.`;
   return "The formulation is one part of the picture. Worth checking what you actually need before buying.";
 }
 
@@ -687,19 +743,27 @@ export function cosmeticTypeLine(result: CosmeticScoreResult, product: Product):
   const fragrance = hasGroup(items, /fragrance/i);
   const allergens = countGroup(items, /fragrance allergen/i);
   const glycerin = items.some((item) => item.known && /glycerin|glycerol/i.test(item.displayName));
-  if (/shampoo|conditioner/.test(text)) return fragrance || allergens > 0
-    ? "A scented one for wash day. Worth checking the fragrance list if your scalp is fussy."
-    : "One for wash day. The ingredient list tells you more than the front of the bottle.";
-  if (/deodorant|antiperspirant|anti-perspirant/.test(text)) return fragrance || allergens > 0
-    ? "Scent in the daily routine. Worth a look if your underarms get easily irritated."
-    : "A daily underarm product. Your own skin still gets the final say.";
-  if (/sun|spf/.test(text)) return "Worth reading the filters as well as the SPF. Follow the pack's application instructions too.";
-  if (/serum/.test(text) && glycerin) return "Glycerin in the mix for moisture. A serum doesn't need a fancy story to explain its ingredients.";
-  if (/wash|soap|cleanser/.test(text)) return fragrance || allergens > 0
-    ? "A scented wash for the sink or shower. Handy to know if perfume bothers your skin."
-    : "One for the sink or shower. The ingredient breakdown is there if your skin is choosy.";
-  if (/lotion|moisturi|cream|body milk|balm/.test(text)) return fragrance || allergens > 0
-    ? "A scented one for the skin. Worth checking before slathering it on if perfume bothers you."
-    : glycerin ? "Glycerin helps hold moisture. Your skin will tell you how it gets on with the rest." : "One for the skin-care shelf. The label is worth more than the sales pitch.";
+  if (/shampoo|conditioner/.test(text))
+    return fragrance || allergens > 0
+      ? "A scented one for wash day. Worth checking the fragrance list if your scalp is fussy."
+      : "One for wash day. The ingredient list tells you more than the front of the bottle.";
+  if (/deodorant|antiperspirant|anti-perspirant/.test(text))
+    return fragrance || allergens > 0
+      ? "Scent in the daily routine. Worth a look if your underarms get easily irritated."
+      : "A daily underarm product. Your own skin still gets the final say.";
+  if (/sun|spf/.test(text))
+    return "Worth reading the filters as well as the SPF. Follow the pack's application instructions too.";
+  if (/serum/.test(text) && glycerin)
+    return "Glycerin in the mix for moisture. A serum doesn't need a fancy story to explain its ingredients.";
+  if (/wash|soap|cleanser/.test(text))
+    return fragrance || allergens > 0
+      ? "A scented wash for the sink or shower. Handy to know if perfume bothers your skin."
+      : "One for the sink or shower. The ingredient breakdown is there if your skin is choosy.";
+  if (/lotion|moisturi|cream|body milk|balm/.test(text))
+    return fragrance || allergens > 0
+      ? "A scented one for the skin. Worth checking before slathering it on if perfume bothers you."
+      : glycerin
+        ? "Glycerin helps hold moisture. Your skin will tell you how it gets on with the rest."
+        : "One for the skin-care shelf. The label is worth more than the sales pitch.";
   return null;
 }

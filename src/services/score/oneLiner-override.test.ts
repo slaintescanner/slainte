@@ -88,3 +88,20 @@ describe("NOMO advent calendar hook", () => {
     );
   });
 });
+
+describe("tortilla wraps are bread, not corn chips or crisps", () => {
+  it("a wheat wrap filed under crisps never gets a fried corn or spud line", () => {
+    const wraps = {
+      barcode: "5099839753633",
+      name: "Tesco Mini White Tortilla Wraps Plain 8 Pack",
+      brand: "Tesco",
+      category: "crisps",
+      ingredientsText: "Wheat Flour, Water, Palm Oil, Humectant (Glycerol), Wheat Fibre, Sugar, Salt",
+      additives: [],
+      nutriments: { energyKcal100g: 300, sugars100g: 2.4, salt100g: 1.1 },
+      source: "test",
+    } as unknown as Product;
+    const line = productOneLiner(wraps, calculateFoodScore(wraps)) ?? "";
+    assert.doesNotMatch(line, /fried corn|spud/);
+  });
+});

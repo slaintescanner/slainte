@@ -1,3 +1,4 @@
+import { Image } from "expo-image";
 import { router, useLocalSearchParams } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { useEffect, useRef, useState } from "react";
@@ -16,7 +17,14 @@ import { useThemeColors } from "@/lib/theme";
 // One shop's own website inside Sláinte. The site is not changed: Sláinte adds only the top bar
 // and the floating bubble. The bubble shows a score only when the open page is already linked to a
 // product in the catalogue; every other page says "Check product".
-type Match = { barcode: string; score: number; band: Band | null };
+type Match = {
+  barcode: string;
+  score: number;
+  band: Band | null;
+  name: string;
+  brand: string | null;
+  imageUrl: string | null;
+};
 export default function ShopBrowser() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const shop = shopById(id);
@@ -30,12 +38,17 @@ export default function ShopBrowser() {
     loading: shopWebAvailable,
   });
   const [match, setMatch] = useState<Match | null>(null);
+  const [looking, setLooking] = useState(true);
 
   // Ask which product the open page is, a moment after the address settles. Any failure leaves "Check product".
   const address = page.url.split("#")[0] ?? "";
   useEffect(() => {
     setMatch(null);
-    if (!/^https?:/i.test(address)) return;
+    setLooking(true);
+    if (!/^https?:/i.test(address)) {
+      setLooking(false);
+      return;
+    }
     let stale = false;
     const timer = setTimeout(async () => {
       try {
@@ -43,9 +56,18 @@ export default function ShopBrowser() {
         if (!barcode || stale) return;
         const { product } = await getProduct({ barcode });
         if (stale || !product || product.score === null) return;
-        setMatch({ barcode, score: product.score, band: product.band });
+        setMatch({
+          barcode,
+          score: product.score,
+          band: product.band,
+          name: product.name,
+          brand: product.brand,
+          imageUrl: product.imageUrl,
+        });
       } catch {
         // No score rather than a wrong one.
+      } finally {
+        if (!stale) setLooking(false);
       }
     }, 400);
     return () => {
@@ -131,7 +153,11 @@ export default function ShopBrowser() {
         </Pressable>
       </View>
 
-      <ShopWeb ref={web} url={first} onPage={setPage} />
+      {shopWebAvailable ? (
+        <ShopWeb ref={web} url={first} onPage={setPage} />
+      ) : (
+        <PreviewStandIn shop={shop.name} match={match} looking={looking} />
+      )}
 
       <Pressable
         accessibilityRole="button"
@@ -193,6 +219,59 @@ export default function ShopBrowser() {
           </View>
         )}
       </Pressable>
+    </View>
+  );
+}
+
+// Quick view and older installs cannot show another website, so they show the product this page
+// is tied to instead, clearly marked as a stand-in. The real shop page only appears on the phone.
+function PreviewStandIn({
+  shop,
+  match,
+  looking,
+}: {
+  shop: string;
+  match: Match | null;
+  looking: boolean;
+}) {
+  return (
+    <View className="flex-1 items-center justify-center gap-group bg-background px-margin">
+      {looking ? (
+        <View className="items-center gap-item">
+          <View className="h-[200px] w-[200px] rounded-2xl bg-muted" />
+          <View className="h-[20px] w-[220px] rounded-full bg-muted" />
+        </View>
+      ) : match ? (
+        <View className="items-center gap-item">
+          {match.imageUrl ? (
+            <View className="h-[200px] w-[200px] overflow-hidden rounded-2xl bg-white p-[12px]">
+              <Image
+                source={{ uri: match.imageUrl }}
+                contentFit="contain"
+                accessibilityLabel={match.name}
+                style={{ flex: 1 }}
+              />
+            </View>
+          ) : null}
+          <View className="items-center gap-inline">
+            <Text
+              accessibilityRole="header"
+              className="text-center text-[20px] font-extrabold text-foreground"
+              style={{ lineHeight: 25 }}
+            >
+              {match.name}
+            </Text>
+            {match.brand ? (
+              <Text className="text-center text-[15px] text-muted-foreground">{match.brand}</Text>
+            ) : null}
+          </View>
+        </View>
+      ) : null}
+      <Text className="text-center text-[15px] text-muted-foreground" style={{ lineHeight: 21 }}>
+        {match
+          ? `On a phone, this product’s page on the ${shop} website shows here. This preview can’t display other websites.`
+          : `On a phone, the ${shop} website shows here. This preview can’t display other websites.`}
+      </Text>
     </View>
   );
 }
