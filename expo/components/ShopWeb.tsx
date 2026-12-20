@@ -31,6 +31,8 @@ export type ShopPageDetails = {
   text: string;
   /** True when the page's own data says it is a product page. */
   product: boolean;
+  /** Addresses of the product's own photos on the page. */
+  images: { url: string; alt: string }[];
 };
 
 type Props = {
@@ -64,6 +66,13 @@ function detailsFrom(data: string): ShopPageDetails | null {
       gtins,
       text: text(d["text"]),
       product: d["product"] === true,
+      images: (Array.isArray(d["images"]) ? d["images"] : [])
+        .filter(
+          (i): i is { url: string; alt?: unknown } =>
+            !!i && typeof i === "object" && typeof (i as { url?: unknown }).url === "string",
+        )
+        .map((i) => ({ url: i.url.slice(0, 600), alt: text(i.alt).slice(0, 200) }))
+        .slice(0, 8),
     };
   } catch {
     return null;

@@ -908,6 +908,229 @@
       }
     },
     {
+      "name": "scoreShopImages",
+      "method": "POST",
+      "path": "/api/public/app/shop-images",
+      "file": "src/routes/api/public/app.shop-images.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 400
+          },
+          "brand": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "product": {
+            "type": "boolean"
+          },
+          "images": {
+            "minItems": 1,
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "maxLength": 600
+                },
+                "alt": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "url"
+              ]
+            }
+          }
+        },
+        "required": [
+          "url",
+          "name",
+          "images"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "scored",
+              "unscored",
+              "not_product"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "brand": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "score": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "band": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Excellent",
+                  "Good",
+                  "Poor",
+                  "Bad"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "headline": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "summary": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "swap": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "barcode": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "brand": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "imageUrl": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "score": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "band": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "Excellent",
+                          "Good",
+                          "Poor",
+                          "Bad"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "gain": {
+                    "type": "number"
+                  },
+                  "reasons": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "cautions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "irish": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "barcode",
+                  "name",
+                  "brand",
+                  "imageUrl",
+                  "score",
+                  "band",
+                  "gain",
+                  "reasons",
+                  "cautions",
+                  "irish"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "swapInShop": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "swapUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "status",
+          "name",
+          "brand",
+          "score",
+          "band",
+          "headline",
+          "summary",
+          "swap",
+          "swapInShop",
+          "swapUrl"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "scoreShopPage",
       "method": "POST",
       "path": "/api/public/app/shop-score",
@@ -1314,6 +1537,7 @@
     "src/routes/api/public/app.scans.$id.ts": "sha256:83149a12bb8c5cceaa210294d596b584fa48be389fbd7e8b5de7d31f6df72a8c",
     "src/routes/api/public/app.scans.ts": "sha256:97adb81df83bec81887e605e080bab940f6e072202c4eec617229833d73aebdf",
     "src/routes/api/public/app.search.ts": "sha256:e35b34f0580a895bacec16ca9453580482a341a1bebaa013aa87ce8353e6c621",
+    "src/routes/api/public/app.shop-images.ts": "sha256:dc531ff9185ff95d7ec2cd2de6ef69d7a758bf860e5ac5ca34fdb87ae9b5d4de",
     "src/routes/api/public/app.shop-page.ts": "sha256:bbcbe59a43f05077a38bbf9bd128cab207204edf7d9f317586df0977b7850933",
     "src/routes/api/public/app.shop-score.ts": "sha256:391d9e27a8b4a9ea530370247b3d776377aeba4e2ee8fdb581e2e18b918c5f75",
     "src/routes/api/public/app.swaps.$barcode.ts": "sha256:39c66bd38f3ec81649a361b87efa121a42b481ac3ca2c04d9175a41531afb6d6",
@@ -1333,7 +1557,7 @@
     "src/services/products/scans.server.ts": "sha256:5425a1eef9e6e31fd3da8903e0147a285887b5770c1f5936ddd9636f05396d8c",
     "src/services/products/shopPage.server.ts": "sha256:2adc201d7763f1c7abefd0f363640f8cfb2a2b6e9f1c4fe1f27fb81978c4b94c",
     "src/services/products/shopPage.ts": "sha256:ed35bbdd93dc6f39574568ad2fb6bafbe1ff4ebfa7ef9cfc5c6791a13d07df4c",
-    "src/services/products/shopPageScore.server.ts": "sha256:535e06253a22d612c7f037e3e3ac211edbd5b8f8c964aacf7fdcbb417242be11",
+    "src/services/products/shopPageScore.server.ts": "sha256:6a0db087694ad8fb13ae56f029ec0cee7113037b24c137658cc0c75a2b9a7b3f",
     "src/services/recommend/mySwaps.server.ts": "sha256:26a521aba809fd70866865ba8466a004426cffc8a31e0de74f185b4d96c760eb",
     "src/services/recommend/swaps.server.ts": "sha256:934049f1b0c10f079a60449f11fc7d4fd647aa6524197fba2fd997eac5308d9c",
     "src/services/score/thresholds.ts": "sha256:5e8ebd30e4fe849c9c2c5bd13c057f4b977cbbea1f098ac39fcb8bd85f7e3b8f"

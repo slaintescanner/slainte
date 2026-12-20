@@ -12,7 +12,13 @@ import {
   type ShopWebHandle,
   shopWebAvailable,
 } from "@/components/ShopWeb";
-import { getProduct, getShopPage, scoreShopPage, type ScoreShopPageOutput } from "@/lib/api.gen";
+import {
+  getProduct,
+  getShopPage,
+  scoreShopImages,
+  scoreShopPage,
+  type ScoreShopPageOutput,
+} from "@/lib/api.gen";
 import { bandColor, bandInk } from "@/lib/bands";
 import { siteLabel } from "@/lib/shop-address";
 import { setShopMiss, setShopResult, type ShopResult, takeShopVisit } from "@/lib/shop-result";
@@ -25,8 +31,9 @@ import { useThemeColors } from "@/lib/theme";
 // and the floating bubble. Every product page is scored the moment its label shows: from the
 // catalogue when the page is a product Sláinte already holds, otherwise from the ingredients and
 // nutrition the page itself states. A page that states neither is looked up by its name, in the
-// catalogue and Open Food Facts together. Only when that finds no exact product does the bubble
-// say "Check product"; no score is ever guessed.
+// catalogue and Open Food Facts together. When that finds no exact product, the label is read off
+// the product's own photos on the page. Only when the photos show none does the bubble say
+// "Check product"; no score is ever guessed.
 const samePage = (a: string, b: string) => a.split(/[?#]/)[0] === b.split(/[?#]/)[0];
 
 function toResult(r: ScoreShopPageOutput): ShopResult | null {
@@ -35,6 +42,7 @@ function toResult(r: ScoreShopPageOutput): ShopResult | null {
     barcode: r.barcode,
     fromPage: r.basis === "page",
     byName: r.byName === true,
+    fromImages: false,
     score: r.score,
     band: r.band,
     name: r.name,
@@ -114,10 +122,10 @@ export default function ShopBrowser() {
     let next: ShopPageDetails | null = null;
     const show = (result: ShopResult | null) => {
       // A product Sláinte already holds is never replaced by a reading of the page.
-      const level = result ? (result.byName ? 1 : result.fromPage ? 2 : 3) : 0;
+      const level = result ? (result.byName ? 1 : result.fromImages ? 2 : result.fromPage ? 3 : 4) : 0;
       if (stale || !result || level < rank) return;
       rank = level;
-      held = level === 3;
+      held = level === 4;
       setMatch(result);
       setShopResult(result);
       setLooking(false);
@@ -154,6 +162,43 @@ export default function ShopBrowser() {
       busy = false;
       settle();
     };
+    // Last, the label printed in the product's own photos, for a page whose text has none.
+    const byPhotos = async (d: ShopPageDetails) => {
+      if (stale || rank > 0 || busy || next || d.images.length === 0) return;
+      waiting += 1;
+      try {
+        const r = await scoreShopImages({
+          url: address,
+          name: d.name.slice(0, 400),
+          brand: d.brand.slice(0, 200),
+          product: d.product,
+          images: d.images,
+        });
+        if (r.status === "scored" && r.score !== null && r.name) {
+          show({
+            barcode: null,
+            fromPage: true,
+            byName: false,
+            fromImages: true,
+            score: r.score,
+            band: r.band,
+            name: r.name,
+            brand: r.brand,
+            imageUrl: null,
+            headline: r.headline,
+            summary: r.summary,
+            swap: r.swap,
+            swapInShop: r.swapInShop === true,
+            swapUrl: r.swapUrl,
+          });
+        }
+      } catch {
+        // Leaves "Check product".
+      } finally {
+        waiting -= 1;
+        settle();
+      }
+    };
     const byName = async () => {
       named = null;
       const d = latest.current;
@@ -167,7 +212,11 @@ export default function ShopBrowser() {
           product: d.product,
           byName: true,
         });
-        if (r.status === "unscored" && !stale && rank === 0) setShopMiss({ name: r.name ?? d.name, near: r.near ?? [] });
+        if (r.status === "unscored" && !stale && rank === 0) {
+          setShopMiss({ name: r.name ?? d.name, near: r.near ?? [] });
+          const now = latest.current;
+          if (now && now.name && samePage(now.url, address)) void byPhotos(now);
+        }
         show(toResult(r));
       } catch {
         // Leaves "Check product".
@@ -202,6 +251,7 @@ export default function ShopBrowser() {
               name: product.name,
               brand: product.brand,
               byName: false,
+              fromImages: false,
               imageUrl: product.imageUrl,
               headline: product.headline,
               summary: product.summary,

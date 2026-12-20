@@ -1,4 +1,4 @@
-- Cosmetic and household summaries come from cosmeticPlainSummary.ts: product type from its name, main ingredients in everyday words, then flagged ingredients; supplements keep their own line, so shoppers learn what the product is before label jargon.
+- Cosmetic and household summaries come from cosmeticPlainSummary.ts: one or two short sentences saying why the score is what it is, naming flagged ingredients by what they are for (added scent, a preservative), never by label names; the owner wants no filler and no scientific words, and the ingredient list below carries the names.
 - Food copy in dynamicCopy.ts retains ingredients inside humectant brackets and explains their moisture-holding role in plain language; display transformations never modify the raw label or scoring.
 - Reviewed crisp score floors stay barcode-scoped in irishChocolateTiers.ts, so owner reviews reach every shared scorer consumer without changing the general snack cap.
 - Reviewed shelf-stable ferments (shelfStableFerments.ts) take a barcode-scoped ceiling and lose the live-ferment reasons; storage cannot be read from a label, so chilled raw ferments keep their own scores.

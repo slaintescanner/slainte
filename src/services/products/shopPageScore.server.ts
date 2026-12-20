@@ -6,7 +6,9 @@ import { canConfirmShopProduct } from "@/services/recommend/shopStock";
 import { PRODUCT_COLUMNS, rowToProduct, type ProductRow } from "./productRow";
 import { shopOfUrl, shopPageKey, shopSearchUrl } from "./shopPage";
 import { readShopPageLabel, shopPageProductName } from "./shopPageLabel";
+import { labelPhotoUrls, type ShopImage } from "./shopImages";
 import { singleIngredientFood, withTraceSaturates } from "./shopPlainFood";
+import { shopTitle } from "./shopTitle";
 import type { Product } from "./types";
 
 export type ShopPageInput = {
@@ -19,6 +21,8 @@ export type ShopPageInput = {
   product?: boolean | undefined;
   /** Look the product up by the name the page gives it, for a page with no label to read. */
   byName?: boolean | undefined;
+  /** The page's product photos, read for a label when its text states none. */
+  images?: ShopImage[] | undefined;
 };
 
 type Phone = z.input<typeof PhoneProduct>;
@@ -41,6 +45,8 @@ export type ShopPageScore = {
   swapUrl: string | null;
   /** True when the product was found by the page's name, not by a link, a barcode or its label. */
   byName?: boolean;
+  /** True when the label was read off the page's product photos. */
+  fromImages?: boolean;
   /** Scored catalogue products with nearly the same name, when the name alone did not settle it. */
   near?: z.input<typeof ProductCard>[];
 };
@@ -85,7 +91,7 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
   const page = shopPageKey(input.url);
   // A product page is one of the shop's known product addresses, or a page of that shop whose
   // own data says it is a product and that came with its text.
-  if (!shop || (!page && !(input.product && (input.text || input.byName))))
+  if (!shop || (!page && !(input.product && (input.text || input.byName || input.images))))
     return { status: "not_product", ...NONE };
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { toPhoneProduct } = await import("./phoneProduct.server");
@@ -112,8 +118,8 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
       status: "scored",
       basis,
       barcode: basis === "catalogue" ? product.barcode : null,
-      // A catalogue product keeps its reviewed title; a page read keeps the name the shop gives it.
-      name: basis === "catalogue" ? phone.name : product.name,
+      // A catalogue product keeps its reviewed title; a page read gets the shop's name without the sales talk.
+      name: basis === "catalogue" ? phone.name : shopTitle(product.name, product.brand),
       brand: phone.brand,
       imageUrl: phone.imageUrl,
       score: phone.score,
@@ -157,7 +163,7 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
   };
 
   const { barcodeForShopPage } = await import("./shopPage.server");
-  const linked = page && !input.byName ? await barcodeForShopPage(input.url) : null;
+  const linked = page && !input.byName && !input.images ? await barcodeForShopPage(input.url) : null;
   if (input.byName) {
     const named = shopPageProductName(input.name ?? "");
     if (named.length < 4) return { status: "unscored", ...NONE };
@@ -185,6 +191,24 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
   }
 
   const name = shopPageProductName(input.name ?? "");
+  if (input.images) {
+    // Asked only for a page whose text gave no score: the label printed in its photos.
+    if (name.length < 2) return { status: "unscored", ...NONE };
+    const { readShopImageLabel } = await import("./shopImageLabel.server");
+    const read = await readShopImageLabel(labelPhotoUrls(input.images));
+    const listed = read?.ingredients ?? (read && Object.keys(read.nutriments).length ? singleIngredientFood(name) : null);
+    if (!read || !listed) return { status: "unscored", ...NONE };
+    const product = mapOffProduct("0000000000000", {
+      code: "0000000000000",
+      product_name: name,
+      brands: (input.brand ?? "").trim().slice(0, 80),
+      categories: "",
+      ingredients_text: listed,
+      nutriments: withTraceSaturates(read.nutriments),
+    } as never);
+    const scored = product ? await done(product, "page") : null;
+    return scored ? { ...scored, fromImages: true } : { status: "unscored", ...NONE };
+  }
   const label = readShopPageLabel(input.text ?? "", name);
   const hasTable = Object.keys(label.nutriments).length > 0;
   // A fresh single-ingredient food shows its table under no ingredient list: the name is the ingredient.

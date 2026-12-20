@@ -227,6 +227,47 @@ export function saveMyScan(input: SaveMyScanInput): Promise<SaveMyScanOutput> {
   return api.post<SaveMyScanOutput>(`/api/public/app/scans`, input);
 }
 
+export interface ScoreShopImagesInput {
+  url: string;
+  name: string;
+  brand?: string;
+  product?: boolean;
+  /**
+   * @minItems 1
+   * @maxItems 8
+   */
+  images: {
+    url: string;
+    alt?: string;
+  }[];
+}
+export interface ScoreShopImagesOutput {
+  status: "scored" | "unscored" | "not_product" | "__unknown__";
+  name: string | null;
+  brand: string | null;
+  score: number | null;
+  band: ("Excellent" | "Good" | "Poor" | "Bad" | "__unknown__") | null;
+  headline: string | null;
+  summary: string | null;
+  swap: {
+    barcode: string;
+    name: string;
+    brand: string | null;
+    imageUrl: string | null;
+    score: number | null;
+    band: ("Excellent" | "Good" | "Poor" | "Bad" | "__unknown__") | null;
+    gain: number;
+    reasons: string[];
+    cautions: string[];
+    irish: boolean;
+  } | null;
+  swapInShop: boolean | null;
+  swapUrl: string | null;
+}
+export function scoreShopImages(input: ScoreShopImagesInput): Promise<ScoreShopImagesOutput> {
+  return api.post<ScoreShopImagesOutput>(`/api/public/app/shop-images`, input).then((data) => _knownEnums(data, {"props":{"status":{"enum":["scored","unscored","not_product"]},"band":{"anyOf":{"string":{"enum":["Excellent","Good","Poor","Bad"]}}},"swap":{"anyOf":{"object":{"props":{"band":{"anyOf":{"string":{"enum":["Excellent","Good","Poor","Bad"]}}}}}}}}}) as ScoreShopImagesOutput);
+}
+
 export interface ScoreShopPageInput {
   url: string;
   name?: string;

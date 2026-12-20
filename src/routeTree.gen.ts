@@ -117,6 +117,7 @@ import { Route as ApiPublicAppMeRouteImport } from './routes/api/public/app.me'
 import { Route as ApiPublicAppMySwapsRouteImport } from './routes/api/public/app.my-swaps'
 import { Route as ApiPublicAppScansRouteImport } from './routes/api/public/app.scans'
 import { Route as ApiPublicAppSearchRouteImport } from './routes/api/public/app.search'
+import { Route as ApiPublicAppShopImagesRouteImport } from './routes/api/public/app.shop-images'
 import { Route as ApiPublicAppShopPageRouteImport } from './routes/api/public/app.shop-page'
 import { Route as ApiPublicAppShopScoreRouteImport } from './routes/api/public/app.shop-score'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
@@ -695,6 +696,11 @@ const ApiPublicAppSearchRoute = ApiPublicAppSearchRouteImport.update({
   path: '/api/public/app/search',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAppShopImagesRoute = ApiPublicAppShopImagesRouteImport.update({
+  id: '/api/public/app/shop-images',
+  path: '/api/public/app/shop-images',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAppShopPageRoute = ApiPublicAppShopPageRouteImport.update({
   id: '/api/public/app/shop-page',
   path: '/api/public/app/shop-page',
@@ -858,6 +864,7 @@ export interface FileRoutesByFullPath {
   '/api/public/app/my-swaps': typeof ApiPublicAppMySwapsRoute
   '/api/public/app/scans': typeof ApiPublicAppScansRouteWithChildren
   '/api/public/app/search': typeof ApiPublicAppSearchRoute
+  '/api/public/app/shop-images': typeof ApiPublicAppShopImagesRoute
   '/api/public/app/shop-page': typeof ApiPublicAppShopPageRoute
   '/api/public/app/shop-score': typeof ApiPublicAppShopScoreRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -976,6 +983,7 @@ export interface FileRoutesByTo {
   '/api/public/app/my-swaps': typeof ApiPublicAppMySwapsRoute
   '/api/public/app/scans': typeof ApiPublicAppScansRouteWithChildren
   '/api/public/app/search': typeof ApiPublicAppSearchRoute
+  '/api/public/app/shop-images': typeof ApiPublicAppShopImagesRoute
   '/api/public/app/shop-page': typeof ApiPublicAppShopPageRoute
   '/api/public/app/shop-score': typeof ApiPublicAppShopScoreRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -1097,6 +1105,7 @@ export interface FileRoutesById {
   '/api/public/app/my-swaps': typeof ApiPublicAppMySwapsRoute
   '/api/public/app/scans': typeof ApiPublicAppScansRouteWithChildren
   '/api/public/app/search': typeof ApiPublicAppSearchRoute
+  '/api/public/app/shop-images': typeof ApiPublicAppShopImagesRoute
   '/api/public/app/shop-page': typeof ApiPublicAppShopPageRoute
   '/api/public/app/shop-score': typeof ApiPublicAppShopScoreRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -1218,6 +1227,7 @@ export interface FileRouteTypes {
     | '/api/public/app/my-swaps'
     | '/api/public/app/scans'
     | '/api/public/app/search'
+    | '/api/public/app/shop-images'
     | '/api/public/app/shop-page'
     | '/api/public/app/shop-score'
     | '/api/public/payments/webhook'
@@ -1336,6 +1346,7 @@ export interface FileRouteTypes {
     | '/api/public/app/my-swaps'
     | '/api/public/app/scans'
     | '/api/public/app/search'
+    | '/api/public/app/shop-images'
     | '/api/public/app/shop-page'
     | '/api/public/app/shop-score'
     | '/api/public/payments/webhook'
@@ -1456,6 +1467,7 @@ export interface FileRouteTypes {
     | '/api/public/app/my-swaps'
     | '/api/public/app/scans'
     | '/api/public/app/search'
+    | '/api/public/app/shop-images'
     | '/api/public/app/shop-page'
     | '/api/public/app/shop-score'
     | '/api/public/payments/webhook'
@@ -1567,6 +1579,7 @@ export interface RootRouteChildren {
   ApiPublicAppMySwapsRoute: typeof ApiPublicAppMySwapsRoute
   ApiPublicAppScansRoute: typeof ApiPublicAppScansRouteWithChildren
   ApiPublicAppSearchRoute: typeof ApiPublicAppSearchRoute
+  ApiPublicAppShopImagesRoute: typeof ApiPublicAppShopImagesRoute
   ApiPublicAppShopPageRoute: typeof ApiPublicAppShopPageRoute
   ApiPublicAppShopScoreRoute: typeof ApiPublicAppShopScoreRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
@@ -2336,6 +2349,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAppSearchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/app/shop-images': {
+      id: '/api/public/app/shop-images'
+      path: '/api/public/app/shop-images'
+      fullPath: '/api/public/app/shop-images'
+      preLoaderRoute: typeof ApiPublicAppShopImagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/app/shop-page': {
       id: '/api/public/app/shop-page'
       path: '/api/public/app/shop-page'
@@ -2582,6 +2602,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAppMySwapsRoute: ApiPublicAppMySwapsRoute,
   ApiPublicAppScansRoute: ApiPublicAppScansRouteWithChildren,
   ApiPublicAppSearchRoute: ApiPublicAppSearchRoute,
+  ApiPublicAppShopImagesRoute: ApiPublicAppShopImagesRoute,
   ApiPublicAppShopPageRoute: ApiPublicAppShopPageRoute,
   ApiPublicAppShopScoreRoute: ApiPublicAppShopScoreRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,

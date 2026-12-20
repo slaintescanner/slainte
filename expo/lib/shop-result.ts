@@ -8,6 +8,8 @@ export type ShopResult = {
   fromPage: boolean;
   /** True when the product was found by the page's name: the page lists no label of its own. */
   byName: boolean;
+  /** True when the label was read off the product photos on the page. */
+  fromImages: boolean;
   score: number;
   band: Band | null;
   name: string;

@@ -6,7 +6,7 @@ import { ingredientSummaryFor } from "./productSummary";
 
 const base = { id: "t", additives: [], organic: false, source: "test" as const, nutriments: {} };
 
-test("a moisturiser summary says what it is in plain words and names the flagged ingredients", () => {
+test("a summary explains the score by what the flagged ingredients are for, without label names", () => {
   const cream: Product = {
     ...base,
     barcode: "5011451103948",
@@ -19,11 +19,7 @@ test("a moisturiser summary says what it is in plain words and names the flagged
   assert.ok(result);
   const summary = ingredientSummaryFor(cream, result);
   assert.ok(summary);
-  assert.match(summary, /^A rich moisturiser, a thick cream you rub into your skin/);
-  assert.match(summary, /mostly water and glycerin/);
-  assert.match(summary, /sun filters and vitamins B3, B5 and E/);
-  assert.match(summary, /two ingredients we flag: ethylhexyl methoxycinnamate \(a sun filter\) and BHT/);
-  assert.doesNotMatch(summary, /aqua/i);
+  assert.equal(summary, "It loses most of its points for a sun filter and a preservative.");
 });
 
 test("an unflagged wash is described without inventing a problem", () => {
@@ -38,6 +34,38 @@ test("an unflagged wash is described without inventing a problem", () => {
   const result = calculateCosmeticScore(wash);
   assert.ok(result);
   const summary = ingredientSummaryFor(wash, result) ?? "";
-  assert.match(summary, /^A body wash for the shower\./);
-  assert.match(summary, /Nothing in it is flagged/);
+  assert.equal(summary, "We found nothing to mark down in the ingredients.");
+});
+
+test("a wash flagged only for scent and a preservative says so in everyday words", () => {
+  const wash: Product = {
+    ...base,
+    barcode: "0000000000002",
+    name: "Deep Cleaning Face Wash",
+    brand: "Test",
+    category: "personal care",
+    ingredientsText: "aqua, glycerin, sodium chloride, panthenol, phenoxyethanol, parfum, coumarin",
+  };
+  const result = calculateCosmeticScore(wash);
+  assert.ok(result);
+  const summary = ingredientSummaryFor(wash, result) ?? "";
+  assert.equal(summary, "Most of the ingredients are fine. It loses a few points for a preservative and added scent.");
+  assert.doesNotMatch(summary, /phenoxyethanol|coumarin|parfum/i);
+});
+
+test("a product with only minor marks says so instead of claiming a clean sheet", () => {
+  const cleanser: Product = {
+    ...base,
+    barcode: "0000000000003",
+    name: "Refreshing Cleanser",
+    brand: "Test",
+    category: "personal care",
+    ingredientsText: "water, glycerin, butylene glycol, disodium EDTA, citric acid",
+  };
+  const result = calculateCosmeticScore(cleanser);
+  assert.ok(result);
+  assert.equal(
+    ingredientSummaryFor(cleanser, result),
+    "Nothing big is marked down. It loses a few points for two minor ingredients.",
+  );
 });

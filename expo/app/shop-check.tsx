@@ -43,7 +43,9 @@ export default function ShopCheck() {
           ) : null}
           {result.fromPage ? (
             <Text className="text-center text-[13px] text-muted-foreground" style={{ lineHeight: 18 }}>
-              Scored from the ingredients and nutrition listed on this page
+              {result.fromImages
+                ? "Scored from the label in the product photos on this page"
+                : "Scored from the ingredients and nutrition listed on this page"}
               {shop ? ` of the ${shop} website` : ""}. Scan the pack to confirm it.
             </Text>
           ) : null}

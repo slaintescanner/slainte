@@ -6,7 +6,9 @@
 // after it opens, so the product can be looked up by name. It does not wait for the page to finish loading, and it follows
 // moves between products that do not reload the page. The only thing it ever touches is a closed
 // "Ingredients" or "Nutrition" section whose text the shop has not put on the page yet, which it
-// opens once. Injecting it again is safe: the copy already running just looks again.
+// opens once. It also lists the addresses of the product's own photos, so a label printed in a
+// photo can be read when the page's text has none. Injecting it again is safe: the copy already
+// running just looks again.
 export const WATCH_SHOP_PAGE = `(function () {
   if (!window.ReactNativeWebView) return;
   if (window.__slainte) { window.__slainte(false); return; }
@@ -75,6 +77,29 @@ export const WATCH_SHOP_PAGE = `(function () {
       try { el.click(); } catch (e) {}
     }
   }
+  // The product's own photos near the top of the page: not the shop's furniture, and not the
+  // pictures of other products, which link away to their own pages.
+  function photos() {
+    var out = [], seen = {}, imgs = document.images, path = location.pathname;
+    for (var i = 0; i < imgs.length && out.length < 8; i++) {
+      var el = imgs[i];
+      var src = el.getAttribute("data-old-hires") || el.currentSrc || el.src || el.getAttribute("data-src") || "";
+      if (!/^https:/.test(src) || src.length > 500 || /\.(svg|gif)([?#]|$)/i.test(src)) continue;
+      if (el.closest("header,footer,nav")) continue;
+      var a = el.closest("a[href]");
+      if (a) { try { var u = new URL(a.href, location.href); if (u.pathname !== path && !/\.(jpe?g|png|webp)$/i.test(u.pathname)) continue; } catch (e) { continue; } }
+      var r = el.getBoundingClientRect();
+      if (r.width < 60 && !(el.naturalWidth >= 200)) continue;
+      if (r.top + (window.scrollY || 0) > 2600) continue;
+      // Amazon serves one photo at any size: ask for one large enough to read small print.
+      if (/media-amazon\.com|ssl-images-amazon\.com/.test(src)) src = src.replace(/\._[^\/.]+_\.(jpe?g|png|webp)/i, "._SL1200_.$1");
+      var key = src.split(/[?#]/)[0];
+      if (seen[key]) continue;
+      seen[key] = 1;
+      out.push({ url: src, alt: String(el.alt || el.getAttribute("aria-label") || "").slice(0, 200) });
+    }
+    return out;
+  }
   function trimmed(text) {
     if (text.length <= 60000) return text;
     var out = text.slice(0, 16000), re = /ingredients?|per\\s*100\\s*(?:g|ml)/gi, m, end = 16000;
@@ -135,6 +160,7 @@ export const WATCH_SHOP_PAGE = `(function () {
       brand: own ? String(d.brand || "").slice(0, 200) : "",
       gtins: own ? d.gtins.slice(0, 8) : [],
       product: d.product,
+      images: photos(),
       text: trimmed(text)
     });
   }

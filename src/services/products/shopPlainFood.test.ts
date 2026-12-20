@@ -12,6 +12,34 @@ test("a plainly named fresh food is its own single ingredient", () => {
   assert.equal(singleIngredientFood("SuperValu Olive Oil (1 L)"), "Olive oil");
 });
 
+test("fresh cream and big cuts of meat are their own single ingredient", () => {
+  for (const name of [
+    "Dunnes Stores Fresh Irish Cream 250ml",
+    "Dunnes Stores Double Cream 250ml",
+    "Dunnes Stores Whipping Cream 250ml",
+    "Dunnes Stores Single Cream 250ml",
+    "Avonmore Fresh Cream 500ml",
+  ])
+    assert.equal(singleIngredientFood(name), "Cream", name);
+  for (const name of [
+    "Dunnes Stores Irish Beef Roasting Joint (1.2kg)",
+    "Dunnes Stores Fresh Irish Beef Housekeepers Cut",
+    "Dunnes Stores Irish Hereford Beef Housekeeper's Cut 1kg",
+    "Dunnes Stores Irish Angus Beef Rib Roast",
+    "Dunnes Stores Irish Beef Round Roast 900g",
+    "Dunnes Stores Irish Beef Brisket",
+    "Dunnes Stores Irish Silverside",
+    "Dunnes Stores Diced Beef 400g",
+    "Dunnes Stores Irish Stewing Beef",
+    "Bone-In Irish Beef Rib Roast",
+  ])
+    assert.equal(singleIngredientFood(name), "Beef", name);
+  assert.equal(singleIngredientFood("Dunnes Stores Irish Leg of Lamb"), "Lamb");
+  assert.equal(singleIngredientFood("Dunnes Stores Irish Lamb Shoulder 1.5kg"), "Lamb");
+  assert.equal(singleIngredientFood("Dunnes Stores Irish Pork Belly"), "Pork");
+  assert.equal(singleIngredientFood("Dunnes Stores Irish Turkey Crown 2kg"), "Turkey");
+});
+
 test("made-up or mixed products still need their own ingredient list", () => {
   for (const name of [
     "Cadbury Dairy Milk (110 g)",
@@ -25,6 +53,19 @@ test("made-up or mixed products still need their own ingredient list", () => {
     "Breaded Cod Fillets",
     "Smoked Salmon Fillets",
     "Spelt & Honey Bread",
+    "HB Vanilla Ice Cream (1 L)",
+    "Avonmore Sour Cream 200ml",
+    "Heinz Salad Cream",
+    "Avonmore Whipped Cream 250g",
+    "Avonmore Light Cream 250ml",
+    "Avonmore Cooking Cream",
+    "Nivea Hand Cream 100ml",
+    "Baileys Irish Cream",
+    "Dunnes Stores Roast Beef Slices",
+    "Deli Roast Chicken Breast",
+    "Slow Cooked Beef Brisket",
+    "Seasoned Pork Belly",
+    "Corned Beef Silverside",
   ])
     assert.equal(singleIngredientFood(name), null, name);
 });
