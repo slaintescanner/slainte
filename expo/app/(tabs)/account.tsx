@@ -81,7 +81,7 @@ function SignedIn({ email }: { email: string | null }) {
         <MenuRow
           label="Sláinte+"
           detail={membershipLoading ? undefined : membership?.isMember ? "Member" : "Not a member"}
-          onPress={() => router.navigate("/plus")}
+          onPress={() => router.push("/plus")}
           last
         />
       </View>

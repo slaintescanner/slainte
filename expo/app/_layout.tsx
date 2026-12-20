@@ -106,6 +106,7 @@ export default function RootLayout() {
                           <Stack.Screen name="settings" />
                           <Stack.Screen name="product/[barcode]" />
                           <Stack.Screen name="alternatives/[barcode]" />
+                          <Stack.Screen name="plus/index" />
                           <Stack.Screen name="plus/insights" />
                           <Stack.Screen name="plus/swaps" />
                         </Stack.Protected>

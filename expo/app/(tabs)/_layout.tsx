@@ -1,20 +1,15 @@
-import { NativeTabs } from "expo-router/native-tabs";
+import { Tabs } from "expo-router/js-tabs";
 
-import { usePlatformTabsOptions } from "@/components/native";
-import { accent, accentDark, accentTint, tabs } from "@/lib/tabs";
-import { useAppColorScheme } from "@/lib/theme";
+import { AppTabBar } from "@/components/AppTabBar";
+import { tabs } from "@/lib/tabs";
 
+// One bar for iPhone, Android and Quick view: the raised centre button is not something the system tab bars can draw.
 export default function TabsLayout() {
-  const platform = usePlatformTabsOptions();
-  const dark = useAppColorScheme() === "dark";
   return (
-    <NativeTabs {...platform} tintColor={dark ? accentDark : accent} indicatorColor={accentTint} labelVisibilityMode="labeled">
+    <Tabs screenOptions={{ headerShown: false }} tabBar={(props) => <AppTabBar {...props} />}>
       {tabs.map((tab) => (
-        <NativeTabs.Trigger key={tab.name} name={tab.name}>
-          <NativeTabs.Trigger.Icon sf={tab.sf} md={tab.md as never} />
-          <NativeTabs.Trigger.Label>{tab.title}</NativeTabs.Trigger.Label>
-        </NativeTabs.Trigger>
+        <Tabs.Screen key={tab.name} name={tab.name} options={{ title: tab.title }} />
       ))}
-    </NativeTabs>
+    </Tabs>
   );
 }

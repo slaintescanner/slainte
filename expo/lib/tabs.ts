@@ -1,14 +1,21 @@
 import type { SFSymbol } from "sf-symbols-typescript";
 
-// The one tab list both layouts map over, so the phones and Quick view cannot drift.
-// The sections follow the site's signed-in menu: dashboard, scanner, Sláinte+ and account.
-export const tabs: { name: string; title: string; sf: { default: SFSymbol; selected: SFSymbol }; md: string; web: string }[] = [
-  { name: "index", title: "Home", sf: { default: "house", selected: "house.fill" }, md: "home", web: "home" },
-  { name: "scan", title: "Scan", sf: { default: "barcode.viewfinder", selected: "barcode.viewfinder" }, md: "barcode_scanner", web: "barcode_scanner" },
-  { name: "plus", title: "Sláinte+", sf: { default: "star", selected: "star.fill" }, md: "star", web: "star" },
-  { name: "account", title: "Account", sf: { default: "person.crop.circle", selected: "person.crop.circle.fill" }, md: "account_circle", web: "account_circle" },
+// The one tab list the tab bar maps over. `centre` marks the raised middle button.
+export const tabs: { name: string; title: string; sf: { default: SFSymbol; selected: SFSymbol }; md: string; centre?: boolean }[] = [
+  { name: "index", title: "Home", sf: { default: "house", selected: "house.fill" }, md: "home" },
+  { name: "scan", title: "Scan", sf: { default: "barcode.viewfinder", selected: "barcode.viewfinder" }, md: "barcode_scanner" },
+  { name: "shops", title: "My Shops", sf: { default: "bag", selected: "bag.fill" }, md: "shopping_bag", centre: true },
+  { name: "agent", title: "Agent", sf: { default: "sparkles", selected: "sparkles" }, md: "auto_awesome" },
+  { name: "account", title: "Me", sf: { default: "person", selected: "person.fill" }, md: "person" },
 ];
 
-export const accent = "#164b36";
-export const accentDark = "#79d32f";
-export const accentTint = "#d7efc6";
+// The raised centre button while it is not the open tab: a quiet green, not the full brand fill.
+export const centreQuiet = {
+  light: { fill: "#d7efc6", ink: "#164b36" },
+  dark: { fill: "#2c4a3a", ink: "#c4d3c0" },
+} as const;
+
+export const barShadow = {
+  light: "0 6px 24px rgba(23,32,25,0.14)",
+  dark: "0 6px 24px rgba(0,0,0,0.5)",
+} as const;
