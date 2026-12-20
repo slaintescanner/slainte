@@ -3,15 +3,23 @@ import assert from "node:assert/strict";
 import { readShopPageLabel, shopPageProductName } from "./shopPageLabel";
 
 // Visible text of real product pages, as a phone browser gives it.
-const SUPERVALU = "Lifestyle\n\nOrganic\n\nIngredients\nOrganic Coconut Kernel Extract, Water\nAllergy Advice\nCereals Containing Gluten\nFree From\nNutrition Information\n\t\nPer 100ml\n\nEnergy\t\n60kJ\n\n\t\n250kcal\n\nFat\t\n6g\n\nof which saturates\t\n5.7g\n\nCarbohydrate\t\n1.3g\n\nof which sugars\t\n0.8g\n\nFibre\t\n0.5g\n\nProtein\t\n0.5g\n\nSalt\t\n0.006g\nPreparation & Usage\n";
-const TESCO = "One tortilla\n\nEnergy384kJ91kcal5%of an adult reference intake\n\nFat1.7gmedium2%\n\nTypical values per 100g: Energy 1238kJ / 293kcal\n\nIngredients\n\nIngredients\n\nINGREDIENTS: Wheat Flour [Wheat Flour, Calcium], Water, Palm Oil, Salt, Wheat Starch.\n\nNutrition information\n\nTypical Values\tPer 100g\tOne tortilla (31g)\t%RI*\nEnergy\t1238kJ / 293kcal\t384kJ / 91kcal\t5%\nFat\t5.3g\t1.7g\t2%\t70g\nSaturates\t2.7g\t0.8g\nCarbohydrate\t51.3g\t15.9g\nSugars\t2.4g\t0.8g\nFibre\t4.4g\t1.4g\nProtein\t7.9g\t2.4g\nSalt\t0.68g\t0.21g\n";
+const SUPERVALU =
+  "Lifestyle\n\nOrganic\n\nIngredients\nOrganic Coconut Kernel Extract, Water\nAllergy Advice\nCereals Containing Gluten\nFree From\nNutrition Information\n\t\nPer 100ml\n\nEnergy\t\n60kJ\n\n\t\n250kcal\n\nFat\t\n6g\n\nof which saturates\t\n5.7g\n\nCarbohydrate\t\n1.3g\n\nof which sugars\t\n0.8g\n\nFibre\t\n0.5g\n\nProtein\t\n0.5g\n\nSalt\t\n0.006g\nPreparation & Usage\n";
+const TESCO =
+  "One tortilla\n\nEnergy384kJ91kcal5%of an adult reference intake\n\nFat1.7gmedium2%\n\nTypical values per 100g: Energy 1238kJ / 293kcal\n\nIngredients\n\nIngredients\n\nINGREDIENTS: Wheat Flour [Wheat Flour, Calcium], Water, Palm Oil, Salt, Wheat Starch.\n\nNutrition information\n\nTypical Values\tPer 100g\tOne tortilla (31g)\t%RI*\nEnergy\t1238kJ / 293kcal\t384kJ / 91kcal\t5%\nFat\t5.3g\t1.7g\t2%\t70g\nSaturates\t2.7g\t0.8g\nCarbohydrate\t51.3g\t15.9g\nSugars\t2.4g\t0.8g\nFibre\t4.4g\t1.4g\nProtein\t7.9g\t2.4g\nSalt\t0.68g\t0.21g\n";
 
 test("reads a SuperValu page and puts swapped energy units right", () => {
   const label = readShopPageLabel(SUPERVALU);
   assert.equal(label.ingredients, "Organic Coconut Kernel Extract, Water");
   assert.deepEqual(label.nutriments, {
-    "fat_100g": 6, "saturated-fat_100g": 5.7, "carbohydrates_100g": 1.3, "sugars_100g": 0.8,
-    "fiber_100g": 0.5, "proteins_100g": 0.5, "salt_100g": 0.006, "energy-kcal_100g": 60,
+    fat_100g: 6,
+    "saturated-fat_100g": 5.7,
+    carbohydrates_100g: 1.3,
+    sugars_100g: 0.8,
+    fiber_100g: 0.5,
+    proteins_100g: 0.5,
+    salt_100g: 0.006,
+    "energy-kcal_100g": 60,
   });
 });
 
@@ -24,7 +32,8 @@ test("takes the per 100 g column, never the serving column", () => {
 });
 
 test("gives no nutrition when the serving column comes first", () => {
-  const text = "Ingredients\nOats, Honey\nPer serving  Per 100g\nEnergy 90kcal 300kcal\nFat 2g 7g\nSaturates 1g 3g\nSugars 4g 12g\nSalt 0.1g 0.3g\n";
+  const text =
+    "Ingredients\nOats, Honey\nPer serving  Per 100g\nEnergy 90kcal 300kcal\nFat 2g 7g\nSaturates 1g 3g\nSugars 4g 12g\nSalt 0.1g 0.3g\n";
   assert.deepEqual(readShopPageLabel(text).nutriments, {});
 });
 
@@ -40,15 +49,20 @@ for (const header of [
 }
 
 test("joins a Dunnes list printed one ingredient per line", () => {
-  const text = "Ingredients\n\nCow's Milk\n\nStrawberry Compote (Strawberries (5.2%), Sugar, Pectin)\n\nSugar\n\nLive Cultures (Milk)\n\nAllergy Advice\n\nFor allergens, see ingredients in bold.\n\nper 100g% RI\nEnergy 351kJ4.18%\n84kcal4.2%\nFat 3.3g4.71%\nof which saturates 2.2g11%\nCarbohydrate 9.7g3.73%\nof which sugars 9.6g10.67%\nProtein 3.7g7.4%\nSalt 0.1g1.67%\n";
+  const text =
+    "Ingredients\n\nCow's Milk\n\nStrawberry Compote (Strawberries (5.2%), Sugar, Pectin)\n\nSugar\n\nLive Cultures (Milk)\n\nAllergy Advice\n\nFor allergens, see ingredients in bold.\n\nper 100g% RI\nEnergy 351kJ4.18%\n84kcal4.2%\nFat 3.3g4.71%\nof which saturates 2.2g11%\nCarbohydrate 9.7g3.73%\nof which sugars 9.6g10.67%\nProtein 3.7g7.4%\nSalt 0.1g1.67%\n";
   const label = readShopPageLabel(text);
-  assert.equal(label.ingredients, "Cow's Milk, Strawberry Compote (Strawberries (5.2%), Sugar, Pectin), Sugar, Live Cultures (Milk)");
+  assert.equal(
+    label.ingredients,
+    "Cow's Milk, Strawberry Compote (Strawberries (5.2%), Sugar, Pectin), Sugar, Live Cultures (Milk)",
+  );
   assert.equal(label.nutriments["sugars_100g"], 9.6);
   assert.equal(label.nutriments["energy-kcal_100g"], 84);
 });
 
 test("does not take a menu link for an ingredient list", () => {
-  const text = "Cooking\nIngredients\nBreadcrumbs & Stuffing\nGravy\nProduct\nIngredients\nHerbs & Spices\n";
+  const text =
+    "Cooking\nIngredients\nBreadcrumbs & Stuffing\nGravy\nProduct\nIngredients\nHerbs & Spices\n";
   assert.equal(readShopPageLabel(text).ingredients, null);
 });
 
@@ -59,12 +73,18 @@ for (const text of ["Ingredients\nGluten Free\nNutrition Information", "Ingredie
 }
 
 test("retains a stated single ingredient matching the product, not an inferred one", () => {
-  assert.equal(readShopPageLabel("Ingredients\nHoney\nNutrition Information", "Honey").ingredients, "Honey");
+  assert.equal(
+    readShopPageLabel("Ingredients\nHoney\nNutrition Information", "Honey").ingredients,
+    "Honey",
+  );
   assert.equal(readShopPageLabel("Nutrition Information", "Honey").ingredients, null);
 });
 
 test("gives nothing for a page with no label", () => {
-  assert.deepEqual(readShopPageLabel("Lip Sleep Mask\n65 g\nProduct Details\nHelps moisturise lips overnight."), { ingredients: null, nutriments: {} });
+  assert.deepEqual(
+    readShopPageLabel("Lip Sleep Mask\n65 g\nProduct Details\nHelps moisturise lips overnight."),
+    { ingredients: null, nutriments: {} },
+  );
 });
 
 test("rejects a table whose figures cannot be true", () => {
@@ -73,6 +93,42 @@ test("rejects a table whose figures cannot be true", () => {
 });
 
 test("drops the shop's suffix", () => {
-  assert.equal(shopPageProductName("Frontier Foods Organic Light Coconut Milk (400 ml) - Storefront EN"), "Frontier Foods Organic Light Coconut Milk (400 ml)");
+  assert.equal(
+    shopPageProductName("Frontier Foods Organic Light Coconut Milk (400 ml) - Storefront EN"),
+    "Frontier Foods Organic Light Coconut Milk (400 ml)",
+  );
   assert.equal(shopPageProductName("Lip Sleep Mask | ALDI IE"), "Lip Sleep Mask");
+});
+
+const TABLE =
+  "Nutrition Information\nPer 100g\nEnergy 1498kJ 353kcal\nFat 1g\nof which saturates 0.4g\nCarbohydrate 72.4g\nof which sugars 2g\nFibre 3g\nProtein 12.1g\nSalt 0.01g\n";
+
+test("keeps the single ingredient of a one-ingredient food when the page prints its table", () => {
+  const text = `Lifestyle\nLow Fat\nSuitable for Vegetarians\nIngredients\nDurum WHEAT Semolina\nAllergy Advice\nWheat\nContains\n${TABLE}`;
+  const label = readShopPageLabel(text, "Roma Pasta Spaghetti (500 g)");
+  assert.equal(label.ingredients, "Durum WHEAT Semolina");
+  assert.equal(label.nutriments["proteins_100g"], 12.1);
+});
+
+test("a lone line under Ingredients still needs a table, a closed section and to read as an ingredient", () => {
+  assert.equal(
+    readShopPageLabel("Ingredients\nDurum WHEAT Semolina\nAllergy Advice\nWheat", "Roma Pasta")
+      .ingredients,
+    null,
+  );
+  assert.equal(
+    readShopPageLabel(`Ingredients\nGluten Free\n${TABLE}`, "Oat biscuits").ingredients,
+    null,
+  );
+  assert.equal(
+    readShopPageLabel(
+      `Ingredients\nHerbs\nStorage\nIngredients\nSemolina\n${TABLE}`,
+      "Oat biscuits",
+    ).ingredients,
+    null,
+  );
+  assert.equal(
+    readShopPageLabel(`Ingredients\nSee pack for details\n${TABLE}`, "Oat biscuits").ingredients,
+    null,
+  );
 });

@@ -10,7 +10,8 @@ export type ShopPageLabel = {
 };
 
 const NUMBER = String.raw`(?:<\s*)?(\d+(?:[.,]\d+)?)`;
-const grams = (label: string) => new RegExp(String.raw`^[ \t]*${label}[\s:]*${NUMBER}\s*g(?![a-z])`, "im");
+const grams = (label: string) =>
+  new RegExp(String.raw`^[ \t]*${label}[\s:]*${NUMBER}\s*g(?![a-z])`, "im");
 
 const ROWS: [string, RegExp][] = [
   ["fat_100g", grams(String.raw`fat`)],
@@ -32,9 +33,11 @@ function readTable(window: string): Record<string, number> {
   }
   const kcal = /(\d+(?:[.,]\d+)?)\s*kcal/i.exec(window)?.[1];
   const kj = /(\d+(?:[.,]\d+)?)\s*kj/i.exec(window)?.[1];
-  let energy = kcal !== undefined ? toNumber(kcal) : kj !== undefined ? toNumber(kj) / 4.184 : undefined;
+  let energy =
+    kcal !== undefined ? toNumber(kcal) : kj !== undefined ? toNumber(kj) / 4.184 : undefined;
   // Some shop pages print the two energy figures under each other's unit; kJ is always the larger.
-  if (kcal !== undefined && kj !== undefined && toNumber(kj) < toNumber(kcal)) energy = toNumber(kj);
+  if (kcal !== undefined && kj !== undefined && toNumber(kj) < toNumber(kcal))
+    energy = toNumber(kj);
   if (energy !== undefined) out["energy-kcal_100g"] = Math.round(energy * 10) / 10;
   return out;
 }
@@ -60,12 +63,23 @@ function nutrition(text: string): Record<string, number> {
     // Inspect the whole header, including stacked cells. The first figures belong to the
     // first column, so a serving or other quantity before 100 g makes this table unsafe.
     const preceding = text.slice(Math.max(0, at - 400), at);
-    const boundaries = [...preceding.matchAll(/nutrition(?:al)?\s*(?:information|info)?|typical\s*values|\b(?:energy|fat|salt|protein|sugars?)\s*:?\s*\d[^\n]*\n/gi)];
+    const boundaries = [
+      ...preceding.matchAll(
+        /nutrition(?:al)?\s*(?:information|info)?|typical\s*values|\b(?:energy|fat|salt|protein|sugars?)\s*:?\s*\d[^\n]*\n/gi,
+      ),
+    ];
     const boundary = boundaries[boundaries.length - 1];
-    const header = boundary ? preceding.slice((boundary.index ?? 0) + boundary[0].length) : preceding;
-    const otherQuantity = [...header.matchAll(/\b(\d+(?:[.,]\d+)?)\s*(?:g|ml)\b/gi)]
-      .some((quantity) => toNumber(quantity[1] ?? "0") !== 100);
-    if (otherQuantity || /\b(?:serving|portion|pack|half|bar|slice|tortilla|pot|can|bottle)\b/i.test(header)) continue;
+    const header = boundary
+      ? preceding.slice((boundary.index ?? 0) + boundary[0].length)
+      : preceding;
+    const otherQuantity = [...header.matchAll(/\b(\d+(?:[.,]\d+)?)\s*(?:g|ml)\b/gi)].some(
+      (quantity) => toNumber(quantity[1] ?? "0") !== 100,
+    );
+    if (
+      otherQuantity ||
+      /\b(?:serving|portion|pack|half|bar|slice|tortilla|pot|can|bottle)\b/i.test(header)
+    )
+      continue;
     const found = readTable(text.slice(at, at + 1200));
     if (Object.keys(found).length >= Object.keys(best).length) best = found;
   }
@@ -74,13 +88,25 @@ function nutrition(text: string): Record<string, number> {
 
 const HEADING = /^ingredients?\s*:?$/i;
 // Section titles that end an ingredient list printed one ingredient per line.
-const NEXT_SECTION = /^(?:allerg|nutrition|storage|preparation|lifestyle|pack size|package|features|safety|dietary|company|description|product (?:detail|number)|country|recycling|legal|manufacturer|return to|warning|directions|how to use|usage|delivery|\.\.\.read)/i;
+const NEXT_SECTION =
+  /^(?:allerg|nutrition|storage|preparation|lifestyle|pack size|package|features|safety|dietary|company|description|product (?:detail|number)|country|recycling|legal|manufacturer|return to|warning|directions|how to use|usage|delivery|\.\.\.read)/i;
 
-function ingredients(lines: string[], productName: string): string | null {
+// Diet claims, shelf names and placeholders a shop can print under an "Ingredients" heading.
+const NOT_AN_INGREDIENT =
+  /\b(?:free|vegan|vegetarians?|suitable|baking|cooking|recipes?|see|view|show|read|more|click|pack|label|n\/a|none|not available|information|details|shop|browse|all)\b/i;
+
+function ingredients(lines: string[], productName: string, hasTable: boolean): string | null {
   const found: string[] = [];
-  const keep = (raw: string) => {
-    const value = raw.replace(/^ingredients?\s*:\s*/i, "").replace(/\s+/g, " ").trim();
-    if (value.length >= 3 && value.length <= 4000 && !/https?:|www\./i.test(value)) found.push(value);
+  // Entries the page sets out as a complete one-line ingredient section of their own.
+  const whole = new Set<string>();
+  const keep = (raw: string, complete = false) => {
+    const value = raw
+      .replace(/^ingredients?\s*:\s*/i, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (value.length < 3 || value.length > 4000 || /https?:|www\./i.test(value)) return;
+    found.push(value);
+    if (complete) whole.add(value);
   };
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i] ?? "";
@@ -104,8 +130,9 @@ function ingredients(lines: string[], productName: string): string | null {
     const first = block[0];
     if (!first) continue;
     // Some shops print one ingredient per line; the list only counts when its section clearly ends.
-    if (!first.includes(",") && closed && block.length > 1 && block.every((l) => l.length <= 160)) keep(block.join(", "));
-    else keep(first);
+    if (!first.includes(",") && closed && block.length > 1 && block.every((l) => l.length <= 160))
+      keep(block.join(", "));
+    else keep(first, closed && block.length === 1);
   }
   // A lone category or menu link is not evidence of ingredients. Retain a single stated
   // ingredient only when it matches the product's name, such as Honey.
@@ -113,14 +140,27 @@ function ingredients(lines: string[], productName: string): string | null {
   if (lists.length) return lists[lists.length - 1] ?? null;
   const only = found.length === 1 ? found[0] : undefined;
   const normalize = (value: string) => value.trim().toLowerCase();
-  return only && normalize(only) === normalize(productName) ? only : null;
+  if (only && normalize(only) === normalize(productName)) return only;
+  // A one-ingredient food, such as pasta, oats or flour, states a single ingredient with no
+  // comma. Keep it only when the page also prints a per 100 g table, the line fills a closed
+  // Ingredients section alone, and it reads as an ingredient rather than a claim or a link.
+  if (!hasTable) return null;
+  const single = [...whole].filter(
+    (v) =>
+      v.length <= 80 && /[a-z]{3}/i.test(v) && !/[.!?:]$/.test(v) && !NOT_AN_INGREDIENT.test(v),
+  );
+  return single.length === 1 ? (single[0] ?? null) : null;
 }
 
 /** The label a shop's product page states, from its visible text. */
 export function readShopPageLabel(pageText: string, productName = ""): ShopPageLabel {
   const text = pageText.replace(/\r/g, "").replace(/[|*\\#\t]/g, " ");
   const lines = text.split("\n").map((l) => l.trim());
-  return { ingredients: ingredients(lines, productName), nutriments: nutrition(text) };
+  const nutriments = nutrition(text);
+  return {
+    ingredients: ingredients(lines, productName, Object.keys(nutriments).length > 0),
+    nutriments,
+  };
 }
 
 /** The product name a shop page gives, without the shop's own suffix or pack size in brackets. */
