@@ -12,7 +12,11 @@ import { useThemeColors } from "@/lib/theme";
 
 // A still picture of one exchange, so people can see what the assistant will do. Nothing in it can be tapped
 // or typed into, and it is labelled as an example, so it never passes for a working chat.
-const EXAMPLE_ITEMS = ["Flahavan's Organic Oats", "Killowen Strawberry Yoghurt", "Dunnes Snack Crackers"];
+const EXAMPLE_ITEMS = [
+  "Flahavan's Organic Oats",
+  "Killowen Strawberry Yoghurt",
+  "Dunnes Snack Crackers",
+];
 
 function ExampleChat() {
   const c = useThemeColors();
@@ -23,17 +27,27 @@ function ExampleChat() {
       accessible
       accessibilityLabel="Example of what the assistant will do. You ask it to plan your Dunnes shop and suggest one swap. It answers with a shopping list from your scans, a crackers swap from 24 to 53, and a way to save the list."
     >
-      <Text className="text-[13px] font-bold uppercase text-muted-foreground" style={{ letterSpacing: 1.4 }}>
+      <Text
+        className="text-[13px] font-bold uppercase text-muted-foreground"
+        style={{ letterSpacing: 1.4 }}
+      >
         What it will do
       </Text>
       <View className="ml-[32px] self-end rounded-[20px] bg-secondary px-[16px] py-[12px]">
-        <Text className="text-[16px] font-semibold text-secondary-foreground" style={{ lineHeight: 22 }}>
+        <Text
+          className="text-[16px] font-semibold text-secondary-foreground"
+          style={{ lineHeight: 22 }}
+        >
           Can you plan my Dunnes shop and suggest one swap?
         </Text>
       </View>
       <View className="gap-item rounded-card border border-border bg-card p-margin">
         <View className="flex-row items-center gap-[6px]">
-          <SymbolView {...symbolProps("sparkles", { android: "auto_awesome" })} tintColor={c.primary} size={16} />
+          <SymbolView
+            {...symbolProps("sparkles", { android: "auto_awesome" })}
+            tintColor={c.primary}
+            size={16}
+          />
           <Text className="flex-1 text-[15px] font-extrabold text-primary">Sláinte</Text>
         </View>
         <Text className="text-[16px] text-foreground" style={{ lineHeight: 22 }}>
@@ -51,7 +65,9 @@ function ExampleChat() {
           ))}
         </View>
         <View className="rounded-[14px] bg-secondary px-[14px] py-[12px]">
-          <Text className="text-[15px] font-bold text-secondary-foreground">Crackers swap: 24 → 53</Text>
+          <Text className="text-[15px] font-bold text-secondary-foreground">
+            Crackers swap: 24 → 53
+          </Text>
         </View>
         <View className="min-h-[44px] items-center justify-center rounded-full bg-primary px-[16px]">
           <Text className="text-[15px] font-bold text-primary-foreground">Save shopping list</Text>
@@ -71,12 +87,19 @@ export default function AgentScreen() {
     <ScrollView
       className="bg-background"
       contentInsetAdjustmentBehavior="automatic"
-      contentContainerStyle={{ ...readable, paddingTop: pad.top + 32, paddingBottom: pad.bottom + 32 }}
+      contentContainerStyle={{
+        ...readable,
+        paddingTop: pad.top + 32,
+        paddingBottom: pad.bottom + 32,
+      }}
     >
       <ScreenTitle title="Ask Sláinte" lead="Ask about a scan or plan your weekly shop." />
       <View className="mx-margin items-center gap-item rounded-card bg-card p-margin">
         <View className="rounded-full bg-[#fa8615]/15 px-[12px] py-[5px]">
-          <Text className="text-[13px] font-extrabold uppercase text-[#a85300] dark:text-[#ffb46b]" style={{ letterSpacing: 1.6 }}>
+          <Text
+            className="text-[13px] font-extrabold uppercase text-[#a85300] dark:text-[#ffb46b]"
+            style={{ letterSpacing: 1.6 }}
+          >
             Coming soon
           </Text>
         </View>
