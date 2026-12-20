@@ -16,7 +16,7 @@ const RECENT = 6;
 export default function HomeScreen() {
   const pad = useTabInsets();
   const toast = useToast();
-  const { scans, loaded, failed, synced, refresh } = useMyScans();
+  const { scans, loaded, failed, refresh } = useMyScans();
   const [query, setQuery] = useState("");
   const term = query.trim();
 
@@ -105,11 +105,7 @@ export default function HomeScreen() {
   ) : (
     <View className="mx-margin items-center gap-item rounded-card bg-card p-group">
       <Text className="text-center text-[17px] text-muted-foreground">No scans yet. Your first scan will show up here.</Text>
-      {synced ? null : (
-        <Button variant="tinted" onPress={() => router.navigate("/account")}>
-          Sign in to see your account's scans
-        </Button>
-      )}
+
     </View>
   );
 

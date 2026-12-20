@@ -128,7 +128,6 @@ export default function ProductScreen() {
 
 function BetterSwaps({ barcode, data }: { barcode: string; data: GetSwapsOutput }) {
   const { width } = useWindowDimensions();
-  const { signedIn } = useAccount();
   const card = Math.min(Math.round(Math.min(width, READABLE_WIDTH) * 0.8), 320);
   if (data.swaps.length === 0) {
     return data.isMember ? (
@@ -170,11 +169,7 @@ function BetterSwaps({ barcode, data }: { barcode: string; data: GetSwapsOutput 
         {locked ? (
           <View className="items-center justify-center gap-item rounded-[28px] border-2 border-[#79d32f] bg-background p-margin" style={{ width: card }}>
             <Text className="text-center text-[17px] font-extrabold text-primary">Sláinte+ members see all {data.total} better options</Text>
-            {signedIn ? null : (
-              <Button className="rounded-full" onPress={() => router.navigate("/account")}>
-                Sign in
-              </Button>
-            )}
+
           </View>
         ) : null}
       </ScrollView>

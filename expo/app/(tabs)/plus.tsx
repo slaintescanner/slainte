@@ -1,4 +1,4 @@
-import { router, useFocusEffect } from "expo-router";
+import { useFocusEffect } from "expo-router";
 import { useCallback } from "react";
 import { ScrollView, Text, View } from "react-native";
 
@@ -21,7 +21,7 @@ function Line({ label, value }: { label: string; value: string }) {
 // The site's Sláinte+ members area: the features, then "Your membership".
 export default function PlusScreen() {
   const pad = useTabInsets();
-  const { loading, signedIn, membership, membershipLoading, membershipFailed, refresh } = useAccount();
+  const { loading, membership, membershipLoading, membershipFailed, refresh } = useAccount();
   const member = membership?.isMember === true;
 
   useFocusEffect(
@@ -64,19 +64,10 @@ export default function PlusScreen() {
                     Try again
                   </Button>
                 </>
-              ) : signedIn ? (
+              ) : (
                 <Text className="text-center text-[15px] text-muted-foreground" style={{ lineHeight: 21 }}>
                   This account does not have Sláinte+. If you are a member, sign in with the account you joined with and it carries over.
                 </Text>
-              ) : (
-                <>
-                  <Text className="text-center text-[15px] text-muted-foreground" style={{ lineHeight: 21 }}>
-                    Already a member? Sign in and your membership carries over.
-                  </Text>
-                  <Button className="min-h-[52px] rounded-full px-[32px]" onPress={() => router.navigate("/account")}>
-                    Sign in
-                  </Button>
-                </>
               )}
             </View>
           )}

@@ -4,6 +4,8 @@ import { useSyncExternalStore } from "react";
 import type { Band } from "./bands";
 
 export interface SavedScan {
+  /** Missing on scans saved before account-only launch. */
+  ownerId?: string;
   barcode: string;
   name: string;
   brand: string | null;
@@ -41,6 +43,14 @@ void AsyncStorage.getItem(KEY)
 /** Newest first; opening a product again moves it to the top instead of adding a second row. */
 export function recordScan(scan: Omit<SavedScan, "at">) {
   scans = [{ ...scan, at: new Date().toISOString() }, ...scans.filter((s) => s.barcode !== scan.barcode)].slice(0, LIMIT);
+  persist();
+  emit();
+}
+
+/** Assign old device scans once, without uploading or changing account history. */
+export function claimLegacyScans(ownerId: string) {
+  if (!loaded || !scans.some((s) => !s.ownerId)) return;
+  scans = scans.map((s) => s.ownerId ? s : { ...s, ownerId });
   persist();
   emit();
 }

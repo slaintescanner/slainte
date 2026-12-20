@@ -1,4 +1,4 @@
-import { router, Stack } from "expo-router";
+import { Stack } from "expo-router";
 import type { ReactElement } from "react";
 import { Platform, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -13,7 +13,7 @@ import { useThemeColors } from "@/lib/theme";
 export function MemberScreen({ title, lead, children }: { title: string; lead: string; children: () => ReactElement }) {
   const insets = useSafeAreaInsets();
   const c = useThemeColors();
-  const { loading, signedIn, membership, membershipLoading, membershipFailed, refresh } = useAccount();
+  const { loading, membership, membershipLoading, membershipFailed, refresh } = useAccount();
   const waiting = loading || membershipLoading;
 
   return (
@@ -47,7 +47,6 @@ export function MemberScreen({ title, lead, children }: { title: string; lead: s
         ) : (
           <View className="items-center gap-item px-margin">
             <Text className="text-center text-[17px] text-muted-foreground">This is part of Sláinte+.</Text>
-            {signedIn ? null : <Button onPress={() => router.navigate("/account")}>Sign in</Button>}
           </View>
         )}
       </ScrollView>

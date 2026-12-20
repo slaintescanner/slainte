@@ -2,8 +2,10 @@ import { useCallback, useEffect, useSyncExternalStore } from "react";
 
 import { deleteMyScan, listMyScans, saveMyScan } from "./api.gen";
 import type { Band } from "./bands";
-import { recordScan as recordLocal, removeScan as removeLocal, restoreScan as restoreLocal, type SavedScan, useScans } from "./history";
-import { getAccessToken, useSession } from "./supabase-auth";
+import { mergeScanHistory } from "./scan-history-rule";
+import { supabase } from "../integrations/supabase/client";
+import { claimLegacyScans, recordScan as recordLocal, removeScan as removeLocal, restoreScan as restoreLocal, type SavedScan, useScans } from "./history";
+import { useSession } from "./supabase-auth";
 
 /** One row of "Your scans": from the account when signed in, otherwise from this phone. */
 export interface ScanItem {
@@ -78,10 +80,11 @@ function fromLocal(s: SavedScan): ScanItem {
   return { key: s.barcode, id: null, barcode: s.barcode, name: s.name, brand: s.brand, imageUrl: s.imageUrl, score: s.score, band: s.band, irish: false, oneLiner: null, at: s.at };
 }
 
-/** Keeps a scan: always on this phone, and in the account too when someone is signed in. */
+/** Keeps a scan for its signed-in owner on this phone and in the account. */
 export async function recordScan(scan: Omit<SavedScan, "at">) {
-  recordLocal(scan);
-  if (!(await getAccessToken())) return;
+  const { data } = await supabase.auth.getSession();
+  if (!data.session) return;
+  recordLocal({ ...scan, ownerId: data.session.user.id });
   try {
     await saveMyScan({ barcode: scan.barcode });
     if (remote) load(remote.userId);
@@ -99,6 +102,8 @@ export function removeScan(item: ScanItem): (() => void) | undefined {
   if (!remote) return undefined;
   const id = item.id;
   const before = remote;
+  // The phone backup must not reappear when its account row is removed.
+  const localCopy = removeLocal(item.barcode);
   remote = { ...remote, scans: remote.scans.filter((s) => s.id !== id) };
   emit();
   removals.set(
@@ -116,6 +121,7 @@ export function removeScan(item: ScanItem): (() => void) | undefined {
     clearTimeout(timer);
     removals.delete(id);
     if (remote?.userId !== before.userId) return;
+    if (localCopy) restoreLocal(localCopy);
     remote = { ...remote, scans: [...remote.scans, item].sort((a, b) => (a.at < b.at ? 1 : -1)) };
     emit();
   };
@@ -135,15 +141,16 @@ export function useMyScans() {
       failed = false;
       return;
     }
+    if (local.loaded) claimLegacyScans(userId);
     if (remote?.userId !== userId) load(userId);
-  }, [userId]);
+  }, [userId, local.loaded]);
 
   const refresh = useCallback(() => {
     if (userId) load(userId);
   }, [userId]);
 
   if (userId) {
-    return { scans: mine ?? [], loaded: mine !== null, failed: mine === null && didFail, synced: true, refresh };
+    return { scans: mergeScanHistory(mine ?? [], local.scans.filter((s) => s.ownerId === userId).map(fromLocal)), loaded: mine !== null && local.loaded, failed: mine === null && didFail, synced: true, refresh };
   }
   return { scans: local.scans.map(fromLocal), loaded: !loading && local.loaded, failed: false, synced: false, refresh };
 }
