@@ -1,4 +1,4 @@
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { useState } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
@@ -53,8 +53,8 @@ function Links() {
   );
 }
 
-function SignInForm() {
-  const [mode, setMode] = useState<Mode>("signin");
+function SignInForm({ initial }: { initial: Mode }) {
+  const [mode, setMode] = useState<Mode>(initial);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -235,6 +235,9 @@ function SignedIn({ email }: { email: string | null }) {
 export default function AccountScreen() {
   const pad = useTabInsets();
   const { loading, signedIn, email } = useAccount();
+  // The welcome screen opens this tab on a chosen form: ?mode=signup or ?mode=signin.
+  const { mode } = useLocalSearchParams<{ mode?: string }>();
+  const initial: Mode = mode === "signup" ? "signup" : "signin";
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
@@ -254,7 +257,7 @@ export default function AccountScreen() {
           <SignedIn email={email} />
         ) : (
           <View className="gap-group">
-            <SignInForm />
+            <SignInForm key={initial} initial={initial} />
             <Links />
           </View>
         )}

@@ -1,4 +1,4 @@
-import { router, useFocusEffect } from "expo-router";
+import { Redirect, router, useFocusEffect } from "expo-router";
 import { useCallback, useMemo, useState } from "react";
 import { FlatList, KeyboardAvoidingView, Platform, Pressable, Text, View } from "react-native";
 
@@ -9,11 +9,20 @@ import { useToast } from "@/components/ui/Toast";
 import { readable } from "@/lib/layout";
 import { matchesScan, removeScan, type ScanItem, useMyScans } from "@/lib/my-scans";
 import { useTabInsets } from "@/lib/tab-insets";
+import { useWelcomeGate } from "@/lib/welcome";
 
 const RECENT = 6;
 
+// A fresh install opens on the welcome once; everyone else lands on the dashboard.
+export default function HomeScreen() {
+  const gate = useWelcomeGate();
+  if (gate === "pending") return <View className="flex-1 bg-background" />;
+  if (gate === "welcome") return <Redirect href="/welcome" />;
+  return <DashboardScreen />;
+}
+
 // The site's dashboard: the invitation to scan, then the recent scans.
-export default function DashboardScreen() {
+function DashboardScreen() {
   const pad = useTabInsets();
   const toast = useToast();
   const { scans, loaded, failed, synced, refresh } = useMyScans();
