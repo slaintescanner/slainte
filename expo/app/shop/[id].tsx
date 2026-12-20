@@ -23,7 +23,7 @@ export default function ShopBrowser() {
   const insets = useSafeAreaInsets();
   const c = useThemeColors();
   const web = useRef<ShopWebHandle>(null);
-  const first = shop ? (shop.start ?? shop.url) : "";
+  const first = shop ? shop.start : "";
   const [page, setPage] = useState<ShopPage>({
     url: first,
     canGoBack: false,

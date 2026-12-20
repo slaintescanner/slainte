@@ -1,14 +1,14 @@
 // The Irish storefronts that open inside Sláinte, in the order My Shops shows them.
 // Each logo is the shop's own, unaltered; ratio is the file's width / height.
-// `start` is a real product page already linked to a scored product in the catalogue, so the shop
-// opens with its true score showing. A shop with no linked page yet opens on its home page.
+// `start` is the product page the owner chose for each shop, each tied to a scored product in the
+// catalogue, so the shop opens with its true score showing.
 export const SHOPS = [
   {
     id: "dunnes",
     name: "Dunnes Stores",
     url: "https://www.dunnesstoresgrocery.com/",
     start:
-      "https://www.dunnesstoresgrocery.com/product/killowen-farm-strawberry-live-cultured-yogurt-4-x-125g-id-100270846",
+      "https://www.dunnesstoresgrocery.com/sm/delivery/rsid/400/product/killowen-farm-strawberry-live-cultured-yogurt-135g-id-100694624",
     logo: require("../assets/shops/dunnes.svg"),
     ratio: 581.51 / 171.74,
   },
@@ -24,7 +24,8 @@ export const SHOPS = [
     id: "supervalu",
     name: "SuperValu",
     url: "https://shop.supervalu.ie/",
-    start: "https://shop.supervalu.ie/sm/delivery/rsid/5550/product/p-id-1469557000",
+    start:
+      "https://shop.supervalu.ie/sm/delivery/rsid/5550/product/frontier-foods-organic-light-coconut-milk-400-ml-id-1469557000",
     logo: require("../assets/shops/supervalu.svg"),
     ratio: 591.58 / 132.01,
   },
@@ -32,7 +33,7 @@ export const SHOPS = [
     id: "aldi",
     name: "Aldi",
     url: "https://www.aldi.ie/",
-    start: null,
+    start: "https://www.aldi.ie/product/lacura-lip-sleep-mask-000000000654540001",
     logo: require("../assets/shops/aldi.svg"),
     ratio: 82.4 / 98.9,
   },

@@ -1,7 +1,10 @@
 // Recognises a product page on one of the Irish storefronts the phone app opens, and the
 // retailer's own product number on it. Browser-safe: no database access here.
 
-export type ShopPageKey = { shop: "tesco" | "dunnes" | "supervalu" | "boots" | "amazon"; key: string };
+export type ShopPageKey = {
+  shop: "tesco" | "dunnes" | "supervalu" | "aldi" | "boots" | "amazon";
+  key: string;
+};
 
 const TRAILING_ID = /\/product\/[^/?#]*?-(\d{6,})(?:[/?#]|$)/i;
 
@@ -19,6 +22,11 @@ export function shopPageKey(url: string): ShopPageKey | null {
     const id = TRAILING_ID.exec(path)?.[1];
     return id ? { shop: host === "shop.supervalu.ie" ? "supervalu" : "dunnes", key: id } : null;
   }
+  if (host === "aldi.ie") {
+    // Aldi pads its product number with zeros: .../product/lacura-lip-sleep-mask-000000000654540001
+    const id = /^\/product\/[^/]*?-0*(\d{6,})\/?$/i.exec(path)?.[1];
+    return id ? { shop: "aldi", key: id } : null;
+  }
   if (host === "boots.ie") {
     const id = /-(\d{6,})\/?$/.exec(path)?.[1];
     return id ? { shop: "boots", key: id } : null;
@@ -34,4 +42,22 @@ export function shopPageKey(url: string): ShopPageKey | null {
 export function sameShopPage(a: ShopPageKey, url: string | null | undefined): boolean {
   const b = url ? shopPageKey(url) : null;
   return !!b && a.shop === b.shop && a.key === b.key;
+}
+
+/**
+ * Owner-reviewed shop pages tied to a catalogue product by hand, keyed `<shop>:<product number>`.
+ * Use it only for a page whose label was checked against that product, when the catalogue row
+ * cannot carry the link itself (another pack of the same recipe, or a row with no source link).
+ */
+export const REVIEWED_SHOP_PAGES: Readonly<Record<string, string>> = {
+  // Killowen Farm Strawberry Live Cultured Yogurt 135 g pot: same ingredients and per 100 g
+  // figures as the 4 x 125 g pack already in the catalogue.
+  "dunnes:100694624": "5099111002909",
+  // Aldi's "Lip Sleep Mask" page describes the LACURA Overnight Lip Mask (label photo row).
+  "aldi:654540001": "4061463811233",
+};
+
+/** The barcode an owner-reviewed shop page was tied to, or null. */
+export function reviewedShopPageBarcode(page: ShopPageKey): string | null {
+  return REVIEWED_SHOP_PAGES[`${page.shop}:${page.key}`] ?? null;
 }
