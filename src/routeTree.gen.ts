@@ -117,6 +117,7 @@ import { Route as ApiPublicAppMeRouteImport } from './routes/api/public/app.me'
 import { Route as ApiPublicAppMySwapsRouteImport } from './routes/api/public/app.my-swaps'
 import { Route as ApiPublicAppScansRouteImport } from './routes/api/public/app.scans'
 import { Route as ApiPublicAppSearchRouteImport } from './routes/api/public/app.search'
+import { Route as ApiPublicAppShopPageRouteImport } from './routes/api/public/app.shop-page'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as ApiPublicSwapsBarcodeRouteImport } from './routes/api/public/swaps.$barcode'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
@@ -693,6 +694,11 @@ const ApiPublicAppSearchRoute = ApiPublicAppSearchRouteImport.update({
   path: '/api/public/app/search',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAppShopPageRoute = ApiPublicAppShopPageRouteImport.update({
+  id: '/api/public/app/shop-page',
+  path: '/api/public/app/shop-page',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -846,6 +852,7 @@ export interface FileRoutesByFullPath {
   '/api/public/app/my-swaps': typeof ApiPublicAppMySwapsRoute
   '/api/public/app/scans': typeof ApiPublicAppScansRouteWithChildren
   '/api/public/app/search': typeof ApiPublicAppSearchRoute
+  '/api/public/app/shop-page': typeof ApiPublicAppShopPageRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/swaps/$barcode': typeof ApiPublicSwapsBarcodeRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -962,6 +969,7 @@ export interface FileRoutesByTo {
   '/api/public/app/my-swaps': typeof ApiPublicAppMySwapsRoute
   '/api/public/app/scans': typeof ApiPublicAppScansRouteWithChildren
   '/api/public/app/search': typeof ApiPublicAppSearchRoute
+  '/api/public/app/shop-page': typeof ApiPublicAppShopPageRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/swaps/$barcode': typeof ApiPublicSwapsBarcodeRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -1081,6 +1089,7 @@ export interface FileRoutesById {
   '/api/public/app/my-swaps': typeof ApiPublicAppMySwapsRoute
   '/api/public/app/scans': typeof ApiPublicAppScansRouteWithChildren
   '/api/public/app/search': typeof ApiPublicAppSearchRoute
+  '/api/public/app/shop-page': typeof ApiPublicAppShopPageRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/swaps/$barcode': typeof ApiPublicSwapsBarcodeRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -1200,6 +1209,7 @@ export interface FileRouteTypes {
     | '/api/public/app/my-swaps'
     | '/api/public/app/scans'
     | '/api/public/app/search'
+    | '/api/public/app/shop-page'
     | '/api/public/payments/webhook'
     | '/api/public/swaps/$barcode'
     | '/lovable/email/auth/preview'
@@ -1316,6 +1326,7 @@ export interface FileRouteTypes {
     | '/api/public/app/my-swaps'
     | '/api/public/app/scans'
     | '/api/public/app/search'
+    | '/api/public/app/shop-page'
     | '/api/public/payments/webhook'
     | '/api/public/swaps/$barcode'
     | '/lovable/email/auth/preview'
@@ -1434,6 +1445,7 @@ export interface FileRouteTypes {
     | '/api/public/app/my-swaps'
     | '/api/public/app/scans'
     | '/api/public/app/search'
+    | '/api/public/app/shop-page'
     | '/api/public/payments/webhook'
     | '/api/public/swaps/$barcode'
     | '/lovable/email/auth/preview'
@@ -1543,6 +1555,7 @@ export interface RootRouteChildren {
   ApiPublicAppMySwapsRoute: typeof ApiPublicAppMySwapsRoute
   ApiPublicAppScansRoute: typeof ApiPublicAppScansRouteWithChildren
   ApiPublicAppSearchRoute: typeof ApiPublicAppSearchRoute
+  ApiPublicAppShopPageRoute: typeof ApiPublicAppShopPageRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   ApiPublicSwapsBarcodeRoute: typeof ApiPublicSwapsBarcodeRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
@@ -2310,6 +2323,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAppSearchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/app/shop-page': {
+      id: '/api/public/app/shop-page'
+      path: '/api/public/app/shop-page'
+      fullPath: '/api/public/app/shop-page'
+      preLoaderRoute: typeof ApiPublicAppShopPageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -2542,6 +2562,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAppMySwapsRoute: ApiPublicAppMySwapsRoute,
   ApiPublicAppScansRoute: ApiPublicAppScansRouteWithChildren,
   ApiPublicAppSearchRoute: ApiPublicAppSearchRoute,
+  ApiPublicAppShopPageRoute: ApiPublicAppShopPageRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   ApiPublicSwapsBarcodeRoute: ApiPublicSwapsBarcodeRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,

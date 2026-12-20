@@ -135,6 +135,16 @@ export function getProduct(input: GetProductInput): Promise<GetProductOutput> {
   return api.get<GetProductOutput>(`/api/public/app/product/${encodeURIComponent(String(barcode))}` + "?input=" + encodeURIComponent(JSON.stringify(rest))).then((data) => _knownEnums(data, {"props":{"product":{"anyOf":{"object":{"props":{"band":{"anyOf":{"string":{"enum":["Excellent","Good","Poor","Bad"]}}},"kind":{"enum":["food","care","supplement"]},"flagged":{"items":{"props":{"concern":{"enum":["low","moderate","high"]}}}}}}}},"reason":{"anyOf":{"string":{"enum":["not_found","network_error"]}}}}}) as GetProductOutput);
 }
 
+export interface GetShopPageInput {
+  url: string;
+}
+export interface GetShopPageOutput {
+  barcode: string | null;
+}
+export function getShopPage(input: GetShopPageInput): Promise<GetShopPageOutput> {
+  return api.get<GetShopPageOutput>(`/api/public/app/shop-page` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
 export interface GetSwapsInput {
   barcode: string;
 }
