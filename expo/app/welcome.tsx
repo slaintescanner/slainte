@@ -1,5 +1,4 @@
 import { router } from "expo-router";
-import { useEffect } from "react";
 import { ScrollView, Text, View } from "react-native";
 import Animated from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -7,16 +6,11 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button } from "@/components/ui/Button";
 import { readable } from "@/lib/layout";
 import { useEntrance } from "@/lib/motion";
-import { markWelcomeSeen } from "@/lib/welcome";
 
-// The first screen of a fresh install, shown once: create an account, sign in, or scan as a guest.
+// What a signed-out person opens on: sign in, or create an account.
 export default function WelcomeScreen() {
   const insets = useSafeAreaInsets();
   const enter = useEntrance("welcome");
-
-  useEffect(() => {
-    markWelcomeSeen();
-  }, []);
 
   return (
     <ScrollView
@@ -37,10 +31,7 @@ export default function WelcomeScreen() {
           >
             Welcome to Sláinte
           </Text>
-          <Text
-            className="text-center text-[17px] text-muted-foreground"
-            style={{ lineHeight: 23 }}
-          >
+          <Text className="text-center text-[17px] text-muted-foreground" style={{ lineHeight: 23 }}>
             See what’s in the products you buy.
           </Text>
         </View>
@@ -49,23 +40,16 @@ export default function WelcomeScreen() {
         <View className="gap-item px-margin">
           <Button
             className="min-h-[52px] rounded-full"
-            onPress={() => router.replace({ pathname: "/account", params: { mode: "signup" } })}
+            onPress={() => router.push({ pathname: "/sign-in", params: { mode: "signin" } })}
           >
-            Get started
+            Sign in
           </Button>
           <Button
             variant="tinted"
             className="min-h-[52px] rounded-full"
-            onPress={() => router.replace({ pathname: "/account", params: { mode: "signin" } })}
+            onPress={() => router.push({ pathname: "/sign-in", params: { mode: "signup" } })}
           >
-            I already have an account
-          </Button>
-          <Button
-            variant="ghost"
-            className="min-h-[44px] rounded-full"
-            onPress={() => router.replace("/scan")}
-          >
-            Try a scan first
+            Create an account
           </Button>
         </View>
       </Animated.View>

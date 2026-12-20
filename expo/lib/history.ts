@@ -28,7 +28,7 @@ function persist() {
   AsyncStorage.setItem(KEY, JSON.stringify(scans)).catch(() => {});
 }
 
-const ready = AsyncStorage.getItem(KEY)
+void AsyncStorage.getItem(KEY)
   .then((raw) => {
     if (raw) scans = JSON.parse(raw) as SavedScan[];
   })
@@ -37,11 +37,6 @@ const ready = AsyncStorage.getItem(KEY)
     loaded = true;
     emit();
   });
-
-/** The scans saved on this phone, once they have been read from storage. */
-export function savedScans(): Promise<SavedScan[]> {
-  return ready.then(() => scans);
-}
 
 /** Newest first; opening a product again moves it to the top instead of adding a second row. */
 export function recordScan(scan: Omit<SavedScan, "at">) {

@@ -6,7 +6,7 @@ import { Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { colorScheme } from "nativewind";
 import { useLayoutEffect } from "react";
-import { Platform } from "react-native";
+import { Platform, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { LovableApiGate } from "../components/lovable-api-gate";
@@ -17,7 +17,9 @@ import { LovableSimulatorGuard } from "../components/lovable-simulator-guard";
 import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
+import { launchScreen } from "../lib/launch";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
+import { useSession } from "../lib/supabase-auth";
 import { navigationThemes, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 
@@ -58,6 +60,10 @@ export const unstable_settings = {
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
+  // The saved session decides what opens, so no screen is offered until it has been read.
+  const { session, loading } = useSession();
+  const launch = launchScreen({ checking: loading, signedIn: !!session });
+  const signedIn = launch === "home";
 
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
@@ -88,12 +94,27 @@ export default function RootLayout() {
                 <StatusBar style="auto" />
                 <ExpandHost>
                   <LovableApiGate>
-                    <Stack
-                      screenOptions={{
-                        headerShown: false,
-                        ...platformStackOptions,
-                      }}
-                    />
+                    {launch === "checking" ? (
+                      <View className="flex-1 bg-background" />
+                    ) : (
+                      <Stack screenOptions={{ headerShown: false, ...platformStackOptions }}>
+                        {/* The app itself: only with a session. Signing out lands on the welcome. */}
+                        <Stack.Protected guard={signedIn} redirectTo="welcome">
+                          <Stack.Screen name="(tabs)" />
+                          <Stack.Screen name="history" />
+                          <Stack.Screen name="search" />
+                          <Stack.Screen name="product/[barcode]" />
+                          <Stack.Screen name="alternatives/[barcode]" />
+                          <Stack.Screen name="plus/insights" />
+                          <Stack.Screen name="plus/swaps" />
+                        </Stack.Protected>
+                        {/* The way in: only without a session. Signing in lands on Home. */}
+                        <Stack.Protected guard={!signedIn} redirectTo="(tabs)">
+                          <Stack.Screen name="welcome" />
+                          <Stack.Screen name="sign-in" />
+                        </Stack.Protected>
+                      </Stack>
+                    )}
                   </LovableApiGate>
                 </ExpandHost>
                 <ToastHost />

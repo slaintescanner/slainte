@@ -1,2 +1,3 @@
 - Phone app in `expo/` reads data only via zod operations in src/routes/api/public/app.*, mapped by phoneProduct.server.ts, so installed builds keep working and scores match the site.
 - Phone screens mirror the site's signed-in pages (dashboard, history, Better Swaps, Sláinte+, account) and reuse the site's server helpers (scans.server.ts, insights.server.ts, mySwaps.server.ts, membership.server.ts); member checks run in the app.* routes, so the phone never decides access or scores.
+- Phone app requires sign-in: `app/_layout.tsx` reads the saved session first, then guards the app screens and the welcome/sign-in screens with `Stack.Protected`; list every new app screen in the signed-in group, so nothing shows signed out or flashes before the check.
