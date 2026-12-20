@@ -1,5 +1,7 @@
 import { Image } from "expo-image";
-import { Pressable, Text } from "react-native";
+import { Pressable, Text, View } from "react-native";
+
+import { SOCIAL_ROW_WIDTH } from "@/components/GoogleButton";
 
 import { useAppColorScheme } from "@/lib/theme";
 
@@ -12,9 +14,7 @@ const blackLogo = require("../assets/apple/siwa-logo-black.svg");
 const onLight = { backgroundColor: "#000000", color: "#FFFFFF", logo: whiteLogo };
 const onDark = { backgroundColor: "#FFFFFF", color: "#000000", logo: blackLogo };
 
-const HEIGHT = 52;
-
-/** "Continue with Apple", drawn to Apple's sign-in button rules in the app's pill shape. */
+/** "Continue with Apple" in the app's pill shape, with its logo and title lined up under the Google button's. */
 export function AppleButton({ onPress, disabled }: { onPress: () => void; disabled?: boolean }) {
   const t = useAppColorScheme() === "dark" ? onDark : onLight;
   return (
@@ -23,13 +23,14 @@ export function AppleButton({ onPress, disabled }: { onPress: () => void; disabl
       accessibilityLabel="Continue with Apple"
       disabled={disabled}
       onPress={onPress}
-      className={`flex-row items-center justify-center overflow-hidden rounded-full active:opacity-70 ${disabled ? "opacity-40" : ""}`}
-      style={{ backgroundColor: t.backgroundColor, minHeight: HEIGHT, paddingHorizontal: 16 }}
+      className={`min-h-[52px] items-center justify-center overflow-hidden rounded-full active:opacity-70 ${disabled ? "opacity-40" : ""}`}
+      style={{ backgroundColor: t.backgroundColor, paddingHorizontal: 12 }}
     >
-      {/* The logo file is 31 x 44 and fills the button's height, as Apple asks. */}
-      <Image source={t.logo} accessible={false} contentFit="contain" style={{ width: (31 / 44) * HEIGHT, height: HEIGHT }} />
-      {/* Apple sets the title at 43% of the button's height. */}
-      <Text style={{ color: t.color, fontSize: Math.round(HEIGHT * 0.43), fontWeight: "500" }}>Continue with Apple</Text>
+      <View className="flex-row items-center" style={{ width: SOCIAL_ROW_WIDTH }}>
+        {/* The logo file is 31 x 44 with its own margin; at this size the apple is as tall as Google's G and centered under it. */}
+        <Image source={t.logo} accessible={false} contentFit="contain" style={{ width: 30, height: 42 }} />
+        <Text style={{ color: t.color, fontSize: 14, lineHeight: 20, fontWeight: "500", marginLeft: 4 }}>Continue with Apple</Text>
+      </View>
     </Pressable>
   );
 }
