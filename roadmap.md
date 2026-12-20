@@ -1,5 +1,6 @@
 # Roadmap
 
+- [x] Larger SuperValu bubble coverage check: 365 unique product URLs, 340 page reports, 297 scoring-service successes (81.4%), no scoring-service errors. Replayed actual responses in Quick view: three score bubbles and sheets, plus one unscored bubble. This is not a native phone, speed or all-retailer verification. See .lovable/reviews/shop-bubble-blast.md for failure groups and limits.
 - [x] Fix shop-page reading for single-ingredient foods and explicitly declared unitless zeros. All 105 product tests pass; Roma spaghetti's collected page label scores 91. Sampled 104 SuperValu pages: 79 score directly from their collected label, 19 reports have no Ingredients section and six produce no report. This does not test catalogue fallback or prove every retailer scores.
 - [ ] Shop browsing on the installed phone remains unverified. Publish the updated website reader; the instant page watcher also requires an installed phone build containing the earlier shop-browser changes.
 
