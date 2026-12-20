@@ -3,7 +3,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useTabBarClearance } from "@/components/AppTabBar";
 
-/** Padding a tab screen's scroll content needs to clear the status bar and the floating tab bar. */
+/** Padding a tab screen's scroll content needs to clear the status bar and the tab bar. */
 export function useTabInsets(): { top: number; bottom: number } {
   const insets = useSafeAreaInsets();
   const clearance = useTabBarClearance();

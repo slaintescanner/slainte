@@ -8,7 +8,10 @@ import { hairline, useAppColorScheme, useThemeColors } from "@/lib/theme";
 import { useToastClearance } from "@/lib/toast-clearance";
 
 const BAR_HEIGHT = 62;
+// Breathing room between the last line of a screen and the top of the bar.
 const BAR_GAP = 12;
+// Rounding of the bar's top corners; its bottom runs off the screen edge.
+const BAR_RADIUS = 22;
 const CENTRE = 72;
 // How far the centre button stands above the bar.
 const LIFT = 16;
@@ -17,37 +20,36 @@ const CENTRE_ROOM = 40;
 
 /** Bottom space a tab screen's scroll content needs to clear the tab bar and its raised button. */
 export function useTabBarClearance(): number {
-  return BAR_HEIGHT + LIFT + BAR_GAP * 2 + useSafeAreaInsets().bottom;
+  return BAR_HEIGHT + LIFT + BAR_GAP + useSafeAreaInsets().bottom;
 }
 
-/** The app's bottom bar on every platform: four tabs in a floating capsule and a raised round button in the middle. */
+/** The app's bottom bar on every platform: four tabs in a bar fixed to the bottom edge of the screen and a raised round button in the middle. */
 export function AppTabBar({ state, descriptors, emitter, navigateToTab }: BottomTabBarProps) {
   const c = useThemeColors();
   const scheme = useAppColorScheme();
   const insets = useSafeAreaInsets();
-  useToastClearance(BAR_HEIGHT + LIFT + BAR_GAP);
+  useToastClearance(BAR_HEIGHT + LIFT);
 
   return (
-    <View
-      pointerEvents="box-none"
-      style={{ position: "absolute", left: 0, right: 0, bottom: BAR_GAP + insets.bottom, alignItems: "center", paddingHorizontal: 16 }}
-    >
+    <View pointerEvents="box-none" style={{ position: "absolute", left: 0, right: 0, bottom: 0, alignItems: "center" }}>
+      {/* The bar's surface runs edge to edge and down through the home-indicator area, so nothing shows beneath it. */}
+      <View
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: BAR_HEIGHT + insets.bottom,
+          borderTopLeftRadius: BAR_RADIUS,
+          borderTopRightRadius: BAR_RADIUS,
+          backgroundColor: c.card,
+          borderTopWidth: hairline,
+          borderColor: c.border,
+          boxShadow: barShadow[scheme],
+        }}
+      />
       {/* Tall enough to hold the raised button, so every part of it takes a tap. */}
-      <View pointerEvents="box-none" style={{ width: "100%", maxWidth: 440, height: BAR_HEIGHT + LIFT }}>
-        <View
-          style={{
-            position: "absolute",
-            left: 0,
-            right: 0,
-            bottom: 0,
-            height: BAR_HEIGHT,
-            borderRadius: BAR_HEIGHT / 2,
-            backgroundColor: c.card,
-            borderWidth: hairline,
-            borderColor: c.border,
-            boxShadow: barShadow[scheme],
-          }}
-        />
+      <View pointerEvents="box-none" style={{ width: "100%", maxWidth: 440, height: BAR_HEIGHT + LIFT, marginBottom: insets.bottom, paddingHorizontal: 16 }}>
         <View accessibilityRole="tablist" pointerEvents="box-none" style={{ flex: 1, flexDirection: "row", alignItems: "flex-end", paddingHorizontal: 6 }}>
           {state.routes.map((route) => {
             const tab = tabs.find((t) => t.name === route.name);
