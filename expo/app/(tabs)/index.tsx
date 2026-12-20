@@ -41,7 +41,7 @@ export default function HomeScreen() {
           Know what's inside
         </Text>
         <Text className="text-center text-[17px] text-muted-foreground" style={{ lineHeight: 23 }}>
-          Point your phone at a barcode and Sláinte does the rest.
+          Point your phone at a barcode and{"\n"}Sláinte does the rest.
         </Text>
         <Button className="mt-stack min-h-[52px] rounded-full px-[32px]" onPress={() => router.navigate("/scan")}>
           Scan a product
