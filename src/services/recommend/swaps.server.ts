@@ -1,6 +1,7 @@
 /** Server-only swap lookups against the recommendation tables. */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { PRODUCT_COLUMNS, rowToProduct, type ProductRow } from "@/services/products/productRow";
+import type { Product } from "@/services/products/types";
 import {
   ALGORITHM_VERSION,
   MAX_SWAPS,
@@ -199,7 +200,36 @@ export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS, coun
       }
     }
   }
-  const original = await ensureProfile(db, barcode);
+  return rankSwaps(db, await ensureProfile(db, barcode), barcode, limit, country);
+}
+
+/**
+ * Swaps for a product that is not in the catalogue yet, such as a label read from a shop's
+ * product page. Same shelf, scoring and ranking as findSwaps; nothing is saved.
+ */
+export async function findSwapsForProduct(db: Db, product: Product, limit = MAX_SWAPS, country = "IE"): Promise<SwapResult> {
+  const ctx = await context(db);
+  const match = categorise(product, ctx.categories);
+  const profile = profileOf(product);
+  const original: Stored | null = match && profile
+    ? {
+        id: "",
+        barcode: "",
+        product_name: product.name,
+        brand: product.brand ?? null,
+        image_url: product.imageUrl ?? null,
+        subcategory_id: match.category.id,
+        slainte_score: profile.score,
+        slainte_band: profile.band,
+        category_confidence: match.confidence,
+        irish_available: false,
+        nutrition_profile: profile,
+      }
+    : null;
+  return rankSwaps(db, original, "", limit, country);
+}
+
+async function rankSwaps(db: Db, original: Stored | null, barcode: string, limit: number, country: string): Promise<SwapResult> {
   // Only offer swaps when we're sure which shelf the product is on.
   if (!original || !original.subcategory_id || original.slainte_score === null || original.category_confidence !== "high") {
     return { status: "no_shelf", shelf: null, original: null, swaps: [] };
@@ -275,7 +305,7 @@ export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS, coun
     }));
 
   // Cache for later reads and the assistant; best effort only.
-  if (ranked.length > 0) {
+  if (ranked.length > 0 && original.id) {
     await db.from("product_recommendations").upsert(
       ranked.map((s, i) => ({
         original_product_id: original.id,
