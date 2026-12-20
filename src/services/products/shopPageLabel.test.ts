@@ -103,6 +103,33 @@ test("drops the shop's suffix", () => {
 const TABLE =
   "Nutrition Information\nPer 100g\nEnergy 1498kJ 353kcal\nFat 1g\nof which saturates 0.4g\nCarbohydrate 72.4g\nof which sugars 2g\nFibre 3g\nProtein 12.1g\nSalt 0.01g\n";
 
+test("reads a declared zero without units, but not an unlabelled nonzero figure", () => {
+  const text =
+    "Ingredients\nTuna, Water, Salt\nNutrition Information\nPer 100g\nEnergy 109kcal\nFat 1g\nof which saturates 0.3g\nCarbohydrate\n0\nof which sugars\n0\nFibre\n0\nProtein 25g\nSalt 0.73g\n";
+  const label = readShopPageLabel(text);
+  assert.equal(label.nutriments["carbohydrates_100g"], 0);
+  assert.equal(label.nutriments["sugars_100g"], 0);
+  assert.equal(label.nutriments["fiber_100g"], 0);
+  assert.equal(
+    readShopPageLabel(text.replace("Carbohydrate\n0", "Carbohydrate\n12")).nutriments[
+      "carbohydrates_100g"
+    ],
+    undefined,
+  );
+  assert.equal(
+    readShopPageLabel(text.replace("Carbohydrate\n0", "Carbohydrate\n10")).nutriments[
+      "carbohydrates_100g"
+    ],
+    undefined,
+  );
+  assert.equal(
+    readShopPageLabel(text.replace("Carbohydrate\n0", "Carbohydrate\n10.0")).nutriments[
+      "carbohydrates_100g"
+    ],
+    undefined,
+  );
+});
+
 test("keeps the single ingredient of a one-ingredient food when the page prints its table", () => {
   const text = `Lifestyle\nLow Fat\nSuitable for Vegetarians\nIngredients\nDurum WHEAT Semolina\nAllergy Advice\nWheat\nContains\n${TABLE}`;
   const label = readShopPageLabel(text, "Roma Pasta Spaghetti (500 g)");

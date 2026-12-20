@@ -11,7 +11,10 @@ export type ShopPageLabel = {
 
 const NUMBER = String.raw`(?:<\s*)?(\d+(?:[.,]\d+)?)`;
 const grams = (label: string) =>
-  new RegExp(String.raw`^[ \t]*${label}[\s:]*${NUMBER}\s*g(?![a-z])`, "im");
+  new RegExp(
+    String.raw`^[ \t]*${label}[\s:]*(?:${NUMBER}[ \t]*g(?![a-z])|(0(?:[.,]0+)?)(?=[ \t]*(?:\n|$)))`,
+    "im",
+  );
 
 const ROWS: [string, RegExp][] = [
   ["fat_100g", grams(String.raw`fat`)],
@@ -28,7 +31,8 @@ const toNumber = (v: string) => Number(v.replace(",", "."));
 function readTable(window: string): Record<string, number> {
   const out: Record<string, number> = {};
   for (const [key, pattern] of ROWS) {
-    const value = pattern.exec(window)?.[1];
+    const match = pattern.exec(window);
+    const value = match?.[1] ?? match?.[2];
     if (value !== undefined) out[key] = toNumber(value);
   }
   const kcal = /(\d+(?:[.,]\d+)?)\s*kcal/i.exec(window)?.[1];

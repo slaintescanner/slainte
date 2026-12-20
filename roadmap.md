@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Fix shop-page reading for single-ingredient foods and explicitly declared unitless zeros. All 105 product tests pass; Roma spaghetti's collected page label scores 91. Sampled 104 SuperValu pages: 79 score directly from their collected label, 19 reports have no Ingredients section and six produce no report. This does not test catalogue fallback or prove every retailer scores.
+- [ ] Shop browsing on the installed phone remains unverified. Publish the updated website reader; the instant page watcher also requires an installed phone build containing the earlier shop-browser changes.
+
 - [x] Apply Blanco Niño Chilli & Lime's owner-reviewed 57, correct its retailer label and Irish badge, and sync existing scans and swap profile. Preview page and reload show 57 Good; Doritos remains 49 Poor. Twenty-nine focused tests pass; score override and badge need publishing.
 
 - [x] Corrected Frontier Foods Organic Light Coconut Milk barcode 5391524930245 to the supplied SuperValu label, removed the unrelated guar gum record, protected the reviewed label and synced both saved scans at 78 Excellent. Preview and live product pages show zero additives with no stabiliser claim; the full title exception is preview-verified and needs publishing. Five title tests pass.
