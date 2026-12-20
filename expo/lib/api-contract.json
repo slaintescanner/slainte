@@ -1333,7 +1333,7 @@
     "src/services/products/scans.server.ts": "sha256:5425a1eef9e6e31fd3da8903e0147a285887b5770c1f5936ddd9636f05396d8c",
     "src/services/products/shopPage.server.ts": "sha256:2adc201d7763f1c7abefd0f363640f8cfb2a2b6e9f1c4fe1f27fb81978c4b94c",
     "src/services/products/shopPage.ts": "sha256:ed35bbdd93dc6f39574568ad2fb6bafbe1ff4ebfa7ef9cfc5c6791a13d07df4c",
-    "src/services/products/shopPageScore.server.ts": "sha256:d294b03721a3b024568ba5eabaacf82e858f766fe8b75656400a1c8e3ce1a4cd",
+    "src/services/products/shopPageScore.server.ts": "sha256:535e06253a22d612c7f037e3e3ac211edbd5b8f8c964aacf7fdcbb417242be11",
     "src/services/recommend/mySwaps.server.ts": "sha256:26a521aba809fd70866865ba8466a004426cffc8a31e0de74f185b4d96c760eb",
     "src/services/recommend/swaps.server.ts": "sha256:934049f1b0c10f079a60449f11fc7d4fd647aa6524197fba2fd997eac5308d9c",
     "src/services/score/thresholds.ts": "sha256:5e8ebd30e4fe849c9c2c5bd13c057f4b977cbbea1f098ac39fcb8bd85f7e3b8f"
