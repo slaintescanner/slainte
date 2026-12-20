@@ -1249,7 +1249,7 @@
     "src/services/products/productRow.ts": "sha256:cdc1ffd700abbf6c1b891a50549f312451d0a2d8c94d5c7b3d3328d4a3d8de07",
     "src/services/products/scans.server.ts": "sha256:5425a1eef9e6e31fd3da8903e0147a285887b5770c1f5936ddd9636f05396d8c",
     "src/services/products/shopPage.server.ts": "sha256:3c656689f041cca9270443cb4061aeaf7a07afbce24787244d08386084ea9764",
-    "src/services/products/shopPageScore.server.ts": "sha256:7447a01f66281e018e6ccb722cf9cc161f0d52ae8e698f07930f522e5b8d2caa",
+    "src/services/products/shopPageScore.server.ts": "sha256:d7f43bac412e8a1abcfc910495b4d6ad44a2936bd13683e0bd92517423a9b667",
     "src/services/recommend/mySwaps.server.ts": "sha256:26a521aba809fd70866865ba8466a004426cffc8a31e0de74f185b4d96c760eb",
     "src/services/recommend/swaps.server.ts": "sha256:f650d732cf87a5ef0aa15b58cefa6eaecef8649a1290d58e875aedbe61b27d8e",
     "src/services/score/thresholds.ts": "sha256:5e8ebd30e4fe849c9c2c5bd13c057f4b977cbbea1f098ac39fcb8bd85f7e3b8f"
