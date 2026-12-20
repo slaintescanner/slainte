@@ -1,0 +1,35 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Sláinte: Barcode Scanner",
+        "subtitle": "Food & Product Ingredient Chec",
+        "description": "See what's in the products you buy.\n\nPoint your phone at a barcode and Sláinte does the rest. Scan food, supplements and personal care items, and get a clear look at what's inside before you put it in your basket or your body.\n\nEvery scan lands in your history, so you can come back to a product whenever you like. Can't scan it? Search by name, such as \"Ballymaloe mayo\" or \"kombucha\".\n\nFind a better choice. When a product scores low, Sláinte suggests better alternatives from its catalogue, so a swap is only a tap away.\n\nWorth knowing notes on each product put the important details up front.\n\nSláinte+ adds more depth:\n- Better Swaps for the products you've scanned\n- Deeper Insights, including your scans by score band, your most-scanned shelves and your lowest-scoring products\n\nYour account is yours to manage, including deleting it from within the app.\n\nScan smarter. Shop with clarity.",
+        "keywords": [
+          "nutrition",
+          "grocery",
+          "healthy",
+          "label",
+          "additives",
+          "supplement",
+          "cosmetics",
+          "score",
+          "swap",
+          "shopping",
+          "diet"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Sláinte: Barcode Scanner",
+        "shortDescription": "Scan barcodes to see what's inside food, supplements and personal care.",
+        "fullDescription": "Sláinte helps you see what's in the products you buy. Point your phone at a barcode and the app does the rest, covering food, supplements and personal care.\n\nScan and understand\nOpen the scanner, aim the camera at a product barcode and get a clear breakdown within moments. Each product page includes a Worth knowing section that highlights the details that matter, so you can judge an item before you buy it.\n\nSearch by name\nNo barcode to hand? Look up any product by name, such as \"Ballymaloe mayo\" or \"kombucha\", and open its page straight from the results.\n\nFind better alternatives\nWhen a product doesn't measure up, you can browse better swaps from the catalogue. The suggestions appear right on the product page, and a full list is a tap away with See more.\n\nKeep a record of your scans\nRecent scans appear on the home screen, and your full history is saved in one list. It is an easy way to revisit a barcode result later, compare items, or check a favorite again.\n\nGo deeper with Sláinte+\nThe optional membership adds extra tools:\n- Better Swaps based on what you have scanned\n- Deeper Insights that show your scans grouped by score band\n- Your most-scanned shelves, so you can spot habits\n- A list of your lowest-scoring products\n\nYou stay in control\nManage your membership and account from the Account tab. If you decide to leave, you can delete your account from within the app.\n\nWhether you are checking groceries, choosing a supplement or comparing skincare, this scanner gives you the information to shop with confidence. Download it, scan your first barcode and see what's inside."
+      }
+    }
+  }
+}
