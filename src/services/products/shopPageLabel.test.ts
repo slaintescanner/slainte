@@ -28,6 +28,17 @@ test("gives no nutrition when the serving column comes first", () => {
   assert.deepEqual(readShopPageLabel(text).nutriments, {});
 });
 
+for (const header of [
+  "Typical values Per 30g serving Per 100g",
+  "Half pack (150g) Per 100g",
+  "Nutrition Information\nPer serving (30g)\nPer 100g",
+]) {
+  test(`rejects serving-first header: ${header.replace(/\n/g, " ")}`, () => {
+    const text = `${header}\nEnergy\n90kcal\n450kcal\nFat\n2g\n10g\nSaturates\n1g\n5g\nSugars\n4g\n20g\nSalt\n0.1g\n0.5g\n`;
+    assert.deepEqual(readShopPageLabel(text).nutriments, {});
+  });
+}
+
 test("joins a Dunnes list printed one ingredient per line", () => {
   const text = "Ingredients\n\nCow's Milk\n\nStrawberry Compote (Strawberries (5.2%), Sugar, Pectin)\n\nSugar\n\nLive Cultures (Milk)\n\nAllergy Advice\n\nFor allergens, see ingredients in bold.\n\nper 100g% RI\nEnergy 351kJ4.18%\n84kcal4.2%\nFat 3.3g4.71%\nof which saturates 2.2g11%\nCarbohydrate 9.7g3.73%\nof which sugars 9.6g10.67%\nProtein 3.7g7.4%\nSalt 0.1g1.67%\n";
   const label = readShopPageLabel(text);
@@ -39,6 +50,17 @@ test("joins a Dunnes list printed one ingredient per line", () => {
 test("does not take a menu link for an ingredient list", () => {
   const text = "Cooking\nIngredients\nBreadcrumbs & Stuffing\nGravy\nProduct\nIngredients\nHerbs & Spices\n";
   assert.equal(readShopPageLabel(text).ingredients, null);
+});
+
+for (const text of ["Ingredients\nGluten Free\nNutrition Information", "Ingredients: Baking"]) {
+  test(`rejects a lone menu label: ${text.replace(/\n/g, " ")}`, () => {
+    assert.equal(readShopPageLabel(text, "Oat biscuits").ingredients, null);
+  });
+}
+
+test("retains a stated single ingredient matching the product, not an inferred one", () => {
+  assert.equal(readShopPageLabel("Ingredients\nHoney\nNutrition Information", "Honey").ingredients, "Honey");
+  assert.equal(readShopPageLabel("Nutrition Information", "Honey").ingredients, null);
 });
 
 test("gives nothing for a page with no label", () => {

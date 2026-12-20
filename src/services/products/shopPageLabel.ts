@@ -57,8 +57,15 @@ function nutrition(text: string): Record<string, number> {
   let best: Record<string, number> = {};
   for (const m of text.matchAll(/per\s*100\s*(?:g|ml)\b/gi)) {
     const at = m.index ?? 0;
-    // A serving column printed before the per 100 column would be read first: leave that table.
-    if (/\b(?:per|each)\s+(?:serving|portion|pack|bar|slice|pot|can|bottle)\b[^\n]{0,40}$/i.test(text.slice(Math.max(0, at - 60), at))) continue;
+    // Inspect the whole header, including stacked cells. The first figures belong to the
+    // first column, so a serving or other quantity before 100 g makes this table unsafe.
+    const preceding = text.slice(Math.max(0, at - 400), at);
+    const boundaries = [...preceding.matchAll(/nutrition(?:al)?\s*(?:information|info)?|typical\s*values|\b(?:energy|fat|salt|protein|sugars?)\s*:?\s*\d[^\n]*\n/gi)];
+    const boundary = boundaries[boundaries.length - 1];
+    const header = boundary ? preceding.slice((boundary.index ?? 0) + boundary[0].length) : preceding;
+    const otherQuantity = [...header.matchAll(/\b(\d+(?:[.,]\d+)?)\s*(?:g|ml)\b/gi)]
+      .some((quantity) => toNumber(quantity[1] ?? "0") !== 100);
+    if (otherQuantity || /\b(?:serving|portion|pack|half|bar|slice|tortilla|pot|can|bottle)\b/i.test(header)) continue;
     const found = readTable(text.slice(at, at + 1200));
     if (Object.keys(found).length >= Object.keys(best).length) best = found;
   }
@@ -69,7 +76,7 @@ const HEADING = /^ingredients?\s*:?$/i;
 // Section titles that end an ingredient list printed one ingredient per line.
 const NEXT_SECTION = /^(?:allerg|nutrition|storage|preparation|lifestyle|pack size|package|features|safety|dietary|company|description|product (?:detail|number)|country|recycling|legal|manufacturer|return to|warning|directions|how to use|usage|delivery|\.\.\.read)/i;
 
-function ingredients(lines: string[]): string | null {
+function ingredients(lines: string[], productName: string): string | null {
   const found: string[] = [];
   const keep = (raw: string) => {
     const value = raw.replace(/^ingredients?\s*:\s*/i, "").replace(/\s+/g, " ").trim();
@@ -100,19 +107,20 @@ function ingredients(lines: string[]): string | null {
     if (!first.includes(",") && closed && block.length > 1 && block.every((l) => l.length <= 160)) keep(block.join(", "));
     else keep(first);
   }
-  // A real list has commas. A lone line under an "Ingredients" heading can be a menu link, so a
-  // single-ingredient product only counts when the page has exactly one such heading.
+  // A lone category or menu link is not evidence of ingredients. Retain a single stated
+  // ingredient only when it matches the product's name, such as Honey.
   const lists = found.filter((v) => v.includes(","));
   if (lists.length) return lists[lists.length - 1] ?? null;
   const only = found.length === 1 ? found[0] : undefined;
-  return only && only.split(" ").length <= 6 ? only : null;
+  const normalize = (value: string) => value.trim().toLowerCase();
+  return only && normalize(only) === normalize(productName) ? only : null;
 }
 
 /** The label a shop's product page states, from its visible text. */
-export function readShopPageLabel(pageText: string): ShopPageLabel {
+export function readShopPageLabel(pageText: string, productName = ""): ShopPageLabel {
   const text = pageText.replace(/\r/g, "").replace(/[|*\\#\t]/g, " ");
   const lines = text.split("\n").map((l) => l.trim());
-  return { ingredients: ingredients(lines), nutriments: nutrition(text) };
+  return { ingredients: ingredients(lines, productName), nutriments: nutrition(text) };
 }
 
 /** The product name a shop page gives, without the shop's own suffix or pack size in brackets. */

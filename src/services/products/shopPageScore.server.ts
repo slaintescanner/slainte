@@ -98,8 +98,8 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
     }
   }
 
-  const label = readShopPageLabel(input.text ?? "");
   const name = shopPageProductName(input.name ?? "");
+  const label = readShopPageLabel(input.text ?? "", name);
   if (label.ingredients && name.length >= 2) {
     const product = mapOffProduct("0000000000000", {
       code: "0000000000000",
