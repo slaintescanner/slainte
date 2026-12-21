@@ -21,6 +21,7 @@ import {
 } from "@/lib/api.gen";
 import { bandColor, bandInk } from "@/lib/bands";
 import { siteLabel } from "@/lib/shop-address";
+import { createShopPhotoFallback } from "@/lib/shop-photo-fallback";
 import { setShopMiss, setShopResult, type ShopResult, takeShopVisit } from "@/lib/shop-result";
 import { shopById } from "@/lib/shops";
 import { symbolProps } from "@/lib/symbols";
@@ -120,6 +121,7 @@ export default function ShopBrowser() {
     let busy = false;
     let waiting = 0;
     let next: ShopPageDetails | null = null;
+    let nameMiss = false;
     const show = (result: ShopResult | null) => {
       // A product Sláinte already holds is never replaced by a reading of the page.
       const level = result ? (result.byName ? 1 : result.fromImages ? 2 : result.fromPage ? 3 : 4) : 0;
@@ -160,11 +162,12 @@ export default function ShopBrowser() {
         }
       }
       busy = false;
+      photos.flush();
       settle();
     };
     // Last, the label printed in the product's own photos, for a page whose text has none.
     const byPhotos = async (d: ShopPageDetails) => {
-      if (stale || rank > 0 || busy || next || d.images.length === 0) return;
+      if (stale || rank > 0 || d.images.length === 0) return;
       waiting += 1;
       try {
         const r = await scoreShopImages({
@@ -199,6 +202,10 @@ export default function ShopBrowser() {
         settle();
       }
     };
+    const photos = createShopPhotoFallback<ShopPageDetails>(
+      () => !stale && rank === 0 && !busy && !next,
+      (d) => void byPhotos(d),
+    );
     const byName = async () => {
       named = null;
       const d = latest.current;
@@ -213,9 +220,10 @@ export default function ShopBrowser() {
           byName: true,
         });
         if (r.status === "unscored" && !stale && rank === 0) {
+          nameMiss = true;
           setShopMiss({ name: r.name ?? d.name, near: r.near ?? [] });
           const now = latest.current;
-          if (now && now.name && samePage(now.url, address)) void byPhotos(now);
+          if (now && now.name && now.images.length > 0 && samePage(now.url, address)) photos.request(now);
         }
         show(toResult(r));
       } catch {
@@ -229,9 +237,11 @@ export default function ShopBrowser() {
       if (held || !samePage(d.url, address)) return;
       // The label gets a head start; the name is only asked about when it has not scored.
       if (d.name && named === undefined) named = setTimeout(() => void byName(), Math.max(0, 1200 - (Date.now() - started)));
-      if (!d.text && d.gtins.length === 0) return;
-      next = d;
-      void run();
+      if (d.text || d.gtins.length > 0) {
+        next = d;
+        void run();
+      }
+      if (nameMiss && d.images.length > 0) photos.request(d);
     };
     waiting += 1;
     void (async () => {

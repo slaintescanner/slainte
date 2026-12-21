@@ -49,7 +49,7 @@ test("a wash flagged only for scent and a preservative says so in everyday words
   const result = calculateCosmeticScore(wash);
   assert.ok(result);
   const summary = ingredientSummaryFor(wash, result) ?? "";
-  assert.equal(summary, "Most of the ingredients are fine. It loses a few points for a preservative and added scent.");
+  assert.equal(summary, "It loses points for a preservative and added scent.");
   assert.doesNotMatch(summary, /phenoxyethanol|coumarin|parfum/i);
 });
 
@@ -68,4 +68,20 @@ test("a product with only minor marks says so instead of claiming a clean sheet"
     ingredientSummaryFor(cleanser, result),
     "Nothing big is marked down. It loses a few points for two minor ingredients.",
   );
+});
+
+test("a low score with several moderate flags is not described as losing only a few points", () => {
+  const wash: Product = {
+    ...base,
+    barcode: "0000000000004",
+    name: "Face Wash",
+    category: "personal care",
+    ingredientsText: "aqua, sodium lauryl sulfate, phenoxyethanol, ethylparaben, methylparaben, sodium benzoate, potassium sorbate, benzyl alcohol, ci 42090, ci 19140, parfum",
+  };
+  const result = calculateCosmeticScore(wash);
+  assert.ok(result);
+  assert.equal(result.score, 44);
+  const summary = ingredientSummaryFor(wash, result) ?? "";
+  assert.match(summary, /^It loses most of its points for /);
+  assert.doesNotMatch(summary, /a few|fine|safe/i);
 });

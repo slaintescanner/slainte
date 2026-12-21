@@ -59,7 +59,7 @@ export function plainCosmeticSummary(_product: Product, result: CosmeticScoreRes
     return `It loses most of its points for ${main.text}.${rest.text ? ` It loses a few more for ${rest.text}.` : ""}`;
   }
   if (moderate.length > 0)
-    return `Most of the ingredients are fine. It loses a few points for ${reasons(moderate).text}.`;
+    return `It loses ${result.score < 50 ? "most of its points" : result.score >= 75 ? "a few points" : "points"} for ${reasons(moderate).text}.`;
   const low = items.filter((item) => item.known && item.concern === "low").length;
   if (low > 0)
     return `Nothing big is marked down. It loses a few points for ${

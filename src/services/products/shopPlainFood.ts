@@ -13,6 +13,8 @@ const CONTAINER =
 const MADE_UP =
   /\b(?:dairy milk|lactose|protein|fortified|vitamin|marinated|marinade|breaded|battered|seasoned|flavou?red|smoked|stuffed|coated|glazed|cured|cooked|roasted|roast (?:beef|chicken|turkey|lamb|pork|ham)|corned|pulled|sauce|curry|kiev|goujons?|nuggets?|burgers?|sausages?|rashers?|bacon|ham|pudding|chocolate|easter|scotch|creme|shake|drink|powder|powdered|condensed|evaporated|malted|oat|almond|soya?|coconut|hazelnut|cashew|plant|pea|cake|bread|loaf|roll|biscuits?|bars?|cereal|granola|mustard|dressing|spread|butter|yogh?urt|ice cream|sour(?:ed)? cream|salad cream|cream (?:of|cheese|crackers?|liqueur|soda|cakes?|buns?|eggs?)|whipped|squirty|aerosol|spray|cooking|light|lite|alternative|hand|face|body|sun|shaving|skin|cheese|custard|pasta|noodles?|pizza|pies?|soup|mix|kit|meal|salad|with|and|in)\b|&|\+/i;
 
+// Raw cuts with added flavours still need a printed ingredient list. Honey itself remains a plain food.
+const ADDED_FLAVOUR = /\b(?:elmlea|bbq|barbecue|sticky|style|teriyaki|fajita|chilli|chili|spiced|peppered|garlic|rosemary|herbs?|honey|lemon|mint|piri|peri|sweet|hot|spicy|basted|ready to roast)\b/i;
 const CUT = "steaks?|mince|joint|roast|brisket|silverside|topside|housekeeper'?s cut|pieces|strips|ribs?|rib roast|round roast|shin|cheeks?";
 const FOODS: Array<[RegExp, string]> = [
   [/\bmilk$/i, "Milk"],
@@ -52,7 +54,9 @@ const FOODS: Array<[RegExp, string]> = [
 export function singleIngredientFood(name: string): string | null {
   const plain = name.replace(PACK, " ").replace(CONTAINER, " ").replace(/\s+/g, " ").trim();
   if (plain.length < 3 || MADE_UP.test(plain)) return null;
-  for (const [pattern, ingredient] of FOODS) if (pattern.test(plain)) return ingredient;
+  for (const [pattern, ingredient] of FOODS) {
+    if (pattern.test(plain)) return ingredient !== "Honey" && ADDED_FLAVOUR.test(plain) ? null : ingredient;
+  }
   return null;
 }
 

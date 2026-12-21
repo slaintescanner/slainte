@@ -66,6 +66,23 @@ test("made-up or mixed products still need their own ingredient list", () => {
     "Slow Cooked Beef Brisket",
     "Seasoned Pork Belly",
     "Corned Beef Silverside",
+    "Dunnes Stores BBQ Pork Ribs",
+    "Sticky Pork Ribs",
+    "Chinese Style Pork Ribs",
+    "Teriyaki Beef Strips",
+    "Fajita Chicken Strips",
+    "Sweet Chilli Turkey Crown",
+    "Garlic Lamb Shoulder",
+    "Rosemary Lamb Leg Joint",
+    "Dunnes Stores Spiced Beef Silverside",
+    "Peppered Beef Steak",
+    "Honey Glazed Pork Ribs",
+    "Lemon Herb Chicken Breasts",
+    "Mint Lamb Chops",
+    "Peri Peri Chicken Strips",
+    "Basted Turkey Crown",
+    "Ready To Roast Beef Joint",
+    "Elmlea Double Cream",
   ])
     assert.equal(singleIngredientFood(name), null, name);
 });
