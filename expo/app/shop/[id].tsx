@@ -386,7 +386,7 @@ export default function ShopBrowser() {
           accessibilityLabel={`Better alternative, ${match.swap.name}, score ${match.swap.score ?? ""}`}
           onPress={() => router.push({ pathname: "/shop-check", params: { shop: shop.name, shopId: shop.id } })}
           className="absolute right-[16px] min-h-[44px] flex-row items-center gap-stack rounded-full border border-border bg-card px-inset active:opacity-80"
-          style={{ bottom: insets.bottom + 20 + 56, ...barShadow }}
+          style={{ bottom: insets.bottom + 20 + 64 + 10, ...barShadow }}
         >
           <Text className="text-[13px] font-bold text-foreground">Better pick</Text>
           <View
@@ -417,53 +417,36 @@ export default function ShopBrowser() {
               : "Sláinte, check product"
         }
         onPress={() => router.push({ pathname: "/shop-check", params: { shop: shop.name, shopId: shop.id } })}
-        className={`absolute right-[16px] min-h-[48px] flex-row items-center gap-stack rounded-full px-inset active:opacity-80 ${match ? "" : "bg-primary"}`}
+        className="absolute right-[16px] items-center justify-center rounded-full bg-card active:opacity-80"
         style={{
           bottom: insets.bottom + 20,
+          width: 64,
+          height: 64,
+          borderWidth: 3,
+          borderColor: c.primary,
           ...barShadow,
-          ...(match ? { backgroundColor: bandColor(match.band) } : null),
         }}
       >
-        <SymbolView
-          {...symbolProps("sparkles", { android: "auto_awesome" })}
-          tintColor={match ? bandInk(match.band) : c.primaryForeground}
-          size={18}
-        />
         {match ? (
-          <View>
+          <>
             <Text
-              style={{
-                fontSize: 11,
-                fontWeight: "800",
-                letterSpacing: 1,
-                color: bandInk(match.band),
-              }}
+              className="text-foreground"
+              style={{ fontSize: 23, lineHeight: 26, fontWeight: "800", fontVariant: ["tabular-nums"] }}
             >
-              SLÁINTE
+              {match.score}
             </Text>
-            <Text
-              style={{
-                fontSize: 17,
-                fontWeight: "800",
-                color: bandInk(match.band),
-                fontVariant: ["tabular-nums"],
-              }}
-            >
-              {match.score}/100
-            </Text>
-          </View>
+            <View
+              style={{ width: 18, height: 4, borderRadius: 2, marginTop: 2, backgroundColor: bandColor(match.band) }}
+            />
+          </>
+        ) : looking ? (
+          <ActivityIndicator color={c.primary} />
         ) : (
-          <View>
-            <Text
-              className="text-[11px] font-extrabold uppercase text-primary-foreground"
-              style={{ letterSpacing: 1 }}
-            >
-              Sláinte
-            </Text>
-            <Text className="text-[15px] font-bold text-primary-foreground">
-              {looking ? "Scoring…" : "Check product"}
-            </Text>
-          </View>
+          <SymbolView
+            {...symbolProps("sparkles", { android: "auto_awesome" })}
+            tintColor={c.primary}
+            size={24}
+          />
         )}
       </Pressable>
     </View>
