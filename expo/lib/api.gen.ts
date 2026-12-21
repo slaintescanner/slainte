@@ -127,6 +127,61 @@ export interface GetProductOutput {
     }[];
     ingredients: string | null;
     webUrl: string;
+    breakdown: {
+      opens: string;
+      views: {
+        key: string;
+        label: string;
+        note: string | null;
+        macros: {
+          key: string;
+          label: string;
+          value: string | null;
+        }[];
+        good: {
+          key: string;
+          label: string;
+          icon: string;
+          value: string;
+          verdict: string;
+          concern: string;
+          daily: string | null;
+          note: string | null;
+        }[];
+        watch: {
+          key: string;
+          label: string;
+          icon: string;
+          value: string;
+          verdict: string;
+          concern: string;
+          daily: string | null;
+          note: string | null;
+        }[];
+      }[];
+      additives: {
+        key: string;
+        label: string;
+        icon: string;
+        value: string;
+        verdict: string;
+        concern: string;
+        daily: string | null;
+        note: string | null;
+      } | null;
+    } | null;
+    tally: {
+      total: number;
+      rows: {
+        label: string;
+        concern: string;
+        count: number;
+      }[];
+    } | null;
+    why: {
+      title: string;
+      reasons: string[];
+    } | null;
   } | null;
   reason: ("not_found" | "network_error" | "__unknown__") | null;
 }
@@ -262,6 +317,61 @@ export interface ScoreLabelPhotosOutput {
     }[];
     ingredients: string | null;
     webUrl: string;
+    breakdown: {
+      opens: string;
+      views: {
+        key: string;
+        label: string;
+        note: string | null;
+        macros: {
+          key: string;
+          label: string;
+          value: string | null;
+        }[];
+        good: {
+          key: string;
+          label: string;
+          icon: string;
+          value: string;
+          verdict: string;
+          concern: string;
+          daily: string | null;
+          note: string | null;
+        }[];
+        watch: {
+          key: string;
+          label: string;
+          icon: string;
+          value: string;
+          verdict: string;
+          concern: string;
+          daily: string | null;
+          note: string | null;
+        }[];
+      }[];
+      additives: {
+        key: string;
+        label: string;
+        icon: string;
+        value: string;
+        verdict: string;
+        concern: string;
+        daily: string | null;
+        note: string | null;
+      } | null;
+    } | null;
+    tally: {
+      total: number;
+      rows: {
+        label: string;
+        concern: string;
+        count: number;
+      }[];
+    } | null;
+    why: {
+      title: string;
+      reasons: string[];
+    } | null;
   } | null;
 }
 export function scoreLabelPhotos(input: ScoreLabelPhotosInput): Promise<ScoreLabelPhotosOutput> {

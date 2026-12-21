@@ -12,7 +12,7 @@ export const tabs: { name: string; title: string; sf: { default: SFSymbol; selec
 // The raised centre button while it is not the open tab: a quiet green, not the full brand fill.
 export const centreQuiet = {
   light: { fill: "#d7efc6", ink: "#164b36" },
-  dark: { fill: "#2c4a3a", ink: "#c4d3c0" },
+  dark: { fill: "#2a2a2d", ink: "#b8bcb8" },
 } as const;
 
 export const barShadow = {

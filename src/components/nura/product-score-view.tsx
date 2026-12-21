@@ -41,6 +41,7 @@ import { CosmeticWhatsInside } from "@/components/nura/cosmetic-whats-inside";
 import { CosmeticIngredients, fragranceSummary } from "@/components/nura/cosmetic-ingredients";
 import { calculateSupplementScore, isSupplementProduct } from "@/services/score/supplementScore";
 import { isMedicineProduct } from "@/services/score/medicine";
+import { asMillilitres } from "@/services/score/phoneBreakdown";
 
 export function hasNutritionData(product: Product): boolean {
   return meetsFoodMinimumData(product);
@@ -201,17 +202,4 @@ export function ProductScoreView({
       </p>
     </section>
   );
-}
-
-/** Drink wording: a whole can or bottle, or 100 ml, never "100 g". */
-function asMillilitres<T extends { negatives: { daily?: string | undefined }[]; positives: { daily?: string | undefined }[] }>(
-  panel: T,
-  portionMl: number | undefined,
-): T {
-  const fix = (text: string | undefined) =>
-    text
-      ?.replace(/A 100 g portion is/g, "100 ml is")
-      .replace(/One serving is/g, portionMl !== undefined ? `The whole ${portionMl} ml is` : "One serving is");
-  const rows = <R extends { daily?: string | undefined }>(list: R[]) => list.map((row) => ({ ...row, daily: fix(row.daily) }));
-  return { ...panel, negatives: rows(panel.negatives), positives: rows(panel.positives) };
 }

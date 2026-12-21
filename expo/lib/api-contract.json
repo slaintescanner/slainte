@@ -413,6 +413,302 @@
                   },
                   "webUrl": {
                     "type": "string"
+                  },
+                  "breakdown": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "opens": {
+                            "type": "string"
+                          },
+                          "views": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "key": {
+                                  "type": "string"
+                                },
+                                "label": {
+                                  "type": "string"
+                                },
+                                "note": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "macros": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "key": {
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "type": "string"
+                                      },
+                                      "value": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "key",
+                                      "label",
+                                      "value"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "good": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "key": {
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "type": "string"
+                                      },
+                                      "icon": {
+                                        "type": "string"
+                                      },
+                                      "value": {
+                                        "type": "string"
+                                      },
+                                      "verdict": {
+                                        "type": "string"
+                                      },
+                                      "concern": {
+                                        "type": "string"
+                                      },
+                                      "daily": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "note": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "key",
+                                      "label",
+                                      "icon",
+                                      "value",
+                                      "verdict",
+                                      "concern",
+                                      "daily",
+                                      "note"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "watch": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "key": {
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "type": "string"
+                                      },
+                                      "icon": {
+                                        "type": "string"
+                                      },
+                                      "value": {
+                                        "type": "string"
+                                      },
+                                      "verdict": {
+                                        "type": "string"
+                                      },
+                                      "concern": {
+                                        "type": "string"
+                                      },
+                                      "daily": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "note": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "key",
+                                      "label",
+                                      "icon",
+                                      "value",
+                                      "verdict",
+                                      "concern",
+                                      "daily",
+                                      "note"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                }
+                              },
+                              "required": [
+                                "key",
+                                "label",
+                                "note",
+                                "macros",
+                                "good",
+                                "watch"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "additives": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "key": {
+                                    "type": "string"
+                                  },
+                                  "label": {
+                                    "type": "string"
+                                  },
+                                  "icon": {
+                                    "type": "string"
+                                  },
+                                  "value": {
+                                    "type": "string"
+                                  },
+                                  "verdict": {
+                                    "type": "string"
+                                  },
+                                  "concern": {
+                                    "type": "string"
+                                  },
+                                  "daily": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "note": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "key",
+                                  "label",
+                                  "icon",
+                                  "value",
+                                  "verdict",
+                                  "concern",
+                                  "daily",
+                                  "note"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "opens",
+                          "views",
+                          "additives"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "tally": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "total": {
+                            "type": "number"
+                          },
+                          "rows": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "label": {
+                                  "type": "string"
+                                },
+                                "concern": {
+                                  "type": "string"
+                                },
+                                "count": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "label",
+                                "concern",
+                                "count"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "total",
+                          "rows"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "why": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "title",
+                          "reasons"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 },
                 "required": [
@@ -430,7 +726,10 @@
                   "nutritionPer100",
                   "flagged",
                   "ingredients",
-                  "webUrl"
+                  "webUrl",
+                  "breakdown",
+                  "tally",
+                  "why"
                 ],
                 "additionalProperties": false
               },
@@ -1087,6 +1386,302 @@
                   },
                   "webUrl": {
                     "type": "string"
+                  },
+                  "breakdown": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "opens": {
+                            "type": "string"
+                          },
+                          "views": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "key": {
+                                  "type": "string"
+                                },
+                                "label": {
+                                  "type": "string"
+                                },
+                                "note": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "macros": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "key": {
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "type": "string"
+                                      },
+                                      "value": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "key",
+                                      "label",
+                                      "value"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "good": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "key": {
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "type": "string"
+                                      },
+                                      "icon": {
+                                        "type": "string"
+                                      },
+                                      "value": {
+                                        "type": "string"
+                                      },
+                                      "verdict": {
+                                        "type": "string"
+                                      },
+                                      "concern": {
+                                        "type": "string"
+                                      },
+                                      "daily": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "note": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "key",
+                                      "label",
+                                      "icon",
+                                      "value",
+                                      "verdict",
+                                      "concern",
+                                      "daily",
+                                      "note"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "watch": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "key": {
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "type": "string"
+                                      },
+                                      "icon": {
+                                        "type": "string"
+                                      },
+                                      "value": {
+                                        "type": "string"
+                                      },
+                                      "verdict": {
+                                        "type": "string"
+                                      },
+                                      "concern": {
+                                        "type": "string"
+                                      },
+                                      "daily": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "note": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "key",
+                                      "label",
+                                      "icon",
+                                      "value",
+                                      "verdict",
+                                      "concern",
+                                      "daily",
+                                      "note"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                }
+                              },
+                              "required": [
+                                "key",
+                                "label",
+                                "note",
+                                "macros",
+                                "good",
+                                "watch"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "additives": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "key": {
+                                    "type": "string"
+                                  },
+                                  "label": {
+                                    "type": "string"
+                                  },
+                                  "icon": {
+                                    "type": "string"
+                                  },
+                                  "value": {
+                                    "type": "string"
+                                  },
+                                  "verdict": {
+                                    "type": "string"
+                                  },
+                                  "concern": {
+                                    "type": "string"
+                                  },
+                                  "daily": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "note": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "key",
+                                  "label",
+                                  "icon",
+                                  "value",
+                                  "verdict",
+                                  "concern",
+                                  "daily",
+                                  "note"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "opens",
+                          "views",
+                          "additives"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "tally": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "total": {
+                            "type": "number"
+                          },
+                          "rows": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "label": {
+                                  "type": "string"
+                                },
+                                "concern": {
+                                  "type": "string"
+                                },
+                                "count": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "label",
+                                "concern",
+                                "count"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "total",
+                          "rows"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "why": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "title",
+                          "reasons"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 },
                 "required": [
@@ -1104,7 +1699,10 @@
                   "nutritionPer100",
                   "flagged",
                   "ingredients",
-                  "webUrl"
+                  "webUrl",
+                  "breakdown",
+                  "tally",
+                  "why"
                 ],
                 "additionalProperties": false
               },
@@ -1741,7 +2339,7 @@
     "src/integrations/supabase/client.server.ts": "sha256:56ec7f9ac40ccdf96d8aba4f7fe33a586590ac63420b81e6cd5dc1e4777ee28e",
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
-    "src/lib/api-schemas/product.ts": "sha256:8dd5ea8b24312bf10baf3fd9ba6406203b0e0f7aa96f5f3e70125320521887c7",
+    "src/lib/api-schemas/product.ts": "sha256:91e084a67ba697ce45941b92865de5b622243a7326efe3dad1263454491f3273",
     "src/lib/stripe.server.ts": "sha256:258a194fdd3f677474a94db315c824a5e442488b09b95a6efc506f6a917730dd",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
     "src/routes/api/public/app.insights.ts": "sha256:60ad8035d9b674980ef4d90f7411e8483874ea0100946e618af8268023804f6b",
@@ -1769,7 +2367,7 @@
     "src/services/products/labelSubmission.ts": "sha256:4f53d6406ba3fca9978047defd4101818913f6f27fcd0e909bf6e9a335277efd",
     "src/services/products/lookup.server.ts": "sha256:25aab5b00adfe8c67625efcae05b07366a0442ba9c081e206a4b242dc4859250",
     "src/services/products/petFood.ts": "sha256:4f441ee6c3b39ac378b48f795281a04f3e175313f35b2f1d10a3a230a10198f8",
-    "src/services/products/phoneProduct.server.ts": "sha256:759754fd24bda03eada810f690cb8114988dc52fde134fc922705bf19d845fb5",
+    "src/services/products/phoneProduct.server.ts": "sha256:81f037473f9260fad12d20937d4b2f21698c340bfb092072a3bc80ff926f0549",
     "src/services/products/phoneSwap.server.ts": "sha256:e384dbdf6ae5c56e755f07a8793fdeb254acd824dcc21a93f8fb18ac43239eff",
     "src/services/products/productRow.ts": "sha256:cdc1ffd700abbf6c1b891a50549f312451d0a2d8c94d5c7b3d3328d4a3d8de07",
     "src/services/products/scans.server.ts": "sha256:5425a1eef9e6e31fd3da8903e0147a285887b5770c1f5936ddd9636f05396d8c",

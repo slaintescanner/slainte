@@ -1,7 +1,6 @@
 // Gesture handler must load before navigation modules (Expo Router requirement).
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
-import Constants from "expo-constants";
 import { Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { colorScheme } from "nativewind";
@@ -17,6 +16,7 @@ import { LovableSimulatorGuard } from "../components/lovable-simulator-guard";
 import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
+import { useAppearance } from "../lib/appearance";
 import { launchScreen } from "../lib/launch";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
 import { useSession } from "../lib/supabase-auth";
@@ -27,8 +27,6 @@ import { ToastHost } from "../components/ui/Toast";
 declare const document: {
   documentElement: { classList: { toggle(token: string, force?: boolean): void } };
 };
-
-const userInterfaceStyle = Constants.expoConfig?.userInterfaceStyle ?? "light";
 
 // A screen opened directly by a reload gets the home screen under it, so back works.
 // Resolved from existing routes: an anchor naming a missing route throws on launch.
@@ -67,11 +65,13 @@ export default function RootLayout() {
   const launch = launchScreen({ checking: loading, signedIn: !!session });
   const signedIn = launch === "home";
 
+  const { appearance, loaded: appearanceRead } = useAppearance();
+
   useLayoutEffect(() => {
-    // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
+    // On web nothing else seeds NativeWind's store, so the saved choice from Settings is set here.
     if (Platform.OS !== "web") return;
-    colorScheme.set(userInterfaceStyle === "automatic" ? "system" : userInterfaceStyle);
-  }, []);
+    colorScheme.set(appearance);
+  }, [appearance]);
 
   useLayoutEffect(() => {
     // NativeWind's web store follows the OS while unpinned but only toggles <html>'s `dark` class from set().
@@ -80,7 +80,7 @@ export default function RootLayout() {
   }, [scheme]);
 
   // A few milliseconds on Android and web, while storage answers which screens have had their entrance.
-  if (!entranceReady) return null;
+  if (!entranceReady || !appearanceRead) return null;
 
   return (
     // Native gesture components need this root, and Expo Router does not provide it.

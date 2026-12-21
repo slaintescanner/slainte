@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Phone app brought in line with the site: product screen now leads with the score and one-liner, then macros, summary, What's inside (per 100 g, per serving or the whole can), Why this score and one best swap with its points gain; colours match the site in light and are neutral charcoal in dark; Settings has Light, Dark and Phone; scanned products reopen at once from the phone; scan search forgives accents, apostrophes and slipped letters. Checked in Quick view against the updated backend; not seen on a phone. Needs the website published, then a new phone build.
+- [ ] Not built from the improvement list: framing guides on the label camera, and an automatic shutter. Offered to the owner.
+
 - [x] Shop scoring review fixes: hold photo fallback until page-text requests drain, read once per page and cancel on navigation; exclude seasoned cuts and cream blends from plain-food inference; remove reassuring filler and explain substantial cosmetic deductions accurately. Regression tests passed. Native shop browsing remains unverified.
 
 - [x] Larger SuperValu bubble coverage check: 365 unique product URLs, 340 page reports, 297 scoring-service successes (81.4%), no scoring-service errors. Replayed actual responses in Quick view: three score bubbles and sheets, plus one unscored bubble. This is not a native phone, speed or all-retailer verification. See .lovable/reviews/shop-bubble-blast.md for failure groups and limits.

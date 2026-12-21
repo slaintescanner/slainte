@@ -10,6 +10,8 @@ import { isMedicineProduct } from "@/services/score/medicine";
 import { cosmeticOneLiner, cosmeticTypeLine, foodHeadline, supplementOneLiner } from "@/services/score/oneLiner";
 import { ingredientSummaryFor, summaryFor } from "@/services/score/productSummary";
 import { bandFor } from "@/services/score/thresholds";
+import { foodBreakdown, foodWhy } from "@/services/score/phoneBreakdown";
+import { summariseCosmetic } from "@/services/score/cosmeticSummary";
 
 type Flag = z.input<typeof PhoneProduct>["flagged"][number];
 
@@ -34,7 +36,12 @@ export function toPhoneProduct(product: Product): z.input<typeof PhoneProduct> {
     ingredients: product.ingredientsText ?? null,
     webUrl: `${siteOrigin()}/product/${product.barcode}`,
   };
-  const none = { score: null, band: null, headline: null, summary: null, nutritionPer100: [], flagged: [] as Flag[] };
+  const extra = { breakdown: null, tally: null, why: null };
+  const none = { score: null, band: null, headline: null, summary: null, nutritionPer100: [], flagged: [] as Flag[], ...extra };
+  const tallyOf = (r: Parameters<typeof summariseCosmetic>[0]) => {
+    const t = summariseCosmetic(r);
+    return { total: t.total, rows: t.rows.map((row) => ({ label: row.label, concern: row.concern, count: row.count })) };
+  };
   if (isMedicineProduct(product)) return { ...base, ...none, kind: "care" };
 
   const flagsOf = (entries: { displayName: string; concern: string; effect?: string | undefined; explanation: string; known: boolean }[]): Flag[] =>
@@ -53,6 +60,8 @@ export function toPhoneProduct(product: Product): z.input<typeof PhoneProduct> {
       summary: ingredientSummaryFor(product, cosmetic),
       nutritionPer100: [],
       flagged: flagsOf(cosmetic.ingredients),
+      ...extra,
+      tally: tallyOf(cosmetic),
     };
   }
   if (isSupplementProduct(product)) {
@@ -67,6 +76,8 @@ export function toPhoneProduct(product: Product): z.input<typeof PhoneProduct> {
       summary: ingredientSummaryFor(product, s, true),
       nutritionPer100: [],
       flagged: flagsOf(s.ingredients),
+      ...extra,
+      tally: tallyOf(s),
     };
   }
 
@@ -96,6 +107,9 @@ export function toPhoneProduct(product: Product): z.input<typeof PhoneProduct> {
     flagged: food.flaggedIngredients
       .filter((f) => f.concern !== "none")
       .map((f) => ({ name: f.ingredient, concern: f.concern as Flag["concern"], note: f.explanation })),
+    breakdown: foodBreakdown(product, food),
+    tally: null,
+    why: foodWhy(product, food),
   };
 }
 

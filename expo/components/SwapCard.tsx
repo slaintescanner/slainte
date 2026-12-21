@@ -60,6 +60,9 @@ export function SwapCard({ swap, width }: { swap: SwapItem; width: number }) {
         <Text className="mt-stack text-[15px] font-extrabold uppercase" style={{ color: bandColor(swap.band), letterSpacing: 1.8 }}>
           {bandLabel(swap.band)}
         </Text>
+        <View className="mt-stack">
+          <GainPill gain={swap.gain} />
+        </View>
       </View>
       <Chips items={swap.reasons.slice(0, 3)} />
       <Chips items={swap.cautions} caution />
@@ -71,14 +74,26 @@ export function SwapCard({ swap, width }: { swap: SwapItem; width: number }) {
   );
 }
 
+/** How many points better, as the site's green pill. */
+export function GainPill({ gain }: { gain: number }) {
+  if (!(gain > 0)) return null;
+  return (
+    <View className="rounded-full bg-[#48bb54]/15 px-[10px] py-[3px]">
+      <Text className="text-[13px] font-extrabold text-[#1f7a2c] dark:text-[#8be093]" style={{ fontVariant: ["tabular-nums"] }}>
+        +{Math.round(gain)}
+      </Text>
+    </View>
+  );
+}
+
 /** The compact swap row from the site's Sláinte+ swaps page. */
-export function SwapRow({ swap }: { swap: SwapItem }) {
+export function SwapRow({ swap, onCard }: { swap: SwapItem; /** Sits straight on the page, so it takes the card surface itself. */ onCard?: boolean }) {
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={`${swap.name}, score ${swap.score ?? ""}`}
       onPress={() => open(swap.barcode)}
-      className="min-h-[72px] flex-row items-start gap-item rounded-[18px] bg-background p-item active:bg-secondary"
+      className={onCard ? "min-h-[72px] flex-row items-start gap-item rounded-card bg-card p-inset active:bg-secondary" : "min-h-[72px] flex-row items-start gap-item rounded-[18px] bg-background p-item active:bg-secondary"}
     >
       <ProductThumb uri={swap.imageUrl} size={64} />
       <View className="flex-1 gap-inline">
@@ -91,7 +106,8 @@ export function SwapRow({ swap }: { swap: SwapItem }) {
           </Text>
         ) : null}
         {swap.irish ? <IrishBadge /> : null}
-        {swap.reasons.map((r) => (
+        {/* The pill beside the score already says how many points better. */}
+        {swap.reasons.filter((r) => !/^Scores \d+ points higher$/.test(r)).map((r) => (
           <Text key={r} className="text-[13px] text-muted-foreground">
             {r}
           </Text>
@@ -102,7 +118,10 @@ export function SwapRow({ swap }: { swap: SwapItem }) {
           </Text>
         ))}
       </View>
-      <Text style={{ fontSize: 22, lineHeight: 28, fontWeight: "800", color: bandColor(swap.band), fontVariant: ["tabular-nums"] }}>{swap.score}</Text>
+      <View className="items-end gap-inline">
+        <Text style={{ fontSize: 22, lineHeight: 28, fontWeight: "800", color: bandColor(swap.band), fontVariant: ["tabular-nums"] }}>{swap.score}</Text>
+        <GainPill gain={swap.gain} />
+      </View>
     </Pressable>
   );
 }

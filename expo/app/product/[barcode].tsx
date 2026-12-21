@@ -1,26 +1,26 @@
 import { Image } from "expo-image";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { Platform, Pressable, ScrollView, Share, Text, useWindowDimensions, View } from "react-native";
+import { Platform, Pressable, ScrollView, Share, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { IrishBadge } from "@/components/IrishBadge";
 import { LabelPhotos } from "@/components/LabelPhotos";
-import { SwapCard } from "@/components/SwapCard";
+import { Flag, FoodBreakdown, IngredientTally, WhyScore } from "@/components/ProductBreakdown";
+import { ProductThumb } from "@/components/ProductRow";
+import { SwapRow } from "@/components/SwapCard";
 import { ScoreRing } from "@/components/ScoreRing";
 import { Button } from "@/components/ui/Button";
 import { type GetProductOutput, type GetSwapsOutput, getProduct, getSwaps } from "@/lib/api.gen";
 import { bandColor, bandInk, bandLabel } from "@/lib/bands";
 import { useAccount } from "@/lib/account";
-import { READABLE_WIDTH, readable } from "@/lib/layout";
+import { readable } from "@/lib/layout";
 import { recordScan } from "@/lib/my-scans";
-import { hairline, space, useThemeColors } from "@/lib/theme";
+import { cachedProduct, rememberProduct } from "@/lib/product-cache";
+import { hairline, useThemeColors } from "@/lib/theme";
 
 type Product = NonNullable<GetProductOutput["product"]>;
 type State = { status: "loading" } | { status: "failed" } | { status: "missing" } | { status: "ready"; product: Product };
-
-const concernLabel: Record<string, string> = { high: "High concern", moderate: "Moderate concern", low: "Low concern" };
-const concernBand = { high: "Bad", moderate: "Poor", low: "Good" } as const;
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -44,21 +44,30 @@ export default function ProductScreen() {
 
   useEffect(() => {
     let live = true;
+    // A product opened before on this phone shows at once; the fresh copy replaces it when it lands.
+    let shown = false;
     setState({ status: "loading" });
     setSwaps(null);
+    void cachedProduct(barcode).then((saved) => {
+      if (!live || !saved) return;
+      shown = true;
+      setState((s) => (s.status === "loading" ? { status: "ready", product: saved } : s));
+    });
     getProduct({ barcode })
       .then((r) => {
         if (!live) return;
         if (!r.product) {
+          if (r.reason === "network_error" && shown) return;
           setState(r.reason === "network_error" ? { status: "failed" } : { status: "missing" });
           return;
         }
         const p = r.product;
         setState({ status: "ready", product: p });
+        rememberProduct(p);
         // Only a scan is kept in "Your scans"; opening a swap or an old scan is not one.
         if (scanned === "1") void recordScan({ barcode: p.barcode, name: p.name, brand: p.brand, imageUrl: p.imageUrl, score: p.score, band: p.band });
       })
-      .catch(() => live && setState({ status: "failed" }));
+      .catch(() => live && !shown && setState({ status: "failed" }));
     return () => {
       live = false;
     };
@@ -121,6 +130,7 @@ export default function ProductScreen() {
               barcode={barcode}
               onSaved={(p) => {
                 setState({ status: "ready", product: p });
+                rememberProduct(p);
                 void recordScan({ barcode: p.barcode, name: p.name, brand: p.brand, imageUrl: p.imageUrl, score: p.score, band: p.band });
               }}
             />
@@ -135,113 +145,96 @@ export default function ProductScreen() {
   );
 }
 
-function BetterSwaps({ barcode, data }: { barcode: string; data: GetSwapsOutput }) {
-  const { width } = useWindowDimensions();
-  const card = Math.min(Math.round(Math.min(width, READABLE_WIDTH) * 0.8), 320);
-  if (data.swaps.length === 0) {
-    return data.isMember ? (
-      <View className="mx-margin mt-group items-center gap-stack rounded-[28px] bg-card p-margin">
-        <Text accessibilityRole="header" className="text-[22px] font-extrabold text-primary">
-          Better swaps
-        </Text>
-        <Text className="text-center text-[15px] text-muted-foreground">No better match in our catalogue yet.</Text>
-      </View>
-    ) : null;
-  }
-  const locked = !data.isMember && data.total > data.swaps.length;
+/** One clear pick, as the site leads with: the best swap, how much better it is, and the way to the rest. */
+function BetterSwap({ barcode, data }: { barcode: string; data: GetSwapsOutput }) {
+  const best = data.swaps[0];
+  // Nothing better to suggest: say nothing rather than show an empty section.
+  if (!best) return null;
   return (
-    <View className="mt-group">
-      <View className="flex-row items-center justify-between gap-item px-margin">
-        <Text accessibilityRole="header" className="flex-1 text-[22px] font-extrabold text-primary">
-          Better swaps
+    <View className="mt-group px-margin">
+      <View className="mb-stack flex-row items-center justify-between gap-item">
+        <Text accessibilityRole="header" className="flex-1 text-[22px] font-bold text-foreground">
+          Better swap
         </Text>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="See more better swaps"
-          onPress={() => router.push({ pathname: "/alternatives/[barcode]", params: { barcode } })}
-          className="min-h-[44px] min-w-[44px] items-end justify-center active:opacity-60"
-        >
-          <Text className="text-[15px] font-bold text-primary underline">See more</Text>
-        </Pressable>
-      </View>
-      {data.shelf ? <Text className="px-margin text-[15px] text-muted-foreground">Compared with other {data.shelf.toLowerCase()}.</Text> : null}
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        snapToInterval={card + space.item}
-        decelerationRate="fast"
-        contentContainerStyle={{ paddingHorizontal: space.margin, paddingTop: space.inset, gap: space.item }}
-      >
-        {data.swaps.map((s) => (
-          <SwapCard key={s.barcode} swap={s} width={card} />
-        ))}
-        {locked ? (
-          <View className="items-center justify-center gap-item rounded-[28px] border-2 border-[#79d32f] bg-background p-margin" style={{ width: card }}>
-            <Text className="text-center text-[17px] font-extrabold text-primary">Sláinte+ members see all {data.total} better options</Text>
-
-          </View>
+        {data.total > 1 ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="See more better swaps"
+            onPress={() => router.push({ pathname: "/alternatives/[barcode]", params: { barcode } })}
+            className="min-h-[44px] min-w-[44px] items-end justify-center active:opacity-60"
+          >
+            <Text className="text-[15px] font-bold text-primary underline">See all {data.total}</Text>
+          </Pressable>
         ) : null}
-      </ScrollView>
+      </View>
+      <SwapRow swap={best} onCard />
     </View>
   );
 }
 
 function Ready({ product: p, swaps, onShare }: { product: Product; swaps: GetSwapsOutput | null; onShare: (p: Product) => void }) {
+  // A copy kept on the phone by an older version, or an older server, carries none of these.
+  const breakdown = p.breakdown ?? null;
+  const tally = p.tally ?? null;
+  const why = p.why ?? null;
+  const brand = p.brand && !p.name.toLowerCase().includes(p.brand.toLowerCase()) ? p.brand : null;
   return (
     <View>
-      <View className="flex-row items-center gap-inset px-margin">
-        <ScoreRing score={p.score} band={p.band} />
-        <View className="flex-1 gap-stack">
-          <View className="self-start rounded-full px-[12px] py-[5px]" style={{ backgroundColor: bandColor(p.band) }}>
-            <Text style={{ color: bandInk(p.band), fontSize: 15, fontWeight: "800" }}>{bandLabel(p.band)}</Text>
-          </View>
+      <View className="flex-row items-center gap-item px-margin">
+        <ProductThumb uri={p.imageUrl} size={64} />
+        <View className="flex-1 gap-inline">
           <Text accessibilityRole="header" className="text-[22px] font-bold text-foreground" style={{ lineHeight: 27 }}>
             {p.name}
           </Text>
-          {p.brand ? <Text className="text-[15px] text-muted-foreground">{p.brand}</Text> : null}
+          {brand ? <Text className="text-[15px] text-muted-foreground">{brand}</Text> : null}
           {p.irish ? <IrishBadge /> : null}
         </View>
       </View>
 
-      {p.headline ? <Text className="mt-inset px-margin text-[17px] font-semibold text-foreground" style={{ lineHeight: 23 }}>{p.headline}</Text> : null}
-      {p.summary ? <Text className="mt-stack px-margin text-[17px] text-muted-foreground" style={{ lineHeight: 23 }}>{p.summary}</Text> : null}
-      {p.score === null ? (
-        <Text className="mt-inset px-margin text-[17px] text-muted-foreground" style={{ lineHeight: 23 }}>
-          There is not enough label information on file to score this product yet.
+      <View className="mx-margin mt-inset flex-row items-center gap-inset rounded-card bg-card p-inset">
+        <ScoreRing score={p.score} band={p.band} size={112} />
+        <View className="flex-1 gap-inline">
+          <Text className="text-[13px] font-bold uppercase text-muted-foreground" style={{ letterSpacing: 1.6 }}>
+            Sláinte Score
+          </Text>
+          <View className="self-start rounded-full px-[12px] py-[4px]" style={{ backgroundColor: bandColor(p.band) }}>
+            <Text style={{ color: bandInk(p.band), fontSize: 15, fontWeight: "800" }}>{bandLabel(p.band)}</Text>
+          </View>
+          {p.score === null ? (
+            <Text className="text-[15px] text-muted-foreground" style={{ lineHeight: 21 }}>
+              There is not enough label information on file to score this product yet.
+            </Text>
+          ) : p.headline ? (
+            <Text className="text-[17px] font-semibold text-foreground" style={{ lineHeight: 23 }}>
+              {p.headline}
+            </Text>
+          ) : null}
+        </View>
+      </View>
+
+      {breakdown ? (
+        <FoodBreakdown breakdown={breakdown} summary={p.summary} flagged={p.flagged} />
+      ) : p.summary ? (
+        <Text className="mt-inset px-margin text-[17px] text-foreground" style={{ lineHeight: 23 }}>
+          {p.summary}
         </Text>
       ) : null}
 
-      {p.imageUrl ? (
-        <View className="mt-group px-margin">
-          <Image
-            source={{ uri: p.imageUrl }}
-            style={{ width: "100%", height: 220, borderRadius: 22 }}
-            contentFit="contain"
-            transition={200}
-            accessibilityLabel={`Photo of ${p.name}`}
-            className="bg-card"
-          />
-        </View>
-      ) : null}
-
-      {swaps ? <BetterSwaps barcode={p.barcode} data={swaps} /> : null}
-
-      {p.flagged.length > 0 ? (
+      {tally ? (
+        <IngredientTally tally={tally} flagged={p.flagged} />
+      ) : !breakdown && p.flagged.length > 0 ? (
         <Section title="Worth knowing">
           {p.flagged.map((f, i) => (
-            <View key={`${f.name}-${i}`} className="flex-row gap-item py-stack">
-              <View style={{ width: 10, height: 10, borderRadius: 5, marginTop: 7, backgroundColor: bandColor(concernBand[f.concern as keyof typeof concernBand] ?? null) }} />
-              <View className="flex-1">
-                <Text className="text-[17px] font-semibold text-foreground">{f.name}</Text>
-                <Text className="text-[13px] font-semibold text-muted-foreground">{concernLabel[f.concern] ?? "Flagged"}</Text>
-                <Text className="text-[15px] text-muted-foreground" style={{ lineHeight: 21 }}>{f.note}</Text>
-              </View>
-            </View>
+            <Flag key={`${f.name}-${i}`} flag={f} />
           ))}
         </Section>
       ) : null}
 
-      {p.nutritionPer100.length > 0 ? (
+      {why ? <WhyScore why={why} /> : null}
+
+      {swaps ? <BetterSwap barcode={p.barcode} data={swaps} /> : null}
+
+      {!breakdown && p.nutritionPer100.length > 0 ? (
         <Section title="Nutrition per 100 g or ml">
           {p.nutritionPer100.map((n, i) => (
             <View

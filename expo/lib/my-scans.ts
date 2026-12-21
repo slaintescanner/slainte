@@ -3,6 +3,7 @@ import { useCallback, useEffect, useSyncExternalStore } from "react";
 import { deleteMyScan, listMyScans, saveMyScan } from "./api.gen";
 import type { Band } from "./bands";
 import { mergeScanHistory } from "./scan-history-rule";
+import { matchesText } from "./scan-search";
 import { supabase } from "../integrations/supabase/client";
 import { claimLegacyScans, recordScan as recordLocal, removeScan as removeLocal, restoreScan as restoreLocal, type SavedScan, useScans } from "./history";
 import { useSession } from "./supabase-auth";
@@ -164,7 +165,5 @@ export function scanDate(iso: string): string {
 }
 
 export function matchesScan(scan: ScanItem, query: string): boolean {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const text = `${scan.name} ${scan.brand ?? ""} ${scan.barcode}`.toLowerCase();
-  return words.every((w) => text.includes(w));
+  return matchesText(`${scan.name} ${scan.brand ?? ""} ${scan.barcode}`, query);
 }

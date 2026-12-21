@@ -1,0 +1,212 @@
+import { useState } from "react";
+import { Pressable, Text, View } from "react-native";
+
+import type { GetProductOutput } from "@/lib/api.gen";
+import { bandColor } from "@/lib/bands";
+import { tick } from "@/lib/haptics";
+import { hairline } from "@/lib/theme";
+
+type Product = NonNullable<GetProductOutput["product"]>;
+type Breakdown = NonNullable<Product["breakdown"]>;
+type View_ = Breakdown["views"][number];
+type Row = View_["good"][number];
+
+const concernBand = { none: "Excellent", low: "Good", moderate: "Poor", high: "Bad" } as const;
+
+/** The site's risk dots: green, yellow, orange, red; grey for anything it does not know. */
+export function concernColor(concern: string): string {
+  return bandColor(concernBand[concern as keyof typeof concernBand] ?? null);
+}
+
+/** Protein, carbs and fat at a glance, straight from the pack. */
+function MacroStrip({ view }: { view: View_ }) {
+  return (
+    <View accessible accessibilityLabel={`${view.label}: ${view.macros.map((m) => `${m.label} ${m.value ?? "not listed"}`).join(", ")}`} className="flex-row gap-stack">
+      {view.macros.map((m) => (
+        <View key={m.key} className="flex-1 items-center gap-inline rounded-card bg-muted px-stack py-item">
+          <Text className="text-[13px] font-semibold text-muted-foreground">{m.label}</Text>
+          {m.value === null ? (
+            <Text className="text-[15px] font-semibold text-muted-foreground">Not listed</Text>
+          ) : (
+            <Text className="text-[22px] font-extrabold text-foreground" style={{ lineHeight: 27, fontVariant: ["tabular-nums"] }}>
+              {m.value}
+            </Text>
+          )}
+        </View>
+      ))}
+    </View>
+  );
+}
+
+function Line({ row, last }: { row: Row; last: boolean }) {
+  return (
+    <View
+      accessible
+      accessibilityLabel={`${row.label}, ${row.value}. ${row.verdict}${row.note ? `. ${row.note}` : ""}`}
+      className="min-h-[52px] flex-row items-center gap-item border-border py-stack"
+      style={{ borderBottomWidth: last ? 0 : hairline }}
+    >
+      <View className="flex-1 gap-inline">
+        <View className="flex-row flex-wrap items-center gap-stack">
+          <Text className="text-[17px] font-bold text-foreground">{row.label}</Text>
+          {row.note ? (
+            <View className="rounded-full bg-[#48bb54]/15 px-[8px] py-[2px]">
+              <Text className="text-[13px] font-bold text-[#1f7a2c] dark:text-[#8be093]">{row.note}</Text>
+            </View>
+          ) : null}
+        </View>
+        <Text className="text-[15px] text-muted-foreground">{row.verdict}</Text>
+        {row.daily ? <Text className="text-[13px] text-muted-foreground">{row.daily}</Text> : null}
+      </View>
+      <Text className="text-[17px] font-bold text-foreground" style={{ fontVariant: ["tabular-nums"] }}>
+        {row.value}
+      </Text>
+      <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: concernColor(row.concern) }} />
+    </View>
+  );
+}
+
+function Group({ title, tone, rows, empty }: { title: string; tone: "good" | "watch"; rows: Row[]; empty: string }) {
+  return (
+    <View className="mt-inset">
+      <Text
+        accessibilityRole="header"
+        className={tone === "good" ? "text-[13px] font-extrabold uppercase text-[#1f7a2c] dark:text-[#8be093]" : "text-[13px] font-extrabold uppercase text-[#a85300] dark:text-[#ffb46b]"}
+        style={{ letterSpacing: 1.4 }}
+      >
+        {title}
+      </Text>
+      {rows.length === 0 ? <Text className="py-item text-[15px] text-muted-foreground">{empty}</Text> : rows.map((r, i) => <Line key={r.key} row={r} last={i === rows.length - 1} />)}
+    </View>
+  );
+}
+
+/**
+ * The site's macro strip and "What's inside" for a food: the good, what to watch,
+ * and the additives, read per 100 g or per serving when the pack states one.
+ */
+export function FoodBreakdown({ breakdown, summary, flagged }: { breakdown: Breakdown; summary: string | null; flagged: Product["flagged"] }) {
+  const [chosen, setChosen] = useState<string | null>(null);
+  const key = chosen ?? breakdown.opens;
+  const view = breakdown.views.find((v) => v.key === key) ?? breakdown.views[0];
+  if (!view) return null;
+  return (
+    <View className="mt-inset gap-inset px-margin">
+      <MacroStrip view={view} />
+      {summary ? (
+        <Text className="text-[17px] text-foreground" style={{ lineHeight: 23 }}>
+          {summary}
+        </Text>
+      ) : null}
+      <View className="rounded-card bg-card p-inset">
+        <View className="flex-row flex-wrap items-center justify-between gap-stack">
+          <Text accessibilityRole="header" className="text-[22px] font-bold text-foreground">
+            What's inside
+          </Text>
+          {breakdown.views.length > 1 ? (
+            <View accessibilityRole="radiogroup" className="flex-row rounded-full bg-muted p-[2px]">
+              {breakdown.views.map((v) => {
+                const on = v.key === view.key;
+                return (
+                  <Pressable
+                    key={v.key}
+                    accessibilityRole="radio"
+                    accessibilityState={{ checked: on }}
+                    onPress={() => {
+                      if (on) return;
+                      tick();
+                      setChosen(v.key);
+                    }}
+                    className={on ? "min-h-[44px] items-center justify-center rounded-full bg-foreground px-inset" : "min-h-[44px] items-center justify-center rounded-full px-inset active:opacity-60"}
+                  >
+                    <Text className={on ? "text-[13px] font-bold text-background" : "text-[13px] font-bold text-muted-foreground"}>{v.label}</Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          ) : (
+            <Text className="text-[13px] font-bold text-muted-foreground">{view.label}</Text>
+          )}
+        </View>
+        {view.note ? <Text className="pt-inline text-[13px] text-muted-foreground">{view.note}</Text> : null}
+        <Group title="The good stuff" tone="good" rows={view.good} empty="Nothing stands out here." />
+        <Group title="Watch out for" tone="watch" rows={view.watch} empty="Nothing significant." />
+        {breakdown.additives ? (
+          <View className="mt-inset border-border pt-stack" style={{ borderTopWidth: hairline }}>
+            <Line row={breakdown.additives} last />
+            {flagged.map((f, i) => (
+              <Flag key={`${f.name}-${i}`} flag={f} />
+            ))}
+          </View>
+        ) : null}
+      </View>
+    </View>
+  );
+}
+
+const concernLabel: Record<string, string> = { high: "High concern", moderate: "Worth watching", low: "Low concern" };
+
+export function Flag({ flag }: { flag: Product["flagged"][number] }) {
+  return (
+    <View className="flex-row gap-item py-stack">
+      <View style={{ width: 10, height: 10, borderRadius: 5, marginTop: 7, backgroundColor: concernColor(flag.concern) }} />
+      <View className="flex-1">
+        <Text className="text-[17px] font-semibold text-foreground">{flag.name}</Text>
+        <Text className="text-[13px] font-semibold text-muted-foreground">{concernLabel[flag.concern] ?? "Flagged"}</Text>
+        <Text className="text-[15px] text-muted-foreground" style={{ lineHeight: 21 }}>
+          {flag.note}
+        </Text>
+      </View>
+    </View>
+  );
+}
+
+/** Care and supplements: how many ingredients sit at each risk level, then the ones worth knowing. */
+export function IngredientTally({ tally, flagged }: { tally: NonNullable<Product["tally"]>; flagged: Product["flagged"] }) {
+  return (
+    <View className="mx-margin mt-inset rounded-card bg-card p-inset">
+      <Text accessibilityRole="header" className="text-[22px] font-bold text-foreground">
+        What's inside
+      </Text>
+      <Text className="pt-inline text-[15px] text-muted-foreground">
+        {tally.total} ingredient{tally.total === 1 ? "" : "s"} on the label
+      </Text>
+      <View className="pt-stack">
+        {tally.rows.map((r, i) => (
+          <View key={r.label} className="min-h-[44px] flex-row items-center gap-item border-border" style={{ borderBottomWidth: i === tally.rows.length - 1 ? 0 : hairline }}>
+            <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: concernColor(r.concern) }} />
+            <Text className="flex-1 text-[17px] font-semibold text-foreground">{r.label}</Text>
+            <Text className="text-[17px] font-bold text-foreground" style={{ fontVariant: ["tabular-nums"] }}>
+              {r.count}
+            </Text>
+          </View>
+        ))}
+      </View>
+      {flagged.length > 0 ? (
+        <View className="mt-stack border-border pt-stack" style={{ borderTopWidth: hairline }}>
+          {flagged.map((f, i) => (
+            <Flag key={`${f.name}-${i}`} flag={f} />
+          ))}
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
+/** The scorer's own reasons, as on the site. */
+export function WhyScore({ why }: { why: NonNullable<Product["why"]> }) {
+  return (
+    <View className="mx-margin mt-item rounded-card bg-[#48bb54]/10 p-inset">
+      <Text accessibilityRole="header" className="text-[17px] font-bold text-foreground">
+        {why.title}
+      </Text>
+      <View className="gap-stack pt-stack">
+        {why.reasons.map((r) => (
+          <Text key={r} className="text-[15px] text-muted-foreground" style={{ lineHeight: 21 }}>
+            {r}
+          </Text>
+        ))}
+      </View>
+    </View>
+  );
+}

@@ -12,6 +12,28 @@ export const ProductCard = z.object({
   band: Band.nullable(),
 });
 
+/** One line of "What's inside". `concern` is none, low, moderate or high; anything else reads as neutral. */
+const BreakdownRow = z.object({
+  key: z.string(),
+  label: z.string(),
+  icon: z.string(),
+  value: z.string(),
+  verdict: z.string(),
+  concern: z.string(),
+  daily: z.string().nullable(),
+  note: z.string().nullable(),
+});
+
+/** One way to read the label: per 100 g, per serving, or the whole can. */
+const BreakdownView = z.object({
+  key: z.string(),
+  label: z.string(),
+  note: z.string().nullable(),
+  macros: z.array(z.object({ key: z.string(), label: z.string(), value: z.string().nullable() })),
+  good: z.array(BreakdownRow),
+  watch: z.array(BreakdownRow),
+});
+
 export const PhoneProduct = ProductCard.extend({
   kind: z.enum(["food", "care", "supplement"]),
   headline: z.string().nullable(),
@@ -22,6 +44,12 @@ export const PhoneProduct = ProductCard.extend({
   flagged: z.array(z.object({ name: z.string(), concern: z.enum(["low", "moderate", "high"]), note: z.string() })),
   ingredients: z.string().nullable(),
   webUrl: z.string(),
+  /** Food only: macros and the good and watch-out rows, as the product page shows them. */
+  breakdown: z.object({ opens: z.string(), views: z.array(BreakdownView), additives: BreakdownRow.nullable() }).nullable(),
+  /** Care and supplements: how many ingredients sit at each risk level. */
+  tally: z.object({ total: z.number(), rows: z.array(z.object({ label: z.string(), concern: z.string(), count: z.number() })) }).nullable(),
+  /** The scorer's own reasons, under the page's "Why this score is ..." heading. */
+  why: z.object({ title: z.string(), reasons: z.array(z.string()) }).nullable(),
 });
 
 export const Swap = ProductCard.extend({

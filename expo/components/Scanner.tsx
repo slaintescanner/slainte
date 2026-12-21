@@ -15,10 +15,11 @@ const camera: typeof import("expo-camera") | null = cameraAvailable ? require("e
 
 const HEIGHT = 300;
 
+// The site's scanner canvas, the same in light and dark.
 function Panel({ children }: { children: React.ReactNode }) {
   return (
     <View
-      className="items-center justify-center gap-item bg-[#164b36] px-margin dark:bg-[#1a2a21]"
+      className="items-center justify-center gap-item bg-[#0d1f16] px-margin"
       style={{ height: HEIGHT, borderRadius: radius.hero, overflow: "hidden" }}
     >
       {children}
@@ -52,7 +53,7 @@ function Live({ onScan }: { onScan: (barcode: string) => void }) {
     );
   }
   return (
-    <View style={{ height: HEIGHT, borderRadius: radius.hero, overflow: "hidden", backgroundColor: "#0b1510" }}>
+    <View style={{ height: HEIGHT, borderRadius: radius.hero, overflow: "hidden", backgroundColor: "#0d1f16" }}>
       {focused ? (
         <cam.CameraView
           style={{ flex: 1 }}
@@ -67,7 +68,7 @@ function Live({ onScan }: { onScan: (barcode: string) => void }) {
           }}
         />
       ) : null}
-      <View pointerEvents="none" style={{ position: "absolute", left: 36, right: 36, top: 84, bottom: 84, borderRadius: 18, borderWidth: 3, borderColor: "#79d32f" }} />
+      <View pointerEvents="none" style={{ position: "absolute", left: 36, right: 36, top: 84, bottom: 84, borderRadius: 18, borderWidth: 3, borderColor: "#ffffff" }} />
     </View>
   );
 }

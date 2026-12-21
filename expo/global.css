@@ -2,8 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* RGB channels so tailwind.config.ts can add alpha; lib/theme.ts mirrors them as hex. Sláinte: off-white
-   ground, dark green ink, apple green accent in the dark. */
+/* RGB channels so tailwind.config.ts can add alpha; lib/theme.ts mirrors them as hex. Sláinte: the site's
+   off-white ground and white cards; neutral charcoal with the apple green accent in the dark. */
 @layer base {
   :root {
     --background: 250 252 248;
@@ -22,21 +22,22 @@
     --input: 238 244 233;
   }
 
+  /* Neutral charcoal in the dark, so the only green left is the accent. */
   .dark:root {
-    --background: 17 26 20;
-    --foreground: 250 252 248;
-    --card: 26 42 33;
-    --card-foreground: 250 252 248;
+    --background: 17 17 18;
+    --foreground: 245 246 244;
+    --card: 28 28 30;
+    --card-foreground: 245 246 244;
     --primary: 121 211 47;
     --primary-foreground: 15 53 39;
-    --secondary: 34 54 43;
-    --secondary-foreground: 250 252 248;
-    --muted: 34 54 43;
-    --muted-foreground: 196 211 192;
+    --secondary: 42 42 45;
+    --secondary-foreground: 245 246 244;
+    --muted: 42 42 45;
+    --muted-foreground: 184 188 184;
     --destructive: 255 100 103;
-    --destructive-foreground: 17 26 20;
-    --border: 44 62 51;
-    --input: 34 54 43;
+    --destructive-foreground: 17 17 18;
+    --border: 50 50 53;
+    --input: 42 42 45;
   }
 }
 
