@@ -58,6 +58,13 @@ export function searchTerm(name: string): string {
     .slice(0, 80);
 }
 
+/** A shop's name for the sheet heading: shops that shout in capitals are set in ordinary case. */
+export function sheetTitle(name: string): string {
+  const term = searchTerm(name);
+  if (term !== term.toUpperCase()) return term;
+  return term.toLowerCase().replace(/(^|[\s&-])([a-z])/g, (_, gap: string, letter: string) => gap + letter.toUpperCase());
+}
+
 // The sheet asks the shop browser behind it to go to another page of the shop.
 let visit: string | null = null;
 

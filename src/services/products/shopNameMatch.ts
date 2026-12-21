@@ -23,6 +23,9 @@ const FILLER = new Set([
   "each",
   "new",
 ]);
+// Words a shop adds to say how a snack is packed or what shelf it is on. They are on one side
+// only ("Sharing Bag Crisps" on the shop page, nothing on the pack record) and name no product.
+const SHELF = new Set(["sharing", "share", "sharer", "grab", "multipack", "crisp", "snack", "flavour", "flavoured", "flavor", "flavored"]);
 const UNIT =
   /^(?:g|kg|ml|l|cl|ltr|litre|liter|oz|lb|piece|pc|pcs|slice|serving|sachet|capsule|tablet|bag|roll)$/;
 const SIZE =
@@ -34,7 +37,8 @@ function fold(text: string): string {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/['’`]/g, "")
-    .replace(/(\d),(\d)/g, "$1.$2");
+    .replace(/(\d),(\d)/g, "$1.$2")
+    .replace(/\bchil(?:i|lie)\b/g, "chilli");
 }
 
 const stem = (word: string) =>
@@ -47,10 +51,16 @@ export function nameWords(text: string): Set<string> {
     const word = raw.replace(/^\.+|\.+$/g, "");
     if (!word || FILLER.has(word) || SIZE.test(word)) continue;
     const stemmed = stem(word);
-    if (UNIT.test(stemmed)) continue;
+    if (UNIT.test(stemmed) || SHELF.has(stemmed)) continue;
     out.add(stemmed);
   }
   return out;
+}
+
+/** True for a word that says how a product is packed or shelved, not which product it is. */
+export function isShelfWord(word: string): boolean {
+  const w = stem(fold(word));
+  return SHELF.has(w) || UNIT.test(w);
 }
 
 /** The pack size a name states, in grams or millilitres, or null. */
@@ -87,7 +97,7 @@ export function sameNamedProduct(page: NamedProduct, product: NamedProduct): boo
 export function searchWords(page: NamedProduct, limit = 4): string[] {
   const words = new Set<string>();
   for (const raw of `${page.brand ?? ""} ${page.name}`.toLowerCase().split(/[^a-z]+/)) {
-    if (raw.length < 4 || FILLER.has(raw) || UNIT.test(stem(raw))) continue;
+    if (raw.length < 4 || FILLER.has(raw) || UNIT.test(stem(raw)) || SHELF.has(stem(raw))) continue;
     words.add(stem(raw));
   }
   return [...words].sort((a, b) => b.length - a.length || a.localeCompare(b)).slice(0, limit);

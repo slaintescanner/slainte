@@ -111,3 +111,30 @@ test("several products of one name need the same score, or the page's size or a 
   );
   assert.equal(pickNamed("Heinz Tomato Ketchup", []), null);
 });
+
+test("shop shelf wording does not stop a match", () => {
+  assert.equal(
+    sameNamedProduct(
+      { name: "DORITOS CHILLI HEATWAVE TORTILLA CHIPS SHARING BAG CRISPS" },
+      { name: "Chilli Heatwave Tortilla Chips", brand: "Doritos" },
+    ),
+    true,
+  );
+  assert.equal(
+    sameNamedProduct(
+      { name: "PRINGLES SOUR CREAM & ONION SHARING CRISPS" },
+      { name: "Pringles sour cream & onion", brand: "Pringles" },
+    ),
+    true,
+  );
+});
+
+test("a different flavour still never matches", () => {
+  assert.equal(
+    sameNamedProduct(
+      { name: "DORITOS COOL ORIGINAL TORTILLA CHIPS SHARING BAG CRISPS" },
+      { name: "Chilli Heatwave Tortilla Chips", brand: "Doritos" },
+    ),
+    false,
+  );
+});

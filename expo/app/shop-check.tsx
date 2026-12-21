@@ -6,7 +6,7 @@ import { ScoreRing } from "@/components/ScoreRing";
 import { SwapRow } from "@/components/SwapCard";
 import { Button } from "@/components/ui/Button";
 import { ProductRow } from "@/components/ProductRow";
-import { requestShopVisit, searchTerm, shopMiss, shopResult } from "@/lib/shop-result";
+import { requestShopVisit, searchTerm, sheetTitle, shopMiss, shopResult } from "@/lib/shop-result";
 
 // The sheet behind the floating bubble. For a scored page it shows the score, why it scored that,
 // and the best alternative when there is one. For a page Sláinte could not score it names the product, lists the
@@ -43,8 +43,7 @@ export default function ShopCheck() {
           ) : null}
           {result.byName ? (
             <Text className="text-center text-[13px] text-muted-foreground" style={{ lineHeight: 18 }}>
-              This page{shop ? ` of the ${shop} website` : ""} lists no ingredients, so Sláinte found the
-              product by its name. Scan the pack to confirm it.
+              Matched by name. Scan the pack to confirm it.
             </Text>
           ) : null}
 
@@ -124,13 +123,11 @@ export default function ShopCheck() {
             className="text-[20px] font-extrabold text-foreground"
             style={{ lineHeight: 25 }}
           >
-            {term}
+            {sheetTitle(miss?.name ?? term)}
           </Text>
         ) : null}
-        <Text className="text-[17px] text-foreground" style={{ lineHeight: 23 }}>
-          {term
-            ? `This page${shop ? ` of the ${shop} website` : ""} lists no ingredients Sláinte can read, and no product with exactly this name is in Sláinte or Open Food Facts yet.`
-            : `Sláinte hasn’t found an ingredient list on this page${shop ? ` of the ${shop} website` : ""}, so there is no score to show.`}
+        <Text className="text-[17px] text-muted-foreground" style={{ lineHeight: 23 }}>
+          {term ? "No score for this one yet." : "No score for this page yet."}
         </Text>
       </View>
       {miss && miss.near.length > 0 ? (
@@ -148,17 +145,11 @@ export default function ShopCheck() {
         </View>
       ) : null}
       <View className="gap-item px-margin pb-margin">
-        {term ? null : (
-          <Text className="text-[15px] text-muted-foreground" style={{ lineHeight: 21 }}>
-            If the shop keeps the ingredients behind a button, open them and the score appears by
-            itself. Food also needs its nutrition per 100 g.
-          </Text>
-        )}
         <Button
           className="rounded-full"
           onPress={() => router.dismissTo(term ? { pathname: "/search", params: { q: term } } : "/search")}
         >
-          {term ? "Search Sláinte for it" : "Search by name"}
+          {term ? "Search Sláinte" : "Search by name"}
         </Button>
         <Button variant="tinted" className="rounded-full" onPress={() => router.dismissTo("/scan")}>
           Scan the barcode
