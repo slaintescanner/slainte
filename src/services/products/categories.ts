@@ -19,6 +19,7 @@ import {
   ALCOHOL_FREE_PATTERN,
   ALCOHOL_INGREDIENT_PATTERN,
   ALCOHOL_PATTERN,
+  withoutSoftDrinkNames,
   BEVERAGE_NAME_PATTERN,
 } from "@/services/score/thresholds";
 import { crispShelf } from "./crispCategory";
@@ -196,7 +197,7 @@ export function classifyCategory(input: {
   if (
     !alcoholFree &&
     !ALCOHOL_LOOKALIKE_PATTERN.test(nameAndBrand) &&
-    (ALCOHOL_PATTERN.test(nameAndBrand) ||
+    (ALCOHOL_PATTERN.test(withoutSoftDrinkNames(nameAndBrand)) ||
       ALCOHOL_BRAND_PATTERN.test(nameAndBrand) ||
       ALCOHOL_INGREDIENT_PATTERN.test(input.ingredientsText ?? ""))
   ) {

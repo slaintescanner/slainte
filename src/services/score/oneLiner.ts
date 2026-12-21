@@ -13,6 +13,7 @@ import type { CosmeticScoreResult } from "./cosmeticScore";
 import {
   ALCOHOL_FREE_PATTERN,
   ALCOHOL_PATTERN,
+  withoutSoftDrinkNames,
   NUTRIENT_CUTOFFS,
   CRITICAL_VERDICT,
   bandFor,
@@ -339,7 +340,7 @@ const CLAIM_RULES: Rule[] = [
     line: () => "Just dried fruit, no added sugar. Sweet because the fruit is.",
   },
   {
-    when: (f) => !f.bakedGood && !ALCOHOL_FREE_PATTERN.test(f.text) && ALCOHOL_PATTERN.test(f.text),
+    when: (f) => !f.bakedGood && !ALCOHOL_FREE_PATTERN.test(f.text) && ALCOHOL_PATTERN.test(withoutSoftDrinkNames(f.text)),
     line: () => "Alcohol is the whole health story here.",
   },
   {

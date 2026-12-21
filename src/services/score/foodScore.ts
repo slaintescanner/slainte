@@ -36,6 +36,7 @@ import {
   ALCOHOL_BRAND_PATTERN,
   ALCOHOL_INGREDIENT_PATTERN,
   ALCOHOL_PATTERN,
+  withoutSoftDrinkNames,
   ALCOHOL_STRENGTH_PATTERN,
   BEVERAGE_NAME_PATTERN,
   BREADED_PATTERN,
@@ -222,7 +223,7 @@ function isAlcoholic(product: Product): boolean {
   // Whiskey or liqueur chocolates are chocolate first: score the bar, not the splash.
   if (/chocolate|cocoa|cacao|truffle|praline/i.test(text) && !ALCOHOL_STRENGTH_PATTERN.test(text))
     return false;
-  if (ALCOHOL_PATTERN.test(text) || ALCOHOL_BRAND_PATTERN.test(text)) return true;
+  if (ALCOHOL_PATTERN.test(withoutSoftDrinkNames(text)) || ALCOHOL_BRAND_PATTERN.test(text)) return true;
   // Some records carry a bare brand name ("Stonewell") and only the ingredients
   // reveal the drink. Cider vinegar in a food must not trigger this.
   const ingredients = (product.ingredientsText ?? "").trim();

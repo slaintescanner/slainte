@@ -351,6 +351,15 @@ export const BREADED_PATTERN =
 export const ALCOHOL_PATTERN =
   /\bwine\b|\bwines\b|\bchianti\b|\bmerlot\b|\bshiraz\b|\bsyrah\b|\bcabernet\b|sauvignon|\bpinot\b|\brioja\b|\bmalbec\b|\bprosecco\b|\bchampagne\b|\bcava\b|\bsangria\b|\bport\b(?:\s|$)|\bsherry\b|\bvermouth\b|\bbeer\b|\blager\b|\bstout\b|\bale\b|\bipa\b|\bcider\b|\bvodka\b|\bgin\b|\bwhiske?y\b|\bbourbon\b|\brum\b|\btequila\b|\bbrandy\b|\bcognac\b|\bliqueur\b|\bcream liqueur\b|\bspirit drink\b|\bschnapps\b|\bsake\b|\bmead\b|\balcoholic\b|\d+(?:[.,]\d+)?\s*%\s*vol|\bvol\.?\s*\d+(?:[.,]\d+)?\s*%/i;
 
+/**
+ * Ginger ale, ginger beer and root beer are soft drinks despite the name. They
+ * are taken out of the text before the alcohol check; a real alcoholic one
+ * still states its strength, which the check keeps catching.
+ */
+export function withoutSoftDrinkNames(text: string): string {
+  return text.replace(/\b(?:ginger\s*(?:ale|beer)|root\s*beer)\b/gi, " ");
+}
+
 /** A declared alcohol strength, the one figure that settles a baked good's case. */
 export const ALCOHOL_STRENGTH_PATTERN =
   /\d+(?:[.,]\d+)?\s*%\s*vol|\bvol\.?\s*\d+(?:[.,]\d+)?\s*%/i;

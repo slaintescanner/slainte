@@ -4,3 +4,4 @@
 - Reviewed shelf-stable ferments (shelfStableFerments.ts) take a barcode-scoped ceiling and lose the live-ferment reasons; storage cannot be read from a label, so chilled raw ferments keep their own scores.
 - Reviewed King of Kefir scores (reviewedWaterKefir.ts) are exact and barcode-scoped, applied last in the food scorer, because the five labels compute identically and the owner wants them ranked.
 - Plain bottled water (plainWater.ts) passes the minimum-data gate with no panel and takes a fixed score in the shared food scorer, so every surface shows the same number; strict name and ingredient checks keep flavoured or sweetened waters on their own labels.
+- Ginger ale, ginger beer and root beer names are removed from the text before the alcohol check (withoutSoftDrinkNames in thresholds.ts), in the scorer, the one-liner and the category mapper; a declared strength still caps, so soft drinks stop scoring as alcohol.
