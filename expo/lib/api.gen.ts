@@ -227,6 +227,47 @@ export function saveMyScan(input: SaveMyScanInput): Promise<SaveMyScanOutput> {
   return api.post<SaveMyScanOutput>(`/api/public/app/scans`, input);
 }
 
+export interface ScoreLabelPhotosInput {
+  barcode: string;
+  /**
+   * @minItems 1
+   * @maxItems 3
+   */
+  images: string[];
+}
+export interface ScoreLabelPhotosOutput {
+  status: "saved" | "unread" | "__unknown__";
+  message: string | null;
+  product: {
+    barcode: string;
+    name: string;
+    brand: string | null;
+    imageUrl: string | null;
+    score: number | null;
+    band: ("Excellent" | "Good" | "Poor" | "Bad" | "__unknown__") | null;
+    kind: "food" | "care" | "supplement" | "__unknown__";
+    headline: string | null;
+    summary: string | null;
+    irish: boolean;
+    servingSize: string | null;
+    nutritionPer100: {
+      label: string;
+      value: number;
+      unit: string;
+    }[];
+    flagged: {
+      name: string;
+      concern: "low" | "moderate" | "high" | "__unknown__";
+      note: string;
+    }[];
+    ingredients: string | null;
+    webUrl: string;
+  } | null;
+}
+export function scoreLabelPhotos(input: ScoreLabelPhotosInput): Promise<ScoreLabelPhotosOutput> {
+  return api.post<ScoreLabelPhotosOutput>(`/api/public/app/label-photo`, input).then((data) => _knownEnums(data, {"props":{"status":{"enum":["saved","unread"]},"product":{"anyOf":{"object":{"props":{"band":{"anyOf":{"string":{"enum":["Excellent","Good","Poor","Bad"]}}},"kind":{"enum":["food","care","supplement"]},"flagged":{"items":{"props":{"concern":{"enum":["low","moderate","high"]}}}}}}}}}}) as ScoreLabelPhotosOutput);
+}
+
 export interface ScoreShopImagesInput {
   url: string;
   name: string;

@@ -112,6 +112,7 @@ import { Route as AuthenticatedPlusSwapsRouteImport } from './routes/_authentica
 import { Route as ApiPublicScoreCardRouteImport } from './routes/api/public/score-card'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as ApiPublicAppInsightsRouteImport } from './routes/api/public/app.insights'
+import { Route as ApiPublicAppLabelPhotoRouteImport } from './routes/api/public/app.label-photo'
 import { Route as ApiPublicAppLinksRouteImport } from './routes/api/public/app.links'
 import { Route as ApiPublicAppMeRouteImport } from './routes/api/public/app.me'
 import { Route as ApiPublicAppMySwapsRouteImport } from './routes/api/public/app.my-swaps'
@@ -671,6 +672,11 @@ const ApiPublicAppInsightsRoute = ApiPublicAppInsightsRouteImport.update({
   path: '/api/public/app/insights',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAppLabelPhotoRoute = ApiPublicAppLabelPhotoRouteImport.update({
+  id: '/api/public/app/label-photo',
+  path: '/api/public/app/label-photo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAppLinksRoute = ApiPublicAppLinksRouteImport.update({
   id: '/api/public/app/links',
   path: '/api/public/app/links',
@@ -859,6 +865,7 @@ export interface FileRoutesByFullPath {
   '/api/public/version': typeof ApiPublicVersionRoute
   '/plus/': typeof AuthenticatedPlusIndexRoute
   '/api/public/app/insights': typeof ApiPublicAppInsightsRoute
+  '/api/public/app/label-photo': typeof ApiPublicAppLabelPhotoRoute
   '/api/public/app/links': typeof ApiPublicAppLinksRoute
   '/api/public/app/me': typeof ApiPublicAppMeRoute
   '/api/public/app/my-swaps': typeof ApiPublicAppMySwapsRoute
@@ -978,6 +985,7 @@ export interface FileRoutesByTo {
   '/api/public/version': typeof ApiPublicVersionRoute
   '/plus': typeof AuthenticatedPlusIndexRoute
   '/api/public/app/insights': typeof ApiPublicAppInsightsRoute
+  '/api/public/app/label-photo': typeof ApiPublicAppLabelPhotoRoute
   '/api/public/app/links': typeof ApiPublicAppLinksRoute
   '/api/public/app/me': typeof ApiPublicAppMeRoute
   '/api/public/app/my-swaps': typeof ApiPublicAppMySwapsRoute
@@ -1100,6 +1108,7 @@ export interface FileRoutesById {
   '/api/public/version': typeof ApiPublicVersionRoute
   '/_authenticated/plus/': typeof AuthenticatedPlusIndexRoute
   '/api/public/app/insights': typeof ApiPublicAppInsightsRoute
+  '/api/public/app/label-photo': typeof ApiPublicAppLabelPhotoRoute
   '/api/public/app/links': typeof ApiPublicAppLinksRoute
   '/api/public/app/me': typeof ApiPublicAppMeRoute
   '/api/public/app/my-swaps': typeof ApiPublicAppMySwapsRoute
@@ -1222,6 +1231,7 @@ export interface FileRouteTypes {
     | '/api/public/version'
     | '/plus/'
     | '/api/public/app/insights'
+    | '/api/public/app/label-photo'
     | '/api/public/app/links'
     | '/api/public/app/me'
     | '/api/public/app/my-swaps'
@@ -1341,6 +1351,7 @@ export interface FileRouteTypes {
     | '/api/public/version'
     | '/plus'
     | '/api/public/app/insights'
+    | '/api/public/app/label-photo'
     | '/api/public/app/links'
     | '/api/public/app/me'
     | '/api/public/app/my-swaps'
@@ -1462,6 +1473,7 @@ export interface FileRouteTypes {
     | '/api/public/version'
     | '/_authenticated/plus/'
     | '/api/public/app/insights'
+    | '/api/public/app/label-photo'
     | '/api/public/app/links'
     | '/api/public/app/me'
     | '/api/public/app/my-swaps'
@@ -1574,6 +1586,7 @@ export interface RootRouteChildren {
   ApiPublicScoreCardRoute: typeof ApiPublicScoreCardRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
   ApiPublicAppInsightsRoute: typeof ApiPublicAppInsightsRoute
+  ApiPublicAppLabelPhotoRoute: typeof ApiPublicAppLabelPhotoRoute
   ApiPublicAppLinksRoute: typeof ApiPublicAppLinksRoute
   ApiPublicAppMeRoute: typeof ApiPublicAppMeRoute
   ApiPublicAppMySwapsRoute: typeof ApiPublicAppMySwapsRoute
@@ -2314,6 +2327,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAppInsightsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/app/label-photo': {
+      id: '/api/public/app/label-photo'
+      path: '/api/public/app/label-photo'
+      fullPath: '/api/public/app/label-photo'
+      preLoaderRoute: typeof ApiPublicAppLabelPhotoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/app/links': {
       id: '/api/public/app/links'
       path: '/api/public/app/links'
@@ -2597,6 +2617,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicScoreCardRoute: ApiPublicScoreCardRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
   ApiPublicAppInsightsRoute: ApiPublicAppInsightsRoute,
+  ApiPublicAppLabelPhotoRoute: ApiPublicAppLabelPhotoRoute,
   ApiPublicAppLinksRoute: ApiPublicAppLinksRoute,
   ApiPublicAppMeRoute: ApiPublicAppMeRoute,
   ApiPublicAppMySwapsRoute: ApiPublicAppMySwapsRoute,

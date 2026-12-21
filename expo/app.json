@@ -29,7 +29,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Sláinte uses the camera to read the barcode on a product so it can show you its score.",
+          "cameraPermission": "Sláinte uses the camera to read the barcode or the label on a product so it can show you its score.",
           "microphonePermission": false,
           "recordAudioAndroid": false
         }

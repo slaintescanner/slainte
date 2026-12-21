@@ -3,10 +3,9 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 import { checkNutriments } from "@/services/score/plausibility";
-import { isPetFood } from "./petFood";
-import { freshLosesLabelData, isProtectedSource } from "./protectedSources";
+import { isProtectedSource } from "./protectedSources";
 import { resolveProduct } from "./sources/resolver";
-import { normalizeBarcode, type Product, type ProductDataLayer, type ProductLookupResult, type ScanRecord } from "./types";
+import { normalizeBarcode, type ProductDataLayer, type ProductLookupResult, type ScanRecord } from "./types";
 
 
 const barcodeSchema = z.object({
@@ -24,8 +23,8 @@ const barcodeSchema = z.object({
 
 
 export { rowToProduct, PRODUCT_COLUMNS, type ProductRow } from "./productRow";
-import { rowToProduct, PRODUCT_COLUMNS, type ProductRow } from "./productRow";
 import { lookupProduct } from "./lookup.server";
+import { submitProductRecord } from "./submitProduct.server";
 
 /**
  * Public lookup: the shared product cache answers instantly; only a barcode the
@@ -67,57 +66,7 @@ const submitSchema = z.object({
 export const submitProduct = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => submitSchema.parse(input))
-  .handler(async ({ data }): Promise<ProductLookupResult> => {
-    const barcode = normalizeBarcode(data.barcode);
-    if (isPetFood({ name: data.name, brand: data.brand })) return { found: false, reason: "not_found" };
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-
-    const nutriments = data.nutriments ?? {};
-
-    const product: Product = {
-      id: barcode,
-      barcode,
-      name: data.name,
-      brand: data.brand || undefined,
-      ingredientsText: data.ingredientsText || undefined,
-      imageUrl: data.imageUrl || undefined,
-      additives: [],
-      nutriments,
-      organic: false,
-      source: data.source ?? "community",
-    };
-
-    // A typed or auto-submitted entry never replaces a fuller label already on
-    // file (for example when a slow lookup lands first): keep the stored one.
-    const current = await supabaseAdmin.from("products").select(PRODUCT_COLUMNS).eq("barcode", barcode).maybeSingle();
-    if (current.data) {
-      const stored = rowToProduct(current.data as ProductRow);
-      if (freshLosesLabelData(stored, product)) return { found: true, product: stored };
-    }
-
-    const { error } = await supabaseAdmin.from("products").upsert(
-      {
-        barcode,
-        name: product.name,
-        brand: product.brand ?? null,
-        image_url: product.imageUrl ?? null,
-        category: null,
-        ingredients_text: product.ingredientsText ?? null,
-        // A photographed pack's salt is remembered so the typo filter trusts it on reload.
-        nutriments: (data.source === "label_photo" && typeof nutriments.salt100g === "number"
-          ? { ...nutriments, labelPhotoSalt100g: nutriments.salt100g }
-          : nutriments) as never,
-        additives: [],
-        nova_group: null,
-        source: product.source,
-        updated_at: new Date().toISOString(),
-      },
-      { onConflict: "barcode" },
-    );
-    if (error) throw new Error("Could not save this product. Please try again.");
-
-    return { found: true, product };
-  });
+  .handler(async ({ data }): Promise<ProductLookupResult> => submitProductRecord(data));
 
 
 export const saveScan = createServerFn({ method: "POST" })

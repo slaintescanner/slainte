@@ -5,6 +5,7 @@ import { Platform, Pressable, ScrollView, Share, Text, useWindowDimensions, View
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { IrishBadge } from "@/components/IrishBadge";
+import { LabelPhotos } from "@/components/LabelPhotos";
 import { SwapCard } from "@/components/SwapCard";
 import { ScoreRing } from "@/components/ScoreRing";
 import { Button } from "@/components/ui/Button";
@@ -113,10 +114,18 @@ export default function ProductScreen() {
             <Button onPress={() => setAttempt((n) => n + 1)}>Try again</Button>
           </View>
         ) : state.status === "missing" ? (
-          <View className="items-start gap-item px-margin pt-group">
-            <Text className="text-[22px] font-bold text-foreground">Sláinte has not seen this one yet</Text>
-            <Text className="text-[17px] text-muted-foreground">No label is on file for barcode {barcode}. Check the digits, or try another pack.</Text>
-            <Button onPress={() => router.back()}>Scan another</Button>
+          <View className="gap-item px-margin pt-inset">
+            <Text accessibilityRole="header" className="text-[22px] font-bold text-foreground">Sláinte has not seen this one yet</Text>
+            <Text className="text-[17px] text-muted-foreground">Photograph the label and it is scored and saved for next time.</Text>
+            <LabelPhotos
+              barcode={barcode}
+              onSaved={(p) => {
+                setState({ status: "ready", product: p });
+                void recordScan({ barcode: p.barcode, name: p.name, brand: p.brand, imageUrl: p.imageUrl, score: p.score, band: p.band });
+              }}
+            />
+            <Button variant="ghost" onPress={() => router.back()}>Scan another</Button>
+            <Text className="text-center text-[13px] text-muted-foreground">Barcode {barcode}</Text>
           </View>
         ) : (
           <Ready product={state.product} swaps={swaps} onShare={share} />
