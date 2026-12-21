@@ -179,6 +179,13 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
     "A cooling gel with collagen and vitamin E, let down by perfume, a paraben and blue dye.",
   "4088600517889":
     "Bamboo powder scrubs instead of plastic beads, but SLES and perfume come along too.",
+  // The Irish Craft Soda Company cans (330 ml), written from each label.
+  "5391546010048": "Real lemon juice and only four things in the can. It still carries about 6 teaspoons of sugar.",
+  "5391546010079": "Proper ginger juice and a squeeze of lemon where most use flavourings. About 6 teaspoons of sugar a can.",
+  "330540010079": "Proper ginger juice and a squeeze of lemon where most use flavourings. About 6 teaspoons of sugar a can.",
+  "5391546010093": "Real orange juice and no colouring, which is rare enough in an orange fizzy drink. Six and a half teaspoons of sugar a can, mind.",
+  "5391546010055": "Orange and lemon with nothing fake added, and the lightest on sugar of the five at about 5 and a half teaspoons a can.",
+  "5391546010109": "An Irish cola with a short list, but at over 8 teaspoons of sugar a can it's every bit as sweet as the big names.",
 };
 
 /** Everything the pack calls itself, lowercased, for the claim rules. */

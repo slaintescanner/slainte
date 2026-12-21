@@ -96,6 +96,13 @@ const PRODUCT_SUMMARIES: Record<string, string> = {
     "Glycerin and collagen hold water under the eyes, but perfume, methylparaben and a blue dye sit right beside your eyes.",
   "4088600517889":
     "Bamboo stem powder gives a gentle scrub with no plastic microbeads. The foam comes from SLES, which can dry skin out, and it's scented with perfume, so it sits mid-table.",
+  // The Irish Craft Soda Company cans (330 ml).
+  "5391546010048": "Sparkling water, lemon juice, sugar and citric acid, with no sweeteners, colours or flavourings. A can has about 25 g of sugar, and a drink with that much added sugar can't score above Poor.",
+  "5391546010079": "Sparkling water, ginger juice, lemon juice, sugar and citric acid, with no sweeteners, colours or flavourings. A can has about 25 g of sugar, and a drink with that much added sugar can't score above Poor.",
+  "330540010079": "Sparkling water, ginger juice, lemon juice, sugar and citric acid, with no sweeteners, colours or flavourings. A can has about 25 g of sugar, and a drink with that much added sugar can't score above Poor.",
+  "5391546010093": "Sparkling water, orange juice, sugar and citric acid, with no sweeteners, colours or flavourings. A can has about 26 g of sugar, the most of the four fruit ones.",
+  "5391546010055": "Sparkling water, orange, lemon, sugar and citric acid, with no sweeteners, colours or flavourings. A can has about 22 g of sugar, the least in the range, but still too much added sugar to score above Poor.",
+  "5391546010109": "Sparkling water, sugar, cola flavouring, caramel colour and citric acid. A can has about 34 g of sugar and there's no juice in this one, so it lands in Bad like any full-sugar cola.",
 };
 
 export function productSummary(barcode: string | undefined): string | undefined {
