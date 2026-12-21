@@ -1,3 +1,4 @@
+import { isShelfWord } from "@/services/products/shopNameMatch";
 import { defineTool, ToolError } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { rowToProduct, PRODUCT_COLUMNS, type ProductRow } from "@/services/products/productRow";
@@ -28,7 +29,10 @@ export default defineTool({
 
     // Match every meaningful word in name or brand, so "Dr. Wellness Collagen Under Eye Masks"
     // finds a row named "UNDER EYE MASKS COLLAGEN" by brand "Dr. Wellness".
-    const words = [...new Set(term.toLowerCase().split(" ").filter((w) => w.length >= 3 && !STOP_WORDS.has(w)))];
+    const typed = [...new Set(term.toLowerCase().split(" ").filter((w) => w.length >= 3 && !STOP_WORDS.has(w)))];
+    // A name copied from a shop ends in shelf words ("Sharing Bag Crisps") no pack record carries.
+    const telling = typed.filter((w) => !isShelfWord(w));
+    const words = telling.length >= 2 ? telling : typed;
     const run = async (parts: string[]) => {
       let q = supabaseForUser(ctx).from("products").select(PRODUCT_COLUMNS);
       for (const w of parts) q = q.or(`name.ilike.%${w}%,brand.ilike.%${w}%`);

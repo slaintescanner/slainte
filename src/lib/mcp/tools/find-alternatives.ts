@@ -1,3 +1,4 @@
+import { isShelfWord } from "@/services/products/shopNameMatch";
 import { defineTool, ToolError } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { rowToProduct, PRODUCT_COLUMNS, type ProductRow } from "@/services/products/productRow";
@@ -67,7 +68,10 @@ export default defineTool({
       if (error) throw new ToolError("The product could not be loaded. Please try again.");
       product = data ? rowToProduct(data as ProductRow) : null;
     } else {
-      const words = searchTerm(name!).toLowerCase().split(" ").filter((w) => w.length >= 3).slice(0, 6);
+      const typed = searchTerm(name!).toLowerCase().split(" ").filter((w) => w.length >= 3);
+      // A name copied from a shop ends in shelf words ("Sharing Bag Crisps") no pack record carries.
+      const telling = typed.filter((w) => !isShelfWord(w));
+      const words = (telling.length >= 2 ? telling : typed).slice(0, 6);
       let q = db.from("products").select(PRODUCT_COLUMNS).not("score", "is", null);
       for (const w of words.length ? words : [searchTerm(name!)]) q = q.or(`name.ilike.%${w}%,brand.ilike.%${w}%`);
       const { data, error } = await q.order("name").limit(8);
