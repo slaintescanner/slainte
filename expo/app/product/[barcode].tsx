@@ -116,7 +116,7 @@ export default function ProductScreen() {
         ) : state.status === "missing" ? (
           <View className="gap-item px-margin pt-inset">
             <Text accessibilityRole="header" className="text-[22px] font-bold text-foreground">Sláinte has not seen this one yet</Text>
-            <Text className="text-[17px] text-muted-foreground">Photograph the label and it is scored and saved for next time.</Text>
+            <Text className="text-[17px] text-muted-foreground">No label is on file for this barcode yet.</Text>
             <LabelPhotos
               barcode={barcode}
               onSaved={(p) => {

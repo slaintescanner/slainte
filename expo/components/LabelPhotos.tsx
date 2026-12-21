@@ -3,7 +3,7 @@ import type { CameraView } from "expo-camera";
 import { Image } from "expo-image";
 import { useIsFocused } from "expo-router";
 import { SymbolView } from "expo-symbols";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Platform, Pressable, Text, View } from "react-native";
 
 import { Button } from "@/components/ui/Button";
@@ -49,6 +49,12 @@ function Live({ barcode, onSaved }: { barcode: string; onSaved: (product: Produc
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [busy, setBusy] = useState<"photo" | "reading" | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  // The person has already asked to take a photo, so the system prompt follows without a second tap.
+  const mustAsk = permission ? !permission.granted && permission.canAskAgain : false;
+  useEffect(() => {
+    if (mustAsk) void request();
+  }, [mustAsk, request]);
 
   if (!permission) return <View className="bg-muted" style={{ height: HEIGHT, borderRadius: radius.hero }} />;
   if (!permission.granted) {
@@ -178,8 +184,20 @@ function Live({ barcode, onSaved }: { barcode: string; onSaved: (product: Produc
   );
 }
 
-/** For a barcode Sláinte has no label for: photograph the pack and get it scored and saved. */
+/**
+ * For a barcode Sláinte has no label for: it offers to read the label, as the web app does, and
+ * opens the camera only once the person asks for it.
+ */
 export function LabelPhotos({ barcode, onSaved }: { barcode: string; onSaved: (product: Product) => void }) {
-  if (camera) return <Live barcode={barcode} onSaved={onSaved} />;
-  return <Panel title="The camera is not available here" body="On your phone you photograph the label here and Sláinte scores it." />;
+  const [open, setOpen] = useState(false);
+  if (!camera) return <Panel title="The camera is not available here" body="On your phone you photograph the label here and Sláinte scores it." />;
+  if (open) return <Live barcode={barcode} onSaved={onSaved} />;
+  return (
+    <Panel
+      title="Read it off the pack"
+      body="Take one clear photo with the ingredients and nutrition table in frame. If they are on different parts of the pack, you can add a second photo."
+    >
+      <Button onPress={() => setOpen(true)}>Take label photo</Button>
+    </Panel>
+  );
 }
