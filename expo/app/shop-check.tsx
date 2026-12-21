@@ -8,8 +8,8 @@ import { Button } from "@/components/ui/Button";
 import { ProductRow } from "@/components/ProductRow";
 import { requestShopVisit, searchTerm, shopMiss, shopResult } from "@/lib/shop-result";
 
-// The sheet behind the floating bubble. For a scored page it shows the score, where it came from,
-// and the best alternative. For a page Sláinte could not score it names the product, lists the
+// The sheet behind the floating bubble. For a scored page it shows the score, why it scored that,
+// and the best alternative when there is one. For a page Sláinte could not score it names the product, lists the
 // catalogue products named most like it and offers a search for it and the scanner; it never
 // shows a score it does not have.
 export default function ShopCheck() {
@@ -41,14 +41,6 @@ export default function ShopCheck() {
               {result.summary ?? result.headline}
             </Text>
           ) : null}
-          {result.fromPage ? (
-            <Text className="text-center text-[13px] text-muted-foreground" style={{ lineHeight: 18 }}>
-              {result.fromImages
-                ? "Scored from the label in the product photos on this page"
-                : "Scored from the ingredients and nutrition listed on this page"}
-              {shop ? ` of the ${shop} website` : ""}. Scan the pack to confirm it.
-            </Text>
-          ) : null}
           {result.byName ? (
             <Text className="text-center text-[13px] text-muted-foreground" style={{ lineHeight: 18 }}>
               This page{shop ? ` of the ${shop} website` : ""} lists no ingredients, so Sláinte found the
@@ -56,15 +48,15 @@ export default function ShopCheck() {
             </Text>
           ) : null}
 
-          <View className="w-full gap-stack">
-            <Text
-              accessibilityRole="header"
-              className="text-[13px] font-extrabold uppercase text-muted-foreground"
-              style={{ letterSpacing: 1 }}
-            >
-              Better alternative
-            </Text>
-            {swap ? (
+          {swap ? (
+            <View className="w-full gap-stack">
+              <Text
+                accessibilityRole="header"
+                className="text-[13px] font-extrabold uppercase text-muted-foreground"
+                style={{ letterSpacing: 1 }}
+              >
+                Better alternative
+              </Text>
               <View className="gap-stack">
                 <SwapRow swap={swap} />
                 <Text className="text-[13px] text-muted-foreground" style={{ lineHeight: 18 }}>
@@ -85,12 +77,8 @@ export default function ShopCheck() {
                   </Button>
                 ) : null}
               </View>
-            ) : (
-              <Text className="text-[15px] text-muted-foreground" style={{ lineHeight: 21 }}>
-                Sláinte has no higher-scoring product of the same type for {here} yet.
-              </Text>
-            )}
-          </View>
+            </View>
+          ) : null}
 
           <View className="w-full gap-item">
             {barcode ? (
