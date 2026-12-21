@@ -116,3 +116,11 @@ test("Vit Hit and Killowen Farm are recognised as Irish by exact brand", () => {
   }
   assert.equal(isIrishProduct({ brand: "Vit Hitters Co" }), false);
 });
+
+test("The Irish Craft Soda Company is Irish without matching other craft sodas", () => {
+  for (const brand of ["The Irish Craft Soda Company", "Irish Craft Soda Company", "Irish Craft Soda Co.", "irish craft soda"]) {
+    assert.equal(isIrishProduct({ brand }), true, brand);
+  }
+  assert.equal(isIrishProduct({ brand: "Craft Soda Company" }), false);
+  assert.equal(isIrishProduct({ brand: "Irish Craft Soda Imports Ltd" }), false);
+});
