@@ -124,3 +124,11 @@ test("The Irish Craft Soda Company is Irish without matching other craft sodas",
   assert.equal(isIrishProduct({ brand: "Craft Soda Company" }), false);
   assert.equal(isIrishProduct({ brand: "Irish Craft Soda Imports Ltd" }), false);
 });
+
+test("Builín Blasta and Janet's Country Fayre are Irish brands", () => {
+  for (const brand of ["Builín Blasta", "Builin Blasta", "Janet's Country Fayre", "Janet’s Country Fayre", "Janet's just delicious", "Janet's Just Delicious"]) {
+    assert.equal(isIrishProduct({ brand }), true, brand);
+  }
+  assert.equal(isIrishProduct({ brand: "Janet's" }), false);
+  assert.equal(isIrishProduct({ brand: "Blasta" }), false);
+});
