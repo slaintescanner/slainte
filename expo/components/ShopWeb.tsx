@@ -4,6 +4,7 @@ import type { WebView as WebViewType, WebViewMessageEvent, WebViewNavigation, We
 
 import { Button } from "@/components/ui/Button";
 import { WATCH_SHOP_PAGE } from "@/lib/shop-collect";
+import { type TrolleyReport, trolleyReport } from "@/lib/trolley";
 
 // The shop's own site needs the phone's web view. It is missing in Quick view and in an app
 // installed before this was added, so it is only loaded where the phone has it.
@@ -20,6 +21,8 @@ export type ShopWebHandle = {
   reload(): void;
   /** Go to another page of the shop. */
   open(url: string): void;
+  /** Run a script in the open page. */
+  run(script: string): void;
 };
 export type ShopPage = { url: string; canGoBack: boolean; loading: boolean };
 /** What the open page states about its product: read only, the page is not changed. */
@@ -41,6 +44,8 @@ type Props = {
   /** The page moved to another address, with or without a reload. */
   onMoved(url: string): void;
   onDetails(details: ShopPageDetails): void;
+  /** The trolley helper's word on the product it just tried to add. */
+  onTrolley?: ((report: TrolleyReport) => void) | undefined;
 };
 
 /** The address the page reports when it moves to another product without reloading. */
@@ -81,7 +86,7 @@ function detailsFrom(data: string): ShopPageDetails | null {
 
 /** The retailer's real website, untouched: its own pages, basket and checkout. */
 export const ShopWeb = forwardRef<ShopWebHandle, Props>(function ShopWeb(
-  { url, onPage, onMoved, onDetails },
+  { url, onPage, onMoved, onDetails, onTrolley },
   ref,
 ) {
   const web = useRef<WebViewType>(null);
@@ -89,6 +94,7 @@ export const ShopWeb = forwardRef<ShopWebHandle, Props>(function ShopWeb(
     goBack: () => web.current?.goBack(),
     reload: () => web.current?.reload(),
     open: (to: string) => web.current?.injectJavaScript(`location.href = ${JSON.stringify(to)}; true;`),
+    run: (script: string) => web.current?.injectJavaScript(script),
   }));
   // The watcher starts with the page and is started again at each stage of loading, in case the
   // phone skipped the first start. A second start only makes the running one look again.
@@ -124,6 +130,8 @@ export const ShopWeb = forwardRef<ShopWebHandle, Props>(function ShopWeb(
       onLoadProgress={watch}
       onLoadEnd={watch}
       onMessage={(e: WebViewMessageEvent) => {
+        const trolley = trolleyReport(e.nativeEvent.data);
+        if (trolley) return onTrolley?.(trolley);
         const moved = movedTo(e.nativeEvent.data);
         if (moved) return onMoved(moved);
         const details = detailsFrom(e.nativeEvent.data);

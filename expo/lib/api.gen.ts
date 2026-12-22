@@ -35,6 +35,26 @@ function _knownEnums(value: unknown, shape: EnumShape): unknown {
   return value;
 }
 
+export interface ClearAssistantChatInput {
+  memory?: boolean;
+}
+export interface ClearAssistantChatOutput {
+  cleared: boolean;
+}
+export function clearAssistantChat(input: ClearAssistantChatInput = {}): Promise<ClearAssistantChatOutput> {
+  return api.delete<ClearAssistantChatOutput>(`/api/public/app/assistant` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface ClearShoppingListInput {
+  shop: string;
+}
+export interface ClearShoppingListOutput {
+  cleared: boolean;
+}
+export function clearShoppingList(input: ClearShoppingListInput): Promise<ClearShoppingListOutput> {
+  return api.delete<ClearShoppingListOutput>(`/api/public/app/shopping-list` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
 export interface DeleteMyAccountOutput {
   ok: boolean;
 }
@@ -62,6 +82,23 @@ export interface GetAppLinksOutput {
 }
 export function getAppLinks(): Promise<GetAppLinksOutput> {
   return api.get<GetAppLinksOutput>(`/api/public/app/links`);
+}
+
+export interface GetAssistantChatOutput {
+  messages: {
+    id: string;
+    role: "user" | "assistant" | "__unknown__";
+    text: string;
+    list: {
+      shop: string;
+      shopName: string;
+      count: number;
+    } | null;
+    at: string;
+  }[];
+}
+export function getAssistantChat(): Promise<GetAssistantChatOutput> {
+  return api.get<GetAssistantChatOutput>(`/api/public/app/assistant`).then((data) => _knownEnums(data, {"props":{"messages":{"items":{"props":{"role":{"enum":["user","assistant"]}}}}}}) as GetAssistantChatOutput);
 }
 
 export interface GetMeOutput {
@@ -270,6 +307,34 @@ export interface ListMySwapsOutput {
 }
 export function listMySwaps(): Promise<ListMySwapsOutput> {
   return api.get<ListMySwapsOutput>(`/api/public/app/my-swaps`).then((data) => _knownEnums(data, {"props":{"items":{"items":{"props":{"original":{"props":{"band":{"enum":["Excellent","Good","Poor","Bad"]}}},"swap":{"anyOf":{"object":{"props":{"band":{"anyOf":{"string":{"enum":["Excellent","Good","Poor","Bad"]}}}}}}}}}}}}) as ListMySwapsOutput);
+}
+
+export interface ListShoppingItemsOutput {
+  items: {
+    id: string;
+    shop: string;
+    name: string;
+    brand: string | null;
+    score: number | null;
+    band: ("Excellent" | "Good" | "Poor" | "Bad" | "__unknown__") | null;
+    imageUrl: string | null;
+    url: string;
+    status: "pending" | "added" | "failed" | "__unknown__";
+  }[];
+}
+export function listShoppingItems(): Promise<ListShoppingItemsOutput> {
+  return api.get<ListShoppingItemsOutput>(`/api/public/app/shopping-list`).then((data) => _knownEnums(data, {"props":{"items":{"items":{"props":{"band":{"anyOf":{"string":{"enum":["Excellent","Good","Poor","Bad"]}}},"status":{"enum":["pending","added","failed"]}}}}}}) as ListShoppingItemsOutput);
+}
+
+export interface RemoveShoppingItemInput {
+  id: string;
+}
+export interface RemoveShoppingItemOutput {
+  removed: boolean;
+}
+export function removeShoppingItem(input: RemoveShoppingItemInput): Promise<RemoveShoppingItemOutput> {
+  const { id, ...rest } = input;
+  return api.delete<RemoveShoppingItemOutput>(`/api/public/app/shopping-list/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
 export interface SaveMyScanInput {
@@ -488,4 +553,44 @@ export interface SearchProductsOutput {
 }
 export function searchProducts(input: SearchProductsInput): Promise<SearchProductsOutput> {
   return api.get<SearchProductsOutput>(`/api/public/app/search` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"products":{"items":{"props":{"band":{"anyOf":{"string":{"enum":["Excellent","Good","Poor","Bad"]}}}}}}}}) as SearchProductsOutput);
+}
+
+export interface SendAssistantMessageInput {
+  text: string;
+}
+export interface SendAssistantMessageOutput {
+  reply: {
+    id: string;
+    role: "user" | "assistant" | "__unknown__";
+    text: string;
+    list: {
+      shop: string;
+      shopName: string;
+      count: number;
+    } | null;
+    at: string;
+  };
+}
+export function sendAssistantMessage(input: SendAssistantMessageInput): Promise<SendAssistantMessageOutput> {
+  return api.post<SendAssistantMessageOutput>(`/api/public/app/assistant`, input).then((data) => _knownEnums(data, {"props":{"reply":{"props":{"role":{"enum":["user","assistant"]}}}}}) as SendAssistantMessageOutput);
+}
+
+export interface UpdateShoppingItemInput {
+  id: string;
+  status: "pending" | "added" | "failed";
+}
+export interface UpdateShoppingItemOutput {
+  id: string;
+  shop: string;
+  name: string;
+  brand: string | null;
+  score: number | null;
+  band: ("Excellent" | "Good" | "Poor" | "Bad" | "__unknown__") | null;
+  imageUrl: string | null;
+  url: string;
+  status: "pending" | "added" | "failed" | "__unknown__";
+}
+export function updateShoppingItem(input: UpdateShoppingItemInput): Promise<UpdateShoppingItemOutput> {
+  const { id, ...rest } = input;
+  return api.patch<UpdateShoppingItemOutput>(`/api/public/app/shopping-list/${encodeURIComponent(String(id))}`, rest).then((data) => _knownEnums(data, {"props":{"band":{"anyOf":{"string":{"enum":["Excellent","Good","Poor","Bad"]}}},"status":{"enum":["pending","added","failed"]}}}) as UpdateShoppingItemOutput);
 }

@@ -14,6 +14,56 @@ export type Database = {
   }
   public: {
     Tables: {
+      assistant_memories: {
+        Row: {
+          created_at: string
+          fact: string
+          id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          fact: string
+          id?: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          fact?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      assistant_messages: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          list: Json | null
+          role: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          list?: Json | null
+          role: string
+          user_id?: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          list?: Json | null
+          role?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       contact_messages: {
         Row: {
           brand: string | null
@@ -1517,6 +1567,46 @@ export type Database = {
           product_name?: string
           score?: number | null
           score_breakdown?: NonNullable<Json>
+          user_id?: string
+        }
+        Relationships: []
+      }
+      shopping_list_items: {
+        Row: {
+          brand: string | null
+          created_at: string
+          id: string
+          image_url: string | null
+          name: string
+          score: number | null
+          shop: string
+          status: string
+          url: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand?: string | null
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          name: string
+          score?: number | null
+          shop: string
+          status?: string
+          url: string
+          user_id?: string
+        }
+        Update: {
+          brand?: string | null
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          name?: string
+          score?: number | null
+          shop?: string
+          status?: string
+          url?: string
           user_id?: string
         }
         Relationships: []

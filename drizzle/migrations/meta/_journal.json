@@ -57,6 +57,13 @@
       "when": 1797517280600,
       "tag": "0007_product_name_search_index",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797897540640,
+      "tag": "0008_assistant_chat_memory_shopping_list",
+      "breakpoints": true
     }
   ]
 }

@@ -111,6 +111,7 @@ import { Route as AuthenticatedPlusOfflineRouteImport } from './routes/_authenti
 import { Route as AuthenticatedPlusSwapsRouteImport } from './routes/_authenticated/plus.swaps'
 import { Route as ApiPublicScoreCardRouteImport } from './routes/api/public/score-card'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicAppAssistantRouteImport } from './routes/api/public/app.assistant'
 import { Route as ApiPublicAppInsightsRouteImport } from './routes/api/public/app.insights'
 import { Route as ApiPublicAppLabelPhotoRouteImport } from './routes/api/public/app.label-photo'
 import { Route as ApiPublicAppLinksRouteImport } from './routes/api/public/app.links'
@@ -121,6 +122,7 @@ import { Route as ApiPublicAppSearchRouteImport } from './routes/api/public/app.
 import { Route as ApiPublicAppShopImagesRouteImport } from './routes/api/public/app.shop-images'
 import { Route as ApiPublicAppShopPageRouteImport } from './routes/api/public/app.shop-page'
 import { Route as ApiPublicAppShopScoreRouteImport } from './routes/api/public/app.shop-score'
+import { Route as ApiPublicAppShoppingListRouteImport } from './routes/api/public/app.shopping-list'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as ApiPublicSwapsBarcodeRouteImport } from './routes/api/public/swaps.$barcode'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
@@ -128,6 +130,7 @@ import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/em
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 import { Route as ApiPublicAppProductBarcodeRouteImport } from './routes/api/public/app.product.$barcode'
 import { Route as ApiPublicAppScansIdRouteImport } from './routes/api/public/app.scans.$id'
+import { Route as ApiPublicAppShoppingListIdRouteImport } from './routes/api/public/app.shopping-list.$id'
 import { Route as ApiPublicAppSwapsBarcodeRouteImport } from './routes/api/public/app.swaps.$barcode'
 
 const IndexRoute = IndexRouteImport.update({
@@ -667,6 +670,11 @@ const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   path: '/api/public/version',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAppAssistantRoute = ApiPublicAppAssistantRouteImport.update({
+  id: '/api/public/app/assistant',
+  path: '/api/public/app/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAppInsightsRoute = ApiPublicAppInsightsRouteImport.update({
   id: '/api/public/app/insights',
   path: '/api/public/app/insights',
@@ -717,6 +725,12 @@ const ApiPublicAppShopScoreRoute = ApiPublicAppShopScoreRouteImport.update({
   path: '/api/public/app/shop-score',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAppShoppingListRoute =
+  ApiPublicAppShoppingListRouteImport.update({
+    id: '/api/public/app/shopping-list',
+    path: '/api/public/app/shopping-list',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -755,6 +769,12 @@ const ApiPublicAppScansIdRoute = ApiPublicAppScansIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => ApiPublicAppScansRoute,
 } as any)
+const ApiPublicAppShoppingListIdRoute =
+  ApiPublicAppShoppingListIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => ApiPublicAppShoppingListRoute,
+  } as any)
 const ApiPublicAppSwapsBarcodeRoute =
   ApiPublicAppSwapsBarcodeRouteImport.update({
     id: '/api/public/app/swaps/$barcode',
@@ -864,6 +884,7 @@ export interface FileRoutesByFullPath {
   '/api/public/score-card': typeof ApiPublicScoreCardRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/plus/': typeof AuthenticatedPlusIndexRoute
+  '/api/public/app/assistant': typeof ApiPublicAppAssistantRoute
   '/api/public/app/insights': typeof ApiPublicAppInsightsRoute
   '/api/public/app/label-photo': typeof ApiPublicAppLabelPhotoRoute
   '/api/public/app/links': typeof ApiPublicAppLinksRoute
@@ -874,6 +895,7 @@ export interface FileRoutesByFullPath {
   '/api/public/app/shop-images': typeof ApiPublicAppShopImagesRoute
   '/api/public/app/shop-page': typeof ApiPublicAppShopPageRoute
   '/api/public/app/shop-score': typeof ApiPublicAppShopScoreRoute
+  '/api/public/app/shopping-list': typeof ApiPublicAppShoppingListRouteWithChildren
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/swaps/$barcode': typeof ApiPublicSwapsBarcodeRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -881,6 +903,7 @@ export interface FileRoutesByFullPath {
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/api/public/app/product/$barcode': typeof ApiPublicAppProductBarcodeRoute
   '/api/public/app/scans/$id': typeof ApiPublicAppScansIdRoute
+  '/api/public/app/shopping-list/$id': typeof ApiPublicAppShoppingListIdRoute
   '/api/public/app/swaps/$barcode': typeof ApiPublicAppSwapsBarcodeRoute
 }
 export interface FileRoutesByTo {
@@ -984,6 +1007,7 @@ export interface FileRoutesByTo {
   '/api/public/score-card': typeof ApiPublicScoreCardRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/plus': typeof AuthenticatedPlusIndexRoute
+  '/api/public/app/assistant': typeof ApiPublicAppAssistantRoute
   '/api/public/app/insights': typeof ApiPublicAppInsightsRoute
   '/api/public/app/label-photo': typeof ApiPublicAppLabelPhotoRoute
   '/api/public/app/links': typeof ApiPublicAppLinksRoute
@@ -994,6 +1018,7 @@ export interface FileRoutesByTo {
   '/api/public/app/shop-images': typeof ApiPublicAppShopImagesRoute
   '/api/public/app/shop-page': typeof ApiPublicAppShopPageRoute
   '/api/public/app/shop-score': typeof ApiPublicAppShopScoreRoute
+  '/api/public/app/shopping-list': typeof ApiPublicAppShoppingListRouteWithChildren
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/swaps/$barcode': typeof ApiPublicSwapsBarcodeRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -1001,6 +1026,7 @@ export interface FileRoutesByTo {
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/api/public/app/product/$barcode': typeof ApiPublicAppProductBarcodeRoute
   '/api/public/app/scans/$id': typeof ApiPublicAppScansIdRoute
+  '/api/public/app/shopping-list/$id': typeof ApiPublicAppShoppingListIdRoute
   '/api/public/app/swaps/$barcode': typeof ApiPublicAppSwapsBarcodeRoute
 }
 export interface FileRoutesById {
@@ -1107,6 +1133,7 @@ export interface FileRoutesById {
   '/api/public/score-card': typeof ApiPublicScoreCardRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/_authenticated/plus/': typeof AuthenticatedPlusIndexRoute
+  '/api/public/app/assistant': typeof ApiPublicAppAssistantRoute
   '/api/public/app/insights': typeof ApiPublicAppInsightsRoute
   '/api/public/app/label-photo': typeof ApiPublicAppLabelPhotoRoute
   '/api/public/app/links': typeof ApiPublicAppLinksRoute
@@ -1117,6 +1144,7 @@ export interface FileRoutesById {
   '/api/public/app/shop-images': typeof ApiPublicAppShopImagesRoute
   '/api/public/app/shop-page': typeof ApiPublicAppShopPageRoute
   '/api/public/app/shop-score': typeof ApiPublicAppShopScoreRoute
+  '/api/public/app/shopping-list': typeof ApiPublicAppShoppingListRouteWithChildren
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/swaps/$barcode': typeof ApiPublicSwapsBarcodeRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -1124,6 +1152,7 @@ export interface FileRoutesById {
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/api/public/app/product/$barcode': typeof ApiPublicAppProductBarcodeRoute
   '/api/public/app/scans/$id': typeof ApiPublicAppScansIdRoute
+  '/api/public/app/shopping-list/$id': typeof ApiPublicAppShoppingListIdRoute
   '/api/public/app/swaps/$barcode': typeof ApiPublicAppSwapsBarcodeRoute
 }
 export interface FileRouteTypes {
@@ -1230,6 +1259,7 @@ export interface FileRouteTypes {
     | '/api/public/score-card'
     | '/api/public/version'
     | '/plus/'
+    | '/api/public/app/assistant'
     | '/api/public/app/insights'
     | '/api/public/app/label-photo'
     | '/api/public/app/links'
@@ -1240,6 +1270,7 @@ export interface FileRouteTypes {
     | '/api/public/app/shop-images'
     | '/api/public/app/shop-page'
     | '/api/public/app/shop-score'
+    | '/api/public/app/shopping-list'
     | '/api/public/payments/webhook'
     | '/api/public/swaps/$barcode'
     | '/lovable/email/auth/preview'
@@ -1247,6 +1278,7 @@ export interface FileRouteTypes {
     | '/lovable/email/transactional/preview'
     | '/api/public/app/product/$barcode'
     | '/api/public/app/scans/$id'
+    | '/api/public/app/shopping-list/$id'
     | '/api/public/app/swaps/$barcode'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -1350,6 +1382,7 @@ export interface FileRouteTypes {
     | '/api/public/score-card'
     | '/api/public/version'
     | '/plus'
+    | '/api/public/app/assistant'
     | '/api/public/app/insights'
     | '/api/public/app/label-photo'
     | '/api/public/app/links'
@@ -1360,6 +1393,7 @@ export interface FileRouteTypes {
     | '/api/public/app/shop-images'
     | '/api/public/app/shop-page'
     | '/api/public/app/shop-score'
+    | '/api/public/app/shopping-list'
     | '/api/public/payments/webhook'
     | '/api/public/swaps/$barcode'
     | '/lovable/email/auth/preview'
@@ -1367,6 +1401,7 @@ export interface FileRouteTypes {
     | '/lovable/email/transactional/preview'
     | '/api/public/app/product/$barcode'
     | '/api/public/app/scans/$id'
+    | '/api/public/app/shopping-list/$id'
     | '/api/public/app/swaps/$barcode'
   id:
     | '__root__'
@@ -1472,6 +1507,7 @@ export interface FileRouteTypes {
     | '/api/public/score-card'
     | '/api/public/version'
     | '/_authenticated/plus/'
+    | '/api/public/app/assistant'
     | '/api/public/app/insights'
     | '/api/public/app/label-photo'
     | '/api/public/app/links'
@@ -1482,6 +1518,7 @@ export interface FileRouteTypes {
     | '/api/public/app/shop-images'
     | '/api/public/app/shop-page'
     | '/api/public/app/shop-score'
+    | '/api/public/app/shopping-list'
     | '/api/public/payments/webhook'
     | '/api/public/swaps/$barcode'
     | '/lovable/email/auth/preview'
@@ -1489,6 +1526,7 @@ export interface FileRouteTypes {
     | '/lovable/email/transactional/preview'
     | '/api/public/app/product/$barcode'
     | '/api/public/app/scans/$id'
+    | '/api/public/app/shopping-list/$id'
     | '/api/public/app/swaps/$barcode'
   fileRoutesById: FileRoutesById
 }
@@ -1585,6 +1623,7 @@ export interface RootRouteChildren {
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   ApiPublicScoreCardRoute: typeof ApiPublicScoreCardRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiPublicAppAssistantRoute: typeof ApiPublicAppAssistantRoute
   ApiPublicAppInsightsRoute: typeof ApiPublicAppInsightsRoute
   ApiPublicAppLabelPhotoRoute: typeof ApiPublicAppLabelPhotoRoute
   ApiPublicAppLinksRoute: typeof ApiPublicAppLinksRoute
@@ -1595,6 +1634,7 @@ export interface RootRouteChildren {
   ApiPublicAppShopImagesRoute: typeof ApiPublicAppShopImagesRoute
   ApiPublicAppShopPageRoute: typeof ApiPublicAppShopPageRoute
   ApiPublicAppShopScoreRoute: typeof ApiPublicAppShopScoreRoute
+  ApiPublicAppShoppingListRoute: typeof ApiPublicAppShoppingListRouteWithChildren
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   ApiPublicSwapsBarcodeRoute: typeof ApiPublicSwapsBarcodeRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
@@ -2320,6 +2360,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicVersionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/app/assistant': {
+      id: '/api/public/app/assistant'
+      path: '/api/public/app/assistant'
+      fullPath: '/api/public/app/assistant'
+      preLoaderRoute: typeof ApiPublicAppAssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/app/insights': {
       id: '/api/public/app/insights'
       path: '/api/public/app/insights'
@@ -2390,6 +2437,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAppShopScoreRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/app/shopping-list': {
+      id: '/api/public/app/shopping-list'
+      path: '/api/public/app/shopping-list'
+      fullPath: '/api/public/app/shopping-list'
+      preLoaderRoute: typeof ApiPublicAppShoppingListRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -2438,6 +2492,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/public/app/scans/$id'
       preLoaderRoute: typeof ApiPublicAppScansIdRouteImport
       parentRoute: typeof ApiPublicAppScansRoute
+    }
+    '/api/public/app/shopping-list/$id': {
+      id: '/api/public/app/shopping-list/$id'
+      path: '/$id'
+      fullPath: '/api/public/app/shopping-list/$id'
+      preLoaderRoute: typeof ApiPublicAppShoppingListIdRouteImport
+      parentRoute: typeof ApiPublicAppShoppingListRoute
     }
     '/api/public/app/swaps/$barcode': {
       id: '/api/public/app/swaps/$barcode'
@@ -2514,6 +2575,20 @@ const ApiPublicAppScansRouteChildren: ApiPublicAppScansRouteChildren = {
 
 const ApiPublicAppScansRouteWithChildren =
   ApiPublicAppScansRoute._addFileChildren(ApiPublicAppScansRouteChildren)
+
+interface ApiPublicAppShoppingListRouteChildren {
+  ApiPublicAppShoppingListIdRoute: typeof ApiPublicAppShoppingListIdRoute
+}
+
+const ApiPublicAppShoppingListRouteChildren: ApiPublicAppShoppingListRouteChildren =
+  {
+    ApiPublicAppShoppingListIdRoute: ApiPublicAppShoppingListIdRoute,
+  }
+
+const ApiPublicAppShoppingListRouteWithChildren =
+  ApiPublicAppShoppingListRoute._addFileChildren(
+    ApiPublicAppShoppingListRouteChildren,
+  )
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -2616,6 +2691,7 @@ const rootRouteChildren: RootRouteChildren = {
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   ApiPublicScoreCardRoute: ApiPublicScoreCardRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiPublicAppAssistantRoute: ApiPublicAppAssistantRoute,
   ApiPublicAppInsightsRoute: ApiPublicAppInsightsRoute,
   ApiPublicAppLabelPhotoRoute: ApiPublicAppLabelPhotoRoute,
   ApiPublicAppLinksRoute: ApiPublicAppLinksRoute,
@@ -2626,6 +2702,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAppShopImagesRoute: ApiPublicAppShopImagesRoute,
   ApiPublicAppShopPageRoute: ApiPublicAppShopPageRoute,
   ApiPublicAppShopScoreRoute: ApiPublicAppShopScoreRoute,
+  ApiPublicAppShoppingListRoute: ApiPublicAppShoppingListRouteWithChildren,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   ApiPublicSwapsBarcodeRoute: ApiPublicSwapsBarcodeRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,

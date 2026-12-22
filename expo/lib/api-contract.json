@@ -3,6 +3,69 @@
   "unknownEnumValue": "__unknown__",
   "operations": [
     {
+      "name": "clearAssistantChat",
+      "method": "DELETE",
+      "path": "/api/public/app/assistant",
+      "file": "src/routes/api/public/app.assistant.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "memory": {
+            "type": "boolean"
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "cleared": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "cleared"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "clearShoppingList",
+      "method": "DELETE",
+      "path": "/api/public/app/shopping-list",
+      "file": "src/routes/api/public/app.shopping-list.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "shop": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "shop"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "cleared": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "cleared"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "deleteMyAccount",
       "method": "DELETE",
       "path": "/api/public/app/me",
@@ -90,6 +153,83 @@
           "contact",
           "methodology",
           "resetPassword"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getAssistantChat",
+      "method": "GET",
+      "path": "/api/public/app/assistant",
+      "file": "src/routes/api/public/app.assistant.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "user",
+                    "assistant"
+                  ]
+                },
+                "text": {
+                  "type": "string"
+                },
+                "list": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "shop": {
+                          "type": "string"
+                        },
+                        "shopName": {
+                          "type": "string"
+                        },
+                        "count": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "shop",
+                        "shopName",
+                        "count"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "at": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "role",
+                "text",
+                "list",
+                "at"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "messages"
         ],
         "additionalProperties": false
       }
@@ -1168,6 +1308,132 @@
         },
         "required": [
           "items"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listShoppingItems",
+      "method": "GET",
+      "path": "/api/public/app/shopping-list",
+      "file": "src/routes/api/public/app.shopping-list.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "shop": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "brand": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "score": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "band": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "Excellent",
+                        "Good",
+                        "Poor",
+                        "Bad"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "imageUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "url": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "pending",
+                    "added",
+                    "failed"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "shop",
+                "name",
+                "brand",
+                "score",
+                "band",
+                "imageUrl",
+                "url",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "removeShoppingItem",
+      "method": "DELETE",
+      "path": "/api/public/app/shopping-list/$id",
+      "file": "src/routes/api/public/app.shopping-list.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "removed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "removed"
         ],
         "additionalProperties": false
       }
@@ -2332,6 +2598,195 @@
         ],
         "additionalProperties": false
       }
+    },
+    {
+      "name": "sendAssistantMessage",
+      "method": "POST",
+      "path": "/api/public/app/assistant",
+      "file": "src/routes/api/public/app.assistant.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "reply": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "user",
+                  "assistant"
+                ]
+              },
+              "text": {
+                "type": "string"
+              },
+              "list": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "shop": {
+                        "type": "string"
+                      },
+                      "shopName": {
+                        "type": "string"
+                      },
+                      "count": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "shop",
+                      "shopName",
+                      "count"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "at": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "role",
+              "text",
+              "list",
+              "at"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "reply"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "updateShoppingItem",
+      "method": "PATCH",
+      "path": "/api/public/app/shopping-list/$id",
+      "file": "src/routes/api/public/app.shopping-list.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "added",
+              "failed"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "shop": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "brand": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "score": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "band": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Excellent",
+                  "Good",
+                  "Poor",
+                  "Bad"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "imageUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "added",
+              "failed"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "shop",
+          "name",
+          "brand",
+          "score",
+          "band",
+          "imageUrl",
+          "url",
+          "status"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "sources": {
@@ -2339,9 +2794,11 @@
     "src/integrations/supabase/client.server.ts": "sha256:56ec7f9ac40ccdf96d8aba4f7fe33a586590ac63420b81e6cd5dc1e4777ee28e",
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
+    "src/lib/api-schemas/assistant.ts": "sha256:17b59f72e1252b2101d170865f433df5239a1c56bb35aa4490bc8777c4b41bdd",
     "src/lib/api-schemas/product.ts": "sha256:91e084a67ba697ce45941b92865de5b622243a7326efe3dad1263454491f3273",
     "src/lib/stripe.server.ts": "sha256:258a194fdd3f677474a94db315c824a5e442488b09b95a6efc506f6a917730dd",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
+    "src/routes/api/public/app.assistant.ts": "sha256:69268dd696b2276ae0d6820c250d79ed965f64e3351bc6fff2c6d4f3fc50d505",
     "src/routes/api/public/app.insights.ts": "sha256:60ad8035d9b674980ef4d90f7411e8483874ea0100946e618af8268023804f6b",
     "src/routes/api/public/app.label-photo.ts": "sha256:b7593443bba9028aeb92c1e1a2f117164080ebe2f393f5ec9966075c8c52e599",
     "src/routes/api/public/app.links.ts": "sha256:23ffae052a02d3e4b36ae1d0f70a5408719904fa4a2b02175e82564e9adf7f9b",
@@ -2354,11 +2811,15 @@
     "src/routes/api/public/app.shop-images.ts": "sha256:dc531ff9185ff95d7ec2cd2de6ef69d7a758bf860e5ac5ca34fdb87ae9b5d4de",
     "src/routes/api/public/app.shop-page.ts": "sha256:bbcbe59a43f05077a38bbf9bd128cab207204edf7d9f317586df0977b7850933",
     "src/routes/api/public/app.shop-score.ts": "sha256:391d9e27a8b4a9ea530370247b3d776377aeba4e2ee8fdb581e2e18b918c5f75",
+    "src/routes/api/public/app.shopping-list.$id.ts": "sha256:6da7fc1143f36ab92f9473eecbefd945e186d087b2f6b4a45a3106517e01dccf",
+    "src/routes/api/public/app.shopping-list.ts": "sha256:2e13d92d02f513579022f26ab5e3d0bf3cae8153fd97f8c85362a67017594ebd",
     "src/routes/api/public/app.swaps.$barcode.ts": "sha256:39c66bd38f3ec81649a361b87efa121a42b481ac3ca2c04d9175a41531afb6d6",
     "src/routes/api/public/payments/webhook.ts": "sha256:5e86d69770e360c54b53bfb68d0605674b455776109d8e7cd137c38dbd251896",
     "src/routes/api/public/score-card.ts": "sha256:b5ca95b87d585e906e806c41b39a865251a3e6cb49a056d4d42e7a45f225358d",
     "src/routes/api/public/swaps.$barcode.ts": "sha256:fdcebbedd559a93b05d0dfec006a35b22651e4995476c9bf68731d01c725d7f5",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b",
+    "src/services/assistant/assistant.server.ts": "sha256:d4d198b0781ac021734a74e6932dfb42ef1d8aea5c804e42835e72523b9cff6a",
+    "src/services/assistant/shoppingList.server.ts": "sha256:9124b1ce3c1ede10552f6b5f8a17f57722437d328e8e18ef1f9cf73164d0cd33",
     "src/services/insights.server.ts": "sha256:b80404fd2107de1dc45ab2c0524792a31b1781f94347bd6ba4311c39c3542d75",
     "src/services/membership.server.ts": "sha256:5cc0390dddbbacade76e0c24e06eba3bd4867594ca4ec8b37524d806e8a569a4",
     "src/services/products/displayName.ts": "sha256:c05c71fde039c6ced9421b0ab2fe5482eb54a904ea738444f4936251c142e188",

@@ -1,0 +1,94 @@
+/** One person's shopping list, kept per shop. `db` acts as that person, so they only ever reach their own rows. */
+import type { SupabaseClient } from "@supabase/supabase-js";
+
+import type { Database } from "@/integrations/supabase/types";
+import { bandFor } from "@/services/score/thresholds";
+
+import type { ListShop, ShopPick } from "./shopCatalogue.server";
+
+type Db = SupabaseClient<Database>;
+const COLUMNS = "id, shop, name, brand, score, image_url, url, status";
+export const LIST_LIMIT = 40;
+
+type Row = { id: string; shop: string; name: string; brand: string | null; score: number | null; image_url: string | null; url: string; status: string };
+
+export type ShoppingListItem = {
+  id: string;
+  shop: string;
+  name: string;
+  brand: string | null;
+  score: number | null;
+  band: "Excellent" | "Good" | "Poor" | "Bad" | null;
+  imageUrl: string | null;
+  url: string;
+  status: "pending" | "added" | "failed";
+};
+
+function toItem(row: Row): ShoppingListItem {
+  const band = row.score === null ? null : bandFor(row.score).band;
+  return {
+    id: row.id,
+    shop: row.shop,
+    name: row.name,
+    brand: row.brand,
+    score: row.score,
+    band: band === "Excellent" || band === "Good" || band === "Poor" || band === "Bad" ? band : null,
+    imageUrl: row.image_url,
+    url: row.url,
+    status: row.status === "added" ? "added" : row.status === "failed" ? "failed" : "pending",
+  };
+}
+
+export async function listShoppingItems(db: Db) {
+  const { data, error } = await db.from("shopping_list_items").select(COLUMNS).order("created_at").order("id").limit(200);
+  if (error) throw error;
+  return (data ?? []).map(toItem);
+}
+
+/** Puts the picks on the shop's list as still to add. Returns how many products now wait there. */
+export async function saveShoppingPicks(db: Db, userId: string, shop: ListShop, picks: ShopPick[], replace: boolean): Promise<number> {
+  if (replace) {
+    const { error } = await db.from("shopping_list_items").delete().eq("user_id", userId).eq("shop", shop);
+    if (error) throw error;
+  }
+  if (picks.length > 0) {
+    const { error } = await db.from("shopping_list_items").upsert(
+      picks.slice(0, LIST_LIMIT).map((p) => ({
+        user_id: userId,
+        shop,
+        name: p.name.slice(0, 200),
+        brand: p.brand,
+        score: p.score,
+        image_url: p.imageUrl,
+        url: p.url,
+        status: "pending",
+      })),
+      { onConflict: "user_id,shop,url" },
+    );
+    if (error) throw error;
+  }
+  const { count, error } = await db
+    .from("shopping_list_items")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId)
+    .eq("shop", shop)
+    .eq("status", "pending");
+  if (error) throw error;
+  return count ?? 0;
+}
+
+export async function setShoppingItemStatus(db: Db, id: string, status: "pending" | "added" | "failed") {
+  const { data, error } = await db.from("shopping_list_items").update({ status }).eq("id", id).select(COLUMNS).maybeSingle();
+  if (error) throw error;
+  return data ? toItem(data) : null;
+}
+
+export async function removeShoppingItem(db: Db, id: string) {
+  const { error } = await db.from("shopping_list_items").delete().eq("id", id);
+  if (error) throw error;
+}
+
+export async function clearShoppingList(db: Db, userId: string, shop: string) {
+  const { error } = await db.from("shopping_list_items").delete().eq("user_id", userId).eq("shop", shop);
+  if (error) throw error;
+}

@@ -1,12 +1,14 @@
 import { Image } from "expo-image";
 import { SymbolView } from "expo-symbols";
-import { router } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
+import { useCallback } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 
 import { ScreenTitle } from "@/components/ScreenTitle";
 import { bandColor, bandInk } from "@/lib/bands";
 import { readable } from "@/lib/layout";
 import { siteLabel } from "@/lib/shop-address";
+import { useShoppingList, waitingIn } from "@/lib/shopping-list";
 import { SHOPS } from "@/lib/shops";
 import { symbolProps } from "@/lib/symbols";
 import { useTabInsets } from "@/lib/tab-insets";
@@ -19,6 +21,12 @@ const PLATE = { width: 120, height: 44 };
 export default function ShopsScreen() {
   const pad = useTabInsets();
   const c = useThemeColors();
+  const { items, refresh } = useShoppingList();
+  useFocusEffect(
+    useCallback(() => {
+      refresh();
+    }, [refresh]),
+  );
   return (
     <ScrollView
       className="bg-background"
@@ -35,12 +43,15 @@ export default function ShopsScreen() {
           <View key={row[0].name} className="flex-row gap-item">
             {row.map((shop) => {
               const h = Math.min(PLATE.height, PLATE.width / shop.ratio);
+              const waiting = waitingIn(items, shop.id);
               return (
                 <Pressable
                   key={shop.id}
                   accessibilityRole="button"
-                  accessibilityLabel={`Open ${shop.name}`}
-                  onPress={() => router.push({ pathname: "/shop/[id]", params: { id: shop.id } })}
+                  accessibilityLabel={waiting > 0 ? `Open ${shop.name}, ${waiting} on your list` : `Open ${shop.name}`}
+                  onPress={() =>
+                    router.push({ pathname: "/shop/[id]", params: waiting > 0 ? { id: shop.id, list: "1" } : { id: shop.id } })
+                  }
                   className="min-h-[116px] flex-1 items-center justify-center gap-stack rounded-card border border-border bg-card p-item active:opacity-70"
                 >
                   <View
@@ -56,6 +67,13 @@ export default function ShopsScreen() {
                   <Text className="text-center text-[13px] text-muted-foreground" numberOfLines={1}>
                     {siteLabel(shop.url)}
                   </Text>
+                  {waiting > 0 ? (
+                    <View className="absolute right-[-6px] top-[-6px] min-h-[26px] min-w-[26px] items-center justify-center rounded-full bg-primary px-[7px]">
+                      <Text className="text-[13px] font-extrabold text-primary-foreground" style={{ fontVariant: ["tabular-nums"] }}>
+                        {waiting}
+                      </Text>
+                    </View>
+                  ) : null}
                 </Pressable>
               );
             })}

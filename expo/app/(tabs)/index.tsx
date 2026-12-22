@@ -113,7 +113,7 @@ export default function HomeScreen() {
     </View>
   );
 
-  // Quiet on purpose: the assistant is on its way, and this opens the same screen as the Agent tab.
+  // Opens the same chat as the Agent tab.
   const assistant = (
     <Pressable
       accessibilityRole="button"

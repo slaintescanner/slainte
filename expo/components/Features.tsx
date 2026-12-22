@@ -26,7 +26,7 @@ export const FEATURES = [
     title: "AI Shopping Assistance",
     body: "Set up meal plans, workout plans and become your personal assistant.",
     image: require("../assets/premium/ai-broccoli.webp"),
-    to: null,
+    to: "/agent" as const,
   },
 ];
 

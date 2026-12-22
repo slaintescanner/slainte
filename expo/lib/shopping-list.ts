@@ -1,0 +1,62 @@
+import { useCallback, useSyncExternalStore } from "react";
+
+import { clearShoppingList, listShoppingItems, type ListShoppingItemsOutput, updateShoppingItem } from "./api.gen";
+
+/** One product on a shopping list the agent saved for a shop. */
+export type ShoppingItem = ListShoppingItemsOutput["items"][number];
+
+// One copy of the lists, shared by My Shops, the chat and the shop browser.
+let items: ShoppingItem[] = [];
+let loaded = false;
+let pending = false;
+const listeners = new Set<() => void>();
+
+function emit() {
+  for (const l of listeners) l();
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+/** Reads the lists again. A failure keeps what is already shown. */
+export function refreshShoppingList() {
+  if (pending) return;
+  pending = true;
+  listShoppingItems()
+    .then((r) => {
+      items = r.items;
+      loaded = true;
+    })
+    .catch(() => {})
+    .finally(() => {
+      pending = false;
+      emit();
+    });
+}
+
+/** Marks one product at once, then tells the account. The next refresh puts right a write that failed. */
+export function markShoppingItem(id: string, status: "pending" | "added" | "failed") {
+  items = items.map((i) => (i.id === id ? { ...i, status } : i));
+  emit();
+  updateShoppingItem({ id, status }).catch(() => refreshShoppingList());
+}
+
+export function emptyShoppingList(shop: string) {
+  items = items.filter((i) => i.shop !== shop);
+  emit();
+  clearShoppingList({ shop }).catch(() => refreshShoppingList());
+}
+
+/** How many products still wait to be added in a shop. */
+export function waitingIn(list: ShoppingItem[], shop: string): number {
+  return list.filter((i) => i.shop === shop && i.status === "pending").length;
+}
+
+export function useShoppingList() {
+  const list = useSyncExternalStore(subscribe, () => items, () => items);
+  const ready = useSyncExternalStore(subscribe, () => loaded, () => loaded);
+  const refresh = useCallback(() => refreshShoppingList(), []);
+  return { items: list, loaded: ready, refresh };
+}

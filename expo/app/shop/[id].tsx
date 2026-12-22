@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { ShopList, type ShopListHandle } from "@/components/ShopList";
 import {
   type ShopPage,
   type ShopPageDetails,
@@ -58,7 +59,8 @@ function toResult(r: ScoreShopPageOutput): ShopResult | null {
 }
 
 export default function ShopBrowser() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, list } = useLocalSearchParams<{ id: string; list?: string }>();
+  const shopList = useRef<ShopListHandle>(null);
   const shop = shopById(id);
   const insets = useSafeAreaInsets();
   const c = useThemeColors();
@@ -375,10 +377,23 @@ export default function ShopBrowser() {
           }}
           onMoved={moved}
           onDetails={onDetails}
+          onTrolley={(r) => shopList.current?.report(r)}
         />
       ) : (
         <PreviewStandIn shop={shop.name} match={match} looking={looking} />
       )}
+
+      <ShopList
+        ref={shopList}
+        shopId={shop.id}
+        shopName={shop.name}
+        page={page}
+        canFill={shopWebAvailable}
+        startOpen={list === "1"}
+        bottom={insets.bottom + 20}
+        open={(url) => web.current?.open(url)}
+        run={(script) => web.current?.run(script)}
+      />
 
       {match?.swap ? (
         <Pressable

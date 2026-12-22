@@ -1,0 +1,50 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { z } from "zod/v4";
+
+import { apiDelete, apiError, apiGet, apiHandlers, apiPost } from "@/lib/api-route";
+import { AssistantMessage } from "@/lib/api-schemas/assistant";
+
+// The Sláinte agent on the phone: the member's saved chat, one reply per message, and a way to clear it.
+export const Route = createFileRoute("/api/public/app/assistant")({
+  server: {
+    handlers: apiHandlers(
+      apiGet({
+        name: "getAssistantChat",
+        output: z.object({ messages: z.array(AssistantMessage) }),
+        handler: async ({ supabase, userId }) => {
+          const { membershipFor } = await import("@/services/membership.server");
+          if (!(await membershipFor(supabase, userId)).isMember) throw apiError(403, "Members only");
+          const { assistantHistory } = await import("@/services/assistant/assistant.server");
+          return { messages: await assistantHistory(supabase) };
+        },
+      }),
+      apiPost({
+        name: "sendAssistantMessage",
+        input: z.object({ text: z.string().trim().min(1).max(2000) }),
+        output: z.object({ reply: AssistantMessage }),
+        handler: async ({ input, supabase, userId }) => {
+          const { membershipFor } = await import("@/services/membership.server");
+          if (!(await membershipFor(supabase, userId)).isMember) throw apiError(403, "Members only");
+          const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+          const { askAssistant, AssistantUnavailable } = await import("@/services/assistant/assistant.server");
+          try {
+            return { reply: await askAssistant(supabase, supabaseAdmin, userId, input.text) };
+          } catch (error) {
+            if (error instanceof AssistantUnavailable) throw apiError(503, "Assistant unavailable");
+            throw error;
+          }
+        },
+      }),
+      apiDelete({
+        name: "clearAssistantChat",
+        input: z.object({ memory: z.boolean().optional() }),
+        output: z.object({ cleared: z.boolean() }),
+        handler: async ({ input, supabase, userId }) => {
+          const { clearAssistant } = await import("@/services/assistant/assistant.server");
+          await clearAssistant(supabase, userId, input.memory === true);
+          return { cleared: true };
+        },
+      }),
+    ),
+  },
+});
