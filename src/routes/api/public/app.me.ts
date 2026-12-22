@@ -30,6 +30,9 @@ export const Route = createFileRoute("/api/public/app/me")({
           // Removing the account would not stop the yearly payment, so that comes first.
           if (membership.renews) throw apiError(409, "Cancel your yearly membership first");
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+          // The calculator details are tied to the account by id only, so they go with it.
+          const { error: targetsError } = await supabase.from("member_targets").delete().eq("user_id", userId);
+          if (targetsError) throw targetsError;
           const { error } = await supabaseAdmin.auth.admin.deleteUser(userId);
           if (error) throw error;
           return { ok: true };

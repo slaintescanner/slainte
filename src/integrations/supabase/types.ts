@@ -129,6 +129,58 @@ export type Database = {
         }
         Relationships: []
       }
+      member_targets: {
+        Row: {
+          activity: string
+          age: number
+          calories: number
+          carbs_g: number
+          created_at: string
+          fat_g: number
+          goal: string
+          height_cm: number
+          meals: number
+          protein_g: number
+          sex: string
+          updated_at: string
+          user_id: string
+          weight_kg: number
+        }
+        ComputedFields: never
+        Insert: {
+          activity: string
+          age: number
+          calories: number
+          carbs_g: number
+          created_at?: string
+          fat_g: number
+          goal: string
+          height_cm: number
+          meals?: number
+          protein_g: number
+          sex: string
+          updated_at?: string
+          user_id?: string
+          weight_kg: number
+        }
+        Update: {
+          activity?: string
+          age?: number
+          calories?: number
+          carbs_g?: number
+          created_at?: string
+          fat_g?: number
+          goal?: string
+          height_cm?: number
+          meals?: number
+          protein_g?: number
+          sex?: string
+          updated_at?: string
+          user_id?: string
+          weight_kg?: number
+        }
+        Relationships: []
+      }
       nura_additives: {
         Row: {
           ai_allowed_claims: string

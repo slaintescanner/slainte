@@ -90,7 +90,7 @@ function SignedIn({ email }: { email: string | null }) {
         Member tools
       </Text>
       <View className="mx-margin mb-group overflow-hidden rounded-card bg-card">
-        <MenuRow label="Protein calculator" onPress={() => router.push("/plus/protein")} />
+        <MenuRow label="Calorie and macro calculator" onPress={() => router.push("/plus/macros")} />
         <MenuRow label="Step counter" onPress={() => router.push("/plus/steps")} last />
       </View>
       <View className="mx-margin mb-group gap-item rounded-card bg-card p-inset">

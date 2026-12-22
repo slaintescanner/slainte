@@ -136,6 +136,21 @@ export function getMyInsights(): Promise<GetMyInsightsOutput> {
   return api.get<GetMyInsightsOutput>(`/api/public/app/insights`).then((data) => _knownEnums(data, {"props":{"bands":{"items":{"props":{"band":{"enum":["Excellent","Good","Poor","Bad"]}}}}}}) as GetMyInsightsOutput);
 }
 
+export interface GetMyTargetsOutput {
+  details: {
+    sex: "female" | "male" | "__unknown__";
+    age: number;
+    heightCm: number;
+    weightKg: number;
+    activity: "sedentary" | "light" | "moderate" | "very" | "__unknown__";
+    goal: "lose" | "maintain" | "gain" | "__unknown__";
+    meals: number;
+  } | null;
+}
+export function getMyTargets(): Promise<GetMyTargetsOutput> {
+  return api.get<GetMyTargetsOutput>(`/api/public/app/targets`).then((data) => _knownEnums(data, {"props":{"details":{"anyOf":{"object":{"props":{"sex":{"enum":["female","male"]},"activity":{"enum":["sedentary","light","moderate","very"]},"goal":{"enum":["lose","maintain","gain"]}}}}}}}) as GetMyTargetsOutput);
+}
+
 export interface GetProductInput {
   barcode: string;
   scanned?: boolean;
@@ -346,6 +361,25 @@ export interface SaveMyScanOutput {
 }
 export function saveMyScan(input: SaveMyScanInput): Promise<SaveMyScanOutput> {
   return api.post<SaveMyScanOutput>(`/api/public/app/scans`, input);
+}
+
+export interface SaveMyTargetsInput {
+  sex: "female" | "male";
+  age: number;
+  heightCm: number;
+  weightKg: number;
+  activity: "sedentary" | "light" | "moderate" | "very";
+  goal: "lose" | "maintain" | "gain";
+  meals: number;
+}
+export interface SaveMyTargetsOutput {
+  calories: number;
+  proteinG: number;
+  carbsG: number;
+  fatG: number;
+}
+export function saveMyTargets(input: SaveMyTargetsInput): Promise<SaveMyTargetsOutput> {
+  return api.put<SaveMyTargetsOutput>(`/api/public/app/targets`, input);
 }
 
 export interface ScoreLabelPhotosInput {

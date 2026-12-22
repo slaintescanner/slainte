@@ -399,6 +399,90 @@
       }
     },
     {
+      "name": "getMyTargets",
+      "method": "GET",
+      "path": "/api/public/app/targets",
+      "file": "src/routes/api/public/app.targets.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "details": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "sex": {
+                    "type": "string",
+                    "enum": [
+                      "female",
+                      "male"
+                    ]
+                  },
+                  "age": {
+                    "type": "integer",
+                    "minimum": 18,
+                    "maximum": 100
+                  },
+                  "heightCm": {
+                    "type": "number",
+                    "minimum": 120,
+                    "maximum": 230
+                  },
+                  "weightKg": {
+                    "type": "number",
+                    "minimum": 30,
+                    "maximum": 250
+                  },
+                  "activity": {
+                    "type": "string",
+                    "enum": [
+                      "sedentary",
+                      "light",
+                      "moderate",
+                      "very"
+                    ]
+                  },
+                  "goal": {
+                    "type": "string",
+                    "enum": [
+                      "lose",
+                      "maintain",
+                      "gain"
+                    ]
+                  },
+                  "meals": {
+                    "type": "integer",
+                    "minimum": 3,
+                    "maximum": 5
+                  }
+                },
+                "required": [
+                  "sex",
+                  "age",
+                  "heightCm",
+                  "weightKg",
+                  "activity",
+                  "goal",
+                  "meals"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "details"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "getProduct",
       "method": "GET",
       "path": "/api/public/app/product/$barcode",
@@ -1471,6 +1555,97 @@
         },
         "required": [
           "saved"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "saveMyTargets",
+      "method": "PUT",
+      "path": "/api/public/app/targets",
+      "file": "src/routes/api/public/app.targets.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "sex": {
+            "type": "string",
+            "enum": [
+              "female",
+              "male"
+            ]
+          },
+          "age": {
+            "type": "integer",
+            "minimum": 18,
+            "maximum": 100
+          },
+          "heightCm": {
+            "type": "number",
+            "minimum": 120,
+            "maximum": 230
+          },
+          "weightKg": {
+            "type": "number",
+            "minimum": 30,
+            "maximum": 250
+          },
+          "activity": {
+            "type": "string",
+            "enum": [
+              "sedentary",
+              "light",
+              "moderate",
+              "very"
+            ]
+          },
+          "goal": {
+            "type": "string",
+            "enum": [
+              "lose",
+              "maintain",
+              "gain"
+            ]
+          },
+          "meals": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 5
+          }
+        },
+        "required": [
+          "sex",
+          "age",
+          "heightCm",
+          "weightKg",
+          "activity",
+          "goal",
+          "meals"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "calories": {
+            "type": "number"
+          },
+          "proteinG": {
+            "type": "number"
+          },
+          "carbsG": {
+            "type": "number"
+          },
+          "fatG": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "calories",
+          "proteinG",
+          "carbsG",
+          "fatG"
         ],
         "additionalProperties": false
       }
@@ -2804,13 +2979,15 @@
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
     "src/lib/api-schemas/assistant.ts": "sha256:17b59f72e1252b2101d170865f433df5239a1c56bb35aa4490bc8777c4b41bdd",
     "src/lib/api-schemas/product.ts": "sha256:91e084a67ba697ce45941b92865de5b622243a7326efe3dad1263454491f3273",
+    "src/lib/api-schemas/targets.ts": "sha256:c368ef9d99368485ec1212f552b9cb2143d2b2de697289f659dab2e1f61666ba",
+    "src/lib/macro-calculator.ts": "sha256:9674da74d8bc41c42b820c7f4735c650eb481d85bd6cb9365d8513b8bf94dae0",
     "src/lib/stripe.server.ts": "sha256:258a194fdd3f677474a94db315c824a5e442488b09b95a6efc506f6a917730dd",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
     "src/routes/api/public/app.assistant.ts": "sha256:69268dd696b2276ae0d6820c250d79ed965f64e3351bc6fff2c6d4f3fc50d505",
     "src/routes/api/public/app.insights.ts": "sha256:60ad8035d9b674980ef4d90f7411e8483874ea0100946e618af8268023804f6b",
     "src/routes/api/public/app.label-photo.ts": "sha256:420fc2dc14946e29d6f1e51eead0525993041203b96287a03376d86cf7336f99",
     "src/routes/api/public/app.links.ts": "sha256:23ffae052a02d3e4b36ae1d0f70a5408719904fa4a2b02175e82564e9adf7f9b",
-    "src/routes/api/public/app.me.ts": "sha256:817601eb1d8f86b5c2ef1b8de331753d5651e459dc895330aafc24c6c9017162",
+    "src/routes/api/public/app.me.ts": "sha256:76d939b17ee5ad27eda206819778b1015a1e9f400fdf26f5e6238c1fda96cee8",
     "src/routes/api/public/app.my-swaps.ts": "sha256:65e0af7fb1fd78e5e900bfb3d8cce3aa7cd6d5fdd2ee13898adf1e860a07bb90",
     "src/routes/api/public/app.product.$barcode.ts": "sha256:65418545d788bc6ec4dfe546627726b4757c07ea391ef23d4fdb945d76b7790b",
     "src/routes/api/public/app.scans.$id.ts": "sha256:83149a12bb8c5cceaa210294d596b584fa48be389fbd7e8b5de7d31f6df72a8c",
@@ -2822,6 +2999,7 @@
     "src/routes/api/public/app.shopping-list.$id.ts": "sha256:6da7fc1143f36ab92f9473eecbefd945e186d087b2f6b4a45a3106517e01dccf",
     "src/routes/api/public/app.shopping-list.ts": "sha256:2e13d92d02f513579022f26ab5e3d0bf3cae8153fd97f8c85362a67017594ebd",
     "src/routes/api/public/app.swaps.$barcode.ts": "sha256:39c66bd38f3ec81649a361b87efa121a42b481ac3ca2c04d9175a41531afb6d6",
+    "src/routes/api/public/app.targets.ts": "sha256:d6017c04cad48164baf89a4603afa85e214205fbe9473101a79aefaf04ff2793",
     "src/routes/api/public/payments/webhook.ts": "sha256:5e86d69770e360c54b53bfb68d0605674b455776109d8e7cd137c38dbd251896",
     "src/routes/api/public/score-card.ts": "sha256:b5ca95b87d585e906e806c41b39a865251a3e6cb49a056d4d42e7a45f225358d",
     "src/routes/api/public/swaps.$barcode.ts": "sha256:fdcebbedd559a93b05d0dfec006a35b22651e4995476c9bf68731d01c725d7f5",
