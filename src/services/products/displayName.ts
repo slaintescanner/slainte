@@ -45,6 +45,8 @@ const VERIFIED_FLAVOUR_TITLES: Record<string, string> = {
   "2000000000077": "Gluten Free Porridge Oats",
   "2000000000084": "Organic Overnight Oats",
   "2000000000091": "Gluten Free Bread Mix",
+  "5099749001817": "Goats Milk",
+  "5099649004505": "Whole Milk Cottage Cheese",
 };
 
 function bare(part: string): string {

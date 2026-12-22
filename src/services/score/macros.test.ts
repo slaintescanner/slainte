@@ -75,6 +75,7 @@ test("a can of kombucha reads as a 330 ml drink", () => {
 
 test("kefir bottles are drinks, kefir powder and yoghurts are not", () => {
   assert.equal(isDrinkProduct({ name: "Kefir strawberry", nutriments: { categoryTags: ["kefir"] } }), true);
+  assert.equal(isDrinkProduct({ name: "Organic Peach Kefir", nutriments: { categoryTags: ["kefir yogurts", "yogurts"] } }), false);
   assert.equal(isDrinkProduct({ name: "Kefir starter powder", nutriments: { categoryTags: ["kefir"] } }), false);
   assert.equal(isDrinkProduct({ name: "Greek yoghurt", nutriments: { categoryTags: ["yogurts"] } }), false);
 });

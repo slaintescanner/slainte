@@ -276,14 +276,26 @@ export function isLiveFermentedDrink(product: Product): boolean {
 }
 
 /** Beverage detection for records that arrive with no category of their own. */
+const YOGURT_PATTERN = /\byog(?:h)?urts?\b|\bquark\b|\bskyr\b|\bfromage\s+frais\b/i;
+
+/**
+ * A pot eaten with a spoon: the name or the shelf says yogurt and nothing says
+ * drink. "Latte" or "kefir" in such a name is a flavour or a culture, not a drink.
+ */
+function isSpoonableYogurt(product: Product): boolean {
+  const name = [product.name, product.brand].filter(Boolean).join(" ");
+  const shelf = [product.category ?? "", ...(product.nutriments.categoryTags ?? [])].join(" ");
+  if (/drink/i.test(name) || /drink|beverage/i.test(shelf)) return false;
+  return YOGURT_PATTERN.test(name) || YOGURT_PATTERN.test(shelf);
+}
+
 function looksLikeBeverage(product: Product): boolean {
+  if (isSpoonableYogurt(product)) return false;
   return (
     BEVERAGE_NAME_PATTERN.test([product.name, product.brand].filter(Boolean).join(" ")) ||
     isLiveFermentedDrink(product)
   );
 }
-
-const YOGURT_PATTERN = /\byog(?:h)?urts?\b|\bquark\b|\bskyr\b|\bfromage\s+frais\b/i;
 
 /** A heavily engineered yogurt cannot use protein to offset two artificial sweeteners. */
 function isDoubleSweetenedProcessedYogurt(

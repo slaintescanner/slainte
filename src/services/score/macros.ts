@@ -114,6 +114,8 @@ export function isDrinkProduct(
   const tags = product.nutriments.categoryTags ?? [];
   if (NOT_A_DRINK.test(product.name) || tags.some((t) => /powder|preparations? only|dried/i.test(t))) return false;
   if (tags.some((t) => /\bbars?\b|yog(?:h)?urts?\b|desserts?\b/i.test(t)) && !/kefir|drink/i.test(product.name)) return false;
+  // A kefir pot eaten with a spoon is filed as a kefir yogurt; only the bottles are drinks.
+  if (tags.some((t) => /kefir yog(?:h)?urts?\b/i.test(t)) && !/drink/i.test(product.name)) return false;
   // "plant based foods and beverages" style umbrella tags cover cereals too.
   const specific = tags.filter((t) => !/foods and (?:beverages|drinks)|beverages preparations/i.test(t));
   if (specific.some((t) => DRINK_TAG.test(t))) return true;
