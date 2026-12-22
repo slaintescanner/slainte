@@ -35,7 +35,7 @@ function AssistantPage() {
             <ComingSoon />
           </div>
           <p className="mt-4 text-center text-sm text-muted-foreground">
-            The assistant is in the Sláinte phone app for now. It isn't answering on the website yet.
+            The assistant is still being finished. It isn't answering yet, here or in the phone app.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             {prompts.map((p) => (
