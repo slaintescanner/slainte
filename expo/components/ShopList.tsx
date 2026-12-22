@@ -1,6 +1,6 @@
 import { SymbolView } from "expo-symbols";
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
-import { ActivityIndicator, FlatList, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, FlatList, Pressable, Text, useWindowDimensions, View } from "react-native";
 
 import { Button } from "@/components/ui/Button";
 import { bandColor, bandInk } from "@/lib/bands";
@@ -41,6 +41,11 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
   const items = all.filter((i) => i.shop === shopId);
   const waiting = items.filter((i) => i.status === "pending");
   const fillable = waiting.filter((i) => shopProductId(i.url) !== null);
+  const { height } = useWindowDimensions();
+  // Products Sláinte can add come first, then the ones to pick, then what is already done.
+  const rank = (i: ShoppingItem) => (i.status === "added" ? 3 : i.status === "failed" ? 2 : shopProductId(i.url) === null ? 1 : 0);
+  const rows = [...items].sort((a, b) => rank(a) - rank(b));
+  const picks = waiting.length - fillable.length;
   const [shown, setShown] = useState(startOpen);
   const [filling, setFilling] = useState(false);
   const [note, setNote] = useState<string | null>(null);
@@ -135,9 +140,18 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
           style={{ bottom: bottom + 64 + 10, ...barShadow }}
         >
           <View className="min-h-[44px] flex-row items-center">
-            <Text accessibilityRole="header" className="flex-1 text-[18px] font-extrabold text-foreground">
-              Your list
-            </Text>
+            <View className="flex-1">
+              <Text accessibilityRole="header" className="text-[18px] font-extrabold text-foreground">
+                Your list
+              </Text>
+              <Text className="text-[13px] text-muted-foreground">
+                {waiting.length === 0
+                  ? "All done"
+                  : [fillable.length > 0 ? `${fillable.length} ready to add` : null, picks > 0 ? `${picks} to pick yourself` : null]
+                      .filter(Boolean)
+                      .join(", ")}
+              </Text>
+            </View>
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Clear this list"
@@ -151,9 +165,9 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
             </Pressable>
           </View>
           <FlatList
-            data={items}
+            data={rows}
             keyExtractor={(i) => i.id}
-            style={{ maxHeight: 232 }}
+            style={{ maxHeight: Math.max(232, Math.round(height * 0.42)) }}
             renderItem={({ item }) => {
               const active = filling && job.current?.item.id === item.id;
               const look = shopProductId(item.url) === null;
@@ -170,6 +184,7 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
                     setShown(false);
                   }}
                   className="min-h-[52px] flex-row items-center gap-item border-t border-border py-stack active:opacity-70"
+                  style={{ opacity: item.status === "added" ? 0.55 : 1 }}
                 >
                   {active ? (
                     <ActivityIndicator color={c.primary} />
