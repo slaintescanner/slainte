@@ -2822,7 +2822,7 @@
     "src/services/assistant/shoppingList.server.ts": "sha256:40bbf1f136ccf29f0ab0bbb8322a5f0e5799dcff24ee0834af7e2644d3e12d95",
     "src/services/insights.server.ts": "sha256:b80404fd2107de1dc45ab2c0524792a31b1781f94347bd6ba4311c39c3542d75",
     "src/services/membership.server.ts": "sha256:5cc0390dddbbacade76e0c24e06eba3bd4867594ca4ec8b37524d806e8a569a4",
-    "src/services/products/displayName.ts": "sha256:c05c71fde039c6ced9421b0ab2fe5482eb54a904ea738444f4936251c142e188",
+    "src/services/products/displayName.ts": "sha256:a1b818812dcf81616b5a7d106a2d367d388c74edc413e9bc59acd89d9adfa5d9",
     "src/services/products/irish.ts": "sha256:06b602d3a142d0bf71c4f366c4e34765a07644654a949e06e1e93533b3bebc59",
     "src/services/products/labelRead.server.ts": "sha256:b936f530027fd2f5ed06fe335f6e7eb071ebeca2305376c569f540f85ae63bcd",
     "src/services/products/labelSubmission.ts": "sha256:4f53d6406ba3fca9978047defd4101818913f6f27fcd0e909bf6e9a335277efd",
