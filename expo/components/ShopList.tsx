@@ -40,6 +40,7 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
   const { items: all, refresh } = useShoppingList();
   const items = all.filter((i) => i.shop === shopId);
   const waiting = items.filter((i) => i.status === "pending");
+  const fillable = waiting.filter((i) => shopProductId(i.url) !== null);
   const [shown, setShown] = useState(startOpen);
   const [filling, setFilling] = useState(false);
   const [note, setNote] = useState<string | null>(null);
@@ -68,15 +69,18 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
     watchdog.current = setTimeout(() => stop(`${shopName} took too long with that product. Tap Fill trolley to carry on.`), PATIENCE_MS);
   };
   const next = () => {
-    const item = latest.current.find((i) => i.status === "pending" && !done.current.has(i.id));
-    if (!item) return stop(`Done. Open your ${shopName} trolley to check it before you pay.`);
-    done.current.add(item.id);
-    const product = shopProductId(item.url);
-    if (!product) {
-      markShoppingItem(item.id, "failed");
-      return next();
+    // A name to look for has no Add button to press: it stays for the shopper to pick.
+    const item = latest.current.find((i) => i.status === "pending" && !done.current.has(i.id) && shopProductId(i.url) !== null);
+    if (!item) {
+      const left = latest.current.filter((i) => i.status === "pending" && shopProductId(i.url) === null).length;
+      return stop(
+        left > 0
+          ? `Done. ${left} left to pick yourself: tap each one to find it in ${shopName}.`
+          : `Done. Open your ${shopName} trolley to check it before you pay.`,
+      );
     }
-    job.current = { item, product, phase: "opening" };
+    done.current.add(item.id);
+    job.current = { item, product: shopProductId(item.url) ?? "", phase: "opening" };
     guard();
     open(item.url);
   };
@@ -152,21 +156,29 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
             style={{ maxHeight: 232 }}
             renderItem={({ item }) => {
               const active = filling && job.current?.item.id === item.id;
+              const look = shopProductId(item.url) === null;
               return (
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel={`${item.name}, ${item.status === "added" ? "in your trolley" : item.status === "failed" ? "not found" : "to add"}. Open its page`}
+                  accessibilityLabel={`${item.name}, ${item.status === "added" ? (look ? "ticked off" : "in your trolley") : item.status === "failed" ? "not found" : look ? "to pick" : "to add"}. ${look ? `Find it in ${shopName}` : "Open its page"}`}
                   disabled={filling}
-                  onPress={() => open(item.url)}
+                  onPress={() => {
+                    open(item.url);
+                    if (!look) return;
+                    // The shop's results are underneath: tick it off and step out of the way.
+                    if (item.status !== "added") markShoppingItem(item.id, "added");
+                    setShown(false);
+                  }}
                   className="min-h-[52px] flex-row items-center gap-item border-t border-border py-stack active:opacity-70"
                 >
                   {active ? (
                     <ActivityIndicator color={c.primary} />
                   ) : (
                     <SymbolView
-                      {...symbolProps(item.status === "added" ? "checkmark.circle" : item.status === "failed" ? "xmark.circle" : "plus.circle", {
-                        android: item.status === "added" ? "check_circle" : item.status === "failed" ? "cancel" : "add_circle",
-                      })}
+                      {...symbolProps(
+                        item.status === "added" ? "checkmark.circle" : look ? "magnifyingglass" : item.status === "failed" ? "xmark.circle" : "plus.circle",
+                        { android: item.status === "added" ? "check_circle" : look ? "search" : item.status === "failed" ? "cancel" : "add_circle" },
+                      )}
                       tintColor={item.status === "added" ? c.primary : c.mutedForeground}
                       size={22}
                     />
@@ -175,7 +187,9 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
                     <Text numberOfLines={2} className="text-[15px] font-semibold text-foreground" style={{ lineHeight: 20 }}>
                       {item.name}
                     </Text>
-                    {item.status === "failed" ? (
+                    {look && item.status !== "added" ? (
+                      <Text className="text-[13px] text-muted-foreground">Tap to pick one in {shopName}</Text>
+                    ) : item.status === "failed" ? (
                       <Text className="text-[13px] text-muted-foreground">No Add button on its page. Tap to look.</Text>
                     ) : item.brand ? (
                       <Text numberOfLines={1} className="text-[13px] text-muted-foreground">
@@ -205,9 +219,9 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
             <Button variant="tinted" className="mt-item rounded-full" onPress={() => stop(null)}>
               Stop
             </Button>
-          ) : waiting.length > 0 ? (
+          ) : fillable.length > 0 ? (
             <Button className="mt-item rounded-full" onPress={start}>
-              {`Fill trolley (${waiting.length})`}
+              {`Fill trolley (${fillable.length})`}
             </Button>
           ) : null}
         </View>
