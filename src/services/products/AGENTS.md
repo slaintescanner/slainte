@@ -7,3 +7,4 @@
 - Shop pages with a nutrition table and no ingredient list score only when shopPlainFood.ts names the single ingredient from a strict end-of-name match; this keeps the shared scoring gate intact for mixed or flavoured foods.
 - Headings for products scored from a shop page go through shopTitle.ts (display only); scoring and matching keep the shop's full name, so shortening can never change a score or a match.
 - Label photos on shop pages are read in shopImageLabel.server.ts from addresses filtered by shopImages.ts; the model's provider fetches them, the server never does, and only printed text is copied, so no address a caller sends is fetched from our server and nothing is guessed.
+- A product scored on request and added to a person's history is a scan: stamp `last_scanned_at` on its row as `recordScan` does, so an older row gets the label-led copy (`usesDynamicCopy`) instead of the older rule lines.

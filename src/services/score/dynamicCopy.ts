@@ -16,11 +16,23 @@ export function usesDynamicCopy(product: Product): boolean {
   return [product.createdAt, product.lastScannedAt].some((t) => !!t && Date.parse(t) >= from);
 }
 
+/** Drops bracketed sub-lists whole, however deeply they nest, so "Yogurt (92%) [Milk, Cultures (A, B)]" reads "Yogurt". */
+function withoutBrackets(text: string): string {
+  let out = "";
+  let depth = 0;
+  for (const c of text) {
+    if (c === "(" || c === "[") depth++;
+    else if (c === ")" || c === "]") depth = Math.max(0, depth - 1);
+    else if (depth === 0) out += c;
+  }
+  return out;
+}
+
 /** Top-level label ingredients, sub-lists and percentages stripped. */
 export function leadingIngredients(text: string | undefined): string[] {
   if (!text) return [];
   // Pack text after the list (allergy box, maker address, phone) is not an ingredient.
-  const end = text.search(/\b(?:allergens?\s*(?:advice)?\s*:?|tel\s*:|contains\s*:|may contain|gluten free\s*\/|store in|best before)/i);
+  const end = text.search(/\b(?:allerg(?:y|ens?)\s*(?:advice)?\s*:?|tel\s*:|contains\s*:|may contain|gluten free\s*\/|store in|best before)/i);
   if (end > 0) text = text.slice(0, end);
   const parts: string[] = [];
   let depth = 0;
@@ -36,9 +48,8 @@ export function leadingIngredients(text: string | undefined): string[] {
   }
   return parts
     .map((p) =>
-      p
+      withoutBrackets(p)
         .replace(/^\s*ingredients?\s*:/i, "")
-        .replace(/[([].*?[)\]]/g, "")
         .replace(/\d+(?:[.,]\d+)?\s*%/g, "")
         .replace(/&/g, " and ")
         .replace(/[*.:_]/g, "")
@@ -83,6 +94,17 @@ function labelFacts(product: Product) {
   return { all, lead, text, label, palm: /\bpalm(?:\s+kernel)?\s+(?:oil|fat)\b/.test(ingredientLabel) };
 }
 
+/** The sugar the label itself lists as an ingredient, in the label's own words, if it lists one. */
+function addedSugar(all: string[], label: string): string | null {
+  const found = all.find((item) => printable(item) && /\b(?:sugar|honey|syrup)\b/.test(item) && !/\b(?:free|no|reduced)\b/.test(item));
+  if (found) return found.replace(/^organic /, "");
+  // Sugar inside a compound ingredient's brackets is still sugar in the recipe.
+  const claims = /\b(?:no|without|free from)\s+(?:added\s+)?sugars?\b|\bsugar[- ]free\b/g;
+  return /\b(?:cane sugar|brown sugar|sugar|honey|[a-z]+ syrup)\b/.exec(label.replace(claims, ""))?.[0] ?? null;
+}
+
+const FRUIT = /\b(strawberr(?:y|ies)|raspberr(?:y|ies)|blueberr(?:y|ies)|peach(?:es)?|mango|cherr(?:y|ies)|apricots?|bananas?|passion fruit|rhubarb|lemon|coconut)\b/;
+
 /** A one-liner written from this product's own label, or null to fall back. */
 export function dynamicOneLiner(product: Product, score: SláinteScoreResult): string | null {
   if (score.criticalFlag) return null;
@@ -118,18 +140,37 @@ export function dynamicOneLiner(product: Product, score: SláinteScoreResult): s
     return num(n.salt100g) && n.salt100g >= 1.5
       ? "Spuds with a salty crunch. A sharing bag can be fairly optimistic naming."
       : "Spuds and seasoning for a bit of crunch. Still a bag of crisps, mind.";
-  if (/\b(?:yogurt|yoghurt|kefir)\b/.test(text) && /\bmilk\b/.test(lead.join(" ")))
-    return score.sweetenerCount > 0
-      ? "Milk at the heart of it, with a sweetener doing some of the flavour work."
-      : `Milk in this one${tail}. ${/\b(?:strawberry|raspberry|blueberry|peach)\b/.test(label) ? "Fruit in the mix for the spoonful." : "A handy spoonful for breakfast."}`;
+  const sugar = addedSugar(all, label);
+  if (/\b(?:yogurt|yoghurt|kefir)\b/.test(text) && /\b(?:milk|yogurt|yoghurt)\b/.test(lead.join(" "))) {
+    if (score.sweetenerCount > 0) return "Milk at the heart of it, with a sweetener doing some of the flavour work.";
+    const fruit = lead.find((item) => FRUIT.test(item))?.replace(/^organic /, "") ?? FRUIT.exec(label)?.[0];
+    if (sugar) return `${fruit ? `${cap(lead[0]!)} with ${fruit}` : cap(joinList(lead.slice(0, 2)))}, sweetened with ${sugar}${tail}.`;
+    if (fruit) return `${cap(lead[0]!)} with ${fruit} and no sugar added on the label${tail}.`;
+    return num(n.protein100g) && n.protein100g >= 8
+      ? `${cap(joinList(lead.slice(0, 2)))}, with ${g(n.protein100g)} of protein per 100 g and no sugar added${tail}.`
+      : `${cap(joinList(lead.slice(0, 2)))}, with no sugar added on the label${tail}.`;
+  }
   if (num(n.sugars100g) && n.sugars100g >= 22.5)
     return lead.length >= 2
       ? `${cap(joinList(lead.slice(0, 2)))} in this one. Fairly sweet at ${g(n.sugars100g)} of sugar per 100 g.`
       : `${g(n.sugars100g)} of sugar per 100 g in this one. A small helping is the way to go.`;
   if (/\b(?:bread|loaf)\b/.test(text) && /\bflour\b/.test(lead.join(" ")))
     return `${cap(joinList(lead.slice(0, 2)))} for the toast or sandwich${tail}.`;
-  if (lead.length >= 1)
-    return `${cap(joinList(lead.slice(0, 2)))} at the heart of this one${tail}.`;
+  if (lead.length >= 1) {
+    // Say the one thing the label makes worth saying, rather than a filler ending.
+    const fact =
+      num(n.protein100g) && n.protein100g >= 10
+        ? `with ${g(n.protein100g)} of protein per 100 g`
+        : sugar && !lead.some((item) => item.endsWith(sugar))
+          ? `sweetened with ${sugar}`
+          : num(n.saturatedFat100g) && n.saturatedFat100g >= 5
+            ? `with ${g(n.saturatedFat100g)} of saturated fat per 100 g`
+            : all.length <= 5 && score.additives.length === 0 && !sugar
+              ? `with only ${all.length} ingredients on the label`
+              : null;
+    if (fact) return `${cap(joinList(lead))}, ${fact}${tail}.`;
+    return `${cap(joinList(lead.slice(0, 2)))} ${lead.length === 1 ? "leads" : "lead"} the label${tail}.`;
+  }
   return "The label has a bit going on. The breakdown below is worth a look.";
 }
 

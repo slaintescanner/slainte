@@ -30,3 +30,20 @@ test("no label means no dynamic copy", () => {
   assert.equal(dynamicOneLiner(bare, score), null);
   assert.equal(dynamicSummary(bare, score), null);
 });
+
+test("a compound ingredient with nested brackets is named, and its sugar is not missed", () => {
+  const pot: Product = {
+    ...oats, barcode: "0000000000009", name: "High Protein Vanilla Latte Yogurt",
+    ingredientsText: "Strained Yogurt (92%) [Skimmed Milk, Cultures (L. Bulgaricus, S. Thermophilus)], Vanilla Latte (7%) [Water, Coffee Infusion (Water, Coffee), Sugar, Gelling Agent Pectin]",
+    nutriments: { energyKcal100g: 69, fat100g: 0, saturatedFat100g: 0, carbohydrates100g: 8, sugars100g: 6.9, protein100g: 8.9, salt100g: 0.08 },
+  };
+  const line = dynamicOneLiner(pot, calculateFoodScore(pot));
+  assert.equal(line, "Strained yogurt and vanilla latte, sweetened with sugar.");
+  assert.match(dynamicSummary(pot, calculateFoodScore(pot)) ?? "", /^Made with strained yogurt and vanilla latte/);
+});
+
+test("a plain cultured milk says no sugar is added only when the label lists none", () => {
+  const kefir: Product = { ...oats, barcode: "0000000000010", name: "Natural Kefir", ingredientsText: "Organic Skimmed Milk, Cultures",
+    nutriments: { energyKcal100g: 40, fat100g: 0.2, saturatedFat100g: 0.1, carbohydrates100g: 4, sugars100g: 3, protein100g: 4.7, salt100g: 0.1 } };
+  assert.equal(dynamicOneLiner(kefir, calculateFoodScore(kefir)), "Organic skimmed milk and cultures, with no sugar added on the label.");
+});
