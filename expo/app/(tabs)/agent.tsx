@@ -28,7 +28,7 @@ import { useThemeColors } from "@/lib/theme";
 
 type Message = GetAssistantChatOutput["messages"][number];
 
-/** Off while the agent is being finished (owner: "blur it out on the app"). Flip to bring the chat back. */
+/** Off while the agent is being finished (owner: "just have it coming soon in the app"). Flip to bring the chat back. */
 const AGENT_LIVE: boolean = false;
 
 const STARTERS = [
