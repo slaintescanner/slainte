@@ -138,7 +138,16 @@ export default function ProductScreen() {
             <Text className="text-center text-[13px] text-muted-foreground">Barcode {barcode}</Text>
           </View>
         ) : (
-          <Ready product={state.product} swaps={swaps} onShare={share} />
+          <Ready
+            product={state.product}
+            swaps={swaps}
+            onShare={share}
+            onSaved={(p) => {
+              setState({ status: "ready", product: p });
+              rememberProduct(p);
+              void recordScan({ barcode: p.barcode, name: p.name, brand: p.brand, imageUrl: p.imageUrl, score: p.score, band: p.band });
+            }}
+          />
         )}
       </ScrollView>
     </>
@@ -172,7 +181,17 @@ function BetterSwap({ barcode, data }: { barcode: string; data: GetSwapsOutput }
   );
 }
 
-function Ready({ product: p, swaps, onShare }: { product: Product; swaps: GetSwapsOutput | null; onShare: (p: Product) => void }) {
+function Ready({
+  product: p,
+  swaps,
+  onShare,
+  onSaved,
+}: {
+  product: Product;
+  swaps: GetSwapsOutput | null;
+  onShare: (p: Product) => void;
+  onSaved: (p: Product) => void;
+}) {
   // A copy kept on the phone by an older version, or an older server, carries none of these.
   const breakdown = p.breakdown ?? null;
   const tally = p.tally ?? null;
@@ -211,6 +230,13 @@ function Ready({ product: p, swaps, onShare }: { product: Product; swaps: GetSwa
           ) : null}
         </View>
       </View>
+
+      {/* Medicines are never scored, so no photo is asked for. */}
+      {p.score === null && p.kind !== "care" ? (
+        <View className="mt-inset px-margin">
+          <LabelPhotos barcode={p.barcode} known onSaved={onSaved} />
+        </View>
+      ) : null}
 
       {breakdown ? (
         <FoodBreakdown breakdown={breakdown} summary={p.summary} flagged={p.flagged} />

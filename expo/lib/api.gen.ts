@@ -354,6 +354,7 @@ export interface ScoreLabelPhotosInput {
    * @maxItems 3
    */
   images: string[];
+  front?: string;
 }
 export interface ScoreLabelPhotosOutput {
   status: "saved" | "unread" | "__unknown__";
