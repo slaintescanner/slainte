@@ -14,6 +14,17 @@ import { plainCosmeticSummary } from "./cosmeticPlainSummary";
 const PRODUCT_SUMMARIES: Record<string, string> = {
   "8722700479475":
     "Made with 78% rapeseed oil, eggs and vinegar, with two additives and very little sugar; at 79 g of fat, 6.2 g of saturated fat and 1.2 g of salt per 100 g, a dollop on the sandwich goes a long way.",
+  // Glenisk range, written from the Tesco pack labels.
+  "5099749001817":
+    "One ingredient: goats milk. Per 100 ml it has 3.5 g of protein, 3.8 g of fat and 4.9 g of the milk's own sugar, with nothing added.",
+  "5099649004505":
+    "Whole milk, skimmed milk and cream, set with live cultures and seasoned with salt. Per 100 g it has 12.6 g of protein, 7 g of fat and 2 g of sugar, with no thickeners or additives. Contains milk.",
+  "label-glenisk-high-protein-vanilla-latte-220g":
+    "92% strained yogurt made from skimmed milk, with a 7% vanilla latte layer of coffee, sugar, caramel syrup and added caffeine, set with pectin. Per 100 g it has 8.9 g of protein, 6.9 g of sugar and no fat. Contains milk.",
+  "label-glenisk-organic-creme-fraiche-225g":
+    "Just organic whole milk, organic cream and two live cultures, with no thickeners. It is cream, so there is 22 g of fat and 13 g of saturated fat per 100 g, and a spoonful in a sauce goes a long way. Contains milk.",
+  "label-glenisk-organic-peach-kefir-400g":
+    "Organic skimmed milk and live cultures with 8% organic peach, cane sugar, maize starch and a natural flavouring. Per 100 g it has 4.7 g of protein, 9.7 g of sugar and almost no fat. Contains milk.",
   // Glenisk High Protein Strawberry 215 g, label from glenisk.com.
   "5099649004468":
     "91% strained yogurt made from skimmed milk, with an 8% strawberry layer thickened with pectin and guar gum. Per 100 g it has 9.4 g of protein, 6.6 g of sugar and no fat. Contains milk.",

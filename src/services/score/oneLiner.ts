@@ -38,6 +38,13 @@ const PRODUCT_LINE_OVERRIDES: Record<string, string> = {
   // Nestle Quality Street.
   "8445291609181":
     "Someone in the house always gets to the purple ones first. Sure you'll be left with the toffees by Christmas night.",
+  // Glenisk range, written from the Tesco pack labels.
+  "5099749001817": "Fresh goats milk and nothing else in the carton.",
+  "5099649004505": "Milk, cream, a pinch of salt and live cultures, with 12.6 g of protein per 100 g.",
+  "label-glenisk-high-protein-vanilla-latte-220g":
+    "About 20 g of protein a pot, with real coffee, added caffeine and some sugar in the latte layer.",
+  "label-glenisk-organic-creme-fraiche-225g": "Organic milk, cream and cultures. Rich stuff, so a spoonful does the job.",
+  "label-glenisk-organic-peach-kefir-400g": "Fat free organic kefir with real peach, sweetened with cane sugar.",
   // Glenisk High Protein Strawberry, label from glenisk.com.
   "5099649004468":
     "Strained Irish yogurt with 20 g of protein a pot, and a little sugar in the fruit layer.",
