@@ -47,6 +47,9 @@ export async function listShoppingItems(db: Db) {
 
 /** Puts the picks on the shop's list as still to add. Returns how many products now wait there. */
 export async function saveShoppingPicks(db: Db, userId: string, shop: ListShop, picks: ShopPick[], replace: boolean): Promise<number> {
+  // Two searches can return the same product, and one save cannot write the same page twice.
+  const seen = new Set<string>();
+  picks = picks.filter((p) => (seen.has(p.url) ? false : (seen.add(p.url), true)));
   if (replace) {
     const { error } = await db.from("shopping_list_items").delete().eq("user_id", userId).eq("shop", shop);
     if (error) throw error;

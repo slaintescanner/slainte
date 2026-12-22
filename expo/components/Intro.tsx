@@ -10,8 +10,9 @@ const PLAYS_MS = 3000;
 // Shown once each time the app is opened, never again when screens change.
 let played = false;
 
-/** The Sláinte signature writing itself out as the app opens. A tap skips it; Reduce Motion leaves it out. */
-export function Intro() {
+/** The Sláinte signature writing itself out as the app opens, for someone signed in; the welcome plays it itself.
+ * A tap skips it; Reduce Motion leaves it out. */
+export function Intro({ enabled }: { enabled: boolean }) {
   const reduce = useReduceMotion();
   const [show, setShow] = useState(() => !played);
   const opacity = useSharedValue(1);
@@ -31,6 +32,7 @@ export function Intro() {
   };
 
   useEffect(() => {
+    if (!enabled || played) return;
     played = true;
     // Whatever the picture does, the app is never held longer than this.
     after(PLAYS_MS + 1500);
@@ -38,12 +40,20 @@ export function Intro() {
       if (timer.current) clearTimeout(timer.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [enabled]);
 
-  if (!show || reduce) return null;
+  if (!enabled || !show || reduce) return null;
   return (
-    <Animated.View style={[StyleSheet.absoluteFill, style]} className="bg-[#101b16] dark:bg-[#101b16]">
-      <Pressable accessibilityRole="button" accessibilityLabel="Sláinte. Skip intro" onPress={leave} style={{ flex: 1 }}>
+    <Animated.View
+      style={[StyleSheet.absoluteFill, style]}
+      className="bg-[#101b16] dark:bg-[#101b16]"
+    >
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Sláinte. Skip intro"
+        onPress={leave}
+        style={{ flex: 1 }}
+      >
         <Image
           source={require("../assets/intro/slainte-intro.webp")}
           contentFit="cover"

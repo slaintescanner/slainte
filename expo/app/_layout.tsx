@@ -134,7 +134,7 @@ export default function RootLayout() {
                   </LovableApiGate>
                 </ExpandHost>
                 <ToastHost />
-                <Intro />
+                <Intro enabled={signedIn} />
               </ThemeProvider>
             </LovableSimulatorGuard>
           </LovablePreviewSafeArea>
