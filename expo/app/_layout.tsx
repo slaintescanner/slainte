@@ -112,6 +112,8 @@ export default function RootLayout() {
                           <Stack.Screen name="plus/index" />
                           <Stack.Screen name="plus/insights" />
                           <Stack.Screen name="plus/swaps" />
+                          <Stack.Screen name="plus/protein" />
+                          <Stack.Screen name="plus/steps" />
                           <Stack.Screen name="shop/[id]" />
                           <Stack.Screen
                             name="shop-check"

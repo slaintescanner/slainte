@@ -85,6 +85,14 @@ function SignedIn({ email }: { email: string | null }) {
           last
         />
       </View>
+      {/* The tools that come with Sláinte+. Each screen checks membership itself. */}
+      <Text accessibilityRole="header" className="mx-margin mb-item px-inset text-[15px] font-semibold text-muted-foreground">
+        Member tools
+      </Text>
+      <View className="mx-margin mb-group overflow-hidden rounded-card bg-card">
+        <MenuRow label="Protein calculator" onPress={() => router.push("/plus/protein")} />
+        <MenuRow label="Step counter" onPress={() => router.push("/plus/steps")} last />
+      </View>
       <View className="mx-margin mb-group gap-item rounded-card bg-card p-inset">
         <Text className="text-[17px] text-foreground">Know someone who’d give Sláinte a go?</Text>
         <Button variant="tinted" className="rounded-full" onPress={invite}>

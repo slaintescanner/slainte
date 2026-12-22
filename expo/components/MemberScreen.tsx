@@ -1,6 +1,6 @@
 import { Stack } from "expo-router";
 import type { ReactElement } from "react";
-import { Platform, ScrollView, Text, View } from "react-native";
+import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ScreenTitle } from "@/components/ScreenTitle";
@@ -10,19 +10,19 @@ import { readable } from "@/lib/layout";
 import { useThemeColors } from "@/lib/theme";
 
 /** The frame of a Sláinte+ page. The server checks membership again before it sends any data. */
-export function MemberScreen({ title, lead, children }: { title: string; lead: string; children: () => ReactElement }) {
+export function MemberScreen({ title, lead, back = "Sláinte+", children }: { title: string; lead: string; back?: string; children: () => ReactElement }) {
   const insets = useSafeAreaInsets();
   const c = useThemeColors();
   const { loading, membership, membershipLoading, membershipFailed, refresh } = useAccount();
   const waiting = loading || membershipLoading;
 
   return (
-    <>
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
       <Stack.Screen
         options={{
           headerShown: true,
           title: "",
-          headerBackTitle: "Sláinte+",
+          headerBackTitle: back,
           headerShadowVisible: false,
           headerTintColor: c.primary,
           headerStyle: Platform.OS === "web" ? { backgroundColor: c.background } : undefined,
@@ -31,6 +31,7 @@ export function MemberScreen({ title, lead, children }: { title: string; lead: s
       <ScrollView
         className="bg-background"
         contentInsetAdjustmentBehavior="automatic"
+        keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ ...readable, paddingTop: 8, paddingBottom: insets.bottom + 40 }}
       >
         <ScreenTitle title={title} lead={lead} />
@@ -50,7 +51,7 @@ export function MemberScreen({ title, lead, children }: { title: string; lead: s
           </View>
         )}
       </ScrollView>
-    </>
+    </KeyboardAvoidingView>
   );
 }
 

@@ -27,6 +27,12 @@
       "expo-font",
       "expo-secure-store",
       [
+        "expo-sensors",
+        {
+          "motionPermission": "Sláinte reads your step count from this phone's motion sensor to show today's steps in the step counter. Your steps stay on this phone."
+        }
+      ],
+      [
         "expo-camera",
         {
           "cameraPermission": "Sláinte uses the camera to read the barcode or the label on a product so it can show you its score.",
