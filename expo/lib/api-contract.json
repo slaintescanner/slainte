@@ -2819,7 +2819,7 @@
     "src/routes/api/public/swaps.$barcode.ts": "sha256:fdcebbedd559a93b05d0dfec006a35b22651e4995476c9bf68731d01c725d7f5",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b",
     "src/services/assistant/assistant.server.ts": "sha256:d4d198b0781ac021734a74e6932dfb42ef1d8aea5c804e42835e72523b9cff6a",
-    "src/services/assistant/shoppingList.server.ts": "sha256:9124b1ce3c1ede10552f6b5f8a17f57722437d328e8e18ef1f9cf73164d0cd33",
+    "src/services/assistant/shoppingList.server.ts": "sha256:40bbf1f136ccf29f0ab0bbb8322a5f0e5799dcff24ee0834af7e2644d3e12d95",
     "src/services/insights.server.ts": "sha256:b80404fd2107de1dc45ab2c0524792a31b1781f94347bd6ba4311c39c3542d75",
     "src/services/membership.server.ts": "sha256:5cc0390dddbbacade76e0c24e06eba3bd4867594ca4ec8b37524d806e8a569a4",
     "src/services/products/displayName.ts": "sha256:c05c71fde039c6ced9421b0ab2fe5482eb54a904ea738444f4936251c142e188",
