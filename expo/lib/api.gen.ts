@@ -138,6 +138,7 @@ export function getMyInsights(): Promise<GetMyInsightsOutput> {
 
 export interface GetProductInput {
   barcode: string;
+  scanned?: boolean;
 }
 export interface GetProductOutput {
   product: {

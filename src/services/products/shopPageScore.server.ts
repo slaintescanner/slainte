@@ -103,7 +103,8 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
     basis: "catalogue" | "page",
   ): Promise<ShopPageScore | null> => {
     if (isPetFood(product)) return null;
-    const phone = toPhoneProduct(product);
+    // A label read off the page is new to Sláinte, so it gets the label-led line like any new scan.
+    const phone = toPhoneProduct(basis === "page" ? { ...product, createdAt: new Date().toISOString() } : product);
     if (phone.score === null) return null;
     const [result] = await Promise.all([
       basis === "catalogue"

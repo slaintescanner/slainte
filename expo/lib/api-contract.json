@@ -410,6 +410,9 @@
         "properties": {
           "barcode": {
             "type": "string"
+          },
+          "scanned": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -2805,11 +2808,11 @@
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
     "src/routes/api/public/app.assistant.ts": "sha256:69268dd696b2276ae0d6820c250d79ed965f64e3351bc6fff2c6d4f3fc50d505",
     "src/routes/api/public/app.insights.ts": "sha256:60ad8035d9b674980ef4d90f7411e8483874ea0100946e618af8268023804f6b",
-    "src/routes/api/public/app.label-photo.ts": "sha256:c67a9d6c305d0359e8b9baff6a14accd3f74c1f875f544defe60a043ff18e50f",
+    "src/routes/api/public/app.label-photo.ts": "sha256:420fc2dc14946e29d6f1e51eead0525993041203b96287a03376d86cf7336f99",
     "src/routes/api/public/app.links.ts": "sha256:23ffae052a02d3e4b36ae1d0f70a5408719904fa4a2b02175e82564e9adf7f9b",
     "src/routes/api/public/app.me.ts": "sha256:817601eb1d8f86b5c2ef1b8de331753d5651e459dc895330aafc24c6c9017162",
     "src/routes/api/public/app.my-swaps.ts": "sha256:65e0af7fb1fd78e5e900bfb3d8cce3aa7cd6d5fdd2ee13898adf1e860a07bb90",
-    "src/routes/api/public/app.product.$barcode.ts": "sha256:36dcc953cf8858b97d995daff1f84a761b53ae2c7c2fcd9d3d85520098bc73bf",
+    "src/routes/api/public/app.product.$barcode.ts": "sha256:65418545d788bc6ec4dfe546627726b4757c07ea391ef23d4fdb945d76b7790b",
     "src/routes/api/public/app.scans.$id.ts": "sha256:83149a12bb8c5cceaa210294d596b584fa48be389fbd7e8b5de7d31f6df72a8c",
     "src/routes/api/public/app.scans.ts": "sha256:97adb81df83bec81887e605e080bab940f6e072202c4eec617229833d73aebdf",
     "src/routes/api/public/app.search.ts": "sha256:89fd20c9d390c08088ba6e06439c1cc74cf901962a74c222f600fde3a704cfd4",
@@ -2842,8 +2845,8 @@
     "src/services/products/shopNameMatch.ts": "sha256:ece09d866e43dd0bbc1d182ad14777a274edad5d7ef6fc81fe18e65857a3f2f2",
     "src/services/products/shopPage.server.ts": "sha256:2adc201d7763f1c7abefd0f363640f8cfb2a2b6e9f1c4fe1f27fb81978c4b94c",
     "src/services/products/shopPage.ts": "sha256:ed35bbdd93dc6f39574568ad2fb6bafbe1ff4ebfa7ef9cfc5c6791a13d07df4c",
-    "src/services/products/shopPageScore.server.ts": "sha256:6a0db087694ad8fb13ae56f029ec0cee7113037b24c137658cc0c75a2b9a7b3f",
-    "src/services/products/submitProduct.server.ts": "sha256:b3d9d4d4daa9cc90495829fa10430f1fd11e8ca65cc86abfbb63d4c87c757e5c",
+    "src/services/products/shopPageScore.server.ts": "sha256:c6ce743e631a59773d4b08e2cd4df3d4c7bbc4963898254fcba8a6c14e6ef45f",
+    "src/services/products/submitProduct.server.ts": "sha256:3b3d1b658e6f55972abf3d896532f3c932a9459ce8378158eb144ac7ef43a4f9",
     "src/services/recommend/mySwaps.server.ts": "sha256:26a521aba809fd70866865ba8466a004426cffc8a31e0de74f185b4d96c760eb",
     "src/services/recommend/swaps.server.ts": "sha256:934049f1b0c10f079a60449f11fc7d4fd647aa6524197fba2fd997eac5308d9c",
     "src/services/score/thresholds.ts": "sha256:2a1541566378c928868912e749df1f7beb43fcea356d78406184c80609cb1c96"

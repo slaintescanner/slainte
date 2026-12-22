@@ -59,6 +59,9 @@ export const Route = createFileRoute("/api/public/app/label-photo")({
             if (url) await supabaseAdmin.from("products").update({ image_url: url }).eq("barcode", barcode);
           }
 
+          // A pack photographed now is a fresh scan, so an older row gets the label-led line at once.
+          await supabaseAdmin.from("products").update({ last_scanned_at: new Date().toISOString() }).eq("barcode", barcode);
+
           // Read back the way every later scan will, so the phone shows exactly what was kept.
           const { lookupProduct } = await import("@/services/products/lookup.server");
           const { toPhoneProduct } = await import("@/services/products/phoneProduct.server");

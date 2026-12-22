@@ -33,6 +33,8 @@ const barcode = normalizeBarcode(data.barcode);
     nutriments,
     organic: false,
     source: data.source ?? "community",
+    // Just added by a person, so its line is written from the label straight away.
+    lastScannedAt: new Date().toISOString(),
   };
   
   // A typed or auto-submitted entry never replaces a fuller label already on

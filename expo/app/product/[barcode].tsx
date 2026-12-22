@@ -53,7 +53,7 @@ export default function ProductScreen() {
       shown = true;
       setState((s) => (s.status === "loading" ? { status: "ready", product: saved } : s));
     });
-    getProduct({ barcode })
+    getProduct({ barcode, ...(scanned === "1" ? { scanned: true } : {}) })
       .then((r) => {
         if (!live) return;
         if (!r.product) {

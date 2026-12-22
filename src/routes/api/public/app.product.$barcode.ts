@@ -11,7 +11,8 @@ export const Route = createFileRoute("/api/public/app/product/$barcode")({
       apiGet({
         name: "getProduct",
         public: true,
-        input: z.object({ barcode: z.string() }),
+        /** `scanned`: this read is a fresh scan, so the product gets the label-led line straight away. */
+        input: z.object({ barcode: z.string(), scanned: z.boolean().optional() }),
         output: z.object({ product: PhoneProduct.nullable(), reason: z.enum(["not_found", "network_error"]).nullable() }),
         handler: async ({ input }) => {
           const raw = input.barcode.trim();
@@ -23,7 +24,9 @@ export const Route = createFileRoute("/api/public/app/product/$barcode")({
           const { toPhoneProduct } = await import("@/services/products/phoneProduct.server");
           const result = await lookupProduct({ barcode });
           if (!result.found) return { product: null, reason: result.reason };
-          return { product: toPhoneProduct(result.product), reason: null };
+          // The scan itself is recorded a moment later; the line must not wait for that write.
+          const product = input.scanned ? { ...result.product, lastScannedAt: new Date().toISOString() } : result.product;
+          return { product: toPhoneProduct(product), reason: null };
         },
       }),
     ),

@@ -127,6 +127,8 @@ export async function saveLabelRecord(
       },
       organic: false,
       source: merged.source,
+      // Photographed just now: the line is written from the label straight away.
+      lastScannedAt: new Date().toISOString(),
     },
     dataLayer,
   };
