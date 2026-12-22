@@ -1,3 +1,4 @@
+import { isLiveFruitFerment } from "./liveFruitFerment";
 import { isPlainWater, plainWaterReasons, plainWaterScore } from "./plainWater";
 import type { Product } from "@/services/products/types";
 import { isPetFood } from "@/services/products/petFood";
@@ -762,7 +763,11 @@ export function calculateFoodScore(product: Product): SláinteScoreResult {
   if (junkBar) ceilings.push(SCORE_CAPS.junkProteinBarMax);
   // Excellent is kept for labels free of industrial ingredients and for foods
   // that are not bars, so a clean-looking protein bar tops out at Good.
-  ceilings.push(industrialCeiling(industrial.length));
+  // A live kefir or yogurt with real fruit is not held at Good by a plain
+  // starch and a natural flavouring; its sugar still counts in its own numbers.
+  if (!isLiveFruitFerment(product, industrial, sweeteners.length)) {
+    ceilings.push(industrialCeiling(industrial.length));
+  }
   if (/\bbars?\b/i.test(classificationText(product))) ceilings.push(BAR_MAX);
 
   const capped = Math.max(0, Math.min(...ceilings, Math.round(weighted - penalty)));
