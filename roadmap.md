@@ -207,3 +207,6 @@
 
 - [x] Agent brain: shopping list replies are the list only and keep every item (scored product, unscored product, or a plain name that opens SuperValu's search); calorie and protein targets worked out by the app; cooking and workout playbooks. Checked with live replies as the owner: the five-lunch list (9 items, 3 scored), adding to a list, a weight loss target, a recipe, two workouts and an under-18 refusal. Test chat removed and the owner's list restored. Needs the website published.
 - [ ] Not verified: the list panel's new "Tap to pick one" rows in the shop on a phone or in Quick view (needs a new phone build; older builds show those items as not found but still open the search).
+
+- [x] Agent blurred out on the phone app (owner: "Just blur it out on the app"): the Agent tab shows a blurred sample chat with a Coming soon note and sends nothing; one switch in the agent screen brings it back. Needs a new phone build.
+- [ ] Before the agent returns: the owner reports "the image of the list doesn't work yet". Find out which picture (product photos on list items, or the list shown in chat) and fix it.

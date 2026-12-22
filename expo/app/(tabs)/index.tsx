@@ -117,7 +117,7 @@ export default function HomeScreen() {
   const assistant = (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel="Ask Sláinte. Open the assistant"
+      accessibilityLabel="Ask Sláinte. Coming soon"
       onPress={() => router.navigate("/agent")}
       className="mx-margin mt-group flex-row items-center gap-item rounded-card bg-muted p-inset active:opacity-70"
     >
@@ -126,7 +126,7 @@ export default function HomeScreen() {
         <Text className="text-[15px] text-muted-foreground" style={{ lineHeight: 20 }}>
           Ask about a scan or plan your weekly shop.
         </Text>
-        <Text className="pt-inline text-[15px] font-semibold text-primary">Open the assistant</Text>
+        <Text className="pt-inline text-[15px] font-semibold text-primary">Coming soon</Text>
       </View>
       <SymbolView {...symbolProps("chevron.right", { android: "chevron_right" })} tintColor={c.mutedForeground} size={16} />
     </Pressable>

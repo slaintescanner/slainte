@@ -14,6 +14,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { AgentSoon } from "@/components/AgentSoon";
 import { useTabBarClearance } from "@/components/AppTabBar";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -26,6 +27,9 @@ import { symbolProps } from "@/lib/symbols";
 import { useThemeColors } from "@/lib/theme";
 
 type Message = GetAssistantChatOutput["messages"][number];
+
+/** Off while the agent is being finished (owner: "blur it out on the app"). Flip to bring the chat back. */
+const AGENT_LIVE: boolean = false;
 
 const STARTERS = [
   "Make me a SuperValu shopping list for five high protein lunches",
@@ -65,6 +69,10 @@ function Bubble({ message }: { message: Message }) {
 // The Sláinte agent: a saved chat that remembers the member and builds shopping lists. Sláinte+ only;
 // the server checks membership again before every reply.
 export default function AgentScreen() {
+  return AGENT_LIVE ? <LiveAgent /> : <AgentSoon />;
+}
+
+function LiveAgent() {
   const insets = useSafeAreaInsets();
   const clearance = useTabBarClearance();
   const c = useThemeColors();
