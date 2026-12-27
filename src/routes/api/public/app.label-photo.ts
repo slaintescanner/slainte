@@ -21,7 +21,7 @@ export const Route = createFileRoute("/api/public/app/label-photo")({
         }),
         output: z.object({
           status: z.enum(["saved", "unread"]),
-          /** Why nothing was saved, in words for the person. */
+          /** Why nothing was saved, or why what was saved still has no score, in words for the person. */
           message: z.string().nullable(),
           product: PhoneProduct.nullable(),
         }),
@@ -68,7 +68,9 @@ export const Route = createFileRoute("/api/public/app/label-photo")({
           const stored = await lookupProduct({ barcode });
           const product = stored.found ? toPhoneProduct(stored.product) : fallback ? toPhoneProduct(fallback) : null;
           if (!product) return { status: "unread" as const, message: "That label could not be saved. Please try again.", product: null };
-          return { status: "saved" as const, message: null, product };
+          // Saved but still unscored: say which part of the label is missing, so the next photo can fix it.
+          const { labelGapMessage } = await import("@/services/products/labelGaps");
+          return { status: "saved" as const, message: labelGapMessage(product), product };
         },
       }),
     ),

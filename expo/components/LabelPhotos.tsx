@@ -26,19 +26,22 @@ const camera: typeof import("expo-camera") | null = cameraAvailable ? require("e
 const HEIGHT = 340;
 const MAX_PHOTOS = 3;
 
-function Panel({ title, body, children }: { title: string; body: string; children?: React.ReactNode }) {
+type Saved = (product: Product, why: string | null) => void;
+
+function Panel({ title, body, note, children }: { title: string; body: string; note?: string | null; children?: React.ReactNode }) {
   const c = useThemeColors();
   return (
     <View className="items-center justify-center gap-item bg-card px-margin" style={{ minHeight: 220, borderRadius: radius.hero, paddingVertical: 28 }}>
       <SymbolView {...symbolProps("camera")} tintColor={c.primary} size={40} />
       <Text className="text-center text-[17px] font-semibold text-foreground">{title}</Text>
       <Text className="text-center text-[15px] text-muted-foreground">{body}</Text>
+      {note ? <Text className="text-center text-[15px] font-semibold text-destructive">{note}</Text> : null}
       {children}
     </View>
   );
 }
 
-function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; onSaved: (product: Product) => void }) {
+function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; onSaved: Saved }) {
   const cam = camera!;
   const c = useThemeColors();
   const [permission, request] = cam.useCameraPermissions();
@@ -50,6 +53,8 @@ function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; on
   // The front comes first, as on the web, unless the product is already known by name and photo.
   const [front, setFront] = useState<Photo | null>(null);
   const [skipped, setSkipped] = useState(known);
+  // Once a label photo is taken the camera closes and the photo takes its place; it reopens only for another photo.
+  const [adding, setAdding] = useState(false);
   const [busy, setBusy] = useState<"photo" | "reading" | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -77,6 +82,8 @@ function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; on
 
   const frontStep = !front && !skipped;
   const full = photos.length >= MAX_PHOTOS;
+  const shooting = frontStep || photos.length === 0 || (adding && !full);
+  const latest = photos[photos.length - 1];
 
   const take = async () => {
     if (busy || (!frontStep && full) || !view.current) return;
@@ -91,7 +98,11 @@ function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; on
       }
       impact();
       if (frontStep) setFront({ uri: shot.uri, data });
-      else setPhotos((now) => [...now, { uri: shot.uri, data }].slice(0, MAX_PHOTOS));
+      else {
+        setPhotos((now) => [...now, { uri: shot.uri, data }].slice(0, MAX_PHOTOS));
+        setAdding(false);
+        setReady(false);
+      }
     } catch {
       setError("The camera could not take that photo. Please try again.");
     } finally {
@@ -106,8 +117,13 @@ function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; on
     try {
       const result = await scoreLabelPhotos({ barcode, images: photos.map((p) => p.data), ...(front ? { front: front.data } : {}) });
       if (result.status === "saved" && result.product) {
-        success();
-        onSaved(result.product);
+        if (result.product.score !== null) success();
+        else {
+          // Saved, but the photo left a gap: say which, and open the camera again for a closer one.
+          setPhotos([]);
+          setError(result.message ?? "The label was saved, but it was not enough to score this product. Try a closer photo.");
+        }
+        onSaved(result.product, result.message);
         return;
       }
       setError(result.message ?? "Could not read that label. Try a sharper photo.");
@@ -122,9 +138,11 @@ function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; on
     ? "First, the front of the pack, so Sláinte has its name and a photo."
     : photos.length === 0
       ? "Now the back: get the ingredients and the nutrition table in the frame."
-      : full
-        ? "That is all the label photos."
-        : "Add another if the ingredients and nutrition are on different sides.";
+      : shooting
+        ? "Now the other side of the pack."
+        : full
+          ? "That is all the label photos."
+          : "Add another if the ingredients and nutrition are on different sides.";
   const thumbs = [
     ...(front ? [{ photo: front, label: "front photo", remove: () => setFront(null) }] : []),
     ...photos.map((p, i) => ({ photo: p, label: `label photo ${i + 1}`, remove: () => setPhotos((now) => now.filter((x) => x.uri !== p.uri)) })),
@@ -133,7 +151,9 @@ function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; on
   return (
     <View className="gap-item">
       <View className="bg-muted" style={{ height: HEIGHT, borderRadius: radius.hero, overflow: "hidden" }}>
-        {focused ? (
+        {!shooting && latest ? (
+          <Image source={{ uri: latest.uri }} style={{ flex: 1 }} contentFit="cover" accessibilityLabel="The label photo you took" />
+        ) : focused ? (
           <cam.CameraView
             ref={view}
             style={{ flex: 1 }}
@@ -183,11 +203,11 @@ function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; on
       {frontStep || !full ? (
         <Button
           variant={frontStep || photos.length === 0 ? "default" : "tinted"}
-          disabled={!ready || busy !== null}
-          className={!ready || busy ? "opacity-60" : ""}
-          onPress={() => void take()}
+          disabled={(shooting && !ready) || busy !== null}
+          className={(shooting && !ready) || busy ? "opacity-60" : ""}
+          onPress={() => (shooting ? void take() : setAdding(true))}
         >
-          {frontStep ? "Take front photo" : photos.length === 0 ? "Take label photo" : "Add another photo"}
+          {frontStep ? "Take front photo" : photos.length === 0 ? "Take label photo" : shooting ? "Take photo" : "Add another photo"}
         </Button>
       ) : null}
       {frontStep ? (
@@ -204,12 +224,12 @@ function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; on
  * to read the pack, as the web app does, and opens the camera only once the person asks for it.
  * A new barcode starts with the front of the pack; a known product goes straight to the label.
  */
-export function LabelPhotos({ barcode, known = false, onSaved }: { barcode: string; known?: boolean; onSaved: (product: Product) => void }) {
+export function LabelPhotos({ barcode, known = false, note, onSaved }: { barcode: string; known?: boolean; note?: string | null; onSaved: Saved }) {
   const [open, setOpen] = useState(false);
   if (!camera) return <Panel title="The camera is not available here" body="On your phone you photograph the pack here and Sláinte scores it." />;
   if (open) return <Live barcode={barcode} known={known} onSaved={onSaved} />;
   return known ? (
-    <Panel title="Fill the gaps from the pack" body="Take a photo of the back of the pack with the ingredients and nutrition table in frame, and Sláinte will score it.">
+    <Panel title="Fill the gaps from the pack" note={note ?? null} body="Take a photo of the back of the pack with the ingredients and nutrition table in frame, and Sláinte will score it.">
       <Button onPress={() => setOpen(true)}>Take label photo</Button>
     </Panel>
   ) : (

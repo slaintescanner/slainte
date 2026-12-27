@@ -632,7 +632,7 @@ export function calculateSupplementScore(product: Product): SupplementScoreResul
 /** Context-specific roles; the shared supplement deductions still apply. */
 function assessElectrolyteIngredients(text: string): ReturnType<typeof assessSupplementIngredients> {
   const parts = splitSupplementIngredients(text).filter((part) =>
-    !/^(?:bulking agents?|acidity regulators?|acids?|anti-?caking agents?|flavou?r|sweeteners?|mitoreds®?)$/i.test(part));
+    !/^(?:bulking agents?|acidity regulators?|acids?|anti-?caking agents?|flavou?r|sweeteners?|colou?rs?|mitoreds®?)$/i.test(part));
   return parts.map<ReturnType<typeof assessSupplementIngredients>[number]>((name) => {
     const entry = assessSupplementIngredients(name)[0];
     if (/^(?:red beetroot|carrot|jujube|tomato|pomegranate|hawth(?:orn|ron)|goji berry|maqui|raspberry|blueberry|blackberry|cranberry|strawberry|bilberry|tart cherry|elderberry|acai|papaya|pineapple|grape skin|grape seed|lemon|apple|pear|watermelon|grapefruit|camu camu|plum|blood orange)$/i.test(name)) return {

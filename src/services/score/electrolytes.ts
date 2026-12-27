@@ -6,7 +6,11 @@ export function isElectrolyteProduct(product: Product): boolean {
   const text = product.ingredientsText ?? "";
   const preparation = `${identity} ${product.nutriments.servingSize ?? ""}`;
   const purpose = /electrolyte|hydration/i.test(identity);
-  const format = /powder|sticks?|sachets?|\bmix\b|\bdissolv|effervescent|tablets?|\d+\s*g\b.*water/i.test(preparation);
+  const namedFormat = /powder|sticks?|sachets?|\bmix\b|\bdissolv|effervescent|tablets?|\d+\s*g\b.*water/i.test(preparation);
+  // A tub that only says "Electrolyte" still shows it is a dry mix: a scoop of a few grams and no water in the list.
+  const scoop = /(\d+(?:[.,]\d+)?)\s*g\b/i.exec(product.nutriments.servingSize ?? "");
+  const dryScoop = !!scoop && Number(scoop[1]!.replace(",", ".")) <= 30 && !/\bwater\b/i.test(text) && text.trim().length > 0;
+  const format = namedFormat || dryScoop;
   const mineralGroups = [
     /sodium chloride|\bsalt\b|sodium citrate/i,
     /potassium (?:chloride|citrate|bicarbonate)/i,

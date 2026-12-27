@@ -11,6 +11,7 @@ Rules:
 - Copy the ingredient list verbatim, in order, keeping brackets and percentages.
 - Allergens: only those the label declares, using plain English names.
 - Nutrition values must be the per 100 g or per 100 ml column. If only a per serving column is printed, leave the values out.
+- Read every row of the table, including the indented "of which sugars" and "of which saturates" rows, even on a curved tub or a small table.
 - Never guess or estimate a value that is not printed. Use null instead.
 Reply with JSON only, no prose, in this shape:
 {"productName":string|null,"brand":string|null,"ingredientsText":string|null,"allergensContains":string[],"allergensTraces":string[],"servingSize":string|null,"per100g":{"energyKcal":number|null,"fat":number|null,"saturatedFat":number|null,"carbohydrate":number|null,"sugars":number|null,"fibre":number|null,"protein":number|null,"salt":number|null}}`;

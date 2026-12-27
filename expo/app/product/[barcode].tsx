@@ -41,6 +41,14 @@ export default function ProductScreen() {
   const [state, setState] = useState<State>({ status: "loading" });
   const [swaps, setSwaps] = useState<GetSwapsOutput | null>(null);
   const [attempt, setAttempt] = useState(0);
+  // Why a pack photographed just now still has no score, shown beside the offer to photograph it again.
+  const [gap, setGap] = useState<string | null>(null);
+  const saved = (p: Product, why: string | null) => {
+    setGap(p.score === null ? why : null);
+    setState({ status: "ready", product: p });
+    rememberProduct(p);
+    void recordScan({ barcode: p.barcode, name: p.name, brand: p.brand, imageUrl: p.imageUrl, score: p.score, band: p.band });
+  };
 
   useEffect(() => {
     let live = true;
@@ -48,6 +56,7 @@ export default function ProductScreen() {
     let shown = false;
     setState({ status: "loading" });
     setSwaps(null);
+    setGap(null);
     void cachedProduct(barcode).then((saved) => {
       if (!live || !saved) return;
       shown = true;
@@ -126,14 +135,7 @@ export default function ProductScreen() {
           <View className="gap-item px-margin pt-inset">
             <Text accessibilityRole="header" className="text-[22px] font-bold text-foreground">Sláinte has not seen this one yet</Text>
             <Text className="text-[17px] text-muted-foreground">No label is on file for this barcode yet.</Text>
-            <LabelPhotos
-              barcode={barcode}
-              onSaved={(p) => {
-                setState({ status: "ready", product: p });
-                rememberProduct(p);
-                void recordScan({ barcode: p.barcode, name: p.name, brand: p.brand, imageUrl: p.imageUrl, score: p.score, band: p.band });
-              }}
-            />
+            <LabelPhotos barcode={barcode} onSaved={saved} />
             <Button variant="ghost" onPress={() => router.back()}>Scan another</Button>
             <Text className="text-center text-[13px] text-muted-foreground">Barcode {barcode}</Text>
           </View>
@@ -142,11 +144,8 @@ export default function ProductScreen() {
             product={state.product}
             swaps={swaps}
             onShare={share}
-            onSaved={(p) => {
-              setState({ status: "ready", product: p });
-              rememberProduct(p);
-              void recordScan({ barcode: p.barcode, name: p.name, brand: p.brand, imageUrl: p.imageUrl, score: p.score, band: p.band });
-            }}
+            gap={gap}
+            onSaved={saved}
           />
         )}
       </ScrollView>
@@ -185,12 +184,14 @@ function Ready({
   product: p,
   swaps,
   onShare,
+  gap,
   onSaved,
 }: {
   product: Product;
   swaps: GetSwapsOutput | null;
   onShare: (p: Product) => void;
-  onSaved: (p: Product) => void;
+  gap: string | null;
+  onSaved: (p: Product, why: string | null) => void;
 }) {
   // A copy kept on the phone by an older version, or an older server, carries none of these.
   const breakdown = p.breakdown ?? null;
@@ -234,7 +235,7 @@ function Ready({
       {/* Medicines are never scored, so no photo is asked for. */}
       {p.score === null && p.kind !== "care" ? (
         <View className="mt-inset px-margin">
-          <LabelPhotos barcode={p.barcode} known onSaved={onSaved} />
+          <LabelPhotos barcode={p.barcode} known note={gap} onSaved={onSaved} />
         </View>
       ) : null}
 
@@ -286,7 +287,7 @@ function Ready({
 
       <View className="mt-group gap-stack px-margin">
         <Button variant="tinted" onPress={() => onShare(p)}>
-          Share this score
+          {p.score === null ? "Share this product" : "Share this score"}
         </Button>
         <Text className="text-center text-[13px] text-muted-foreground">Barcode {p.barcode}</Text>
       </View>

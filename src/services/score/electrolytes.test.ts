@@ -71,3 +71,17 @@ test("electrolyte scores show none of the removed formulation note lines", () =>
     }
   }
 });
+
+test("a tub named only Electrolyte is recognised by its dry scoop, and a drink with water is not", () => {
+  const tub: Product = {
+    ...thirst, barcode: "5060751998044", id: "5060751998044", brand: "Optimum Nutrition", name: "Electrolyte Lemon", category: "nuts", source: "label_photo",
+    ingredientsText: "Maltodextrin, Acid (Citric Acid), Sodium Chloride, Potassium Chloride, Flavourings, Tricalcium Phosphate, Magnesium Oxide, Sweetener (Sucralose), Colour (Riboflavins).",
+    nutriments: { servingSize: "1 portion (8 g)", energyKcal100g: 0, fat100g: 0 },
+  };
+  assert.equal(isElectrolyteProduct(tub), true);
+  const result = calculateSupplementScore(tub);
+  assert.equal(result?.score, 60);
+  assert.equal(result?.unratedCount, 0);
+  assert.equal(isElectrolyteProduct({ ...tub, nutriments: {} }), false);
+  assert.equal(isElectrolyteProduct({ ...tub, ingredientsText: `Water, ${tub.ingredientsText ?? ""}`, nutriments: { servingSize: "500 ml" } }), false);
+});
