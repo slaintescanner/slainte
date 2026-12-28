@@ -50,12 +50,19 @@ export const Route = createFileRoute("/api/public/app/shop-screenshots")({
             swapUrl: null,
           };
           const { readLabelImages } = await import("@/services/products/labelRead.server");
+          const { confirmedShopPageName } = await import("@/services/products/shopPageIdentity.server");
+          const confirmedName = await confirmedShopPageName(input.url);
+          if (!confirmedName) return {
+            status: "unscored" as const,
+            message: "Sláinte could not confirm the product name on the shop's page. Nothing was scored or saved. Try again later.",
+            ...none,
+          };
           const read = await readLabelImages(input.images);
           if (!read.ok) return { status: "unread" as const, message: read.message, ...none };
 
           const { shopPageProductName } = await import("@/services/products/shopPageLabel");
           const { screenshotGapMessage, screenshotLabel, screenshotsNamePage } = await import("@/services/products/shopScreenshots");
-          const pageName = shopPageProductName(input.name ?? "");
+          const pageName = shopPageProductName(confirmedName);
           const shotName = (read.label.productName ?? "").trim();
           const shotBrand = (read.label.brand ?? "").trim();
           if (shotName.length < 2) {
@@ -68,17 +75,17 @@ export const Route = createFileRoute("/api/public/app/shop-screenshots")({
           // The screenshots must be of the product this page sells, or nothing is scored or kept.
           const aligned =
             pageName.length >= 2 &&
-            screenshotsNamePage({ name: pageName, brand: input.brand }, { name: shotName, brand: shotBrand });
-          if (pageName.length >= 2 && !aligned) {
+            screenshotsNamePage({ name: pageName }, { name: shotName, brand: shotBrand });
+          if (!aligned) {
             return {
               status: "unscored" as const,
               message: "Those screenshots look like a different product from the one on this page. Add screenshots of this product.",
               ...none,
             };
           }
-          // The page's own name comes first; a page that gave none is named by the screenshots.
-          const name = pageName || shotName;
-          const brand = (input.brand ?? "").trim() || shotBrand;
+          // Only the independently confirmed page identity is used for scoring and storage.
+          const name = pageName;
+          const brand = shotBrand;
           const label = screenshotLabel(read.label);
 
           const { scoreShopPage } = await import("@/services/products/shopPageScore.server");

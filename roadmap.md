@@ -210,3 +210,5 @@
 
 - [x] Agent blurred out on the phone app (owner: "Just blur it out on the app"): the Agent tab shows a blurred sample chat with a Coming soon note and sends nothing; one switch in the agent screen brings it back. Needs a new phone build.
 - [ ] Before the agent returns: the owner reports "the image of the list doesn't work yet". Find out which picture (product photos on list items, or the list shown in chat) and fix it.
+
+- [x] Tighten shared screenshot labels after review: require matching identifying words in both directions and independently confirm the shop product name. Refuse when the shop identity cannot be confirmed. Focused tests pass; real phone upload remains unverified.

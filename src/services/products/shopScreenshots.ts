@@ -52,14 +52,11 @@ type Named = { name: string; brand?: string | null | undefined };
 
 /**
  * True when the screenshots name the product the shop page names. Pack sizes, filler words and
- * word order are set aside; the shorter name must sit almost wholly inside the longer one, so a
- * different flavour or a different product never passes. One shared word is not enough.
+ * word order are set aside; both identifying word sets must agree. Extra or missing variant
+ * words are not safe evidence for a label shared with other shoppers.
  */
 export function screenshotsNamePage(page: Named, shots: Named): boolean {
   const a = new Set([...nameWords(page.name), ...nameWords(page.brand ?? "")]);
   const b = new Set([...nameWords(shots.name), ...nameWords(shots.brand ?? "")]);
-  let shared = 0;
-  for (const word of a) if (b.has(word)) shared += 1;
-  const smaller = Math.min(a.size, b.size);
-  return shared >= 2 && shared / smaller >= 0.8;
+  return a.size >= 2 && a.size === b.size && [...a].every((word) => b.has(word));
 }
