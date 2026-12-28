@@ -1857,6 +1857,49 @@ export type Database = {
         }
         Relationships: []
       }
+      walks: {
+        Row: {
+          area_m2: number
+          county: string | null
+          created_at: string
+          distance_m: number
+          duration_s: number
+          ended_at: string
+          id: string
+          is_loop: boolean
+          path: NonNullable<Json>
+          started_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          area_m2?: number
+          county?: string | null
+          created_at?: string
+          distance_m: number
+          duration_s: number
+          ended_at: string
+          id?: string
+          is_loop?: boolean
+          path: NonNullable<Json>
+          started_at: string
+          user_id?: string
+        }
+        Update: {
+          area_m2?: number
+          county?: string | null
+          created_at?: string
+          distance_m?: number
+          duration_s?: number
+          ended_at?: string
+          id?: string
+          is_loop?: boolean
+          path?: NonNullable<Json>
+          started_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -1872,6 +1915,16 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      my_walk_totals: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          area_m2: number
+          counties: string[]
+          distance_m: number
+          loops: number
+          walks: number
+        }[]
       }
     }
     Enums: {

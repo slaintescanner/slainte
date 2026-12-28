@@ -73,6 +73,17 @@ export function deleteMyScan(input: DeleteMyScanInput): Promise<DeleteMyScanOutp
   return api.delete<DeleteMyScanOutput>(`/api/public/app/scans/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
+export interface DeleteWalkInput {
+  id: string;
+}
+export interface DeleteWalkOutput {
+  ok: boolean;
+}
+export function deleteWalk(input: DeleteWalkInput): Promise<DeleteWalkOutput> {
+  const { id, ...rest } = input;
+  return api.delete<DeleteWalkOutput>(`/api/public/app/walks/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
 export interface GetAppLinksOutput {
   privacy: string;
   terms: string;
@@ -107,6 +118,7 @@ export interface GetMeOutput {
   plan: ("yearly" | "lifetime" | "__unknown__") | null;
   periodEnd: string | null;
   cancelAtPeriodEnd: boolean;
+  walkMap: boolean;
 }
 export function getMe(): Promise<GetMeOutput> {
   return api.get<GetMeOutput>(`/api/public/app/me`).then((data) => _knownEnums(data, {"props":{"plan":{"anyOf":{"string":{"enum":["yearly","lifetime"]}}}}}) as GetMeOutput);
@@ -325,6 +337,30 @@ export function listMySwaps(): Promise<ListMySwapsOutput> {
   return api.get<ListMySwapsOutput>(`/api/public/app/my-swaps`).then((data) => _knownEnums(data, {"props":{"items":{"items":{"props":{"original":{"props":{"band":{"enum":["Excellent","Good","Poor","Bad"]}}},"swap":{"anyOf":{"object":{"props":{"band":{"anyOf":{"string":{"enum":["Excellent","Good","Poor","Bad"]}}}}}}}}}}}}) as ListMySwapsOutput);
 }
 
+export interface ListMyWalksOutput {
+  walks: {
+    id: string;
+    startedAt: string;
+    endedAt: string;
+    distanceM: number;
+    durationS: number;
+    isLoop: boolean;
+    areaM2: number;
+    county: string | null;
+    path: number[][];
+  }[];
+  totals: {
+    walks: number;
+    distanceM: number;
+    loops: number;
+    areaM2: number;
+    counties: string[];
+  };
+}
+export function listMyWalks(): Promise<ListMyWalksOutput> {
+  return api.get<ListMyWalksOutput>(`/api/public/app/walks`);
+}
+
 export interface ListShoppingItemsOutput {
   items: {
     id: string;
@@ -380,6 +416,65 @@ export interface SaveMyTargetsOutput {
 }
 export function saveMyTargets(input: SaveMyTargetsInput): Promise<SaveMyTargetsOutput> {
   return api.put<SaveMyTargetsOutput>(`/api/public/app/targets`, input);
+}
+
+export interface SaveWalkInput {
+  /**
+   * @minItems 2
+   * @maxItems 6000
+   */
+  points: {
+    lat: number;
+    lng: number;
+    t: number;
+  }[];
+  county?:
+    | "Antrim"
+    | "Armagh"
+    | "Carlow"
+    | "Cavan"
+    | "Clare"
+    | "Cork"
+    | "Derry"
+    | "Donegal"
+    | "Down"
+    | "Dublin"
+    | "Fermanagh"
+    | "Galway"
+    | "Kerry"
+    | "Kildare"
+    | "Kilkenny"
+    | "Laois"
+    | "Leitrim"
+    | "Limerick"
+    | "Longford"
+    | "Louth"
+    | "Mayo"
+    | "Meath"
+    | "Monaghan"
+    | "Offaly"
+    | "Roscommon"
+    | "Sligo"
+    | "Tipperary"
+    | "Tyrone"
+    | "Waterford"
+    | "Westmeath"
+    | "Wexford"
+    | "Wicklow";
+}
+export interface SaveWalkOutput {
+  id: string;
+  startedAt: string;
+  endedAt: string;
+  distanceM: number;
+  durationS: number;
+  isLoop: boolean;
+  areaM2: number;
+  county: string | null;
+  path: number[][];
+}
+export function saveWalk(input: SaveWalkInput): Promise<SaveWalkOutput> {
+  return api.post<SaveWalkOutput>(`/api/public/app/walks`, input);
 }
 
 export interface ScoreLabelPhotosInput {

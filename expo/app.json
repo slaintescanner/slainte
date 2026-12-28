@@ -7,7 +7,11 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "p9730cdf0a79d468fb0364e28fd4b99a6",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -46,6 +50,14 @@
           "photosPermission": "Sláinte opens your photos so you can pick screenshots of a product's name, ingredients and nutrition to score it.",
           "cameraPermission": "Sláinte uses the camera to read the barcode or the label on a product so it can show you its score.",
           "microphonePermission": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Sláinte reads where this phone is while you record a walk, to draw it on the walk map and work out its distance.",
+          "isIosBackgroundLocationEnabled": false,
+          "isAndroidBackgroundLocationEnabled": false
         }
       ]
     ],

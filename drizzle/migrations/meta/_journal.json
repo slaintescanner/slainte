@@ -78,6 +78,13 @@
       "when": 1798467417402,
       "tag": "0010_create_shop_page_labels",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1798469994198,
+      "tag": "0011_create_walks",
+      "breakpoints": true
     }
   ]
 }

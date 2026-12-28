@@ -1,0 +1,150 @@
+/**
+ * The walk map's sums: how far a recorded walk went, and whether it closed a loop that claims ground.
+ * Browser-safe and pure; the phone carries a copy (expo/lib/walk-rule.ts) held equal by its test,
+ * and the server works every figure out again from the points, so a saved walk never trusts the phone.
+ */
+
+export type WalkPoint = { lat: number; lng: number; /** Milliseconds since 1970. */ t: number };
+
+/** A loop counts when the walk ends this close to where it began. */
+export const LOOP_CLOSE_M = 200;
+/** A loop must be at least this long, so standing in the garden claims nothing. */
+export const LOOP_MIN_DISTANCE_M = 400;
+export const LOOP_MIN_AREA_M2 = 1000;
+/** Faster than a hard run: a GPS jump, a bike or a car, never a walk. */
+export const MAX_SPEED_MPS = 7;
+/** Points closer together than this are the phone's own jitter. */
+export const MIN_STEP_M = 4;
+/** A walk shorter than this is not worth keeping. */
+export const MIN_WALK_M = 50;
+/** How many points of a walk are kept once it is saved. */
+export const KEPT_POINTS = 250;
+
+const EARTH_M = 6371000;
+const rad = (deg: number) => (deg * Math.PI) / 180;
+
+/** Metres between two places, along the ground. */
+export function metres(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
+  const dLat = rad(b.lat - a.lat);
+  const dLng = rad(b.lng - a.lng);
+  const h =
+    Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * EARTH_M * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+/** Whether the next reading belongs on the track after the last one kept. */
+export function acceptPoint(last: WalkPoint | null, next: WalkPoint): boolean {
+  if (!last) return true;
+  const d = metres(last, next);
+  if (d < MIN_STEP_M) return false;
+  const seconds = (next.t - last.t) / 1000;
+  if (seconds <= 0) return false;
+  return d / seconds <= MAX_SPEED_MPS;
+}
+
+/** The readings that make up the walk, without jitter and jumps. */
+export function cleanTrack(points: readonly WalkPoint[]): WalkPoint[] {
+  const kept: WalkPoint[] = [];
+  for (const p of points) if (acceptPoint(kept[kept.length - 1] ?? null, p)) kept.push(p);
+  return kept;
+}
+
+export function trackDistance(points: readonly { lat: number; lng: number }[]): number {
+  let total = 0;
+  for (let i = 1; i < points.length; i++) total += metres(points[i - 1]!, points[i]!);
+  return total;
+}
+
+/** Flat metres around the walk's first point: fine over the few kilometres a walk covers. */
+function flat(points: readonly { lat: number; lng: number }[]): [number, number][] {
+  const o = points[0];
+  if (!o) return [];
+  const kx = Math.cos(rad(o.lat)) * rad(1) * EARTH_M;
+  const ky = rad(1) * EARTH_M;
+  return points.map((p) => [(p.lng - o.lng) * kx, (p.lat - o.lat) * ky]);
+}
+
+/** Square metres inside the track when its end is joined back to its start. */
+export function enclosedArea(points: readonly { lat: number; lng: number }[]): number {
+  const xy = flat(points);
+  let twice = 0;
+  for (let i = 0; i < xy.length; i++) {
+    const [x1, y1] = xy[i]!;
+    const [x2, y2] = xy[(i + 1) % xy.length]!;
+    twice += x1 * y2 - x2 * y1;
+  }
+  return Math.abs(twice) / 2;
+}
+
+export type WalkSummary = {
+  distanceM: number;
+  durationS: number;
+  isLoop: boolean;
+  areaM2: number;
+  /** Metres from the last point back to the first. */ fromStartM: number;
+};
+
+/** What a cleaned track amounts to. A loop claims the ground inside it. */
+export function summarise(track: readonly WalkPoint[]): WalkSummary {
+  const first = track[0];
+  const last = track[track.length - 1];
+  if (!first || !last)
+    return { distanceM: 0, durationS: 0, isLoop: false, areaM2: 0, fromStartM: 0 };
+  const distance = trackDistance(track);
+  const fromStart = metres(first, last);
+  const area = enclosedArea(track);
+  const isLoop =
+    fromStart <= LOOP_CLOSE_M && distance >= LOOP_MIN_DISTANCE_M && area >= LOOP_MIN_AREA_M2;
+  return {
+    distanceM: Math.round(distance),
+    durationS: Math.max(0, Math.round((last.t - first.t) / 1000)),
+    isLoop,
+    areaM2: isLoop ? Math.round(area) : 0,
+    fromStartM: Math.round(fromStart),
+  };
+}
+
+/** The track at no more than `max` points, always with its first and last. */
+export function thin<T>(points: readonly T[], max: number = KEPT_POINTS): T[] {
+  if (points.length <= max) return [...points];
+  const out: T[] = [];
+  const step = (points.length - 1) / (max - 1);
+  for (let i = 0; i < max; i++) out.push(points[Math.round(i * step)]!);
+  return out;
+}
+
+/** The 32 counties, as the walk map names them. */
+export const COUNTY_NAMES = [
+  "Antrim",
+  "Armagh",
+  "Carlow",
+  "Cavan",
+  "Clare",
+  "Cork",
+  "Derry",
+  "Donegal",
+  "Down",
+  "Dublin",
+  "Fermanagh",
+  "Galway",
+  "Kerry",
+  "Kildare",
+  "Kilkenny",
+  "Laois",
+  "Leitrim",
+  "Limerick",
+  "Longford",
+  "Louth",
+  "Mayo",
+  "Meath",
+  "Monaghan",
+  "Offaly",
+  "Roscommon",
+  "Sligo",
+  "Tipperary",
+  "Tyrone",
+  "Waterford",
+  "Westmeath",
+  "Wexford",
+  "Wicklow",
+] as const;

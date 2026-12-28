@@ -121,6 +121,40 @@
       }
     },
     {
+      "name": "deleteWalk",
+      "method": "DELETE",
+      "path": "/api/public/app/walks/$id",
+      "file": "src/routes/api/public/app.walks.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "getAppLinks",
       "method": "GET",
       "path": "/api/public/app/links",
@@ -273,6 +307,9 @@
           },
           "cancelAtPeriodEnd": {
             "type": "boolean"
+          },
+          "walkMap": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -280,7 +317,8 @@
           "isAdmin",
           "plan",
           "periodEnd",
-          "cancelAtPeriodEnd"
+          "cancelAtPeriodEnd",
+          "walkMap"
         ],
         "additionalProperties": false
       }
@@ -1400,6 +1438,118 @@
       }
     },
     {
+      "name": "listMyWalks",
+      "method": "GET",
+      "path": "/api/public/app/walks",
+      "file": "src/routes/api/public/app.walks.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "walks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "startedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "endedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "distanceM": {
+                  "type": "number"
+                },
+                "durationS": {
+                  "type": "number"
+                },
+                "isLoop": {
+                  "type": "boolean"
+                },
+                "areaM2": {
+                  "type": "number"
+                },
+                "county": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "path": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "startedAt",
+                "endedAt",
+                "distanceM",
+                "durationS",
+                "isLoop",
+                "areaM2",
+                "county",
+                "path"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "totals": {
+            "type": "object",
+            "properties": {
+              "walks": {
+                "type": "number"
+              },
+              "distanceM": {
+                "type": "number"
+              },
+              "loops": {
+                "type": "number"
+              },
+              "areaM2": {
+                "type": "number"
+              },
+              "counties": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "walks",
+              "distanceM",
+              "loops",
+              "areaM2",
+              "counties"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "walks",
+          "totals"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "listShoppingItems",
       "method": "GET",
       "path": "/api/public/app/shopping-list",
@@ -1646,6 +1796,149 @@
           "proteinG",
           "carbsG",
           "fatG"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "saveWalk",
+      "method": "POST",
+      "path": "/api/public/app/walks",
+      "file": "src/routes/api/public/app.walks.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "points": {
+            "minItems": 2,
+            "maxItems": 6000,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "lat": {
+                  "type": "number",
+                  "minimum": -90,
+                  "maximum": 90
+                },
+                "lng": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                "t": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "lat",
+                "lng",
+                "t"
+              ]
+            }
+          },
+          "county": {
+            "type": "string",
+            "enum": [
+              "Antrim",
+              "Armagh",
+              "Carlow",
+              "Cavan",
+              "Clare",
+              "Cork",
+              "Derry",
+              "Donegal",
+              "Down",
+              "Dublin",
+              "Fermanagh",
+              "Galway",
+              "Kerry",
+              "Kildare",
+              "Kilkenny",
+              "Laois",
+              "Leitrim",
+              "Limerick",
+              "Longford",
+              "Louth",
+              "Mayo",
+              "Meath",
+              "Monaghan",
+              "Offaly",
+              "Roscommon",
+              "Sligo",
+              "Tipperary",
+              "Tyrone",
+              "Waterford",
+              "Westmeath",
+              "Wexford",
+              "Wicklow"
+            ]
+          }
+        },
+        "required": [
+          "points"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "endedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "distanceM": {
+            "type": "number"
+          },
+          "durationS": {
+            "type": "number"
+          },
+          "isLoop": {
+            "type": "boolean"
+          },
+          "areaM2": {
+            "type": "number"
+          },
+          "county": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "required": [
+          "id",
+          "startedAt",
+          "endedAt",
+          "distanceM",
+          "durationS",
+          "isLoop",
+          "areaM2",
+          "county",
+          "path"
         ],
         "additionalProperties": false
       }
@@ -3194,14 +3487,16 @@
     "src/lib/api-schemas/assistant.ts": "sha256:17b59f72e1252b2101d170865f433df5239a1c56bb35aa4490bc8777c4b41bdd",
     "src/lib/api-schemas/product.ts": "sha256:91e084a67ba697ce45941b92865de5b622243a7326efe3dad1263454491f3273",
     "src/lib/api-schemas/targets.ts": "sha256:c368ef9d99368485ec1212f552b9cb2143d2b2de697289f659dab2e1f61666ba",
+    "src/lib/api-schemas/walks.ts": "sha256:aa1525d20c5532b478889f0fdf9d57f67ae94530ca7df586c1e1c9f5b7b5d8b3",
     "src/lib/macro-calculator.ts": "sha256:9674da74d8bc41c42b820c7f4735c650eb481d85bd6cb9365d8513b8bf94dae0",
     "src/lib/stripe.server.ts": "sha256:258a194fdd3f677474a94db315c824a5e442488b09b95a6efc506f6a917730dd",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
+    "src/lib/walks.ts": "sha256:ff12c19b4d5cb0bcd12505671399d4c2f05402cc80e001dc062d7986e394a503",
     "src/routes/api/public/app.assistant.ts": "sha256:69268dd696b2276ae0d6820c250d79ed965f64e3351bc6fff2c6d4f3fc50d505",
     "src/routes/api/public/app.insights.ts": "sha256:60ad8035d9b674980ef4d90f7411e8483874ea0100946e618af8268023804f6b",
     "src/routes/api/public/app.label-photo.ts": "sha256:2969ff81983b7c2de8833005c7bd083cb84302c07744798bfbeac1e062f7c4a6",
     "src/routes/api/public/app.links.ts": "sha256:23ffae052a02d3e4b36ae1d0f70a5408719904fa4a2b02175e82564e9adf7f9b",
-    "src/routes/api/public/app.me.ts": "sha256:04bae61080967405d4335b5f28268ad2ac3f6e3e6efceb7d22f19278819674d9",
+    "src/routes/api/public/app.me.ts": "sha256:29c63d0b11366d01a95651b9ae34394d678ad13f8b265199bcfc1d4f8deb3b99",
     "src/routes/api/public/app.my-swaps.ts": "sha256:65e0af7fb1fd78e5e900bfb3d8cce3aa7cd6d5fdd2ee13898adf1e860a07bb90",
     "src/routes/api/public/app.product.$barcode.ts": "sha256:65418545d788bc6ec4dfe546627726b4757c07ea391ef23d4fdb945d76b7790b",
     "src/routes/api/public/app.scans.$id.ts": "sha256:83149a12bb8c5cceaa210294d596b584fa48be389fbd7e8b5de7d31f6df72a8c",
@@ -3215,6 +3510,8 @@
     "src/routes/api/public/app.shopping-list.ts": "sha256:2e13d92d02f513579022f26ab5e3d0bf3cae8153fd97f8c85362a67017594ebd",
     "src/routes/api/public/app.swaps.$barcode.ts": "sha256:39c66bd38f3ec81649a361b87efa121a42b481ac3ca2c04d9175a41531afb6d6",
     "src/routes/api/public/app.targets.ts": "sha256:d6017c04cad48164baf89a4603afa85e214205fbe9473101a79aefaf04ff2793",
+    "src/routes/api/public/app.walks.$id.ts": "sha256:39d9dcfe4c5843464f20fe144444c874440a1599ed2250daa744a175c6e6fea5",
+    "src/routes/api/public/app.walks.ts": "sha256:d438b21866190aae0c405e2d7c5b779db4d12362f14399aafc2a3a74ede95872",
     "src/routes/api/public/payments/webhook.ts": "sha256:5e86d69770e360c54b53bfb68d0605674b455776109d8e7cd137c38dbd251896",
     "src/routes/api/public/score-card.ts": "sha256:b5ca95b87d585e906e806c41b39a865251a3e6cb49a056d4d42e7a45f225358d",
     "src/routes/api/public/swaps.$barcode.ts": "sha256:fdcebbedd559a93b05d0dfec006a35b22651e4995476c9bf68731d01c725d7f5",
@@ -3247,6 +3544,7 @@
     "src/services/products/submitProduct.server.ts": "sha256:3b3d1b658e6f55972abf3d896532f3c932a9459ce8378158eb144ac7ef43a4f9",
     "src/services/recommend/mySwaps.server.ts": "sha256:26a521aba809fd70866865ba8466a004426cffc8a31e0de74f185b4d96c760eb",
     "src/services/recommend/swaps.server.ts": "sha256:934049f1b0c10f079a60449f11fc7d4fd647aa6524197fba2fd997eac5308d9c",
-    "src/services/score/thresholds.ts": "sha256:2a1541566378c928868912e749df1f7beb43fcea356d78406184c80609cb1c96"
+    "src/services/score/thresholds.ts": "sha256:2a1541566378c928868912e749df1f7beb43fcea356d78406184c80609cb1c96",
+    "src/services/walks.server.ts": "sha256:3fc35af90c53772ed2a0037edd0b5275905000b3f0c106af554b976a67220421"
   }
 }
