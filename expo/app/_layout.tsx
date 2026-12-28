@@ -124,7 +124,8 @@ export default function RootLayout() {
                               presentation: "formSheet",
                               sheetAllowedDetents: "fitToContents",
                               sheetGrabberVisible: true,
-                              headerShown: true,
+                              // No bar: it sat over the product's name. The grabber closes the sheet.
+                              headerShown: false,
                               title: "Check product",
                             }}
                           />

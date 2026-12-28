@@ -60,3 +60,39 @@ export function screenshotsNamePage(page: Named, shots: Named): boolean {
   const b = new Set([...nameWords(shots.name), ...nameWords(shots.brand ?? "")]);
   return a.size >= 2 && a.size === b.size && [...a].every((word) => b.has(word));
 }
+
+export type ScreenshotIdentity =
+  | { ok: true; name: string; /** True when the label may be kept for the next shopper. */ keep: boolean }
+  | { ok: false; message: string };
+
+/**
+ * Whose product the screenshots are scored as. A name the shop itself confirmed, matched exactly
+ * by the screenshots, is the only case kept for other shoppers. Shops often refuse to answer the
+ * server, so without that the shopper still gets their own score, named by the screenshots or
+ * else by the page, and nothing is kept. Screenshots that plainly name another product are refused.
+ */
+export function screenshotIdentity(input: {
+  /** The page's name as the shop told the server, when it answered. */
+  confirmed: string | null;
+  /** The page's name as the phone read it. */
+  phone: string;
+  shotName: string;
+  shotBrand: string;
+}): ScreenshotIdentity {
+  const shots = { name: input.shotName, brand: input.shotBrand };
+  const named = input.shotName.length >= 2;
+  if (input.confirmed && named && screenshotsNamePage({ name: input.confirmed }, shots))
+    return { ok: true, name: input.confirmed, keep: true };
+  const page = input.confirmed ?? input.phone;
+  if (!named) {
+    return page.length >= 4
+      ? { ok: true, name: page, keep: false }
+      : { ok: false, message: "Add a screenshot that shows the product's name too." };
+  }
+  const a = nameWords(page);
+  const b = new Set([...nameWords(input.shotName), ...nameWords(input.shotBrand)]);
+  // A very short page name is often the shop's own helper heading, not the product: no evidence either way.
+  if (a.size >= 3 && b.size >= 2 && ![...a].some((word) => b.has(word)))
+    return { ok: false, message: "Those screenshots look like a different product. Add screenshots of this one." };
+  return { ok: true, name: input.shotName, keep: false };
+}

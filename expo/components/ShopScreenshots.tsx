@@ -1,5 +1,4 @@
 import { Image } from "expo-image";
-import { SymbolView } from "expo-symbols";
 import { useState } from "react";
 import { Text, View } from "react-native";
 
@@ -7,8 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { scoreShopScreenshots, type ScoreShopScreenshotsOutput } from "@/lib/api.gen";
 import { success } from "@/lib/haptics";
 import { pickScreenshots, type Screenshot, screenshotsAvailable } from "@/lib/screenshots";
-import { symbolProps } from "@/lib/symbols";
-import { radius, useThemeColors } from "@/lib/theme";
+import { radius } from "@/lib/theme";
 
 /**
  * For a shop page Sláinte could not score by itself: the shopper picks screenshots of the page that
@@ -24,7 +22,6 @@ export function ShopScreenshots({
   name: string;
   onScored: (result: ScoreShopScreenshotsOutput) => void;
 }) {
-  const c = useThemeColors();
   const [shots, setShots] = useState<Screenshot[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -66,36 +63,29 @@ export function ShopScreenshots({
     }
   };
 
+  if (!screenshotsAvailable) return null;
   return (
-    <View className="gap-item bg-card p-inset" style={{ borderRadius: radius.hero }}>
-      <View className="flex-row items-center gap-stack">
-        <SymbolView {...symbolProps("photo.on.rectangle", { android: "photo_library" })} tintColor={c.primary} size={22} />
-        <Text className="flex-1 text-[17px] font-semibold text-foreground">Score it from screenshots</Text>
-      </View>
-      <Text className="text-[15px] text-muted-foreground" style={{ lineHeight: 21 }}>
-        {screenshotsAvailable
-          ? "Screenshot this product’s name, its ingredients and its nutrition table on the shop page, then add them here. Up to three."
-          : "Update Sláinte to score a product from screenshots of its page."}
-      </Text>
+    <View className="gap-stack">
       {shots.length > 0 ? (
         <View className="flex-row gap-item">
           {shots.map((s, i) => (
             <Image
               key={s.uri}
               source={{ uri: s.uri }}
-              style={{ width: 64, height: 96, borderRadius: radius.control }}
+              style={{ width: 48, height: 72, borderRadius: radius.control }}
               contentFit="cover"
               accessibilityLabel={`Screenshot ${i + 1}`}
             />
           ))}
         </View>
       ) : null}
-      {error ? <Text className="text-[15px] font-semibold text-destructive">{error}</Text> : null}
-      {screenshotsAvailable ? (
-        <Button className={`rounded-full ${busy ? "opacity-60" : ""}`} disabled={busy} onPress={() => void add()}>
-          {busy ? "Reading the screenshots, a few seconds" : shots.length > 0 ? "Choose other screenshots" : "Add screenshots"}
-        </Button>
-      ) : null}
+      {error ? <Text className="text-[15px] font-semibold text-destructive" style={{ lineHeight: 21 }}>{error}</Text> : null}
+      <Button className={`rounded-full ${busy ? "opacity-60" : ""}`} disabled={busy} onPress={() => void add()}>
+        {busy ? "Reading, a few seconds" : shots.length > 0 ? "Try other screenshots" : "Score from screenshots"}
+      </Button>
+      <Text className="text-center text-[13px] text-muted-foreground" style={{ lineHeight: 18 }}>
+        Screenshot the ingredients and nutrition table, then pick them here.
+      </Text>
     </View>
   );
 }

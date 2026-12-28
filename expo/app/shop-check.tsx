@@ -23,7 +23,7 @@ export default function ShopCheck() {
     const { barcode, swap, swapUrl } = result;
     const here = shop ?? "this shop";
     return (
-      <ScrollView className="bg-background" contentInsetAdjustmentBehavior="automatic">
+      <ScrollView className="bg-background" contentContainerStyle={{ paddingTop: 20 }}>
         <View className="items-center gap-item p-margin">
           <ScoreRing score={result.score} band={result.band} size={120} />
           <View className="items-center gap-inline">
@@ -122,19 +122,17 @@ export default function ShopCheck() {
 
   const term = miss ? searchTerm(miss.name) : "";
   return (
-    <ScrollView className="bg-background" contentInsetAdjustmentBehavior="automatic">
-      <View className="gap-item p-margin">
-        {term ? (
-          <Text
-            accessibilityRole="header"
-            className="text-[20px] font-extrabold text-foreground"
-            style={{ lineHeight: 25 }}
-          >
-            {sheetTitle(miss?.name ?? term)}
-          </Text>
-        ) : null}
-        <Text className="text-[17px] text-muted-foreground" style={{ lineHeight: 23 }}>
-          {term ? "No score for this one yet." : "No score for this page yet."}
+    <ScrollView className="bg-background" contentContainerStyle={{ paddingTop: 20 }}>
+      <View className="gap-inline px-margin pb-item pt-item">
+        <Text
+          accessibilityRole="header"
+          className="text-[20px] font-extrabold text-foreground"
+          style={{ lineHeight: 25 }}
+        >
+          {term ? sheetTitle(miss?.name ?? term) : "This page"}
+        </Text>
+        <Text className="text-[15px] text-muted-foreground" style={{ lineHeight: 21 }}>
+          No score yet.
         </Text>
       </View>
       {miss && miss.near.length > 0 ? (
@@ -144,7 +142,7 @@ export default function ShopCheck() {
             className="px-margin pb-inline text-[13px] font-extrabold uppercase text-muted-foreground"
             style={{ letterSpacing: 1 }}
           >
-            Closest in Sláinte
+            Is it one of these?
           </Text>
           {miss.near.map((p) => (
             <ProductRow key={p.barcode} product={p} />
@@ -181,19 +179,18 @@ export default function ShopCheck() {
             }}
           />
         ) : null}
-        <Button
-          variant={url ? "tinted" : "default"}
-          className="rounded-full"
-          onPress={() => router.dismissTo(term ? { pathname: "/search", params: { q: term } } : "/search")}
-        >
-          {term ? "Search Sláinte" : "Search by name"}
-        </Button>
-        <Button variant="tinted" className="rounded-full" onPress={() => router.dismissTo("/scan")}>
-          Scan the barcode
-        </Button>
-        <Button variant="ghost" className="rounded-full" onPress={() => router.back()}>
-          Keep shopping
-        </Button>
+        <View className="flex-row gap-item">
+          <Button
+            variant="tinted"
+            className="flex-1 rounded-full"
+            onPress={() => router.dismissTo(term ? { pathname: "/search", params: { q: term } } : "/search")}
+          >
+            Search
+          </Button>
+          <Button variant="tinted" className="flex-1 rounded-full" onPress={() => router.dismissTo("/scan")}>
+            Scan barcode
+          </Button>
+        </View>
       </View>
     </ScrollView>
   );

@@ -148,8 +148,23 @@ export const WATCH_SHOP_PAGE = `(function () {
       var ht = String(hs[j].innerText || "").replace(/\\s+/g, " ").trim().toLowerCase();
       if (ht.length >= 4 && shown(hs[j]) && tab.indexOf(ht.slice(0, 16)) >= 0) h1 = hs[j];
     }
+    // No heading the page's title repeats: the first heading can be the shop's own helper
+    // ("What next?" on Amazon), so a product-name element the title repeats is asked first,
+    // then, on Amazon, the page title itself.
+    var named = "";
+    if (!h1) {
+      var cands = document.querySelectorAll('#productTitle,#title,[itemprop="name"]');
+      for (var q = 0; q < cands.length && !named; q++) {
+        var ct = String(cands[q].innerText || "").replace(/\\s+/g, " ").trim();
+        if (ct.length >= 4 && tab.indexOf(ct.toLowerCase().slice(0, 16)) >= 0) named = ct;
+      }
+      if (!named && /(^|\\.)amazon\\./.test(location.hostname)) {
+        var at = String(document.title || "").replace(/\\s+/g, " ").replace(/^Amazon\\.[a-z.]+\\s*:\\s*/i, "").replace(/\\s*:\\s*Amazon\\.[a-z.]+.*$/i, "").trim();
+        if (at.length >= 8 && !/^amazon/i.test(at)) named = at;
+      }
+    }
     if (!h1) h1 = hs[0] || null;
-    var title = String((layer && layer.innerText) || (h1 && h1.innerText) || d.name || (og && og.content) || document.title || "").replace(/\\s+/g, " ").trim();
+    var title = String((layer && layer.innerText) || named || (h1 && h1.innerText) || d.name || (og && og.content) || document.title || "").replace(/\\s+/g, " ").trim();
     // Product data left over from the last product, on a shop that swaps pages without reloading.
     var own = !d.name || !h1 || !title || d.name.toLowerCase().indexOf(title.toLowerCase().slice(0, 12)) >= 0 || title.toLowerCase().indexOf(d.name.toLowerCase().slice(0, 12)) >= 0;
     mask |= now; size = text.length; sends++;

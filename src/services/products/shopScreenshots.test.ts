@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { screenshotGapMessage, screenshotLabel, screenshotsNamePage } from "./shopScreenshots";
+import { screenshotGapMessage, screenshotIdentity, screenshotLabel, screenshotsNamePage } from "./shopScreenshots";
 
 test("screenshots pass on only the figures they printed", () => {
   const read = screenshotLabel({
@@ -42,3 +42,32 @@ for (const [page, shots] of [
     assert.equal(screenshotsNamePage({ name: shots }, { name: page }), false);
   });
 }
+
+test("a shop that will not confirm its page still gives the shopper a score, kept for nobody", () => {
+  const costa = { shotName: "Costa Coffee Instant Smooth Medium Roast", shotBrand: "Costa" };
+  assert.deepEqual(
+    screenshotIdentity({ confirmed: null, phone: "Costa Coffee Instant Smooth Medium Roast 100g", ...costa }),
+    { ok: true, name: "Costa Coffee Instant Smooth Medium Roast", keep: false },
+  );
+  // Screenshots of the label alone are named by the page.
+  assert.deepEqual(
+    screenshotIdentity({ confirmed: null, phone: "Costa Instant Coffee 100g", shotName: "", shotBrand: "" }),
+    { ok: true, name: "Costa Instant Coffee 100g", keep: false },
+  );
+  assert.equal(screenshotIdentity({ confirmed: null, phone: "", shotName: "", shotBrand: "" }).ok, false);
+});
+
+test("only a name the shop confirmed and the screenshots match exactly is kept for others", () => {
+  const kept = screenshotIdentity({ confirmed: "Glenisk Organic Peach Kefir 400g", phone: "anything", shotName: "Organic Peach Kefir", shotBrand: "Glenisk" });
+  assert.deepEqual(kept, { ok: true, name: "Glenisk Organic Peach Kefir 400g", keep: true });
+  const variant = screenshotIdentity({ confirmed: "Glenisk Organic Peach Kefir 400g", phone: "", shotName: "Glenisk Organic Strawberry Kefir", shotBrand: "" });
+  assert.deepEqual(variant, { ok: true, name: "Glenisk Organic Strawberry Kefir", keep: false });
+});
+
+test("screenshots that plainly name another product are refused", () => {
+  const other = screenshotIdentity({ confirmed: null, phone: "Glenisk Organic Peach Kefir 400g", shotName: "Boots Cleansing Wipes", shotBrand: "Boots" });
+  assert.equal(other.ok, false);
+  // An older app can report Amazon's helper heading as the page name: that refuses nothing.
+  const helper = screenshotIdentity({ confirmed: null, phone: "What next?", shotName: "Costa Coffee Instant", shotBrand: "Costa" });
+  assert.deepEqual(helper, { ok: true, name: "Costa Coffee Instant", keep: false });
+});
