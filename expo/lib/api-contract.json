@@ -3664,7 +3664,7 @@
     "src/services/products/shopPageLabel.ts": "sha256:0186824b153988bfd49e083d311e1a314c85328b83780dae2fa9fe48ce39497f",
     "src/services/products/shopPageLabels.server.ts": "sha256:7c59da2f6065d4e19087d21f245c51c8d0406a08f9f9aea38a708bd6d7497746",
     "src/services/products/shopPageScore.server.ts": "sha256:63668df39b14ae91a8887ebbfb8bff6dc01d5d32bf677164ee992745f43557ba",
-    "src/services/products/shopScreenshots.ts": "sha256:0c0684b61be1f2fa19a5378fbbb571b767718281aac80c8f8637d260b19693dd",
+    "src/services/products/shopScreenshots.ts": "sha256:a06e0ac93d2a4c63e81d73ccf15c857815245ac4e4de748b058e216630e81533",
     "src/services/products/submitProduct.server.ts": "sha256:3b3d1b658e6f55972abf3d896532f3c932a9459ce8378158eb144ac7ef43a4f9",
     "src/services/recommend/mySwaps.server.ts": "sha256:26a521aba809fd70866865ba8466a004426cffc8a31e0de74f185b4d96c760eb",
     "src/services/recommend/swaps.server.ts": "sha256:934049f1b0c10f079a60449f11fc7d4fd647aa6524197fba2fd997eac5308d9c",
