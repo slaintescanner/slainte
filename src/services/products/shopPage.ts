@@ -59,7 +59,7 @@ export function shopPageKey(url: string): ShopPageKey | null {
     return id ? { shop: host === "shop.supervalu.ie" ? "supervalu" : "dunnes", key: id } : null;
   }
   if (host === "aldi.ie") {
-    // Aldi pads its product number with zeros: .../product/lacura-lip-sleep-mask-000000000654540001
+    // Aldi pads its product number with zeros: .../product/brooklea-apricot-flavour-thick-creamy-yogurt-000000000625295001
     const id = /^\/product\/[^/]*?-0*(\d{6,})\/?$/i.exec(path)?.[1];
     return id ? { shop: "aldi", key: id } : null;
   }
@@ -89,8 +89,9 @@ export const REVIEWED_SHOP_PAGES: Readonly<Record<string, string>> = {
   // Killowen Farm Strawberry Live Cultured Yogurt 135 g pot: same ingredients and per 100 g
   // figures as the 4 x 125 g pack already in the catalogue.
   "dunnes:100694624": "5099111002909",
-  // Aldi's "Lip Sleep Mask" page describes the LACURA Overnight Lip Mask (label photo row).
-  "aldi:654540001": "4061463811233",
+  // Aldi's "Apricot Flavour Thick & Creamy Yogurt" 150 g pot: Aldi prints no label online, so
+  // this is tied by brand, range, flavour and pot size, the same row the name lookup finds.
+  "aldi:625295001": "4088600291857",
 };
 
 /** The barcode an owner-reviewed shop page was tied to, or null. */

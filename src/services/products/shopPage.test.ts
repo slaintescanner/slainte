@@ -59,13 +59,23 @@ test("the same product is matched across a shop's different address forms, never
 });
 
 test("the owner's Aldi and Dunnes pages give their product numbers and reviewed products", () => {
-  const aldi = shopPageKey("https://www.aldi.ie/product/lacura-lip-sleep-mask-000000000654540001");
-  assert.deepEqual(aldi, { shop: "aldi", key: "654540001" });
-  assert.equal(reviewedShopPageBarcode(aldi!), "4061463811233");
+  const aldi = shopPageKey(
+    "https://www.aldi.ie/product/brooklea-apricot-flavour-thick-creamy-yogurt-000000000625295001",
+  );
+  assert.deepEqual(aldi, { shop: "aldi", key: "625295001" });
+  assert.equal(reviewedShopPageBarcode(aldi!), "4088600291857");
   const dunnes = shopPageKey(
     "https://www.dunnesstoresgrocery.com/sm/delivery/rsid/400/product/killowen-farm-strawberry-live-cultured-yogurt-135g-id-100694624?srsltid=abc",
   );
   assert.deepEqual(dunnes, { shop: "dunnes", key: "100694624" });
   assert.equal(reviewedShopPageBarcode(dunnes!), "5099111002909");
-  assert.equal(reviewedShopPageBarcode({ shop: "tesco", key: "654540001" }), null);
+  assert.equal(reviewedShopPageBarcode({ shop: "tesco", key: "625295001" }), null);
+});
+
+test("every shop opens on one of its own product pages", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("../../../expo/lib/shops.ts", import.meta.url), "utf8");
+  const shops = [...source.matchAll(/id: "(\w+)",[\s\S]*?start:\s*"([^"]+)"/g)];
+  assert.equal(shops.length, 6);
+  for (const [, id, start] of shops) assert.equal(shopPageKey(start!)?.shop, id);
 });
