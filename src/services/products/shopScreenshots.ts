@@ -4,6 +4,7 @@
  * stays absent, so the shared scorer's minimum-data gate decides whether there is a score.
  */
 import type { LabelData } from "./labelData";
+import { nameWords } from "./shopNameMatch";
 
 const KEYS = [
   ["energyKcal", "energy-kcal_100g"],
@@ -45,4 +46,20 @@ export function screenshotGapMessage(read: { ingredients: string | null; nutrime
     .map(([, word]) => word);
   if (missing.length) return `The ${missing.join(" and ")} per 100 g could not be read. Add a screenshot that shows the full nutrition table.`;
   return "Those were read, but Sláinte cannot score this kind of product yet.";
+}
+
+type Named = { name: string; brand?: string | null | undefined };
+
+/**
+ * True when the screenshots name the product the shop page names. Pack sizes, filler words and
+ * word order are set aside; the shorter name must sit almost wholly inside the longer one, so a
+ * different flavour or a different product never passes. One shared word is not enough.
+ */
+export function screenshotsNamePage(page: Named, shots: Named): boolean {
+  const a = new Set([...nameWords(page.name), ...nameWords(page.brand ?? "")]);
+  const b = new Set([...nameWords(shots.name), ...nameWords(shots.brand ?? "")]);
+  let shared = 0;
+  for (const word of a) if (b.has(word)) shared += 1;
+  const smaller = Math.min(a.size, b.size);
+  return shared >= 2 && shared / smaller >= 0.8;
 }

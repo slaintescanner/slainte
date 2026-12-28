@@ -33,6 +33,12 @@ export const Route = createFileRoute("/api/public/app/me")({
           // The calculator details are tied to the account by id only, so they go with it.
           const { error: targetsError } = await supabase.from("member_targets").delete().eq("user_id", userId);
           if (targetsError) throw targetsError;
+          // A label they sent for a shop page stays for other shoppers, with no trace of who sent it.
+          const { error: labelsError } = await supabaseAdmin
+            .from("shop_page_labels")
+            .update({ submitted_by: null })
+            .eq("submitted_by", userId);
+          if (labelsError) throw labelsError;
           const { error } = await supabaseAdmin.auth.admin.deleteUser(userId);
           if (error) throw error;
           return { ok: true };

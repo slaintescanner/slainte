@@ -71,6 +71,13 @@
       "when": 1797956488389,
       "tag": "0009_create_member_targets",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798467417402,
+      "tag": "0010_create_shop_page_labels",
+      "breakpoints": true
     }
   ]
 }

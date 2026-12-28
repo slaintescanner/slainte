@@ -7,7 +7,9 @@ import { Band, SwapCard } from "@/lib/api-schemas/product";
 // For a shop product page Sláinte could not score by itself: the shopper sends one to three
 // screenshots of the page showing the product's name, ingredients and nutrition. They go through
 // the same label reader as a scanned pack and the same shop scorer as the page's own text.
-// Signed-in callers only. The screenshots are read and thrown away: nothing is stored.
+// Signed-in callers only. The screenshots are thrown away after reading. When they name the same
+// product as the page, the label they showed is kept for that page, so the next shopper sees the
+// score at once. Screenshots of another product, or with no name on them, score nothing.
 export const Route = createFileRoute("/api/public/app/shop-screenshots")({
   server: {
     handlers: apiHandlers(
@@ -35,7 +37,7 @@ export const Route = createFileRoute("/api/public/app/shop-screenshots")({
           swapInShop: z.boolean().nullable(),
           swapUrl: z.string().nullable(),
         }),
-        handler: async ({ input, request }) => {
+        handler: async ({ input, request, userId }) => {
           const none = {
             name: null,
             brand: null,
@@ -52,23 +54,50 @@ export const Route = createFileRoute("/api/public/app/shop-screenshots")({
           if (!read.ok) return { status: "unread" as const, message: read.message, ...none };
 
           const { shopPageProductName } = await import("@/services/products/shopPageLabel");
-          const { screenshotGapMessage, screenshotLabel } = await import("@/services/products/shopScreenshots");
-          // The page's own name comes first; a page that gave none is named by the screenshots.
-          const name = shopPageProductName(input.name ?? "") || (read.label.productName ?? "").trim();
-          if (name.length < 2) {
+          const { screenshotGapMessage, screenshotLabel, screenshotsNamePage } = await import("@/services/products/shopScreenshots");
+          const pageName = shopPageProductName(input.name ?? "");
+          const shotName = (read.label.productName ?? "").trim();
+          const shotBrand = (read.label.brand ?? "").trim();
+          if (shotName.length < 2) {
             return {
               status: "unscored" as const,
-              message: "Sláinte could not see the product's name. Add a screenshot that shows it.",
+              message: "Sláinte could not see the product's name in those. Add a screenshot that shows the name too.",
               ...none,
             };
           }
-          const brand = (input.brand ?? "").trim() || (read.label.brand ?? "").trim();
+          // The screenshots must be of the product this page sells, or nothing is scored or kept.
+          const aligned =
+            pageName.length >= 2 &&
+            screenshotsNamePage({ name: pageName, brand: input.brand }, { name: shotName, brand: shotBrand });
+          if (pageName.length >= 2 && !aligned) {
+            return {
+              status: "unscored" as const,
+              message: "Those screenshots look like a different product from the one on this page. Add screenshots of this product.",
+              ...none,
+            };
+          }
+          // The page's own name comes first; a page that gave none is named by the screenshots.
+          const name = pageName || shotName;
+          const brand = (input.brand ?? "").trim() || shotBrand;
           const label = screenshotLabel(read.label);
 
           const { scoreShopPage } = await import("@/services/products/shopPageScore.server");
           const country = (request.headers.get("cf-ipcountry") ?? "IE").toUpperCase() === "GB" ? "GB" : "IE";
           const scored = await scoreShopPage({ url: input.url, name, ...(brand ? { brand } : {}), product: true, read: label }, country);
           if (scored.status === "scored") {
+            if (aligned) {
+              // Kept for the page, so the next shopper is not asked for screenshots. Best effort.
+              try {
+                const { keepShopLabel } = await import("@/services/products/shopPageLabels.server");
+                await keepShopLabel(
+                  input.url,
+                  { name, brand: brand || null, ingredients: label.ingredients, nutriments: label.nutriments },
+                  userId,
+                );
+              } catch {
+                // The score matters more than the note.
+              }
+            }
             return {
               status: "scored" as const,
               message: null,

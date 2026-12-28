@@ -83,7 +83,8 @@ function barcodesFrom(gtins: string[] | undefined): string[] {
 
 /**
  * The Sláinte Score for the product page open in a shop, and its best swap. Order: a page already
- * linked to a catalogue product, then the barcode the page states, then the ingredient list and
+ * linked to a catalogue product, then the barcode the page states, then a label kept from a
+ * shopper's screenshots of this page, then the ingredient list and
  * per 100 g table the page shows, scored by the same code as a scanned label. A page that states
  * neither is left unscored by this path. Asked with byName, it instead finds the product whose
  * name the page states, in the catalogue and Open Food Facts: an exact name only, never a guess.
@@ -166,7 +167,14 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
   };
 
   const { barcodeForShopPage } = await import("./shopPage.server");
-  const linked = page && !input.byName && !input.images && !input.read ? await barcodeForShopPage(input.url) : null;
+  const plain = !!page && !input.byName && !input.images && !input.read;
+  // The label kept from a shopper's screenshots of this page is fetched alongside the link, so it costs no wait.
+  const [linked, kept] = plain
+    ? await Promise.all([
+        barcodeForShopPage(input.url),
+        import("./shopPageLabels.server").then((m) => m.keptShopLabel(input.url)).catch(() => null),
+      ])
+    : [null, null];
   if (input.byName) {
     const named = shopPageProductName(input.name ?? "");
     if (named.length < 4) return { status: "unscored", ...NONE };
@@ -191,6 +199,20 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
       const scored = row ? await done(rowToProduct(row), "catalogue") : null;
       if (scored) return scored;
     }
+  }
+
+  if (kept) {
+    // Screenshots that named this page's product were read here before: score from that label at once.
+    const product = mapOffProduct("0000000000000", {
+      code: "0000000000000",
+      product_name: kept.name,
+      brands: (kept.brand ?? "").trim().slice(0, 80),
+      categories: "",
+      ingredients_text: kept.ingredients ?? singleIngredientFood(kept.name) ?? "",
+      nutriments: withTraceSaturates(kept.nutriments),
+    } as never);
+    const scored = product ? await done(product, "page") : null;
+    if (scored) return scored;
   }
 
   const name = shopPageProductName(input.name ?? "");

@@ -1623,6 +1623,46 @@ export type Database = {
         }
         Relationships: []
       }
+      shop_page_labels: {
+        Row: {
+          brand: string | null
+          created_at: string
+          ingredients_text: string | null
+          name: string
+          nutriments: NonNullable<Json>
+          page_key: string
+          shop: string
+          submitted_by: string | null
+          updated_at: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand?: string | null
+          created_at?: string
+          ingredients_text?: string | null
+          name: string
+          nutriments?: NonNullable<Json>
+          page_key: string
+          shop: string
+          submitted_by?: string | null
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          brand?: string | null
+          created_at?: string
+          ingredients_text?: string | null
+          name?: string
+          nutriments?: NonNullable<Json>
+          page_key?: string
+          shop?: string
+          submitted_by?: string | null
+          updated_at?: string
+          url?: string
+        }
+        Relationships: []
+      }
       shopping_list_items: {
         Row: {
           brand: string | null
