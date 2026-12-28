@@ -85,6 +85,13 @@
       "when": 1798469994198,
       "tag": "0011_create_walks",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1798470952841,
+      "tag": "0012_walks_server_only_insert",
+      "breakpoints": true
     }
   ]
 }

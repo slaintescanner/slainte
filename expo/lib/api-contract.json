@@ -3511,7 +3511,7 @@
     "src/routes/api/public/app.swaps.$barcode.ts": "sha256:39c66bd38f3ec81649a361b87efa121a42b481ac3ca2c04d9175a41531afb6d6",
     "src/routes/api/public/app.targets.ts": "sha256:d6017c04cad48164baf89a4603afa85e214205fbe9473101a79aefaf04ff2793",
     "src/routes/api/public/app.walks.$id.ts": "sha256:39d9dcfe4c5843464f20fe144444c874440a1599ed2250daa744a175c6e6fea5",
-    "src/routes/api/public/app.walks.ts": "sha256:d438b21866190aae0c405e2d7c5b779db4d12362f14399aafc2a3a74ede95872",
+    "src/routes/api/public/app.walks.ts": "sha256:1c898111c010a5bb0b574e3a858f29ca35d22a8f0648270ceb3f65c10bae4b35",
     "src/routes/api/public/payments/webhook.ts": "sha256:5e86d69770e360c54b53bfb68d0605674b455776109d8e7cd137c38dbd251896",
     "src/routes/api/public/score-card.ts": "sha256:b5ca95b87d585e906e806c41b39a865251a3e6cb49a056d4d42e7a45f225358d",
     "src/routes/api/public/swaps.$barcode.ts": "sha256:fdcebbedd559a93b05d0dfec006a35b22651e4995476c9bf68731d01c725d7f5",

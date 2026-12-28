@@ -100,7 +100,9 @@ export const Route = createFileRoute("/api/public/app/walks")({
           if (last.t > Date.now() + 24 * 3_600_000)
             throw apiError(400, "That walk has not happened yet");
           const round = (n: number) => Math.round(n * 1e5) / 1e5;
-          const { data, error } = await supabase
+          // Only the server may add a walk, so the figures stored are always the ones worked out here.
+          const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+          const { data, error } = await supabaseAdmin
             .from("walks")
             .insert({
               user_id: userId,
