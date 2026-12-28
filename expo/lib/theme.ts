@@ -46,6 +46,20 @@ export const palette = {
   },
 } as const;
 
+// The walk map is a painted scene, so it keeps one set of colours in light and dark.
+export const mapColors = {
+  sea: "#0b4f57",
+  shore: "#a9e0d6",
+  hedge: "#2f5a22",
+  unwalked: "#d3dcae",
+  walked: "#1d6b2a",
+  ink: "#12351f",
+  paper: "#ffffff",
+  sign: "#5a3418",
+  gold: "#f6c61f",
+  goldEdge: "#8a6500",
+} as const;
+
 export type ColorScheme = keyof typeof palette;
 export type ThemeColors = (typeof palette)[ColorScheme];
 

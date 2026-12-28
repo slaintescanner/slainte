@@ -64,12 +64,12 @@ function Overview() {
   const recent = walks.slice(0, SHOWN);
   return (
     <View>
-      <IrelandMap counties={totals.counties} distanceM={totals.distanceM} />
+      <IrelandMap counties={totals.counties} distanceM={totals.distanceM} onCounty={(name) => router.push({ pathname: "/plus/county/[name]", params: { name } })} />
       <View className="mx-margin mb-group mt-item items-center gap-inline">
         <Text className="text-center text-[17px] font-bold text-foreground">Mizen Head to Malin Head</Text>
         <Text className="text-center text-[15px] text-muted-foreground" style={{ lineHeight: 21 }}>
           {progress.next
-            ? `${distanceText(totals.distanceM)} of ${Math.round(ROUTE_M / 1000)} km walked. Next stop ${progress.next.name}, ${progress.next.awayM >= 10_000 ? `${Math.round(progress.next.awayM / 1000)} km` : distanceText(progress.next.awayM)} on.`
+            ? `${distanceText(totals.distanceM)} of ${Math.round(ROUTE_M / 1000)} km walked. Next stop ${progress.next.name}, ${progress.next.awayM >= 10_000 ? `${Math.round(progress.next.awayM / 1000)} km` : distanceText(progress.next.awayM)} on. Tap a county to see it close up.`
             : `You have walked the length of Ireland, all ${Math.round(ROUTE_M / 1000)} km of it.`}
         </Text>
       </View>
