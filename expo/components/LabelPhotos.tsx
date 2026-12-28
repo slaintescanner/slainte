@@ -113,6 +113,9 @@ function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; on
   const read = async () => {
     if (busy || photos.length === 0) return;
     setBusy("reading");
+    // The photos are in: the camera stays shut while they are read, even if it was reopened for another.
+    setAdding(false);
+    setReady(false);
     setError(null);
     try {
       const result = await scoreLabelPhotos({ barcode, images: photos.map((p) => p.data), ...(front ? { front: front.data } : {}) });
