@@ -23,6 +23,8 @@ export type ShopPageInput = {
   byName?: boolean | undefined;
   /** The page's product photos, read for a label when its text states none. */
   images?: ShopImage[] | undefined;
+  /** A label already read off the shopper's own screenshots of the page. */
+  read?: { ingredients: string | null; nutriments: Record<string, number> } | undefined;
 };
 
 type Phone = z.input<typeof PhoneProduct>;
@@ -91,7 +93,7 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
   const page = shopPageKey(input.url);
   // A product page is one of the shop's known product addresses, or a page of that shop whose
   // own data says it is a product and that came with its text.
-  if (!shop || (!page && !(input.product && (input.text || input.byName || input.images))))
+  if (!shop || (!page && !(input.product && (input.text || input.byName || input.images || input.read))))
     return { status: "not_product", ...NONE };
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { toPhoneProduct } = await import("./phoneProduct.server");
@@ -164,7 +166,7 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
   };
 
   const { barcodeForShopPage } = await import("./shopPage.server");
-  const linked = page && !input.byName && !input.images ? await barcodeForShopPage(input.url) : null;
+  const linked = page && !input.byName && !input.images && !input.read ? await barcodeForShopPage(input.url) : null;
   if (input.byName) {
     const named = shopPageProductName(input.name ?? "");
     if (named.length < 4) return { status: "unscored", ...NONE };
@@ -192,11 +194,12 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
   }
 
   const name = shopPageProductName(input.name ?? "");
-  if (input.images) {
-    // Asked only for a page whose text gave no score: the label printed in its photos.
+  if (input.images || input.read) {
+    // Asked only for a page whose text gave no score: the label printed in its photos, or in the
+    // shopper's screenshots of the page.
     if (name.length < 2) return { status: "unscored", ...NONE };
     const { readShopImageLabel } = await import("./shopImageLabel.server");
-    const read = await readShopImageLabel(labelPhotoUrls(input.images));
+    const read = input.read ?? (await readShopImageLabel(labelPhotoUrls(input.images ?? [])));
     const listed = read?.ingredients ?? (read && Object.keys(read.nutriments).length ? singleIngredientFood(name) : null);
     if (!read || !listed) return { status: "unscored", ...NONE };
     const product = mapOffProduct("0000000000000", {

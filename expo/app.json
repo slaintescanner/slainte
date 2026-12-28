@@ -39,6 +39,14 @@
           "microphonePermission": false,
           "recordAudioAndroid": false
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Sláinte opens your photos so you can pick screenshots of a product's name, ingredients and nutrition to score it.",
+          "cameraPermission": "Sláinte uses the camera to read the barcode or the label on a product so it can show you its score.",
+          "microphonePermission": false
+        }
       ]
     ],
     "android": {

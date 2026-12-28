@@ -23,7 +23,7 @@ import {
 import { bandColor, bandInk } from "@/lib/bands";
 import { siteLabel } from "@/lib/shop-address";
 import { createShopPhotoFallback } from "@/lib/shop-photo-fallback";
-import { setShopMiss, setShopResult, type ShopResult, takeShopVisit } from "@/lib/shop-result";
+import { setShopMiss, setShopResult, shopResult, type ShopResult, takeShopVisit } from "@/lib/shop-result";
 import { shopById } from "@/lib/shops";
 import { symbolProps } from "@/lib/symbols";
 import { barShadow } from "@/lib/tabs";
@@ -91,9 +91,12 @@ export default function ShopBrowser() {
     feed.current?.(d);
   };
 
-  // Coming back from the sheet with "Find it in this shop": go there.
+  // Coming back from the sheet with "Find it in this shop": go there. A score the sheet got from
+  // the shopper's screenshots shows in the bubble.
   useFocusEffect(
     useCallback(() => {
+      const scored = shopResult();
+      if (scored) setMatch(scored);
       const url = takeShopVisit();
       if (url) web.current?.open(url);
     }, []),
@@ -399,7 +402,7 @@ export default function ShopBrowser() {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={`Better alternative, ${match.swap.name}, score ${match.swap.score ?? ""}`}
-          onPress={() => router.push({ pathname: "/shop-check", params: { shop: shop.name, shopId: shop.id } })}
+          onPress={() => router.push({ pathname: "/shop-check", params: { shop: shop.name, shopId: shop.id, url: address } })}
           className="absolute right-[16px] min-h-[44px] flex-row items-center gap-stack rounded-full border border-border bg-card px-inset active:opacity-80"
           style={{ bottom: insets.bottom + 20 + 64 + 10, ...barShadow }}
         >
@@ -431,7 +434,7 @@ export default function ShopBrowser() {
               ? "Sláinte, scoring this product"
               : "Sláinte, check product"
         }
-        onPress={() => router.push({ pathname: "/shop-check", params: { shop: shop.name, shopId: shop.id } })}
+        onPress={() => router.push({ pathname: "/shop-check", params: { shop: shop.name, shopId: shop.id, url: address } })}
         className="absolute right-[16px] items-center justify-center rounded-full bg-card active:opacity-80"
         style={{
           bottom: insets.bottom + 20,

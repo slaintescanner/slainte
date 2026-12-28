@@ -122,6 +122,7 @@ import { Route as ApiPublicAppSearchRouteImport } from './routes/api/public/app.
 import { Route as ApiPublicAppShopImagesRouteImport } from './routes/api/public/app.shop-images'
 import { Route as ApiPublicAppShopPageRouteImport } from './routes/api/public/app.shop-page'
 import { Route as ApiPublicAppShopScoreRouteImport } from './routes/api/public/app.shop-score'
+import { Route as ApiPublicAppShopScreenshotsRouteImport } from './routes/api/public/app.shop-screenshots'
 import { Route as ApiPublicAppShoppingListRouteImport } from './routes/api/public/app.shopping-list'
 import { Route as ApiPublicAppTargetsRouteImport } from './routes/api/public/app.targets'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
@@ -726,6 +727,12 @@ const ApiPublicAppShopScoreRoute = ApiPublicAppShopScoreRouteImport.update({
   path: '/api/public/app/shop-score',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAppShopScreenshotsRoute =
+  ApiPublicAppShopScreenshotsRouteImport.update({
+    id: '/api/public/app/shop-screenshots',
+    path: '/api/public/app/shop-screenshots',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicAppShoppingListRoute =
   ApiPublicAppShoppingListRouteImport.update({
     id: '/api/public/app/shopping-list',
@@ -901,6 +908,7 @@ export interface FileRoutesByFullPath {
   '/api/public/app/shop-images': typeof ApiPublicAppShopImagesRoute
   '/api/public/app/shop-page': typeof ApiPublicAppShopPageRoute
   '/api/public/app/shop-score': typeof ApiPublicAppShopScoreRoute
+  '/api/public/app/shop-screenshots': typeof ApiPublicAppShopScreenshotsRoute
   '/api/public/app/shopping-list': typeof ApiPublicAppShoppingListRouteWithChildren
   '/api/public/app/targets': typeof ApiPublicAppTargetsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -1025,6 +1033,7 @@ export interface FileRoutesByTo {
   '/api/public/app/shop-images': typeof ApiPublicAppShopImagesRoute
   '/api/public/app/shop-page': typeof ApiPublicAppShopPageRoute
   '/api/public/app/shop-score': typeof ApiPublicAppShopScoreRoute
+  '/api/public/app/shop-screenshots': typeof ApiPublicAppShopScreenshotsRoute
   '/api/public/app/shopping-list': typeof ApiPublicAppShoppingListRouteWithChildren
   '/api/public/app/targets': typeof ApiPublicAppTargetsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -1152,6 +1161,7 @@ export interface FileRoutesById {
   '/api/public/app/shop-images': typeof ApiPublicAppShopImagesRoute
   '/api/public/app/shop-page': typeof ApiPublicAppShopPageRoute
   '/api/public/app/shop-score': typeof ApiPublicAppShopScoreRoute
+  '/api/public/app/shop-screenshots': typeof ApiPublicAppShopScreenshotsRoute
   '/api/public/app/shopping-list': typeof ApiPublicAppShoppingListRouteWithChildren
   '/api/public/app/targets': typeof ApiPublicAppTargetsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -1279,6 +1289,7 @@ export interface FileRouteTypes {
     | '/api/public/app/shop-images'
     | '/api/public/app/shop-page'
     | '/api/public/app/shop-score'
+    | '/api/public/app/shop-screenshots'
     | '/api/public/app/shopping-list'
     | '/api/public/app/targets'
     | '/api/public/payments/webhook'
@@ -1403,6 +1414,7 @@ export interface FileRouteTypes {
     | '/api/public/app/shop-images'
     | '/api/public/app/shop-page'
     | '/api/public/app/shop-score'
+    | '/api/public/app/shop-screenshots'
     | '/api/public/app/shopping-list'
     | '/api/public/app/targets'
     | '/api/public/payments/webhook'
@@ -1529,6 +1541,7 @@ export interface FileRouteTypes {
     | '/api/public/app/shop-images'
     | '/api/public/app/shop-page'
     | '/api/public/app/shop-score'
+    | '/api/public/app/shop-screenshots'
     | '/api/public/app/shopping-list'
     | '/api/public/app/targets'
     | '/api/public/payments/webhook'
@@ -1646,6 +1659,7 @@ export interface RootRouteChildren {
   ApiPublicAppShopImagesRoute: typeof ApiPublicAppShopImagesRoute
   ApiPublicAppShopPageRoute: typeof ApiPublicAppShopPageRoute
   ApiPublicAppShopScoreRoute: typeof ApiPublicAppShopScoreRoute
+  ApiPublicAppShopScreenshotsRoute: typeof ApiPublicAppShopScreenshotsRoute
   ApiPublicAppShoppingListRoute: typeof ApiPublicAppShoppingListRouteWithChildren
   ApiPublicAppTargetsRoute: typeof ApiPublicAppTargetsRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
@@ -2450,6 +2464,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAppShopScoreRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/app/shop-screenshots': {
+      id: '/api/public/app/shop-screenshots'
+      path: '/api/public/app/shop-screenshots'
+      fullPath: '/api/public/app/shop-screenshots'
+      preLoaderRoute: typeof ApiPublicAppShopScreenshotsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/app/shopping-list': {
       id: '/api/public/app/shopping-list'
       path: '/api/public/app/shopping-list'
@@ -2722,6 +2743,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAppShopImagesRoute: ApiPublicAppShopImagesRoute,
   ApiPublicAppShopPageRoute: ApiPublicAppShopPageRoute,
   ApiPublicAppShopScoreRoute: ApiPublicAppShopScoreRoute,
+  ApiPublicAppShopScreenshotsRoute: ApiPublicAppShopScreenshotsRoute,
   ApiPublicAppShoppingListRoute: ApiPublicAppShoppingListRouteWithChildren,
   ApiPublicAppTargetsRoute: ApiPublicAppTargetsRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,

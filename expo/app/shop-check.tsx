@@ -6,15 +6,17 @@ import { ScoreRing } from "@/components/ScoreRing";
 import { SwapRow } from "@/components/SwapCard";
 import { Button } from "@/components/ui/Button";
 import { ProductRow } from "@/components/ProductRow";
-import { requestShopVisit, searchTerm, sheetTitle, shopMiss, shopResult } from "@/lib/shop-result";
+import { ShopScreenshots } from "@/components/ShopScreenshots";
+import { requestShopVisit, searchTerm, setShopResult, sheetTitle, shopMiss, shopResult } from "@/lib/shop-result";
 
 // The sheet behind the floating bubble. For a scored page it shows the score, why it scored that,
 // and the best alternative when there is one. For a page Sláinte could not score it names the product, lists the
-// catalogue products named most like it and offers a search for it and the scanner; it never
-// shows a score it does not have.
+// catalogue products named most like it and offers to read screenshots of the page, a search for
+// it and the scanner; it never shows a score it does not have.
 export default function ShopCheck() {
-  const { shop, shopId } = useLocalSearchParams<{ shop?: string; shopId?: string }>();
-  const [result] = useState(shopResult);
+  const { shop, shopId, url } = useLocalSearchParams<{ shop?: string; shopId?: string; url?: string }>();
+  const [result, setResult] = useState(shopResult);
+  const [fromScreenshots, setFromScreenshots] = useState(false);
   const [miss] = useState(shopMiss);
 
   if (result) {
@@ -39,6 +41,11 @@ export default function ShopCheck() {
           {result.summary ?? result.headline ? (
             <Text className="text-center text-[16px] text-foreground" style={{ lineHeight: 22 }}>
               {result.summary ?? result.headline}
+            </Text>
+          ) : null}
+          {fromScreenshots ? (
+            <Text className="text-center text-[13px] text-muted-foreground" style={{ lineHeight: 18 }}>
+              Scored from your screenshots.
             </Text>
           ) : null}
           {result.byName ? (
@@ -145,7 +152,37 @@ export default function ShopCheck() {
         </View>
       ) : null}
       <View className="gap-item px-margin pb-margin">
+        {url ? (
+          <ShopScreenshots
+            url={url}
+            name={miss?.name ?? ""}
+            onScored={(r) => {
+              if (r.score === null || !r.name) return;
+              const next = {
+                barcode: null,
+                fromPage: true,
+                byName: false,
+                fromImages: true,
+                score: r.score,
+                band: r.band,
+                name: r.name,
+                brand: r.brand,
+                imageUrl: null,
+                headline: r.headline,
+                summary: r.summary,
+                swap: r.swap,
+                swapInShop: r.swapInShop === true,
+                swapUrl: r.swapUrl,
+              };
+              // The bubble on the shop page behind this sheet picks the score up when it comes back.
+              setShopResult(next);
+              setFromScreenshots(true);
+              setResult(next);
+            }}
+          />
+        ) : null}
         <Button
+          variant={url ? "tinted" : "default"}
           className="rounded-full"
           onPress={() => router.dismissTo(term ? { pathname: "/search", params: { q: term } } : "/search")}
         >
