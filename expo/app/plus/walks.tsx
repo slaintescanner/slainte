@@ -6,9 +6,9 @@ import { IrelandMap } from "@/components/IrelandMap";
 import { MemberNote, MemberScreen, MemberSkeleton } from "@/components/MemberScreen";
 import { Button } from "@/components/ui/Button";
 import { useAccount } from "@/lib/account";
-import { ROUTE_M, routeProgress } from "@/lib/ireland";
+import { countyShapes, LONG_WALKS, type LongWalk } from "@/lib/ireland";
 import { hairline } from "@/lib/theme";
-import { areaText, COUNTY_NAMES, distanceText, durationText } from "@/lib/walk-rule";
+import { areaText, distanceText, durationText } from "@/lib/walk-rule";
 import { loadWalks, useWalks, type Walk } from "@/lib/walks";
 
 const SHOWN = 5;
@@ -49,6 +49,26 @@ function WalkRow({ walk, last }: { walk: Walk; last: boolean }) {
   );
 }
 
+// Where a long walk stands: how much of it the total distance covers, and the stop that comes next.
+function LongWalkNote({ walk, distanceM }: { walk: LongWalk; distanceM: number }) {
+  const { next } = walk.progress(distanceM);
+  const whole = Math.round(walk.lengthM / 1000);
+  const first = walk.stops[0]!.name;
+  const last = walk.stops[walk.stops.length - 1]!.name;
+  return (
+    <View className="items-center gap-inline">
+      <Text className="text-center text-[17px] font-bold text-foreground">
+        {first} to {last}
+      </Text>
+      <Text className="text-center text-[15px] text-muted-foreground" style={{ lineHeight: 21 }}>
+        {next
+          ? `${distanceText(distanceM)} of ${whole.toLocaleString("en-IE")} km walked. Next stop ${next.name}, ${next.awayM >= 10_000 ? `${Math.round(next.awayM / 1000)} km` : distanceText(next.awayM)} on.`
+          : `You have walked the length of ${walk.island}, all ${whole.toLocaleString("en-IE")} km of it.`}
+      </Text>
+    </View>
+  );
+}
+
 function Overview() {
   const { status, walks, totals } = useWalks();
   useFocusEffect(
@@ -60,17 +80,18 @@ function Overview() {
   if (status === "loading") return <MemberSkeleton />;
   if (status === "failed" || !totals) return <MemberNote text="Your walks could not be loaded." onRetry={loadWalks} />;
 
-  const progress = routeProgress(totals.distanceM);
+  const irish = new Set(countyShapes().filter((c) => c.land === "Ireland").map((c) => c.name));
+  const inIreland = totals.counties.filter((c) => irish.has(c)).length;
   const recent = walks.slice(0, SHOWN);
   return (
     <View>
       <IrelandMap counties={totals.counties} distanceM={totals.distanceM} onCounty={(name) => router.push({ pathname: "/plus/county/[name]", params: { name } })} />
-      <View className="mx-margin mb-group mt-item items-center gap-inline">
-        <Text className="text-center text-[17px] font-bold text-foreground">Mizen Head to Malin Head</Text>
+      <View className="mx-margin mb-group mt-item gap-item">
+        {LONG_WALKS.map((w) => (
+          <LongWalkNote key={w.island} walk={w} distanceM={totals.distanceM} />
+        ))}
         <Text className="text-center text-[15px] text-muted-foreground" style={{ lineHeight: 21 }}>
-          {progress.next
-            ? `${distanceText(totals.distanceM)} of ${Math.round(ROUTE_M / 1000)} km walked. Next stop ${progress.next.name}, ${progress.next.awayM >= 10_000 ? `${Math.round(progress.next.awayM / 1000)} km` : distanceText(progress.next.awayM)} on. Tap a county to see it close up.`
-            : `You have walked the length of Ireland, all ${Math.round(ROUTE_M / 1000)} km of it.`}
+          Every walk counts towards both. Tap a county to see it close up.
         </Text>
       </View>
       <Button className="mx-margin mb-group min-h-[52px] rounded-full" onPress={() => router.push("/plus/walk-record")}>
@@ -79,7 +100,8 @@ function Overview() {
       <View className="mx-margin mb-group overflow-hidden rounded-card bg-card">
         <Line label="Loops closed" value={totals.loops.toLocaleString("en-IE")} />
         <Line label="Ground claimed" value={areaText(totals.areaM2)} />
-        <Line label="Counties" value={`${totals.counties.length} of ${COUNTY_NAMES.length}`} last />
+        <Line label="Counties in Ireland" value={`${inIreland} of ${irish.size}`} />
+        <Line label="Counties in Britain" value={`${totals.counties.length - inIreland} of ${countyShapes().length - irish.size}`} last />
       </View>
       {recent.length ? (
         <>
@@ -98,17 +120,17 @@ function Overview() {
         </Text>
       )}
       <Text className="mx-margin text-center text-[13px] text-muted-foreground" style={{ lineHeight: 18 }}>
-        County outlines from OSNI open data and the Click That Hood project.
+        Outlines from the Office for National Statistics and OSNI open data, under the Open Government Licence v3.0, and the Click That Hood project. Contains OS data © Crown copyright and database right 2023.
       </Text>
     </View>
   );
 }
 
-// The walk map's front page: the island, how far along it the walks add up to, and the way into a new walk.
+// The walk map's front page: both islands, how far along it the walks add up to, and the way into a new walk.
 export default function WalksScreen() {
   const { membership } = useAccount();
   return (
-    <MemberScreen title="Walk map" lead="Your walks, across Ireland." back="Account">
+    <MemberScreen title="Walk map" lead="Your walks, across Ireland and Britain." back="Account">
       {() =>
         membership?.walkMap ? (
           <Overview />

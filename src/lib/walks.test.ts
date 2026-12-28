@@ -79,4 +79,5 @@ test("thinning keeps both ends", () => {
   assert.deepEqual([kept[0], kept[249]], [0, 999]);
 });
 
-test("there are 32 counties", () => assert.equal(new Set(COUNTY_NAMES).size, 32));
+test("there are 32 Irish and 87 British counties, none twice", () =>
+  assert.equal(new Set(COUNTY_NAMES).size, 119));

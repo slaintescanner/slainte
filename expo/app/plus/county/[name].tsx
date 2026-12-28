@@ -60,7 +60,7 @@ function County({ name }: { name: string }) {
           distanceM={totals.distanceM}
           chosen={scene.chosen}
           onCounty={(next) => (next === name ? undefined : router.setParams({ name: next }))}
-          describe={`Map of County ${name}.`}
+          describe={`Map of ${name}.`}
         />
       </View>
       <Text className="mx-margin mb-group mt-item text-center text-[15px] text-muted-foreground" style={{ lineHeight: 21 }}>
@@ -113,7 +113,7 @@ export default function CountyScreen() {
   const { name } = useLocalSearchParams<{ name: string }>();
   const { membership } = useAccount();
   return (
-    <MemberScreen title={name ?? ""} lead="Your walks in this county." back="Walk map">
+    <MemberScreen title={name ?? ""} lead="Your walks here." back="Walk map">
       {() =>
         membership?.walkMap ? (
           <County name={name ?? ""} />

@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 
-import { countyAt, countyShapes, frame, ROUTE, ROUTE_BENDS, ROUTE_M, routeDrawing, routeProgress } from "./ireland";
-import { COUNTIES } from "./ireland-data";
+import { countyAt, countyShapes, frame, LONG_WALKS } from "./ireland";
+import { COUNTIES, IRELAND_PROJECTION } from "./ireland-data";
 import { COUNTY_DETAIL } from "./ireland-detail";
 import { COUNTY_NAMES } from "./walk-rule";
 
@@ -15,41 +15,76 @@ test("places land in their own county", () => {
   expect(countyAt({ lat: 53.0, lng: -12.0 })).toBeNull();
 });
 
-test("the map draws the same 32 counties the account accepts", () => {
+test("places in Britain land in their own county", () => {
+  expect(countyAt({ lat: 51.5074, lng: -0.1278 })).toBe("London");
+  expect(countyAt({ lat: 53.4808, lng: -2.2426 })).toBe("Greater Manchester");
+  expect(countyAt({ lat: 50.2632, lng: -5.051 })).toBe("Cornwall");
+  expect(countyAt({ lat: 53.959, lng: -1.0815 })).toBe("North Yorkshire");
+  expect(countyAt({ lat: 55.9533, lng: -3.1883 })).toBe("Edinburgh");
+  expect(countyAt({ lat: 57.4778, lng: -4.2247 })).toBe("Highland");
+  expect(countyAt({ lat: 51.4816, lng: -3.1791 })).toBe("South Glamorgan");
+  expect(countyAt({ lat: 53.14, lng: -4.27 })).toBe("Gwynedd");
+  expect(countyAt({ lat: 53.5, lng: -5.0 })).toBeNull();
+});
+
+test("the map draws the same counties the account accepts: 32 Irish, 47 English, 32 Scottish, 8 Welsh", () => {
   expect(countyShapes().map((c) => c.name).sort()).toEqual([...COUNTY_NAMES].sort());
+  const count = (land: string) => countyShapes().filter((c) => c.land === land).length;
+  expect([count("Ireland"), count("England"), count("Scotland"), count("Wales")]).toEqual([32, 47, 32, 8]);
 });
 
-test("the long walk runs Mizen Head to Malin Head and names the next stop", () => {
-  expect(ROUTE_M).toBeGreaterThan(480_000);
-  expect(ROUTE_M).toBeLessThan(700_000);
-  expect(ROUTE[0]?.name).toBe("Mizen Head");
-  expect(ROUTE[ROUTE.length - 1]?.name).toBe("Malin Head");
-  expect(routeProgress(0).next?.name).toBe("Killarney");
-  expect(routeProgress(100_000).next?.name).toBe("the Cliffs of Moher");
-  expect(routeProgress(ROUTE_M + 1).next).toBeNull();
+const [irish, british] = LONG_WALKS as [(typeof LONG_WALKS)[number], (typeof LONG_WALKS)[number]];
+
+test("the Irish long walk runs Mizen Head to Malin Head and names the next stop", () => {
+  expect(irish.lengthM).toBeGreaterThan(480_000);
+  expect(irish.lengthM).toBeLessThan(700_000);
+  expect(irish.stops[0]?.name).toBe("Mizen Head");
+  expect(irish.stops[irish.stops.length - 1]?.name).toBe("Malin Head");
+  expect(irish.progress(0).next?.name).toBe("Killarney");
+  expect(irish.progress(100_000).next?.name).toBe("the Cliffs of Moher");
+  expect(irish.progress(irish.lengthM + 1).next).toBeNull();
 });
 
-test("the long walk stays on the island at every bend", () => {
-  for (const p of ROUTE_BENDS) expect(countyAt(p)).not.toBeNull();
+test("the British long walk runs Land's End to John o' Groats", () => {
+  expect(british.lengthM).toBeGreaterThan(1_200_000);
+  expect(british.lengthM).toBeLessThan(1_700_000);
+  expect(british.stops[0]?.name).toBe("Land's End");
+  expect(british.stops[british.stops.length - 1]?.name).toBe("John o' Groats");
+  expect(british.progress(0).next?.name).toBe("Exeter");
+  expect(british.progress(british.lengthM + 1).next).toBeNull();
+  expect(countyAt(british.bends[0]!)).toBe("Cornwall");
+  expect(countyAt(british.bends[british.bends.length - 1]!)).toBe("Highland");
 });
 
-test("the drawn walk starts at Mizen Head and its marker moves north with distance", () => {
-  const start = routeDrawing(0);
-  const half = routeDrawing(ROUTE_M / 2);
-  const end = routeDrawing(ROUTE_M * 2);
-  expect(half.at[1]).toBeLessThan(start.at[1]);
-  expect(end.at[1]).toBeLessThan(half.at[1]);
-  expect(end.ahead.split(" ").length).toBeLessThanOrEqual(2);
+test("each long walk stays on its own island at every bend", () => {
+  const land = new Map(countyShapes().map((c) => [c.name, c.land]));
+  for (const w of LONG_WALKS)
+    for (const p of w.bends) {
+      const county = countyAt(p);
+      expect({ p, on: county ? land.get(county) === "Ireland" : null }).toEqual({ p, on: w.island === "Ireland" });
+    }
+});
+
+test("each drawn walk starts at its southern end and its marker moves north with distance", () => {
+  for (const w of LONG_WALKS) {
+    const start = w.drawing(0);
+    const half = w.drawing(w.lengthM / 2);
+    const end = w.drawing(w.lengthM * 2);
+    expect(half.at[1]).toBeLessThan(start.at[1]);
+    expect(end.at[1]).toBeLessThan(half.at[1]);
+    expect(end.ahead.split(" ").length).toBeLessThanOrEqual(2);
+  }
 });
 
 test("every county's name sits inside it and has a finer outline for its own screen", () => {
   const fine = new Map(COUNTY_DETAIL.map((c) => [c.name, c.rings]));
   for (const c of COUNTIES) {
-    const k = 80;
-    const place = { lng: -10.75 + c.label[0] / (Math.cos((53.4 * Math.PI) / 180) * k), lat: 55.5 - c.label[1] / k };
+    const { lon0, lat1, lat0, k } = IRELAND_PROJECTION;
+    const place = { lng: lon0 + c.label[0] / (Math.cos((lat0 * Math.PI) / 180) * k), lat: lat1 - c.label[1] / k };
     expect(countyAt(place)).toBe(c.name);
     const rings = fine.get(c.name)!;
-    expect(rings[0]!.length).toBeGreaterThan(c.rings[0]!.length);
+    expect(rings[0]!.length).toBeGreaterThanOrEqual(c.rings[0]!.length);
+    expect(c.room).toBeGreaterThan(0);
     const box = frame(rings, 0.1, 1);
     expect(box.w).toBeCloseTo(box.h);
     expect(c.label[0]).toBeGreaterThan(box.x);

@@ -212,3 +212,5 @@
 - [ ] Before the agent returns: the owner reports "the image of the list doesn't work yet". Find out which picture (product photos on list items, or the list shown in chat) and fix it.
 
 - [x] Tighten shared screenshot labels after review: require matching identifying words in both directions and independently confirm the shop product name. Refuse when the shop identity cannot be confirmed. Focused tests pass; real phone upload remains unverified.
+
+- [x] Walk map: Great Britain (47 English counties, 32 Scottish council areas, 8 Welsh counties) on one map beside Ireland from ONS outlines, tappable close-ups, Land's End to John o' Groats route. Checked in Quick view with sample progress; not on a phone, dark setting not checked. Needs the site published and a new phone build.
