@@ -173,38 +173,3 @@ export function dynamicOneLiner(product: Product, score: SláinteScoreResult): s
   }
   return "The label has a bit going on. The breakdown below is worth a look.";
 }
-
-/** One label-based sentence, with the useful figures and their context. */
-export function dynamicSummary(product: Product, score: SláinteScoreResult): string | null {
-  const { all, lead, text, palm } = labelFacts(product);
-  if (all.length === 0) return null;
-  const additives = score.additives.length;
-  const first =
-    all.length === 1 && lead.length === 1
-      ? `Just ${lead[0]}`
-      : lead.length >= 1 ? `${/\bprotein\s+bars?\b/.test(text) ? "A protein bar made" : "Made"} with ${joinList(lead)}` : "A mixed recipe";
-  const recipeNotes = [
-    ...(palm ? ["palm fat"] : []),
-    ...(additives > 0 ? [`${additives} additive${additives === 1 ? "" : "s"}${score.sweetenerCount ? ` (${score.sweetenerCount} artificial sweetener${score.sweetenerCount === 1 ? "" : "s"})` : ""}`] : []),
-  ];
-  const recipe = first + (recipeNotes.length ? `, including ${joinList(recipeNotes)}` : "");
-  const n = product.nutriments;
-  const liquid = /\b(?:drinks?|cola|lemonade|water|juice|kombucha)\b/.test(text) && !/\b(?:powder|mix|syrup)\b/.test(text);
-  const unit = liquid ? "100 ml" : "100 g";
-  const good: string[] = [];
-  const watch: string[] = [];
-  if (num(n.fibre100g) && n.fibre100g >= 6) good.push(`${g(n.fibre100g)} of ${n.fibre100gEstimated ? "estimated " : ""}fibre`);
-  if (num(n.protein100g) && n.protein100g >= 10) good.push(`${g(n.protein100g)} of protein`);
-  if (num(n.sugars100g) && n.sugars100g >= (liquid ? 2.5 : 22.5)) watch.push(`${g(n.sugars100g)} of sugar`);
-  if (num(n.saturatedFat100g) && n.saturatedFat100g >= 5) watch.push(`${g(n.saturatedFat100g)} of saturated fat`);
-  if (num(n.salt100g) && n.salt100g >= (/\b(?:sauce|mayonnaise|dressing)\b/.test(text) ? 1 : 1.5)) watch.push(`${g(n.salt100g)} of salt`);
-  if (watch.length) {
-    const context = liquid ? "easy to take in quickly in a drink" : /\b(?:sauce|mayonnaise|dressing)\b/.test(text)
-      ? "worth keeping in mind when you pour or squeeze" : "worth keeping in mind when you're helping yourself";
-    return `${recipe}; ${good.length ? `${joinList(good)} alongside ` : ""}${joinList(watch)} per ${unit} ${watch.length > 1 || good.length ? "are" : "is"} ${context}.`;
-  }
-  if (good.length) return `${recipe}, with ${joinList(good)} per ${unit}.`;
-  if (num(n.sugars100g)) return `${recipe}, with ${g(n.sugars100g)} of sugar per ${unit}.`;
-  if (num(n.energyKcal100g)) return `${recipe}, at ${Math.round(n.energyKcal100g)} kcal per ${unit}.`;
-  return `${recipe}; check the declared nutrition below for the rest of the picture.`;
-}

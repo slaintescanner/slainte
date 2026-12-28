@@ -116,7 +116,7 @@ function Group({ title, tone, rows, empty }: { title: string; tone: "good" | "wa
  * The site's macro strip and "What's inside" for a food: the good, what to watch,
  * and the additives, read per 100 g or per serving when the pack states one.
  */
-export function FoodBreakdown({ breakdown, summary, flagged }: { breakdown: Breakdown; summary: string | null; flagged: Product["flagged"] }) {
+export function FoodBreakdown({ breakdown, summary, writing = false, flagged }: { breakdown: Breakdown; summary: string | null; /** The summary is being written for the first time. */ writing?: boolean; flagged: Product["flagged"] }) {
   const [chosen, setChosen] = useState<string | null>(null);
   const key = chosen ?? breakdown.opens;
   const view = breakdown.views.find((v) => v.key === key) ?? breakdown.views[0];
@@ -125,10 +125,15 @@ export function FoodBreakdown({ breakdown, summary, flagged }: { breakdown: Brea
     <View className="mt-inset gap-inset px-margin">
       <MacroStrip view={view} />
       {summary ? (
-        <View className="rounded-card bg-muted p-inset">
+        <View testID="product-summary" className="rounded-card bg-muted p-inset">
           <Text className="text-[17px] text-foreground" style={{ lineHeight: 23 }}>
             {summary}
           </Text>
+        </View>
+      ) : writing ? (
+        <View accessibilityLabel="Writing the summary" className="gap-2 rounded-card bg-muted p-inset">
+          <View className="h-[14px] w-11/12 rounded-full bg-foreground/10" />
+          <View className="h-[14px] w-2/3 rounded-full bg-foreground/10" />
         </View>
       ) : null}
       <View className="rounded-card border border-border bg-card p-inset">

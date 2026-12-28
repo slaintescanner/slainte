@@ -850,3 +850,14 @@ export function updateShoppingItem(input: UpdateShoppingItemInput): Promise<Upda
   const { id, ...rest } = input;
   return api.patch<UpdateShoppingItemOutput>(`/api/public/app/shopping-list/${encodeURIComponent(String(id))}`, rest).then((data) => _knownEnums(data, {"props":{"band":{"anyOf":{"string":{"enum":["Excellent","Good","Poor","Bad"]}}},"status":{"enum":["pending","added","failed"]}}}) as UpdateShoppingItemOutput);
 }
+
+export interface WriteProductSummaryInput {
+  barcode: string;
+}
+export interface WriteProductSummaryOutput {
+  summary: string | null;
+}
+export function writeProductSummary(input: WriteProductSummaryInput): Promise<WriteProductSummaryOutput> {
+  const { barcode, ...rest } = input;
+  return api.post<WriteProductSummaryOutput>(`/api/public/app/product/${encodeURIComponent(String(barcode))}/summary`, rest);
+}

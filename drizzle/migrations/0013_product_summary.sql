@@ -1,0 +1,1 @@
+ALTER TABLE public.products ADD COLUMN IF NOT EXISTS summary text, ADD COLUMN IF NOT EXISTS summary_key text;

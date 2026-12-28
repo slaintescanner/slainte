@@ -38,6 +38,9 @@ export interface Product {
   /** When the product first entered the catalogue, when known. */
   createdAt?: string | undefined;
   lastScannedAt?: string | undefined;
+  /** The summary written once from this label, and the fingerprint of the facts it was written from. */
+  savedSummary?: string | undefined;
+  savedSummaryKey?: string | undefined;
   /**
    * Reasons a nutrition figure from the source was judged impossible and left
    * out. Present only when something was suppressed.

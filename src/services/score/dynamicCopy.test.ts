@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { Product } from "@/services/products/types";
 import { calculateFoodScore } from "./foodScore";
-import { dynamicOneLiner, dynamicSummary, usesDynamicCopy } from "./dynamicCopy";
+import { dynamicOneLiner, usesDynamicCopy } from "./dynamicCopy";
 
 const oats: Product = {
   id: "t", barcode: "0000000000001", name: "Porridge Oats", brand: "Test Mill",
@@ -21,14 +21,12 @@ test("only products added after the cutoff use dynamic copy", () => {
 test("a single-ingredient food is described from its label", () => {
   const score = calculateFoodScore(oats);
   assert.equal(dynamicOneLiner(oats, score), "Just wholegrain rolled oats and nothing else.");
-  assert.equal(dynamicSummary(oats, score), "Just wholegrain rolled oats, with 8.3 g of fibre and 11 g of protein per 100 g.");
 });
 
 test("no label means no dynamic copy", () => {
   const bare = { ...oats, ingredientsText: undefined };
   const score = calculateFoodScore(bare);
   assert.equal(dynamicOneLiner(bare, score), null);
-  assert.equal(dynamicSummary(bare, score), null);
 });
 
 test("a compound ingredient with nested brackets is named, and its sugar is not missed", () => {
@@ -39,7 +37,6 @@ test("a compound ingredient with nested brackets is named, and its sugar is not 
   };
   const line = dynamicOneLiner(pot, calculateFoodScore(pot));
   assert.equal(line, "Strained yogurt and vanilla latte, sweetened with sugar.");
-  assert.match(dynamicSummary(pot, calculateFoodScore(pot)) ?? "", /^Made with strained yogurt and vanilla latte/);
 });
 
 test("a plain cultured milk says no sugar is added only when the label lists none", () => {

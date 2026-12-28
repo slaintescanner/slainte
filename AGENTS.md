@@ -36,9 +36,9 @@
 - Reviewed label handoffs retain browser-safe source fixtures and tests, and batch history imports use a stable handoff note per user and barcode for repeat-safe writes; this preserves label provenance and avoids duplicate imported scans.
 - Whole-food treats (src/services/score/wholeFoodTreat.ts) replace the dense-confectionery cap with a Good-band panel formula for additive-free, nut-led sweets; strict ingredient checks keep industrial bars on the Bad cap.
 - Artisan butter confectionery and whole-vegetable crisp rules live in src/services/score/wholeFoodTreat.ts beside the whole-food treat rule; strict ingredient checks keep industrial products on their caps.
-- Every scored food shows one summary sentence under the score (summaryFor in src/services/score/productSummary.ts): curated barcode copy wins, otherwise it is written from that product's own label. No context chips are rendered under scores; display only, the score never changes.
+- Food summary under the score (summaryFor, score/productSummary.ts): curated barcode copy wins, else the AI line saved on the product (products.summary, written once by ensureProductSummary for signed-in viewers, dropped when summaryKey stops matching the label). No template fallback or chips; the owner wants one voice, and scores never change.
 - Verified maker profiles are browser-safe and shared by Irish badges and energy-product hooks; hooks use leading declared ingredients and never infer origin from retailer domains or alter scores.
-- Rows added after DYNAMIC_COPY_FROM (score/dynamicCopy.ts) get a label-driven one-liner; older rows switch when re-scanned (last_scanned_at via recordScan), avoiding a catalogue-wide rewrite. Summaries cover every scored product; curated barcode copy wins.
+- Rows added after DYNAMIC_COPY_FROM (score/dynamicCopy.ts) get a label-driven one-liner headline; older rows switch when re-scanned (last_scanned_at via recordScan), avoiding a catalogue-wide rewrite.
 - Sugar tiers (src/services/score/sugarTiers.ts) sort label sugar into intrinsic, free and refined; only the dried-fruit fibre offset (fibre above 6 g, no refined sugar, honey allowed; scores half the sugar) changes the sugar fed to Nutri-Score, so caps and other paths still apply.
 - Whole-food signals (score/wholeFoodSignals.ts) only explain and tag rows, except fresh dairy fat (DAIRY_FAT_SAT_SHARE), so they cannot inflate scores.
 - Irish badge also accepts pack production statements or Republic county addresses (hasIrishOriginStatement); flavour words never count, so imports stay unbadged.
@@ -52,4 +52,4 @@
 - `archive/`: unused files kept out of the build.
 - MCP label submissions stage as reviewed=false; only reviewed rows match on scan, keeping unvetted labels out.
 - Verified pack matching reads ordered pages of names and fetches only the unique matching label, so growing imports cannot hide matches or load every ingredient list.
-- Automatic copy is deterministic and label-led in dynamicCopy.ts, oneLiner.ts and productSummary.ts; preserve curated lines, maker hooks, food rollout and fragrance notes, never change scores or infer origin, safety, efficacy or unlisted ingredients.
+- Headlines stay deterministic in dynamicCopy.ts and oneLiner.ts; the summary writer gets label and score facts only (summaryFacts.ts); keep curated lines, maker hooks and fragrance notes, never change scores or infer origin, safety, efficacy or unlisted ingredients.

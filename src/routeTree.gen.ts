@@ -136,6 +136,7 @@ import { Route as ApiPublicAppScansIdRouteImport } from './routes/api/public/app
 import { Route as ApiPublicAppShoppingListIdRouteImport } from './routes/api/public/app.shopping-list.$id'
 import { Route as ApiPublicAppSwapsBarcodeRouteImport } from './routes/api/public/app.swaps.$barcode'
 import { Route as ApiPublicAppWalksIdRouteImport } from './routes/api/public/app.walks.$id'
+import { Route as ApiPublicAppProductBarcodeSummaryRouteImport } from './routes/api/public/app.product.$barcode.summary'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -806,6 +807,12 @@ const ApiPublicAppWalksIdRoute = ApiPublicAppWalksIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => ApiPublicAppWalksRoute,
 } as any)
+const ApiPublicAppProductBarcodeSummaryRoute =
+  ApiPublicAppProductBarcodeSummaryRouteImport.update({
+    id: '/summary',
+    path: '/summary',
+    getParentRoute: () => ApiPublicAppProductBarcodeRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -929,11 +936,12 @@ export interface FileRoutesByFullPath {
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
-  '/api/public/app/product/$barcode': typeof ApiPublicAppProductBarcodeRoute
+  '/api/public/app/product/$barcode': typeof ApiPublicAppProductBarcodeRouteWithChildren
   '/api/public/app/scans/$id': typeof ApiPublicAppScansIdRoute
   '/api/public/app/shopping-list/$id': typeof ApiPublicAppShoppingListIdRoute
   '/api/public/app/swaps/$barcode': typeof ApiPublicAppSwapsBarcodeRoute
   '/api/public/app/walks/$id': typeof ApiPublicAppWalksIdRoute
+  '/api/public/app/product/$barcode/summary': typeof ApiPublicAppProductBarcodeSummaryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -1056,11 +1064,12 @@ export interface FileRoutesByTo {
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
-  '/api/public/app/product/$barcode': typeof ApiPublicAppProductBarcodeRoute
+  '/api/public/app/product/$barcode': typeof ApiPublicAppProductBarcodeRouteWithChildren
   '/api/public/app/scans/$id': typeof ApiPublicAppScansIdRoute
   '/api/public/app/shopping-list/$id': typeof ApiPublicAppShoppingListIdRoute
   '/api/public/app/swaps/$barcode': typeof ApiPublicAppSwapsBarcodeRoute
   '/api/public/app/walks/$id': typeof ApiPublicAppWalksIdRoute
+  '/api/public/app/product/$barcode/summary': typeof ApiPublicAppProductBarcodeSummaryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -1186,11 +1195,12 @@ export interface FileRoutesById {
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
-  '/api/public/app/product/$barcode': typeof ApiPublicAppProductBarcodeRoute
+  '/api/public/app/product/$barcode': typeof ApiPublicAppProductBarcodeRouteWithChildren
   '/api/public/app/scans/$id': typeof ApiPublicAppScansIdRoute
   '/api/public/app/shopping-list/$id': typeof ApiPublicAppShoppingListIdRoute
   '/api/public/app/swaps/$barcode': typeof ApiPublicAppSwapsBarcodeRoute
   '/api/public/app/walks/$id': typeof ApiPublicAppWalksIdRoute
+  '/api/public/app/product/$barcode/summary': typeof ApiPublicAppProductBarcodeSummaryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -1321,6 +1331,7 @@ export interface FileRouteTypes {
     | '/api/public/app/shopping-list/$id'
     | '/api/public/app/swaps/$barcode'
     | '/api/public/app/walks/$id'
+    | '/api/public/app/product/$barcode/summary'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -1448,6 +1459,7 @@ export interface FileRouteTypes {
     | '/api/public/app/shopping-list/$id'
     | '/api/public/app/swaps/$barcode'
     | '/api/public/app/walks/$id'
+    | '/api/public/app/product/$barcode/summary'
   id:
     | '__root__'
     | '/'
@@ -1577,6 +1589,7 @@ export interface FileRouteTypes {
     | '/api/public/app/shopping-list/$id'
     | '/api/public/app/swaps/$barcode'
     | '/api/public/app/walks/$id'
+    | '/api/public/app/product/$barcode/summary'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1692,7 +1705,7 @@ export interface RootRouteChildren {
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
-  ApiPublicAppProductBarcodeRoute: typeof ApiPublicAppProductBarcodeRoute
+  ApiPublicAppProductBarcodeRoute: typeof ApiPublicAppProductBarcodeRouteWithChildren
   ApiPublicAppSwapsBarcodeRoute: typeof ApiPublicAppSwapsBarcodeRoute
 }
 
@@ -2587,6 +2600,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAppWalksIdRouteImport
       parentRoute: typeof ApiPublicAppWalksRoute
     }
+    '/api/public/app/product/$barcode/summary': {
+      id: '/api/public/app/product/$barcode/summary'
+      path: '/summary'
+      fullPath: '/api/public/app/product/$barcode/summary'
+      preLoaderRoute: typeof ApiPublicAppProductBarcodeSummaryRouteImport
+      parentRoute: typeof ApiPublicAppProductBarcodeRoute
+    }
   }
 }
 
@@ -2680,6 +2700,21 @@ const ApiPublicAppWalksRouteChildren: ApiPublicAppWalksRouteChildren = {
 
 const ApiPublicAppWalksRouteWithChildren =
   ApiPublicAppWalksRoute._addFileChildren(ApiPublicAppWalksRouteChildren)
+
+interface ApiPublicAppProductBarcodeRouteChildren {
+  ApiPublicAppProductBarcodeSummaryRoute: typeof ApiPublicAppProductBarcodeSummaryRoute
+}
+
+const ApiPublicAppProductBarcodeRouteChildren: ApiPublicAppProductBarcodeRouteChildren =
+  {
+    ApiPublicAppProductBarcodeSummaryRoute:
+      ApiPublicAppProductBarcodeSummaryRoute,
+  }
+
+const ApiPublicAppProductBarcodeRouteWithChildren =
+  ApiPublicAppProductBarcodeRoute._addFileChildren(
+    ApiPublicAppProductBarcodeRouteChildren,
+  )
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -2802,7 +2837,7 @@ const rootRouteChildren: RootRouteChildren = {
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
-  ApiPublicAppProductBarcodeRoute: ApiPublicAppProductBarcodeRoute,
+  ApiPublicAppProductBarcodeRoute: ApiPublicAppProductBarcodeRouteWithChildren,
   ApiPublicAppSwapsBarcodeRoute: ApiPublicAppSwapsBarcodeRoute,
 }
 export const routeTree = rootRouteImport

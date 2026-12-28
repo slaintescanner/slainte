@@ -938,6 +938,8 @@ export type Database = {
           score: number | null
           score_breakdown: NonNullable<Json>
           source: string
+          summary: string | null
+          summary_key: string | null
           updated_at: string
         }
         ComputedFields: never
@@ -956,6 +958,8 @@ export type Database = {
           score?: number | null
           score_breakdown?: NonNullable<Json>
           source?: string
+          summary?: string | null
+          summary_key?: string | null
           updated_at?: string
         }
         Update: {
@@ -973,6 +977,8 @@ export type Database = {
           score?: number | null
           score_breakdown?: NonNullable<Json>
           source?: string
+          summary?: string | null
+          summary_key?: string | null
           updated_at?: string
         }
         Relationships: []

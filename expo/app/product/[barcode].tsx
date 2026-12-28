@@ -11,7 +11,7 @@ import { ProductThumb } from "@/components/ProductRow";
 import { SwapRow } from "@/components/SwapCard";
 import { ScoreRing } from "@/components/ScoreRing";
 import { Button } from "@/components/ui/Button";
-import { type GetProductOutput, type GetSwapsOutput, getProduct, getSwaps } from "@/lib/api.gen";
+import { type GetProductOutput, type GetSwapsOutput, getProduct, getSwaps, writeProductSummary } from "@/lib/api.gen";
 import { bandColor, bandInk, bandLabel } from "@/lib/bands";
 import { useAccount } from "@/lib/account";
 import { readable } from "@/lib/layout";
@@ -95,6 +95,34 @@ export default function ProductScreen() {
     };
   }, [scoredBarcode, userId]);
 
+  // A food with no summary yet has one written and saved the first time it is opened.
+  const needsSummary =
+    state.status === "ready" && state.product.kind === "food" && state.product.score !== null && !state.product.summary
+      ? state.product.barcode
+      : null;
+  const [writing, setWriting] = useState(false);
+  useEffect(() => {
+    if (!needsSummary || !userId) return;
+    let live = true;
+    setWriting(true);
+    writeProductSummary({ barcode: needsSummary })
+      .then((r) => {
+        if (!live || !r.summary) return;
+        const summary = r.summary;
+        setState((s) => {
+          if (s.status !== "ready" || s.product.barcode !== needsSummary) return s;
+          const product = { ...s.product, summary };
+          rememberProduct(product);
+          return { status: "ready", product };
+        });
+      })
+      .catch(() => {})
+      .finally(() => live && setWriting(false));
+    return () => {
+      live = false;
+    };
+  }, [needsSummary, userId]);
+
   const share = useCallback((p: Product) => {
     const line = p.score === null ? p.name : `${p.name} scores ${p.score} on Sláinte`;
     void Share.share(Platform.OS === "ios" ? { message: line, url: p.webUrl } : { message: `${line} ${p.webUrl}` }).catch(() => {});
@@ -146,6 +174,7 @@ export default function ProductScreen() {
             swaps={swaps}
             onShare={share}
             gap={gap}
+            writing={writing}
             onSaved={saved}
           />
         )}
@@ -186,12 +215,15 @@ function Ready({
   swaps,
   onShare,
   gap,
+  writing,
   onSaved,
 }: {
   product: Product;
   swaps: GetSwapsOutput | null;
   onShare: (p: Product) => void;
   gap: string | null;
+  /** The summary is being written for the first time. */
+  writing: boolean;
   onSaved: (p: Product, why: string | null) => void;
 }) {
   // A copy kept on the phone by an older version, or an older server, carries none of these.
@@ -241,7 +273,7 @@ function Ready({
       ) : null}
 
       {breakdown ? (
-        <FoodBreakdown breakdown={breakdown} summary={p.summary} flagged={p.flagged} />
+        <FoodBreakdown breakdown={breakdown} summary={p.summary} writing={writing} flagged={p.flagged} />
       ) : p.summary ? (
         <View className="mx-margin mt-inset rounded-card bg-muted p-inset">
           <Text className="text-[17px] text-foreground" style={{ lineHeight: 23 }}>

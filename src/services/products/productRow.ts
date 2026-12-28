@@ -15,7 +15,8 @@ export type ProductRow = {
   updated_at: string;
   created_at?: string | null;
   last_scanned_at?: string | null;
-
+  summary?: string | null;
+  summary_key?: string | null;
 };
 
 /** Some rows were stored with raw Open Food Facts keys; read those too. */
@@ -97,10 +98,11 @@ export function rowToProduct(row: ProductRow): Product {
     source: row.source,
     ...(row.created_at ? { createdAt: row.created_at } : {}),
     ...(row.last_scanned_at ? { lastScannedAt: row.last_scanned_at } : {}),
+    ...(row.summary && row.summary_key ? { savedSummary: row.summary, savedSummaryKey: row.summary_key } : {}),
     ...(checked.issues.length > 0 ? { dataWarnings: checked.issues } : {}),
   };
 }
 
 export const PRODUCT_COLUMNS =
-  "barcode, name, brand, image_url, category, ingredients_text, nutriments, additives, nova_group, source, updated_at, created_at, last_scanned_at";
+  "barcode, name, brand, image_url, category, ingredients_text, nutriments, additives, nova_group, source, updated_at, created_at, last_scanned_at, summary, summary_key";
 

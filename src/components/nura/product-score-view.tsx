@@ -5,6 +5,10 @@
  */
 
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { useSession } from "@/hooks/use-session";
+import { writeProductSummary } from "@/utils/summary.functions";
 import type { Product } from "@/services/products/types";
 import { calculateFoodScore, meetsFoodMinimumData, usesZeroSaltDefault } from "@/services/score/foodScore";
 import {
@@ -42,6 +46,32 @@ import { CosmeticIngredients, fragranceSummary } from "@/components/nura/cosmeti
 import { calculateSupplementScore, isSupplementProduct } from "@/services/score/supplementScore";
 import { isMedicineProduct } from "@/services/score/medicine";
 import { asMillilitres } from "@/services/score/phoneBreakdown";
+
+/**
+ * The sentence under a food score. A product with no line yet has one written
+ * and saved the first time a signed-in person opens it; visitors never start that.
+ */
+function FoodSummary({ barcode, saved, write }: { barcode: string; saved: string | null; write: boolean }) {
+  const { user } = useSession();
+  const writeSummary = useServerFn(writeProductSummary);
+  const written = useQuery({
+    queryKey: ["product-summary", barcode],
+    queryFn: () => writeSummary({ data: { barcode } }),
+    enabled: write && !saved && !!user,
+    staleTime: Infinity,
+    retry: false,
+  });
+  const text = saved ?? written.data?.summary ?? null;
+  const box = "rounded-2xl border border-border bg-muted px-4 py-3 text-sm leading-relaxed text-foreground";
+  if (text) return <p data-testid="product-summary" className={box}>{text}</p>;
+  if (!written.isFetching) return null;
+  return (
+    <div className={box} role="status" aria-label="Writing the summary">
+      <div className="h-3.5 w-11/12 animate-pulse rounded bg-foreground/10" />
+      <div className="mt-2 h-3.5 w-2/3 animate-pulse rounded bg-foreground/10" />
+    </div>
+  );
+}
 
 export function hasNutritionData(product: Product): boolean {
   return meetsFoodMinimumData(product);
@@ -165,11 +195,7 @@ export function ProductScoreView({
             we will score it on the real panel.
           </p>
         ) : null}
-        {summaryText ? (
-          <p className="rounded-2xl border border-border bg-muted px-4 py-3 text-sm leading-relaxed text-foreground">
-            {summaryText}
-          </p>
-        ) : null}
+        <FoodSummary barcode={product.barcode} saved={summaryText} write={!preview} />
         <WhatsInside
           {...activePanel}
           additives={score.additives}
