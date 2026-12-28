@@ -1,11 +1,10 @@
-import { COUNTIES, IRELAND_PROJECTION, IRELAND_SIZE, type Land } from "./ireland-data";
+import { COUNTIES, IRELAND_PROJECTION, type Land } from "./ireland-data";
 import { metres } from "./walk-rule";
 
 /** Ireland and Great Britain as the walk map draws them: every county, and one long route to walk along each island. */
 
-export { IRELAND_SIZE, pathOf };
 export type { Land };
-export type Shape = { name: string; land: Land; d: string; label: readonly [number, number]; room: number };
+export type Shape = { name: string; land: Land };
 export type Place = { lat: number; lng: number };
 
 /** A place in the map's own units. */
@@ -31,38 +30,10 @@ export function countyAt(p: Place): string | null {
 }
 
 let shapes: Shape[] | null = null;
-function pathOf(rings: readonly (readonly number[])[]): string {
-  return rings
-    .map((r) => {
-      let d = "";
-      for (let i = 0; i < r.length; i += 2) d += `${i === 0 ? "M" : "L"}${r[i]} ${r[i + 1]}`;
-      return `${d}Z`;
-    })
-    .join("");
-}
 
-export type Box = { x: number; y: number; w: number; h: number };
-
-/** The frame that holds these outlines with room around them, at the given width to height. */
-export function frame(rings: readonly (readonly number[])[], room: number, aspect: number): Box {
-  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-  for (const r of rings)
-    for (let i = 0; i < r.length; i += 2) {
-      x0 = Math.min(x0, r[i]!);
-      x1 = Math.max(x1, r[i]!);
-      y0 = Math.min(y0, r[i + 1]!);
-      y1 = Math.max(y1, r[i + 1]!);
-    }
-  let w = (x1 - x0) * (1 + 2 * room);
-  let h = (y1 - y0) * (1 + 2 * room);
-  if (w / h < aspect) w = h * aspect;
-  else h = w / aspect;
-  return { x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - h / 2, w, h };
-}
-
-/** Each county as a drawing path, with the spot its name sits on. */
+/** Each county with the land it belongs to. */
 export function countyShapes(): Shape[] {
-  shapes ??= COUNTIES.map((c) => ({ name: c.name, land: c.land, d: pathOf(c.rings), label: c.label, room: c.room }));
+  shapes ??= COUNTIES.map((c) => ({ name: c.name, land: c.land }));
   return shapes;
 }
 
@@ -151,16 +122,17 @@ export type LongWalk = {
   island: "Ireland" | "Britain";
   /** Every place the line passes through, named or not. */
   bends: readonly Place[];
-  stops: readonly (Place & { name: string })[];
+  /** The named places, each with how far along the walk it is. */
+  stops: readonly (Place & { name: string; atM: number })[];
   lengthM: number;
   /** How far along the walk a total distance reaches. */
   progress: (distanceM: number) => RouteProgress;
-  /** The walk for drawing: the part walked, the part ahead, and where the walker stands. */
-  drawing: (distanceM: number) => { walked: string; ahead: string; at: [number, number] };
+  /** The walk for drawing, as [lng, lat] pairs: the part walked, the part ahead, and where the walker stands. */
+  drawing: (distanceM: number) => { walked: [number, number][]; ahead: [number, number][]; at: [number, number] };
 };
 
 const STEPS = 10;
-const points = (line: readonly { x: number; y: number }[]) => line.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(" ");
+const pair = (p: { x: number; y: number }): [number, number] => [Number(p.x.toFixed(5)), Number(p.y.toFixed(5))];
 
 function longWalk(island: LongWalk["island"], path: readonly Bend[]): LongWalk {
   const legs = path.slice(1).map((stop, i) => metres(path[i]!, stop));
@@ -189,10 +161,10 @@ function longWalk(island: LongWalk["island"], path: readonly Bend[]): LongWalk {
   };
 
   let drawn: { x: number; y: number; m: number }[] | null = null;
-  // The walk as a smooth line in the map's own units, each point knowing how far along it is.
+  // The walk as a smooth line (x is longitude, y latitude), each point knowing how far along it is.
   const line = () => {
     if (drawn) return drawn;
-    const pts = path.map(project);
+    const pts = path.map((p): [number, number] => [p.lng, p.lat]);
     const at = (i: number) => pts[Math.max(0, Math.min(pts.length - 1, i))]!;
     const out: { x: number; y: number; m: number }[] = [];
     let before = 0;
@@ -222,10 +194,16 @@ function longWalk(island: LongWalk["island"], path: readonly Bend[]): LongWalk {
     const a = all[Math.max(0, i - 1)]!;
     const f = b.m > a.m ? (m - a.m) / (b.m - a.m) : 0;
     const here = { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f };
-    return { walked: points([...all.slice(0, i), here]), ahead: points([here, ...all.slice(i)]), at: [here.x, here.y] as [number, number] };
+    return { walked: [...all.slice(0, i), here].map(pair), ahead: [here, ...all.slice(i)].map(pair), at: pair(here) };
   };
 
-  return { island, bends: path, stops: path.filter((p): p is Place & { name: string } => p.name !== undefined), lengthM, progress, drawing };
+  const stops: (Place & { name: string; atM: number })[] = [];
+  let atM = 0;
+  path.forEach((p, i) => {
+    if (i > 0) atM += legs[i - 1]!;
+    if (p.name !== undefined) stops.push({ lat: p.lat, lng: p.lng, name: p.name, atM });
+  });
+  return { island, bends: path, stops, lengthM, progress, drawing };
 }
 
 /** One long walk for each island. The same total distance moves the walker along both. */

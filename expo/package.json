@@ -66,6 +66,7 @@
     "@babel/core": "^7.25.2",
     "@types/react": "~19.3.0",
     "babel-preset-expo": "~58.0.30",
+    "maplibre-gl": "5.24.2",
     "oxlint": "1.67.0",
     "typescript": "~6.0.3"
   },

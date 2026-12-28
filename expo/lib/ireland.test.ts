@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-import { countyAt, countyShapes, frame, LONG_WALKS } from "./ireland";
+import { countyAt, countyShapes, LONG_WALKS } from "./ireland";
 import { COUNTIES, IRELAND_PROJECTION } from "./ireland-data";
 import { COUNTY_DETAIL } from "./ireland-detail";
 import { COUNTY_NAMES } from "./walk-rule";
@@ -70,13 +70,17 @@ test("each drawn walk starts at its southern end and its marker moves north with
     const start = w.drawing(0);
     const half = w.drawing(w.lengthM / 2);
     const end = w.drawing(w.lengthM * 2);
-    expect(half.at[1]).toBeLessThan(start.at[1]);
-    expect(end.at[1]).toBeLessThan(half.at[1]);
-    expect(end.ahead.split(" ").length).toBeLessThanOrEqual(2);
+    expect(half.at[1]).toBeGreaterThan(start.at[1]);
+    expect(end.at[1]).toBeGreaterThan(half.at[1]);
+    expect(end.ahead.length).toBeLessThanOrEqual(2);
+    // The line is drawn in longitude and latitude, starting where the walk does.
+    expect(countyAt({ lng: start.at[0], lat: start.at[1] })).toBe(countyAt(w.bends[0]!));
+    expect(w.stops[0]!.atM).toBe(0);
+    expect(w.stops[w.stops.length - 1]!.atM).toBeCloseTo(w.lengthM, 3);
   }
 });
 
-test("every county's name sits inside it and has a finer outline for its own screen", () => {
+test("every county's name sits inside it and has a finer outline for the live map", () => {
   const fine = new Map(COUNTY_DETAIL.map((c) => [c.name, c.rings]));
   for (const c of COUNTIES) {
     const { lon0, lat1, lat0, k } = IRELAND_PROJECTION;
@@ -85,9 +89,5 @@ test("every county's name sits inside it and has a finer outline for its own scr
     const rings = fine.get(c.name)!;
     expect(rings[0]!.length).toBeGreaterThanOrEqual(c.rings[0]!.length);
     expect(c.room).toBeGreaterThan(0);
-    const box = frame(rings, 0.1, 1);
-    expect(box.w).toBeCloseTo(box.h);
-    expect(c.label[0]).toBeGreaterThan(box.x);
-    expect(c.label[0]).toBeLessThan(box.x + box.w);
   }
 });
