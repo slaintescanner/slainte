@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { MemberNote } from "@/components/MemberScreen";
 import { TileMap } from "@/components/TileMap";
 import { Button } from "@/components/ui/Button";
+import { countyShapes } from "@/lib/ireland";
 import { deleteWalk } from "@/lib/api.gen";
 import { readable, READABLE_WIDTH } from "@/lib/layout";
 import { hairline, useThemeColors } from "@/lib/theme";
@@ -87,7 +88,7 @@ export default function WalkScreen() {
             <Text accessibilityRole="header" className="text-[28px] font-extrabold text-primary" style={{ lineHeight: 34, letterSpacing: -0.4 }}>
               {walk.isLoop ? "Loop closed" : "Walk"}
             </Text>
-            <Text className="text-[17px] text-muted-foreground">{walk.county ? `${when}, County ${walk.county}` : when}</Text>
+            <Text className="text-[17px] text-muted-foreground">{walk.county ? `${when}, ${countyShapes().some((c) => c.name === walk.county && c.land === "Ireland") ? "County " : ""}${walk.county}` : when}</Text>
           </View>
           <View className="mx-margin mb-group overflow-hidden rounded-card bg-card">
             <Line label="Distance" value={distanceText(walk.distanceM)} />

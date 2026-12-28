@@ -1,0 +1,162 @@
+[
+ {
+  "where": "Phoenix Park, Dublin",
+  "status": 200,
+  "id": "148767bd-3585-4252-b7a8-164412035a80",
+  "county": "Dublin",
+  "distanceM": 3364,
+  "isLoop": true,
+  "areaM2": 786081,
+  "durationS": 2400
+ },
+ {
+  "where": "Cork city",
+  "status": 200,
+  "id": "1d6b2fa0-6a66-4bad-96dc-6860c65946b5",
+  "county": "Cork",
+  "distanceM": 1892,
+  "isLoop": true,
+  "areaM2": 248680,
+  "durationS": 1350
+ },
+ {
+  "where": "Salthill, Galway",
+  "status": 200,
+  "id": "2ea61c69-66ca-4f4e-8045-e956c69c2293",
+  "county": "Galway",
+  "distanceM": 2296,
+  "isLoop": false,
+  "areaM2": 0,
+  "durationS": 1800
+ },
+ {
+  "where": "Killarney",
+  "status": 200,
+  "id": "502ae09d-5f44-463f-ac5d-96241ae2a99d",
+  "county": "Kerry",
+  "distanceM": 4311,
+  "isLoop": true,
+  "areaM2": 1290470,
+  "durationS": 3075
+ },
+ {
+  "where": "Belfast",
+  "status": 200,
+  "id": "23549fc4-fb37-4bcc-b16a-4ae28bcf935b",
+  "county": "Antrim",
+  "distanceM": 2103,
+  "isLoop": true,
+  "areaM2": 307026,
+  "durationS": 1500
+ },
+ {
+  "where": "Letterkenny, Donegal",
+  "status": 200,
+  "id": "4f656364-59a2-42a3-8b72-c449cddfbbf7",
+  "county": "Donegal",
+  "distanceM": 1462,
+  "isLoop": false,
+  "areaM2": 0,
+  "durationS": 1125
+ },
+ {
+  "where": "Hyde Park, London",
+  "status": 200,
+  "id": "7e42296b-65d8-490c-a4b3-c515f8e6b373",
+  "county": "London",
+  "distanceM": 3785,
+  "isLoop": true,
+  "areaM2": 994900,
+  "durationS": 2700
+ },
+ {
+  "where": "Heaton Park, Manchester",
+  "status": 200,
+  "id": "d9700b04-e68e-474a-b05d-e7cf36dc9001",
+  "county": "Greater Manchester",
+  "distanceM": 2839,
+  "isLoop": true,
+  "areaM2": 559605,
+  "durationS": 2025
+ },
+ {
+  "where": "York",
+  "status": 200,
+  "id": "c7fa6931-a4fc-480d-894d-92f4183f575f",
+  "county": "North Yorkshire",
+  "distanceM": 2017,
+  "isLoop": false,
+  "areaM2": 0,
+  "durationS": 1575
+ },
+ {
+  "where": "Truro, Cornwall",
+  "status": 200,
+  "id": "f3c387e1-c5c3-4b85-b10c-a1fbfdccd9bb",
+  "county": "Cornwall",
+  "distanceM": 1998,
+  "isLoop": true,
+  "areaM2": 277085,
+  "durationS": 1425
+ },
+ {
+  "where": "Holyrood Park, Edinburgh",
+  "status": 200,
+  "id": "6b6173af-8a0d-4947-a918-647b402b594a",
+  "county": "Edinburgh",
+  "distanceM": 4626,
+  "isLoop": true,
+  "areaM2": 1486238,
+  "durationS": 3300
+ },
+ {
+  "where": "Kelvingrove, Glasgow",
+  "status": 200,
+  "id": "0714970e-f499-4cb3-9a84-ea738bdf28d3",
+  "county": "Glasgow",
+  "distanceM": 1554,
+  "isLoop": false,
+  "areaM2": 0,
+  "durationS": 1200
+ },
+ {
+  "where": "Inverness",
+  "status": 200,
+  "id": "2635a972-4831-4b2c-8e2f-6cf85dd2f90e",
+  "county": "Highland",
+  "distanceM": 2628,
+  "isLoop": true,
+  "areaM2": 479762,
+  "durationS": 1875
+ },
+ {
+  "where": "Bute Park, Cardiff",
+  "status": 200,
+  "id": "a3506b62-21e1-4bf5-add9-e35f5c525d7c",
+  "county": "South Glamorgan",
+  "distanceM": 3049,
+  "isLoop": true,
+  "areaM2": 645589,
+  "durationS": 2175
+ },
+ {
+  "where": "Llanberis, Snowdonia",
+  "status": 200,
+  "id": "34977eb9-494f-489c-be55-da092abc1621",
+  "county": "Gwynedd",
+  "distanceM": 2857,
+  "isLoop": false,
+  "areaM2": 0,
+  "durationS": 2250
+ },
+ {
+  "where": "Brecon, Powys",
+  "status": 200,
+  "id": "79cc0d0b-e07a-4659-a193-d1f6fbdec278",
+  "county": "Powys",
+  "distanceM": 2313,
+  "isLoop": true,
+  "areaM2": 371514,
+  "durationS": 1650
+ }
+]
