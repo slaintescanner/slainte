@@ -46,3 +46,12 @@ describe("the phone's what's inside", () => {
     assert.equal(why.title, `Why this score is ${score.band.toLowerCase()}`);
   });
 });
+
+describe("calories serving note", () => {
+  it("never doubles the brackets when the pack serving already has them", async () => {
+    const { perServingNote } = await import("./nutrientPanel");
+    assert.equal(perServingNote("1 serving (50 ml)"), "kcal per serving (50 ml)");
+    assert.equal(perServingNote("2 biscuits (25 g)"), "kcal per serving: 2 biscuits (25 g)");
+    assert.equal(perServingNote("30 g"), "kcal per serving (30 g)");
+  });
+});

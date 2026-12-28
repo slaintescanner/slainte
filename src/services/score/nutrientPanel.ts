@@ -3,6 +3,17 @@ import { BEVERAGE_NAME_PATTERN, CHOCOLATE_LED_PATTERN, LIVE_FERMENTED_DRINK_PATT
 import { REFERENCE_INTAKE, dailyLine, percentOfDay, servingLine } from "./dailyReference";
 import type { Concern, SláinteScoreResult } from "./types";
 
+/**
+ * "per serving (30 g)" for the calories line. Pack text that already carries
+ * brackets, such as "1 serving (50 ml)", is never wrapped in a second pair.
+ */
+export function perServingNote(servingSize: string): string {
+  const text = servingSize.trim();
+  const plain = text.match(/^(?:1|one|a|per)?\s*serving\s*\(([^()]+)\)$/i);
+  if (plain?.[1]) return `kcal per serving (${plain[1].trim()})`;
+  return /[()]/.test(text) ? `kcal per serving: ${text}` : `kcal per serving (${text})`;
+}
+
 export type NutrientIcon =
   | "energy"
   | "sugars"
@@ -216,7 +227,7 @@ export function buildNutrientPanel(
       concern: segmentConcern("energy", n.energyKcal100g),
       daily:
         servingKcal !== undefined && servingSize
-          ? `${servingKcal} kcal per serving (${servingSize}). ${perDay}`
+          ? `${servingKcal} ${perServingNote(servingSize)}. ${perDay}`
           : perDay,
       scale: scaleFor("energy", n.energyKcal100g),
     });

@@ -1,10 +1,12 @@
+import { SymbolView } from "expo-symbols";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 
 import type { GetProductOutput } from "@/lib/api.gen";
 import { bandColor } from "@/lib/bands";
 import { tick } from "@/lib/haptics";
-import { hairline } from "@/lib/theme";
+import { symbolProps } from "@/lib/symbols";
+import { hairline, useThemeColors } from "@/lib/theme";
 
 type Product = NonNullable<GetProductOutput["product"]>;
 type Breakdown = NonNullable<Product["breakdown"]>;
@@ -18,13 +20,37 @@ export function concernColor(concern: string): string {
   return bandColor(concernBand[concern as keyof typeof concernBand] ?? null);
 }
 
+// The site's row icons, as the nearest system symbols.
+const icons = {
+  energy: symbolProps("flame", { android: "local_fire_department" }),
+  sugars: symbolProps("cube", { android: "cookie" }),
+  saturatedFat: symbolProps("drop", { android: "water_drop" }),
+  fat: symbolProps("drop", { android: "water_drop" }),
+  salt: symbolProps("fork.knife", { android: "soup_kitchen" }),
+  fibre: symbolProps("leaf", { android: "eco" }),
+  carbs: symbolProps("leaf", { android: "eco" }),
+  protein: symbolProps("dumbbell", { android: "fitness_center" }),
+  additives: symbolProps("flask", { android: "science" }),
+  glutenFree: symbolProps("checkmark.seal", { android: "verified" }),
+} as const;
+
+function RowIcon({ name, size }: { name: string; size: number }) {
+  const c = useThemeColors();
+  const icon = icons[name as keyof typeof icons];
+  if (!icon) return null;
+  return <SymbolView {...icon} tintColor={c.mutedForeground} size={size} />;
+}
+
 /** Protein, carbs and fat at a glance, straight from the pack. */
 function MacroStrip({ view }: { view: View_ }) {
   return (
     <View accessible accessibilityLabel={`${view.label}: ${view.macros.map((m) => `${m.label} ${m.value ?? "not listed"}`).join(", ")}`} className="flex-row gap-stack">
       {view.macros.map((m) => (
         <View key={m.key} className="flex-1 items-center gap-inline rounded-card bg-muted px-stack py-item">
-          <Text className="text-[13px] font-semibold text-muted-foreground">{m.label}</Text>
+          <View className="flex-row items-center gap-inline">
+            <RowIcon name={m.key} size={15} />
+            <Text className="text-[13px] font-semibold text-muted-foreground">{m.label}</Text>
+          </View>
           {m.value === null ? (
             <Text className="text-[15px] font-semibold text-muted-foreground">Not listed</Text>
           ) : (
@@ -43,9 +69,10 @@ function Line({ row, last }: { row: Row; last: boolean }) {
     <View
       accessible
       accessibilityLabel={`${row.label}, ${row.value}. ${row.verdict}${row.note ? `. ${row.note}` : ""}`}
-      className="min-h-[52px] flex-row items-center gap-item border-border py-stack"
+      className="min-h-[52px] flex-row items-center gap-item border-border py-item"
       style={{ borderBottomWidth: last ? 0 : hairline }}
     >
+      <RowIcon name={row.icon} size={22} />
       <View className="flex-1 gap-inline">
         <View className="flex-row flex-wrap items-center gap-stack">
           <Text className="text-[17px] font-bold text-foreground">{row.label}</Text>
@@ -66,16 +93,20 @@ function Line({ row, last }: { row: Row; last: boolean }) {
   );
 }
 
+// The site's inner boxes: a soft outline round each group of rows.
+const box = "rounded-[16px] border border-border px-inset";
+
 function Group({ title, tone, rows, empty }: { title: string; tone: "good" | "watch"; rows: Row[]; empty: string }) {
   return (
-    <View className="mt-inset">
-      <Text
-        accessibilityRole="header"
-        className={tone === "good" ? "text-[13px] font-extrabold uppercase text-[#1f7a2c] dark:text-[#8be093]" : "text-[13px] font-extrabold uppercase text-[#a85300] dark:text-[#ffb46b]"}
-        style={{ letterSpacing: 1.4 }}
-      >
-        {title}
-      </Text>
+    <View className={`mt-item pt-item ${box}`}>
+      <View style={{ borderBottomWidth: 2, borderBottomColor: tone === "good" ? "#48bb54" : "#fa8615", paddingBottom: 8 }}>
+        <Text
+          accessibilityRole="header"
+          className={tone === "good" ? "text-[15px] font-bold text-[#1f7a2c] dark:text-[#8be093]" : "text-[15px] font-bold text-[#a85300] dark:text-[#ffb46b]"}
+        >
+          {title}
+        </Text>
+      </View>
       {rows.length === 0 ? <Text className="py-item text-[15px] text-muted-foreground">{empty}</Text> : rows.map((r, i) => <Line key={r.key} row={r} last={i === rows.length - 1} />)}
     </View>
   );
@@ -94,11 +125,13 @@ export function FoodBreakdown({ breakdown, summary, flagged }: { breakdown: Brea
     <View className="mt-inset gap-inset px-margin">
       <MacroStrip view={view} />
       {summary ? (
-        <Text className="text-[17px] text-foreground" style={{ lineHeight: 23 }}>
-          {summary}
-        </Text>
+        <View className="rounded-card bg-muted p-inset">
+          <Text className="text-[17px] text-foreground" style={{ lineHeight: 23 }}>
+            {summary}
+          </Text>
+        </View>
       ) : null}
-      <View className="rounded-card bg-card p-inset">
+      <View className="rounded-card border border-border bg-card p-inset">
         <View className="flex-row flex-wrap items-center justify-between gap-stack">
           <Text accessibilityRole="header" className="text-[22px] font-bold text-foreground">
             What's inside
@@ -129,10 +162,10 @@ export function FoodBreakdown({ breakdown, summary, flagged }: { breakdown: Brea
           )}
         </View>
         {view.note ? <Text className="pt-inline text-[13px] text-muted-foreground">{view.note}</Text> : null}
-        <Group title="The good stuff" tone="good" rows={view.good} empty="Nothing stands out here." />
+        <Group title="The Good Stuff" tone="good" rows={view.good} empty="Nothing stands out here." />
         <Group title="Watch out for" tone="watch" rows={view.watch} empty="Nothing significant." />
         {breakdown.additives ? (
-          <View className="mt-inset border-border pt-stack" style={{ borderTopWidth: hairline }}>
+          <View className={`mt-item ${box}`}>
             <Line row={breakdown.additives} last />
             {flagged.map((f, i) => (
               <Flag key={`${f.name}-${i}`} flag={f} />
@@ -164,7 +197,7 @@ export function Flag({ flag }: { flag: Product["flagged"][number] }) {
 /** Care and supplements: how many ingredients sit at each risk level, then the ones worth knowing. */
 export function IngredientTally({ tally, flagged }: { tally: NonNullable<Product["tally"]>; flagged: Product["flagged"] }) {
   return (
-    <View className="mx-margin mt-inset rounded-card bg-card p-inset">
+    <View className="mx-margin mt-inset rounded-card border border-border bg-card p-inset">
       <Text accessibilityRole="header" className="text-[22px] font-bold text-foreground">
         What's inside
       </Text>
@@ -196,16 +229,21 @@ export function IngredientTally({ tally, flagged }: { tally: NonNullable<Product
 /** The scorer's own reasons, as on the site. */
 export function WhyScore({ why }: { why: NonNullable<Product["why"]> }) {
   return (
-    <View className="mx-margin mt-item rounded-card bg-[#48bb54]/10 p-inset">
-      <Text accessibilityRole="header" className="text-[17px] font-bold text-foreground">
-        {why.title}
-      </Text>
-      <View className="gap-stack pt-stack">
-        {why.reasons.map((r) => (
-          <Text key={r} className="text-[15px] text-muted-foreground" style={{ lineHeight: 21 }}>
-            {r}
-          </Text>
-        ))}
+    <View className="mx-margin mt-item flex-row gap-item rounded-card border border-border bg-[#48bb54]/10 p-inset">
+      <View className="h-[40px] w-[40px] items-center justify-center rounded-[12px] bg-[#48bb54]/20">
+        <SymbolView {...symbolProps("sparkles", { android: "auto_awesome" })} tintColor="#48bb54" size={22} />
+      </View>
+      <View className="flex-1">
+        <Text accessibilityRole="header" className="text-[17px] font-bold text-foreground">
+          {why.title}
+        </Text>
+        <View className="gap-stack pt-stack">
+          {why.reasons.map((r) => (
+            <Text key={r} className="text-[15px] text-muted-foreground" style={{ lineHeight: 21 }}>
+              {r}
+            </Text>
+          ))}
+        </View>
       </View>
     </View>
   );

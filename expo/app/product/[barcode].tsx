@@ -109,7 +109,8 @@ export default function ProductScreen() {
           headerBackTitle: "Back",
           headerShadowVisible: false,
           headerTintColor: c.primary,
-          headerStyle: Platform.OS === "web" ? { backgroundColor: c.background } : undefined,
+          // Solid on the phone too: a clear bar let scrolled text run behind Back and the clock.
+          headerStyle: { backgroundColor: c.background },
         }}
       />
       <ScrollView
@@ -211,7 +212,7 @@ function Ready({
         </View>
       </View>
 
-      <View className="mx-margin mt-inset flex-row items-center gap-inset rounded-card bg-card p-inset">
+      <View className="mx-margin mt-inset flex-row items-center gap-inset rounded-card border border-border bg-card p-inset">
         <ScoreRing score={p.score} band={p.band} size={112} />
         <View className="flex-1 gap-inline">
           <Text className="text-[13px] font-bold uppercase text-muted-foreground" style={{ letterSpacing: 1.6 }}>
@@ -242,9 +243,11 @@ function Ready({
       {breakdown ? (
         <FoodBreakdown breakdown={breakdown} summary={p.summary} flagged={p.flagged} />
       ) : p.summary ? (
-        <Text className="mt-inset px-margin text-[17px] text-foreground" style={{ lineHeight: 23 }}>
-          {p.summary}
-        </Text>
+        <View className="mx-margin mt-inset rounded-card bg-muted p-inset">
+          <Text className="text-[17px] text-foreground" style={{ lineHeight: 23 }}>
+            {p.summary}
+          </Text>
+        </View>
       ) : null}
 
       {tally ? (
