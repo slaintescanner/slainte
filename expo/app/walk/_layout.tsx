@@ -4,15 +4,14 @@ import { AppState, View } from "react-native";
 
 import { Note, SubHeader } from "@/components/walk/parts";
 import { WalkTabBar } from "@/components/walk/WalkTabBar";
-import { useAccount } from "@/lib/account";
+import { useWalkOpen } from "@/lib/walk-open";
 import { sendPendingWalks } from "@/lib/walk-session";
 import { walkTabOf, walkTabs } from "@/lib/walk-tabs";
 import { loadWalks } from "@/lib/walks";
 
 // The walking section: its own five tabs, apart from the rest of Sláinte. The account says who it is open to.
 export default function WalkLayout() {
-  const { membership, membershipLoading, loading } = useAccount();
-  const open = !!membership?.isMember && !!membership.walkMap;
+  const { open, checking, failed, refresh } = useWalkOpen();
 
   // Walks finished without signal go to the account as soon as the section is open and the app comes forward.
   useEffect(() => {
@@ -27,7 +26,13 @@ export default function WalkLayout() {
     return (
       <View className="flex-1 bg-background">
         <SubHeader title="Walking" />
-        {loading || membershipLoading ? <View className="mx-margin h-[120px] rounded-[20px] bg-muted" /> : <Note text="Walking is not open yet." />}
+        {checking ? (
+          <View className="mx-margin h-[120px] rounded-[20px] bg-muted" />
+        ) : failed ? (
+          <Note text="Walking could not be opened. Check your connection." action="Try again" onPress={refresh} />
+        ) : (
+          <Note text="Walking is not open yet." />
+        )}
       </View>
     );
   }

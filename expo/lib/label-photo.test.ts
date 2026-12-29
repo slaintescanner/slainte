@@ -12,8 +12,7 @@ test("leaves the camera's own size when none is listed that fits", () => {
   expect(labelPictureSize([])).toBeUndefined();
 });
 
-test("a photo too large to send is refused rather than cut", () => {
+test("a photo is sent as a JPEG, and none is sent when the camera gave none", () => {
   expect(labelPhotoData("abc")).toBe("data:image/jpeg;base64,abc");
   expect(labelPhotoData(undefined)).toBeNull();
-  expect(labelPhotoData("a".repeat(6_000_000))).toBeNull();
 });

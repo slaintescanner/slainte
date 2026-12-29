@@ -25,7 +25,7 @@ import { COUNTY_NAMES, distanceText, durationText, elevationGain, MIN_WALK_M, wa
 import { discardWalk, finishWalk, movingSeconds, pauseWalk, resumeWalk, saveFinishedWalk, startWalk, stretchPaths, useWalkSession } from "@/lib/walk-session";
 import { loadWalks, rememberWalk, useWalks, type Walk } from "@/lib/walks";
 
-type Done = { kind: "saved"; walk: Walk; note: string | null } | { kind: "queued" };
+type Done = { kind: "saved"; walk: Walk; note: string | null } | { kind: "queued"; photos: number };
 
 function Panel({ title, body, action, onPress }: { title: string; body: string; action?: string; onPress?: () => void }) {
   return (
@@ -140,7 +140,7 @@ export default function WalkRecord() {
     const picked = await pickWalkPhotos(MAX_WALK_PHOTOS - photos.length).catch(() => null);
     if (!picked) return;
     setPhotos((p) => [...p, ...picked.photos].slice(0, MAX_WALK_PHOTOS));
-    setPhotoNote(picked.skipped ? `${picked.skipped === 1 ? "1 photo was" : `${picked.skipped} photos were`} left out: only JPEG photos under about 4 MB can be added.` : null);
+    setPhotoNote(picked.skipped ? `${picked.skipped === 1 ? "1 photo was" : `${picked.skipped} photos were`} left out because the picture could not be read.` : null);
   };
 
   const save = async () => {
@@ -154,7 +154,7 @@ export default function WalkRecord() {
       return;
     }
     if (result.kind === "queued") {
-      setDone({ kind: "queued" });
+      setDone({ kind: "queued", photos: photos.length });
       setSaving(false);
       return;
     }
@@ -184,7 +184,7 @@ export default function WalkRecord() {
       done.kind === "queued" ? (
         <Panel
           title="Kept on this phone"
-          body="There is no signal, so your walk could not be saved to your account yet. It is safe on this phone and will be saved as soon as Sláinte is open with signal."
+          body={`There is no signal, so your walk could not be saved to your account yet. It is safe on this phone and will be saved as soon as Sláinte is open with signal.${done.photos ? " Your photos were not kept with it: add them from the walk once it is saved." : ""}`}
           action="Done"
           onPress={reset}
         />

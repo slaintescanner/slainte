@@ -37,7 +37,18 @@ export const Route = createFileRoute("/api/public/app/me")({
           // The calculator details are tied to the account by id only, so they go with it.
           const { error: targetsError } = await supabase.from("member_targets").delete().eq("user_id", userId);
           if (targetsError) throw targetsError;
-          // Recorded walks show where a person lives and goes, so they go with the account.
+          // Recorded walks show where a person lives and goes, so they go with the account, pictures first:
+          // deleting the walks also deletes the only record of where the pictures are.
+          const { PHOTO_BUCKET } = await import("@/services/walks.server");
+          for (;;) {
+            const photos = await supabaseAdmin.from("walk_photos").select("id, path").eq("user_id", userId).order("id").limit(500);
+            if (photos.error) throw photos.error;
+            if (photos.data.length === 0) break;
+            const gone = await supabaseAdmin.storage.from(PHOTO_BUCKET).remove(photos.data.map((p) => p.path));
+            if (gone.error) throw gone.error;
+            const rows = await supabaseAdmin.from("walk_photos").delete().in("id", photos.data.map((p) => p.id));
+            if (rows.error) throw rows.error;
+          }
           const { error: walksError } = await supabase.from("walks").delete().eq("user_id", userId);
           if (walksError) throw walksError;
           // A label they sent for a shop page stays for other shoppers, with no trace of who sent it.

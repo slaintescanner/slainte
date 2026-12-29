@@ -8,6 +8,7 @@ import { Platform, Pressable, Text, View } from "react-native";
 
 import { Button } from "@/components/ui/Button";
 import { type GetProductOutput, scoreLabelPhotos } from "@/lib/api.gen";
+import { fitPhotos } from "@/lib/fit-photo";
 import { impact, success } from "@/lib/haptics";
 import { labelPhotoData, labelPictureSize } from "@/lib/label-photo";
 import { symbolProps } from "@/lib/symbols";
@@ -17,6 +18,8 @@ type Product = NonNullable<GetProductOutput["product"]>;
 interface Photo {
   uri: string;
   data: string;
+  width: number;
+  height: number;
 }
 
 // The camera is native: load it only where the phone has it, so a build without it still opens.
@@ -97,9 +100,9 @@ function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; on
         return;
       }
       impact();
-      if (frontStep) setFront({ uri: shot.uri, data });
+      if (frontStep) setFront({ uri: shot.uri, data, width: shot.width, height: shot.height });
       else {
-        setPhotos((now) => [...now, { uri: shot.uri, data }].slice(0, MAX_PHOTOS));
+        setPhotos((now) => [...now, { uri: shot.uri, data, width: shot.width, height: shot.height }].slice(0, MAX_PHOTOS));
         setAdding(false);
         setReady(false);
       }
@@ -118,7 +121,14 @@ function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; on
     setReady(false);
     setError(null);
     try {
-      const result = await scoreLabelPhotos({ barcode, images: photos.map((p) => p.data), ...(front ? { front: front.data } : {}) });
+      // They travel in one request, so they are made to fit it together.
+      const sent = await fitPhotos([...photos, ...(front ? [front] : [])]);
+      if (!sent) {
+        setError("Those photos could not be used. Please take them again.");
+        return;
+      }
+      const sentFront = sent[photos.length];
+      const result = await scoreLabelPhotos({ barcode, images: sent.slice(0, photos.length), ...(sentFront ? { front: sentFront } : {}) });
       if (result.status === "saved" && result.product) {
         if (result.product.score !== null) success();
         else {

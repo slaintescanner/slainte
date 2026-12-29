@@ -38,7 +38,7 @@ export function ShopScreenshots({
     }
     if (picked === null) return;
     if (picked === "unusable") {
-      setError("Those images are too large to send. Try a plain screenshot.");
+      setError("Those images could not be used. Try a plain screenshot.");
       return;
     }
     // Picking them is the ask: they are read straight away.

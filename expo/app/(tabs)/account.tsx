@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
 import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/lib/account";
+import { useWalkOpen } from "@/lib/walk-open";
 import { ApiError, deleteMyAccount } from "@/lib/api.gen";
 import { disconnectApple } from "@/lib/apple-disconnect";
 import { readable } from "@/lib/layout";
@@ -36,6 +37,7 @@ function SignedIn({ email }: { email: string | null }) {
   const toast = useToast();
   const c = useThemeColors();
   const { membership, membershipLoading } = useAccount();
+  const { open: walking } = useWalkOpen();
   const [confirming, setConfirming] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -96,9 +98,9 @@ function SignedIn({ email }: { email: string | null }) {
       </Text>
       <View className="mx-margin mb-group overflow-hidden rounded-card bg-card">
         <MenuRow label="Calorie and macro calculator" onPress={() => router.push("/plus/macros")} />
-        <MenuRow label="Step counter" onPress={() => router.push("/plus/steps")} last={!membership?.walkMap} />
+        <MenuRow label="Step counter" onPress={() => router.push("/plus/steps")} last={!walking} />
         {/* Open to the owner's account first; the server decides who sees it. */}
-        {membership?.walkMap ? <MenuRow label="Walking" onPress={() => router.push("/walk")} last /> : null}
+        {walking ? <MenuRow label="Walking" onPress={() => router.push("/walk")} last /> : null}
       </View>
       <View className="mx-margin mb-group gap-item rounded-card bg-card p-inset">
         <Text className="text-[17px] text-foreground">Know someone who’d give Sláinte a go?</Text>

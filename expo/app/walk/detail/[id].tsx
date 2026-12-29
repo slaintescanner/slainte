@@ -83,7 +83,7 @@ export default function WalkDetail() {
       }
     }
     setWalk((w) => (w ? { ...w, photos: [...w.photos, ...added] } : w));
-    if (missed) setNote(`${missed === 1 ? "1 photo" : `${missed} photos`} could not be added. Only JPEG photos under about 4 MB can be.`);
+    if (missed) setNote(`${missed === 1 ? "1 photo" : `${missed} photos`} could not be added. Check your connection and try again.`);
     setAdding(false);
   };
   const removePhoto = (photoId: string) => {
@@ -104,6 +104,9 @@ export default function WalkDetail() {
         loadWalks();
         if (router.canGoBack()) router.back();
         else router.replace("/walk/history");
+        // Tabs keep this screen mounted, so it lets go of the walk that is gone.
+        setWalk(null);
+        setRemoving(false);
       })
       .catch(() => {
         setRemoving(false);

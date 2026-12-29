@@ -6,7 +6,8 @@ import { WalkPhoto } from "@/lib/api-schemas/walks";
 import { mustBeOpen } from "@/services/walks.server";
 
 const PAGE = 60;
-const MAX_CHARS = 6_000_000;
+// The phone shrinks a photo to this before sending, so the whole request stays under the 1 MB every request is held to.
+const MAX_CHARS = 1_000_000;
 
 // Photos a person adds to their own walks. They are kept privately and shown only to that person,
 // through addresses that stop working after an hour.

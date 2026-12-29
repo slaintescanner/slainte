@@ -11,8 +11,7 @@ describe("screenshotData", () => {
     expect(screenshotData({ uri: "file:///a.jpg", base64: "AAAA" })).toBe("data:image/jpeg;base64,AAAA");
   });
 
-  it("refuses an image too large to send, or one with nothing to send", () => {
-    expect(screenshotData({ uri: "file:///a.png", base64: "A".repeat(6_000_001), mimeType: "image/png" })).toBeNull();
+  it("has nothing to send for an image without its picture", () => {
     expect(screenshotData({ uri: "file:///a.png" })).toBeNull();
   });
 });
