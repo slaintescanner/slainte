@@ -4,11 +4,21 @@
  */
 import { nameWords } from "./shopNameMatch";
 
+/** Pack quantities are not variants; SPF, IU strengths and version numbers are. */
+function variantNumbers(name: string): string[] {
+  const numbers = [...name.toLowerCase().matchAll(/\d+(?:[.,]\d+)?/g)].filter((match) => {
+    const after = name.slice((match.index ?? 0) + match[0].length).toLowerCase();
+    return !/^\s*(?:kg|g|ml|cl|l|oz|fl\s*oz|pads?|tablets?|capsules?|pieces?|pcs|count|packs?)\b/.test(after);
+  }).map((match) => String(Number(match[0].replace(",", "."))));
+  return [...new Set(numbers)].sort();
+}
+
 /** The key a label found online is kept under: the identifying words of the name and brand, in order. */
 export function onlineLabelKey(name: string, brand: string): string | null {
   const words = [...new Set([...nameWords(name), ...nameWords(brand)])].sort();
   // One or two words name a kind of thing, not a product: nothing safe to look up.
-  return words.length >= 2 ? words.join(" ").slice(0, 300) : null;
+  // Versioning also prevents reuse of labels kept under the old number-blind keys.
+  return words.length >= 2 ? `v2:${JSON.stringify([words, variantNumbers(name)])}` : null;
 }
 
 /**
@@ -19,6 +29,9 @@ export function onlineLabelKey(name: string, brand: string): string | null {
  * in what was asked too. The lookup itself is told to refuse another variant, flavour or version.
  */
 export function onlineLabelNames(asked: { name: string; brand: string }, found: { name: string; brand: string }): boolean {
+  const askedNumbers = variantNumbers(asked.name);
+  const foundNumbers = variantNumbers(found.name);
+  if (JSON.stringify(askedNumbers) !== JSON.stringify(foundNumbers)) return false;
   const a = new Set([...nameWords(asked.name), ...nameWords(asked.brand)]);
   const brand = nameWords(found.brand);
   if (a.size < 2 || brand.size === 0 || ![...brand].every((word) => a.has(word))) return false;
