@@ -9,8 +9,11 @@ import { useAccount } from "@/lib/account";
 import { readable } from "@/lib/layout";
 import { useThemeColors } from "@/lib/theme";
 
-/** The frame of a Sláinte+ page. The server checks membership again before it sends any data. */
-export function MemberScreen({ title, lead, back = "Sláinte+", children }: { title: string; lead: string; back?: string; children: () => ReactElement }) {
+/**
+ * The frame of a Sláinte+ page. The server checks membership again before it sends any data.
+ * `footer` stays pinned under the page and above the keyboard, for members only.
+ */
+export function MemberScreen({ title, lead, back = "Sláinte+", children, footer, onScrollY }: { title: string; lead: string; back?: string; children: () => ReactElement; footer?: (() => ReactElement | null) | undefined; onScrollY?: ((y: number) => void) | undefined }) {
   const insets = useSafeAreaInsets();
   const c = useThemeColors();
   const { loading, membership, membershipLoading, membershipFailed, refresh } = useAccount();
@@ -28,12 +31,7 @@ export function MemberScreen({ title, lead, back = "Sláinte+", children }: { ti
           headerStyle: Platform.OS === "web" ? { backgroundColor: c.background } : undefined,
         }}
       />
-      <ScrollView
-        className="bg-background"
-        contentInsetAdjustmentBehavior="automatic"
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ ...readable, paddingTop: 8, paddingBottom: insets.bottom + 40 }}
-      >
+      <ScrollView className="bg-background" contentInsetAdjustmentBehavior="automatic" keyboardShouldPersistTaps="handled" scrollEventThrottle={32} onScroll={onScrollY ? (e) => onScrollY(e.nativeEvent.contentOffset.y) : undefined} contentContainerStyle={{ ...readable, paddingTop: 8, paddingBottom: insets.bottom + 40 }}>
         <ScreenTitle title={title} lead={lead} />
         {waiting ? (
           <View className="mx-margin gap-item rounded-[28px] bg-card p-margin">
@@ -51,6 +49,7 @@ export function MemberScreen({ title, lead, back = "Sláinte+", children }: { ti
           </View>
         )}
       </ScrollView>
+      {footer && !waiting && !membershipFailed && membership?.isMember ? footer() : null}
     </KeyboardAvoidingView>
   );
 }
