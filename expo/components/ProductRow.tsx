@@ -35,12 +35,21 @@ export function ProductThumb({ uri, size = 56 }: { uri: string | null; size?: nu
 }
 
 /** One product: its picture, name and score. The whole row opens the product. */
-export function ProductRow({ product, detail }: { product: RowProduct; detail?: string | undefined }) {
+export function ProductRow({
+  product,
+  detail,
+  onOpen,
+}: {
+  product: RowProduct;
+  detail?: string | undefined;
+  /** Replaces opening the product, for a row inside a sheet that must close first. */
+  onOpen?: (() => void) | undefined;
+}) {
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={`${product.name}${product.brand ? `, ${product.brand}` : ""}${product.score === null ? "" : `, score ${product.score}`}`}
-      onPress={() => router.push({ pathname: "/product/[barcode]", params: { barcode: product.barcode } })}
+      onPress={onOpen ?? (() => router.push({ pathname: "/product/[barcode]", params: { barcode: product.barcode } }))}
       className="min-h-[72px] flex-row items-center gap-item px-margin py-stack active:bg-secondary"
     >
       <ProductThumb uri={product.imageUrl} />

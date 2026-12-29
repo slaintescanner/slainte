@@ -1,3 +1,5 @@
+import type { Href } from "expo-router";
+
 import type { ScoreShopPageOutput } from "@/lib/api.gen";
 import type { Band } from "@/lib/bands";
 
@@ -76,4 +78,21 @@ export function takeShopVisit(): string | null {
   const url = visit;
   visit = null;
   return url;
+}
+
+/** Where the sheet wants the app to go next, and whether to step back to a screen already open. */
+export type ShopGo = { href: Href; back: boolean };
+
+// The sheet never opens another screen itself: a screen opened from inside a sheet closed the
+// app on iPhone. It closes, and the shop browser behind it opens the screen once the sheet is gone.
+let go: ShopGo | null = null;
+
+export function requestShopGo(href: Href, back = false) {
+  go = { href, back };
+}
+
+export function takeShopGo(): ShopGo | null {
+  const next = go;
+  go = null;
+  return next;
 }

@@ -122,7 +122,10 @@ export default function RootLayout() {
                             name="shop-check"
                             options={{
                               presentation: "formSheet",
-                              sheetAllowedDetents: "fitToContents",
+                              // Fixed heights: sizing the sheet to its contents closed the app on
+                              // iPhone when it opened on a scored product with an alternative, which
+                              // is taller than the screen and changes height as its picture loads.
+                              sheetAllowedDetents: [0.7, 1],
                               sheetGrabberVisible: true,
                               // No bar: it sat over the product's name. The grabber closes the sheet.
                               headerShown: false,

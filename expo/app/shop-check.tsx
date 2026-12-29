@@ -1,29 +1,43 @@
-import { router, useLocalSearchParams } from "expo-router";
+import { type Href, router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ScoreRing } from "@/components/ScoreRing";
 import { SwapRow } from "@/components/SwapCard";
 import { Button } from "@/components/ui/Button";
 import { ProductRow } from "@/components/ProductRow";
 import { ShopScreenshots } from "@/components/ShopScreenshots";
-import { requestShopVisit, searchTerm, setShopResult, sheetTitle, shopMiss, shopResult } from "@/lib/shop-result";
+import { requestShopGo, requestShopVisit, searchTerm, setShopResult, sheetTitle, shopMiss, shopResult } from "@/lib/shop-result";
 
 // The sheet behind the floating bubble. For a scored page it shows the score, why it scored that,
 // and the best alternative when there is one. For a page Sláinte could not score it names the product, lists the
 // catalogue products named most like it and offers to read screenshots of the page, a search for
 // it and the scanner; it never shows a score it does not have.
+//
+// Every way on from the sheet closes it first and leaves the opening of the next screen to the
+// shop browser behind it (`requestShopGo`): opening a screen from inside the sheet closed the app.
+function leaveTo(href: Href, back = false) {
+  requestShopGo(href, back);
+  router.back();
+}
+
 export default function ShopCheck() {
   const { shop, shopId, url } = useLocalSearchParams<{ shop?: string; shopId?: string; url?: string }>();
   const [result, setResult] = useState(shopResult);
   const [fromScreenshots, setFromScreenshots] = useState(false);
   const [miss] = useState(shopMiss);
+  const insets = useSafeAreaInsets();
 
   if (result) {
     const { barcode, swap, swapUrl } = result;
     const here = shop ?? "this shop";
     return (
-      <ScrollView className="bg-background" contentContainerStyle={{ paddingTop: 20 }}>
+      <ScrollView
+      className="bg-background"
+      style={{ flex: 1 }}
+      contentContainerStyle={{ paddingTop: 20, paddingBottom: insets.bottom }}
+    >
         <View className="items-center gap-item p-margin">
           <ScoreRing score={result.score} band={result.band} size={120} />
           <View className="items-center gap-inline">
@@ -64,7 +78,10 @@ export default function ShopCheck() {
                 Better alternative
               </Text>
               <View className="gap-stack">
-                <SwapRow swap={swap} />
+                <SwapRow
+                  swap={swap}
+                  onOpen={() => leaveTo({ pathname: "/product/[barcode]", params: { barcode: swap.barcode } })}
+                />
                 <Text className="text-[13px] text-muted-foreground" style={{ lineHeight: 18 }}>
                   {result.swapInShop
                     ? `Sold in ${here}.`
@@ -90,9 +107,7 @@ export default function ShopCheck() {
             {barcode ? (
               <Button
                 className="rounded-full"
-                onPress={() =>
-                  router.replace({ pathname: "/product/[barcode]", params: { barcode } })
-                }
+                onPress={() => leaveTo({ pathname: "/product/[barcode]", params: { barcode } })}
               >
                 See the full breakdown
               </Button>
@@ -102,7 +117,7 @@ export default function ShopCheck() {
                 variant="tinted"
                 className="rounded-full"
                 onPress={() =>
-                  router.replace({
+                  leaveTo({
                     pathname: "/alternatives/[barcode]",
                     params: { barcode, ...(shopId && shop ? { shop: shopId, shopName: shop } : {}) },
                   })
@@ -122,7 +137,11 @@ export default function ShopCheck() {
 
   const term = miss ? searchTerm(miss.name) : "";
   return (
-    <ScrollView className="bg-background" contentContainerStyle={{ paddingTop: 20 }}>
+    <ScrollView
+      className="bg-background"
+      style={{ flex: 1 }}
+      contentContainerStyle={{ paddingTop: 20, paddingBottom: insets.bottom }}
+    >
       <View className="gap-inline px-margin pb-item pt-item">
         <Text
           accessibilityRole="header"
@@ -145,7 +164,11 @@ export default function ShopCheck() {
             Is it one of these?
           </Text>
           {miss.near.map((p) => (
-            <ProductRow key={p.barcode} product={p} />
+            <ProductRow
+              key={p.barcode}
+              product={p}
+              onOpen={() => leaveTo({ pathname: "/product/[barcode]", params: { barcode: p.barcode } })}
+            />
           ))}
         </View>
       ) : null}
@@ -183,11 +206,11 @@ export default function ShopCheck() {
           <Button
             variant="tinted"
             className="flex-1 rounded-full"
-            onPress={() => router.dismissTo(term ? { pathname: "/search", params: { q: term } } : "/search")}
+            onPress={() => leaveTo(term ? { pathname: "/search", params: { q: term } } : "/search", true)}
           >
             Search
           </Button>
-          <Button variant="tinted" className="flex-1 rounded-full" onPress={() => router.dismissTo("/scan")}>
+          <Button variant="tinted" className="flex-1 rounded-full" onPress={() => leaveTo("/scan", true)}>
             Scan barcode
           </Button>
         </View>

@@ -23,7 +23,7 @@ import {
 import { bandColor, bandInk } from "@/lib/bands";
 import { siteLabel } from "@/lib/shop-address";
 import { createShopPhotoFallback } from "@/lib/shop-photo-fallback";
-import { setShopMiss, setShopResult, shopResult, type ShopResult, takeShopVisit } from "@/lib/shop-result";
+import { setShopMiss, setShopResult, shopResult, type ShopResult, takeShopGo, takeShopVisit } from "@/lib/shop-result";
 import { shopById } from "@/lib/shops";
 import { symbolProps } from "@/lib/symbols";
 import { barShadow } from "@/lib/tabs";
@@ -79,6 +79,7 @@ export default function ShopBrowser() {
   const current = useRef(address);
   const latest = useRef<ShopPageDetails | null>(null);
   const feed = useRef<((d: ShopPageDetails) => void) | null>(null);
+  const opening = useRef(false);
   const moved = (url: string) => {
     const next = url.split("#")[0] ?? "";
     if (samePage(next, current.current)) return;
@@ -95,10 +96,16 @@ export default function ShopBrowser() {
   // the shopper's screenshots shows in the bubble.
   useFocusEffect(
     useCallback(() => {
+      opening.current = false;
       const scored = shopResult();
       if (scored) setMatch(scored);
       const url = takeShopVisit();
       if (url) web.current?.open(url);
+      // The sheet asked for another screen: open it only once the sheet has finished closing.
+      const go = takeShopGo();
+      if (!go) return;
+      const timer = setTimeout(() => (go.back ? router.dismissTo(go.href) : router.push(go.href)), 350);
+      return () => clearTimeout(timer);
     }, []),
   );
 
@@ -293,6 +300,14 @@ export default function ShopBrowser() {
     };
   }, [address]);
 
+  // The bubble and the "Better pick" pill open the same sheet. A second tap while it is opening is
+  // dropped: two sheets opening at once close the app on iPhone.
+  const openSheet = () => {
+    if (opening.current || !shop) return;
+    opening.current = true;
+    router.push({ pathname: "/shop-check", params: { shop: shop.name, shopId: shop.id, url: address } });
+  };
+
   const leave = () => (router.canGoBack() ? router.back() : router.replace("/shops"));
 
   if (!shop) {
@@ -402,7 +417,7 @@ export default function ShopBrowser() {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={`Better alternative, ${match.swap.name}, score ${match.swap.score ?? ""}`}
-          onPress={() => router.push({ pathname: "/shop-check", params: { shop: shop.name, shopId: shop.id, url: address } })}
+          onPress={openSheet}
           className="absolute right-[16px] min-h-[44px] flex-row items-center gap-stack rounded-full border border-border bg-card px-inset active:opacity-80"
           style={{ bottom: insets.bottom + 20 + 64 + 10, ...barShadow }}
         >
@@ -434,7 +449,7 @@ export default function ShopBrowser() {
               ? "Sláinte, scoring this product"
               : "Sláinte, check product"
         }
-        onPress={() => router.push({ pathname: "/shop-check", params: { shop: shop.name, shopId: shop.id, url: address } })}
+        onPress={openSheet}
         className="absolute right-[16px] items-center justify-center rounded-full bg-card active:opacity-80"
         style={{
           bottom: insets.bottom + 20,

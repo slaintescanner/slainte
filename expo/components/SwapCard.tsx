@@ -87,12 +87,22 @@ export function GainPill({ gain }: { gain: number }) {
 }
 
 /** The compact swap row from the site's Sláinte+ swaps page. */
-export function SwapRow({ swap, onCard }: { swap: SwapItem; /** Sits straight on the page, so it takes the card surface itself. */ onCard?: boolean }) {
+export function SwapRow({
+  swap,
+  onCard,
+  onOpen,
+}: {
+  swap: SwapItem;
+  /** Sits straight on the page, so it takes the card surface itself. */
+  onCard?: boolean;
+  /** Replaces opening the product, for a row inside a sheet that must close first. */
+  onOpen?: (() => void) | undefined;
+}) {
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={`${swap.name}, score ${swap.score ?? ""}`}
-      onPress={() => open(swap.barcode)}
+      onPress={onOpen ?? (() => open(swap.barcode))}
       className={onCard ? "min-h-[72px] flex-row items-start gap-item rounded-card bg-card p-inset active:bg-secondary" : "min-h-[72px] flex-row items-start gap-item rounded-[18px] bg-background p-item active:bg-secondary"}
     >
       <ProductThumb uri={swap.imageUrl} size={64} />
