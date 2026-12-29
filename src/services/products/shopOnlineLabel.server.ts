@@ -1,0 +1,143 @@
+import { GatewayError, streamResponse } from "@lovable.dev/ai-gateway";
+import type { LabelData } from "./labelData";
+import { onlineLabelKey, onlineLabelNames } from "./shopOnlineLabel";
+import { screenshotLabel } from "./shopScreenshots";
+
+/** A label as the shop scorer takes it. */
+export type OnlineLabel = { ingredients: string | null; nutriments: Record<string, number> };
+
+const INSTRUCTIONS = `You find the printed label of one retail product for Sláinte, an Irish product scanner. You are given the product's name as a shop lists it, and sometimes its brand and the shop.
+
+Search the web and open pages until you have read the label on a real page: the maker's own site first, else a retailer or pharmacy listing for the same product. Never answer from memory, and never piece a list together from several products.
+
+Rules:
+- It must be the same product and the same variant: same brand, same range, same flavour, scent, strength or version number. A sibling product, an older formula named differently, a multipack of mixed items or a product you are unsure about is not a match: answer found false.
+- ingredients: the full ingredient list exactly as the page prints it, in the page's order, including percentages and allergens in brackets. For skincare and cosmetics this is the INCI list. Do not translate, shorten, reorder or tidy it. Prefer the English list sold in Ireland or the UK.
+- per100: the nutrition per 100 g or per 100 ml exactly as printed, for food, drink and supplements that print one. Use null for any figure the page does not print, and for everything on skincare and cosmetics. Never work a figure out from a serving, and never estimate.
+- productName and brand: as the page you read names them.
+- found is true only when you read the full ingredient list for this exact product on a page. Otherwise found false, with empty strings and nulls.
+
+Reply with the JSON only.`;
+
+const FIGURE = { type: ["number", "null"] } as const;
+const SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["found", "productName", "brand", "ingredients", "per100"],
+  properties: {
+    found: { type: "boolean" },
+    productName: { type: "string" },
+    brand: { type: "string" },
+    ingredients: { type: "string" },
+    per100: {
+      type: "object",
+      additionalProperties: false,
+      required: ["energyKcal", "fat", "saturatedFat", "carbohydrate", "sugars", "fibre", "protein", "salt"],
+      properties: {
+        energyKcal: FIGURE,
+        fat: FIGURE,
+        saturatedFat: FIGURE,
+        carbohydrate: FIGURE,
+        sugars: FIGURE,
+        fibre: FIGURE,
+        protein: FIGURE,
+        salt: FIGURE,
+      },
+    },
+  },
+} as const;
+
+type Answer = {
+  found: boolean;
+  productName: string;
+  brand: string;
+  ingredients: string;
+  per100: NonNullable<LabelData["per100g"]>;
+};
+
+/**
+ * Asks the model to search the live web for this product's printed label. "none" when the search
+ * ran and no exact match was read; null when the lookup itself failed, which is not kept.
+ */
+export async function searchLabelOnline(asked: { name: string; brand: string; shop: string | null }): Promise<OnlineLabel | "none" | null> {
+  try {
+    const stream = await streamResponse({
+      model: "openai/gpt-6-astra",
+      instructions: INSTRUCTIONS,
+      input: JSON.stringify({ product: asked.name, ...(asked.brand ? { brand: asked.brand } : {}), ...(asked.shop ? { shop: asked.shop } : {}) }),
+      tools: [{ type: "web_search", search_context_size: "medium" }],
+      reasoning: { effort: "low" },
+      text: { format: { type: "json_schema", name: "product_label", schema: SCHEMA, strict: true } },
+    });
+    let said = "";
+    let completed = false;
+    for await (const event of stream) {
+      if (event.type === "response.output_text.delta") said += event.delta;
+      else if (event.type === "response.completed") completed = true;
+    }
+    if (!completed) return null;
+    const answer = JSON.parse(said) as Answer;
+    if (!answer.found || answer.ingredients.trim().length < 3) return "none";
+    if (!onlineLabelNames(asked, { name: answer.productName, brand: answer.brand })) return "none";
+    const label = screenshotLabel({ ingredientsText: answer.ingredients.slice(0, 4000), per100g: answer.per100 });
+    return label.ingredients ? label : "none";
+  } catch (error) {
+    if (error instanceof GatewayError) {
+      console.error("[slainte] online label lookup failed", error.code, error.httpStatus, error.ids);
+      return null;
+    }
+    if (error instanceof SyntaxError) return null;
+    throw error;
+  }
+}
+
+const DAY = 86_400_000;
+/** A product with no label online is asked about again after this long; a found label after longer. */
+const MISS_DAYS = 14;
+const HIT_DAYS = 180;
+
+/**
+ * The label for a product by name, found on the live web. Each product is searched for once: the
+ * answer, a label or none, is kept under the product's name, so the next shopper waits for nothing
+ * and no second search is paid for. Only the label is kept, never a score.
+ */
+export async function onlineLabel(asked: { name: string; brand: string; shop: string | null }): Promise<OnlineLabel | null> {
+  const key = onlineLabelKey(asked.name, asked.brand);
+  if (!key) return null;
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const kept = await supabaseAdmin
+    .from("online_labels")
+    .select("found, ingredients_text, nutriments, checked_at")
+    .eq("name_key", key)
+    .maybeSingle();
+  if (kept.data) {
+    const age = Date.now() - new Date(kept.data.checked_at).getTime();
+    if (age < (kept.data.found ? HIT_DAYS : MISS_DAYS) * DAY) {
+      if (!kept.data.found || !kept.data.ingredients_text) return null;
+      const nutriments: Record<string, number> = {};
+      if (kept.data.nutriments && typeof kept.data.nutriments === "object" && !Array.isArray(kept.data.nutriments)) {
+        for (const [k, v] of Object.entries(kept.data.nutriments)) {
+          if (typeof v === "number" && Number.isFinite(v) && v >= 0) nutriments[k] = v;
+        }
+      }
+      return { ingredients: kept.data.ingredients_text, nutriments };
+    }
+  }
+  const found = await searchLabelOnline(asked);
+  if (found === null) return null;
+  const label = found === "none" ? null : found;
+  const saved = await supabaseAdmin.from("online_labels").upsert(
+    {
+      name_key: key,
+      name: asked.name.slice(0, 400),
+      brand: asked.brand ? asked.brand.slice(0, 200) : null,
+      found: label !== null,
+      ingredients_text: label?.ingredients ?? null,
+      nutriments: label?.nutriments ?? {},
+      checked_at: new Date().toISOString(),
+    },
+    { onConflict: "name_key" },
+  );
+  if (saved.error) console.error("[slainte] online label not kept", saved.error.message);
+  return label;
+}

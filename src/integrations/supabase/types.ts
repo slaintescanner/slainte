@@ -828,6 +828,40 @@ export type Database = {
         }
         Relationships: []
       }
+      online_labels: {
+        Row: {
+          brand: string | null
+          checked_at: string
+          created_at: string
+          found: boolean
+          ingredients_text: string | null
+          name: string
+          name_key: string
+          nutriments: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          brand?: string | null
+          checked_at?: string
+          created_at?: string
+          found?: boolean
+          ingredients_text?: string | null
+          name: string
+          name_key: string
+          nutriments?: NonNullable<Json>
+        }
+        Update: {
+          brand?: string | null
+          checked_at?: string
+          created_at?: string
+          found?: boolean
+          ingredients_text?: string | null
+          name?: string
+          name_key?: string
+          nutriments?: NonNullable<Json>
+        }
+        Relationships: []
+      }
       product_label_patches: {
         Row: {
           barcode: string

@@ -84,7 +84,7 @@ export function ShopScreenshots({
         {busy ? "Reading, a few seconds" : shots.length > 0 ? "Try other screenshots" : "Score from screenshots"}
       </Button>
       <Text className="text-center text-[13px] text-muted-foreground" style={{ lineHeight: 18 }}>
-        Screenshot the ingredients and nutrition table, then pick them here.
+        Screenshot the ingredients, plus the nutrition table for food, then pick them here.
       </Text>
     </View>
   );

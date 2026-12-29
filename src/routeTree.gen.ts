@@ -122,6 +122,7 @@ import { Route as ApiPublicAppPlacesRouteImport } from './routes/api/public/app.
 import { Route as ApiPublicAppScansRouteImport } from './routes/api/public/app.scans'
 import { Route as ApiPublicAppSearchRouteImport } from './routes/api/public/app.search'
 import { Route as ApiPublicAppShopImagesRouteImport } from './routes/api/public/app.shop-images'
+import { Route as ApiPublicAppShopOnlineRouteImport } from './routes/api/public/app.shop-online'
 import { Route as ApiPublicAppShopPageRouteImport } from './routes/api/public/app.shop-page'
 import { Route as ApiPublicAppShopScoreRouteImport } from './routes/api/public/app.shop-score'
 import { Route as ApiPublicAppShopScreenshotsRouteImport } from './routes/api/public/app.shop-screenshots'
@@ -736,6 +737,11 @@ const ApiPublicAppShopImagesRoute = ApiPublicAppShopImagesRouteImport.update({
   path: '/api/public/app/shop-images',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAppShopOnlineRoute = ApiPublicAppShopOnlineRouteImport.update({
+  id: '/api/public/app/shop-online',
+  path: '/api/public/app/shop-online',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAppShopPageRoute = ApiPublicAppShopPageRouteImport.update({
   id: '/api/public/app/shop-page',
   path: '/api/public/app/shop-page',
@@ -964,6 +970,7 @@ export interface FileRoutesByFullPath {
   '/api/public/app/scans': typeof ApiPublicAppScansRouteWithChildren
   '/api/public/app/search': typeof ApiPublicAppSearchRoute
   '/api/public/app/shop-images': typeof ApiPublicAppShopImagesRoute
+  '/api/public/app/shop-online': typeof ApiPublicAppShopOnlineRoute
   '/api/public/app/shop-page': typeof ApiPublicAppShopPageRoute
   '/api/public/app/shop-score': typeof ApiPublicAppShopScoreRoute
   '/api/public/app/shop-screenshots': typeof ApiPublicAppShopScreenshotsRoute
@@ -1098,6 +1105,7 @@ export interface FileRoutesByTo {
   '/api/public/app/scans': typeof ApiPublicAppScansRouteWithChildren
   '/api/public/app/search': typeof ApiPublicAppSearchRoute
   '/api/public/app/shop-images': typeof ApiPublicAppShopImagesRoute
+  '/api/public/app/shop-online': typeof ApiPublicAppShopOnlineRoute
   '/api/public/app/shop-page': typeof ApiPublicAppShopPageRoute
   '/api/public/app/shop-score': typeof ApiPublicAppShopScoreRoute
   '/api/public/app/shop-screenshots': typeof ApiPublicAppShopScreenshotsRoute
@@ -1235,6 +1243,7 @@ export interface FileRoutesById {
   '/api/public/app/scans': typeof ApiPublicAppScansRouteWithChildren
   '/api/public/app/search': typeof ApiPublicAppSearchRoute
   '/api/public/app/shop-images': typeof ApiPublicAppShopImagesRoute
+  '/api/public/app/shop-online': typeof ApiPublicAppShopOnlineRoute
   '/api/public/app/shop-page': typeof ApiPublicAppShopPageRoute
   '/api/public/app/shop-score': typeof ApiPublicAppShopScoreRoute
   '/api/public/app/shop-screenshots': typeof ApiPublicAppShopScreenshotsRoute
@@ -1372,6 +1381,7 @@ export interface FileRouteTypes {
     | '/api/public/app/scans'
     | '/api/public/app/search'
     | '/api/public/app/shop-images'
+    | '/api/public/app/shop-online'
     | '/api/public/app/shop-page'
     | '/api/public/app/shop-score'
     | '/api/public/app/shop-screenshots'
@@ -1506,6 +1516,7 @@ export interface FileRouteTypes {
     | '/api/public/app/scans'
     | '/api/public/app/search'
     | '/api/public/app/shop-images'
+    | '/api/public/app/shop-online'
     | '/api/public/app/shop-page'
     | '/api/public/app/shop-score'
     | '/api/public/app/shop-screenshots'
@@ -1642,6 +1653,7 @@ export interface FileRouteTypes {
     | '/api/public/app/scans'
     | '/api/public/app/search'
     | '/api/public/app/shop-images'
+    | '/api/public/app/shop-online'
     | '/api/public/app/shop-page'
     | '/api/public/app/shop-score'
     | '/api/public/app/shop-screenshots'
@@ -1769,6 +1781,7 @@ export interface RootRouteChildren {
   ApiPublicAppScansRoute: typeof ApiPublicAppScansRouteWithChildren
   ApiPublicAppSearchRoute: typeof ApiPublicAppSearchRoute
   ApiPublicAppShopImagesRoute: typeof ApiPublicAppShopImagesRoute
+  ApiPublicAppShopOnlineRoute: typeof ApiPublicAppShopOnlineRoute
   ApiPublicAppShopPageRoute: typeof ApiPublicAppShopPageRoute
   ApiPublicAppShopScoreRoute: typeof ApiPublicAppShopScoreRoute
   ApiPublicAppShopScreenshotsRoute: typeof ApiPublicAppShopScreenshotsRoute
@@ -2580,6 +2593,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAppShopImagesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/app/shop-online': {
+      id: '/api/public/app/shop-online'
+      path: '/api/public/app/shop-online'
+      fullPath: '/api/public/app/shop-online'
+      preLoaderRoute: typeof ApiPublicAppShopOnlineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/app/shop-page': {
       id: '/api/public/app/shop-page'
       path: '/api/public/app/shop-page'
@@ -2962,6 +2982,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAppScansRoute: ApiPublicAppScansRouteWithChildren,
   ApiPublicAppSearchRoute: ApiPublicAppSearchRoute,
   ApiPublicAppShopImagesRoute: ApiPublicAppShopImagesRoute,
+  ApiPublicAppShopOnlineRoute: ApiPublicAppShopOnlineRoute,
   ApiPublicAppShopPageRoute: ApiPublicAppShopPageRoute,
   ApiPublicAppShopScoreRoute: ApiPublicAppShopScoreRoute,
   ApiPublicAppShopScreenshotsRoute: ApiPublicAppShopScreenshotsRoute,

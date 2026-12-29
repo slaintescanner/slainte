@@ -943,6 +943,38 @@ export function scoreShopImages(input: ScoreShopImagesInput): Promise<ScoreShopI
   return api.post<ScoreShopImagesOutput>(`/api/public/app/shop-images`, input).then((data) => _knownEnums(data, {"props":{"status":{"enum":["scored","unscored","not_product"]},"band":{"anyOf":{"string":{"enum":["Excellent","Good","Poor","Bad"]}}},"swap":{"anyOf":{"object":{"props":{"band":{"anyOf":{"string":{"enum":["Excellent","Good","Poor","Bad"]}}}}}}}}}) as ScoreShopImagesOutput);
 }
 
+export interface ScoreShopOnlineInput {
+  url: string;
+  name: string;
+  brand?: string;
+}
+export interface ScoreShopOnlineOutput {
+  status: "scored" | "unscored" | "not_product" | "__unknown__";
+  name: string | null;
+  brand: string | null;
+  score: number | null;
+  band: ("Excellent" | "Good" | "Poor" | "Bad" | "__unknown__") | null;
+  headline: string | null;
+  summary: string | null;
+  swap: {
+    barcode: string;
+    name: string;
+    brand: string | null;
+    imageUrl: string | null;
+    score: number | null;
+    band: ("Excellent" | "Good" | "Poor" | "Bad" | "__unknown__") | null;
+    gain: number;
+    reasons: string[];
+    cautions: string[];
+    irish: boolean;
+  } | null;
+  swapInShop: boolean | null;
+  swapUrl: string | null;
+}
+export function scoreShopOnline(input: ScoreShopOnlineInput): Promise<ScoreShopOnlineOutput> {
+  return api.post<ScoreShopOnlineOutput>(`/api/public/app/shop-online`, input).then((data) => _knownEnums(data, {"props":{"status":{"enum":["scored","unscored","not_product"]},"band":{"anyOf":{"string":{"enum":["Excellent","Good","Poor","Bad"]}}},"swap":{"anyOf":{"object":{"props":{"band":{"anyOf":{"string":{"enum":["Excellent","Good","Poor","Bad"]}}}}}}}}}) as ScoreShopOnlineOutput);
+}
+
 export interface ScoreShopPageInput {
   url: string;
   name?: string;

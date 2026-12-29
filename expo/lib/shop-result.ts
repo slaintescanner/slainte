@@ -12,6 +12,8 @@ export type ShopResult = {
   byName: boolean;
   /** True when the label was read off the product photos on the page. */
   fromImages: boolean;
+  /** True when the label was found by searching the web for the product's name. */
+  fromOnline?: boolean;
   score: number;
   band: Band | null;
   name: string;
@@ -29,8 +31,33 @@ export type ShopResult = {
 // The shop browser hands the open page's result to the sheet behind its bubble.
 let current: ShopResult | null = null;
 
+// The sheet can be open while a lookup is still running: it hears of a score the moment it lands.
+const listeners = new Set<() => void>();
+const tell = () => listeners.forEach((heard) => heard());
+
+export function onShopChange(heard: () => void): () => void {
+  listeners.add(heard);
+  return () => {
+    listeners.delete(heard);
+  };
+}
+
 export function setShopResult(result: ShopResult | null) {
   current = result;
+  tell();
+}
+
+// True while the open page's label is being searched for on the web.
+let finding = false;
+
+export function setShopFinding(next: boolean) {
+  if (finding === next) return;
+  finding = next;
+  tell();
+}
+
+export function shopFinding(): boolean {
+  return finding;
 }
 
 export function shopResult(): ShopResult | null {

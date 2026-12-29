@@ -1,5 +1,5 @@
 import { type Href, router, useLocalSearchParams } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -8,11 +8,12 @@ import { SwapRow } from "@/components/SwapCard";
 import { Button } from "@/components/ui/Button";
 import { ProductRow } from "@/components/ProductRow";
 import { ShopScreenshots } from "@/components/ShopScreenshots";
-import { requestShopGo, requestShopVisit, searchTerm, setShopResult, sheetTitle, shopMiss, shopResult } from "@/lib/shop-result";
+import { onShopChange, requestShopGo, requestShopVisit, searchTerm, setShopResult, sheetTitle, shopFinding, shopMiss, shopResult } from "@/lib/shop-result";
 
 // The sheet behind the floating bubble. For a scored page it shows the score, why it scored that,
 // and the best alternative when there is one. For a page Sláinte could not score it names the product, lists the
-// catalogue products named most like it and offers to read screenshots of the page, a search for
+// catalogue products named most like it, waits for the label being searched for on the web, and
+// then offers to read screenshots of the page, a search for
 // it and the scanner; it never shows a score it does not have.
 //
 // Every way on from the sheet closes it first and leaves the opening of the next screen to the
@@ -27,6 +28,12 @@ export default function ShopCheck() {
   const [result, setResult] = useState(shopResult);
   const [fromScreenshots, setFromScreenshots] = useState(false);
   const [miss] = useState(shopMiss);
+  // The label may still be on its way from the web search when the sheet opens.
+  const finding = useSyncExternalStore(onShopChange, shopFinding, shopFinding);
+  const arrived = useSyncExternalStore(onShopChange, shopResult, shopResult);
+  useEffect(() => {
+    if (arrived) setResult(arrived);
+  }, [arrived]);
   const insets = useSafeAreaInsets();
 
   if (result) {
@@ -60,6 +67,11 @@ export default function ShopCheck() {
           {fromScreenshots ? (
             <Text className="text-center text-[13px] text-muted-foreground" style={{ lineHeight: 18 }}>
               Scored from your screenshots.
+            </Text>
+          ) : null}
+          {result.fromOnline && !fromScreenshots ? (
+            <Text className="text-center text-[13px] text-muted-foreground" style={{ lineHeight: 18 }}>
+              Scored from the label Sláinte found online.
             </Text>
           ) : null}
           {result.byName ? (
@@ -151,8 +163,14 @@ export default function ShopCheck() {
           {term ? sheetTitle(miss?.name ?? term) : "This page"}
         </Text>
         <Text className="text-[15px] text-muted-foreground" style={{ lineHeight: 21 }}>
-          No score yet.
+          {finding ? "Finding the ingredients online, a few seconds." : "No score yet."}
         </Text>
+        {finding ? (
+          <View className="gap-stack pt-stack" accessibilityLabel="Finding the ingredients online">
+            <View className="h-[14px] w-full rounded-full bg-muted" />
+            <View className="h-[14px] w-3/4 rounded-full bg-muted" />
+          </View>
+        ) : null}
       </View>
       {miss && miss.near.length > 0 ? (
         <View className="pb-item">
@@ -173,7 +191,7 @@ export default function ShopCheck() {
         </View>
       ) : null}
       <View className="gap-item px-margin pb-margin">
-        {url ? (
+        {url && !finding ? (
           <ShopScreenshots
             url={url}
             name={miss?.name ?? ""}

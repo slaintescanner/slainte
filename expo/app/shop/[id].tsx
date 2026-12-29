@@ -17,13 +17,14 @@ import {
   getProduct,
   getShopPage,
   scoreShopImages,
+  scoreShopOnline,
   scoreShopPage,
   type ScoreShopPageOutput,
 } from "@/lib/api.gen";
 import { bandColor, bandInk } from "@/lib/bands";
 import { siteLabel } from "@/lib/shop-address";
 import { createShopPhotoFallback } from "@/lib/shop-photo-fallback";
-import { setShopMiss, setShopResult, shopResult, type ShopResult, takeShopGo, takeShopVisit } from "@/lib/shop-result";
+import { setShopFinding, setShopMiss, setShopResult, shopResult, type ShopResult, takeShopGo, takeShopVisit } from "@/lib/shop-result";
 import { shopById } from "@/lib/shops";
 import { symbolProps } from "@/lib/symbols";
 import { barShadow } from "@/lib/tabs";
@@ -34,8 +35,9 @@ import { useThemeColors } from "@/lib/theme";
 // catalogue when the page is a product Sláinte already holds, otherwise from the ingredients and
 // nutrition the page itself states. A page that states neither is looked up by its name, in the
 // catalogue and Open Food Facts together. When that finds no exact product, the label is read off
-// the product's own photos on the page. Only when the photos show none does the bubble say
-// "Check product"; no score is ever guessed.
+// the product's own photos on the page and, at the same time, searched for on the web by the
+// product's name. Only when neither finds one does the bubble say "Check product"; no score is
+// ever guessed.
 const samePage = (a: string, b: string) => a.split(/[?#]/)[0] === b.split(/[?#]/)[0];
 
 function toResult(r: ScoreShopPageOutput): ShopResult | null {
@@ -119,6 +121,7 @@ export default function ShopBrowser() {
     setMatch(null);
     setShopResult(null);
     setShopMiss(null);
+    setShopFinding(false);
     setLooking(true);
     if (!/^https?:/i.test(address)) {
       setLooking(false);
@@ -214,6 +217,47 @@ export default function ShopBrowser() {
         settle();
       }
     };
+    // Alongside the photos: the product's label searched for on the web by its name, once per page.
+    let searched = false;
+    const byOnline = async (d: ShopPageDetails) => {
+      if (searched || stale || rank > 0 || d.name.trim().length < 2) return;
+      searched = true;
+      waiting += 1;
+      setShopFinding(true);
+      try {
+        const r = await scoreShopOnline({
+          url: address,
+          name: d.name.slice(0, 400),
+          ...(d.brand ? { brand: d.brand.slice(0, 200) } : {}),
+        });
+        // A score that arrived meanwhile from the page itself stands.
+        if (!stale && rank === 0 && r.status === "scored" && r.score !== null && r.name) {
+          show({
+            barcode: null,
+            fromPage: true,
+            byName: false,
+            fromImages: true,
+            fromOnline: true,
+            score: r.score,
+            band: r.band,
+            name: r.name,
+            brand: r.brand,
+            imageUrl: null,
+            headline: r.headline,
+            summary: r.summary,
+            swap: r.swap,
+            swapInShop: r.swapInShop === true,
+            swapUrl: r.swapUrl,
+          });
+        }
+      } catch {
+        // Leaves "Check product".
+      } finally {
+        waiting -= 1;
+        if (!stale) setShopFinding(false);
+        settle();
+      }
+    };
     const photos = createShopPhotoFallback<ShopPageDetails>(
       () => !stale && rank === 0 && !busy && !next,
       (d) => void byPhotos(d),
@@ -234,6 +278,7 @@ export default function ShopBrowser() {
         if (r.status === "unscored" && !stale && rank === 0) {
           nameMiss = true;
           setShopMiss({ name: r.name ?? d.name, near: r.near ?? [] });
+          void byOnline(d);
           const now = latest.current;
           if (now && now.name && now.images.length > 0 && samePage(now.url, address)) photos.request(now);
         }
@@ -294,6 +339,7 @@ export default function ShopBrowser() {
     const timer = setTimeout(settle, patience + 100);
     return () => {
       stale = true;
+      setShopFinding(false);
       clearTimeout(timer);
       if (named) clearTimeout(named);
       feed.current = null;
