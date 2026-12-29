@@ -31,7 +31,7 @@ export type MapState = {
   me?: number[] | null;
   /** Keep the map centred on `me` as it moves. */
   follow?: boolean;
-  /** Change this number to frame the whole of `live`. */
+  /** Change this number to frame the whole of `live`, or every saved walk when `live` is empty. */
   frame?: number;
 };
 
@@ -326,8 +326,15 @@ const SCRIPT = `
         b[0] = Math.min(b[0], p[1]); b[1] = Math.min(b[1], p[0]); b[2] = Math.max(b[2], p[1]); b[3] = Math.max(b[3], p[0]);
       });
     });
-    if (!any) return;
+    // With no walk of its own to frame, the map frames every saved walk it was given.
+    if (!any) S.walks.forEach(function (w) {
+      w.path.forEach(function (p) {
+        any = true;
+        b[0] = Math.min(b[0], p[1]); b[1] = Math.min(b[1], p[0]); b[2] = Math.max(b[2], p[1]); b[3] = Math.max(b[3], p[0]);
+      });
+    });
     framed = S.frame;
+    if (!any) { map.fitBounds(homeBounds(), { padding: padding(), duration: 0 }); return; }
     map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: padding(), maxZoom: 16.5, duration: 0 });
   }
 
@@ -357,17 +364,24 @@ const SCRIPT = `
     map.addControl(new maplibregl.AttributionControl({
       compact: true,
       customAttribution: "County outlines: ONS and OSNI open data (OGL v3.0), Click That Hood"
-    }), "top-left");
+    }), S.tap === false ? "bottom-left" : "top-left");
     map.on("load", function () {
       states();
       frame();
       showMe();
-      // The credits open with a tap on the "i", so they never cover the map.
-      var credit = document.querySelector(".maplibregl-ctrl-attrib");
-      if (credit) { credit.classList.remove("maplibregl-compact-show"); credit.removeAttribute("open"); }
       send({ type: "ready" });
     });
-    map.on("idle", function () { window.__idle = (window.__idle || 0) + 1; });
+    // The credits open with a tap on the "i", so they never cover the map. The map opens them
+    // itself whenever its sources report in, so they are folded away until the person opens them.
+    var creditOpened = false;
+    map.getContainer().addEventListener("click", function (e) {
+      if (e.target && e.target.closest && e.target.closest(".maplibregl-ctrl-attrib-button")) creditOpened = true;
+    }, true);
+    map.on("idle", function () {
+      window.__idle = (window.__idle || 0) + 1;
+      var credit = document.querySelector(".maplibregl-ctrl-attrib");
+      if (credit && !creditOpened) { credit.classList.remove("maplibregl-compact-show"); credit.removeAttribute("open"); }
+    });
     map.on("movestart", function (e) { if (e.originalEvent) { touched = true; send({ type: "moved" }); } });
     map.on("click", function (e) {
       if (S.tap === false) return;

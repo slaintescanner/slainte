@@ -5,7 +5,7 @@ import { Keyboard, KeyboardAvoidingView, Platform, Pressable, Text, useWindowDim
 
 import { LiveMap, type LiveMapHandle } from "@/components/LiveMap";
 import { Input } from "@/components/ui/Input";
-import { CARD, HEADING, MapButton, Segmented, Stat, StatRow, WalkTop } from "@/components/walk/parts";
+import { CARD, HEADING, MapButton, Segmented, Stat, StatRow, WalkTop, WhenOpen } from "@/components/walk/parts";
 import { useWalkBarClearance } from "@/components/walk/WalkTabBar";
 import { findPlace, type FindPlaceOutput } from "@/lib/api.gen";
 import { countyShapes } from "@/lib/ireland";
@@ -233,7 +233,9 @@ export default function WalkMaps() {
           {results ? null : <Segmented label="Which island" options={REGIONS} value={region} onChange={(r) => { setChosen(null); setRegion(r); }} />}
         </View>
         <View className="flex-1">
-          <LiveMap ref={map} state={state} label={`A map of ${region === "ireland" ? "Ireland" : "Great Britain"} with your walks on it.`} onEvent={onEvent} />
+          <WhenOpen>
+            <LiveMap ref={map} state={state} label={`A map of ${region === "ireland" ? "Ireland" : "Great Britain"} with your walks on it.`} onEvent={onEvent} />
+          </WhenOpen>
           {results ? (
             <View className="absolute left-0 right-0 top-0 px-margin">
               <View className={cn(CARD, "px-inset")} style={{ boxShadow: "0 6px 24px rgba(0,0,0,0.2)" }}>

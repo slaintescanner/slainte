@@ -1,6 +1,6 @@
-import { router } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import { SymbolView } from "expo-symbols";
-import type { ReactNode } from "react";
+import { type ReactNode, useCallback, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { SFSymbol } from "sf-symbols-typescript";
@@ -225,4 +225,20 @@ export function Skeleton({ rows = 3 }: { rows?: number }) {
       ))}
     </View>
   );
+}
+
+/**
+ * Draws a map only while its screen is the one open. The tabs keep every screen alive, and each
+ * map is a web view of its own, so without this a phone would hold several maps at once.
+ */
+export function WhenOpen({ children }: { children: ReactNode }) {
+  const scheme = useAppColorScheme();
+  const [open, setOpen] = useState(false);
+  useFocusEffect(
+    useCallback(() => {
+      setOpen(true);
+      return () => setOpen(false);
+    }, []),
+  );
+  return open ? <>{children}</> : <View style={{ flex: 1, backgroundColor: walkColors.land[scheme] }} />;
 }

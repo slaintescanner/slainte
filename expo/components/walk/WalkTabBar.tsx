@@ -11,7 +11,7 @@ import { walkTabOf, walkTabs } from "@/lib/walk-tabs";
 const BAR_HEIGHT = 58;
 const CENTRE = 60;
 // How far the Record button stands above the bar.
-const LIFT = 14;
+const LIFT = 20;
 
 /** Bottom space a walking screen's content needs to clear the bar and its raised button. */
 export function useWalkBarClearance(): number {
@@ -56,7 +56,7 @@ export function WalkTabBar({ state, emitter, navigateToTab }: BottomTabBarProps)
                   accessibilityLabel={tab.title}
                   onPress={onPress}
                   className="active:opacity-80"
-                  style={{ flex: 1, height: BAR_HEIGHT + LIFT, alignItems: "center", justifyContent: "flex-end", paddingBottom: 6, gap: 2 }}
+                  style={{ flex: 1, height: BAR_HEIGHT + LIFT, alignItems: "center", justifyContent: "flex-end", paddingBottom: 5, gap: 2 }}
                 >
                   <View
                     style={{

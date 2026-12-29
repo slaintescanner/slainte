@@ -7,7 +7,7 @@ import { KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, Share, 
 import { LiveMap } from "@/components/LiveMap";
 import { Input } from "@/components/ui/Input";
 import { IrishWordSheet } from "@/components/walk/IrishWordSheet";
-import { AccentButton, CARD, cardEdge, HEADING, MapButton, OutlineButton, Stat, StatRow, StatusPill, SubHeader } from "@/components/walk/parts";
+import { AccentButton, CARD, cardEdge, HEADING, MapButton, OutlineButton, Stat, StatRow, StatusPill, SubHeader, WhenOpen } from "@/components/walk/parts";
 import { useWalkBarClearance } from "@/components/walk/WalkTabBar";
 import { WalkMap } from "@/components/walk/WalkMap";
 import { addWalkPhoto } from "@/lib/api.gen";
@@ -306,7 +306,9 @@ export default function WalkRecord() {
     body = (
       <View className="flex-1">
         <View className="flex-1">
-          <LiveMap state={mapState} label={recording ? `Map following your walk, ${distanceText(figures?.distanceM ?? 0)} so far` : "Map of where you are"} onEvent={(e) => e.type === "moved" && setFollow(false)} />
+          <WhenOpen>
+            <LiveMap state={mapState} label={recording ? `Map following your walk, ${distanceText(figures?.distanceM ?? 0)} so far` : "Map of where you are"} onEvent={(e) => e.type === "moved" && setFollow(false)} />
+          </WhenOpen>
           <View className="absolute left-0 top-0 p-item" pointerEvents="none">
             {recording ? (
               <StatusPill color={c.destructive} title="Recording" sub={where} />
