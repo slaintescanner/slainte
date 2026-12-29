@@ -255,3 +255,72 @@ export function areaText(m2: number): string {
   if (m2 < 10_000) return `${Math.round(m2).toLocaleString("en-IE")} m²`;
   return `${(m2 / 10_000).toLocaleString("en-IE", { maximumFractionDigits: 1 })} hectares`;
 }
+
+/** One reading as the phone records it: `alt` is metres above sea level, `seg` counts the stretches between pauses. */
+export type WalkReading = WalkPoint & { alt?: number | undefined; seg?: number | undefined };
+
+/** A walk as its stretches: a pause ends one and a resume begins the next. */
+export function stretches<T extends { seg?: number | undefined }>(points: readonly T[]): T[][] {
+  const out: T[][] = [];
+  let seg: number | undefined;
+  for (const p of points) {
+    const s = p.seg ?? 0;
+    if (!out.length || s !== seg) out.push([]);
+    seg = s;
+    out[out.length - 1]!.push(p);
+  }
+  return out;
+}
+
+export type WalkFigures = WalkSummary & {
+  /** Seconds spent walking: the time between a pause and its resume is left out. */
+  movingS: number;
+  /** The readings kept, stretch by stretch. */
+  track: WalkReading[];
+};
+
+/** What a recorded walk amounts to. The gap across a pause adds no distance and no moving time. */
+export function walkFigures(points: readonly WalkReading[]): WalkFigures {
+  const parts = stretches(points).map((s) => cleanTrack(s) as WalkReading[]);
+  const track = parts.flat();
+  const whole = summarise(track);
+  let distance = 0;
+  let moving = 0;
+  for (const part of parts) {
+    distance += trackDistance(part);
+    const a = part[0];
+    const b = part[part.length - 1];
+    if (a && b) moving += (b.t - a.t) / 1000;
+  }
+  const distanceM = Math.round(distance);
+  const area = enclosedArea(track);
+  const isLoop = track.length > 2 && whole.fromStartM <= LOOP_CLOSE_M && distanceM >= LOOP_MIN_DISTANCE_M && area >= LOOP_MIN_AREA_M2;
+  return {
+    distanceM,
+    durationS: whole.durationS,
+    movingS: Math.max(0, Math.round(moving)),
+    isLoop,
+    areaM2: isLoop ? Math.round(area) : 0,
+    fromStartM: whole.fromStartM,
+    track,
+  };
+}
+
+/** Metres climbed, from the phone's altitude readings smoothed so jitter is not counted. Null when too few readings carry one. */
+export function elevationGain(track: readonly WalkReading[]): number | null {
+  const alts = track.map((p) => p.alt).filter((a): a is number => typeof a === "number" && Number.isFinite(a));
+  if (alts.length < 10 || alts.length < track.length * 0.6) return null;
+  const smooth = alts.map((_, i) => {
+    const near = alts.slice(Math.max(0, i - 3), i + 4);
+    return near.reduce((sum, a) => sum + a, 0) / near.length;
+  });
+  let gain = 0;
+  let anchor = smooth[0]!;
+  for (const a of smooth) {
+    if (a - anchor >= 2) {
+      gain += a - anchor;
+      anchor = a;
+    } else if (anchor - a >= 2) anchor = a;
+  }
+  return Math.round(gain);
+}

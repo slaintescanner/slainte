@@ -3,6 +3,144 @@
   "unknownEnumValue": "__unknown__",
   "operations": [
     {
+      "name": "addWalkPhoto",
+      "method": "POST",
+      "path": "/api/public/app/walk-photos",
+      "file": "src/routes/api/public/app.walk-photos.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "walkId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "image": {
+            "type": "string",
+            "maxLength": 6000000
+          }
+        },
+        "required": [
+          "walkId",
+          "image"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "walkId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "url": {
+            "type": "string"
+          },
+          "takenAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "place": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "walkId",
+          "url",
+          "takenAt",
+          "place"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "answerIrishQuestion",
+      "method": "PUT",
+      "path": "/api/public/app/irish-words",
+      "file": "src/routes/api/public/app.irish-words.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "walkId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "answer": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "walkId"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "reveal": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "wordId": {
+                    "type": "string"
+                  },
+                  "word": {
+                    "type": "string"
+                  },
+                  "meaning": {
+                    "type": "string"
+                  },
+                  "sentence": {
+                    "type": "string"
+                  },
+                  "english": {
+                    "type": "string"
+                  },
+                  "correct": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "wordId",
+                  "word",
+                  "meaning",
+                  "sentence",
+                  "english",
+                  "correct"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "reveal"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "clearAssistantChat",
       "method": "DELETE",
       "path": "/api/public/app/assistant",
@@ -149,6 +287,102 @@
           }
         },
         "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "deleteWalkPhoto",
+      "method": "DELETE",
+      "path": "/api/public/app/walk-photos/$id",
+      "file": "src/routes/api/public/app.walk-photos.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "findPlace",
+      "method": "GET",
+      "path": "/api/public/app/places",
+      "file": "src/routes/api/public/app.places.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "places": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "lat": {
+                  "type": "number"
+                },
+                "lng": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "name",
+                "detail",
+                "lat",
+                "lng"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "places",
           "ok"
         ],
         "additionalProperties": false
@@ -1189,6 +1423,398 @@
       }
     },
     {
+      "name": "getWalk",
+      "method": "GET",
+      "path": "/api/public/app/walks/$id",
+      "file": "src/routes/api/public/app.walks.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "endedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "distanceM": {
+            "type": "number"
+          },
+          "durationS": {
+            "type": "number"
+          },
+          "isLoop": {
+            "type": "boolean"
+          },
+          "areaM2": {
+            "type": "number"
+          },
+          "county": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "place": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "movingS": {
+            "type": "number"
+          },
+          "elevationGainM": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "newGroundM": {
+            "type": "number"
+          },
+          "splits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "m": {
+                  "type": "number"
+                },
+                "s": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "m",
+                "s"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "elevation": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "walkId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "takenAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "place": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "walkId",
+                "url",
+                "takenAt",
+                "place"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "previous": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "startedAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                  },
+                  "movingS": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "id",
+                  "startedAt",
+                  "movingS"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "startedAt",
+          "endedAt",
+          "distanceM",
+          "durationS",
+          "isLoop",
+          "areaM2",
+          "county",
+          "path",
+          "title",
+          "place",
+          "movingS",
+          "elevationGainM",
+          "newGroundM",
+          "splits",
+          "elevation",
+          "photos",
+          "previous"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getWalkSummary",
+      "method": "GET",
+      "path": "/api/public/app/walk-summary",
+      "file": "src/routes/api/public/app.walk-summary.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "goalM": {
+            "type": "number"
+          },
+          "weekM": {
+            "type": "number"
+          },
+          "week": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "todayM": {
+            "type": "number"
+          },
+          "streakDays": {
+            "type": "number"
+          },
+          "totals": {
+            "type": "object",
+            "properties": {
+              "walks": {
+                "type": "number"
+              },
+              "distanceM": {
+                "type": "number"
+              },
+              "loops": {
+                "type": "number"
+              },
+              "areaM2": {
+                "type": "number"
+              },
+              "counties": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "uniqueM": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "walks",
+              "distanceM",
+              "loops",
+              "areaM2",
+              "counties",
+              "uniqueM"
+            ],
+            "additionalProperties": false
+          },
+          "achievements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "earned": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "earned"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "words": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "goalM",
+          "weekM",
+          "week",
+          "todayM",
+          "streakDays",
+          "totals",
+          "achievements",
+          "words"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listMyIrishWords",
+      "method": "GET",
+      "path": "/api/public/app/irish-words",
+      "file": "src/routes/api/public/app.irish-words.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "wordId": {
+                  "type": "string"
+                },
+                "word": {
+                  "type": "string"
+                },
+                "meaning": {
+                  "type": "string"
+                },
+                "sentence": {
+                  "type": "string"
+                },
+                "english": {
+                  "type": "string"
+                },
+                "unlockedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "place": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "walkId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "wordId",
+                "word",
+                "meaning",
+                "sentence",
+                "english",
+                "unlockedAt",
+                "place",
+                "walkId"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "words"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "listMyScans",
       "method": "GET",
       "path": "/api/public/app/scans",
@@ -1494,6 +2120,30 @@
                       "type": "number"
                     }
                   }
+                },
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "place": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "movingS": {
+                  "type": "number"
+                },
+                "elevationGainM": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "newGroundM": {
+                  "type": "number"
                 }
               },
               "required": [
@@ -1505,7 +2155,12 @@
                 "isLoop",
                 "areaM2",
                 "county",
-                "path"
+                "path",
+                "title",
+                "place",
+                "movingS",
+                "elevationGainM",
+                "newGroundM"
               ],
               "additionalProperties": false
             }
@@ -1530,6 +2185,9 @@
                 "items": {
                   "type": "string"
                 }
+              },
+              "uniqueM": {
+                "type": "number"
               }
             },
             "required": [
@@ -1537,7 +2195,8 @@
               "distanceM",
               "loops",
               "areaM2",
-              "counties"
+              "counties",
+              "uniqueM"
             ],
             "additionalProperties": false
           }
@@ -1642,6 +2301,267 @@
       }
     },
     {
+      "name": "listWalkPhotos",
+      "method": "GET",
+      "path": "/api/public/app/walk-photos",
+      "file": "src/routes/api/public/app.walk-photos.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "before": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "photos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "walkId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "takenAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "place": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "walkId",
+                "url",
+                "takenAt",
+                "place"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "more": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "photos",
+          "more"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listWalksBetween",
+      "method": "GET",
+      "path": "/api/public/app/walk-history",
+      "file": "src/routes/api/public/app.walk-history.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "to": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "walks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "startedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "endedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "distanceM": {
+                  "type": "number"
+                },
+                "durationS": {
+                  "type": "number"
+                },
+                "isLoop": {
+                  "type": "boolean"
+                },
+                "areaM2": {
+                  "type": "number"
+                },
+                "county": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "path": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "place": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "movingS": {
+                  "type": "number"
+                },
+                "elevationGainM": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "newGroundM": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "startedAt",
+                "endedAt",
+                "distanceM",
+                "durationS",
+                "isLoop",
+                "areaM2",
+                "county",
+                "path",
+                "title",
+                "place",
+                "movingS",
+                "elevationGainM",
+                "newGroundM"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "more": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "walks",
+          "more"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "nextIrishQuestion",
+      "method": "POST",
+      "path": "/api/public/app/irish-words",
+      "file": "src/routes/api/public/app.irish-words.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "walkId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "walkId"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "question": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "wordId": {
+                    "type": "string"
+                  },
+                  "word": {
+                    "type": "string"
+                  },
+                  "answers": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "wordId",
+                  "word",
+                  "answers"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "removeShoppingItem",
       "method": "DELETE",
       "path": "/api/public/app/shopping-list/$id",
@@ -1671,6 +2591,122 @@
         },
         "required": [
           "removed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "renameWalk",
+      "method": "PATCH",
+      "path": "/api/public/app/walks/$id",
+      "file": "src/routes/api/public/app.walks.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "endedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "distanceM": {
+            "type": "number"
+          },
+          "durationS": {
+            "type": "number"
+          },
+          "isLoop": {
+            "type": "boolean"
+          },
+          "areaM2": {
+            "type": "number"
+          },
+          "county": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "place": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "movingS": {
+            "type": "number"
+          },
+          "elevationGainM": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "newGroundM": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "startedAt",
+          "endedAt",
+          "distanceM",
+          "durationS",
+          "isLoop",
+          "areaM2",
+          "county",
+          "path",
+          "title",
+          "place",
+          "movingS",
+          "elevationGainM",
+          "newGroundM"
         ],
         "additionalProperties": false
       }
@@ -1831,6 +2867,16 @@
                   "type": "integer",
                   "exclusiveMinimum": 0,
                   "maximum": 9007199254740991
+                },
+                "alt": {
+                  "type": "number",
+                  "minimum": -500,
+                  "maximum": 9000
+                },
+                "seg": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 500
                 }
               },
               "required": [
@@ -1963,6 +3009,19 @@
               "Wiltshire",
               "Worcestershire"
             ]
+          },
+          "clientId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "place": {
+            "type": "string",
+            "maxLength": 60
           }
         },
         "required": [
@@ -2014,6 +3073,30 @@
                 "type": "number"
               }
             }
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "place": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "movingS": {
+            "type": "number"
+          },
+          "elevationGainM": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "newGroundM": {
+            "type": "number"
           }
         },
         "required": [
@@ -2025,7 +3108,12 @@
           "isLoop",
           "areaM2",
           "county",
-          "path"
+          "path",
+          "title",
+          "place",
+          "movingS",
+          "elevationGainM",
+          "newGroundM"
         ],
         "additionalProperties": false
       }
@@ -3464,6 +4552,40 @@
       }
     },
     {
+      "name": "setWalkGoal",
+      "method": "POST",
+      "path": "/api/public/app/walk-summary",
+      "file": "src/routes/api/public/app.walk-summary.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "goalM": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 500000
+          }
+        },
+        "required": [
+          "goalM"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "goalM": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "goalM"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "updateShoppingItem",
       "method": "PATCH",
       "path": "/api/public/app/shopping-list/$id",
@@ -3609,17 +4731,20 @@
     "src/lib/api-schemas/assistant.ts": "sha256:17b59f72e1252b2101d170865f433df5239a1c56bb35aa4490bc8777c4b41bdd",
     "src/lib/api-schemas/product.ts": "sha256:91e084a67ba697ce45941b92865de5b622243a7326efe3dad1263454491f3273",
     "src/lib/api-schemas/targets.ts": "sha256:c368ef9d99368485ec1212f552b9cb2143d2b2de697289f659dab2e1f61666ba",
-    "src/lib/api-schemas/walks.ts": "sha256:aa1525d20c5532b478889f0fdf9d57f67ae94530ca7df586c1e1c9f5b7b5d8b3",
+    "src/lib/api-schemas/walks.ts": "sha256:720481be733eae3b279b1a43bc52d92848e416653ec83bfbeb405991de5585f8",
+    "src/lib/irish-words.ts": "sha256:7cd3cc575f80780fdbf61a54984b6a26ecb8b72a978572732359e2b994a356fd",
     "src/lib/macro-calculator.ts": "sha256:9674da74d8bc41c42b820c7f4735c650eb481d85bd6cb9365d8513b8bf94dae0",
     "src/lib/stripe.server.ts": "sha256:258a194fdd3f677474a94db315c824a5e442488b09b95a6efc506f6a917730dd",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
-    "src/lib/walks.ts": "sha256:35fb11dd24041b3854ec8fdeff1a8874c9b2dd604da0de6e64ddb21e52079919",
+    "src/lib/walks.ts": "sha256:f0654f4b56f4bb44397ec8ee8fc449762c8d07ab8e992d405dc1f293e41e1b81",
     "src/routes/api/public/app.assistant.ts": "sha256:69268dd696b2276ae0d6820c250d79ed965f64e3351bc6fff2c6d4f3fc50d505",
     "src/routes/api/public/app.insights.ts": "sha256:60ad8035d9b674980ef4d90f7411e8483874ea0100946e618af8268023804f6b",
+    "src/routes/api/public/app.irish-words.ts": "sha256:a7409f11b48e28250fc65e862724ac4b3b8cd9f5828aa6a397b41fd25e5de717",
     "src/routes/api/public/app.label-photo.ts": "sha256:2969ff81983b7c2de8833005c7bd083cb84302c07744798bfbeac1e062f7c4a6",
     "src/routes/api/public/app.links.ts": "sha256:23ffae052a02d3e4b36ae1d0f70a5408719904fa4a2b02175e82564e9adf7f9b",
     "src/routes/api/public/app.me.ts": "sha256:29c63d0b11366d01a95651b9ae34394d678ad13f8b265199bcfc1d4f8deb3b99",
     "src/routes/api/public/app.my-swaps.ts": "sha256:65e0af7fb1fd78e5e900bfb3d8cce3aa7cd6d5fdd2ee13898adf1e860a07bb90",
+    "src/routes/api/public/app.places.ts": "sha256:96acb96831f149106a93ffc9222982a1bb467caeb61f5c2771580c8cb83f9803",
     "src/routes/api/public/app.product.$barcode.summary.ts": "sha256:2e2d3defaa1df202b91d2fec07d0939b851c74429cfad46f896b8df2fee8f478",
     "src/routes/api/public/app.product.$barcode.ts": "sha256:65418545d788bc6ec4dfe546627726b4757c07ea391ef23d4fdb945d76b7790b",
     "src/routes/api/public/app.scans.$id.ts": "sha256:83149a12bb8c5cceaa210294d596b584fa48be389fbd7e8b5de7d31f6df72a8c",
@@ -3633,8 +4758,12 @@
     "src/routes/api/public/app.shopping-list.ts": "sha256:2e13d92d02f513579022f26ab5e3d0bf3cae8153fd97f8c85362a67017594ebd",
     "src/routes/api/public/app.swaps.$barcode.ts": "sha256:39c66bd38f3ec81649a361b87efa121a42b481ac3ca2c04d9175a41531afb6d6",
     "src/routes/api/public/app.targets.ts": "sha256:d6017c04cad48164baf89a4603afa85e214205fbe9473101a79aefaf04ff2793",
-    "src/routes/api/public/app.walks.$id.ts": "sha256:39d9dcfe4c5843464f20fe144444c874440a1599ed2250daa744a175c6e6fea5",
-    "src/routes/api/public/app.walks.ts": "sha256:1c898111c010a5bb0b574e3a858f29ca35d22a8f0648270ceb3f65c10bae4b35",
+    "src/routes/api/public/app.walk-history.ts": "sha256:f63f9f6827a57f380501e2cd05435401f8d61cb85c228ce1d018d4c6e0094c7d",
+    "src/routes/api/public/app.walk-photos.$id.ts": "sha256:808ac23cc86b83d9f32b5f9a797110d4c8ff0fb8a5e876b7f50b285a75e07f51",
+    "src/routes/api/public/app.walk-photos.ts": "sha256:677d37363a0861d962b8d0f174367ab4819ceef3c84d0d1258e0ca1cb20db7f0",
+    "src/routes/api/public/app.walk-summary.ts": "sha256:397cb9354d3ad31e858d51b6d94d6d5bdde17673e0c58ff4ccf8d87e3ea25c18",
+    "src/routes/api/public/app.walks.$id.ts": "sha256:268a7c6d7bb073949b3bbda0b2052f53059009d6d6a6a59c4efd59a49df19c6d",
+    "src/routes/api/public/app.walks.ts": "sha256:12eba517ddf1886aace0f92a0c0f474c675e3f2bc04792617eb81e7537395a52",
     "src/routes/api/public/payments/webhook.ts": "sha256:5e86d69770e360c54b53bfb68d0605674b455776109d8e7cd137c38dbd251896",
     "src/routes/api/public/score-card.ts": "sha256:b5ca95b87d585e906e806c41b39a865251a3e6cb49a056d4d42e7a45f225358d",
     "src/routes/api/public/swaps.$barcode.ts": "sha256:fdcebbedd559a93b05d0dfec006a35b22651e4995476c9bf68731d01c725d7f5",
@@ -3669,6 +4798,6 @@
     "src/services/recommend/mySwaps.server.ts": "sha256:26a521aba809fd70866865ba8466a004426cffc8a31e0de74f185b4d96c760eb",
     "src/services/recommend/swaps.server.ts": "sha256:934049f1b0c10f079a60449f11fc7d4fd647aa6524197fba2fd997eac5308d9c",
     "src/services/score/thresholds.ts": "sha256:2a1541566378c928868912e749df1f7beb43fcea356d78406184c80609cb1c96",
-    "src/services/walks.server.ts": "sha256:3fc35af90c53772ed2a0037edd0b5275905000b3f0c106af554b976a67220421"
+    "src/services/walks.server.ts": "sha256:ce9662aab475861139a31463cf36d4e1202a70922e1f79e59d36e64dd740573b"
   }
 }

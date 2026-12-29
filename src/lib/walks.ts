@@ -235,3 +235,174 @@ export const COUNTY_NAMES = [
   "Wiltshire",
   "Worcestershire",
 ] as const;
+
+/** One reading as the phone records it: `alt` is metres above sea level, `seg` counts the stretches between pauses. */
+export type WalkReading = WalkPoint & { alt?: number | undefined; seg?: number | undefined };
+
+/** A walk as its stretches: a pause ends one and a resume begins the next. */
+export function stretches<T extends { seg?: number | undefined }>(points: readonly T[]): T[][] {
+  const out: T[][] = [];
+  let seg: number | undefined;
+  for (const p of points) {
+    const s = p.seg ?? 0;
+    if (!out.length || s !== seg) out.push([]);
+    seg = s;
+    out[out.length - 1]!.push(p);
+  }
+  return out;
+}
+
+export type WalkFigures = WalkSummary & {
+  /** Seconds spent walking: the time between a pause and its resume is left out. */
+  movingS: number;
+  /** The readings kept, stretch by stretch. */
+  track: WalkReading[];
+};
+
+/** What a recorded walk amounts to. The gap across a pause adds no distance and no moving time. */
+export function walkFigures(points: readonly WalkReading[]): WalkFigures {
+  const parts = stretches(points).map((s) => cleanTrack(s) as WalkReading[]);
+  const track = parts.flat();
+  const whole = summarise(track);
+  let distance = 0;
+  let moving = 0;
+  for (const part of parts) {
+    distance += trackDistance(part);
+    const a = part[0];
+    const b = part[part.length - 1];
+    if (a && b) moving += (b.t - a.t) / 1000;
+  }
+  const distanceM = Math.round(distance);
+  const area = enclosedArea(track);
+  const isLoop = track.length > 2 && whole.fromStartM <= LOOP_CLOSE_M && distanceM >= LOOP_MIN_DISTANCE_M && area >= LOOP_MIN_AREA_M2;
+  return {
+    distanceM,
+    durationS: whole.durationS,
+    movingS: Math.max(0, Math.round(moving)),
+    isLoop,
+    areaM2: isLoop ? Math.round(area) : 0,
+    fromStartM: whole.fromStartM,
+    track,
+  };
+}
+
+/** Metres climbed, from the phone's altitude readings smoothed so jitter is not counted. Null when too few readings carry one. */
+export function elevationGain(track: readonly WalkReading[]): number | null {
+  const alts = track.map((p) => p.alt).filter((a): a is number => typeof a === "number" && Number.isFinite(a));
+  if (alts.length < 10 || alts.length < track.length * 0.6) return null;
+  const smooth = alts.map((_, i) => {
+    const near = alts.slice(Math.max(0, i - 3), i + 4);
+    return near.reduce((sum, a) => sum + a, 0) / near.length;
+  });
+  let gain = 0;
+  let anchor = smooth[0]!;
+  for (const a of smooth) {
+    if (a - anchor >= 2) {
+      gain += a - anchor;
+      anchor = a;
+    } else if (anchor - a >= 2) anchor = a;
+  }
+  return Math.round(gain);
+}
+
+/** Height along the walk as [metres walked, metres above sea level], at no more than `max` points. */
+export function elevationProfile(track: readonly WalkReading[], max = 60): [number, number][] {
+  const out: [number, number][] = [];
+  let walked = 0;
+  for (const part of stretches(track)) {
+    part.forEach((p, i) => {
+      if (i > 0) walked += metres(part[i - 1]!, p);
+      if (typeof p.alt === "number" && Number.isFinite(p.alt)) out.push([Math.round(walked), Math.round(p.alt)]);
+    });
+  }
+  return out.length < 10 ? [] : thin(out, max);
+}
+
+/** Moving time for each kilometre, the last entry being whatever was left over. */
+export function kmSplits(track: readonly WalkReading[]): { m: number; s: number }[] {
+  const out: { m: number; s: number }[] = [];
+  let m = 0;
+  let s = 0;
+  for (const part of stretches(track)) {
+    for (let i = 1; i < part.length; i++) {
+      let step = metres(part[i - 1]!, part[i]!);
+      let time = (part[i]!.t - part[i - 1]!.t) / 1000;
+      while (step > 0 && m + step >= 1000) {
+        const share = (1000 - m) / step;
+        out.push({ m: 1000, s: Math.round(s + time * share) });
+        time -= time * share;
+        step -= 1000 - m;
+        m = 0;
+        s = 0;
+      }
+      m += step;
+      s += time;
+    }
+  }
+  if (m >= 50) out.push({ m: Math.round(m), s: Math.round(s) });
+  return out.slice(0, 200);
+}
+
+/** Ground is counted in small squares about 20 m across, sampled every 10 m of the walk. */
+export const GROUND_SAMPLE_M = 10;
+const CELL_LAT = 0.0002;
+const CELL_LNG = 0.0003;
+const cellOf = (lat: number, lng: number) => `${Math.floor(lat / CELL_LAT)}:${Math.floor(lng / CELL_LNG)}`;
+
+/** The square of ground under every 10 m of the walk, in walking order. */
+export function groundSamples(track: readonly WalkReading[]): string[] {
+  const out: string[] = [];
+  for (const part of stretches(track)) {
+    let carry = 0;
+    const first = part[0];
+    if (first) out.push(cellOf(first.lat, first.lng));
+    for (let i = 1; i < part.length; i++) {
+      const a = part[i - 1]!;
+      const b = part[i]!;
+      const d = metres(a, b);
+      let at = GROUND_SAMPLE_M - carry;
+      while (at <= d) {
+        const f = at / d;
+        out.push(cellOf(a.lat + (b.lat - a.lat) * f, a.lng + (b.lng - a.lng) * f));
+        at += GROUND_SAMPLE_M;
+      }
+      carry = (carry + d) % GROUND_SAMPLE_M;
+    }
+  }
+  return out;
+}
+
+/**
+ * How much of a walk is ground the person had not walked before. Ground already theirs counts for
+ * nothing, and coming back over a stretch walked earlier on the same walk counts once.
+ */
+export function newGround(samples: readonly string[], owned: ReadonlySet<string>): { cells: string[]; metres: number } {
+  const fresh = new Set<string>();
+  // Where each square was last sampled, and whether that pass over it was the first.
+  const seen = new Map<string, { at: number; first: boolean }>();
+  let count = 0;
+  samples.forEach((cell, i) => {
+    if (owned.has(cell)) return;
+    const last = seen.get(cell);
+    const first = last === undefined ? true : i - last.at <= 3 && last.first;
+    if (first) count++;
+    seen.set(cell, { at: i, first });
+    fresh.add(cell);
+  });
+  return { cells: [...fresh], metres: count * GROUND_SAMPLE_M };
+}
+
+/** Days in a row with a walk, counted back from today or yesterday. `days` are YYYY-MM-DD, newest first. */
+export function streakDays(days: readonly string[], today: string): number {
+  const at = (d: string) => Math.round(Date.parse(`${d}T00:00:00Z`) / 86_400_000);
+  let expect = at(today);
+  let n = 0;
+  for (const d of days) {
+    const day = at(d);
+    if (n === 0 && day === expect - 1) expect = day;
+    if (day !== expect) break;
+    n++;
+    expect--;
+  }
+  return n;
+}

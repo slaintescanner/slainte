@@ -1,83 +1,53 @@
-import assert from "node:assert/strict";
 import { test } from "node:test";
+import assert from "node:assert/strict";
 
-import {
-  acceptPoint,
-  cleanTrack,
-  COUNTY_NAMES,
-  metres,
-  summarise,
-  thin,
-  type WalkPoint,
-} from "./walks";
+import { elevationGain, groundSamples, kmSplits, newGround, streakDays, walkFigures, type WalkReading } from "./walks";
 
-// A square of roughly `side` metres walked from St Stephen's Green, one point every 10 m at 1.4 m/s.
-function square(side: number, close = true): WalkPoint[] {
-  const lat0 = 53.3382,
-    lng0 = -6.2591;
-  const dLat = side / 111195,
-    dLng = side / (111195 * Math.cos((lat0 * Math.PI) / 180));
-  const corners = [
-    [0, 0],
-    [0, 1],
-    [1, 1],
-    [1, 0],
-    [close ? 0 : 0.5, 0],
-  ] as const;
-  const out: WalkPoint[] = [];
-  let t = 1_700_000_000_000;
-  for (let c = 0; c < corners.length - 1; c++) {
-    const [a, b] = [corners[c]!, corners[c + 1]!];
-    const steps = Math.round(side / 10);
-    for (let i = 0; i < steps; i++) {
-      out.push({
-        lat: lat0 + (a[0] + ((b[0] - a[0]) * i) / steps) * dLat,
-        lng: lng0 + (a[1] + ((b[1] - a[1]) * i) / steps) * dLng,
-        t,
-      });
-      t += 7000;
-    }
-  }
-  const end = corners[corners.length - 1]!;
-  out.push({ lat: lat0 + end[0] * dLat, lng: lng0 + end[1] * dLng, t });
-  return out;
-}
+// About 111 m of northing per 0.001 degree of latitude.
+const line = (fromLat: number, toLat: number, n: number, t0: number, seg = 0): WalkReading[] =>
+  Array.from({ length: n }, (_, i) => ({ lat: fromLat + ((toLat - fromLat) * i) / (n - 1), lng: -9.65, t: t0 + i * 10_000, seg }));
 
-test("Dublin to Cork is about 220 km", () => {
-  const d = metres({ lat: 53.3498, lng: -6.2603 }, { lat: 51.8985, lng: -8.4756 });
-  assert.ok(d > 215_000 && d < 225_000, String(d));
+test("a pause adds no distance and no moving time", () => {
+  const first = line(52.68, 52.685, 60, 1_700_000_000_000, 0);
+  // Resumed twenty minutes later, 300 m further on.
+  const second = line(52.688, 52.693, 60, 1_700_000_000_000 + 60 * 10_000 + 1_200_000, 1);
+  const f = walkFigures([...first, ...second]);
+  assert.ok(Math.abs(f.distanceM - 1112) < 12, String(f.distanceM));
+  assert.equal(f.movingS, 1180);
+  assert.ok(f.durationS > 2300);
 });
 
-test("a 300 m square walked back to its start is a loop that claims about 9 hectares", () => {
-  const s = summarise(cleanTrack(square(300)));
-  assert.equal(s.isLoop, true);
-  assert.ok(Math.abs(s.distanceM - 1200) < 15, String(s.distanceM));
-  assert.ok(Math.abs(s.areaM2 - 90_000) < 2000, String(s.areaM2));
+test("walking the same road again explores nothing new, and an out-and-back counts once", () => {
+  const out = line(52.68, 52.689, 100, 1_700_000_000_000);
+  const back = line(52.689, 52.68, 100, 1_700_000_000_000 + 1_000_000);
+  const samples = groundSamples(walkFigures([...out, ...back]).track);
+  const first = newGround(samples, new Set());
+  assert.ok(first.metres > 900 && first.metres < 1150, String(first.metres));
+  const again = newGround(samples, new Set(first.cells));
+  assert.equal(again.metres, 0);
+  assert.equal(again.cells.length, 0);
 });
 
-test("finishing within 200 m of the start closes the loop, further away does not", () => {
-  assert.equal(summarise(cleanTrack(square(300, false))).isLoop, true); // ends 150 m short
-  assert.equal(summarise(cleanTrack(square(600, false))).isLoop, false); // ends 300 m short
-  assert.equal(summarise(cleanTrack(square(600, false))).areaM2, 0);
+test("kilometre splits use moving time and keep what is left over", () => {
+  const splits = kmSplits(line(52.68, 52.7025, 251, 1_700_000_000_000));
+  assert.equal(splits.length, 3);
+  assert.equal(splits[0]!.m, 1000);
+  assert.ok(Math.abs(splits[0]!.s - 1000) < 15, String(splits[0]!.s));
+  assert.ok(splits[2]!.m > 400 && splits[2]!.m < 600);
 });
 
-test("a short lap of the garden claims nothing", () => {
-  assert.equal(summarise(cleanTrack(square(20))).isLoop, false);
+test("climb ignores jitter and needs altitude on most readings", () => {
+  const flat = line(52.68, 52.69, 100, 1_700_000_000_000).map((p, i) => ({ ...p, alt: 20 + (i % 2) }));
+  assert.equal(elevationGain(flat), 0);
+  const hill = line(52.68, 52.69, 100, 1_700_000_000_000).map((p, i) => ({ ...p, alt: 20 + i }));
+  const gain = elevationGain(hill)!;
+  assert.ok(gain > 85 && gain <= 99, String(gain));
+  assert.equal(elevationGain(line(52.68, 52.69, 100, 1_700_000_000_000)), null);
 });
 
-test("jitter and jumps are left off the track", () => {
-  const a: WalkPoint = { lat: 53.3382, lng: -6.2591, t: 0 };
-  assert.equal(acceptPoint(a, { lat: 53.33821, lng: -6.2591, t: 5000 }), false); // about 1 m
-  assert.equal(acceptPoint(a, { lat: 53.3392, lng: -6.2591, t: 5000 }), false); // 111 m in 5 s
-  assert.equal(acceptPoint(a, { lat: 53.3383, lng: -6.2591, t: 8000 }), true); // 11 m in 8 s
+test("a streak runs back from today or yesterday and stops at a missed day", () => {
+  assert.equal(streakDays(["2026-12-28", "2026-12-27", "2026-12-26", "2026-12-24"], "2026-12-28"), 3);
+  assert.equal(streakDays(["2026-12-27", "2026-12-26"], "2026-12-28"), 2);
+  assert.equal(streakDays(["2026-12-25"], "2026-12-28"), 0);
+  assert.equal(streakDays([], "2026-12-28"), 0);
 });
-
-test("thinning keeps both ends", () => {
-  const points = Array.from({ length: 1000 }, (_, i) => i);
-  const kept = thin(points, 250);
-  assert.equal(kept.length, 250);
-  assert.deepEqual([kept[0], kept[249]], [0, 999]);
-});
-
-test("there are 32 Irish and 87 British counties, none twice", () =>
-  assert.equal(new Set(COUNTY_NAMES).size, 119));

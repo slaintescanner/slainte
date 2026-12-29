@@ -15,6 +15,7 @@ import { readable } from "@/lib/layout";
 import { symbolProps } from "@/lib/symbols";
 import { useTabInsets } from "@/lib/tab-insets";
 import { useThemeColors } from "@/lib/theme";
+import { clearWalkSession } from "@/lib/walk-session";
 import { clearWalks } from "@/lib/walks";
 
 // Signs out this phone only: the default would also end the person's session on the site and their other devices.
@@ -22,6 +23,7 @@ async function signOut() {
   await supabase.auth.signOut({ scope: "local" });
   // The next person on this phone must not see the last one's walks.
   clearWalks();
+  await clearWalkSession();
 }
 
 // Opens the phone's own share sheet with the site's address. Nothing is sent until the person picks where.
@@ -96,7 +98,7 @@ function SignedIn({ email }: { email: string | null }) {
         <MenuRow label="Calorie and macro calculator" onPress={() => router.push("/plus/macros")} />
         <MenuRow label="Step counter" onPress={() => router.push("/plus/steps")} last={!membership?.walkMap} />
         {/* Open to the owner's account first; the server decides who sees it. */}
-        {membership?.walkMap ? <MenuRow label="Walk map" onPress={() => router.push("/plus/walks")} last /> : null}
+        {membership?.walkMap ? <MenuRow label="Walking" onPress={() => router.push("/walk")} last /> : null}
       </View>
       <View className="mx-margin mb-group gap-item rounded-card bg-card p-inset">
         <Text className="text-[17px] text-foreground">Know someone who’d give Sláinte a go?</Text>

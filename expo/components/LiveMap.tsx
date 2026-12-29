@@ -3,7 +3,7 @@ import { Linking, Text, TurboModuleRegistry, View } from "react-native";
 import type { WebView as WebViewType, WebViewProps } from "react-native-webview";
 
 import { liveMapPage, type MapCommand, type MapEvent, mapEvent, type MapState } from "@/lib/live-map-page";
-import { mapColors } from "@/lib/theme";
+import { walkColors } from "@/lib/theme";
 
 // The live map is a page shown in the phone's web view. An app installed before the web view was
 // added has none, so it is only loaded where the phone has it.
@@ -46,12 +46,12 @@ export const LiveMap = forwardRef<LiveMapHandle, LiveMapProps>(function LiveMap(
   }
 
   return (
-    <View accessible={false} accessibilityLabel={label} style={{ flex: 1, backgroundColor: mapColors.sea }}>
+    <View accessible={false} accessibilityLabel={label} style={{ flex: 1, backgroundColor: walkColors.sea[state.scheme] }}>
       <WebView
         ref={web}
         source={source}
         originWhitelist={["*"]}
-        style={{ flex: 1, backgroundColor: mapColors.sea }}
+        style={{ flex: 1, backgroundColor: walkColors.sea[state.scheme] }}
         scrollEnabled={false}
         bounces={false}
         overScrollMode="never"

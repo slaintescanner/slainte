@@ -16,6 +16,12 @@ test("the phone works a walk out the same way the account does", () => {
   expect(phone.cleanTrack(points)).toEqual(site.cleanTrack(points));
   expect(phone.summarise(phone.cleanTrack(points))).toEqual(site.summarise(site.cleanTrack(points)));
   expect(phone.summarise(phone.cleanTrack(points)).isLoop).toBe(true);
+  // The same lap in two stretches with a pause between them, climbing as it goes.
+  const paused = points.map((p, i) => ({ ...p, t: p.t + (i >= 100 ? 900_000 : 0), seg: i >= 100 ? 1 : 0, alt: 10 + i / 4 }));
+  const mine = phone.walkFigures(paused);
+  expect(mine).toEqual(site.walkFigures(paused));
+  expect(mine.durationS - mine.movingS).toBeGreaterThan(890);
+  expect(phone.elevationGain(mine.track)).toBe(site.elevationGain(mine.track));
 });
 
 test("figures read the way people say them", () => {

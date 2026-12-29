@@ -129,6 +129,52 @@ export type Database = {
         }
         Relationships: []
       }
+      irish_words_seen: {
+        Row: {
+          answered_at: string | null
+          created_at: string
+          outcome: string
+          place: string | null
+          user_id: string
+          walk_id: string | null
+          word_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answered_at?: string | null
+          created_at?: string
+          outcome?: string
+          place?: string | null
+          user_id: string
+          walk_id?: string | null
+          word_id: string
+        }
+        Update: {
+          answered_at?: string | null
+          created_at?: string
+          outcome?: string
+          place?: string | null
+          user_id?: string
+          walk_id?: string | null
+          word_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "irish_words_seen_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "irish_words_seen_walk_id_fkey"
+            columns: ["walk_id"]
+            isOneToOne: false
+            referencedRelation: "walks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       member_targets: {
         Row: {
           activity: string
@@ -1863,45 +1909,156 @@ export type Database = {
         }
         Relationships: []
       }
+      walk_cells: {
+        Row: {
+          cell: string
+          user_id: string
+          walk_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cell: string
+          user_id: string
+          walk_id: string
+        }
+        Update: {
+          cell?: string
+          user_id?: string
+          walk_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "walk_cells_walk_id_fkey"
+            columns: ["walk_id"]
+            isOneToOne: false
+            referencedRelation: "walks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      walk_photos: {
+        Row: {
+          created_at: string
+          id: string
+          path: string
+          user_id: string
+          walk_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          path: string
+          user_id: string
+          walk_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          path?: string
+          user_id?: string
+          walk_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "walk_photos_walk_id_fkey"
+            columns: ["walk_id"]
+            isOneToOne: false
+            referencedRelation: "walks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      walk_settings: {
+        Row: {
+          updated_at: string
+          user_id: string
+          weekly_goal_m: number
+        }
+        ComputedFields: never
+        Insert: {
+          updated_at?: string
+          user_id: string
+          weekly_goal_m?: number
+        }
+        Update: {
+          updated_at?: string
+          user_id?: string
+          weekly_goal_m?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "walk_settings_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       walks: {
         Row: {
           area_m2: number
+          client_id: string | null
           county: string | null
           created_at: string
           distance_m: number
           duration_s: number
+          elevation: Json | null
+          elevation_gain_m: number | null
           ended_at: string
           id: string
           is_loop: boolean
+          moving_s: number | null
+          new_ground_m: number
           path: NonNullable<Json>
+          place: string | null
+          splits: Json | null
           started_at: string
+          title: string | null
           user_id: string
         }
         ComputedFields: never
         Insert: {
           area_m2?: number
+          client_id?: string | null
           county?: string | null
           created_at?: string
           distance_m: number
           duration_s: number
+          elevation?: Json | null
+          elevation_gain_m?: number | null
           ended_at: string
           id?: string
           is_loop?: boolean
+          moving_s?: number | null
+          new_ground_m?: number
           path: NonNullable<Json>
+          place?: string | null
+          splits?: Json | null
           started_at: string
+          title?: string | null
           user_id?: string
         }
         Update: {
           area_m2?: number
+          client_id?: string | null
           county?: string | null
           created_at?: string
           distance_m?: number
           duration_s?: number
+          elevation?: Json | null
+          elevation_gain_m?: number | null
           ended_at?: string
           id?: string
           is_loop?: boolean
+          moving_s?: number | null
+          new_ground_m?: number
           path?: NonNullable<Json>
+          place?: string | null
+          splits?: Json | null
           started_at?: string
+          title?: string | null
           user_id?: string
         }
         Relationships: []
@@ -1922,6 +2079,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      my_walk_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       my_walk_totals: {
         Args: Record<PropertyKey, never>
         Returns: {

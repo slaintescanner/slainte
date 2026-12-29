@@ -46,18 +46,16 @@ export const palette = {
   },
 } as const;
 
-// The walk map is a painted scene, so it keeps one set of colours in light and dark.
-export const mapColors = {
-  sea: "#0b4f57",
-  shore: "#a9e0d6",
-  hedge: "#2f5a22",
-  unwalked: "#d3dcae",
-  walked: "#1d6b2a",
-  ink: "#12351f",
-  paper: "#ffffff",
-  sign: "#5a3418",
-  gold: "#f6c61f",
-  goldEdge: "#8a6500",
+// The walking section's own colours. `accent` is the green of the welcome screen's Sign in button and
+// carries every main action there, in light and dark, always with `accentInk` on it. `loop` is the
+// deeper green a closed loop keeps on the map; `sea` is the map's water, behind the map while it loads.
+export const walkColors = {
+  accent: "#79d32f",
+  accentInk: "#0f3527",
+  forest: "#164b36",
+  loop: "#1d6b2a",
+  sea: { light: "#8ecdf0", dark: "#102b3b" },
+  land: { light: "#e3efd3", dark: "#1b221c" },
 } as const;
 
 export type ColorScheme = keyof typeof palette;

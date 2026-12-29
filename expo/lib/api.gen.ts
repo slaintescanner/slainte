@@ -35,6 +35,39 @@ function _knownEnums(value: unknown, shape: EnumShape): unknown {
   return value;
 }
 
+export interface AddWalkPhotoInput {
+  walkId: string;
+  image: string;
+}
+export interface AddWalkPhotoOutput {
+  id: string;
+  walkId: string;
+  url: string;
+  takenAt: string;
+  place: string | null;
+}
+export function addWalkPhoto(input: AddWalkPhotoInput): Promise<AddWalkPhotoOutput> {
+  return api.post<AddWalkPhotoOutput>(`/api/public/app/walk-photos`, input);
+}
+
+export interface AnswerIrishQuestionInput {
+  walkId: string;
+  answer?: string;
+}
+export interface AnswerIrishQuestionOutput {
+  reveal: {
+    wordId: string;
+    word: string;
+    meaning: string;
+    sentence: string;
+    english: string;
+    correct: boolean;
+  } | null;
+}
+export function answerIrishQuestion(input: AnswerIrishQuestionInput): Promise<AnswerIrishQuestionOutput> {
+  return api.put<AnswerIrishQuestionOutput>(`/api/public/app/irish-words`, input);
+}
+
 export interface ClearAssistantChatInput {
   memory?: boolean;
 }
@@ -82,6 +115,33 @@ export interface DeleteWalkOutput {
 export function deleteWalk(input: DeleteWalkInput): Promise<DeleteWalkOutput> {
   const { id, ...rest } = input;
   return api.delete<DeleteWalkOutput>(`/api/public/app/walks/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface DeleteWalkPhotoInput {
+  id: string;
+}
+export interface DeleteWalkPhotoOutput {
+  ok: boolean;
+}
+export function deleteWalkPhoto(input: DeleteWalkPhotoInput): Promise<DeleteWalkPhotoOutput> {
+  const { id, ...rest } = input;
+  return api.delete<DeleteWalkPhotoOutput>(`/api/public/app/walk-photos/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface FindPlaceInput {
+  q: string;
+}
+export interface FindPlaceOutput {
+  places: {
+    name: string;
+    detail: string;
+    lat: number;
+    lng: number;
+  }[];
+  ok: boolean;
+}
+export function findPlace(input: FindPlaceInput): Promise<FindPlaceOutput> {
+  return api.get<FindPlaceOutput>(`/api/public/app/places` + "?input=" + encodeURIComponent(JSON.stringify(input)));
 }
 
 export interface GetAppLinksOutput {
@@ -291,6 +351,88 @@ export function getSwaps(input: GetSwapsInput): Promise<GetSwapsOutput> {
   return api.get<GetSwapsOutput>(`/api/public/app/swaps/${encodeURIComponent(String(barcode))}` + "?input=" + encodeURIComponent(JSON.stringify(rest))).then((data) => _knownEnums(data, {"props":{"swaps":{"items":{"props":{"band":{"anyOf":{"string":{"enum":["Excellent","Good","Poor","Bad"]}}}}}}}}) as GetSwapsOutput);
 }
 
+export interface GetWalkInput {
+  id: string;
+}
+export interface GetWalkOutput {
+  id: string;
+  startedAt: string;
+  endedAt: string;
+  distanceM: number;
+  durationS: number;
+  isLoop: boolean;
+  areaM2: number;
+  county: string | null;
+  path: number[][];
+  title: string | null;
+  place: string | null;
+  movingS: number;
+  elevationGainM: number | null;
+  newGroundM: number;
+  splits: {
+    m: number;
+    s: number;
+  }[];
+  elevation: number[][];
+  photos: {
+    id: string;
+    walkId: string;
+    url: string;
+    takenAt: string;
+    place: string | null;
+  }[];
+  previous: {
+    id: string;
+    startedAt: string;
+    movingS: number;
+  } | null;
+}
+export function getWalk(input: GetWalkInput): Promise<GetWalkOutput> {
+  const { id, ...rest } = input;
+  return api.get<GetWalkOutput>(`/api/public/app/walks/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface GetWalkSummaryOutput {
+  goalM: number;
+  weekM: number;
+  week: number[];
+  todayM: number;
+  streakDays: number;
+  totals: {
+    walks: number;
+    distanceM: number;
+    loops: number;
+    areaM2: number;
+    counties: string[];
+    uniqueM: number;
+  };
+  achievements: {
+    id: string;
+    title: string;
+    earned: boolean;
+  }[];
+  words: number;
+}
+export function getWalkSummary(): Promise<GetWalkSummaryOutput> {
+  return api.get<GetWalkSummaryOutput>(`/api/public/app/walk-summary`);
+}
+
+export interface ListMyIrishWordsOutput {
+  words: {
+    wordId: string;
+    word: string;
+    meaning: string;
+    sentence: string;
+    english: string;
+    unlockedAt: string;
+    place: string | null;
+    walkId: string | null;
+  }[];
+}
+export function listMyIrishWords(): Promise<ListMyIrishWordsOutput> {
+  return api.get<ListMyIrishWordsOutput>(`/api/public/app/irish-words`);
+}
+
 export interface ListMyScansOutput {
   scans: {
     barcode: string;
@@ -348,6 +490,11 @@ export interface ListMyWalksOutput {
     areaM2: number;
     county: string | null;
     path: number[][];
+    title: string | null;
+    place: string | null;
+    movingS: number;
+    elevationGainM: number | null;
+    newGroundM: number;
   }[];
   totals: {
     walks: number;
@@ -355,6 +502,7 @@ export interface ListMyWalksOutput {
     loops: number;
     areaM2: number;
     counties: string[];
+    uniqueM: number;
   };
 }
 export function listMyWalks(): Promise<ListMyWalksOutput> {
@@ -378,6 +526,64 @@ export function listShoppingItems(): Promise<ListShoppingItemsOutput> {
   return api.get<ListShoppingItemsOutput>(`/api/public/app/shopping-list`).then((data) => _knownEnums(data, {"props":{"items":{"items":{"props":{"band":{"anyOf":{"string":{"enum":["Excellent","Good","Poor","Bad"]}}},"status":{"enum":["pending","added","failed"]}}}}}}) as ListShoppingItemsOutput);
 }
 
+export interface ListWalkPhotosInput {
+  before?: string;
+}
+export interface ListWalkPhotosOutput {
+  photos: {
+    id: string;
+    walkId: string;
+    url: string;
+    takenAt: string;
+    place: string | null;
+  }[];
+  more: boolean;
+}
+export function listWalkPhotos(input: ListWalkPhotosInput = {}): Promise<ListWalkPhotosOutput> {
+  return api.get<ListWalkPhotosOutput>(`/api/public/app/walk-photos` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface ListWalksBetweenInput {
+  from?: string;
+  to?: string;
+}
+export interface ListWalksBetweenOutput {
+  walks: {
+    id: string;
+    startedAt: string;
+    endedAt: string;
+    distanceM: number;
+    durationS: number;
+    isLoop: boolean;
+    areaM2: number;
+    county: string | null;
+    path: number[][];
+    title: string | null;
+    place: string | null;
+    movingS: number;
+    elevationGainM: number | null;
+    newGroundM: number;
+  }[];
+  more: boolean;
+}
+export function listWalksBetween(input: ListWalksBetweenInput = {}): Promise<ListWalksBetweenOutput> {
+  return api.get<ListWalksBetweenOutput>(`/api/public/app/walk-history` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface NextIrishQuestionInput {
+  walkId: string;
+}
+export interface NextIrishQuestionOutput {
+  question: {
+    wordId: string;
+    word: string;
+    answers: string[];
+  } | null;
+}
+export function nextIrishQuestion(input: NextIrishQuestionInput): Promise<NextIrishQuestionOutput> {
+  return api.post<NextIrishQuestionOutput>(`/api/public/app/irish-words`, input);
+}
+
 export interface RemoveShoppingItemInput {
   id: string;
 }
@@ -387,6 +593,31 @@ export interface RemoveShoppingItemOutput {
 export function removeShoppingItem(input: RemoveShoppingItemInput): Promise<RemoveShoppingItemOutput> {
   const { id, ...rest } = input;
   return api.delete<RemoveShoppingItemOutput>(`/api/public/app/shopping-list/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface RenameWalkInput {
+  id: string;
+  title: string;
+}
+export interface RenameWalkOutput {
+  id: string;
+  startedAt: string;
+  endedAt: string;
+  distanceM: number;
+  durationS: number;
+  isLoop: boolean;
+  areaM2: number;
+  county: string | null;
+  path: number[][];
+  title: string | null;
+  place: string | null;
+  movingS: number;
+  elevationGainM: number | null;
+  newGroundM: number;
+}
+export function renameWalk(input: RenameWalkInput): Promise<RenameWalkOutput> {
+  const { id, ...rest } = input;
+  return api.patch<RenameWalkOutput>(`/api/public/app/walks/${encodeURIComponent(String(id))}`, rest);
 }
 
 export interface SaveMyScanInput {
@@ -427,6 +658,8 @@ export interface SaveWalkInput {
     lat: number;
     lng: number;
     t: number;
+    alt?: number;
+    seg?: number;
   }[];
   county?:
     | "Antrim"
@@ -548,6 +781,9 @@ export interface SaveWalkInput {
     | "Western Isles"
     | "Wiltshire"
     | "Worcestershire";
+  clientId?: string;
+  title?: string;
+  place?: string;
 }
 export interface SaveWalkOutput {
   id: string;
@@ -559,6 +795,11 @@ export interface SaveWalkOutput {
   areaM2: number;
   county: string | null;
   path: number[][];
+  title: string | null;
+  place: string | null;
+  movingS: number;
+  elevationGainM: number | null;
+  newGroundM: number;
 }
 export function saveWalk(input: SaveWalkInput): Promise<SaveWalkOutput> {
   return api.post<SaveWalkOutput>(`/api/public/app/walks`, input);
@@ -829,6 +1070,16 @@ export interface SendAssistantMessageOutput {
 }
 export function sendAssistantMessage(input: SendAssistantMessageInput): Promise<SendAssistantMessageOutput> {
   return api.post<SendAssistantMessageOutput>(`/api/public/app/assistant`, input).then((data) => _knownEnums(data, {"props":{"reply":{"props":{"role":{"enum":["user","assistant"]}}}}}) as SendAssistantMessageOutput);
+}
+
+export interface SetWalkGoalInput {
+  goalM: number;
+}
+export interface SetWalkGoalOutput {
+  goalM: number;
+}
+export function setWalkGoal(input: SetWalkGoalInput): Promise<SetWalkGoalOutput> {
+  return api.post<SetWalkGoalOutput>(`/api/public/app/walk-summary`, input);
 }
 
 export interface UpdateShoppingItemInput {

@@ -2,7 +2,7 @@ import { createElement, forwardRef, useEffect, useImperativeHandle, useMemo, use
 import { Text, View } from "react-native";
 
 import { liveMapPage, type MapCommand, mapEvent } from "@/lib/live-map-page";
-import { mapColors } from "@/lib/theme";
+import { walkColors } from "@/lib/theme";
 
 import type { LiveMapHandle, LiveMapProps } from "./LiveMap";
 
@@ -53,7 +53,7 @@ export const LiveMap = forwardRef<LiveMapHandle, LiveMapProps>(function LiveMap(
   }
 
   return (
-    <View style={{ flex: 1, backgroundColor: mapColors.sea }}>
+    <View style={{ flex: 1, backgroundColor: walkColors.sea[state.scheme] }}>
       {createElement("iframe", {
         ref: frame,
         srcDoc: html,

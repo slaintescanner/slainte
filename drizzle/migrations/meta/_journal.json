@@ -99,6 +99,13 @@
       "when": 1798498503910,
       "tag": "0013_product_summary",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1798501847921,
+      "tag": "0014_walking_experience",
+      "breakpoints": true
     }
   ]
 }
