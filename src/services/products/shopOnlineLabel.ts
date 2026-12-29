@@ -4,13 +4,26 @@
  */
 import { nameWords } from "./shopNameMatch";
 
+const UNITS = /^\s*(?:kg|g|ml|cl|l|oz|fl\s*oz|pads?|tablets?|capsules?|pieces?|pcs|count|packs?|x\b)/;
+const COUNTED = /(?:pack|box|case|set|bundle)\s+of\s*$|\bx\s*$/;
+
+/** Every number a name states, and those that are not a pack size or a count of packs. */
+function numbers(name: string): { all: string[]; variant: string[] } {
+  const text = name.toLowerCase();
+  const all = new Set<string>();
+  const variant = new Set<string>();
+  for (const match of text.matchAll(/\d+(?:[.,]\d+)?/g)) {
+    const at = match.index ?? 0;
+    const value = String(Number(match[0].replace(",", ".")));
+    all.add(value);
+    if (!UNITS.test(text.slice(at + match[0].length)) && !COUNTED.test(text.slice(0, at))) variant.add(value);
+  }
+  return { all: [...all].sort(), variant: [...variant].sort() };
+}
+
 /** Pack quantities are not variants; SPF, IU strengths and version numbers are. */
 function variantNumbers(name: string): string[] {
-  const numbers = [...name.toLowerCase().matchAll(/\d+(?:[.,]\d+)?/g)].filter((match) => {
-    const after = name.slice((match.index ?? 0) + match[0].length).toLowerCase();
-    return !/^\s*(?:kg|g|ml|cl|l|oz|fl\s*oz|pads?|tablets?|capsules?|pieces?|pcs|count|packs?)\b/.test(after);
-  }).map((match) => String(Number(match[0].replace(",", "."))));
-  return [...new Set(numbers)].sort();
+  return numbers(name).variant;
 }
 
 /** The key a label found online is kept under: the identifying words of the name and brand, in order. */
@@ -26,15 +39,26 @@ export function onlineLabelKey(name: string, brand: string): string | null {
  * more briefly than a shop does ("Nutella Classic" for a shop's "Nutella Hazelnut Chocolate
  * Spread"), so the test is the brand plus the range: the found brand must be in what was asked,
  * and when the found name says more than one thing beyond the brand, at least half of it must be
- * in what was asked too. The lookup itself is told to refuse another variant, flavour or version.
+ * in what was asked too, or everything asked is in the found name. The lookup itself is told to refuse another variant, flavour or version.
  */
 export function onlineLabelNames(asked: { name: string; brand: string }, found: { name: string; brand: string }): boolean {
-  const askedNumbers = variantNumbers(asked.name);
-  const foundNumbers = variantNumbers(found.name);
-  if (JSON.stringify(askedNumbers) !== JSON.stringify(foundNumbers)) return false;
+  // A strength or version on one side must be stated on the other. A shop and a maker place the
+  // pack count differently ("60 Tablets", "60 Chewable Tablets"), so it may sit on either side.
+  const askedNumbers = numbers(asked.name);
+  const foundNumbers = numbers(found.name);
+  if (!askedNumbers.variant.every((n) => foundNumbers.all.includes(n))) return false;
+  if (!foundNumbers.variant.every((n) => askedNumbers.all.includes(n))) return false;
   const a = new Set([...nameWords(asked.name), ...nameWords(asked.brand)]);
-  const brand = nameWords(found.brand);
-  if (a.size < 2 || brand.size === 0 || ![...brand].every((word) => a.has(word))) return false;
-  const rest = [...nameWords(found.name)].filter((word) => !brand.has(word));
+  // A page can give the seller with the brand ("Aldi, Bramwells"): one of them must be asked for.
+  const brands = found.brand.split(/[,/|]/).map((part) => nameWords(part)).filter((words) => words.size > 0);
+  const brand = brands.find((words) => [...words].every((word) => a.has(word)));
+  if (a.size < 2 || !brand) return false;
+  const foundWords = nameWords(found.name);
+  // A maker also names its product at more length than a shop ("Effaclar Duo+M: Anti-Blemish
+  // Corrective Gel Moisturiser" for a shop's "Effaclar Duo+M"): everything the shop said beyond
+  // the brand is in the maker's name.
+  const said = [...nameWords(asked.name)].filter((word) => !brand.has(word));
+  if (said.length >= 2 && said.every((word) => foundWords.has(word))) return true;
+  const rest = [...foundWords].filter((word) => !brand.has(word));
   return rest.length <= 1 || rest.filter((word) => a.has(word)).length >= Math.ceil(rest.length / 2);
 }

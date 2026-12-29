@@ -1,3 +1,4 @@
+import { sameNamedProduct } from "./shopNameMatch";
 import type { z } from "zod/v4";
 import type { PhoneProduct, ProductCard, SwapCard } from "@/lib/api-schemas/product";
 import { mapOffProduct } from "./openFoodFactsAdapter";
@@ -112,12 +113,18 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
     const [result] = await Promise.all([
       basis === "catalogue"
         ? findSwaps(supabaseAdmin, product.barcode, 1, country, shop)
-        : findSwapsForProduct(supabaseAdmin, product, 1, country, shop),
+        : findSwapsForProduct(supabaseAdmin, product, 3, country, shop),
       basis === "catalogue" && canConfirmShopProduct(linked, product.barcode)
         ? seenInShop(product.barcode)
         : null,
     ]);
-    const top = result.swaps[0];
+    // A label read off a page can be a product Sláinte also holds under the same name: that is
+    // the same product, not a better pick.
+    const named = { name: product.name, brand: product.brand };
+    const top =
+      basis === "catalogue"
+        ? result.swaps[0]
+        : result.swaps.find((swap) => !sameNamedProduct(named, { name: swap.name, brand: swap.brand }));
     return {
       status: "scored",
       basis,

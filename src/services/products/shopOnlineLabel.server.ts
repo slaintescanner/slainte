@@ -8,11 +8,12 @@ export type OnlineLabel = { ingredients: string | null; nutriments: Record<strin
 
 const INSTRUCTIONS = `You find the printed label of one retail product for Sláinte, an Irish product scanner. You are given the product's name as a shop lists it, and sometimes its brand and the shop.
 
-Search the web and open pages until you have read the label on a real page: the maker's own site first, else a retailer or pharmacy listing for the same product. Never answer from memory, and never piece a list together from several products.
+Search the web and open pages until you have read the label on a real page: the maker's own site first, else a retailer or pharmacy listing for the same product, else a label database that shows the pack's own text, such as Open Food Facts or INCIDecoder. A shop's own-brand product is usually listed only by that shop and such databases, so look there. Never answer from memory, and never piece a list together from several products.
 
 Rules:
 - It must be the same product and the same variant: same brand, same range, same flavour, scent, strength or version number. A sibling product, an older formula named differently, a multipack of mixed items or a product you are unsure about is not a match: answer found false.
 - ingredients: the full ingredient list exactly as the page prints it, in the page's order, including percentages and allergens in brackets. For skincare and cosmetics this is the INCI list. Do not translate, shorten, reorder or tidy it. Prefer the English list sold in Ireland or the UK.
+- For food and drink a label needs its nutrition table as well: when the first page prints the ingredients only, open another page for the same product that prints the table.
 - per100: the nutrition per 100 g or per 100 ml exactly as printed, for food, drink and supplements that print one. Use null for any figure the page does not print, and for everything on skincare and cosmetics. Never work a figure out from a serving, and never estimate.
 - productName and brand: as the page you read names them.
 - found is true only when you read the full ingredient list for this exact product on a page. Otherwise found false, with empty strings and nulls.
@@ -55,31 +56,41 @@ type Answer = {
   per100: NonNullable<LabelData["per100g"]>;
 };
 
+/** One search. The model's answer, or null when the lookup itself failed. */
+async function ask(asked: { name: string; brand: string; shop: string | null }): Promise<Answer | null> {
+  const stream = await streamResponse({
+    model: "openai/gpt-6-astra",
+    instructions: INSTRUCTIONS,
+    input: JSON.stringify({ product: asked.name, ...(asked.brand ? { brand: asked.brand } : {}), ...(asked.shop ? { shop: asked.shop } : {}) }),
+    tools: [{ type: "web_search", search_context_size: "medium" }],
+    reasoning: { effort: "low" },
+    text: { format: { type: "json_schema", name: "product_label", schema: SCHEMA, strict: true } },
+  });
+  let said = "";
+  let completed = false;
+  for await (const event of stream) {
+    if (event.type === "response.output_text.delta") said += event.delta;
+    else if (event.type === "response.completed") completed = true;
+  }
+  return completed ? (JSON.parse(said) as Answer) : null;
+}
+
 /**
  * Asks the model to search the live web for this product's printed label. "none" when the search
- * ran and no exact match was read; null when the lookup itself failed, which is not kept.
+ * ran and no exact match was read; null when the lookup itself failed, which is not kept. The same
+ * search can come back empty once and find the label the next time, so an empty answer is asked
+ * for once more before the product is kept as having no label; a label for another product is not.
  */
 export async function searchLabelOnline(asked: { name: string; brand: string; shop: string | null }): Promise<OnlineLabel | "none" | null> {
   try {
-    const stream = await streamResponse({
-      model: "openai/gpt-6-astra",
-      instructions: INSTRUCTIONS,
-      input: JSON.stringify({ product: asked.name, ...(asked.brand ? { brand: asked.brand } : {}), ...(asked.shop ? { shop: asked.shop } : {}) }),
-      tools: [{ type: "web_search", search_context_size: "medium" }],
-      reasoning: { effort: "low" },
-      text: { format: { type: "json_schema", name: "product_label", schema: SCHEMA, strict: true } },
-    });
-    let said = "";
-    let completed = false;
-    for await (const event of stream) {
-      if (event.type === "response.output_text.delta") said += event.delta;
-      else if (event.type === "response.completed") completed = true;
-    }
-    if (!completed) return null;
-    const answer = JSON.parse(said) as Answer;
+    let answer = await ask(asked);
+    if (answer && (!answer.found || answer.ingredients.trim().length < 3)) answer = await ask(asked);
+    if (!answer) return null;
     if (!answer.found || answer.ingredients.trim().length < 3) return "none";
     if (!onlineLabelNames(asked, { name: answer.productName, brand: answer.brand })) return "none";
-    const label = screenshotLabel({ ingredientsText: answer.ingredients.slice(0, 4000), per100g: answer.per100 });
+    // Pages print allergens in styled letters ("𝐎𝐚𝐭"); the scorer reads plain ones.
+    const ingredients = answer.ingredients.normalize("NFKC").slice(0, 4000);
+    const label = screenshotLabel({ ingredientsText: ingredients, per100g: answer.per100 });
     return label.ingredients ? label : "none";
   } catch (error) {
     if (error instanceof GatewayError) {

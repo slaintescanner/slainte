@@ -60,3 +60,34 @@ test("a missing version cannot silently match a numbered product", () => {
 test("old number-blind cache entries are not reused", () => {
   assert.notEqual(onlineLabelKey("Nutella Hazelnut Chocolate Spread", ""), "chocolate hazelnut nutella spread");
 });
+
+test("the maker's longer name is accepted for a shop's shorter one", () => {
+  assert.equal(onlineLabelNames(
+    { name: "La Roche-Posay Effaclar Duo+M 40ml", brand: "La Roche-Posay" },
+    { name: "Effaclar Duo+M: Anti-Blemish Corrective Gel Moisturiser", brand: "La Roche-Posay" },
+  ), true);
+  assert.equal(onlineLabelNames(
+    { name: "La Roche-Posay Effaclar Duo+M 40ml", brand: "La Roche-Posay" },
+    { name: "Effaclar Purifying Foaming Gel", brand: "La Roche-Posay" },
+  ), false);
+});
+
+test("a count of packs or tablets placed differently is not a different product", () => {
+  assert.equal(onlineLabelNames(
+    { name: "Pulsin Peanut Choc Chip Protein Bar 50g", brand: "Pulsin" },
+    { name: "Vegan Peanut Choc Protein Bar (50g) – Pack of 18", brand: "Pulsin" },
+  ), true);
+  assert.equal(onlineLabelNames(
+    { name: "Boots Vitamin C 1000mg Chewable Orange 60 Tablets", brand: "Boots" },
+    { name: "Boots Vitamin C 1000 mg 60 Orange Flavour Chewable Tablets", brand: "Boots" },
+  ), true);
+  assert.equal(onlineLabelNames(
+    { name: "Boots Vitamin C 500mg Chewable Orange 60 Tablets", brand: "Boots" },
+    { name: "Boots Vitamin C 1000 mg 60 Orange Flavour Chewable Tablets", brand: "Boots" },
+  ), false);
+});
+
+test("a seller named beside the brand does not hide the brand", () => {
+  assert.equal(onlineLabelNames({ name: "Bramwells Tomato Ketchup 550g", brand: "Bramwells" }, { name: "Tomato Ketchup Original", brand: "Aldi, Bramwells" }), true);
+  assert.equal(onlineLabelNames({ name: "Bramwells Tomato Ketchup 550g", brand: "Bramwells" }, { name: "Tomato Ketchup", brand: "Tesco, Stockwell" }), false);
+});
