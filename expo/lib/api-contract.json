@@ -4742,7 +4742,7 @@
     "src/routes/api/public/app.irish-words.ts": "sha256:a7409f11b48e28250fc65e862724ac4b3b8cd9f5828aa6a397b41fd25e5de717",
     "src/routes/api/public/app.label-photo.ts": "sha256:2969ff81983b7c2de8833005c7bd083cb84302c07744798bfbeac1e062f7c4a6",
     "src/routes/api/public/app.links.ts": "sha256:23ffae052a02d3e4b36ae1d0f70a5408719904fa4a2b02175e82564e9adf7f9b",
-    "src/routes/api/public/app.me.ts": "sha256:6d4b01357ea1e53fedd7ca38b65f07bb2f4d555beff218f2aa1ff9e0eeba1d9c",
+    "src/routes/api/public/app.me.ts": "sha256:c32033103ef4567ef1cec25ca6fd3d437fb923e2c352cc3f4217f5b812fde653",
     "src/routes/api/public/app.my-swaps.ts": "sha256:65e0af7fb1fd78e5e900bfb3d8cce3aa7cd6d5fdd2ee13898adf1e860a07bb90",
     "src/routes/api/public/app.places.ts": "sha256:96acb96831f149106a93ffc9222982a1bb467caeb61f5c2771580c8cb83f9803",
     "src/routes/api/public/app.product.$barcode.summary.ts": "sha256:2e2d3defaa1df202b91d2fec07d0939b851c74429cfad46f896b8df2fee8f478",
@@ -4798,6 +4798,6 @@
     "src/services/recommend/mySwaps.server.ts": "sha256:26a521aba809fd70866865ba8466a004426cffc8a31e0de74f185b4d96c760eb",
     "src/services/recommend/swaps.server.ts": "sha256:934049f1b0c10f079a60449f11fc7d4fd647aa6524197fba2fd997eac5308d9c",
     "src/services/score/thresholds.ts": "sha256:2a1541566378c928868912e749df1f7beb43fcea356d78406184c80609cb1c96",
-    "src/services/walks.server.ts": "sha256:ce9662aab475861139a31463cf36d4e1202a70922e1f79e59d36e64dd740573b"
+    "src/services/walks.server.ts": "sha256:dcd316694882a56119a2a5365734daa8f366c4a94b76f0be96d29c77c6a23fc8"
   }
 }
