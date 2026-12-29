@@ -63,6 +63,41 @@ export function onlineLabelNames(asked: { name: string; brand: string }, found: 
   return rest.length <= 1 || rest.filter((word) => a.has(word)).length >= Math.ceil(rest.length / 2);
 }
 
+/**
+ * The brand a found label names, for a shop page that gave none: the one part of the found brand
+ * ("Aldi, Bramwells") whose every word is in what was asked. Null when no part is, so a brand is
+ * never put on a product the shop did not name it for.
+ */
+export function onlineLabelBrand(asked: { name: string; brand: string }, foundBrand: string): string | null {
+  if (asked.brand.trim()) return asked.brand.trim();
+  const a = new Set(nameWords(asked.name));
+  for (const part of foundBrand.split(/[,/|]/)) {
+    const words = nameWords(part);
+    if (words.size > 0 && [...words].every((word) => a.has(word))) return part.replace(/[®™©]/g, "").replace(/\s+/g, " ").trim().slice(0, 80);
+  }
+  return null;
+}
+
+/**
+ * The catalogue key of a product found online, which has no barcode yet: a "label-" key, read
+ * from the catalogue only, built from the same words its label is kept under, so one product is
+ * one row however a shop words it. The ending keeps two long names apart once shortened.
+ */
+export function onlineProductKey(name: string, brand: string): string | null {
+  const key = onlineLabelKey(name, brand);
+  if (!key) return null;
+  const words = [...new Set([...nameWords(name), ...nameWords(brand)])].sort();
+  const slug = [...words, ...variantNumbers(name)]
+    .join("-")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60)
+    .replace(/-+$/, "");
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < key.length; i += 1) hash = Math.imul(hash ^ key.charCodeAt(i), 0x01000193) >>> 0;
+  return `label-web-${slug}-${hash.toString(36)}`;
+}
+
 const DAY = 86_400_000;
 
 /**

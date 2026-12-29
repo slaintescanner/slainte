@@ -1,10 +1,14 @@
 import { GatewayError, streamResponse } from "@lovable.dev/ai-gateway";
 import type { LabelData } from "./labelData";
-import { onlineLabelFresh, onlineLabelKey, onlineLabelNames } from "./shopOnlineLabel";
+import { onlineLabelBrand, onlineLabelFresh, onlineLabelKey, onlineLabelNames } from "./shopOnlineLabel";
 import { screenshotLabel } from "./shopScreenshots";
 
-/** A label as the shop scorer takes it. */
-export type OnlineLabel = { ingredients: string | null; nutriments: Record<string, number> };
+/**
+ * A label as the shop scorer takes it, with the brand the product goes under (the shop's, else the
+ * one the found page names) and whether it was searched for just now.
+ */
+export type OnlineLabel = { ingredients: string | null; nutriments: Record<string, number>; brand: string | null; fresh: boolean };
+type FoundLabel = Pick<OnlineLabel, "ingredients" | "nutriments" | "brand">;
 
 const INSTRUCTIONS = `You find the printed label of one retail product for Sláinte, an Irish product scanner. You are given the product's name as a shop lists it, and sometimes its brand and the shop.
 
@@ -81,7 +85,7 @@ async function ask(asked: { name: string; brand: string; shop: string | null }):
  * search can come back empty once and find the label the next time, so an empty answer is asked
  * for once more before the product is kept as having no label; a label for another product is not.
  */
-export async function searchLabelOnline(asked: { name: string; brand: string; shop: string | null }): Promise<OnlineLabel | "none" | null> {
+export async function searchLabelOnline(asked: { name: string; brand: string; shop: string | null }): Promise<FoundLabel | "none" | null> {
   try {
     let answer = await ask(asked);
     if (answer && (!answer.found || answer.ingredients.trim().length < 3)) answer = await ask(asked);
@@ -91,7 +95,7 @@ export async function searchLabelOnline(asked: { name: string; brand: string; sh
     // Pages print allergens in styled letters ("𝐎𝐚𝐭"); the scorer reads plain ones.
     const ingredients = answer.ingredients.normalize("NFKC").slice(0, 4000);
     const label = screenshotLabel({ ingredientsText: ingredients, per100g: answer.per100 });
-    return label.ingredients ? label : "none";
+    return label.ingredients ? { ...label, brand: onlineLabelBrand(asked, answer.brand) } : "none";
   } catch (error) {
     if (error instanceof GatewayError) {
       console.error("[slainte] online label lookup failed", error.code, error.httpStatus, error.ids);
@@ -118,7 +122,7 @@ export async function onlineLabel(
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const kept = await supabaseAdmin
     .from("online_labels")
-    .select("found, ingredients_text, nutriments, checked_at")
+    .select("found, ingredients_text, nutriments, checked_at, brand")
     .eq("name_key", key)
     .maybeSingle();
   if (kept.data) {
@@ -130,7 +134,7 @@ export async function onlineLabel(
           if (typeof v === "number" && Number.isFinite(v) && v >= 0) nutriments[k] = v;
         }
       }
-      return { ingredients: kept.data.ingredients_text, nutriments };
+      return { ingredients: kept.data.ingredients_text, nutriments, brand: kept.data.brand, fresh: false };
     }
   }
   if (skip && (await skip())) return null;
@@ -141,7 +145,7 @@ export async function onlineLabel(
     {
       name_key: key,
       name: asked.name.slice(0, 400),
-      brand: asked.brand ? asked.brand.slice(0, 200) : null,
+      brand: (asked.brand || label?.brand || "").slice(0, 200) || null,
       found: label !== null,
       ingredients_text: label?.ingredients ?? null,
       nutriments: label?.nutriments ?? {},
@@ -150,5 +154,5 @@ export async function onlineLabel(
     { onConflict: "name_key" },
   );
   if (saved.error) console.error("[slainte] online label not kept", saved.error.message);
-  return label;
+  return label ? { ...label, fresh: true } : null;
 }

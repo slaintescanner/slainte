@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { onlineLabelFresh, onlineLabelKey, onlineLabelNames } from "./shopOnlineLabel";
+import { onlineLabelBrand, onlineLabelFresh, onlineLabelKey, onlineLabelNames, onlineProductKey } from "./shopOnlineLabel";
 
 test("one kept entry per product, whatever the word order or pack size", () => {
   assert.equal(onlineLabelKey("Medicube Zero Pore Pad 2.0 70 Pads", "Medicube"), onlineLabelKey("Zero Pore Pad 2.0 Medicube", ""));
@@ -99,4 +99,24 @@ test("a miss is asked about again after a day, a found label is kept for months"
   assert.equal(onlineLabelFresh(false, ago(25), now), false);
   assert.equal(onlineLabelFresh(true, ago(24 * 30), now), true);
   assert.equal(onlineLabelFresh(true, ago(24 * 181), now), false);
+});
+
+test("a product found online is held under one label key however the shop words it", () => {
+  const key = onlineProductKey("Medicube Zero Pore Pad 2.0 70 Pads", "Medicube");
+  assert.match(key!, /^label-[a-z0-9-]{3,80}$/);
+  assert.match(key!, /^label-web-/);
+  assert.equal(key, onlineProductKey("Zero Pore Pad 2.0 Medicube", ""));
+  // Another version is another product.
+  assert.notEqual(key, onlineProductKey("Medicube Zero Pore Pad 3.0", "Medicube"));
+  assert.equal(onlineProductKey("Yogurt", ""), null);
+  const long = onlineProductKey("L'Oreal Paris Setting Spray XL, Infallible Setting Mist, up to 36hr Wear, Lightweight Makeup Fixing Spray for Long Lasting Hold 150ml", "L'Oreal Paris");
+  assert.match(long!, /^label-[a-z0-9-]{3,80}$/);
+});
+
+test("a page with no brand takes only a found brand that its own name states", () => {
+  assert.equal(onlineLabelBrand({ name: "Beauty of Joseon Glow Deep Serum 30ml", brand: "" }, "Beauty of Joseon"), "Beauty of Joseon");
+  assert.equal(onlineLabelBrand({ name: "Bramwells Tomato Ketchup 550g", brand: "" }, "Aldi, Bramwells"), "Bramwells");
+  assert.equal(onlineLabelBrand({ name: "Nutella Hazelnut Spread", brand: "" }, "Nutella®"), "Nutella");
+  assert.equal(onlineLabelBrand({ name: "Tomato Ketchup 550g", brand: "" }, "Heinz"), null);
+  assert.equal(onlineLabelBrand({ name: "Tomato Ketchup 550g", brand: "Bramwells" }, "Heinz"), "Bramwells");
 });

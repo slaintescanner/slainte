@@ -64,7 +64,18 @@ export const Route = createFileRoute("/api/public/app/shop-online")({
           if (!read) return { status: "unscored" as const, ...none };
           const { scoreShopPage } = await import("@/services/products/shopPageScore.server");
           const country = (request.headers.get("cf-ipcountry") ?? "IE").toUpperCase() === "GB" ? "GB" : "IE";
-          const scored = await scoreShopPage({ url: input.url, name, ...(brand ? { brand } : {}), product: true, read }, country);
+          // A page that names no brand takes the one the found label states, so the score here and
+          // the product kept in the catalogue are worked out from the same details.
+          const maker = brand || read.brand || "";
+          const scored = await scoreShopPage({ url: input.url, name, ...(maker ? { brand: maker } : {}), product: true, read }, country);
+          if (scored.status === "scored" && scored.basis === "page") {
+            // Kept in the catalogue under a "label-" key until its barcode is known. Best effort:
+            // the shopper's score never depends on it.
+            const { keepOnlineProduct } = await import("@/services/products/shopOnlineProduct.server");
+            await keepOnlineProduct({ name, brand: maker, read }).catch((error) => {
+              console.error("[slainte] online product not kept", error);
+            });
+          }
           return {
             status: scored.status,
             name: scored.name,

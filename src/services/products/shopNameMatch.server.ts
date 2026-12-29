@@ -59,6 +59,12 @@ async function fromCatalogue(page: NamedProduct): Promise<NameMatch> {
   return { product: null, near, unsettled: same.length > 0 };
 }
 
+/** True when the catalogue already holds a product of this name, scored or not settled between several. */
+export async function heldInCatalogue(page: NamedProduct): Promise<boolean> {
+  const own = await fromCatalogue(page);
+  return own.product !== null || own.unsettled === true;
+}
+
 async function fromOpenFoodFacts(page: NamedProduct): Promise<Product | null> {
   const { searchOpenFoodFactsNames } = await import("./sources/offSearch");
   const terms = [...new Set([...nameWords(page.brand ?? ""), ...nameWords(page.name)])].join(" ");
