@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { tick } from "@/lib/haptics";
 import { useSteps } from "@/lib/steps";
 import { progress, roughKm, STEP_GOALS } from "@/lib/steps-rule";
-import { hairline, introGreen, useAppColorScheme, useThemeColors } from "@/lib/theme";
+import { hairline, useAppColorScheme, useThemeColors } from "@/lib/theme";
 
 const SIZE = 232;
 const STROKE = 16;
@@ -81,17 +81,18 @@ function Notice({ title, body, action, onPress }: { title: string; body: string;
   );
 }
 
-// The owner's signature from the opening film, 387 x 114, closing the screen under the goal.
+// The owner's signature from the opening film, closing the screen under the goal: a transparent
+// PNG (1142 x 321) drawn in the intro green, so only dark mode tints it.
 function Signature() {
   const c = useThemeColors();
   const scheme = useAppColorScheme();
   return (
     <Image
-      source={require("../../assets/intro/slainte-wordmark.webp")}
+      source={require("../../assets/intro/slainte-wordmark.png")}
       accessibilityLabel="Sláinte"
       contentFit="contain"
-      tintColor={scheme === "dark" ? c.foreground : introGreen}
-      style={{ width: 204, height: 60, alignSelf: "center", marginTop: 36, marginBottom: 12 }}
+      tintColor={scheme === "dark" ? c.foreground : undefined}
+      style={{ width: 214, height: 60, alignSelf: "center", marginTop: 36, marginBottom: 12 }}
     />
   );
 }
