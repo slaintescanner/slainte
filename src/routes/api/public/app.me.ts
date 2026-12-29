@@ -20,9 +20,9 @@ export const Route = createFileRoute("/api/public/app/me")({
         }),
         handler: async ({ supabase, userId }) => {
           const { membershipFor } = await import("@/services/membership.server");
-          const { walkMapOpenFor } = await import("@/services/walks.server");
+          const { walkMapOpen } = await import("@/services/walks.server");
           const membership = await membershipFor(supabase, userId);
-          return { ...membership, walkMap: walkMapOpenFor(membership) };
+          return { ...membership, walkMap: await walkMapOpen(supabase, userId, membership) };
         },
       }),
       apiDelete({

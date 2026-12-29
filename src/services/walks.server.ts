@@ -4,19 +4,30 @@ import type { Database } from "@/integrations/supabase/types";
 import type { MembershipSummary } from "@/services/membership.server";
 
 /**
- * Who the walk map is open to. The owner is trying it on their own account first;
- * change this one line to `m.isMember` to open it to every Sláinte+ member.
+ * Who the walk map is open to. The owner is trying it on their own account first, and hands
+ * it to chosen members with the `walker` role, which opens nothing else. Change this one
+ * line to `m.isMember` to open it to every Sláinte+ member.
  */
-export function walkMapOpenFor(m: Pick<MembershipSummary, "isMember" | "isAdmin">): boolean {
-  return m.isAdmin;
+export function walkMapOpenFor(m: Pick<MembershipSummary, "isMember" | "isAdmin">, walker: boolean): boolean {
+  return m.isAdmin || (m.isMember && walker);
 }
 
 type Db = SupabaseClient<Database>;
 
+/** Whether the walking section is open to this person; reads their own role row. */
+export async function walkMapOpen(supabase: Db, userId: string, m: Pick<MembershipSummary, "isMember" | "isAdmin">) {
+  if (walkMapOpenFor(m, false)) return true;
+  if (!walkMapOpenFor(m, true)) return false;
+  const role = await supabase.from("user_roles").select("role").eq("user_id", userId).eq("role", "walker").maybeSingle();
+  // A failed read must not look like a no: the phone forgets its kept yes on a no.
+  if (role.error) throw new Error("Could not read walking access");
+  return walkMapOpenFor(m, !!role.data);
+}
+
 /** The walking section is checked here, not on the phone. */
 export async function mustBeOpen(supabase: Db, userId: string) {
   const { membershipFor } = await import("@/services/membership.server");
-  if (!walkMapOpenFor(await membershipFor(supabase, userId))) {
+  if (!(await walkMapOpen(supabase, userId, await membershipFor(supabase, userId)))) {
     const { apiError } = await import("@/lib/api-route");
     throw apiError(403, "The walk map is not open yet");
   }
