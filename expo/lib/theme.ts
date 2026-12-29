@@ -100,3 +100,6 @@ export const navigationThemes: Record<ColorScheme, Theme> = {
   light: navigationTheme("light", DefaultTheme),
   dark: navigationTheme("dark", DarkTheme),
 };
+
+/** The deep green behind the opening Sláinte signature; the signature itself takes it on light screens. */
+export const introGreen = "#101b16";

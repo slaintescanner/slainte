@@ -1,3 +1,4 @@
+import { Image } from "expo-image";
 import { Linking, Platform, Pressable, Text, View } from "react-native";
 import Svg, { Circle } from "react-native-svg";
 
@@ -6,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { tick } from "@/lib/haptics";
 import { useSteps } from "@/lib/steps";
 import { progress, roughKm, STEP_GOALS } from "@/lib/steps-rule";
-import { hairline, useThemeColors } from "@/lib/theme";
+import { hairline, introGreen, useAppColorScheme, useThemeColors } from "@/lib/theme";
 
 const SIZE = 232;
 const STROKE = 16;
@@ -80,6 +81,21 @@ function Notice({ title, body, action, onPress }: { title: string; body: string;
   );
 }
 
+// The owner's signature from the opening film, 387 x 114, closing the screen under the goal.
+function Signature() {
+  const c = useThemeColors();
+  const scheme = useAppColorScheme();
+  return (
+    <Image
+      source={require("../../assets/intro/slainte-wordmark.webp")}
+      accessibilityLabel="Sláinte"
+      contentFit="contain"
+      tintColor={scheme === "dark" ? c.foreground : introGreen}
+      style={{ width: 204, height: 60, alignSelf: "center", marginTop: 36, marginBottom: 12 }}
+    />
+  );
+}
+
 function Counter() {
   const { state, steps, goal, setGoal, allow } = useSteps();
 
@@ -146,6 +162,7 @@ function Counter() {
           On this phone, steps are counted while Sláinte is open.
         </Text>
       ) : null}
+      <Signature />
     </View>
   );
 }
