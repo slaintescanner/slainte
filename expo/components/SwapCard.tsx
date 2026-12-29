@@ -60,7 +60,7 @@ export function SwapCard({ swap, width }: { swap: SwapItem; width: number }) {
         <Text className="mt-stack text-[15px] font-extrabold uppercase" style={{ color: bandColor(swap.band), letterSpacing: 1.8 }}>
           {bandLabel(swap.band)}
         </Text>
-        <View className="mt-stack">
+        <View className="mt-stack items-center">
           <GainPill gain={swap.gain} />
         </View>
       </View>
@@ -75,12 +75,13 @@ export function SwapCard({ swap, width }: { swap: SwapItem; width: number }) {
 }
 
 /** How many points better, as the site's green pill. */
-export function GainPill({ gain }: { gain: number }) {
+export function GainPill({ gain, than }: { gain: number; /** What it is better than, such as "this one". */ than?: string | undefined }) {
   if (!(gain > 0)) return null;
+  const points = Math.round(gain);
   return (
-    <View className="rounded-full bg-[#48bb54]/15 px-[10px] py-[3px]">
+    <View className="self-start rounded-full bg-[#48bb54]/15 px-[10px] py-[3px]">
       <Text className="text-[13px] font-extrabold text-[#1f7a2c] dark:text-[#8be093]" style={{ fontVariant: ["tabular-nums"] }}>
-        +{Math.round(gain)}
+        {`${points} ${points === 1 ? "point" : "points"} higher${than ? ` than ${than}` : ""}`}
       </Text>
     </View>
   );
@@ -91,17 +92,21 @@ export function SwapRow({
   swap,
   onCard,
   onOpen,
+  than,
 }: {
   swap: SwapItem;
   /** Sits straight on the page, so it takes the card surface itself. */
   onCard?: boolean;
   /** Replaces opening the product, for a row inside a sheet that must close first. */
   onOpen?: (() => void) | undefined;
+  /** What the row is an alternative to, such as "this one": the pill then says what its points are higher than. */
+  than?: string | undefined;
 }) {
+  const points = Math.round(swap.gain);
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${swap.name}, score ${swap.score ?? ""}`}
+      accessibilityLabel={`${swap.name}, score ${swap.score ?? ""} out of 100, ${bandLabel(swap.band)}${points > 0 ? `, ${points} points higher${than ? ` than ${than}` : ""}` : ""}`}
       onPress={onOpen ?? (() => open(swap.barcode))}
       className={onCard ? "min-h-[72px] flex-row items-start gap-item rounded-card bg-card p-inset active:bg-secondary" : "min-h-[72px] flex-row items-start gap-item rounded-[18px] bg-background p-item active:bg-secondary"}
     >
@@ -116,7 +121,8 @@ export function SwapRow({
           </Text>
         ) : null}
         {swap.irish ? <IrishBadge /> : null}
-        {/* The pill beside the score already says how many points better. */}
+        <GainPill gain={swap.gain} than={than} />
+        {/* The pill above already says how many points better. */}
         {swap.reasons.filter((r) => !/^Scores \d+ points higher$/.test(r)).map((r) => (
           <Text key={r} className="text-[13px] text-muted-foreground">
             {r}
@@ -128,9 +134,13 @@ export function SwapRow({
           </Text>
         ))}
       </View>
-      <View className="items-end gap-inline">
-        <Text style={{ fontSize: 22, lineHeight: 28, fontWeight: "800", color: bandColor(swap.band), fontVariant: ["tabular-nums"] }}>{swap.score}</Text>
-        <GainPill gain={swap.gain} />
+      {/* The score says what it is: out of 100, with its band named, as on the score ring. */}
+      <View className="items-end">
+        <Text style={{ fontSize: 26, lineHeight: 30, fontWeight: "800", color: bandColor(swap.band), fontVariant: ["tabular-nums"] }}>{swap.score}</Text>
+        <Text className="text-[13px] font-bold text-muted-foreground">out of 100</Text>
+        <Text className="text-[13px] font-extrabold uppercase text-foreground" style={{ letterSpacing: 1 }}>
+          {bandLabel(swap.band)}
+        </Text>
       </View>
     </Pressable>
   );

@@ -87,6 +87,7 @@ export default function ShopCheck() {
               <View className="gap-stack">
                 <SwapRow
                   swap={swap}
+                  than="this one"
                   onOpen={() => leaveTo({ pathname: "/product/[barcode]", params: { barcode: swap.barcode } })}
                 />
                 <Text className="text-[13px] text-muted-foreground" style={{ lineHeight: 18 }}>

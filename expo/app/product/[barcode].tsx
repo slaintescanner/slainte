@@ -205,7 +205,7 @@ function BetterSwap({ barcode, data }: { barcode: string; data: GetSwapsOutput }
           </Pressable>
         ) : null}
       </View>
-      <SwapRow swap={best} onCard />
+      <SwapRow swap={best} onCard than="this one" />
     </View>
   );
 }
