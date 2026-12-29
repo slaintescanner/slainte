@@ -105,6 +105,32 @@ function addedSugar(all: string[], label: string): string | null {
 
 const FRUIT = /\b(strawberr(?:y|ies)|raspberr(?:y|ies)|blueberr(?:y|ies)|peach(?:es)?|mango|cherr(?:y|ies)|apricots?|bananas?|passion fruit|rhubarb|lemon|coconut)\b/;
 
+const MEAT = /\b(pork|beef|chicken|turkey|lamb|duck|venison|cod|haddock|salmon|pollock)\b/;
+
+/**
+ * The meat a label leads with and the share it declares, with what comes
+ * after it. Null when the label gives no percentage: the share is never guessed.
+ */
+export function meatShare(text: string | undefined): { meat: string; percent: number; rest: string[] } | null {
+  if (!text) return null;
+  const all = leadingIngredients(text);
+  const meat = MEAT.exec(all[0] ?? "")?.[1];
+  if (!meat) return null;
+  // The first top-level entry in the label's own words, brackets and all.
+  let depth = 0;
+  let end = text.length;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === "(" || c === "[") depth++;
+    else if (c === ")" || c === "]") depth = Math.max(0, depth - 1);
+    else if ((c === "," || c === ";") && depth === 0) { end = i; break; }
+  }
+  const declared = /(\d+(?:[.,]\d+)?)\s*%/.exec(text.slice(0, end))?.[1];
+  const percent = declared ? Math.round(Number(declared.replace(",", "."))) : NaN;
+  if (!(percent >= 20 && percent < 100)) return null;
+  return { meat, percent, rest: all.slice(1).filter(printable).slice(0, 3) };
+}
+
 /** A one-liner written from this product's own label, or null to fall back. */
 export function dynamicOneLiner(product: Product, score: SláinteScoreResult): string | null {
   if (score.criticalFlag) return null;
@@ -115,6 +141,11 @@ export function dynamicOneLiner(product: Product, score: SláinteScoreResult): s
   const tail = from ? `, from ${from}` : "";
 
   if (all.length === 1 && lead.length === 1) return `Just ${lead[0]} and nothing else${tail}.`;
+  const share = meatShare(product.ingredientsText);
+  if (share && share.rest.length > 0)
+    return share.percent >= 85
+      ? `${share.percent}% ${share.meat} in this, and the rest is ${joinList(share.rest)}.`
+      : `${share.percent}% real ${share.meat} in this. The rest is filled out with ${joinList(share.rest)}.`;
   if (score.sweetenerCount >= 2)
     return `${score.sweetenerCount} sweeteners in this one. The sugar figure doesn't tell the whole story.`;
   if (palm) return lead.length >= 1

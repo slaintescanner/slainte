@@ -44,3 +44,17 @@ test("a plain cultured milk says no sugar is added only when the label lists non
     nutriments: { energyKcal100g: 40, fat100g: 0.2, saturatedFat100g: 0.1, carbohydrates100g: 4, sugars100g: 3, protein100g: 4.7, salt100g: 0.1 } };
   assert.equal(dynamicOneLiner(kefir, calculateFoodScore(kefir)), "Organic skimmed milk and cultures, with no sugar added on the label.");
 });
+
+test("a sausage says how much meat it holds and what fills the rest", () => {
+  const sausages: Product = {
+    ...oats, name: "Irish Pork Sausages", brand: "Tesco",
+    ingredientsText: "Pork (67%), Water, Wheat Flour (Wheat Flour, Calcium Carbonate), Potato Starch, Salt, Stabiliser (Diphosphates), Preservative (Sodium Metabisulphite)",
+    nutriments: { energyKcal100g: 265, fat100g: 19, saturatedFat100g: 7, carbohydrates100g: 11, sugars100g: 1, fibre100g: 1, protein100g: 11.4, salt100g: 1.8 },
+  };
+  assert.equal(
+    dynamicOneLiner(sausages, calculateFoodScore(sausages)),
+    "67% real pork in this. The rest is filled out with water, wheat flour and potato starch.",
+  );
+  const unstated = { ...sausages, ingredientsText: "Pork, Water, Wheat Flour, Potato Starch, Salt" };
+  assert.doesNotMatch(dynamicOneLiner(unstated, calculateFoodScore(unstated)) ?? "", /%/);
+});

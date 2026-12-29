@@ -69,11 +69,6 @@ export default function ShopCheck() {
               Scored from your screenshots.
             </Text>
           ) : null}
-          {result.fromOnline && !fromScreenshots ? (
-            <Text className="text-center text-[13px] text-muted-foreground" style={{ lineHeight: 18 }}>
-              Scored from the label Sláinte found online.
-            </Text>
-          ) : null}
           {result.byName ? (
             <Text className="text-center text-[13px] text-muted-foreground" style={{ lineHeight: 18 }}>
               Matched by name. Scan the pack to confirm it.
