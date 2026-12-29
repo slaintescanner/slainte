@@ -7,7 +7,8 @@ import { Band, SwapCard } from "@/lib/api-schemas/product";
 // For a shop product page with no label Sláinte can read and no product of that name on file: the
 // phone sends the page's product name, Sláinte searches the live web for that exact product's
 // printed ingredients and nutrition, and scores what it read with the shop scorer. Signed-in
-// callers only. The label is kept under the product's name, so each product is searched for once.
+// callers only. A found label is kept under the product's name; a miss is asked about again after a day.
+// An early ask (the page's first report) leaves a product Sláinte already holds by name unsearched.
 // Nothing is scored from memory: no exact label found means no score.
 export const Route = createFileRoute("/api/public/app/shop-online")({
   server: {
@@ -18,6 +19,8 @@ export const Route = createFileRoute("/api/public/app/shop-online")({
           url: z.string().max(2000),
           name: z.string().min(2).max(400),
           brand: z.string().max(200).optional(),
+          /** Sent with the page's first report, before the phone knows whether Sláinte holds the product. */
+          early: z.boolean().optional(),
         }),
         output: z.object({
           status: z.enum(["scored", "unscored", "not_product"]),
@@ -50,7 +53,14 @@ export const Route = createFileRoute("/api/public/app/shop-online")({
           const name = shopPageProductName(input.name);
           const brand = (input.brand ?? "").trim();
           const { onlineLabel } = await import("@/services/products/shopOnlineLabel.server");
-          const read = await onlineLabel({ name, brand, shop });
+          // An early ask answers at once from a kept label; before a search is paid for, a product
+          // Sláinte already holds by this name is left to the phone's own name lookup.
+          const held = async () => {
+            if (name.length < 4) return false;
+            const { findByName } = await import("@/services/products/shopNameMatch.server");
+            return (await findByName({ name, brand })).product !== null;
+          };
+          const read = await onlineLabel({ name, brand, shop }, input.early ? held : undefined);
           if (!read) return { status: "unscored" as const, ...none };
           const { scoreShopPage } = await import("@/services/products/shopPageScore.server");
           const country = (request.headers.get("cf-ipcountry") ?? "IE").toUpperCase() === "GB" ? "GB" : "IE";

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { onlineLabelKey, onlineLabelNames } from "./shopOnlineLabel";
+import { onlineLabelFresh, onlineLabelKey, onlineLabelNames } from "./shopOnlineLabel";
 
 test("one kept entry per product, whatever the word order or pack size", () => {
   assert.equal(onlineLabelKey("Medicube Zero Pore Pad 2.0 70 Pads", "Medicube"), onlineLabelKey("Zero Pore Pad 2.0 Medicube", ""));
@@ -90,4 +90,13 @@ test("a count of packs or tablets placed differently is not a different product"
 test("a seller named beside the brand does not hide the brand", () => {
   assert.equal(onlineLabelNames({ name: "Bramwells Tomato Ketchup 550g", brand: "Bramwells" }, { name: "Tomato Ketchup Original", brand: "Aldi, Bramwells" }), true);
   assert.equal(onlineLabelNames({ name: "Bramwells Tomato Ketchup 550g", brand: "Bramwells" }, { name: "Tomato Ketchup", brand: "Tesco, Stockwell" }), false);
+});
+
+test("a miss is asked about again after a day, a found label is kept for months", () => {
+  const now = Date.parse("2026-12-29T12:00:00Z");
+  const ago = (hours: number) => new Date(now - hours * 3_600_000).toISOString();
+  assert.equal(onlineLabelFresh(false, ago(23), now), true);
+  assert.equal(onlineLabelFresh(false, ago(25), now), false);
+  assert.equal(onlineLabelFresh(true, ago(24 * 30), now), true);
+  assert.equal(onlineLabelFresh(true, ago(24 * 181), now), false);
 });

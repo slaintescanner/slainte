@@ -1,6 +1,6 @@
 import { GatewayError, streamResponse } from "@lovable.dev/ai-gateway";
 import type { LabelData } from "./labelData";
-import { onlineLabelKey, onlineLabelNames } from "./shopOnlineLabel";
+import { onlineLabelFresh, onlineLabelKey, onlineLabelNames } from "./shopOnlineLabel";
 import { screenshotLabel } from "./shopScreenshots";
 
 /** A label as the shop scorer takes it. */
@@ -102,17 +102,17 @@ export async function searchLabelOnline(asked: { name: string; brand: string; sh
   }
 }
 
-const DAY = 86_400_000;
-/** A product with no label online is asked about again after this long; a found label after longer. */
-const MISS_DAYS = 14;
-const HIT_DAYS = 180;
 
 /**
- * The label for a product by name, found on the live web. Each product is searched for once: the
- * answer, a label or none, is kept under the product's name, so the next shopper waits for nothing
- * and no second search is paid for. Only the label is kept, never a score.
+ * The label for a product by name, found on the live web. A label found is kept under the
+ * product's name, so the next shopper waits for nothing and no second search is paid for; a miss
+ * is kept for a day. Only the label is kept, never a score.
  */
-export async function onlineLabel(asked: { name: string; brand: string; shop: string | null }): Promise<OnlineLabel | null> {
+export async function onlineLabel(
+  asked: { name: string; brand: string; shop: string | null },
+  /** Asked only when a search is about to be paid for: true leaves the product unsearched. */
+  skip?: () => Promise<boolean>,
+): Promise<OnlineLabel | null> {
   const key = onlineLabelKey(asked.name, asked.brand);
   if (!key) return null;
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -122,8 +122,7 @@ export async function onlineLabel(asked: { name: string; brand: string; shop: st
     .eq("name_key", key)
     .maybeSingle();
   if (kept.data) {
-    const age = Date.now() - new Date(kept.data.checked_at).getTime();
-    if (age < (kept.data.found ? HIT_DAYS : MISS_DAYS) * DAY) {
+    if (onlineLabelFresh(kept.data.found, kept.data.checked_at, Date.now())) {
       if (!kept.data.found || !kept.data.ingredients_text) return null;
       const nutriments: Record<string, number> = {};
       if (kept.data.nutriments && typeof kept.data.nutriments === "object" && !Array.isArray(kept.data.nutriments)) {
@@ -134,6 +133,7 @@ export async function onlineLabel(asked: { name: string; brand: string; shop: st
       return { ingredients: kept.data.ingredients_text, nutriments };
     }
   }
+  if (skip && (await skip())) return null;
   const found = await searchLabelOnline(asked);
   if (found === null) return null;
   const label = found === "none" ? null : found;

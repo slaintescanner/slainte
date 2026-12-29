@@ -947,6 +947,7 @@ export interface ScoreShopOnlineInput {
   url: string;
   name: string;
   brand?: string;
+  early?: boolean;
 }
 export interface ScoreShopOnlineOutput {
   status: "scored" | "unscored" | "not_product" | "__unknown__";

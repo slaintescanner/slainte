@@ -217,21 +217,30 @@ export default function ShopBrowser() {
         settle();
       }
     };
-    // Alongside the photos: the product's label searched for on the web by its name, once per page.
-    let searched = false;
-    const byOnline = async (d: ShopPageDetails) => {
-      if (searched || stale || rank > 0 || d.name.trim().length < 2) return;
-      searched = true;
+    // The product's label searched for on the web by its name. It starts with the page's first
+    // report of a product, so it runs while the page's own label and the name are still being
+    // tried, and whichever of those scores first stands. A page that renames its product as it
+    // loads is asked about once more, never a third time.
+    let searchedFor = "";
+    let searches = 0;
+    let finding = 0;
+    const byOnline = async (d: ShopPageDetails, early: boolean) => {
+      const name = d.name.trim();
+      if (stale || rank > 0 || name.length < 2 || name === searchedFor || searches >= 2) return;
+      searchedFor = name;
+      searches += 1;
       waiting += 1;
+      finding += 1;
       setShopFinding(true);
       try {
         const r = await scoreShopOnline({
           url: address,
           name: d.name.slice(0, 400),
           ...(d.brand ? { brand: d.brand.slice(0, 200) } : {}),
+          ...(early ? { early: true } : {}),
         });
-        // A score that arrived meanwhile from the page itself stands.
-        if (!stale && rank === 0 && r.status === "scored" && r.score !== null && r.name) {
+        // A score that arrived meanwhile from the page itself stands, and so does a newer name.
+        if (!stale && rank === 0 && name === searchedFor && r.status === "scored" && r.score !== null && r.name) {
           show({
             barcode: null,
             fromPage: true,
@@ -254,7 +263,8 @@ export default function ShopBrowser() {
         // Leaves "Check product".
       } finally {
         waiting -= 1;
-        if (!stale) setShopFinding(false);
+        finding -= 1;
+        if (!stale && finding === 0) setShopFinding(false);
         settle();
       }
     };
@@ -278,7 +288,7 @@ export default function ShopBrowser() {
         if (r.status === "unscored" && !stale && rank === 0) {
           nameMiss = true;
           setShopMiss({ name: r.name ?? d.name, near: r.near ?? [] });
-          void byOnline(d);
+          void byOnline(d, false);
           const now = latest.current;
           if (now && now.name && now.images.length > 0 && samePage(now.url, address)) photos.request(now);
         }
@@ -293,6 +303,7 @@ export default function ShopBrowser() {
     feed.current = (d) => {
       if (held || !samePage(d.url, address)) return;
       // The label gets a head start; the name is only asked about when it has not scored.
+      if (d.name && d.product) void byOnline(d, true);
       if (d.name && named === undefined) named = setTimeout(() => void byName(), Math.max(0, 1200 - (Date.now() - started)));
       if (d.text || d.gtins.length > 0) {
         next = d;

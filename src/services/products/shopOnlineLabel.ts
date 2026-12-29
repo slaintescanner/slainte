@@ -62,3 +62,15 @@ export function onlineLabelNames(asked: { name: string; brand: string }, found: 
   const rest = [...foundWords].filter((word) => !brand.has(word));
   return rest.length <= 1 || rest.filter((word) => a.has(word)).length >= Math.ceil(rest.length / 2);
 }
+
+const DAY = 86_400_000;
+
+/**
+ * Whether a kept answer still stands. A found label is kept for 180 days. A miss is kept for one
+ * day only: the same search can find nothing once and the label the next time, so one empty
+ * search must not leave a product unscored for weeks.
+ */
+export function onlineLabelFresh(found: boolean, checkedAt: string, now: number): boolean {
+  const age = now - new Date(checkedAt).getTime();
+  return Number.isFinite(age) && age < (found ? 180 : 1) * DAY;
+}

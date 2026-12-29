@@ -19,7 +19,7 @@ test("a summary explains the score by what the flagged ingredients are for, with
   assert.ok(result);
   const summary = ingredientSummaryFor(cream, result);
   assert.ok(summary);
-  assert.equal(summary, "It loses most of its points for a sun filter and a preservative.");
+  assert.equal(summary, "Glycerin and niacinamide lead the list, but a sun filter and a preservative cost it most of its points.");
 });
 
 test("an unflagged wash is described without inventing a problem", () => {
@@ -34,7 +34,7 @@ test("an unflagged wash is described without inventing a problem", () => {
   const result = calculateCosmeticScore(wash);
   assert.ok(result);
   const summary = ingredientSummaryFor(wash, result) ?? "";
-  assert.equal(summary, "We found nothing to mark down in the ingredients.");
+  assert.equal(summary, "Glycerin and salt lead the list, with no added scent. Nothing is marked down.");
 });
 
 test("a wash flagged only for scent and a preservative says so in everyday words", () => {
@@ -49,7 +49,7 @@ test("a wash flagged only for scent and a preservative says so in everyday words
   const result = calculateCosmeticScore(wash);
   assert.ok(result);
   const summary = ingredientSummaryFor(wash, result) ?? "";
-  assert.equal(summary, "It loses points for a preservative and added scent.");
+  assert.equal(summary, "Glycerin and salt lead the list, then a preservative and added scent take the shine off.");
   assert.doesNotMatch(summary, /phenoxyethanol|coumarin|parfum/i);
 });
 
@@ -66,7 +66,7 @@ test("a product with only minor marks says so instead of claiming a clean sheet"
   assert.ok(result);
   assert.equal(
     ingredientSummaryFor(cleanser, result),
-    "Nothing big is marked down. It loses a few points for two minor ingredients.",
+    "Glycerin leads the list, with no added scent. Two minor ingredients trim a few points.",
   );
 });
 
@@ -82,6 +82,21 @@ test("a low score with several moderate flags is not described as losing only a 
   assert.ok(result);
   assert.equal(result.score, 44);
   const summary = ingredientSummaryFor(wash, result) ?? "";
-  assert.match(summary, /^It loses most of its points for /);
+  assert.equal(summary, "Preservatives, added colour and added scent take most of its points.");
   assert.doesNotMatch(summary, /a few|fine|safe/i);
+});
+
+test("plants are named in everyday words, and the line carries no sign-off", () => {
+  const balm: Product = {
+    ...base,
+    barcode: "0000000000005",
+    name: "Hand Balm",
+    category: "personal care",
+    ingredientsText: "Butyrospermum Parkii (Shea) Butter, Cocos Nucifera (Coconut) Oil, Cera Alba, Tocopherol, Parfum, Limonene, Linalool",
+  };
+  const result = calculateCosmeticScore(balm);
+  assert.ok(result);
+  const summary = ingredientSummaryFor(balm, result) ?? "";
+  assert.equal(summary, "Shea butter and coconut oil lead the list, then added scent takes a few points off.");
+  assert.doesNotMatch(summary, /scratch|grand|fussy|basket|butyrospermum|parfum/i);
 });
