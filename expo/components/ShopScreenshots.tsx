@@ -83,9 +83,6 @@ export function ShopScreenshots({
       <Button className={`rounded-full ${busy ? "opacity-60" : ""}`} disabled={busy} onPress={() => void add()}>
         {busy ? "Reading, a few seconds" : shots.length > 0 ? "Try other screenshots" : "Score from screenshots"}
       </Button>
-      <Text className="text-center text-[13px] text-muted-foreground" style={{ lineHeight: 18 }}>
-        Screenshot the ingredients, plus the nutrition table for food, then pick them here.
-      </Text>
     </View>
   );
 }
