@@ -1,0 +1,116 @@
+# Sláinte: first iPhone release and the €39.99 lifetime offer
+
+## Verdict
+
+**Not ready to submit.** Nothing needs starting over, but eight of ten areas fail. I recommend two releases:
+
+1. **1.0, free.** Scanning, scores, alternatives, history. No Sláinte+ screens.
+2. **1.1, the launch offer.** Lifetime purchase, Offline Scanning, Deeper Insights, Better Swaps, calculator, steps.
+
+Why split: Apple lets an app unlock something bought on a website only if it is [also sold inside the app](https://apple-docs.everest.mt/docs/app-store-review/3.1.3%28b%29/). No Apple purchase exists yet, so showing Sláinte+ in 1.0 risks rejection.
+
+**Not tested:** the app on an iPhone, because the simulator is locked in Plan mode. A PASS below comes from code, live data and Quick view, and still needs an iPhone check.
+
+## Part 1: iPhone release audit
+
+| Area | Result | What I found |
+|---|---|---|
+| Sign-in | FAIL | Email, Google and Apple are switched on, but no current account uses Apple (128 email, 63 Google). With no signal and a sign-in over about an hour old, the app shows Welcome as if signed out. Sign-up has no Privacy or Terms links. |
+| Scan and search | FAIL | Live lookups took 0.1 to 1.7 seconds and an unknown barcode was handled properly. Searching "Tayto" puts "158" first. Slow requests have no time limit of their own. With the camera refused, nothing links to phone Settings. |
+| Product scores | PASS, with fixes | 528 checks pass and 3 older food examples fail. Some lines show foreign words, such as "Céréale and sucre in this one". |
+| Missing-product recovery | PASS, with a fix | The photo steps, retry messages and saving are in place. A brand new product loses the allergens and serving size read off its pack. |
+| Alternatives | FAIL | Of 872 products scanned by people other than you, 281 are ready for alternatives. Beanz sits on the "Tomato sauce" shelf and Mars has no shelf. |
+| History sync | FAIL | A scan that fails to save stays on the phone and is never sent again. A scan deleted on the website can reappear on the phone. |
+| Account deletion | FAIL | Assistant chats, assistant memories and shopping lists stay on the server. Scans and calculator details stay on the phone. A renewing yearly member must first cancel by email link. |
+| Permissions and privacy | FAIL | The app asks for background location for Walking, which the public cannot open. The policy omits Apple sign-in, body details, steps, walks, shop-page reading and AI label reading. |
+| Unavailable functions | FAIL | "Coming soon" shows on the Agent tab, Browse Web, Offline Scanning and AI Shopping Assistance. |
+| App Store listing | FAIL | The name is "Trysláinte". Description, screenshots, category, age rating, support and privacy links and review contact are empty. The drafted subtitle is cut off. Build 12 is attached; 13 is newest. |
+
+### Fixes for 1.0
+
+1. **Sign-in:** keep people signed in without signal, add Privacy and Terms links, prove Apple sign-in on an iPhone.
+2. **Scan and search:** add a time limit with a retry, an "Open Settings" button, and put exact brand matches with a score first.
+3. **Scores:** settle the 3 failing examples without changing a score just to pass a check. Stop foreign label words reaching the line. Keep allergens and serving size when a new product is photographed.
+4. **Alternatives:** correct the shelves for the most-scanned products, starting with beans and chocolate bars.
+5. **History:** queue failed saves and send them later with their original time. Make deletions apply everywhere.
+6. **Deletion:** clear everything above from server and phone, stop any yearly renewal, test the Apple disconnect step.
+7. **Remove from 1.0:** Agent tab, Browse Web, Sláinte+ and member tools, Walking, and the location and motion permissions. Saved data and memberships stay. The gifted member keeps these tools by staying on build 13.
+8. **Privacy:** update the policy, fill in Apple's privacy answers, and tell people before a label photo goes to an AI service, since Apple [requires permission](https://developer.apple.com/news/?id=ey6d8onl) when personal data is shared with one.
+9. **Credits:** add the missing Open Food Facts credit.
+10. **Listing:** rename to Sláinte, complete the listing, add screenshots, and give Apple a review login.
+
+**Risks**
+- Apple may object to requiring an account before scanning. I would keep your rule and explain it to them.
+- My Shops uses retailers' logos and reads their pages. It stays only if it passes on an iPhone and you are happy with the logo rights.
+
+## Part 2: Sláinte+ lifetime audit
+
+| Item | Result | What I found |
+|---|---|---|
+| Existing memberships | PASS | One gifted lifetime member and your admin account, both kept. No paid purchase on record. |
+| Price | FAIL | The website says €39, not €39.99, and sells yearly plans from €9 to €30 beside it. |
+| 1,000 cap | FAIL | There is no cap or counter anywhere. |
+| Purchase security | FAIL | Checkout trusts the account and test or live setting sent by the browser. The phone counts test purchases as real membership. I could not confirm if test payments are on. |
+| Refunds | FAIL | A refunded lifetime purchase would keep access. |
+| Deeper Insights, Better Swaps | PASS in code | Server-checked. Better Swaps inherits the shelf gaps above. |
+| Offline Scanning | FAIL | Not built, yet the website lists it as a feature. |
+| Calculator and steps | PASS in code | Bonuses. Steps need an iPhone check. |
+| Walking | HOLD | Test on build 13, already in TestFlight. It returns only after you pass it. |
+| AI assistant | OUT | Remove it from every Sláinte+ promise. Sell it later as its own paid add-on. |
+
+### Can the build include Apple purchases?
+
+**Yes on paper, not yet proven.** Lovable's build guidance covers RevenueCat at one exact version; newer ones fail to build. One test build must prove it for Sláinte first. You need a RevenueCat account and Apple's paid-apps agreement, bank and tax details.
+
+### How the purchase would work
+
+- **Your server decides access**, never the phone, after confirming the purchase with the payment provider. It then opens on web and iPhone.
+- **Shared cap:** starting checkout briefly holds one of 1,000 places. A verified payment takes it; an abandoned one frees it. The server closes sales on both sides at 1,000. Anyone already charged is honoured.
+- **Restore Purchases:** a visible button that rechecks with Apple. One purchase belongs to one Sláinte account, and a refund removes it.
+- **Sandbox testing:** Apple test accounts through TestFlight, covering buy, cancel, pending, restore, reinstall, second account, refund and the last place. Test purchases never unlock real accounts or use a place.
+
+### Offline Scanning
+
+- **Contents:** about 53,500 already scored products from the open product databases, roughly 3 MB before compression, without photos.
+- **Left out:** 6,701 labels collected almost entirely from SuperValu's website, and products found by web search. I found no licence to redistribute them.
+- **Versions:** each has a number, date and checksum, and replaces the old one only once complete.
+- **In use:** offline scores show their download date. Unknown barcodes are looked up when signal returns. Each scan syncs once, at its real time.
+- **Settle first:** Open Food Facts requires [credit, and combined databases to be released openly](https://support.openfoodfacts.org/help/en-gb/12-api-data-reuse/94-are-there-conditions-to-use-the-api). That may include our scores. Ask them in writing first.
+
+## Timing
+
+**Can be finished today, once you approve**
+1. The code side of all ten 1.0 fixes, with their checks.
+2. Purchase security fixes and correct offer wording, not published.
+3. Listing text and privacy answers, drafted for you.
+4. iPhone simulator checks, once a build has the changes.
+
+**Needs you**
+- Approval to publish the website, then upload the 1.0 build.
+- A real iPhone run: camera, Apple and Google sign-in, no signal, deletion on a spare account.
+- Submission, then Apple's review.
+
+**Needs a later build (1.1)**
+- The lifetime purchase, shared cap, Offline Scanning and member screens. Apple requires the [first purchase to go in with a new app version](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-in-app-purchase/).
+- Walking, after it passes. The AI add-on comes separately.
+
+**Locked until you review:** live payments, prices, publishing and submission.
+
+## Decisions for you
+
+1. **First release:** free 1.0 now, or wait and launch everything together in 1.1?
+2. **Yearly plans:** stop selling them when the lifetime offer opens, or keep both?
+3. **The cap:** 1,000 paid places with gifts not counted, or gifts included?
+
+I recommend the first option each time. Approving starts the 1.0 and purchase security fixes, with nothing published. The rest of Part 2 waits for your answers.
+
+## Technical details
+
+- **Offline sign-out:** `useSession` treats a failed refresh as no session; keep the identity on network errors.
+- **Scan queue:** optional `clientId` and `scannedAt` on `saveMyScan`, unique per user.
+- **Deletion:** `assistant_messages`, `assistant_memories` and `shopping_list_items` have no account foreign key. Clear them and `staged_products.submitted_by` in `deleteMyAccount`, and wipe account-owned device keys.
+- **Checkout:** require sign-in in `createCheckoutSession`, set user, email and environment on the server, allow known prices only, handle refunds. The webhook now records any one-off payment as lifetime.
+- **Entitlements:** one live-only access check replacing the four separate ones; a purchases table with unique transaction ids; an atomic slot claim.
+- **Apple:** `react-native-purchases@11.1.1`, non-consumable, Family Sharing off, account id as RevenueCat user id, authenticated webhook plus server re-check.
+- **Offline store:** `expo-sqlite`, re-scored per version, member-only link.
+- **Tests:** queued scans, deletion, access rules, last-slot claims, refunds.
