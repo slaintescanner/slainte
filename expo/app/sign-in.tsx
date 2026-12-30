@@ -1,6 +1,6 @@
 import { Stack, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AppleButton } from "@/components/AppleButton";
@@ -87,10 +87,6 @@ function SignInForm({ initial }: { initial: Mode }) {
     <View>
       <ScreenTitle title={title} lead={lead} />
       <View className="mx-margin gap-item rounded-[28px] bg-card p-margin">
-        <View className="flex-row gap-item">
-          <Button variant="ghost" className="flex-1" onPress={() => void openLink("privacy")}>Privacy policy</Button>
-          <Button variant="ghost" className="flex-1" onPress={() => void openLink("terms")}>Terms</Button>
-        </View>
         <Input
           value={email}
           onChangeText={setEmail}
@@ -140,6 +136,14 @@ function SignInForm({ initial }: { initial: Mode }) {
         <Button variant="ghost" onPress={() => (setMode(mode === "signin" ? "signup" : "signin"), setNote(null))}>
           {mode === "signin" ? "New here? Create an account" : "Already have an account? Sign in"}
         </Button>
+      </View>
+      <View className="mt-item flex-row items-center justify-center gap-inset">
+        <Pressable accessibilityRole="link" onPress={() => void openLink("privacy")} className="min-h-[44px] min-w-[44px] items-center justify-center active:opacity-60">
+          <Text className="text-[13px] text-muted-foreground">Privacy</Text>
+        </Pressable>
+        <Pressable accessibilityRole="link" onPress={() => void openLink("terms")} className="min-h-[44px] min-w-[44px] items-center justify-center active:opacity-60">
+          <Text className="text-[13px] text-muted-foreground">Terms</Text>
+        </Pressable>
       </View>
     </View>
   );

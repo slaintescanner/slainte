@@ -48,11 +48,4 @@ export const PREMIUM_FEATURES: PremiumFeature[] = [
   },
 ];
 
-/** Open pricing stops for the yearly membership, in euro. */
-export const YEARLY_PRICE_STOPS = [9, 12, 15, 20, 30] as const;
-
-/** Index of the preselected stop. */
-export const DEFAULT_PRICE_INDEX = 1;
-
-/** One off lifetime launch membership, in euro. */
-export const LIFETIME_PRICE = 39;
+export { YEARLY_PRICE_STOPS, DEFAULT_PRICE_INDEX, LIFETIME_PRICE, LIFETIME_PRICE_ID, isKnownPrice } from "./premium-prices";

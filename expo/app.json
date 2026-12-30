@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Sl\u00e1inte",
+    "name": "Sláinte",
     "slug": "p9730cdf0a79d468fb0364e28fd4b99a6",
     "version": "1.0",
     "orientation": "portrait",
@@ -31,9 +31,15 @@
       "expo-font",
       "expo-secure-store",
       [
+        "expo-sensors",
+        {
+          "motionPermission": "Sláinte reads your step count from this phone's motion sensor to show today's steps in the step counter. Your steps stay on this phone."
+        }
+      ],
+      [
         "expo-camera",
         {
-          "cameraPermission": "Sl\u00e1inte uses the camera to read the barcode or the label on a product so it can show you its score.",
+          "cameraPermission": "Sláinte uses the camera to read the barcode or the label on a product so it can show you its score.",
           "microphonePermission": false,
           "recordAudioAndroid": false
         }
@@ -41,8 +47,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Choose screenshots of a product page to read its label and score it.",
-          "cameraPermission": "Sl\u00e1inte uses the camera to read the barcode or the label on a product so it can show you its score.",
+          "photosPermission": "Sláinte opens your photos so you can pick screenshots of a product to read its label and score it.",
+          "cameraPermission": "Sláinte uses the camera to read the barcode or the label on a product so it can show you its score.",
           "microphonePermission": false
         }
       ]

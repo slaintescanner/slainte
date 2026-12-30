@@ -30,9 +30,10 @@ export const Route = createFileRoute("/api/public/app/me")({
         output: z.object({ ok: z.boolean() }),
         handler: async ({ supabase, userId }) => {
           const { membershipFor } = await import("@/services/membership.server");
-          const membership = await membershipFor(supabase, userId);
-          // Removing the account would not stop the yearly payment, so that comes first.
-          if (membership.renews) throw apiError(409, "Cancel your yearly membership first");
+          // Removing the account would not stop the yearly payment, so that comes first. Checked in both
+          // payment worlds, whichever one this build belongs to, so a plan that charges is never missed.
+          const [live, test] = await Promise.all([membershipFor(supabase, userId, "live"), membershipFor(supabase, userId, "sandbox")]);
+          if (live.renews || test.renews) throw apiError(409, "Cancel your yearly membership first");
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           // The calculator details are tied to the account by id only, so they go with it.
           const { error: targetsError } = await supabase.from("member_targets").delete().eq("user_id", userId);
@@ -51,6 +52,16 @@ export const Route = createFileRoute("/api/public/app/me")({
           }
           const { error: walksError } = await supabase.from("walks").delete().eq("user_id", userId);
           if (walksError) throw walksError;
+          // Chats with the assistant, what it remembered and shopping lists are theirs alone, so they go too.
+          const chat = await supabaseAdmin.from("assistant_messages").delete().eq("user_id", userId);
+          if (chat.error) throw chat.error;
+          const facts = await supabaseAdmin.from("assistant_memories").delete().eq("user_id", userId);
+          if (facts.error) throw facts.error;
+          const lists = await supabaseAdmin.from("shopping_list_items").delete().eq("user_id", userId);
+          if (lists.error) throw lists.error;
+          // A label they sent for review stays in the catalogue, with no trace of who sent it.
+          const staged = await supabaseAdmin.from("staged_products").update({ submitted_by: null }).eq("submitted_by", userId);
+          if (staged.error) throw staged.error;
           // A label they sent for a shop page stays for other shoppers, with no trace of who sent it.
           const { error: labelsError } = await supabaseAdmin
             .from("shop_page_labels")

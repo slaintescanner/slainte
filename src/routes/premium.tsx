@@ -13,6 +13,7 @@ import {
   YEARLY_PRICE_STOPS,
   DEFAULT_PRICE_INDEX,
   LIFETIME_PRICE,
+  LIFETIME_PRICE_ID,
 } from "@/lib/premium";
 
 const title = "Sláinte+ membership: open pricing, you choose what you pay";
@@ -167,7 +168,7 @@ function PremiumPage() {
               variant="outline"
               className="mt-6 h-12 rounded-full px-8 text-base font-bold"
               onClick={() =>
-                start({ priceId: "slainte_lifetime_39", label: "Lifetime launch membership" })
+                start({ priceId: LIFETIME_PRICE_ID, label: "Lifetime launch membership" })
               }
             >
               Get lifetime membership
@@ -181,8 +182,6 @@ function PremiumPage() {
               <h3 className="text-lg font-extrabold text-primary">{choice.label}</h3>
               <StripeEmbeddedCheckout
                 priceId={choice.priceId}
-                userId={user.id}
-                {...(user.email ? { customerEmail: user.email } : {})}
                 returnUrl={`${window.location.origin}/premium/thanks?session_id={CHECKOUT_SESSION_ID}`}
               />
             </div>

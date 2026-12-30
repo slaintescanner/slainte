@@ -1,5 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import type Stripe from "stripe";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { paymentsEnvironment } from "@/lib/payments-env";
+import { LIFETIME_PRICE_ID, isKnownPrice } from "@/lib/premium-prices";
 import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "@/lib/stripe.server";
 
 type CheckoutSessionResult = { clientSecret: string } | { error: string };
@@ -37,32 +40,45 @@ async function resolveOrCreateCustomer(
   return created.id;
 }
 
+/** Only this site's own pages may be the place a buyer returns to. */
+export function isOwnReturnUrl(returnUrl: string): boolean {
+  try {
+    const { protocol, hostname } = new URL(returnUrl.replace("{CHECKOUT_SESSION_ID}", "x"));
+    if (hostname === "localhost") return true;
+    return protocol === "https:" && /(^|\.)(tryslainte\.ie|tryslainte\.com|lovable\.app)$/.test(hostname);
+  } catch {
+    return false;
+  }
+}
+
 export const createCheckoutSession = createServerFn({ method: "POST" })
-  .inputValidator((data: {
-    priceId: string;
-    customerEmail?: string;
-    userId?: string;
-    returnUrl: string;
-    environment: StripeEnv;
-  }) => {
-    if (!/^[a-zA-Z0-9_-]+$/.test(data.priceId)) throw new Error("Invalid priceId");
-    return data;
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data: { priceId: string; returnUrl: string }) => {
+    if (typeof data.priceId !== "string" || !isKnownPrice(data.priceId)) throw new Error("Invalid priceId");
+    if (typeof data.returnUrl !== "string" || !isOwnReturnUrl(data.returnUrl)) throw new Error("Invalid returnUrl");
+    return { priceId: data.priceId, returnUrl: data.returnUrl };
   })
-  .handler(async ({ data }): Promise<CheckoutSessionResult> => {
+  .handler(async ({ data, context }): Promise<CheckoutSessionResult> => {
+    // Who is buying, and whether this is a test or a live sale, are decided here, never by the browser.
+    const userId = context.userId;
+    const email = typeof context.claims["email"] === "string" ? context.claims["email"] : undefined;
+    const environment: StripeEnv = paymentsEnvironment();
     try {
-      const stripe = createStripeClient(data.environment);
+      if (data.priceId === LIFETIME_PRICE_ID) {
+        const { membershipFor, lifetimePlacesOpen } = await import("@/services/membership.server");
+        const membership = await membershipFor(context.supabase, userId, environment);
+        if (membership.isMember && membership.plan === "lifetime") return { error: "You already have lifetime membership." };
+        if ((await lifetimePlacesOpen(environment)) <= 0) return { error: "The lifetime launch offer has sold out." };
+      }
+
+      const stripe = createStripeClient(environment);
 
       const prices = await stripe.prices.list({ lookup_keys: [data.priceId] });
       const stripePrice = prices.data[0];
       if (!stripePrice) throw new Error("Price not found");
       const isRecurring = stripePrice.type === "recurring";
 
-      const customerId = (data.customerEmail || data.userId)
-        ? await resolveOrCreateCustomer(stripe, {
-            ...(data.customerEmail ? { email: data.customerEmail } : {}),
-            ...(data.userId ? { userId: data.userId } : {}),
-          })
-        : undefined;
+      const customerId = await resolveOrCreateCustomer(stripe, { ...(email ? { email } : {}), userId });
 
       let productDescription: string | undefined;
       if (!isRecurring) {
@@ -78,14 +94,11 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
         mode: isRecurring ? "subscription" : "payment",
         ui_mode: "embedded_page",
         return_url: data.returnUrl,
-        ...(customerId && { customer: customerId }),
+        customer: customerId,
         ...(!isRecurring && { payment_intent_data: { description: productDescription } }),
-        ...(data.userId && {
-          metadata: { userId: data.userId },
-          ...(isRecurring && { subscription_data: { metadata: { userId: data.userId } } }),
-        }),
+        metadata: { userId, priceId: data.priceId },
+        ...(isRecurring && { subscription_data: { metadata: { userId } } }),
       } as Stripe.Checkout.SessionCreateParams;
-
       let session: Stripe.Checkout.Session;
       try {
         // Full compliance handling: Stripe handles tax, fraud, disputes and

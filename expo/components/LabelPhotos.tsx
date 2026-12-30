@@ -210,7 +210,7 @@ function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; on
 
       {photos.length > 0 ? (
         <View className="gap-item">
-        <Text className="text-[15px] text-muted-foreground">Your selected photos will be sent to an AI service to read the label. Keep personal details out of the pictures.</Text>
+        <Text className="text-center text-[13px] text-muted-foreground">Photos are read by an AI service.</Text>
         <Button disabled={busy !== null} className={busy ? "opacity-60" : ""} onPress={() => void read()}>
           {busy === "reading" ? "Reading the label, a few seconds" : "Score it"}
         </Button>
@@ -225,7 +225,6 @@ function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; on
         >
           {frontStep ? "Take front photo" : photos.length === 0 ? "Take label photo" : shooting ? "Take photo" : "Add another photo"}
         </Button>
-        </View>
       ) : null}
       {frontStep ? (
         <Button variant="ghost" disabled={busy !== null} onPress={() => setSkipped(true)}>

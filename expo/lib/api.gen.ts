@@ -622,6 +622,7 @@ export function renameWalk(input: RenameWalkInput): Promise<RenameWalkOutput> {
 
 export interface SaveMyScanInput {
   barcode: string;
+  scannedAt?: string;
 }
 export interface SaveMyScanOutput {
   saved: boolean;

@@ -19,11 +19,14 @@ const KEYS = [
 
 export function labelSubmission(barcode: string, label: LabelData): ProductSubmission {
   const per100 = label.per100g ?? {};
-  const nutriments: Record<string, number> = {};
+  const nutriments: Record<string, number | string> = {};
   for (const [from, to] of KEYS) {
     const value = per100[from];
     if (typeof value === "number" && Number.isFinite(value) && value >= 0) nutriments[to] = value;
   }
+  // The serving printed on the pack is shown only, never scored.
+  const serving = label.servingSize?.trim();
+  if (serving) nutriments["servingSize"] = serving;
   const name = label.productName?.trim() || label.brand?.trim() || "";
   const brand = label.brand?.trim();
   const ingredients = label.ingredientsText?.trim();
@@ -34,5 +37,27 @@ export function labelSubmission(barcode: string, label: LabelData): ProductSubmi
     ...(ingredients ? { ingredientsText: ingredients } : {}),
     nutriments,
     source: "label_photo",
+  };
+}
+
+/**
+ * What the label declared beside its figures: allergens, traces and the serving. Null when it declared none.
+ * Kept in the richer product record for a brand-new barcode too, so the first photo loses nothing.
+ */
+export function labelDeclarations(barcode: string, label: LabelData): Record<string, unknown> | null {
+  const contains = (label.allergensContains ?? []).map((entry) => entry.trim()).filter(Boolean);
+  const traces = (label.allergensTraces ?? []).map((entry) => entry.trim()).filter(Boolean);
+  const serving = label.servingSize?.trim();
+  if (contains.length === 0 && traces.length === 0 && !serving) return null;
+  const submission = labelSubmission(barcode, label);
+  return {
+    code: barcode,
+    product_name: submission.name,
+    brands: submission.brand ?? null,
+    ingredients_text: submission.ingredientsText ?? null,
+    allergens_tags: contains.map((entry) => `en:${entry.toLowerCase()}`),
+    traces_tags: traces.map((entry) => `en:${entry.toLowerCase()}`),
+    serving_size: serving ?? null,
+    last_modified_t: Math.floor(Date.now() / 1000),
   };
 }

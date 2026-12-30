@@ -1,12 +1,14 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useCallback, useEffect, useSyncExternalStore } from "react";
 
-import { deleteMyScan, listMyScans, saveMyScan } from "./api.gen";
+import { ApiError, deleteMyScan, listMyScans, saveMyScan } from "./api.gen";
 import type { Band } from "./bands";
 import { mergeScanHistory } from "./scan-history-rule";
+import { type WaitingScan, afterSend, worthRetrying } from "./scan-queue-rule";
 import { matchesText } from "./scan-search";
 import { supabase } from "../integrations/supabase/client";
 import { claimLegacyScans, recordScan as recordLocal, removeScan as removeLocal, restoreScan as restoreLocal, type SavedScan, useScans } from "./history";
-import { useSession } from "./supabase-auth";
+import { useWho } from "./who";
 
 /** One row of "Your scans": from the account when signed in, otherwise from this phone. */
 export interface ScanItem {
@@ -29,6 +31,8 @@ type Remote = { userId: string; scans: ScanItem[] } | null;
 let remote: Remote = null;
 let failed = false;
 let pending: string | null = null;
+// A scan sent while the list was loading asks for one more read.
+let again = false;
 const listeners = new Set<() => void>();
 // Removals wait out the Undo before they reach the account.
 const removals = new Map<string, ReturnType<typeof setTimeout>>();
@@ -74,7 +78,59 @@ function load(userId: string) {
     .finally(() => {
       pending = null;
       emit();
+      if (again) {
+        again = false;
+        load(userId);
+      }
     });
+}
+
+// Scans made with no signal wait here, with the time they were made, until the account takes them.
+const QUEUE = "slainte.scan-queue.v1";
+let sending = false;
+
+async function waiting(): Promise<WaitingScan[]> {
+  try {
+    const raw = await AsyncStorage.getItem(QUEUE);
+    return raw ? (JSON.parse(raw) as WaitingScan[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Sends this person's waiting scans to their account. Resolves true when at least one went through. */
+export async function flushScans(userId: string): Promise<boolean> {
+  if (sending) return false;
+  sending = true;
+  try {
+    const mine = (await waiting()).filter((w) => w.ownerId === userId);
+    if (mine.length === 0) return false;
+    const done: WaitingScan[] = [];
+    let sent = false;
+    for (const w of mine) {
+      try {
+        await saveMyScan({ barcode: w.barcode, scannedAt: w.at });
+        done.push(w);
+        sent = true;
+      } catch (error) {
+        if (!worthRetrying(error instanceof ApiError ? error.status : null)) done.push(w);
+      }
+    }
+    // Read again: a scan may have joined the queue while these were sending.
+    await AsyncStorage.setItem(QUEUE, JSON.stringify(afterSend(await waiting(), done))).catch(() => {});
+    return sent;
+  } finally {
+    sending = false;
+  }
+}
+
+function sync(userId: string) {
+  load(userId);
+  void flushScans(userId).then((sent) => {
+    if (!sent) return;
+    if (pending === userId) again = true;
+    else load(userId);
+  });
 }
 
 function fromLocal(s: SavedScan): ScanItem {
@@ -85,12 +141,17 @@ function fromLocal(s: SavedScan): ScanItem {
 export async function recordScan(scan: Omit<SavedScan, "at">) {
   const { data } = await supabase.auth.getSession();
   if (!data.session) return;
-  recordLocal({ ...scan, ownerId: data.session.user.id });
+  const ownerId = data.session.user.id;
+  const at = new Date().toISOString();
+  recordLocal({ ...scan, ownerId });
   try {
-    await saveMyScan({ barcode: scan.barcode });
-    if (remote) load(remote.userId);
-  } catch {
-    // The scan stays on this phone; the account list catches up on the next scan.
+    await saveMyScan({ barcode: scan.barcode, scannedAt: at });
+    if (remote) sync(remote.userId);
+  } catch (error) {
+    // No signal or a server hiccup: the scan waits on this phone and is sent, with its own time, when the list next loads.
+    if (!worthRetrying(error instanceof ApiError ? error.status : null)) return;
+    const queue = [...(await waiting()), { ownerId, barcode: scan.barcode, at }].slice(-200);
+    await AsyncStorage.setItem(QUEUE, JSON.stringify(queue)).catch(() => {});
   }
 }
 
@@ -129,8 +190,7 @@ export function removeScan(item: ScanItem): (() => void) | undefined {
 }
 
 export function useMyScans() {
-  const { session, loading } = useSession();
-  const userId = session?.user.id ?? null;
+  const { userId, loading } = useWho();
   const local = useScans();
   const snapshot = useSyncExternalStore(subscribe, () => remote, () => remote);
   const didFail = useSyncExternalStore(subscribe, () => failed, () => failed);
@@ -143,11 +203,11 @@ export function useMyScans() {
       return;
     }
     if (local.loaded) claimLegacyScans(userId);
-    if (remote?.userId !== userId) load(userId);
+    if (remote?.userId !== userId) sync(userId);
   }, [userId, local.loaded]);
 
   const refresh = useCallback(() => {
-    if (userId) load(userId);
+    if (userId) sync(userId);
   }, [userId]);
 
   if (userId) {

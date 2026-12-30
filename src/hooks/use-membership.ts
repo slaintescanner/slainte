@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { getStripeEnvironment } from "@/lib/stripe";
+import { summariseMembership } from "@/services/entitlement";
 
 export type Membership = {
   isMember: boolean;
@@ -50,22 +51,13 @@ export function useMembership(): Membership {
 
       const { data } = await supabase
         .from("subscriptions")
-        .select("status, current_period_end, product_id, cancel_at_period_end")
+        .select("status, current_period_end, product_id, cancel_at_period_end, environment")
         .eq("user_id", userId)
-        .eq("environment", environment)
-        .order("created_at", { ascending: false })
-        .limit(1)
-        .maybeSingle();
+        .order("created_at", { ascending: false });
 
-      const activeStatuses = ["active", "trialing", "past_due"];
-      const future = !data?.current_period_end || new Date(data.current_period_end) > new Date();
-      const isMember = Boolean(data && activeStatuses.includes(data.status) && future);
-      done({
-        isMember,
-        plan: isMember ? (data?.product_id === "slainte_lifetime" ? "lifetime" : "yearly") : null,
-        periodEnd: data?.current_period_end ?? null,
-        cancelAtPeriodEnd: Boolean(data?.cancel_at_period_end),
-      });
+      // The same rule the server applies before it sends any member data.
+      const m = summariseMembership(false, data ?? [], environment);
+      done({ isMember: m.isMember, plan: m.plan, periodEnd: m.periodEnd, cancelAtPeriodEnd: m.cancelAtPeriodEnd });
     };
 
     void load();

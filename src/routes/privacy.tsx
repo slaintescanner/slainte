@@ -24,11 +24,11 @@ const contact = <Link to="/contact">contact form</Link>;
 
 function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="10 December 2026">
+    <LegalPage title="Privacy Policy" updated="30 December 2026">
       <p>
         This Privacy Policy explains how Sláinte ("we", "us" or "our") collects, uses, stores, shares and protects
-        personal information when you use the Sláinte website at tryslainte.com, the Sláinte web app, Sláinte+ and any
-        related services, including Sláinte inside AI assistants (together, the "Service").
+        personal information when you use the Sláinte website at tryslainte.com, the Sláinte web app, the Sláinte app
+        for iPhone, Sláinte+ and any related services, including Sláinte inside AI assistants (together, the "Service").
       </p>
 
       <LegalSection heading="1. Who we are">
@@ -41,8 +41,11 @@ function PrivacyPage() {
       <LegalSection heading="2. Information we collect">
         <h3>2.1 Information you give us</h3>
         <ul>
-          <li><strong>Account details:</strong> your email address and name when you sign up with email or with Google.</li>
+          <li><strong>Account details:</strong> your email address and name when you sign up with email, with Google or with Apple. If you choose to hide your email with Apple, we receive the relay address Apple gives us instead.</li>
           <li><strong>Scans and photos:</strong> the barcodes you scan and any pack or label photos you upload so we can score a product.</li>
+          <li><strong>Shop pages:</strong> when you browse a shop inside the app, the product name, ingredients and nutrition shown on the product page you open are sent to us so we can score it. We do not read your basket, your shop account or your payment details.</li>
+          <li><strong>Calculator details:</strong> if you use the calorie and macro calculator, the sex, age, height, weight, activity level and goal you enter are saved to your account so they are there on your other devices.</li>
+          <li><strong>Assistant and shopping lists:</strong> messages you send to the Sláinte assistant, what you ask it to remember and the shopping lists you keep.</li>
           <li><strong>Messages:</strong> your name, email address and message when you use the contact form.</li>
           <li><strong>Payments:</strong> when you join Sláinte+, our payment provider Stripe collects your card details. We never see or store your full card number.</li>
         </ul>
@@ -55,7 +58,19 @@ function PrivacyPage() {
         <h3>2.3 Camera access</h3>
         <p>
           Sláinte asks for camera access only to read barcodes and take label photos you choose to send. We do not
-          record video, and we only store a photo when you submit it.
+          record video, and we only store a photo when you submit it. In the iPhone app you can also pick screenshots
+          from your photos to score a product; we only receive the ones you pick.
+        </p>
+        <h3>2.4 Label photos and AI</h3>
+        <p>
+          Label photos and screenshots you send are read by an AI model (Google Gemini, reached through Lovable's AI
+          service) to turn the printed ingredients and nutrition into text. Only the pictures you send are shared, with
+          nothing that says who you are.
+        </p>
+        <h3>2.5 Steps</h3>
+        <p>
+          The step counter in the iPhone app reads today's step count from the phone's motion sensor, with your
+          permission. Your steps stay on your phone and are never sent to us.
         </p>
       </LegalSection>
 
@@ -84,7 +99,8 @@ function PrivacyPage() {
       <LegalSection heading="5. Who we share data with">
         <ul>
           <li><strong>Hosting and database:</strong> Lovable, which hosts the site and stores account and scan data for us.</li>
-          <li><strong>Sign in:</strong> Google, if you choose to sign in with Google.</li>
+          <li><strong>Sign in:</strong> Google or Apple, if you choose to sign in with one of them.</li>
+          <li><strong>Label reading:</strong> Google, whose Gemini model reads the label photos and screenshots you send, through Lovable's AI service.</li>
           <li><strong>Payments:</strong> Stripe, for Sláinte+ purchases.</li>
           <li><strong>Product analytics:</strong> PostHog, which helps us understand how the app is used.</li>
           <li><strong>Product databases:</strong> barcode numbers may be sent to public product databases such as Open Food Facts to look up a product. No personal data is sent with them.</li>
@@ -124,7 +140,7 @@ function PrivacyPage() {
 
       <LegalSection heading="8. How long we keep data">
         <ul>
-          <li><strong>Account and scan history:</strong> for as long as your account is open, then deleted when you ask us to close it.</li>
+          <li><strong>Account and scan history:</strong> for as long as your account is open. You can delete your account yourself in the app, under Account, or ask us to close it. Your scans, calculator details, assistant messages and shopping lists are deleted with it.</li>
           <li><strong>Label photos and submitted product data:</strong> product details may stay in our catalogue after your account closes, without any link to you.</li>
           <li><strong>Payment records:</strong> for as long as Irish tax and accounting law requires, usually 6 years.</li>
           <li><strong>Messages:</strong> for as long as needed to deal with your request.</li>

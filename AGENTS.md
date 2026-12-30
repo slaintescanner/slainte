@@ -8,7 +8,7 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
-- Sláinte+ features live under src/routes/_authenticated/plus.*, wrapped in MembersOnly (display gate); member-only data server functions must also check membership server-side (isMemberOrAdmin in swaps.server.ts, or the subscriptions check in insights.functions.ts), because the UI gate alone does not protect data.
+- Sláinte+ features live under src/routes/_authenticated/plus.*, wrapped in MembersOnly (display gate); every access check (web hook, insights, swaps, phone routes) goes through summariseMembership in src/services/entitlement.ts with the build's own payments environment (src/lib/payments-env.ts), and checkout takes the buyer and environment from the server, so the UI gate never protects data and a test purchase never unlocks the live app.
 - Swap engine: pure logic in src/services/recommend/engine.ts, DB access in swaps.server.ts, RPC in src/utils/swaps.functions.ts; profiles precomputed into recommendation_products by `bun scripts/backfill-recommendations.ts` (re-run after catalogue growth) — keeps swaps fast and scored by the same code as product pages.
 - products/crispCategory.ts shares snack detection before meat flavours to prevent deli swaps. Irish swap priority uses isIrishProduct, not barcode origin; reviewed pairs require a higher score and shelf rules. Version snapshots when ranking changes to isolate old picks.
 - Product eligibility is shared through products/petFood.ts at source mapping, cache lookup, submission, rich ingestion and swap profiling; food swap profiles use meetsFoodMinimumData so suggestions cannot bypass the product-page scoring gate.

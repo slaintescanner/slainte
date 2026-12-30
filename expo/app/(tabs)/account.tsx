@@ -9,6 +9,9 @@ import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
 import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/lib/account";
+import { clearDeviceData } from "@/lib/device-data";
+import { flushScans } from "@/lib/my-scans";
+import { PUBLIC_CORE_RELEASE } from "@/lib/release";
 import { useWalkOpen } from "@/lib/walk-open";
 import { ApiError, deleteMyAccount } from "@/lib/api.gen";
 import { disconnectApple } from "@/lib/apple-disconnect";
@@ -20,11 +23,14 @@ import { clearWalkSession } from "@/lib/walk-session";
 import { clearWalks } from "@/lib/walks";
 
 // Signs out this phone only: the default would also end the person's session on the site and their other devices.
-async function signOut() {
+async function signOut(userId: string | null, send = true) {
+  // Scans still waiting for signal get one last try, so signing out loses none of them.
+  if (userId && send) await flushScans(userId).catch(() => {});
   await supabase.auth.signOut({ scope: "local" });
-  // The next person on this phone must not see the last one's walks.
+  // The next person on this phone must not see the last one's scans, details or walks.
   clearWalks();
   await clearWalkSession();
+  await clearDeviceData();
 }
 
 // Opens the phone's own share sheet with the site's address. Nothing is sent until the person picks where.
@@ -36,8 +42,9 @@ function invite() {
 function SignedIn({ email }: { email: string | null }) {
   const toast = useToast();
   const c = useThemeColors();
-  const { membership, membershipLoading } = useAccount();
-  const { open: walking } = useWalkOpen();
+  const { membership, membershipLoading, userId } = useAccount();
+  const { open: walkOpen } = useWalkOpen();
+  const walking = walkOpen && !PUBLIC_CORE_RELEASE;
   const [confirming, setConfirming] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -52,7 +59,7 @@ function SignedIn({ email }: { email: string | null }) {
       await deleteMyAccount();
       // Apple accounts also get the page that disconnects Sláinte from their Apple account.
       if (usedApple) await disconnectApple();
-      await signOut();
+      await signOut(userId, false);
       toast.show({
         message: usedApple
           ? "Your account was deleted. You can also remove Sláinte under Sign in with Apple in your Apple Account settings."
@@ -84,7 +91,23 @@ function SignedIn({ email }: { email: string | null }) {
       <ScreenTitle title="Account" lead={email ?? undefined} />
       <View className="mx-margin mb-group overflow-hidden rounded-card bg-card">
         <MenuRow label="Dashboard" onPress={() => router.navigate("/")} />
-        <MenuRow label="History" onPress={() => router.push("/history")} last />
+        <MenuRow label="History" onPress={() => router.push("/history")} />
+        <MenuRow
+          label="Sláinte+"
+          detail={membershipLoading ? undefined : membership?.isMember ? "Member" : "Not a member"}
+          onPress={() => router.push("/plus")}
+          last
+        />
+      </View>
+      {/* The tools that come with Sláinte+. Each screen checks membership itself. */}
+      <Text accessibilityRole="header" className="mx-margin mb-item px-inset text-[15px] font-semibold text-muted-foreground">
+        Member tools
+      </Text>
+      <View className="mx-margin mb-group overflow-hidden rounded-card bg-card">
+        <MenuRow label="Calorie and macro calculator" onPress={() => router.push("/plus/macros")} />
+        <MenuRow label="Step counter" onPress={() => router.push("/plus/steps")} last={!walking} />
+        {/* Open to the owner's account first; the server decides who sees it. */}
+        {walking ? <MenuRow label="Walking" onPress={() => router.push("/walk")} last /> : null}
       </View>
       <View className="mx-margin mb-group gap-item rounded-card bg-card p-inset">
         <Text className="text-[17px] text-foreground">Know someone who’d give Sláinte a go?</Text>
@@ -93,7 +116,7 @@ function SignedIn({ email }: { email: string | null }) {
         </Button>
       </View>
       <View className="mx-margin gap-item">
-        <Button variant="tinted" className="min-h-[52px] rounded-full" onPress={() => void signOut()}>
+        <Button variant="tinted" className="min-h-[52px] rounded-full" onPress={() => void signOut(userId)}>
           Sign out
         </Button>
         {confirming ? (

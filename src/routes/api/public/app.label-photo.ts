@@ -50,6 +50,27 @@ export const Route = createFileRoute("/api/public/app/label-photo")({
               return { status: "unread" as const, message: "Sláinte does not score this kind of product.", product: null };
             }
             fallback = saved.product;
+            // Allergens, traces and the serving the label declared are kept for a new barcode too.
+            const { labelDeclarations } = await import("@/services/products/labelSubmission");
+            const declared = labelDeclarations(barcode, read.label);
+            if (declared) {
+              try {
+                const { ingestProductRecord } = await import("@/services/products/ingest.server");
+                await ingestProductRecord({
+                  scannedCode: barcode,
+                  raw: declared,
+                  source: "label_photo",
+                  sourceUrl: `https://tryslainte.ie/product/${barcode}`,
+                  apiVersion: "label_photo_v1",
+                  fallbackName: saved.product.name,
+                  fieldSources: { allergens: "label_photo" },
+                  sourcesUsed: ["label_photo"],
+                });
+              } catch (layerError) {
+                // The scored product is already saved; the declarations can be photographed again.
+                console.error("[slainte] label declarations write failed", layerError);
+              }
+            }
           }
 
           // The front photo becomes the product photo only when the product has none.

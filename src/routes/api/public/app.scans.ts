@@ -37,11 +37,15 @@ export const Route = createFileRoute("/api/public/app/scans")({
       }),
       apiPost({
         name: "saveMyScan",
-        input: z.object({ barcode: z.string().trim().min(6).max(90) }),
+        input: z.object({
+          barcode: z.string().trim().min(6).max(90),
+          /** When the phone scanned it, for a scan made with no signal and sent later. */
+          scannedAt: z.iso.datetime({ offset: true }).optional(),
+        }),
         output: z.object({ saved: z.boolean() }),
         handler: async ({ input, supabase, userId }) => {
           const { saveScanFor } = await import("@/services/products/scans.server");
-          const result = await saveScanFor(supabase, userId, input.barcode);
+          const result = await saveScanFor(supabase, userId, input.barcode, input.scannedAt);
           return { saved: result.ok };
         },
       }),

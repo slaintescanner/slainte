@@ -1,9 +1,14 @@
 # Current release work
 
-- [ ] Prepare free iOS 1.0: sign-in and privacy links, reliable scan retries/history, complete account deletion, score/search/alternatives regression fixes, hide unavailable and member features from new native release.
-- [ ] Harden payment checkout and membership checks in code only. No live prices or provider changes.
-- [ ] Draft App Store listing and privacy disclosures; verify preview and simulator where possible. Real Apple sign-in/camera and submission require reviewed TestFlight build and owner QA.
-- [ ] Lifetime 1.1: waits on offer decisions, provider setup, purchase-library build proof, licence clearance and offline QA. No production migration or sale activation.
+- [x] Phone app release fixes: quiet Privacy and Terms links on sign-in, Open Settings when the camera is blocked, one short line before photos are read, Open Food Facts credit in Settings, stays signed in without signal, scans made offline are queued and sent later with their own time, sign-out and deletion clear the phone, deletion also removes assistant chats, memories and shopping lists. Agent tab, Ask Sláinte card, Browse Web, Sláinte+ and member tools kept. Checked in Quick view with a throwaway account that was then deleted; not seen on an iPhone.
+- [x] Payments made safe in code: checkout only for the signed-in buyer, server decides test or live, known prices only, lifetime capped at 1,000 paid places, no second lifetime purchase, full refunds end the membership, one shared membership rule everywhere. Tests pass; no real or test purchase was made.
+- [x] Search puts a brand's own scored products first; a new barcode keeps the serving and allergens from its label photo; privacy page and App Store listing text updated.
+- [ ] Walking is left out of the public build (no location permission asked). Waits on a real-phone test and the owner's go-ahead.
+- [ ] Lifetime price is still 39 euro in payments. The 39.99 price has to be created in payments first; then LIFETIME_PRICE and LIFETIME_PRICE_ID in src/lib/premium-prices.ts change together. Waits on the owner's approval of a live payment change.
+- [ ] Apple in-app purchase with Restore Purchases: waits on the 39.99 product in App Store Connect and a RevenueCat key. Until it exists, Apple can reject a build that shows Sláinte+ unlocked by a website purchase.
+- [ ] Three older Journal example checks fail (protein yoghurt 60 now 49, rice cakes 75 and 24 now 82 and 64, maltodextrin incomplete-label gate). The owner decides whether the articles or the scores are right.
+- [ ] App Store Connect: screenshots, reviewer login, privacy answers, age rating, privacy policy address. Owner's job; listing text is ready in the project.
+- [ ] Offline Scanning download: later build, after the Open Food Facts licence question is settled.
 
 ## Earlier work
 

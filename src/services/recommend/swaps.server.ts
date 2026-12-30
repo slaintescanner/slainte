@@ -365,16 +365,11 @@ async function rankSwaps(db: Db, original: Stored | null, barcode: string, limit
 
 /** Admin or active subscriber, read with the service client after identity is verified. */
 export async function isMemberOrAdmin(db: Db, userId: string): Promise<boolean> {
-  const [role, subs] = await Promise.all([
-    db.from("user_roles").select("role").eq("user_id", userId).eq("role", "admin").maybeSingle(),
-    db.from("subscriptions").select("status, current_period_end").eq("user_id", userId),
-  ]);
-  if (role.data) return true;
-  const now = Date.now();
-  return (subs.data ?? []).some(
-    (s) =>
-      (["active", "trialing", "past_due"].includes(s.status) &&
-        (!s.current_period_end || new Date(s.current_period_end).getTime() > now)) ||
-      (s.status === "canceled" && !!s.current_period_end && new Date(s.current_period_end).getTime() > now),
-  );
+  // The shared rule: one answer for swaps, insights and the phone app.
+  const { membershipFor } = await import("@/services/membership.server");
+  try {
+    return (await membershipFor(db, userId)).isMember;
+  } catch {
+    return false;
+  }
 }

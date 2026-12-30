@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
-import { type StripeEnv, verifyWebhook } from "@/lib/stripe.server";
+import { LIFETIME_PRICE_ID } from "@/lib/premium-prices";
+import { type StripeEnv, createStripeClient, verifyWebhook } from "@/lib/stripe.server";
 
 let _supabase: ReturnType<typeof createClient<Database>> | null = null;
 function getSupabase() {
@@ -80,6 +81,9 @@ async function handleLifetimePurchase(session: any, env: StripeEnv) {
   const userId = session.metadata?.userId;
   if (!userId) return;
   if (session.mode !== "payment") return;
+  // Only the lifetime price is a lifetime membership. Sessions made before the price was recorded carry none.
+  const bought = session.metadata?.priceId;
+  if (bought && bought !== LIFETIME_PRICE_ID) return;
 
   await getSupabase().from("subscriptions").upsert(
     {
@@ -87,7 +91,7 @@ async function handleLifetimePurchase(session: any, env: StripeEnv) {
       stripe_subscription_id: `onetime_${session.id}`,
       stripe_customer_id: typeof session.customer === "string" ? session.customer : session.customer?.id,
       product_id: "slainte_lifetime",
-      price_id: "slainte_lifetime_39",
+      price_id: LIFETIME_PRICE_ID,
       status: "active",
       current_period_start: new Date().toISOString(),
       current_period_end: null,
@@ -96,6 +100,22 @@ async function handleLifetimePurchase(session: any, env: StripeEnv) {
     },
     { onConflict: "stripe_subscription_id" },
   );
+}
+
+/** A lifetime payment refunded in full: the membership it bought ends, and its place in the offer reopens. */
+async function handleRefund(charge: any, env: StripeEnv) {
+  if (!charge?.refunded) return;
+  const paymentIntent = typeof charge.payment_intent === "string" ? charge.payment_intent : charge.payment_intent?.id;
+  if (!paymentIntent) return;
+  const sessions = await createStripeClient(env).checkout.sessions.list({ payment_intent: paymentIntent, limit: 1 });
+  const session = sessions.data[0];
+  if (!session || session.mode !== "payment") return;
+  const { error } = await getSupabase()
+    .from("subscriptions")
+    .update({ status: "refunded", updated_at: new Date().toISOString() })
+    .eq("stripe_subscription_id", `onetime_${session.id}`)
+    .eq("environment", env);
+  if (error) throw error;
 }
 
 async function handleWebhook(req: Request, env: StripeEnv) {
@@ -120,6 +140,9 @@ async function handleWebhook(req: Request, env: StripeEnv) {
     }
     case "checkout.session.async_payment_succeeded":
       await handleLifetimePurchase(event.data.object, env);
+      break;
+    case "charge.refunded":
+      await handleRefund(event.data.object, env);
       break;
     default:
       console.log("Unhandled event:", event.type);

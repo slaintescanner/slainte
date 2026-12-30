@@ -57,6 +57,7 @@ const submitSchema = z.object({
       fibre100g: z.number().optional(),
       protein100g: z.number().optional(),
       salt100g: z.number().optional(),
+      servingSize: z.string().trim().max(60).optional(),
     })
     .optional(),
   source: z.enum(["community", "label_photo"]).optional(),

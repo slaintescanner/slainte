@@ -117,6 +117,19 @@ export default function ShopsScreen() {
         </View>
         <Text className="text-[17px] font-extrabold text-primary">Same shop. Same basket.</Text>
         <View className="h-hairline bg-border" />
+        <View
+          accessible
+          accessibilityLabel="Browse Web, coming soon"
+          className="min-h-[52px] flex-row items-center gap-item rounded-full border border-primary px-inset opacity-60"
+        >
+          <SymbolView
+            {...symbolProps("arrow.up.right.square", { android: "open_in_new" })}
+            tintColor={c.foreground}
+            size={20}
+          />
+          <Text className="flex-1 text-[17px] font-semibold text-foreground">Browse Web</Text>
+          <Text className="text-[13px] text-muted-foreground">Coming soon</Text>
+        </View>
       </View>
     </ScrollView>
   );

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { labelSubmission } from "./labelSubmission";
+import { labelDeclarations, labelSubmission } from "./labelSubmission";
 
 test("a label photo saves only the figures it showed", () => {
   const out = labelSubmission("5060486266357", {
@@ -21,4 +21,17 @@ test("a label photo never invents a name or an ingredient list", () => {
   assert.equal(out.name, "This product");
   assert.equal(out.ingredientsText, undefined);
   assert.equal(out.brand, undefined);
+});
+
+test("a new barcode keeps the serving and allergens its label photo showed", () => {
+  const label = { productName: "Oat Bar", allergensContains: ["Oats", "Milk"], allergensTraces: ["Nuts"], servingSize: "1 bar (40 g)", per100g: { sugars: 18 } };
+  assert.equal(labelSubmission("5060486266357", label).nutriments?.servingSize, "1 bar (40 g)");
+  const kept = labelDeclarations("5060486266357", label);
+  assert.deepEqual(kept?.["allergens_tags"], ["en:oats", "en:milk"]);
+  assert.deepEqual(kept?.["traces_tags"], ["en:nuts"]);
+  assert.equal(kept?.["serving_size"], "1 bar (40 g)");
+});
+
+test("a label that declared nothing extra writes no declarations", () => {
+  assert.equal(labelDeclarations("5060486266357", { per100g: { sugars: 2 } }), null);
 });

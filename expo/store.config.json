@@ -4,8 +4,8 @@
     "info": {
       "en-US": {
         "title": "Sláinte: Barcode Scanner",
-        "subtitle": "Food & Product Ingredient Chec",
-        "description": "See what's in the products you buy.\n\nPoint your phone at a barcode and Sláinte does the rest. Scan food, supplements and personal care items, and get a clear look at what's inside before you put it in your basket or your body.\n\nEvery scan lands in your history, so you can come back to a product whenever you like. Can't scan it? Search by name, such as \"Ballymaloe mayo\" or \"kombucha\".\n\nFind a better choice. When a product scores low, Sláinte suggests better alternatives from its catalogue, so a swap is only a tap away.\n\nWorth knowing notes on each product put the important details up front.\n\nSláinte+ adds more depth:\n- Better Swaps for the products you've scanned\n- Deeper Insights, including your scans by score band, your most-scanned shelves and your lowest-scoring products\n\nYour account is yours to manage, including deleting it from within the app.\n\nScan smarter. Shop with clarity.",
+        "subtitle": "Scan food, skincare and more",
+        "description": "See what's in the products you buy.\n\nPoint your phone at a barcode and Sláinte gives it a score from 0 to 100, with the reasons behind it. It works on food, drinks, supplements, skincare and household products.\n\nEvery scan lands in your history, so you can come back to a product whenever you like. Can't scan it? Search by name, such as \"Ballymaloe mayo\" or \"kombucha\". If a product is new to Sláinte, photograph its label and it is scored on the spot.\n\nFind a better choice. When a product scores low, Sláinte suggests a higher-scoring alternative of the same kind, with Irish products first where there is a good one.\n\nYou need a free account to use Sláinte, so your scans follow you between your phone and the website. You can delete your account at any time from inside the app.\n\nSome product data comes from Open Food Facts, under the Open Database Licence.",
         "keywords": [
           "nutrition",
           "grocery",
@@ -17,7 +17,7 @@
           "score",
           "swap",
           "shopping",
-          "diet"
+          "ingredients"
         ],
         "promoText": ""
       }

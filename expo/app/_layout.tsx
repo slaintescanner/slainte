@@ -20,7 +20,8 @@ import { ExpandHost } from "../components/ui/ExpandCard";
 import { useAppearance } from "../lib/appearance";
 import { launchScreen } from "../lib/launch";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
-import { useSession } from "../lib/supabase-auth";
+import { PUBLIC_CORE_RELEASE } from "../lib/release";
+import { useWho } from "../lib/who";
 import { navigationThemes, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 // Defines the walk recorder's background task as the app loads, so readings reach it after the phone closed Sláinte.
@@ -64,8 +65,8 @@ export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
   // The saved session decides what opens, so no screen is offered until it has been read.
-  const { session, loading } = useSession();
-  const launch = launchScreen({ checking: loading, signedIn: !!session });
+  const { userId, loading } = useWho();
+  const launch = launchScreen({ checking: loading, signedIn: !!userId });
   const signedIn = launch === "home";
 
   const { appearance, loaded: appearanceRead } = useAppearance();
@@ -111,13 +112,14 @@ export default function RootLayout() {
                           <Stack.Screen name="settings" />
                           <Stack.Screen name="product/[barcode]" />
                           <Stack.Screen name="alternatives/[barcode]" />
-                          <Stack.Protected guard={false}>
                           <Stack.Screen name="plus/index" />
                           <Stack.Screen name="plus/insights" />
                           <Stack.Screen name="plus/swaps" />
                           <Stack.Screen name="plus/macros" />
                           <Stack.Screen name="plus/steps" />
-                          <Stack.Screen name="walk" />
+                          {/* Walking stays out of the public release until it has passed on a real phone. */}
+                          <Stack.Protected guard={!PUBLIC_CORE_RELEASE}>
+                            <Stack.Screen name="walk" />
                           </Stack.Protected>
                           <Stack.Screen name="shop/[id]" />
                           <Stack.Screen

@@ -55,6 +55,12 @@ export function claimLegacyScans(ownerId: string) {
   emit();
 }
 
+/** Forgets every scan kept on this phone, for sign-out and account deletion. */
+export function clearScans() {
+  scans = [];
+  emit();
+}
+
 export function removeScan(barcode: string): SavedScan | undefined {
   const removed = scans.find((s) => s.barcode === barcode);
   scans = scans.filter((s) => s.barcode !== barcode);

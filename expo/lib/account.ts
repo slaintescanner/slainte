@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useSyncExternalStore } from "react";
 
 import { type GetMeOutput, getMe } from "./api.gen";
-import { useSession } from "./supabase-auth";
+import { useWho } from "./who";
 
 export type Membership = GetMeOutput;
 
@@ -39,8 +39,7 @@ function subscribe(listener: () => void) {
 
 /** Who is signed in on this phone and whether they have Sláinte+, checked by the server. */
 export function useAccount() {
-  const { session, loading } = useSession();
-  const userId = session?.user.id ?? null;
+  const { userId, email, loading } = useWho();
   const snapshot = useSyncExternalStore(subscribe, () => cached, () => cached);
   const didFail = useSyncExternalStore(subscribe, () => failed, () => failed);
   const membership = userId && snapshot?.userId === userId ? snapshot.membership : null;
@@ -64,7 +63,7 @@ export function useAccount() {
     loading,
     signedIn: !!userId,
     userId,
-    email: session?.user.email ?? null,
+    email,
     membership,
     /** True while a signed-in person's membership is still being checked. */
     membershipLoading: !!userId && membership === null && !didFail,

@@ -9,8 +9,20 @@ type Db = SupabaseClient<Database>;
  * Saves one scan for a signed-in person. `supabase` acts as that person, so
  * row-level security applies. Shared by the site and the phone app.
  */
-export async function saveScanFor(supabase: Db, userId: string, rawBarcode: string) {
+/**
+ * When a scan counts as having happened. A phone that was offline sends its own time later; a time in
+ * the future, unreadable, or older than 90 days is not trusted and becomes now.
+ */
+export function scanTime(scannedAt: string | undefined, now = Date.now()): Date {
+  const at = scannedAt ? Date.parse(scannedAt) : Number.NaN;
+  if (!Number.isFinite(at) || at > now + 5 * 60 * 1000 || at < now - 90 * 24 * 60 * 60 * 1000) return new Date(now);
+  return new Date(Math.min(at, now));
+}
+
+export async function saveScanFor(supabase: Db, userId: string, rawBarcode: string, scannedAt?: string) {
     const barcode = normalizeBarcode(rawBarcode);
+    const at = scanTime(scannedAt);
+    const SIX_HOURS = 6 * 60 * 60 * 1000;
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     const cached = await supabaseAdmin
@@ -35,21 +47,24 @@ export async function saveScanFor(supabase: Db, userId: string, rawBarcode: stri
 
     // Reading the label right after scanning the same pack is one visit, not two,
     // so refresh the recent entry instead of adding a second history row.
-    const sinceIso = new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString();
+    // The window sits around the scan's own time, so a scan sent late (or sent twice) still lands on its row.
     const recent = await supabase
       .from("scans")
-      .select("id")
+      .select("id, created_at")
       .eq("user_id", userId)
       .eq("barcode", barcode)
-      .gte("created_at", sinceIso)
+      .gte("created_at", new Date(at.getTime() - SIX_HOURS).toISOString())
+      .lte("created_at", new Date(at.getTime() + SIX_HOURS).toISOString())
       .order("created_at", { ascending: false })
       .limit(1)
       .maybeSingle();
 
     if (recent.data) {
+      // A late arrival never drags a newer visit back in time.
+      const newest = new Date(Math.max(at.getTime(), Date.parse(recent.data.created_at)));
       const { error } = await supabase
         .from("scans")
-        .update({ ...details, created_at: new Date().toISOString() })
+        .update({ ...details, created_at: newest.toISOString() })
         .eq("id", recent.data.id);
       if (error) throw new Error("Could not save this scan. Please try again.");
       return { ok: true as const };
@@ -59,6 +74,7 @@ export async function saveScanFor(supabase: Db, userId: string, rawBarcode: stri
       user_id: userId,
       barcode,
       ...details,
+      created_at: at.toISOString(),
     });
     if (error) throw new Error("Could not save this scan. Please try again.");
 
