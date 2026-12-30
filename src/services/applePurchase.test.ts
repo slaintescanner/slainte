@@ -46,6 +46,12 @@ test("a test purchase opens the real app for reviewers but lapses, and is never 
   assert.equal(member(rows, NOW + (TEST_PURCHASE_DAYS + 1) * 86400000), false);
 });
 
+test("checking a test purchase again later never moves its end", () => {
+  const first = appleRows(answer(true, [buy("t1", "2027-01-10", true)]), NOW);
+  const later = appleRows(answer(true, [buy("t1", "2027-01-10", true)]), NOW + 20 * 86400000);
+  assert.equal(later?.[0]?.endsAt, first?.[0]?.endsAt);
+});
+
 test("a website test purchase still never opens the live app", () => {
   const row: PurchaseRow = { status: "active", current_period_end: null, product_id: "slainte_lifetime", cancel_at_period_end: false, environment: "sandbox", store: "web" };
   assert.equal(summariseMembership(false, [row], "live", NOW).isMember, false);

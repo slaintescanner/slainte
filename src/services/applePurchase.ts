@@ -44,7 +44,8 @@ export function appleRows(answer: unknown, now = Date.now()): AppleRow[] | null 
     status: entitled && i === 0 ? "active" : "refunded",
     environment: p.test ? "sandbox" : "live",
     startedAt: p.at,
-    endsAt: p.test ? new Date(now + TEST_PURCHASE_DAYS * 86400000).toISOString() : null,
+    // Counted from the day it was bought, so checking again never moves the end. A test purchase with no date has ended.
+    endsAt: p.test ? new Date((p.at ? Date.parse(p.at) : now - TEST_PURCHASE_DAYS * 86400000) + TEST_PURCHASE_DAYS * 86400000).toISOString() : null,
   }));
 }
 

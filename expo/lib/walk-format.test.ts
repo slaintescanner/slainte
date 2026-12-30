@@ -1,10 +1,12 @@
 import { expect, test } from "bun:test";
 
-import { dayText, defaultTitle, kmText, minutesText, paceText } from "./walk-format";
+import { dayText, defaultTitle, kmText, minutesText, paceText, stepsText } from "./walk-format";
 
 test("walking figures read the way people say them", () => {
   expect(kmText(12_440)).toBe("12.4 km");
   expect(kmText(0)).toBe("0 km");
+  expect(stepsText(45_200)).toBe("59,318");
+  expect(stepsText(0)).toBe("0");
   expect(paceText(1092, 1520)).toBe("11:58 /km");
   expect(paceText(30, 20)).toBe("–");
   expect(minutesText(3360)).toBe("56 min");

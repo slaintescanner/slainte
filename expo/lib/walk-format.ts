@@ -6,6 +6,14 @@ export function kmText(m: number): string {
   return `${(km >= 100 ? Math.round(km) : Math.round(km * 10) / 10).toLocaleString("en-IE", { maximumFractionDigits: 1 })} km`;
 }
 
+/** An average walking stride, in metres. */
+const STRIDE_M = 0.762;
+
+/** "59,318": the steps a walked distance comes to, worked out from an average stride. */
+export function stepsText(m: number): string {
+  return Math.round(Math.max(0, m) / STRIDE_M).toLocaleString("en-IE");
+}
+
 /** "11:58 /km", or a dash before there is enough to say. */
 export function paceText(seconds: number, metres: number): string {
   if (metres < 50 || seconds <= 0) return "–";

@@ -14,7 +14,7 @@ import { useSession } from "@/lib/supabase-auth";
 import { symbolProps } from "@/lib/symbols";
 import { hairline, useThemeColors, walkColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
-import { kmText } from "@/lib/walk-format";
+import { kmText, stepsText } from "@/lib/walk-format";
 import { loadWalks, rememberGoal, useWalks } from "@/lib/walks";
 
 const DAYS = ["M", "T", "W", "T", "F", "S", "S"];
@@ -121,7 +121,7 @@ export default function WalkYou() {
               All-time stats
             </Text>
             <View className={cn(CARD, "gap-item p-inset")} style={{ ...cardEdge, borderColor: c.border }}>
-              <StatRow>{[<Stat key="d" value={kmText(summary.totals.distanceM)} label="Distance" />, <Stat key="w" value={summary.totals.walks.toLocaleString("en-IE")} label="Walks" />]}</StatRow>
+              <StatRow>{[<Stat key="d" value={stepsText(summary.totals.distanceM)} label="Steps taken" />, <Stat key="w" value={summary.totals.walks.toLocaleString("en-IE")} label="Walks" />]}</StatRow>
               <StatRow>
                 {[
                   <Stat key="c" value={`${summary.totals.counties.filter((n) => irish.includes(n)).length} / ${irish.length}`} label="Irish counties visited" />,
