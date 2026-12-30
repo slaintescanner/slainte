@@ -24,7 +24,7 @@ import { useSession } from "../lib/supabase-auth";
 import { navigationThemes, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 // Defines the walk recorder's background task as the app loads, so readings reach it after the phone closed Sláinte.
-import "../lib/walk-session";
+
 
 // Only Quick view has a document; the phone's type check has no DOM types.
 declare const document: {
@@ -111,12 +111,14 @@ export default function RootLayout() {
                           <Stack.Screen name="settings" />
                           <Stack.Screen name="product/[barcode]" />
                           <Stack.Screen name="alternatives/[barcode]" />
+                          <Stack.Protected guard={false}>
                           <Stack.Screen name="plus/index" />
                           <Stack.Screen name="plus/insights" />
                           <Stack.Screen name="plus/swaps" />
                           <Stack.Screen name="plus/macros" />
                           <Stack.Screen name="plus/steps" />
                           <Stack.Screen name="walk" />
+                          </Stack.Protected>
                           <Stack.Screen name="shop/[id]" />
                           <Stack.Screen
                             name="shop-check"

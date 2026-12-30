@@ -4,7 +4,7 @@ import { Image } from "expo-image";
 import { useIsFocused } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { useEffect, useRef, useState } from "react";
-import { Platform, Pressable, Text, View } from "react-native";
+import { Linking, Platform, Pressable, Text, View } from "react-native";
 
 import { Button } from "@/components/ui/Button";
 import { type GetProductOutput, scoreLabelPhotos } from "@/lib/api.gen";
@@ -78,7 +78,7 @@ function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; on
             : "Camera access is off for Sláinte. Turn it on in Settings to photograph the label."
         }
       >
-        {permission.canAskAgain ? <Button onPress={() => void request()}>Continue</Button> : null}
+        {permission.canAskAgain ? <Button onPress={() => void request()}>Continue</Button> : <Button onPress={() => void Linking.openSettings()}>Open Settings</Button>}
       </Panel>
     );
   }
@@ -209,9 +209,12 @@ function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; on
       {error ? <Text className="text-[15px] font-semibold text-destructive">{error}</Text> : null}
 
       {photos.length > 0 ? (
+        <View className="gap-item">
+        <Text className="text-[15px] text-muted-foreground">Your selected photos will be sent to an AI service to read the label. Keep personal details out of the pictures.</Text>
         <Button disabled={busy !== null} className={busy ? "opacity-60" : ""} onPress={() => void read()}>
           {busy === "reading" ? "Reading the label, a few seconds" : "Score it"}
         </Button>
+        </View>
       ) : null}
       {frontStep || !full ? (
         <Button
@@ -222,6 +225,7 @@ function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; on
         >
           {frontStep ? "Take front photo" : photos.length === 0 ? "Take label photo" : shooting ? "Take photo" : "Add another photo"}
         </Button>
+        </View>
       ) : null}
       {frontStep ? (
         <Button variant="ghost" disabled={busy !== null} onPress={() => setSkipped(true)}>

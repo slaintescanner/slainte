@@ -1,4 +1,12 @@
-# Roadmap
+# Current release work
+
+- [ ] Prepare free iOS 1.0: sign-in and privacy links, reliable scan retries/history, complete account deletion, score/search/alternatives regression fixes, hide unavailable and member features from new native release.
+- [ ] Harden payment checkout and membership checks in code only. No live prices or provider changes.
+- [ ] Draft App Store listing and privacy disclosures; verify preview and simulator where possible. Real Apple sign-in/camera and submission require reviewed TestFlight build and owner QA.
+- [ ] Lifetime 1.1: waits on offer decisions, provider setup, purchase-library build proof, licence clearance and offline QA. No production migration or sale activation.
+
+## Earlier work
+
 
 - [x] Phone app brought in line with the site: product screen now leads with the score and one-liner, then macros, summary, What's inside (per 100 g, per serving or the whole can), Why this score and one best swap with its points gain; colours match the site in light and are neutral charcoal in dark; Settings has Light, Dark and Phone; scanned products reopen at once from the phone; scan search forgives accents, apostrophes and slipped letters. Checked in Quick view against the updated backend; not seen on a phone. Needs the website published, then a new phone build.
 - [ ] Not built from the improvement list: framing guides on the label camera, and an automatic shutter. Offered to the owner.

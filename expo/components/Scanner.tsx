@@ -2,7 +2,7 @@ import { requireOptionalNativeModule } from "expo";
 import { useIsFocused } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { useRef } from "react";
-import { Platform, Text, View } from "react-native";
+import { Linking, Platform, Text, View } from "react-native";
 
 import { Button } from "@/components/ui/Button";
 import { success } from "@/lib/haptics";
@@ -48,7 +48,7 @@ function Live({ onScan }: { onScan: (barcode: string) => void }) {
           <Button className="bg-[#79d32f] active:bg-[#6cc226]" onPress={() => void request()}>
             Continue
           </Button>
-        ) : null}
+        ) : <Button onPress={() => void Linking.openSettings()}>Open Settings</Button>}
       </Panel>
     );
   }

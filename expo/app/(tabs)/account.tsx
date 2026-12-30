@@ -84,23 +84,7 @@ function SignedIn({ email }: { email: string | null }) {
       <ScreenTitle title="Account" lead={email ?? undefined} />
       <View className="mx-margin mb-group overflow-hidden rounded-card bg-card">
         <MenuRow label="Dashboard" onPress={() => router.navigate("/")} />
-        <MenuRow label="History" onPress={() => router.push("/history")} />
-        <MenuRow
-          label="Sláinte+"
-          detail={membershipLoading ? undefined : membership?.isMember ? "Member" : "Not a member"}
-          onPress={() => router.push("/plus")}
-          last
-        />
-      </View>
-      {/* The tools that come with Sláinte+. Each screen checks membership itself. */}
-      <Text accessibilityRole="header" className="mx-margin mb-item px-inset text-[15px] font-semibold text-muted-foreground">
-        Member tools
-      </Text>
-      <View className="mx-margin mb-group overflow-hidden rounded-card bg-card">
-        <MenuRow label="Calorie and macro calculator" onPress={() => router.push("/plus/macros")} />
-        <MenuRow label="Step counter" onPress={() => router.push("/plus/steps")} last={!walking} />
-        {/* Open to the owner's account first; the server decides who sees it. */}
-        {walking ? <MenuRow label="Walking" onPress={() => router.push("/walk")} last /> : null}
+        <MenuRow label="History" onPress={() => router.push("/history")} last />
       </View>
       <View className="mx-margin mb-group gap-item rounded-card bg-card p-inset">
         <Text className="text-[17px] text-foreground">Know someone who’d give Sláinte a go?</Text>

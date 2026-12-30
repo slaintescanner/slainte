@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Sláinte",
+    "name": "Sl\u00e1inte",
     "slug": "p9730cdf0a79d468fb0364e28fd4b99a6",
     "version": "1.0",
     "orientation": "portrait",
@@ -31,15 +31,9 @@
       "expo-font",
       "expo-secure-store",
       [
-        "expo-sensors",
-        {
-          "motionPermission": "Sláinte reads your step count from this phone's motion sensor to show today's steps in the step counter. Your steps stay on this phone."
-        }
-      ],
-      [
         "expo-camera",
         {
-          "cameraPermission": "Sláinte uses the camera to read the barcode or the label on a product so it can show you its score.",
+          "cameraPermission": "Sl\u00e1inte uses the camera to read the barcode or the label on a product so it can show you its score.",
           "microphonePermission": false,
           "recordAudioAndroid": false
         }
@@ -47,19 +41,9 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Sláinte opens your photos so you can pick screenshots of a product to score it, or photos to add to a walk.",
-          "cameraPermission": "Sláinte uses the camera to read the barcode or the label on a product so it can show you its score.",
+          "photosPermission": "Choose screenshots of a product page to read its label and score it.",
+          "cameraPermission": "Sl\u00e1inte uses the camera to read the barcode or the label on a product so it can show you its score.",
           "microphonePermission": false
-        }
-      ],
-      [
-        "expo-location",
-        {
-          "locationWhenInUsePermission": "Sláinte reads where this phone is while you record a walk, including while the phone is locked or Sláinte is in the background, to draw the walk on your map and work out its distance.",
-          "locationAlwaysAndWhenInUsePermission": "Sláinte reads where this phone is while you record a walk, including while the phone is locked or Sláinte is in the background, to draw the walk on your map and work out its distance.",
-          "isIosBackgroundLocationEnabled": true,
-          "isAndroidBackgroundLocationEnabled": false,
-          "isAndroidForegroundServiceEnabled": true
         }
       ]
     ],

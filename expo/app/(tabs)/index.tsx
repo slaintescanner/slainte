@@ -113,25 +113,6 @@ export default function HomeScreen() {
     </View>
   );
 
-  // Opens the same chat as the Agent tab.
-  const assistant = (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel="Ask Sláinte. Coming soon"
-      onPress={() => router.navigate("/agent")}
-      className="mx-margin mt-group flex-row items-center gap-item rounded-card bg-muted p-inset active:opacity-70"
-    >
-      <View className="flex-1 gap-inline">
-        <Text className="text-[17px] font-bold text-foreground">Ask Sláinte</Text>
-        <Text className="text-[15px] text-muted-foreground" style={{ lineHeight: 20 }}>
-          Ask about a scan or plan your weekly shop.
-        </Text>
-        <Text className="pt-inline text-[15px] font-semibold text-primary">Coming soon</Text>
-      </View>
-      <SymbolView {...symbolProps("chevron.right", { android: "chevron_right" })} tintColor={c.mutedForeground} size={16} />
-    </Pressable>
-  );
-
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
       <FlatList
@@ -141,7 +122,6 @@ export default function HomeScreen() {
         renderItem={({ item }) => <ScanCard scan={item} onRemove={remove} />}
         ListHeaderComponent={header}
         ListEmptyComponent={empty}
-        ListFooterComponent={term ? undefined : assistant}
         contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"

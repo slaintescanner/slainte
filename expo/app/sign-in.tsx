@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/Input";
 import { lovable, NativeSignInError } from "@/integrations/lovable";
 import { supabase } from "@/integrations/supabase/client";
 import { readable } from "@/lib/layout";
-import { appLinks } from "@/lib/links";
+import { openLink, appLinks } from "@/lib/links";
 import { signIn, signUp } from "@/lib/supabase-auth";
 import { useThemeColors } from "@/lib/theme";
 
@@ -87,6 +87,10 @@ function SignInForm({ initial }: { initial: Mode }) {
     <View>
       <ScreenTitle title={title} lead={lead} />
       <View className="mx-margin gap-item rounded-[28px] bg-card p-margin">
+        <View className="flex-row gap-item">
+          <Button variant="ghost" className="flex-1" onPress={() => void openLink("privacy")}>Privacy policy</Button>
+          <Button variant="ghost" className="flex-1" onPress={() => void openLink("terms")}>Terms</Button>
+        </View>
         <Input
           value={email}
           onChangeText={setEmail}

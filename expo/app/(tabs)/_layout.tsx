@@ -7,6 +7,7 @@ import { tabs } from "@/lib/tabs";
 export default function TabsLayout() {
   return (
     <Tabs screenOptions={{ headerShown: false }} tabBar={(props) => <AppTabBar {...props} />}>
+      <Tabs.Protected guard={false}><Tabs.Screen name="agent" /></Tabs.Protected>
       {tabs.map((tab) => (
         <Tabs.Screen key={tab.name} name={tab.name} options={{ title: tab.title }} />
       ))}
