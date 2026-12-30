@@ -2,14 +2,14 @@
 
 ## Verdict
 
-**Not ready to submit.** Nothing found needs a rebuild, but seven of ten areas fail. I recommend two releases:
+**Not ready to submit.** Nothing needs starting over, but eight of ten areas fail. I recommend two releases:
 
 1. **1.0, free.** Scanning, scores, alternatives, history. No Sláinte+ screens at all.
 2. **1.1, the launch offer.** Lifetime purchase, Restore Purchases, Offline Scanning, Deeper Insights, Better Swaps, calculator, steps.
 
 Why split: Apple lets an app unlock something bought on a website only if it is [also sold inside the app](https://apple-docs.everest.mt/docs/app-store-review/3.1.3(b)/). No Apple purchase exists yet, so showing Sláinte+ in 1.0 risks rejection.
 
-**What I could not test:** the app on an iPhone. The simulator is locked in Plan mode, so the results below come from the code, the live website, the database, App Store Connect and Quick view. Real iPhone behaviour is unverified, and testing it is step 5.
+**What I could not test:** the app on an iPhone. The simulator is locked in Plan mode, so the results below come from the code, the live website, the database, App Store Connect and Quick view. Real iPhone behaviour is unverified and must be tested before submission.
 
 ## Part 1: iPhone release audit
 
@@ -18,7 +18,7 @@ Why split: Apple lets an app unlock something bought on a website only if it is 
 | Sign-in | FAIL | Email, Google and Apple are switched on, and the signed-out guard works. No account has ever been created with Apple (128 email, 63 Google, 0 Apple). With no signal and a sign-in over about an hour old, the app shows Welcome as if signed out. Sign-up has no Privacy or Terms links. |
 | Scan and search | FAIL | Live lookups answered in 0.1 to 1.7 seconds and an unknown barcode was handled properly. "Tayto" lists "158" and "aburger" near the top. A slow request has no time limit of its own. With the camera refused, there is no button to phone Settings. |
 | Product scores | PASS, with fixes | 528 checks pass and 3 older food examples fail. Some lines show foreign words, such as "Céréale and sucre in this one". |
-| Missing-product recovery | PASS in code | The photo steps, retry messages and saving are in place. The camera part needs an iPhone. |
+| Missing-product recovery | PASS, with a fix | The photo steps, retry messages and saving are in place. A brand new product loses the allergens and serving size read off its pack. The camera part needs an iPhone. |
 | Alternatives | FAIL | Of 872 products scanned by people other than you, 281 are ready for alternatives. Beanz sits on the "Tomato sauce" shelf and Mars has no shelf. |
 | History sync | FAIL | A scan that fails to save stays on the phone and is never sent again. A scan deleted on the website can reappear on the phone. |
 | Account deletion | FAIL | Assistant chats, assistant memories and shopping lists stay on the server. Scans and calculator details stay on the phone. A renewing yearly member is refused until they cancel by email link. |
@@ -30,7 +30,7 @@ Why split: Apple lets an app unlock something bought on a website only if it is 
 
 1. **Sign-in:** keep people signed in without signal, add Privacy and Terms links, prove Apple sign-in on an iPhone.
 2. **Scan and search:** add a time limit with a retry, an "Open Settings" button, and put exact brand matches with a score first.
-3. **Scores:** settle the 3 failing examples one by one, without changing a score just to pass a check. Stop foreign label words reaching the line.
+3. **Scores:** settle the 3 failing examples one by one, without changing a score just to pass a check. Stop foreign label words reaching the line. Keep allergens and serving size when a new product is photographed.
 4. **Alternatives:** correct the shelves for the most-scanned products, starting with beans and chocolate bars. Show nothing when there is no fair match.
 5. **History:** queue failed saves and send them later with their original time. Make deletions apply everywhere.
 6. **Deletion:** remove everything listed above from server and phone. Stop a yearly renewal as part of deletion. Test the Apple disconnect step.
@@ -107,7 +107,7 @@ I will use the first option unless you say otherwise.
 2. **Yearly plans:** stop selling them when the lifetime offer opens, or keep both?
 3. **The cap:** 1,000 paid places with gifts not counted, or gifts included?
 
-Approving this plan starts the 1.0 fixes only. Part 2 waits for your answers.
+Approving this plan starts the 1.0 and purchase security fixes, with nothing published. The rest of Part 2 waits for your answers.
 
 ## Technical details
 
