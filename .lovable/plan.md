@@ -4,8 +4,8 @@
 
 **Not ready to submit.** Nothing needs starting over, but eight of ten areas fail. I recommend two releases:
 
-1. **1.0, free.** Scanning, scores, alternatives, history. No Sláinte+ screens at all.
-2. **1.1, the launch offer.** Lifetime purchase, Restore Purchases, Offline Scanning, Deeper Insights, Better Swaps, calculator, steps.
+1. **1.0, free.** Scanning, scores, alternatives, history. No Sláinte+ screens.
+2. **1.1, the launch offer.** Lifetime purchase, Offline Scanning, Deeper Insights, Better Swaps, calculator, steps.
 
 Why split: Apple lets an app unlock something bought on a website only if it is [also sold inside the app](https://apple-docs.everest.mt/docs/app-store-review/3.1.3(b)/). No Apple purchase exists yet, so showing Sláinte+ in 1.0 risks rejection.
 
@@ -24,18 +24,18 @@ Why split: Apple lets an app unlock something bought on a website only if it is 
 | Account deletion | FAIL | Assistant chats, assistant memories and shopping lists stay on the server. Scans and calculator details stay on the phone. A renewing yearly member is refused until they cancel by email link. |
 | Permissions and privacy | FAIL | The app asks for background location for Walking, which the public cannot open. The policy omits Apple sign-in, body details, steps, walks, shop-page reading and AI label reading. |
 | Unavailable functions | FAIL | "Coming soon" shows on the Agent tab, Browse Web, Offline Scanning and AI Shopping Assistance. |
-| App Store listing | FAIL | The name is "Trysláinte". Description, screenshots, category, age rating, support and privacy addresses, and review contact are empty. The drafted subtitle is cut off at "Ingredient Chec". Build 12 is attached; build 13 is newest. |
+| App Store listing | FAIL | The name is "Trysláinte". Description, screenshots, category, age rating, support and privacy links and review contact are empty. The drafted subtitle is cut off. Build 12 is attached; 13 is newest. |
 
 ### Fixes for 1.0
 
 1. **Sign-in:** keep people signed in without signal, add Privacy and Terms links, prove Apple sign-in on an iPhone.
 2. **Scan and search:** add a time limit with a retry, an "Open Settings" button, and put exact brand matches with a score first.
 3. **Scores:** settle the 3 failing examples without changing a score just to pass a check. Stop foreign label words reaching the line. Keep allergens and serving size when a new product is photographed.
-4. **Alternatives:** correct the shelves for the most-scanned products, starting with beans and chocolate bars. Show nothing when there is no fair match.
+4. **Alternatives:** correct the shelves for the most-scanned products, starting with beans and chocolate bars.
 5. **History:** queue failed saves and send them later with their original time. Make deletions apply everywhere.
 6. **Deletion:** clear everything above from server and phone, stop any yearly renewal, test the Apple disconnect step.
 7. **Remove from 1.0:** Agent tab, Browse Web, Sláinte+ and member tools, Walking, and the location and motion permissions. Saved data and memberships stay.
-8. **Privacy:** update the policy, fill in Apple's privacy answers, and tell people before a label photo goes to an AI service, since Apple [requires clear disclosure and permission](https://developer.apple.com/news/?id=ey6d8onl) when personal data is shared with one.
+8. **Privacy:** update the policy, fill in Apple's privacy answers, and tell people before a label photo goes to an AI service, since Apple [requires permission](https://developer.apple.com/news/?id=ey6d8onl) when personal data is shared with one.
 9. **Credits:** add the missing Open Food Facts credit.
 10. **Listing:** rename to Sláinte, complete the listing, add screenshots, and give Apple a review login.
 
@@ -50,7 +50,7 @@ Why split: Apple lets an app unlock something bought on a website only if it is 
 | Existing memberships | PASS | One gifted lifetime member and your admin account, both kept. No paid purchase on record. |
 | Price | FAIL | The website says €39, not €39.99, and sells yearly plans from €9 to €30 beside it. |
 | 1,000 cap | FAIL | There is no cap or counter anywhere. |
-| Purchase security | FAIL | Checkout trusts the account and test or live setting sent by the browser. The phone counts test purchases as real membership. I could not confirm whether test payments are on. |
+| Purchase security | FAIL | Checkout trusts the account and test or live setting sent by the browser. The phone counts test purchases as real membership. I could not confirm if test payments are on. |
 | Refunds | FAIL | A refunded lifetime purchase would keep access. |
 | Deeper Insights, Better Swaps | PASS in code | Both are checked on the server. Better Swaps inherits the shelf gaps above. |
 | Offline Scanning | FAIL | Not built, yet the website lists it as a feature. |
@@ -73,7 +73,7 @@ Why split: Apple lets an app unlock something bought on a website only if it is 
 ### Offline Scanning
 
 - **Contents:** about 53,500 already scored products from the open product databases, roughly 3 MB before compression, without photos.
-- **Left out:** the 6,701 reviewed labels collected mostly from shop listings, and products found by web search. No licence to redistribute them is on record.
+- **Left out:** 6,701 labels collected almost entirely from SuperValu's website, and products found by web search. I found no licence to redistribute them.
 - **Versions:** each has a number, date and checksum, and replaces the old one only once complete.
 - **In use:** offline scores show their download date. Unknown barcodes are looked up when signal returns. Each scan syncs once, at its real time.
 - **Licence point to settle first:** Open Food Facts requires [credit and that combined databases are released openly too](https://support.openfoodfacts.org/help/en-gb/12-api-data-reuse/94-are-there-conditions-to-use-the-api). That may include our scores. Ask them in writing first.
@@ -93,7 +93,7 @@ Why split: Apple lets an app unlock something bought on a website only if it is 
 
 **Needs a later build (1.1)**
 - The lifetime purchase, shared cap, Offline Scanning and member screens. Apple requires the [first purchase to go in with a new app version](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-in-app-purchase/).
-- Walking, after it passes. The AI add-on is separate again.
+- Walking, after it passes. The AI add-on comes separately.
 
 **Locked until you review:** live payments, prices, website publishing, App Store submission.
 
@@ -109,12 +109,12 @@ Approving this plan starts the 1.0 and purchase security fixes, with nothing pub
 
 ## Technical details
 
-- **Offline sign-out:** `useSession` treats a failed token refresh as no session. Keep the stored identity on network errors only.
+- **Offline sign-out:** `useSession` treats a failed refresh as no session; keep the identity on network errors.
 - **Scan queue:** optional `clientId` and `scannedAt` on `saveMyScan`, unique per user.
 - **Deletion:** `assistant_messages`, `assistant_memories` and `shopping_list_items` have no account foreign key. Clear them and `staged_products.submitted_by` in `deleteMyAccount`, and wipe account-owned device keys.
-- **Checkout:** require sign-in in `createCheckoutSession`, take user, email and environment from the server, allow only known prices, and handle refunds in the webhook. The webhook currently records any one-off payment as lifetime.
-- **Entitlements:** one shared access check, live environment only, replacing the four separate ones. Add a purchases table (source, product, environment, unique transaction id, status) and a slot-hold table with an atomic claim.
-- **Apple:** `react-native-purchases@11.1.1`, non-consumable product, Family Sharing off, signed-in user id as the RevenueCat user id, authenticated webhook plus a server re-check.
+- **Checkout:** require sign-in in `createCheckoutSession`, set user, email and environment on the server, allow known prices only, handle refunds. The webhook now records any one-off payment as lifetime.
+- **Entitlements:** one live-only access check replacing the four separate ones; a purchases table with unique transaction ids; an atomic slot claim.
+- **Apple:** `react-native-purchases@11.1.1`, non-consumable, Family Sharing off, account id as RevenueCat user id, authenticated webhook plus server re-check.
 - **Offline store:** `expo-sqlite`, re-scored when each version is made, member-only short-lived link.
-- **1.0 native config:** remove the location and motion plugins and background task import; reword the photo permission.
-- **Tests:** queued scans, deletion, access by environment, simultaneous claims on slot 1,000, refunds.
+- **1.0 config:** drop the location and motion plugins and background task; reword the photo permission.
+- **Tests:** queued scans, deletion, access by environment, claims on the last slot, refunds.
