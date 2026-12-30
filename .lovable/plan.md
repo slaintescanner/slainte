@@ -16,12 +16,12 @@ Why split: Apple lets an app unlock something bought on a website only if it is 
 | Area | Result | What I found |
 |---|---|---|
 | Sign-in | FAIL | Email, Google and Apple are switched on, but no current account uses Apple (128 email, 63 Google). With no signal and a sign-in over about an hour old, the app shows Welcome as if signed out. Sign-up has no Privacy or Terms links. |
-| Scan and search | FAIL | Live lookups answered in 0.1 to 1.7 seconds and an unknown barcode was handled properly. Searching "Tayto" puts "158" first. Slow requests have no time limit of their own. With the camera refused, nothing links to phone Settings. |
+| Scan and search | FAIL | Live lookups took 0.1 to 1.7 seconds and an unknown barcode was handled properly. Searching "Tayto" puts "158" first. Slow requests have no time limit of their own. With the camera refused, nothing links to phone Settings. |
 | Product scores | PASS, with fixes | 528 checks pass and 3 older food examples fail. Some lines show foreign words, such as "Céréale and sucre in this one". |
 | Missing-product recovery | PASS, with a fix | The photo steps, retry messages and saving are in place. A brand new product loses the allergens and serving size read off its pack. |
 | Alternatives | FAIL | Of 872 products scanned by people other than you, 281 are ready for alternatives. Beanz sits on the "Tomato sauce" shelf and Mars has no shelf. |
 | History sync | FAIL | A scan that fails to save stays on the phone and is never sent again. A scan deleted on the website can reappear on the phone. |
-| Account deletion | FAIL | Assistant chats, assistant memories and shopping lists stay on the server. Scans and calculator details stay on the phone. A renewing yearly member is refused until they cancel by email link. |
+| Account deletion | FAIL | Assistant chats, assistant memories and shopping lists stay on the server. Scans and calculator details stay on the phone. A renewing yearly member must first cancel by email link. |
 | Permissions and privacy | FAIL | The app asks for background location for Walking, which the public cannot open. The policy omits Apple sign-in, body details, steps, walks, shop-page reading and AI label reading. |
 | Unavailable functions | FAIL | "Coming soon" shows on the Agent tab, Browse Web, Offline Scanning and AI Shopping Assistance. |
 | App Store listing | FAIL | The name is "Trysláinte". Description, screenshots, category, age rating, support and privacy links and review contact are empty. The drafted subtitle is cut off. Build 12 is attached; 13 is newest. |
@@ -40,7 +40,7 @@ Why split: Apple lets an app unlock something bought on a website only if it is 
 10. **Listing:** rename to Sláinte, complete the listing, add screenshots, and give Apple a review login.
 
 **Risks**
-- Apple may object to requiring an account before scanning. I would keep your rule and explain it in the review notes.
+- Apple may object to requiring an account before scanning. I would keep your rule and explain it to them.
 - My Shops uses retailers' logos and reads their pages. It stays only if it passes on an iPhone and you are happy with the logo rights.
 
 ## Part 2: Sláinte+ lifetime audit
@@ -112,5 +112,5 @@ I recommend the first option each time. Approving starts the 1.0 and purchase se
 - **Checkout:** require sign-in in `createCheckoutSession`, set user, email and environment on the server, allow known prices only, handle refunds. The webhook now records any one-off payment as lifetime.
 - **Entitlements:** one live-only access check replacing the four separate ones; a purchases table with unique transaction ids; an atomic slot claim.
 - **Apple:** `react-native-purchases@11.1.1`, non-consumable, Family Sharing off, account id as RevenueCat user id, authenticated webhook plus server re-check.
-- **Offline store:** `expo-sqlite`, re-scored when each version is made, member-only short-lived link.
+- **Offline store:** `expo-sqlite`, re-scored per version, member-only link.
 - **Tests:** queued scans, deletion, access rules, last-slot claims, refunds.
