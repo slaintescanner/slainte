@@ -1,6 +1,6 @@
 import { Stack, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AppleButton } from "@/components/AppleButton";
@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/Input";
 import { lovable, NativeSignInError } from "@/integrations/lovable";
 import { supabase } from "@/integrations/supabase/client";
 import { readable } from "@/lib/layout";
-import { openLink, appLinks } from "@/lib/links";
+import { appLinks } from "@/lib/links";
 import { signIn, signUp } from "@/lib/supabase-auth";
 import { useThemeColors } from "@/lib/theme";
 
@@ -136,14 +136,6 @@ function SignInForm({ initial }: { initial: Mode }) {
         <Button variant="ghost" onPress={() => (setMode(mode === "signin" ? "signup" : "signin"), setNote(null))}>
           {mode === "signin" ? "New here? Create an account" : "Already have an account? Sign in"}
         </Button>
-      </View>
-      <View className="mt-item flex-row items-center justify-center gap-inset">
-        <Pressable accessibilityRole="link" onPress={() => void openLink("privacy")} className="min-h-[44px] min-w-[44px] items-center justify-center active:opacity-60">
-          <Text className="text-[13px] text-muted-foreground">Privacy</Text>
-        </Pressable>
-        <Pressable accessibilityRole="link" onPress={() => void openLink("terms")} className="min-h-[44px] min-w-[44px] items-center justify-center active:opacity-60">
-          <Text className="text-[13px] text-muted-foreground">Terms</Text>
-        </Pressable>
       </View>
     </View>
   );

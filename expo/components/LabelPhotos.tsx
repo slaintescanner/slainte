@@ -209,12 +209,9 @@ function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; on
       {error ? <Text className="text-[15px] font-semibold text-destructive">{error}</Text> : null}
 
       {photos.length > 0 ? (
-        <View className="gap-item">
-        <Text className="text-center text-[13px] text-muted-foreground">Photos are read by an AI service.</Text>
         <Button disabled={busy !== null} className={busy ? "opacity-60" : ""} onPress={() => void read()}>
           {busy === "reading" ? "Reading the label, a few seconds" : "Score it"}
         </Button>
-        </View>
       ) : null}
       {frontStep || !full ? (
         <Button

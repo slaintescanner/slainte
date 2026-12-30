@@ -11,7 +11,6 @@ import { readable } from "@/lib/layout";
 import { type AppLink, openLink } from "@/lib/links";
 import { useThemeColors } from "@/lib/theme";
 
-const OPEN_FOOD_FACTS = "https://world.openfoodfacts.org";
 const INSTAGRAM = "https://www.instagram.com/slainte_scanner/";
 
 // Light or dark, help pages and Sláinte's Instagram, reached from the gear on Account.
@@ -84,16 +83,6 @@ export default function SettingsScreen() {
           {/* Leaves the app for Instagram, and only on a tap. */}
           <MenuRow label="Follow Sláinte on Instagram" onPress={() => void Linking.openURL(INSTAGRAM).catch(failed)} last />
         </View>
-        {/* The open database's licence asks for this credit wherever its data is shown. */}
-        <Pressable
-          accessibilityRole="link"
-          onPress={() => void Linking.openURL(OPEN_FOOD_FACTS).catch(failed)}
-          className="mx-margin mt-item min-h-[44px] justify-center px-inset active:opacity-60"
-        >
-          <Text className="text-[13px] text-muted-foreground" style={{ lineHeight: 18 }}>
-            Some product data comes from Open Food Facts, under the Open Database Licence.
-          </Text>
-        </Pressable>
       </ScrollView>
     </>
   );
