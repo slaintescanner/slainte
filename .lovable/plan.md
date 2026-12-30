@@ -16,7 +16,7 @@ Why split: Apple lets an app unlock something bought on a website only if it is 
 | Area | Result | What I found |
 |---|---|---|
 | Sign-in | FAIL | Email, Google and Apple are switched on, but no current account uses Apple (128 email, 63 Google). With no signal and a sign-in over about an hour old, the app shows Welcome as if signed out. Sign-up has no Privacy or Terms links. |
-| Scan and search | FAIL | Live lookups answered in 0.1 to 1.7 seconds and an unknown barcode was handled properly. "Tayto" lists "158" and "aburger" near the top. A slow request has no time limit of its own. With the camera refused, there is no button to phone Settings. |
+| Scan and search | FAIL | Live lookups answered in 0.1 to 1.7 seconds and an unknown barcode was handled properly. Searching "Tayto" puts "158" first. Slow requests have no time limit of their own. With the camera refused, nothing links to phone Settings. |
 | Product scores | PASS, with fixes | 528 checks pass and 3 older food examples fail. Some lines show foreign words, such as "Céréale and sucre in this one". |
 | Missing-product recovery | PASS, with a fix | The photo steps, retry messages and saving are in place. A brand new product loses the allergens and serving size read off its pack. |
 | Alternatives | FAIL | Of 872 products scanned by people other than you, 281 are ready for alternatives. Beanz sits on the "Tomato sauce" shelf and Mars has no shelf. |
@@ -34,10 +34,10 @@ Why split: Apple lets an app unlock something bought on a website only if it is 
 4. **Alternatives:** correct the shelves for the most-scanned products, starting with beans and chocolate bars. Show nothing when there is no fair match.
 5. **History:** queue failed saves and send them later with their original time. Make deletions apply everywhere.
 6. **Deletion:** clear everything above from server and phone, stop any yearly renewal, test the Apple disconnect step.
-7. **Remove from 1.0:** Agent tab, Browse Web, all Sláinte+ and member tools, Walking, and the location and motion permissions. Saved data and memberships stay untouched.
+7. **Remove from 1.0:** Agent tab, Browse Web, Sláinte+ and member tools, Walking, and the location and motion permissions. Saved data and memberships stay.
 8. **Privacy:** update the policy, fill in Apple's privacy answers, and tell people before a label photo goes to an AI service, since Apple [requires clear disclosure and permission](https://developer.apple.com/news/?id=ey6d8onl) when personal data is shared with one.
-9. **Credits:** add an Open Food Facts credit. The phone app has none.
-10. **Listing:** rename to Sláinte, write the text in the app's own language setting, add screenshots, and give Apple a review login.
+9. **Credits:** add the missing Open Food Facts credit.
+10. **Listing:** rename to Sláinte, complete the listing, add screenshots, and give Apple a review login.
 
 **Risks you should know about**
 - Apple may object to requiring an account before scanning. I would keep your rule and explain it in the review notes.
@@ -47,7 +47,7 @@ Why split: Apple lets an app unlock something bought on a website only if it is 
 
 | Item | Result | What I found |
 |---|---|---|
-| Existing memberships | PASS | One gifted lifetime member plus your admin account. No paid purchase is on record. Both stay as they are. |
+| Existing memberships | PASS | One gifted lifetime member and your admin account, both kept. No paid purchase on record. |
 | Price | FAIL | The website says €39, not €39.99, and sells yearly plans from €9 to €30 beside it. |
 | 1,000 cap | FAIL | There is no cap or counter anywhere. |
 | Purchase security | FAIL | Checkout trusts the account and test or live setting sent by the browser. The phone counts test purchases as real membership. I could not confirm whether test payments are on. |
@@ -60,13 +60,12 @@ Why split: Apple lets an app unlock something bought on a website only if it is 
 
 ### Can the build include Apple purchases?
 
-**Yes on paper, not yet proven.** Lovable's build guidance names one supported library, RevenueCat, at an exact version; newer versions fail to build. No Sláinte build has contained it, so one test build must prove it first. You need a RevenueCat account and Apple's paid-apps agreement, bank and tax details.
+**Yes on paper, not yet proven.** Lovable's build guidance covers RevenueCat at one exact version; newer ones fail to build. One test build must prove it for Sláinte first. You need a RevenueCat account and Apple's paid-apps agreement, bank and tax details.
 
 ### How the purchase would work
 
-- **Your server decides access**, never the phone. It confirms each purchase with the payment provider before unlocking.
-- **One membership everywhere:** bought on web or iPhone, it opens on both.
-- **Shared cap:** starting checkout holds one of 1,000 places for a short time. A verified payment takes it; an abandoned one frees it. Apple has no quantity limit, so the server closes sales on both sides at 1,000. Anyone Apple has already charged is honoured.
+- **Your server decides access**, never the phone, after confirming the purchase with the payment provider. It then opens on web and iPhone.
+- **Shared cap:** starting checkout briefly holds one of 1,000 places. A verified payment takes it; an abandoned one frees it. The server closes sales on both sides at 1,000. Anyone already charged is honoured.
 - **Restore Purchases:** a visible button that rechecks with Apple. One purchase belongs to one Sláinte account.
 - **Refunds** remove that purchase only.
 - **Sandbox testing:** Apple test accounts through TestFlight, covering buy, cancel, pending, restore, reinstall, second account, refund and the last place. Test purchases never unlock real accounts or use a place.
@@ -74,12 +73,12 @@ Why split: Apple lets an app unlock something bought on a website only if it is 
 ### Offline Scanning
 
 - **Contents:** about 53,500 already scored products from the open product databases, roughly 3 MB before compression, without photos.
-- **Left out:** the 6,701 labels collected from shop listings, and products found by web search. I found no licence allowing us to hand those out as a download.
+- **Left out:** the 6,701 reviewed labels collected mostly from shop listings, and products found by web search. No licence to redistribute them is on record.
 - **Versions:** each has a number, date and checksum, and replaces the old one only once complete.
 - **In use:** offline scores show their download date. Unknown barcodes are looked up when signal returns. Each scan syncs once, at its real time.
 - **Licence point to settle first:** Open Food Facts requires [credit and that combined databases are released openly too](https://support.openfoodfacts.org/help/en-gb/12-api-data-reuse/94-are-there-conditions-to-use-the-api). That may include our scores. Ask them in writing first.
 
-## What happens when
+## Timing
 
 **Can be finished today, once you approve**
 1. All ten 1.0 fixes and their checks.
@@ -90,10 +89,10 @@ Why split: Apple lets an app unlock something bought on a website only if it is 
 **Needs you**
 - Approval to publish the website, then upload the 1.0 build.
 - A real iPhone run: camera, Apple and Google sign-in, no signal, deletion on a spare account.
-- Apple's review, on their timing.
+- Submission, then Apple's review on their timing.
 
 **Needs a later build (1.1)**
-- Apple purchase, Restore Purchases, the shared cap, Offline Scanning and the member screens. Apple requires the [first purchase to go in with a new app version](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-in-app-purchase/).
+- The lifetime purchase, shared cap, Offline Scanning and member screens. Apple requires the [first purchase to go in with a new app version](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-in-app-purchase/).
 - Walking, after it passes. The AI add-on is separate again.
 
 **Locked until you review:** live payments, prices, website publishing, App Store submission.
@@ -111,8 +110,8 @@ Approving this plan starts the 1.0 and purchase security fixes, with nothing pub
 ## Technical details
 
 - **Offline sign-out:** `useSession` treats a failed token refresh as no session. Keep the stored identity on network errors only.
-- **Scan queue:** optional `clientId` and `scannedAt` on `saveMyScan`, unique per user and client id, so installed builds keep working.
-- **Deletion:** `assistant_messages`, `assistant_memories` and `shopping_list_items` have no link to the account. Clear them in `deleteMyAccount`, clear `staged_products.submitted_by`, and wipe account-owned device keys.
+- **Scan queue:** optional `clientId` and `scannedAt` on `saveMyScan`, unique per user.
+- **Deletion:** `assistant_messages`, `assistant_memories` and `shopping_list_items` have no account foreign key. Clear them and `staged_products.submitted_by` in `deleteMyAccount`, and wipe account-owned device keys.
 - **Checkout:** require sign-in in `createCheckoutSession`, take user, email and environment from the server, allow only known prices, and handle refunds in the webhook. The webhook currently records any one-off payment as lifetime.
 - **Entitlements:** one shared access check, live environment only, replacing the four separate ones. Add a purchases table (source, product, environment, unique transaction id, status) and a slot-hold table with an atomic claim.
 - **Apple:** `react-native-purchases@11.1.1`, non-consumable product, Family Sharing off, signed-in user id as the RevenueCat user id, authenticated webhook plus a server re-check.
