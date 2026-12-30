@@ -7,6 +7,7 @@ import {
   MAX_SWAPS,
   MIN_SCORE_GAIN,
   categorise,
+  comparableShelves,
   isIrishOrUk,
   passesRules,
   profileOf,
@@ -244,7 +245,9 @@ async function rankSwaps(db: Db, original: Stored | null, barcode: string, limit
   const crispComparison = shelf?.slug === "crisps" || shelf?.slug === "tortilla_chips";
   const shelfIds = crispComparison
     ? ctx.categories.filter((c) => c.root === "snacks" && ["crisps", "tortilla_chips"].includes(c.slug)).map((c) => c.id)
-    : [original.subcategory_id];
+    : shelf?.root === "personal_care"
+      ? ctx.categories.filter((c) => c.root === "personal_care" && comparableShelves(shelf.slug).includes(c.slug)).map((c) => c.id)
+      : [original.subcategory_id];
   const preferred = preferredSwapBarcode(barcode, original.brand);
 
   const seenIn = new Map<string, string | null>();
@@ -311,9 +314,12 @@ async function rankSwaps(db: Db, original: Stored | null, barcode: string, limit
   // Both search passes and any reviewed choice have already passed shop eligibility.
   const inShop = (c: Stored) => !!shop && (seenIn.has(c.id) || shopStock(shop, c.brand) === "own");
 
+  const irishFirst = (c: Stored) => Number(!!shop && country === "IE" && isIrishProduct(c));
+
   const ranked = candidates
     .map((c) => ({ c, rank: swapPriority(c, country) }))
-    .sort((a, b) => Number(b.c.barcode === preferred) - Number(a.c.barcode === preferred) || Number(inShop(b.c)) - Number(inShop(a.c)) || b.rank - a.rank || a.c.barcode.localeCompare(b.c.barcode))
+    // In a shop, an Irish product that qualifies leads, then what the shop is known to sell.
+    .sort((a, b) => Number(b.c.barcode === preferred) - Number(a.c.barcode === preferred) || irishFirst(b.c) - irishFirst(a.c) || Number(inShop(b.c)) - Number(inShop(a.c)) || b.rank - a.rank || a.c.barcode.localeCompare(b.c.barcode))
     .slice(0, limit)
     .map(({ c }) => ({
       ...(shop ? { inShop: inShop(c), shopUrl: seenIn.get(c.id) ?? null } : {}),

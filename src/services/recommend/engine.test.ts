@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { categorise, minimumSwapGain, passesRules, preferredSwapBarcode, reviewedSwapCautions, sameSwapKind, swapPriority, type SwapCategory, type SwapProfile } from "./engine";
+import { categorise, comparableShelves, minimumSwapGain, passesRules, preferredSwapBarcode, reviewedSwapCautions, sameSwapKind, swapPriority, type SwapCategory, type SwapProfile } from "./engine";
 import { classifyCategory } from "@/services/products/categories";
 import { crispShelf } from "@/services/products/crispCategory";
 import type { Product } from "@/services/products/types";
@@ -81,4 +81,34 @@ test("root veg crisps share the snack comparison, but other categories stay like
   assert.equal(sameSwapKind(profile, { ...joe, nonFood: true }, true), false);
   assert.equal(passesRules(profile, joe, [{ metric: "salt", operator: ">", threshold: 1.5 }, { metric: "saturated_fat", operator: ">", threshold: 5 }], null), true);
   assert.equal(passesRules(profile, { ...joe, salt: 2 }, [{ metric: "salt", operator: ">", threshold: 1.5 }], null), false);
+});
+const care: SwapCategory[] = [
+  ["moisturiser", ["moisturiser", "moisturising cream", "hand cream", "face cream", "day cream", "body lotion"]],
+  ["face_moisturiser", []], ["body_lotion", []], ["hand_cream", []],
+  ["body_wash", ["shower gel", "body wash"]], ["shampoo", ["shampoo"]], ["hair_body_wash", []],
+].map(([slug, keywords]) => ({ id: slug as string, slug: slug as string, name: slug as string, root: "personal_care", purpose: null, keywords: keywords as string[], excludes: [] }));
+const cream = (name: string, brand?: string): Product => ({ ...product(name, brand), category: "personal care", ingredientsText: "aqua, glycerin, cetearyl alcohol, phenoxyethanol" });
+const shelfOf = (name: string, brand?: string) => categorise(cream(name, brand), care)?.category.slug ?? null;
+
+test("a hand cream, a face cream and a body lotion sit on separate shelves", () => {
+  assert.equal(shelfOf("Hand Cream", "Neutrogena"), "hand_cream");
+  assert.equal(shelfOf("Concentrated moisturising hand cream Norwegian Formula", "Neutrogena"), "hand_cream");
+  assert.equal(shelfOf("ELEMIS Superfood Day Cream, Face Cream Moisturiser 50 ml", "ELEMIS"), "face_moisturiser");
+  assert.equal(shelfOf("Neutrogena Hydro Boost Body Lotion Gel", "Neutrogena"), "body_lotion");
+  assert.equal(shelfOf("CeraVe Moisturising Cream", "CeraVe"), "moisturiser");
+  assert.equal(shelfOf("Hemp Hand Cream", "The Body Shop"), "hand_cream");
+  assert.equal(shelfOf("Cracked Heel Foot Moisturiser", "Scholl"), null);
+});
+test("a hand cream is never compared with a face or body moisturiser", () => {
+  for (const slug of ["moisturiser", "face_moisturiser", "body_lotion"]) assert.ok(!comparableShelves(slug).includes("hand_cream"));
+  assert.deepEqual(comparableShelves("hand_cream"), ["hand_cream"]);
+  assert.ok(!comparableShelves("face_moisturiser").includes("body_lotion"));
+});
+test("a shampoo and body wash in one is kept off the plain body wash and shampoo shelves", () => {
+  assert.equal(shelfOf("Honey and Propolis Shampoo and Shower Gel", "Cosmo Naturel"), "hair_body_wash");
+  assert.equal(shelfOf("Shampoo + Body Wash", "Honest"), "hair_body_wash");
+  assert.equal(shelfOf("Hair & Body Wash", "Test"), "hair_body_wash");
+  assert.equal(shelfOf("Oat Milk Shower Gel", "Monsavon"), "body_wash");
+  assert.equal(shelfOf("Anti-Dandruff Shampoo", "Test"), "shampoo");
+  assert.deepEqual(comparableShelves("body_wash"), ["body_wash"]);
 });

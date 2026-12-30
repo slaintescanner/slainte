@@ -12,6 +12,9 @@ const IRISH_PRODUCED_BRANDS =
 /** All About (Galway kombucha and live soda), matched exactly so other "all about" brands are not caught. */
 const IRISH_EXACT_BRANDS = /^(?:all about\.?( kombucha)?|thirst(?: life)?|super ?nature|mella['’]?s(?: fudge)?|joe['’]?s farm crisps|nob[oó]|bean (?:and|&) goose|hazel mountain(?: chocolate)?|lir(?: chocolates?)?|carol kinsella(?: chocolates)?|cleeve['’]?s(?: irish confection(?:e|a)ry)?|nibbed(?: cacao)?|guinness|baileys|melody['’]?s(?: food co)?|emerald (?:irish ice cream|irish|ice cream)|bánór|king of kefir|oac(?: snacks)?|(?:the )?merry mill|vit[ -]?hit|killowen(?: farm)?|(?:the )?irish craft soda(?: company| co\.?)?|buil[ií]n blasta|janet['’]?s (?:country fayre|just delicious))$/i;
 
+/** Irish skincare and soap makers, matched exactly so a shared word never earns the badge. */
+const IRISH_CARE_BRANDS = /^(?:elave|ovelle(?: pharmaceuticals)?|human\s?\+\s?kind|holos(?: skincare)?|dublin herbalists|(?:the )?handmade soap co(?:mpany|\.)?|(?:the )?burren perfumery|green angel(?: skincare)?|pestle (?:&|and) mortar|skingredients|modern botany)$/i;
+
 /** Verified Irish seafood businesses; exact matches avoid unrelated "Shine" cleaners. */
 const IRISH_SEAFOOD_BRANDS = /^(shines(?: seafood(?:s)?)?|shine['’]s(?: seafood(?:s)?)?|goatsbridge(?: trout(?: farm)?)?)$/i;
 
@@ -50,5 +53,5 @@ export function isIrishProduct(product: {
   if (product.barcode && IRISH_BARCODES.has(product.barcode)) return true;
   if (hasIrishOriginStatement(product.ingredientsText, product.nutriments?.labels)) return true;
   const brand = (product.brand ?? "").trim().replace(/['’]\s+/g, "'");
-  return /^blanco ni[ñn]o$/i.test(brand) || makerProfile(brand)?.irish === true || IRISH_PRODUCED_BRANDS.test(brand) || IRISH_EXACT_BRANDS.test(brand) || IRISH_SEAFOOD_BRANDS.test(brand);
+  return /^blanco ni[ñn]o$/i.test(brand) || makerProfile(brand)?.irish === true || IRISH_PRODUCED_BRANDS.test(brand) || IRISH_EXACT_BRANDS.test(brand) || IRISH_CARE_BRANDS.test(brand) || IRISH_SEAFOOD_BRANDS.test(brand);
 }

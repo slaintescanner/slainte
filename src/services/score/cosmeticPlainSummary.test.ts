@@ -19,7 +19,7 @@ test("a summary explains the score by what the flagged ingredients are for, with
   assert.ok(result);
   const summary = ingredientSummaryFor(cream, result);
   assert.ok(summary);
-  assert.equal(summary, "Glycerin and niacinamide lead the list, but a sun filter and a preservative cost it most of its points. Some sun filters are marked down while their safety is still under review.");
+  assert.equal(summary, "One to skip. It loses most of its points for a sunscreen chemical and ingredients that keep it from going off. Some sunscreen chemicals are still being checked for safety.");
 });
 
 test("an unflagged wash is described without inventing a problem", () => {
@@ -34,7 +34,7 @@ test("an unflagged wash is described without inventing a problem", () => {
   const result = calculateCosmeticScore(wash);
   assert.ok(result);
   const summary = ingredientSummaryFor(wash, result) ?? "";
-  assert.equal(summary, "Glycerin and salt lead the list. There is no added scent or colour, and none of its 4 ingredients is marked down.");
+  assert.equal(summary, "As clean as it gets. Nothing in it is marked down, and there is no added scent or dye.");
 });
 
 test("a wash flagged only for scent and a preservative says so in everyday words", () => {
@@ -49,7 +49,7 @@ test("a wash flagged only for scent and a preservative says so in everyday words
   const result = calculateCosmeticScore(wash);
   assert.ok(result);
   const summary = ingredientSummaryFor(wash, result) ?? "";
-  assert.equal(summary, "Glycerin and salt lead the list, then a preservative and added scent take the shine off. Sláinte marks down preservatives that EU rules cap or that are known to irritate skin.");
+  assert.equal(summary, "Good overall. It loses points for an ingredient that keeps it from going off and added scent. Both can irritate skin.");
   assert.doesNotMatch(summary, /phenoxyethanol|coumarin|parfum/i);
 });
 
@@ -66,7 +66,7 @@ test("a product with only minor marks says so instead of claiming a clean sheet"
   assert.ok(result);
   assert.equal(
     ingredientSummaryFor(cleanser, result),
-    "Glycerin leads the list, with no added scent or colour. Two minor ingredients carry a small mark each, which trims a few points.",
+    "Very good. Nothing serious is marked down, and there is no added scent or dye. It only drops a few points for two minor ingredients.",
   );
 });
 
@@ -82,8 +82,9 @@ test("a low score with several moderate flags is not described as losing only a 
   assert.ok(result);
   assert.equal(result.score, 44);
   const summary = ingredientSummaryFor(wash, result) ?? "";
-  assert.equal(summary, "Preservatives, added colour and added scent take most of its points. Sláinte marks down preservatives that EU rules cap or that are known to irritate skin.");
+  assert.equal(summary, "Not great. It loses most of its points for ingredients that keep it from going off, added dye and added scent. All three can irritate skin.");
   assert.doesNotMatch(summary, /a few|fine|safe/i);
+  assert.doesNotMatch(summary, /sl[aá]inte|\beu\b|preservative|lead the list|shine/i);
 });
 
 test("plants are named in everyday words, and the line carries no sign-off", () => {
@@ -97,7 +98,7 @@ test("plants are named in everyday words, and the line carries no sign-off", () 
   const result = calculateCosmeticScore(balm);
   assert.ok(result);
   const summary = ingredientSummaryFor(balm, result) ?? "";
-  assert.equal(summary, "Shea butter and coconut oil lead the list, then added scent takes a few points off. Scent is marked down because it is among the most common causes of skin allergy.");
+  assert.equal(summary, "Very good. It only loses a few points for added scent, which is one of the most common causes of skin allergy.");
   assert.doesNotMatch(summary, /scratch|grand|fussy|basket|butyrospermum|parfum/i);
 });
 
@@ -114,6 +115,6 @@ test("a top score says what earned it, instead of only that nothing is marked do
   assert.equal(result.score, 100);
   assert.equal(
     ingredientSummaryFor(cleanser, result),
-    "No added scent or colour, and none of its 4 ingredients is marked down.",
+    "As clean as it gets. Nothing in it is marked down, and there is no added scent or dye.",
   );
 });

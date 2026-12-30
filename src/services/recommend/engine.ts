@@ -13,7 +13,7 @@ import { bandFor } from "@/services/score/thresholds";
 import { crispShelf } from "@/services/products/crispCategory";
 import { isIrishProduct } from "@/services/products/irish";
 
-export const ALGORITHM_VERSION = "v4";
+export const ALGORITHM_VERSION = "v5";
 /** A swap must beat the original by at least this many points. */
 export const MIN_SCORE_GAIN = 8;
 export const MAX_SWAPS = 5;
@@ -68,7 +68,50 @@ export function categorise(
       if (!best || len > best.len) best = { category, len, confidence: inName ? "high" : "medium" };
     }
   }
-  return best ? { category: best.category, confidence: best.confidence } : null;
+  if (!best) return null;
+  if (wantRoot === "personal_care") {
+    const slug = personalCareShelf(name, best.category.slug);
+    if (slug === null) return null;
+    const refined = slug === best.category.slug ? null : categories.find((c) => c.slug === slug && c.root === "personal_care");
+    if (refined) return { category: refined, confidence: best.confidence };
+  }
+  return { category: best.category, confidence: best.confidence };
+}
+
+const SKIN_SHELVES = new Set(["moisturiser", "face_moisturiser", "body_lotion", "hand_cream"]);
+const WASH_SHELVES = new Set(["body_wash", "shampoo", "hair_body_wash"]);
+
+/**
+ * Keywords alone put every cream on one shelf and a 2-in-1 wash on whichever word is longer.
+ * This reads which part of the body the name says the product is for, so a face cream is only
+ * compared with face creams and a plain body wash never with a shampoo. `name` is lower case
+ * words separated by single spaces. Null means the product has no fair shelf (a foot or lip cream).
+ */
+export function personalCareShelf(name: string, slug: string): string | null {
+  const text = ` ${name.replace(/\s+/g, " ").trim()} `.replace(/ body shop /g, " ");
+  if (SKIN_SHELVES.has(slug)) {
+    if (/ (foot|feet|heel|heels|lip|lips|nappy|after sun|aftersun) /.test(text)) return null;
+    const hand = / (hand|hands|handcreme|handcream|nail|nails) /.test(text);
+    const face = / (face|facial|visage|eye|eyes|day cream|night cream) /.test(text);
+    const body = / (body|corps) /.test(text);
+    if (hand) return face || body ? "body_lotion" : "hand_cream";
+    if (face) return body ? "moisturiser" : "face_moisturiser";
+    return body ? "body_lotion" : "moisturiser";
+  }
+  if (WASH_SHELVES.has(slug)) {
+    const hair = / (shampoo|hair) /.test(text);
+    const body = / (shower|body|bath) /.test(text);
+    if (hair && body) return "hair_body_wash";
+    return slug === "hair_body_wash" ? "body_wash" : slug;
+  }
+  return slug;
+}
+
+/** Shelves compared together: an all-over moisturiser sits beside body lotions and face creams, a hand cream beside nothing else. */
+export function comparableShelves(slug: string): string[] {
+  if (slug === "moisturiser") return ["moisturiser", "body_lotion"];
+  if (slug === "face_moisturiser" || slug === "body_lotion") return [slug, "moisturiser"];
+  return [slug];
 }
 
 export type SwapProfile = {
