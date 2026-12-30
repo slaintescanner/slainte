@@ -7,9 +7,9 @@
 1. **1.0, free.** Scanning, scores, alternatives, history. No Sláinte+ screens.
 2. **1.1, the launch offer.** Lifetime purchase, Offline Scanning, Deeper Insights, Better Swaps, calculator, steps.
 
-Why split: Apple lets an app unlock something bought on a website only if it is [also sold inside the app](https://apple-docs.everest.mt/docs/app-store-review/3.1.3(b)/). No Apple purchase exists yet, so showing Sláinte+ in 1.0 risks rejection.
+Why split: Apple lets an app unlock something bought on a website only if it is [also sold inside the app](https://apple-docs.everest.mt/docs/app-store-review/3.1.3%28b%29/). No Apple purchase exists yet, so showing Sláinte+ in 1.0 risks rejection.
 
-**Not tested:** the app on an iPhone, because the simulator is locked in Plan mode. Results come from the code, live website, database, App Store Connect and Quick view, so a PASS still needs an iPhone check before submission.
+**Not tested:** the app on an iPhone, because the simulator is locked in Plan mode. A PASS below comes from code, live data and Quick view, and still needs an iPhone check.
 
 ## Part 1: iPhone release audit
 
@@ -34,12 +34,12 @@ Why split: Apple lets an app unlock something bought on a website only if it is 
 4. **Alternatives:** correct the shelves for the most-scanned products, starting with beans and chocolate bars.
 5. **History:** queue failed saves and send them later with their original time. Make deletions apply everywhere.
 6. **Deletion:** clear everything above from server and phone, stop any yearly renewal, test the Apple disconnect step.
-7. **Remove from 1.0:** Agent tab, Browse Web, Sláinte+ and member tools, Walking, and the location and motion permissions. Saved data and memberships stay.
+7. **Remove from 1.0:** Agent tab, Browse Web, Sláinte+ and member tools, Walking, and the location and motion permissions. Saved data and memberships stay. The gifted member keeps these tools by staying on build 13.
 8. **Privacy:** update the policy, fill in Apple's privacy answers, and tell people before a label photo goes to an AI service, since Apple [requires permission](https://developer.apple.com/news/?id=ey6d8onl) when personal data is shared with one.
 9. **Credits:** add the missing Open Food Facts credit.
 10. **Listing:** rename to Sláinte, complete the listing, add screenshots, and give Apple a review login.
 
-**Risks you should know about**
+**Risks**
 - Apple may object to requiring an account before scanning. I would keep your rule and explain it in the review notes.
 - My Shops uses retailers' logos and reads their pages. It stays only if it passes on an iPhone and you are happy with the logo rights.
 
@@ -52,7 +52,7 @@ Why split: Apple lets an app unlock something bought on a website only if it is 
 | 1,000 cap | FAIL | There is no cap or counter anywhere. |
 | Purchase security | FAIL | Checkout trusts the account and test or live setting sent by the browser. The phone counts test purchases as real membership. I could not confirm if test payments are on. |
 | Refunds | FAIL | A refunded lifetime purchase would keep access. |
-| Deeper Insights, Better Swaps | PASS in code | Both are checked on the server. Better Swaps inherits the shelf gaps above. |
+| Deeper Insights, Better Swaps | PASS in code | Server-checked. Better Swaps inherits the shelf gaps above. |
 | Offline Scanning | FAIL | Not built, yet the website lists it as a feature. |
 | Calculator and steps | PASS in code | Bonuses. Steps need an iPhone check. |
 | Walking | HOLD | Test on build 13, already in TestFlight. It returns only after you pass it. |
@@ -66,8 +66,7 @@ Why split: Apple lets an app unlock something bought on a website only if it is 
 
 - **Your server decides access**, never the phone, after confirming the purchase with the payment provider. It then opens on web and iPhone.
 - **Shared cap:** starting checkout briefly holds one of 1,000 places. A verified payment takes it; an abandoned one frees it. The server closes sales on both sides at 1,000. Anyone already charged is honoured.
-- **Restore Purchases:** a visible button that rechecks with Apple. One purchase belongs to one Sláinte account.
-- **Refunds** remove that purchase only.
+- **Restore Purchases:** a visible button that rechecks with Apple. One purchase belongs to one Sláinte account, and a refund removes it.
 - **Sandbox testing:** Apple test accounts through TestFlight, covering buy, cancel, pending, restore, reinstall, second account, refund and the last place. Test purchases never unlock real accounts or use a place.
 
 ### Offline Scanning
@@ -76,36 +75,34 @@ Why split: Apple lets an app unlock something bought on a website only if it is 
 - **Left out:** 6,701 labels collected almost entirely from SuperValu's website, and products found by web search. I found no licence to redistribute them.
 - **Versions:** each has a number, date and checksum, and replaces the old one only once complete.
 - **In use:** offline scores show their download date. Unknown barcodes are looked up when signal returns. Each scan syncs once, at its real time.
-- **Licence point to settle first:** Open Food Facts requires [credit and that combined databases are released openly too](https://support.openfoodfacts.org/help/en-gb/12-api-data-reuse/94-are-there-conditions-to-use-the-api). That may include our scores. Ask them in writing first.
+- **Settle first:** Open Food Facts requires [credit, and combined databases to be released openly](https://support.openfoodfacts.org/help/en-gb/12-api-data-reuse/94-are-there-conditions-to-use-the-api). That may include our scores. Ask them in writing first.
 
 ## Timing
 
 **Can be finished today, once you approve**
-1. All ten 1.0 fixes and their checks.
-2. Purchase security fixes and correct offer wording, prepared but not published.
-3. Listing text and privacy answers, drafted for your review.
-4. iPhone simulator checks, once a build contains the changes.
+1. The code side of all ten 1.0 fixes, with their checks.
+2. Purchase security fixes and correct offer wording, not published.
+3. Listing text and privacy answers, drafted for you.
+4. iPhone simulator checks, once a build has the changes.
 
 **Needs you**
 - Approval to publish the website, then upload the 1.0 build.
 - A real iPhone run: camera, Apple and Google sign-in, no signal, deletion on a spare account.
-- Submission, then Apple's review on their timing.
+- Submission, then Apple's review.
 
 **Needs a later build (1.1)**
 - The lifetime purchase, shared cap, Offline Scanning and member screens. Apple requires the [first purchase to go in with a new app version](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-in-app-purchase/).
 - Walking, after it passes. The AI add-on comes separately.
 
-**Locked until you review:** live payments, prices, website publishing, App Store submission.
+**Locked until you review:** live payments, prices, publishing and submission.
 
 ## Decisions for you
-
-I will use the first option unless you say otherwise.
 
 1. **First release:** free 1.0 now, or wait and launch everything together in 1.1?
 2. **Yearly plans:** stop selling them when the lifetime offer opens, or keep both?
 3. **The cap:** 1,000 paid places with gifts not counted, or gifts included?
 
-Approving this plan starts the 1.0 and purchase security fixes, with nothing published. The rest of Part 2 waits for your answers.
+I recommend the first option each time. Approving starts the 1.0 and purchase security fixes, with nothing published. The rest of Part 2 waits for your answers.
 
 ## Technical details
 
@@ -116,5 +113,4 @@ Approving this plan starts the 1.0 and purchase security fixes, with nothing pub
 - **Entitlements:** one live-only access check replacing the four separate ones; a purchases table with unique transaction ids; an atomic slot claim.
 - **Apple:** `react-native-purchases@11.1.1`, non-consumable, Family Sharing off, account id as RevenueCat user id, authenticated webhook plus server re-check.
 - **Offline store:** `expo-sqlite`, re-scored when each version is made, member-only short-lived link.
-- **1.0 config:** drop the location and motion plugins and background task; reword the photo permission.
-- **Tests:** queued scans, deletion, access by environment, claims on the last slot, refunds.
+- **Tests:** queued scans, deletion, access rules, last-slot claims, refunds.
