@@ -5100,7 +5100,7 @@
     "src/routes/api/public/swaps.$barcode.ts": "sha256:fdcebbedd559a93b05d0dfec006a35b22651e4995476c9bf68731d01c725d7f5",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b",
     "src/services/applePurchase.server.ts": "sha256:9a7cdeacfa6dd36b744f2c20573ccf13197f1c0f30f1337f5dc2b2c624e8bb2c",
-    "src/services/applePurchase.ts": "sha256:ff79920d0080f6c2e39606895a33971d4c009dadce8038894b5788e8dca98483",
+    "src/services/applePurchase.ts": "sha256:ffe2bf809a6021eaa93eb1f2a4356753898d3dfedd038f0d12751cbb5a0d44a3",
     "src/services/assistant/assistant.server.ts": "sha256:0254591989ea9a060889a5da830580187b285adfcbc1b90a908d8c0d0287f2ed",
     "src/services/assistant/shoppingList.server.ts": "sha256:97377855f568f2ed0d4938192dc6695ab30d7908ec2bef034e44f262c5511251",
     "src/services/insights.server.ts": "sha256:b80404fd2107de1dc45ab2c0524792a31b1781f94347bd6ba4311c39c3542d75",
