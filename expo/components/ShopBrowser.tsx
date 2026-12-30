@@ -75,6 +75,7 @@ export function ShopBrowser({ shop, showList = false, open = false }: { shop: Br
   const [typed, setTyped] = useState<string | null>(null);
   // Browse Web only: the open page is a product that lists what is inside it.
   const [labelled, setLabelled] = useState(false);
+  const [listShown, setListShown] = useState(false);
   const [page, setPage] = useState<ShopPage>({
     url: first,
     canGoBack: false,
@@ -432,7 +433,7 @@ export function ShopBrowser({ shop, showList = false, open = false }: { shop: Br
               placeholder="Search or type a website"
               placeholderTextColor={c.mutedForeground}
               accessibilityLabel="Search or type a website"
-              className="min-h-[44px] text-center text-[15px] text-foreground"
+              className="min-h-[44px] text-center text-[15px] text-foreground outline-none"
             />
           ) : (
             <Text accessibilityLabel={`Website address, ${place}`} numberOfLines={1} className="text-center text-[15px] text-foreground">
@@ -508,10 +509,11 @@ export function ShopBrowser({ shop, showList = false, open = false }: { shop: Br
           bottom={insets.bottom + 20}
           open={(url) => web.current?.open(url)}
           run={(script) => web.current?.run(script)}
+          onShown={setListShown}
         />
       )}
 
-      {match?.swap ? (
+      {match?.swap && !listShown ? (
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={`Better alternative, ${match.swap.name}, score ${match.swap.score ?? ""}`}

@@ -24,6 +24,8 @@ type Props = {
   bottom: number;
   open(url: string): void;
   run(script: string): void;
+  /** Told when the panel opens and closes, so nothing else sits on top of it. */
+  onShown(shown: boolean): void;
 };
 
 const PATIENCE_MS = 25000;
@@ -34,7 +36,7 @@ const PATIENCE_MS = 25000;
  * for anything, such as signing in. It never goes near checkout or payment.
  */
 export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
-  { shopId, shopName, page, canFill, startOpen, bottom, open, run },
+  { shopId, shopName, page, canFill, startOpen, bottom, open, run, onShown },
   ref,
 ) {
   const c = useThemeColors();
@@ -48,6 +50,10 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
   const rows = [...items].sort((a, b) => rank(a) - rank(b));
   const picks = waiting.length - fillable.length;
   const [shown, setShown] = useState(startOpen);
+  const covering = shown && items.length > 0;
+  useEffect(() => {
+    onShown(covering);
+  }, [covering, onShown]);
   const [filling, setFilling] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const job = useRef<{ item: ShoppingItem; product: string; phase: "opening" | "adding" } | null>(null);

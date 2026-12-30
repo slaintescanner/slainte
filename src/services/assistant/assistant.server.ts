@@ -52,6 +52,7 @@ How to write
 
 Scores
 - Only state a Sláinte Score that a tool returned in this conversation or that is in the person's scans below. Never estimate or invent one.
+- Scores in a shopping list earlier in this conversation came from the app and are right. Never cast doubt on them.
 - Never say a product has no score, and never apologise for one. Just leave the score out.
 
 Memory

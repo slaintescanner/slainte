@@ -3,12 +3,17 @@
 - [x] Phone app release fixes: quiet Privacy and Terms links on sign-in, Open Settings when the camera is blocked, one short line before photos are read, Open Food Facts credit in Settings, stays signed in without signal, scans made offline are queued and sent later with their own time, sign-out and deletion clear the phone, deletion also removes assistant chats, memories and shopping lists. Agent tab, Ask Sláinte card, Browse Web, Sláinte+ and member tools kept. Checked in Quick view with a throwaway account that was then deleted; not seen on an iPhone.
 - [x] Payments made safe in code: checkout only for the signed-in buyer, server decides test or live, known prices only, lifetime capped at 1,000 paid places, no second lifetime purchase, full refunds end the membership, one shared membership rule everywhere. Tests pass; no real or test purchase was made.
 - [x] Search puts a brand's own scored products first; a new barcode keeps the serving and allergens from its label photo; privacy page and App Store listing text updated.
-- [ ] Walking is left out of the public build (no location permission asked). Waits on a real-phone test and the owner's go-ahead.
-- [ ] Lifetime price is still 39 euro in payments. The 39.99 price has to be created in payments first; then LIFETIME_PRICE and LIFETIME_PRICE_ID in src/lib/premium-prices.ts change together. Waits on the owner's approval of a live payment change.
-- [ ] Apple in-app purchase with Restore Purchases: waits on the 39.99 product in App Store Connect and a RevenueCat key. Until it exists, Apple can reject a build that shows Sláinte+ unlocked by a website purchase.
+- [x] Agent live on phone and website for members: 30 messages a day, list pictures, checked with real questions. Deleted accounts keep only unlinked list products.
+- [x] Browse Web: any shop website in the shop browser, scored from the page's own label. Checked in Quick view and through the scoring request; real websites need a phone.
+- [x] Offline Scanning: 500 product test pack downloads, scores with no signal and removes itself. Seen by admins only.
+- [ ] Offline Scanning full pack: waits on Open Food Facts answering the licence question, then `bun scripts/build-offline-pack.ts` without a number and status `live`.
+- [x] iPhone purchase, Restore Purchases, 1,000 cap, refunds: built and unit tested. No purchase has been made.
+- [ ] iPhone purchase switched on: waits on the owner's bank and tax details, the 39.99 product `slainte_lifetime` in App Store Connect, and RevenueCat keys (REVENUECAT_SECRET_KEY, REVENUECAT_IOS_PUBLIC_KEY, REVENUECAT_WEBHOOK_SECRET).
+- [ ] Website price 39.99 and no new yearly plans: waits on the owner's yes to a live price change; LIFETIME_PRICE and LIFETIME_PRICE_ID change together.
+- [ ] Walking stays out of the public build, with location left out of the app. Waits on a real-phone test.
+- [ ] Real iPhone checks: Fill trolley signed in to SuperValu, steps, camera, Google sign-in, Browse Web, no signal scanning.
 - [ ] Three older Journal example checks fail (protein yoghurt 60 now 49, rice cakes 75 and 24 now 82 and 64, maltodextrin incomplete-label gate). The owner decides whether the articles or the scores are right.
 - [ ] App Store Connect: screenshots, reviewer login, privacy answers, age rating, privacy policy address. Owner's job; listing text is ready in the project.
-- [ ] Offline Scanning download: later build, after the Open Food Facts licence question is settled.
 
 ## Earlier work
 
@@ -222,7 +227,6 @@
 - [ ] Not verified: the list panel's new "Tap to pick one" rows in the shop on a phone or in Quick view (needs a new phone build; older builds show those items as not found but still open the search).
 
 - [x] Agent blurred out on the phone app (owner: "Just blur it out on the app"): the Agent tab shows a blurred sample chat with a Coming soon note and sends nothing; one switch in the agent screen brings it back. Needs a new phone build.
-- [ ] Before the agent returns: the owner reports "the image of the list doesn't work yet". Find out which picture (product photos on list items, or the list shown in chat) and fix it.
 
 - [x] Tighten shared screenshot labels after review: require matching identifying words in both directions and independently confirm the shop product name. Refuse when the shop identity cannot be confirmed. Focused tests pass; real phone upload remains unverified.
 
