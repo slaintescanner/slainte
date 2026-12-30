@@ -14,12 +14,11 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { AgentSoon } from "@/components/AgentSoon";
 import { useTabBarClearance } from "@/components/AppTabBar";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { useAccount } from "@/lib/account";
-import { clearAssistantChat, getAssistantChat, type GetAssistantChatOutput, sendAssistantMessage } from "@/lib/api.gen";
+import { ApiError, clearAssistantChat, getAssistantChat, type GetAssistantChatOutput, sendAssistantMessage } from "@/lib/api.gen";
 import { readable } from "@/lib/layout";
 import { refreshShoppingList } from "@/lib/shopping-list";
 import { shopById } from "@/lib/shops";
@@ -27,9 +26,6 @@ import { symbolProps } from "@/lib/symbols";
 import { useThemeColors } from "@/lib/theme";
 
 type Message = GetAssistantChatOutput["messages"][number];
-
-/** Off while the agent is being finished (owner: "just have it coming soon in the app"). Flip to bring the chat back. */
-const AGENT_LIVE: boolean = false;
 
 const STARTERS = [
   "Make me a SuperValu shopping list for five high protein lunches",
@@ -69,10 +65,6 @@ function Bubble({ message }: { message: Message }) {
 // The Sláinte agent: a saved chat that remembers the member and builds shopping lists. Sláinte+ only;
 // the server checks membership again before every reply.
 export default function AgentScreen() {
-  return AGENT_LIVE ? <LiveAgent /> : <AgentSoon />;
-}
-
-function LiveAgent() {
   const insets = useSafeAreaInsets();
   const clearance = useTabBarClearance();
   const c = useThemeColors();
@@ -83,6 +75,8 @@ function LiveAgent() {
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
+  // Today's messages are used up, so trying again would not help.
+  const [limited, setLimited] = useState(false);
   const [clearing, setClearing] = useState(false);
   const [typing, setTyping] = useState(false);
   const list = useRef<FlatListType<Message>>(null);
@@ -124,16 +118,19 @@ function LiveAgent() {
     setMessages((m) => [...m, mine]);
     setDraft("");
     setProblem(null);
+    setLimited(false);
     setSending(true);
     try {
       const { reply } = await sendAssistantMessage({ text: said });
       setMessages((m) => [...m, reply]);
       if (reply.list) refreshShoppingList();
-    } catch {
+    } catch (error) {
+      const used = error instanceof ApiError && error.status === 429;
+      setLimited(used);
       // The message was not kept: hand it back so nothing typed is lost.
       setMessages((m) => m.filter((x) => x.id !== mine.id));
       setDraft(said);
-      setProblem("Sláinte could not answer just now.");
+      setProblem(used ? "That’s your 30 messages for today. You can ask again tomorrow." : "Sláinte could not answer just now.");
     } finally {
       setSending(false);
     }
@@ -200,7 +197,7 @@ function LiveAgent() {
           ) : (
             <>
               <Text className="text-center text-[17px] text-foreground" style={{ lineHeight: 23 }}>
-                The assistant is part of Sláinte+. It remembers your goals, reads your scans and builds your shopping list.
+                The agent is part of Sláinte+. It remembers your goals, reads your scans and builds your shopping list.
               </Text>
               <Button className="rounded-full" onPress={() => router.push("/plus")}>
                 See Sláinte+
@@ -256,7 +253,7 @@ function LiveAgent() {
       {problem ? (
         <View className="mx-margin my-stack gap-stack rounded-[18px] bg-muted p-inset">
           <Text className="text-[15px] text-foreground">{problem}</Text>
-          {draft ? (
+          {draft && !limited ? (
             <Button variant="tinted" className="self-start rounded-full" onPress={() => void send(draft)}>
               Try again
             </Button>

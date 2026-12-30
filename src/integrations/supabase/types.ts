@@ -64,6 +64,25 @@ export type Database = {
         }
         Relationships: []
       }
+      assistant_usage: {
+        Row: {
+          day: string
+          used: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          day: string
+          used?: number
+          user_id: string
+        }
+        Update: {
+          day?: string
+          used?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       contact_messages: {
         Row: {
           brand: string | null
@@ -825,6 +844,37 @@ export type Database = {
           subcategory?: string | null
           traces?: string | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      offline_packs: {
+        Row: {
+          bytes: number
+          created_at: string
+          item_count: number
+          path: string
+          sha256: string
+          status: string
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          bytes: number
+          created_at?: string
+          item_count: number
+          path: string
+          sha256: string
+          status?: string
+          version: number
+        }
+        Update: {
+          bytes?: number
+          created_at?: string
+          item_count?: number
+          path?: string
+          sha256?: string
+          status?: string
+          version?: number
         }
         Relationships: []
       }
@@ -1789,6 +1839,37 @@ export type Database = {
         }
         Relationships: []
       }
+      shopping_list_products: {
+        Row: {
+          brand: string | null
+          id: string
+          month: string
+          name: string
+          score: number | null
+          shop: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand?: string | null
+          id?: string
+          month: string
+          name: string
+          score?: number | null
+          shop: string
+          url: string
+        }
+        Update: {
+          brand?: string | null
+          id?: string
+          month?: string
+          name?: string
+          score?: number | null
+          shop?: string
+          url?: string
+        }
+        Relationships: []
+      }
       staged_products: {
         Row: {
           brand: string
@@ -1880,6 +1961,7 @@ export type Database = {
           price_id: string
           product_id: string
           status: string
+          store: string
           stripe_customer_id: string
           stripe_subscription_id: string
           updated_at: string
@@ -1896,6 +1978,7 @@ export type Database = {
           price_id: string
           product_id: string
           status?: string
+          store?: string
           stripe_customer_id: string
           stripe_subscription_id: string
           updated_at?: string
@@ -1911,6 +1994,7 @@ export type Database = {
           price_id?: string
           product_id?: string
           status?: string
+          store?: string
           stripe_customer_id?: string
           stripe_subscription_id?: string
           updated_at?: string
@@ -2102,6 +2186,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      claim_assistant_message: {
+        Args: { _day: string; _limit: number; _user_id: string }
+        Returns: boolean
+      }
       has_active_subscription: {
         Args: { check_env?: string; user_uuid: string }
         Returns: boolean
@@ -2123,6 +2211,10 @@ export type Database = {
           loops: number
           walks: number
         }[]
+      }
+      release_assistant_message: {
+        Args: { _day: string; _user_id: string }
+        Returns: undefined
       }
     }
     Enums: {

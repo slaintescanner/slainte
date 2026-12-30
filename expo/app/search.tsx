@@ -6,6 +6,7 @@ import { ProductRow, RowSkeleton } from "@/components/ProductRow";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { type SearchProductsOutput, searchProducts } from "@/lib/api.gen";
+import { inTime } from "@/lib/in-time";
 import { readable } from "@/lib/layout";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -32,7 +33,7 @@ export default function SearchScreen() {
     let live = true;
     setState({ status: "loading" });
     const timer = setTimeout(() => {
-      searchProducts({ query: term })
+      inTime(searchProducts({ query: term }), 15000)
         .then((r) => live && setState({ status: "done", products: r.products }))
         .catch(() => live && setState({ status: "failed" }));
     }, 350);

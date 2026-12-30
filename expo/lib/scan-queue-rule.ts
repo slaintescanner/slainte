@@ -4,6 +4,8 @@ export interface WaitingScan {
   barcode: string;
   /** When it was scanned, so a late send keeps its place in the history. */
   at: string;
+  /** Not in the offline pack: Sláinte looks the barcode up before the scan is kept. */
+  lookUp?: boolean;
 }
 
 /**

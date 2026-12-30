@@ -2,6 +2,7 @@ import { SymbolView } from "expo-symbols";
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { ActivityIndicator, FlatList, Pressable, Text, useWindowDimensions, View } from "react-native";
 
+import { ProductThumb } from "@/components/ProductRow";
 import { Button } from "@/components/ui/Button";
 import { bandColor, bandInk } from "@/lib/bands";
 import { emptyShoppingList, markShoppingItem, type ShoppingItem, useShoppingList } from "@/lib/shopping-list";
@@ -183,7 +184,7 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
                     if (item.status !== "added") markShoppingItem(item.id, "added");
                     setShown(false);
                   }}
-                  className="min-h-[52px] flex-row items-center gap-item border-t border-border py-stack active:opacity-70"
+                  className="min-h-[60px] flex-row items-center gap-item border-t border-border py-stack active:opacity-70"
                   style={{ opacity: item.status === "added" ? 0.55 : 1 }}
                 >
                   {active ? (
@@ -198,6 +199,7 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
                       size={22}
                     />
                   )}
+                  <ProductThumb uri={item.imageUrl} size={44} />
                   <View className="flex-1">
                     <Text numberOfLines={2} className="text-[15px] font-semibold text-foreground" style={{ lineHeight: 20 }}>
                       {item.name}

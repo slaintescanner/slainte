@@ -10,6 +10,8 @@ export interface PurchaseRow {
   product_id: string | null;
   cancel_at_period_end: boolean | null;
   environment: string | null;
+  /** Where it was bought: web or apple. */
+  store?: string | null;
 }
 
 export type MembershipSummary = {
@@ -35,10 +37,13 @@ export function purchaseIsLive(row: PurchaseRow, now: number): boolean {
 
 /**
  * Admins always have access. Everyone else needs a live purchase made in this build's own payments
- * world, so a test purchase never unlocks the published app. `rows` are newest first.
+ * world, so a website test purchase never unlocks the published app. An Apple test purchase does,
+ * until it lapses: Apple's reviewers and TestFlight testers can only buy that way, inside the real
+ * app, and nobody else can make one. `rows` are newest first.
  */
 export function summariseMembership(isAdmin: boolean, rows: PurchaseRow[], env: PaymentsEnv, now = Date.now()): MembershipSummary {
-  const mine = rows.filter((r) => r.environment === env && purchaseIsLive(r, now));
+  const counts = (r: PurchaseRow) => r.environment === env || (r.store === "apple" && r.environment === "sandbox" && !!r.current_period_end);
+  const mine = rows.filter((r) => counts(r) && purchaseIsLive(r, now));
   // Any live yearly plan still set to charge counts, even beside a newer lifetime purchase.
   const renews = mine.some((s) => s.product_id !== LIFETIME && !s.cancel_at_period_end && s.status !== "canceled");
   if (isAdmin) return { isMember: true, isAdmin: true, plan: "lifetime", periodEnd: null, cancelAtPeriodEnd: false, renews };

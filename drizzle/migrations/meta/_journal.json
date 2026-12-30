@@ -120,6 +120,13 @@
       "when": 1798564867472,
       "tag": "0016_online_labels",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1798671750926,
+      "tag": "0017_launch_usage_purchases_offline",
+      "breakpoints": true
     }
   ]
 }

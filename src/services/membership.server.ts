@@ -18,7 +18,7 @@ export async function membershipFor(
     db.from("user_roles").select("role").eq("user_id", userId).eq("role", "admin").maybeSingle(),
     db
       .from("subscriptions")
-      .select("status, current_period_end, product_id, cancel_at_period_end, environment, created_at")
+      .select("status, current_period_end, product_id, cancel_at_period_end, environment, store, created_at")
       .eq("user_id", userId)
       .order("created_at", { ascending: false }),
   ]);

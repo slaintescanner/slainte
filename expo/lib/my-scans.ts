@@ -1,9 +1,10 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useCallback, useEffect, useSyncExternalStore } from "react";
 
-import { ApiError, deleteMyScan, listMyScans, saveMyScan } from "./api.gen";
+import { ApiError, deleteMyScan, getProduct, listMyScans, saveMyScan } from "./api.gen";
 import type { Band } from "./bands";
-import { mergeScanHistory } from "./scan-history-rule";
+import { inTime } from "./in-time";
+import { mergeScanHistory, removedElsewhere } from "./scan-history-rule";
 import { type WaitingScan, afterSend, worthRetrying } from "./scan-queue-rule";
 import { matchesText } from "./scan-search";
 import { supabase } from "../integrations/supabase/client";
@@ -50,7 +51,7 @@ function subscribe(listener: () => void) {
 function load(userId: string) {
   if (pending === userId) return;
   pending = userId;
-  listMyScans()
+  inTime(listMyScans(), 20000)
     .then((r) => {
       remote = {
         userId,
@@ -71,6 +72,7 @@ function load(userId: string) {
           })),
       };
       failed = false;
+      void forgetRemoved(userId, r.scans);
     })
     .catch(() => {
       failed = true;
@@ -109,6 +111,8 @@ export async function flushScans(userId: string): Promise<boolean> {
     let sent = false;
     for (const w of mine) {
       try {
+        // A barcode no one has scanned before joins the catalogue first; one nobody knows is let go.
+        if (w.lookUp && (await getProduct({ barcode: w.barcode, scanned: true })).reason === "network_error") continue;
         await saveMyScan({ barcode: w.barcode, scannedAt: w.at });
         done.push(w);
         sent = true;
@@ -122,6 +126,38 @@ export async function flushScans(userId: string): Promise<boolean> {
   } finally {
     sending = false;
   }
+}
+
+// Which barcodes the account's own list has shown on this phone. One that was there and is gone was
+// removed somewhere else, so its copy on this phone goes too.
+const SEEN = "slainte.scans-seen.v1";
+
+async function forgetRemoved(userId: string, account: { barcode: string }[]) {
+  try {
+    const raw = await AsyncStorage.getItem(SEEN);
+    const last = raw ? (JSON.parse(raw) as { userId: string; barcodes: string[] }) : null;
+    const seen = last?.userId === userId ? last.barcodes : [];
+    const now = account.map((s) => s.barcode);
+    const queued = (await waiting()).filter((w) => w.ownerId === userId).map((w) => w.barcode);
+    for (const barcode of removedElsewhere(seen, now, queued)) removeLocal(barcode);
+    await AsyncStorage.setItem(SEEN, JSON.stringify({ userId, barcodes: now }));
+  } catch {
+    // The phone keeps its copies.
+  }
+}
+
+async function enqueue(scan: WaitingScan) {
+  const queue = [...(await waiting()), scan].slice(-200);
+  await AsyncStorage.setItem(QUEUE, JSON.stringify(queue)).catch(() => {});
+}
+
+/** Keeps a barcode scanned with no signal that this phone knows nothing about, to be looked up and saved later. */
+export async function saveForLater(barcode: string) {
+  const { data } = await supabase.auth.getSession();
+  if (!data.session) return;
+  const ownerId = data.session.user.id;
+  if ((await waiting()).some((w) => w.ownerId === ownerId && w.barcode === barcode)) return;
+  await enqueue({ ownerId, barcode, at: new Date().toISOString(), lookUp: true });
 }
 
 function sync(userId: string) {
@@ -150,8 +186,7 @@ export async function recordScan(scan: Omit<SavedScan, "at">) {
   } catch (error) {
     // No signal or a server hiccup: the scan waits on this phone and is sent, with its own time, when the list next loads.
     if (!worthRetrying(error instanceof ApiError ? error.status : null)) return;
-    const queue = [...(await waiting()), { ownerId, barcode: scan.barcode, at }].slice(-200);
-    await AsyncStorage.setItem(QUEUE, JSON.stringify(queue)).catch(() => {});
+    await enqueue({ ownerId, barcode: scan.barcode, at });
   }
 }
 

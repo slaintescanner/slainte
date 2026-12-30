@@ -17,7 +17,7 @@ import { useThemeColors } from "@/lib/theme";
 const ROWS = [SHOPS.slice(0, 2), SHOPS.slice(2, 4), SHOPS.slice(4, 6)];
 const PLATE = { width: 120, height: 44 };
 
-// Each tile opens that shop's own Irish website inside Sláinte. The Browse Web bar is a picture of what is coming, not a control.
+// Each tile opens that shop's own Irish website inside Sláinte. Browse Web opens the same browser on any website.
 export default function ShopsScreen() {
   const pad = useTabInsets();
   const c = useThemeColors();
@@ -117,10 +117,11 @@ export default function ShopsScreen() {
         </View>
         <Text className="text-[17px] font-extrabold text-primary">Same shop. Same basket.</Text>
         <View className="h-hairline bg-border" />
-        <View
-          accessible
-          accessibilityLabel="Browse Web, coming soon"
-          className="min-h-[52px] flex-row items-center gap-item rounded-full border border-primary px-inset opacity-60"
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Browse Web"
+          onPress={() => router.push("/browse")}
+          className="min-h-[52px] flex-row items-center gap-item rounded-full border border-primary px-inset active:opacity-70"
         >
           <SymbolView
             {...symbolProps("arrow.up.right.square", { android: "open_in_new" })}
@@ -128,8 +129,8 @@ export default function ShopsScreen() {
             size={20}
           />
           <Text className="flex-1 text-[17px] font-semibold text-foreground">Browse Web</Text>
-          <Text className="text-[13px] text-muted-foreground">Coming soon</Text>
-        </View>
+          <SymbolView {...symbolProps("chevron.right", { android: "chevron_right" })} tintColor={c.mutedForeground} size={16} />
+        </Pressable>
       </View>
     </ScrollView>
   );

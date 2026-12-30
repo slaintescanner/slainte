@@ -117,11 +117,13 @@ export default function RootLayout() {
                           <Stack.Screen name="plus/swaps" />
                           <Stack.Screen name="plus/macros" />
                           <Stack.Screen name="plus/steps" />
+                          <Stack.Screen name="plus/offline" />
                           {/* Walking stays out of the public release until it has passed on a real phone. */}
                           <Stack.Protected guard={!PUBLIC_CORE_RELEASE}>
                             <Stack.Screen name="walk" />
                           </Stack.Protected>
                           <Stack.Screen name="shop/[id]" />
+                          <Stack.Screen name="browse" />
                           <Stack.Screen
                             name="shop-check"
                             options={{

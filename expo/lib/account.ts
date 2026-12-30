@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useSyncExternalStore } from "react";
 
 import { type GetMeOutput, getMe } from "./api.gen";
+import { removePack } from "./offline-pack";
 import { useWho } from "./who";
 
 export type Membership = GetMeOutput;
@@ -22,6 +23,8 @@ function load(userId: string) {
     .then((membership) => {
       cached = { userId, membership };
       failed = false;
+      // Offline Scanning comes with the membership and leaves with it.
+      if (!membership.isMember) void removePack();
     })
     .catch(() => {
       failed = true;

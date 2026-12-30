@@ -5,7 +5,7 @@ import { mapOffProduct } from "./openFoodFactsAdapter";
 import { isPetFood } from "./petFood";
 import { canConfirmShopProduct } from "@/services/recommend/shopStock";
 import { PRODUCT_COLUMNS, rowToProduct, type ProductRow } from "./productRow";
-import { shopOfUrl, shopPageKey, shopSearchUrl } from "./shopPage";
+import { isOpenWebPage, shopOfUrl, shopPageKey, shopSearchUrl } from "./shopPage";
 import { readShopPageLabel, shopPageProductName } from "./shopPageLabel";
 import { labelPhotoUrls, type ShopImage } from "./shopImages";
 import { singleIngredientFood, withTraceSaturates } from "./shopPlainFood";
@@ -90,13 +90,18 @@ function barcodesFrom(gtins: string[] | undefined): string[] {
  * neither is left unscored by this path. Asked with byName, it instead finds the product whose
  * name the page states, in the catalogue and Open Food Facts: an exact name only, never a guess.
  */
-export async function scoreShopPage(input: ShopPageInput, country: string): Promise<ShopPageScore> {
-  const shop = shopOfUrl(input.url);
+export async function scoreShopPage(asked: ShopPageInput, country: string): Promise<ShopPageScore> {
+  const shop = shopOfUrl(asked.url);
+  // Browse Web: a product page on any other site is scored from what the phone read. Its photo
+  // addresses are dropped, so the server never fetches from a site it does not know.
+  const elsewhere = !shop && isOpenWebPage(asked.url);
+  const { images, ...rest } = asked;
+  const input: ShopPageInput = elsewhere || !images ? rest : { ...rest, images };
   const page = shopPageKey(input.url);
   // A product page is one of the shop's known product addresses, or a page of that shop whose
   // own data says it is a product and that came with its text.
-  if (!shop || (!page && !(input.product && (input.text || input.byName || input.images || input.read))))
-    return { status: "not_product", ...NONE };
+  const scorable = elsewhere || !page ? input.product && (input.text || input.byName || input.images || input.read) : true;
+  if ((!shop && !elsewhere) || !scorable) return { status: "not_product", ...NONE };
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { toPhoneProduct } = await import("./phoneProduct.server");
   const { toSwapCard } = await import("./phoneSwap.server");
@@ -110,14 +115,17 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
     // A label read off the page is new to Sláinte, so it gets the label-led line like any new scan.
     const phone = toPhoneProduct(basis === "page" ? { ...product, createdAt: new Date().toISOString() } : product);
     if (phone.score === null) return null;
-    const [result] = await Promise.all([
-      basis === "catalogue"
-        ? findSwaps(supabaseAdmin, product.barcode, 1, country, shop)
-        : findSwapsForProduct(supabaseAdmin, product, 3, country, shop),
-      basis === "catalogue" && canConfirmShopProduct(linked, product.barcode)
-        ? seenInShop(product.barcode)
-        : null,
-    ]);
+    // A pick is only ever one the open shop sells, and Sláinte knows nothing of what other sites sell.
+    const [result] = shop
+      ? await Promise.all([
+          basis === "catalogue"
+            ? findSwaps(supabaseAdmin, product.barcode, 1, country, shop)
+            : findSwapsForProduct(supabaseAdmin, product, 3, country, shop),
+          basis === "catalogue" && canConfirmShopProduct(linked, product.barcode)
+            ? seenInShop(product.barcode)
+            : null,
+        ])
+      : [{ swaps: [] }];
     // A label read off a page can be a product Sláinte also holds under the same name: that is
     // the same product, not a better pick.
     const named = { name: product.name, brand: product.brand };
@@ -139,7 +147,7 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
       summary: phone.summary,
       swap: top ? toSwapCard(top) : null,
       swapInShop: top ? top.inShop === true : null,
-      swapUrl: top
+      swapUrl: top && shop
         ? (top.shopUrl ??
           shopSearchUrl(shop, [top.brand, toSwapCard(top).name].filter(Boolean).join(" ")))
         : null,
@@ -149,6 +157,7 @@ export async function scoreShopPage(input: ShopPageInput, country: string): Prom
   // Only a server-verified page-to-barcode link confirms shop stock: remember it,
   // so it can be offered as an alternative there. Best effort; only the address is kept.
   const seenInShop = async (barcode: string) => {
+    if (!shop) return;
     try {
       const found = await supabaseAdmin
         .from("recommendation_products")

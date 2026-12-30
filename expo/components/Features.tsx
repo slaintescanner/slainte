@@ -20,7 +20,7 @@ export const FEATURES = [
     title: "Offline Scanning",
     body: "Scan when you are not connected to the internet.",
     image: require("../assets/premium/offline-apple.webp"),
-    to: null,
+    to: "/plus/offline" as const,
   },
   {
     title: "AI Shopping Assistance",
@@ -30,7 +30,7 @@ export const FEATURES = [
   },
 ];
 
-/** One feature card. Members open the ready ones; everyone else just reads them. */
+/** One feature card. Members open it; everyone else just reads it. */
 export function FeatureCard({ feature, open }: { feature: (typeof FEATURES)[number]; open: boolean }) {
   const body = (
     <>
@@ -39,20 +39,14 @@ export function FeatureCard({ feature, open }: { feature: (typeof FEATURES)[numb
       <Text className="text-center text-[15px] text-muted-foreground" style={{ lineHeight: 20 }}>
         {feature.body}
       </Text>
-      {feature.to === null ? (
-        <View className="rounded-full bg-[#fa8615]/15 px-[12px] py-[5px]">
-          <Text className="text-[13px] font-extrabold uppercase text-[#a85300] dark:text-[#ffb46b]" style={{ letterSpacing: 1.6 }}>
-            Coming soon
-          </Text>
-        </View>
-      ) : open ? (
+      {open ? (
         <Text className="text-[15px] font-bold text-primary">Open</Text>
       ) : null}
     </>
   );
   const frame = "mx-margin mb-item items-center gap-stack rounded-[28px] bg-card p-margin";
-  if (open && feature.to) {
-    const to = feature.to;
+  if (open) {
+    const { to } = feature;
     return (
       <Pressable accessibilityRole="button" accessibilityLabel={`Open ${feature.title}`} onPress={() => router.push(to)} className={`${frame} active:bg-secondary`}>
         {body}

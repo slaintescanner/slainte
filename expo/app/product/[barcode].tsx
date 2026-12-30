@@ -15,12 +15,15 @@ import { type GetProductOutput, type GetSwapsOutput, getProduct, getSwaps, write
 import { bandColor, bandInk, bandLabel } from "@/lib/bands";
 import { useAccount } from "@/lib/account";
 import { readable } from "@/lib/layout";
-import { recordScan } from "@/lib/my-scans";
+import { inTime } from "@/lib/in-time";
+import { recordScan, saveForLater } from "@/lib/my-scans";
+import { type KeptPack, offlineLookup } from "@/lib/offline-pack";
+import type { PackProduct } from "@/lib/offline-pack-rule";
 import { cachedProduct, rememberProduct } from "@/lib/product-cache";
 import { hairline, useThemeColors } from "@/lib/theme";
 
 type Product = NonNullable<GetProductOutput["product"]>;
-type State = { status: "loading" } | { status: "failed" } | { status: "missing" } | { status: "ready"; product: Product };
+type State = { status: "loading" } | { status: "failed" } | { status: "missing" } | { status: "offline"; pack: KeptPack; product: PackProduct | null } | { status: "ready"; product: Product };
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -62,12 +65,23 @@ export default function ProductScreen() {
       shown = true;
       setState((s) => (s.status === "loading" ? { status: "ready", product: saved } : s));
     });
-    getProduct({ barcode, ...(scanned === "1" ? { scanned: true } : {}) })
+    // No answer: the pack on this phone, when there is one, says what it knows.
+    const unreached = async () => {
+      const { pack, product } = await offlineLookup(barcode);
+      if (!live) return;
+      if (!pack) return setState({ status: "failed" });
+      setState({ status: "offline", pack, product });
+      if (scanned !== "1") return;
+      if (product) void recordScan({ barcode, name: product.name, brand: product.brand, imageUrl: null, score: product.score, band: product.band });
+      else void saveForLater(barcode);
+    };
+    inTime(getProduct({ barcode, ...(scanned === "1" ? { scanned: true } : {}) }), 15000)
       .then((r) => {
         if (!live) return;
         if (!r.product) {
           if (r.reason === "network_error" && shown) return;
-          setState(r.reason === "network_error" ? { status: "failed" } : { status: "missing" });
+          if (r.reason === "network_error") void unreached();
+          else setState({ status: "missing" });
           return;
         }
         const p = r.product;
@@ -76,7 +90,14 @@ export default function ProductScreen() {
         // Only a scan is kept in "Your scans"; opening a swap or an old scan is not one.
         if (scanned === "1") void recordScan({ barcode: p.barcode, name: p.name, brand: p.brand, imageUrl: p.imageUrl, score: p.score, band: p.band });
       })
-      .catch(() => live && !shown && setState({ status: "failed" }));
+      .catch(() => {
+        if (!live) return;
+        if (!shown) return void unreached();
+        // Shown from this phone: the scan still counts, and waits here for a signal.
+        if (scanned === "1") {
+          void cachedProduct(barcode).then((p) => p && recordScan({ barcode: p.barcode, name: p.name, brand: p.brand, imageUrl: p.imageUrl, score: p.score, band: p.band }));
+        }
+      });
     return () => {
       live = false;
     };
@@ -160,6 +181,8 @@ export default function ProductScreen() {
             <Text className="text-[17px] text-muted-foreground">Check your connection and try again.</Text>
             <Button onPress={() => setAttempt((n) => n + 1)}>Try again</Button>
           </View>
+        ) : state.status === "offline" ? (
+          <Offline pack={state.pack} product={state.product} scanned={scanned === "1"} onRetry={() => setAttempt((n) => n + 1)} />
         ) : state.status === "missing" ? (
           <View className="gap-item px-margin pt-inset">
             <Text accessibilityRole="header" className="text-[22px] font-bold text-foreground">Sláinte has not seen this one yet</Text>
@@ -180,6 +203,41 @@ export default function ProductScreen() {
         )}
       </ScrollView>
     </>
+  );
+}
+
+/** What the pack on this phone says while there is no signal: the score and its date, or that it will be looked up. */
+function Offline({ pack, product, scanned, onRetry }: { pack: KeptPack; product: PackProduct | null; scanned: boolean; onRetry: () => void }) {
+  const day = new Date(pack.createdAt).toLocaleDateString("en-IE", { day: "numeric", month: "long", year: "numeric" });
+  return (
+    <View className="items-center gap-inset px-margin pt-inset">
+      {product ? (
+        <>
+          <ScoreRing score={product.score} band={product.band} size={148} />
+          <View className="items-center gap-inline">
+            <Text accessibilityRole="header" className="text-center text-[22px] font-bold text-foreground" style={{ lineHeight: 27 }}>
+              {product.name}
+            </Text>
+            {product.brand ? <Text className="text-[15px] text-muted-foreground">{product.brand}</Text> : null}
+          </View>
+          <Text className="text-center text-[15px] text-muted-foreground" style={{ lineHeight: 21 }}>
+            {`No signal, so this is the score from ${day}. The full breakdown opens when you are back online.`}
+          </Text>
+        </>
+      ) : (
+        <>
+          <Text accessibilityRole="header" className="text-center text-[22px] font-bold text-foreground">
+            Not on this phone yet
+          </Text>
+          <Text className="text-center text-[17px] text-muted-foreground" style={{ lineHeight: 23 }}>
+            {scanned ? "Your scan is saved. Sláinte will look it up when you are back online." : "Sláinte can look it up when you are back online."}
+          </Text>
+        </>
+      )}
+      <Button variant="tinted" className="rounded-full" onPress={onRetry}>
+        Try again
+      </Button>
+    </View>
   );
 }
 

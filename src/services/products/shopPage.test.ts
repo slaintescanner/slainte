@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { reviewedShopPageBarcode, sameShopPage, shopPageKey } from "./shopPage";
+import { reviewedShopPageBarcode, sameShopPage, shopPageKey, isOpenWebPage } from "./shopPage";
 
 test("a product page in each shop gives that shop's own product number", () => {
   assert.deepEqual(shopPageKey("https://www.tesco.ie/shop/en-IE/products/303350415?srsltid=abc"), {
@@ -78,4 +78,27 @@ test("every shop opens on one of its own product pages", async () => {
   const shops = [...source.matchAll(/id: "(\w+)",[\s\S]*?start:\s*"([^"]+)"/g)];
   assert.equal(shops.length, 6);
   for (const [, id, start] of shops) assert.equal(shopPageKey(start!)?.shop, id);
+});
+
+test("Browse Web scores public product pages only, and never treats a shop as an unknown site", () => {
+  assert.equal(isOpenWebPage("https://www.hollandandbarrett.ie/shop/product/oat-bar-60001"), true);
+  for (const bad of [
+    "http://example.ie/product",
+    "https://localhost/product",
+    "https://192.168.0.1/admin",
+    "https://[::1]/",
+    "https://user:pass@example.ie/",
+    "https://example.ie:8443/",
+    "https://router.local/",
+    "https://www.tesco.ie/shop/en-IE/products/309497480",
+    "not a page",
+  ]) assert.equal(isOpenWebPage(bad), false, bad);
+});
+
+test("a page elsewhere that is not a product is never scored, and photos from it are never read", async () => {
+  const { scoreShopPage } = await import("./shopPageScore.server");
+  const url = "https://www.example-shop.ie/oat-bar";
+  assert.equal((await scoreShopPage({ url, name: "Oat bar", text: "Ingredients: oats. per 100 g" }, "IE")).status, "not_product");
+  assert.equal((await scoreShopPage({ url }, "IE")).status, "not_product");
+  assert.equal((await scoreShopPage({ url, name: "Oat bar", product: true, images: [{ url: "https://10.0.0.1/a.jpg" }] }, "IE")).status, "not_product");
 });

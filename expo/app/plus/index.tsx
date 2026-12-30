@@ -4,6 +4,7 @@ import { Platform, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { FEATURES, FeatureCard } from "@/components/Features";
+import { LifetimeOffer } from "@/components/LifetimeOffer";
 import { ScreenTitle } from "@/components/ScreenTitle";
 import { Button } from "@/components/ui/Button";
 import { useAccount } from "@/lib/account";
@@ -23,7 +24,7 @@ function Line({ label, value }: { label: string; value: string }) {
 export default function PlusScreen() {
   const insets = useSafeAreaInsets();
   const c = useThemeColors();
-  const { loading, membership, membershipLoading, membershipFailed, refresh } = useAccount();
+  const { loading, membership, membershipLoading, membershipFailed, refresh, userId } = useAccount();
   const member = membership?.isMember === true;
 
   useFocusEffect(
@@ -56,7 +57,7 @@ export default function PlusScreen() {
           lead={
             member
               ? "Everything that comes with your membership."
-              : "Membership adds deeper insights and every better swap."
+              : "Your insights, every better swap, offline scanning and your own shopping agent."
           }
         />
 
@@ -76,26 +77,18 @@ export default function PlusScreen() {
         ) : (
           <>
             {member ? null : (
-              <View className="mx-margin mb-group items-center gap-item">
-                {membershipFailed ? (
-                  <>
+              membershipFailed ? (
+                <View className="mx-margin mb-group items-center gap-item">
                     <Text className="text-center text-[15px] text-foreground">
                       Your membership could not be checked.
                     </Text>
                     <Button variant="tinted" onPress={refresh}>
                       Try again
                     </Button>
-                  </>
-                ) : (
-                  <Text
-                    className="text-center text-[15px] text-muted-foreground"
-                    style={{ lineHeight: 21 }}
-                  >
-                    This account does not have Sláinte+. If you are a member, sign in with the
-                    account you joined with and it carries over.
-                  </Text>
-                )}
-              </View>
+                </View>
+              ) : userId ? (
+                <LifetimeOffer userId={userId} onMember={refresh} />
+              ) : null
             )}
 
             {FEATURES.map((f) => (

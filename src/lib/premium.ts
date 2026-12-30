@@ -25,6 +25,7 @@ export const PREMIUM_FEATURES: PremiumFeature[] = [
     image: aiBroccoli,
     title: "AI Shopping Assistance",
     to: "/plus/assistant",
+    ready: true,
     body: "Set up meal plans, workout plans and become your personal assistant.",
   },
   {

@@ -4,7 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { bandFor } from "@/services/score/thresholds";
 
-import type { ListShop, ShopPick } from "./shopCatalogue.server";
+import { isPlainPick, type ListShop, type ShopPick } from "./shopCatalogue.server";
 
 type Db = SupabaseClient<Database>;
 const COLUMNS = "id, shop, name, brand, score, image_url, url, status";
@@ -94,4 +94,25 @@ export async function removeShoppingItem(db: Db, id: string) {
 export async function clearShoppingList(db: Db, userId: string, shop: string) {
   const { error } = await db.from("shopping_list_items").delete().eq("user_id", userId).eq("shop", shop);
   if (error) throw error;
+}
+
+/** What is kept of a deleted person's lists: shop products and the month. Names they or the agent typed are left out, since they could say something personal. */
+export function detachedProducts(rows: { shop: string; name: string; brand: string | null; score: number | null; url: string; created_at: string }[]) {
+  return rows
+    .filter((r) => !isPlainPick(r.url))
+    .map((r) => ({ shop: r.shop, name: r.name, brand: r.brand, score: r.score, url: r.url, month: `${r.created_at.slice(0, 7)}-01` }));
+}
+
+/** Account deletion: copies the list products to a table that holds no person, then removes the lists. `admin` has full access. */
+export async function detachShoppingLists(admin: Db, userId: string) {
+  const { data, error } = await admin.from("shopping_list_items").select("id, shop, name, brand, score, url, created_at").eq("user_id", userId).limit(1000);
+  if (error) throw error;
+  // Sorted by address, so the order they were added in is not kept either.
+  const kept = detachedProducts(data).sort((a, b) => a.url.localeCompare(b.url));
+  if (kept.length > 0) {
+    const saved = await admin.from("shopping_list_products").insert(kept);
+    if (saved.error) throw saved.error;
+  }
+  const gone = await admin.from("shopping_list_items").delete().eq("user_id", userId);
+  if (gone.error) throw gone.error;
 }

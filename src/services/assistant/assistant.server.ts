@@ -9,6 +9,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import type { Database } from "@/integrations/supabase/types";
 
+import { DAILY_MESSAGES, irishDay } from "./allowance";
 import { PLAYBOOKS } from "./playbooks";
 import { asListShop, LIST_SHOPS, type ListShop, plainPick, searchShopProducts, type ShopPick } from "./shopCatalogue.server";
 import { LIST_LIMIT, saveShoppingPicks } from "./shoppingList.server";
@@ -28,6 +29,13 @@ export type AssistantReply = {
 export class AssistantUnavailable extends Error {
   constructor(readonly busy: boolean) {
     super("Assistant unavailable");
+  }
+}
+
+/** Today's messages are used up. */
+export class AssistantLimit extends Error {
+  constructor() {
+    super("Daily limit reached");
   }
 }
 
@@ -220,8 +228,22 @@ export async function askAssistant(db: Db, admin: Db, userId: string, text: stri
   if (past.error) throw past.error;
   const known = (facts.data ?? []).map((f) => f.fact);
 
+  // Counted before anything is asked of the model, in one step, so two sends at once cannot share the last message.
+  const day = irishDay();
+  const allowed = await admin.rpc("claim_assistant_message", { _user_id: userId, _day: day, _limit: DAILY_MESSAGES });
+  if (allowed.error) throw allowed.error;
+  if (allowed.data !== true) throw new AssistantLimit();
+  // A message that gets no answer is not counted.
+  const giveBack = async () => {
+    const { error } = await admin.rpc("release_assistant_message", { _user_id: userId, _day: day });
+    if (error) console.error("[slainte] assistant message not given back", error.message);
+  };
+
   const asked = await db.from("assistant_messages").insert({ user_id: userId, role: "user", content: text }).select("id").single();
-  if (asked.error) throw asked.error;
+  if (asked.error) {
+    await giveBack();
+    throw asked.error;
+  }
 
   const instructions = [
     RULES,
@@ -332,7 +354,7 @@ export async function askAssistant(db: Db, admin: Db, userId: string, text: stri
       reply = said;
     }
   } catch (error) {
-    await db.from("assistant_messages").delete().eq("id", asked.data.id);
+    await Promise.all([db.from("assistant_messages").delete().eq("id", asked.data.id), giveBack()]);
     if (error instanceof GatewayError) {
       console.error("[slainte] assistant failed", error.code, error.httpStatus, error.ids);
       throw new AssistantUnavailable(error.httpStatus === 429);

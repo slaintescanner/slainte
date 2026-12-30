@@ -1,5 +1,6 @@
 import * as React from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { ComingSoon } from "@/components/nura/members-only";
 import { PageShell } from "@/components/nura/page-shell";
 import { Section, Reveal } from "@/components/nura/section";
 import { Button } from "@/components/ui/button";
@@ -88,6 +89,7 @@ function PremiumPage() {
                 />
                 <div className="text-left">
                   <h2 className="text-lg font-extrabold text-accent-foreground">{feature.title}</h2>
+                  {feature.to && !feature.ready ? <div className="mt-2"><ComingSoon /></div> : null}
                   <p className="mt-2 text-sm leading-snug text-muted-foreground">{feature.body}</p>
                 </div>
               </div>

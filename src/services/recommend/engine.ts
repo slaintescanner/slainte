@@ -13,7 +13,7 @@ import { bandFor } from "@/services/score/thresholds";
 import { crispShelf } from "@/services/products/crispCategory";
 import { isIrishProduct } from "@/services/products/irish";
 
-export const ALGORITHM_VERSION = "v5";
+export const ALGORITHM_VERSION = "v6";
 /** A swap must beat the original by at least this many points. */
 export const MIN_SCORE_GAIN = 8;
 export const MAX_SWAPS = 5;
@@ -39,6 +39,11 @@ function contains(haystack: string, needle: string): boolean {
   return n.length > 0 && haystack.includes(` ${n} `);
 }
 
+/** A tin of baked beans, whose name says "in tomato sauce" and which is not a tomato sauce. */
+export function isBakedBeans(name: string): boolean {
+  return /\bbaked beans?\b|\bbeanz\b/i.test(name) && !/pizza|crisp|toastie|nugget|bread|burger|bowl|jacket|\bmeal\b|flavou?r/i.test(name);
+}
+
 /** Longest matching keyword wins; a product never crosses food / non-food. */
 export function categorise(
   product: Product,
@@ -51,6 +56,10 @@ export function categorise(
   const snack = !wantRoot && crispShelf(product);
   if (snack) {
     const category = categories.find((c) => c.slug === snack && c.root === "snacks");
+    if (category) return { category, confidence: "high" };
+  }
+  if (!wantRoot && isBakedBeans(product.name)) {
+    const category = categories.find((c) => c.slug === "baked_beans");
     if (category) return { category, confidence: "high" };
   }
   const name = normalise(`${product.name} ${product.brand ?? ""}`);

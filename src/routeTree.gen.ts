@@ -115,9 +115,11 @@ import { Route as ApiPublicAppAssistantRouteImport } from './routes/api/public/a
 import { Route as ApiPublicAppInsightsRouteImport } from './routes/api/public/app.insights'
 import { Route as ApiPublicAppIrishWordsRouteImport } from './routes/api/public/app.irish-words'
 import { Route as ApiPublicAppLabelPhotoRouteImport } from './routes/api/public/app.label-photo'
+import { Route as ApiPublicAppLifetimeRouteImport } from './routes/api/public/app.lifetime'
 import { Route as ApiPublicAppLinksRouteImport } from './routes/api/public/app.links'
 import { Route as ApiPublicAppMeRouteImport } from './routes/api/public/app.me'
 import { Route as ApiPublicAppMySwapsRouteImport } from './routes/api/public/app.my-swaps'
+import { Route as ApiPublicAppOfflinePackRouteImport } from './routes/api/public/app.offline-pack'
 import { Route as ApiPublicAppPlacesRouteImport } from './routes/api/public/app.places'
 import { Route as ApiPublicAppScansRouteImport } from './routes/api/public/app.scans'
 import { Route as ApiPublicAppSearchRouteImport } from './routes/api/public/app.search'
@@ -132,6 +134,7 @@ import { Route as ApiPublicAppWalkHistoryRouteImport } from './routes/api/public
 import { Route as ApiPublicAppWalkPhotosRouteImport } from './routes/api/public/app.walk-photos'
 import { Route as ApiPublicAppWalkSummaryRouteImport } from './routes/api/public/app.walk-summary'
 import { Route as ApiPublicAppWalksRouteImport } from './routes/api/public/app.walks'
+import { Route as ApiPublicPaymentsAppleRouteImport } from './routes/api/public/payments/apple'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as ApiPublicSwapsBarcodeRouteImport } from './routes/api/public/swaps.$barcode'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
@@ -702,6 +705,11 @@ const ApiPublicAppLabelPhotoRoute = ApiPublicAppLabelPhotoRouteImport.update({
   path: '/api/public/app/label-photo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAppLifetimeRoute = ApiPublicAppLifetimeRouteImport.update({
+  id: '/api/public/app/lifetime',
+  path: '/api/public/app/lifetime',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAppLinksRoute = ApiPublicAppLinksRouteImport.update({
   id: '/api/public/app/links',
   path: '/api/public/app/links',
@@ -715,6 +723,11 @@ const ApiPublicAppMeRoute = ApiPublicAppMeRouteImport.update({
 const ApiPublicAppMySwapsRoute = ApiPublicAppMySwapsRouteImport.update({
   id: '/api/public/app/my-swaps',
   path: '/api/public/app/my-swaps',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAppOfflinePackRoute = ApiPublicAppOfflinePackRouteImport.update({
+  id: '/api/public/app/offline-pack',
+  path: '/api/public/app/offline-pack',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicAppPlacesRoute = ApiPublicAppPlacesRouteImport.update({
@@ -787,6 +800,11 @@ const ApiPublicAppWalkSummaryRoute = ApiPublicAppWalkSummaryRouteImport.update({
 const ApiPublicAppWalksRoute = ApiPublicAppWalksRouteImport.update({
   id: '/api/public/app/walks',
   path: '/api/public/app/walks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPaymentsAppleRoute = ApiPublicPaymentsAppleRouteImport.update({
+  id: '/api/public/payments/apple',
+  path: '/api/public/payments/apple',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicPaymentsWebhookRoute =
@@ -963,9 +981,11 @@ export interface FileRoutesByFullPath {
   '/api/public/app/insights': typeof ApiPublicAppInsightsRoute
   '/api/public/app/irish-words': typeof ApiPublicAppIrishWordsRoute
   '/api/public/app/label-photo': typeof ApiPublicAppLabelPhotoRoute
+  '/api/public/app/lifetime': typeof ApiPublicAppLifetimeRoute
   '/api/public/app/links': typeof ApiPublicAppLinksRoute
   '/api/public/app/me': typeof ApiPublicAppMeRoute
   '/api/public/app/my-swaps': typeof ApiPublicAppMySwapsRoute
+  '/api/public/app/offline-pack': typeof ApiPublicAppOfflinePackRoute
   '/api/public/app/places': typeof ApiPublicAppPlacesRoute
   '/api/public/app/scans': typeof ApiPublicAppScansRouteWithChildren
   '/api/public/app/search': typeof ApiPublicAppSearchRoute
@@ -980,6 +1000,7 @@ export interface FileRoutesByFullPath {
   '/api/public/app/walk-photos': typeof ApiPublicAppWalkPhotosRouteWithChildren
   '/api/public/app/walk-summary': typeof ApiPublicAppWalkSummaryRoute
   '/api/public/app/walks': typeof ApiPublicAppWalksRouteWithChildren
+  '/api/public/payments/apple': typeof ApiPublicPaymentsAppleRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/swaps/$barcode': typeof ApiPublicSwapsBarcodeRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -1098,9 +1119,11 @@ export interface FileRoutesByTo {
   '/api/public/app/insights': typeof ApiPublicAppInsightsRoute
   '/api/public/app/irish-words': typeof ApiPublicAppIrishWordsRoute
   '/api/public/app/label-photo': typeof ApiPublicAppLabelPhotoRoute
+  '/api/public/app/lifetime': typeof ApiPublicAppLifetimeRoute
   '/api/public/app/links': typeof ApiPublicAppLinksRoute
   '/api/public/app/me': typeof ApiPublicAppMeRoute
   '/api/public/app/my-swaps': typeof ApiPublicAppMySwapsRoute
+  '/api/public/app/offline-pack': typeof ApiPublicAppOfflinePackRoute
   '/api/public/app/places': typeof ApiPublicAppPlacesRoute
   '/api/public/app/scans': typeof ApiPublicAppScansRouteWithChildren
   '/api/public/app/search': typeof ApiPublicAppSearchRoute
@@ -1115,6 +1138,7 @@ export interface FileRoutesByTo {
   '/api/public/app/walk-photos': typeof ApiPublicAppWalkPhotosRouteWithChildren
   '/api/public/app/walk-summary': typeof ApiPublicAppWalkSummaryRoute
   '/api/public/app/walks': typeof ApiPublicAppWalksRouteWithChildren
+  '/api/public/payments/apple': typeof ApiPublicPaymentsAppleRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/swaps/$barcode': typeof ApiPublicSwapsBarcodeRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -1236,9 +1260,11 @@ export interface FileRoutesById {
   '/api/public/app/insights': typeof ApiPublicAppInsightsRoute
   '/api/public/app/irish-words': typeof ApiPublicAppIrishWordsRoute
   '/api/public/app/label-photo': typeof ApiPublicAppLabelPhotoRoute
+  '/api/public/app/lifetime': typeof ApiPublicAppLifetimeRoute
   '/api/public/app/links': typeof ApiPublicAppLinksRoute
   '/api/public/app/me': typeof ApiPublicAppMeRoute
   '/api/public/app/my-swaps': typeof ApiPublicAppMySwapsRoute
+  '/api/public/app/offline-pack': typeof ApiPublicAppOfflinePackRoute
   '/api/public/app/places': typeof ApiPublicAppPlacesRoute
   '/api/public/app/scans': typeof ApiPublicAppScansRouteWithChildren
   '/api/public/app/search': typeof ApiPublicAppSearchRoute
@@ -1253,6 +1279,7 @@ export interface FileRoutesById {
   '/api/public/app/walk-photos': typeof ApiPublicAppWalkPhotosRouteWithChildren
   '/api/public/app/walk-summary': typeof ApiPublicAppWalkSummaryRoute
   '/api/public/app/walks': typeof ApiPublicAppWalksRouteWithChildren
+  '/api/public/payments/apple': typeof ApiPublicPaymentsAppleRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/swaps/$barcode': typeof ApiPublicSwapsBarcodeRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -1374,9 +1401,11 @@ export interface FileRouteTypes {
     | '/api/public/app/insights'
     | '/api/public/app/irish-words'
     | '/api/public/app/label-photo'
+    | '/api/public/app/lifetime'
     | '/api/public/app/links'
     | '/api/public/app/me'
     | '/api/public/app/my-swaps'
+    | '/api/public/app/offline-pack'
     | '/api/public/app/places'
     | '/api/public/app/scans'
     | '/api/public/app/search'
@@ -1391,6 +1420,7 @@ export interface FileRouteTypes {
     | '/api/public/app/walk-photos'
     | '/api/public/app/walk-summary'
     | '/api/public/app/walks'
+    | '/api/public/payments/apple'
     | '/api/public/payments/webhook'
     | '/api/public/swaps/$barcode'
     | '/lovable/email/auth/preview'
@@ -1509,9 +1539,11 @@ export interface FileRouteTypes {
     | '/api/public/app/insights'
     | '/api/public/app/irish-words'
     | '/api/public/app/label-photo'
+    | '/api/public/app/lifetime'
     | '/api/public/app/links'
     | '/api/public/app/me'
     | '/api/public/app/my-swaps'
+    | '/api/public/app/offline-pack'
     | '/api/public/app/places'
     | '/api/public/app/scans'
     | '/api/public/app/search'
@@ -1526,6 +1558,7 @@ export interface FileRouteTypes {
     | '/api/public/app/walk-photos'
     | '/api/public/app/walk-summary'
     | '/api/public/app/walks'
+    | '/api/public/payments/apple'
     | '/api/public/payments/webhook'
     | '/api/public/swaps/$barcode'
     | '/lovable/email/auth/preview'
@@ -1646,9 +1679,11 @@ export interface FileRouteTypes {
     | '/api/public/app/insights'
     | '/api/public/app/irish-words'
     | '/api/public/app/label-photo'
+    | '/api/public/app/lifetime'
     | '/api/public/app/links'
     | '/api/public/app/me'
     | '/api/public/app/my-swaps'
+    | '/api/public/app/offline-pack'
     | '/api/public/app/places'
     | '/api/public/app/scans'
     | '/api/public/app/search'
@@ -1663,6 +1698,7 @@ export interface FileRouteTypes {
     | '/api/public/app/walk-photos'
     | '/api/public/app/walk-summary'
     | '/api/public/app/walks'
+    | '/api/public/payments/apple'
     | '/api/public/payments/webhook'
     | '/api/public/swaps/$barcode'
     | '/lovable/email/auth/preview'
@@ -1774,9 +1810,11 @@ export interface RootRouteChildren {
   ApiPublicAppInsightsRoute: typeof ApiPublicAppInsightsRoute
   ApiPublicAppIrishWordsRoute: typeof ApiPublicAppIrishWordsRoute
   ApiPublicAppLabelPhotoRoute: typeof ApiPublicAppLabelPhotoRoute
+  ApiPublicAppLifetimeRoute: typeof ApiPublicAppLifetimeRoute
   ApiPublicAppLinksRoute: typeof ApiPublicAppLinksRoute
   ApiPublicAppMeRoute: typeof ApiPublicAppMeRoute
   ApiPublicAppMySwapsRoute: typeof ApiPublicAppMySwapsRoute
+  ApiPublicAppOfflinePackRoute: typeof ApiPublicAppOfflinePackRoute
   ApiPublicAppPlacesRoute: typeof ApiPublicAppPlacesRoute
   ApiPublicAppScansRoute: typeof ApiPublicAppScansRouteWithChildren
   ApiPublicAppSearchRoute: typeof ApiPublicAppSearchRoute
@@ -1791,6 +1829,7 @@ export interface RootRouteChildren {
   ApiPublicAppWalkPhotosRoute: typeof ApiPublicAppWalkPhotosRouteWithChildren
   ApiPublicAppWalkSummaryRoute: typeof ApiPublicAppWalkSummaryRoute
   ApiPublicAppWalksRoute: typeof ApiPublicAppWalksRouteWithChildren
+  ApiPublicPaymentsAppleRoute: typeof ApiPublicPaymentsAppleRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   ApiPublicSwapsBarcodeRoute: typeof ApiPublicSwapsBarcodeRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
@@ -2544,6 +2583,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAppLabelPhotoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/app/lifetime': {
+      id: '/api/public/app/lifetime'
+      path: '/api/public/app/lifetime'
+      fullPath: '/api/public/app/lifetime'
+      preLoaderRoute: typeof ApiPublicAppLifetimeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/app/links': {
       id: '/api/public/app/links'
       path: '/api/public/app/links'
@@ -2563,6 +2609,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/app/my-swaps'
       fullPath: '/api/public/app/my-swaps'
       preLoaderRoute: typeof ApiPublicAppMySwapsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/app/offline-pack': {
+      id: '/api/public/app/offline-pack'
+      path: '/api/public/app/offline-pack'
+      fullPath: '/api/public/app/offline-pack'
+      preLoaderRoute: typeof ApiPublicAppOfflinePackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/app/places': {
@@ -2661,6 +2714,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/app/walks'
       fullPath: '/api/public/app/walks'
       preLoaderRoute: typeof ApiPublicAppWalksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/payments/apple': {
+      id: '/api/public/payments/apple'
+      path: '/api/public/payments/apple'
+      fullPath: '/api/public/payments/apple'
+      preLoaderRoute: typeof ApiPublicPaymentsAppleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/payments/webhook': {
@@ -2975,9 +3035,11 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAppInsightsRoute: ApiPublicAppInsightsRoute,
   ApiPublicAppIrishWordsRoute: ApiPublicAppIrishWordsRoute,
   ApiPublicAppLabelPhotoRoute: ApiPublicAppLabelPhotoRoute,
+  ApiPublicAppLifetimeRoute: ApiPublicAppLifetimeRoute,
   ApiPublicAppLinksRoute: ApiPublicAppLinksRoute,
   ApiPublicAppMeRoute: ApiPublicAppMeRoute,
   ApiPublicAppMySwapsRoute: ApiPublicAppMySwapsRoute,
+  ApiPublicAppOfflinePackRoute: ApiPublicAppOfflinePackRoute,
   ApiPublicAppPlacesRoute: ApiPublicAppPlacesRoute,
   ApiPublicAppScansRoute: ApiPublicAppScansRouteWithChildren,
   ApiPublicAppSearchRoute: ApiPublicAppSearchRoute,
@@ -2992,6 +3054,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAppWalkPhotosRoute: ApiPublicAppWalkPhotosRouteWithChildren,
   ApiPublicAppWalkSummaryRoute: ApiPublicAppWalkSummaryRoute,
   ApiPublicAppWalksRoute: ApiPublicAppWalksRouteWithChildren,
+  ApiPublicPaymentsAppleRoute: ApiPublicPaymentsAppleRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   ApiPublicSwapsBarcodeRoute: ApiPublicSwapsBarcodeRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,

@@ -24,7 +24,7 @@ const contact = <Link to="/contact">contact form</Link>;
 
 function TermsPage() {
   return (
-    <LegalPage title="Terms of Use" updated="10 December 2026">
+    <LegalPage title="Terms of Use" updated="30 December 2026">
       <p>
         These Terms of Use are an agreement between you and Sláinte ("we", "us" or "our"). They cover your use of
         tryslainte.com, the Sláinte web app, Sláinte+ and related services, including Sláinte inside AI assistants
@@ -63,7 +63,9 @@ function TermsPage() {
       <LegalSection heading="4. Sláinte+ purchases and subscriptions">
         <ul>
           <li>Sláinte+ is a paid membership. Prices are shown before you pay and include any VAT that applies.</li>
-          <li>Payments are handled by Stripe. Subscriptions renew automatically at the end of each billing period until you cancel.</li>
+          <li>On the website, payments are handled by Stripe. In the iPhone app, they are handled by Apple, and Apple decides refunds for what is bought there.</li>
+          <li>Lifetime membership is paid once and does not renew. The Sláinte agent is included at launch with a daily limit, but we do not promise it for life.</li>
+          <li>Subscriptions renew automatically at the end of each billing period until you cancel.</li>
           <li>You can cancel at any time. You keep access until the end of the period you paid for.</li>
           <li>If a free trial is offered, you will be charged when it ends unless you cancel before then.</li>
           <li>EU consumers have a 14-day right to withdraw from a purchase. By starting to use Sláinte+ straight away, you agree that this right ends once the service has been fully provided, as the law allows.</li>
@@ -91,7 +93,10 @@ function TermsPage() {
 
       <LegalSection heading="7. Product information">
         <p>
-          Product details come from packs, brands, retailers, public databases such as Open Food Facts and our users.
+          Product details come from packs, brands, retailers, public databases and our users. Data from{" "}
+          <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener noreferrer">Open Food Facts</a>, Open
+          Beauty Facts and Open Products Facts is used under the{" "}
+          <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">Open Database Licence</a>.
           Recipes change and labels can be wrong, so always check the pack itself, especially for allergens. We work hard
           to keep the catalogue right but cannot promise every detail is accurate or current.
         </p>

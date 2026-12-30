@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { categorise, comparableShelves, minimumSwapGain, passesRules, preferredSwapBarcode, reviewedSwapCautions, sameSwapKind, swapPriority, type SwapCategory, type SwapProfile } from "./engine";
+import { categorise, comparableShelves, isBakedBeans, minimumSwapGain, passesRules, preferredSwapBarcode, reviewedSwapCautions, sameSwapKind, swapPriority, type SwapCategory, type SwapProfile } from "./engine";
 import { classifyCategory } from "@/services/products/categories";
 import { crispShelf } from "@/services/products/crispCategory";
 import type { Product } from "@/services/products/types";
@@ -111,4 +111,15 @@ test("a shampoo and body wash in one is kept off the plain body wash and shampoo
   assert.equal(shelfOf("Oat Milk Shower Gel", "Monsavon"), "body_wash");
   assert.equal(shelfOf("Anti-Dandruff Shampoo", "Test"), "shampoo");
   assert.deepEqual(comparableShelves("body_wash"), ["body_wash"]);
+});
+
+test("baked beans are compared with baked beans, not with tomato sauce or sweets", () => {
+  const shelves: SwapCategory[] = [
+    { id: "ts", slug: "tomato_sauce", name: "Tomato sauce", root: "sauces", purpose: null, keywords: ["tomato sauce"], excludes: [] },
+    { id: "bb", slug: "baked_beans", name: "Baked beans", root: "meals", purpose: null, keywords: [], excludes: [] },
+  ];
+  for (const name of ["Baked Beans in Tomato Sauce", "Beanz in a rich tomato sauce", "Reduced sugar and salt baked beans"])
+    assert.equal(categorise({ ...product(name, "Heinz"), category: "sauces" }, shelves)?.category.slug, "baked_beans", name);
+  assert.equal(categorise({ ...product("Tomato Sauce", "Heinz"), category: "sauces" }, shelves)?.category.slug, "tomato_sauce");
+  for (const name of ["BEANZ PIZZA", "Cheese Toastie with Heinz Beanz Flavour Potato Crisps", "Jelly Beans"]) assert.equal(isBakedBeans(name), false, name);
 });

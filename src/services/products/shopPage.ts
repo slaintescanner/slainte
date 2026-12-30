@@ -28,6 +28,24 @@ export function shopOfUrl(url: string): ShopId | null {
   return HOSTS[host] ?? null;
 }
 
+/**
+ * True for an ordinary public web page that is not one of the shops, as Browse Web opens. Such a
+ * page is only ever read on the phone: the server scores what the phone sends and never fetches
+ * the address, so nothing here has to be trusted beyond its shape.
+ */
+export function isOpenWebPage(url: string): boolean {
+  let at: URL;
+  try {
+    at = new URL(url.trim());
+  } catch {
+    return false;
+  }
+  if (at.protocol !== "https:" || at.username || at.password || at.port) return false;
+  const host = at.hostname.toLowerCase();
+  if (!/^(?:[a-z0-9-]+\.)+[a-z][a-z0-9-]+$/.test(host) || /\.(?:local|localhost|internal|test|invalid)$/.test(host)) return false;
+  return shopOfUrl(url) === null;
+}
+
 const SEARCH: Readonly<Record<ShopId, string>> = {
   tesco: "https://www.tesco.ie/shop/en-IE/search?query=",
   dunnes: "https://www.dunnesstoresgrocery.com/sm/delivery/rsid/400/results?q=",

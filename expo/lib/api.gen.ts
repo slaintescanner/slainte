@@ -88,6 +88,13 @@ export function clearShoppingList(input: ClearShoppingListInput): Promise<ClearS
   return api.delete<ClearShoppingListOutput>(`/api/public/app/shopping-list` + "?input=" + encodeURIComponent(JSON.stringify(input)));
 }
 
+export interface ConfirmApplePurchaseOutput {
+  isMember: boolean;
+}
+export function confirmApplePurchase(): Promise<ConfirmApplePurchaseOutput> {
+  return api.post<ConfirmApplePurchaseOutput>(`/api/public/app/lifetime`);
+}
+
 export interface DeleteMyAccountOutput {
   ok: boolean;
 }
@@ -172,6 +179,15 @@ export function getAssistantChat(): Promise<GetAssistantChatOutput> {
   return api.get<GetAssistantChatOutput>(`/api/public/app/assistant`).then((data) => _knownEnums(data, {"props":{"messages":{"items":{"props":{"role":{"enum":["user","assistant"]}}}}}}) as GetAssistantChatOutput);
 }
 
+export interface GetLifetimeOfferOutput {
+  status: "open" | "owned" | "sold_out" | "closed" | "__unknown__";
+  productId: string;
+  storeKey: string | null;
+}
+export function getLifetimeOffer(): Promise<GetLifetimeOfferOutput> {
+  return api.get<GetLifetimeOfferOutput>(`/api/public/app/lifetime`).then((data) => _knownEnums(data, {"props":{"status":{"enum":["open","owned","sold_out","closed"]}}}) as GetLifetimeOfferOutput);
+}
+
 export interface GetMeOutput {
   isMember: boolean;
   isAdmin: boolean;
@@ -221,6 +237,20 @@ export interface GetMyTargetsOutput {
 }
 export function getMyTargets(): Promise<GetMyTargetsOutput> {
   return api.get<GetMyTargetsOutput>(`/api/public/app/targets`).then((data) => _knownEnums(data, {"props":{"details":{"anyOf":{"object":{"props":{"sex":{"enum":["female","male"]},"activity":{"enum":["sedentary","light","moderate","very"]},"goal":{"enum":["lose","maintain","gain"]}}}}}}}) as GetMyTargetsOutput);
+}
+
+export interface GetOfflinePackOutput {
+  pack: {
+    version: number;
+    createdAt: string;
+    count: number;
+    bytes: number;
+    sha256: string;
+    url: string;
+  } | null;
+}
+export function getOfflinePack(): Promise<GetOfflinePackOutput> {
+  return api.get<GetOfflinePackOutput>(`/api/public/app/offline-pack`);
 }
 
 export interface GetProductInput {
@@ -949,6 +979,7 @@ export interface ScoreShopOnlineInput {
   name: string;
   brand?: string;
   early?: boolean;
+  product?: boolean;
 }
 export interface ScoreShopOnlineOutput {
   status: "scored" | "unscored" | "not_product" | "__unknown__";

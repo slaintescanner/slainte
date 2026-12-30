@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 import { listReply, tidyReply } from "./assistant.server";
 import { asListShop, isPlainPick, plainPick, rankPicks, searchTerms } from "./shopCatalogue.server";
+import { detachedProducts } from "./shoppingList.server";
 import { dailyTargets, targetsLine } from "./targets";
 
 test("replies never carry em or en dashes, or markdown marks", () => {
@@ -73,4 +74,15 @@ test("a weight loss target never goes under the floor, and under 18s get no numb
   assert.deepEqual(dailyTargets({ ...woman, age: 16 }), { ok: false, reason: "minor" });
   assert.match(targetsLine({ ...woman, age: 16 }), /under 18/);
   assert.deepEqual(dailyTargets({ ...woman, weightKg: 400 }), { ok: false, reason: "range" });
+});
+
+test("a deleted person's lists keep only shop products and the month", () => {
+  const row = { shop: "supervalu", brand: "Glenisk", score: 91, created_at: "2026-12-22T09:12:51Z" };
+  const kept = detachedProducts([
+    { ...row, name: "Natural Yogurt", url: "https://shop.supervalu.ie/product/yogurt-id-1019632000" },
+    { ...row, brand: null, score: null, name: "Cake for Mary", url: "https://shop.supervalu.ie/sm/delivery/rsid/5550/results?q=cake" },
+  ]);
+  assert.deepEqual(kept, [
+    { shop: "supervalu", name: "Natural Yogurt", brand: "Glenisk", score: 91, url: "https://shop.supervalu.ie/product/yogurt-id-1019632000", month: "2026-12-01" },
+  ]);
 });

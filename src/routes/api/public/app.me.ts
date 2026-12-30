@@ -52,13 +52,16 @@ export const Route = createFileRoute("/api/public/app/me")({
           }
           const { error: walksError } = await supabase.from("walks").delete().eq("user_id", userId);
           if (walksError) throw walksError;
-          // Chats with the assistant, what it remembered and shopping lists are theirs alone, so they go too.
+          // Chats with the assistant and what it remembered are theirs alone, so they go too.
           const chat = await supabaseAdmin.from("assistant_messages").delete().eq("user_id", userId);
           if (chat.error) throw chat.error;
           const facts = await supabaseAdmin.from("assistant_memories").delete().eq("user_id", userId);
           if (facts.error) throw facts.error;
-          const lists = await supabaseAdmin.from("shopping_list_items").delete().eq("user_id", userId);
-          if (lists.error) throw lists.error;
+          const used = await supabaseAdmin.from("assistant_usage").delete().eq("user_id", userId);
+          if (used.error) throw used.error;
+          // The products on their lists are kept with nothing that says whose they were; the lists go.
+          const { detachShoppingLists } = await import("@/services/assistant/shoppingList.server");
+          await detachShoppingLists(supabaseAdmin, userId);
           // A label they sent for review stays in the catalogue, with no trace of who sent it.
           const staged = await supabaseAdmin.from("staged_products").update({ submitted_by: null }).eq("submitted_by", userId);
           if (staged.error) throw staged.error;

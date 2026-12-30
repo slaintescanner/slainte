@@ -67,7 +67,20 @@ function PrivacyPage() {
           service) to turn the printed ingredients and nutrition into text. Only the pictures you send are shared, with
           nothing that says who you are.
         </p>
-        <h3>2.5 Steps</h3>
+        <h3>2.5 The Sláinte agent and AI</h3>
+        <p>
+          When you message the Sláinte agent, an AI model (OpenAI, reached through Lovable's AI service) writes the
+          reply. It is sent your message, the recent chat, what you asked it to remember and the names and scores of your
+          recent scans, with nothing that says who you are unless you type it. To find a product's label online, the same
+          service is sent the product's name.
+        </p>
+        <h3>2.6 Browse Web</h3>
+        <p>
+          In the iPhone app you can open other websites. Sláinte only receives a page that is a product listing what is
+          inside it, so it can score it: the address, the product's name and the page's text. Other pages are not sent
+          to us, and we do not keep a record of where you browse.
+        </p>
+        <h3>2.7 Steps</h3>
         <p>
           The step counter in the iPhone app reads today's step count from the phone's motion sensor, with your
           permission. Your steps stay on your phone and are never sent to us.
@@ -101,7 +114,8 @@ function PrivacyPage() {
           <li><strong>Hosting and database:</strong> Lovable, which hosts the site and stores account and scan data for us.</li>
           <li><strong>Sign in:</strong> Google or Apple, if you choose to sign in with one of them.</li>
           <li><strong>Label reading:</strong> Google, whose Gemini model reads the label photos and screenshots you send, through Lovable's AI service.</li>
-          <li><strong>Payments:</strong> Stripe, for Sláinte+ purchases.</li>
+          <li><strong>Agent replies, label searches and shop product photos:</strong> OpenAI, through Lovable's AI service. Shop photos are the product's own pictures on a shop page.</li>
+          <li><strong>Payments:</strong> Stripe, for Sláinte+ bought on the website. In the iPhone app, Apple takes the payment and RevenueCat tells us it was made, using your Sláinte account number.</li>
           <li><strong>Product analytics:</strong> PostHog, which helps us understand how the app is used.</li>
           <li><strong>Product databases:</strong> barcode numbers may be sent to public product databases such as Open Food Facts to look up a product. No personal data is sent with them.</li>
           <li><strong>AI assistants:</strong> if you connect Sláinte to an assistant such as ChatGPT, that assistant can read the product data and scan history you allow it to.</li>
@@ -140,7 +154,7 @@ function PrivacyPage() {
 
       <LegalSection heading="8. How long we keep data">
         <ul>
-          <li><strong>Account and scan history:</strong> for as long as your account is open. You can delete your account yourself in the app, under Account, or ask us to close it. Your scans, calculator details, assistant messages and shopping lists are deleted with it.</li>
+          <li><strong>Account and scan history:</strong> for as long as your account is open. You can delete your account yourself in the app, under Account, or ask us to close it. Your scans, calculator details, agent messages, what the agent remembers and your shopping lists are deleted with it. The shop products on those lists are kept as a plain record of the product and the month, with no link to you.</li>
           <li><strong>Label photos and submitted product data:</strong> product details may stay in our catalogue after your account closes, without any link to you.</li>
           <li><strong>Payment records:</strong> for as long as Irish tax and accounting law requires, usually 6 years.</li>
           <li><strong>Messages:</strong> for as long as needed to deal with your request.</li>

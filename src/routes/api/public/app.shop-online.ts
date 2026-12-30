@@ -21,6 +21,8 @@ export const Route = createFileRoute("/api/public/app/shop-online")({
           brand: z.string().max(200).optional(),
           /** Sent with the page's first report, before the phone knows whether Sláinte holds the product. */
           early: z.boolean().optional(),
+          /** The page's own data says it is a product. Needed on a site that is not one of the shops. */
+          product: z.boolean().optional(),
         }),
         output: z.object({
           status: z.enum(["scored", "unscored", "not_product"]),
@@ -46,9 +48,9 @@ export const Route = createFileRoute("/api/public/app/shop-online")({
             swapInShop: null,
             swapUrl: null,
           };
-          const { shopOfUrl } = await import("@/services/products/shopPage");
+          const { isOpenWebPage, shopOfUrl } = await import("@/services/products/shopPage");
           const shop = shopOfUrl(input.url);
-          if (!shop) return { status: "not_product" as const, ...none };
+          if (!shop && !(input.product && isOpenWebPage(input.url))) return { status: "not_product" as const, ...none };
           const { shopPageProductName } = await import("@/services/products/shopPageLabel");
           const name = shopPageProductName(input.name);
           const brand = (input.brand ?? "").trim();
@@ -68,7 +70,8 @@ export const Route = createFileRoute("/api/public/app/shop-online")({
           // the product kept in the catalogue are worked out from the same details.
           const maker = brand || read.brand || "";
           const scored = await scoreShopPage({ url: input.url, name, ...(maker ? { brand: maker } : {}), product: true, read }, country);
-          if (scored.status === "scored" && scored.basis === "page") {
+          // Only a shop's page adds a product to the catalogue; any other site scores for this shopper alone.
+          if (shop && scored.status === "scored" && scored.basis === "page") {
             // Kept in the catalogue under a "label-" key until its barcode is known. Best effort:
             // the shopper's score never depends on it.
             const { keepOnlineProduct } = await import("@/services/products/shopOnlineProduct.server");
