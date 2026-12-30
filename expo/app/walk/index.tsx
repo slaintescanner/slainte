@@ -91,7 +91,8 @@ export default function WalkHome() {
                 icon="figure.walk"
                 label="Today's steps"
                 value={steps.state === "counting" && steps.steps !== null ? steps.steps.toLocaleString("en-IE") : "–"}
-                {...(steps.state === "counting" ? {} : { onPress: () => router.push("/plus/steps"), hint: "Opens the step counter" })}
+                onPress={() => router.push("/plus/steps")}
+                hint="Opens the step counter"
               />
               <Small icon="map" label="Today's distance" value={kmText(summary.todayM)} />
             </View>
