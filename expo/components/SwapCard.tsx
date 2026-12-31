@@ -1,10 +1,14 @@
 import { Image } from "expo-image";
 import { router } from "expo-router";
+import { SymbolView } from "expo-symbols";
 import { Pressable, Text, View } from "react-native";
 
 import type { GetSwapsOutput } from "@/lib/api.gen";
 import { bandColor, bandLabel } from "@/lib/bands";
-import { hairline } from "@/lib/theme";
+import { tidyName } from "@/lib/tidy-name";
+import { symbolProps } from "@/lib/symbols";
+import { hairline, useThemeColors } from "@/lib/theme";
+import { cn } from "@/lib/utils";
 
 import { IrishBadge } from "./IrishBadge";
 import { ProductThumb } from "./ProductRow";
@@ -103,45 +107,59 @@ export function SwapRow({
   than?: string | undefined;
 }) {
   const points = Math.round(swap.gain);
+  const c = useThemeColors();
+  // The pill already says how many points better.
+  const reasons = swap.reasons.filter((r) => !/^Scores \d+ points higher$/.test(r));
+  const name = tidyName(swap.name);
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${swap.name}, score ${swap.score ?? ""} out of 100, ${bandLabel(swap.band)}${points > 0 ? `, ${points} points higher${than ? ` than ${than}` : ""}` : ""}`}
+      accessibilityLabel={`${name}, score ${swap.score ?? ""} out of 100, ${bandLabel(swap.band)}${points > 0 ? `, ${points} ${points === 1 ? "point" : "points"} higher${than ? ` than ${than}` : ""}` : ""}`}
       onPress={onOpen ?? (() => open(swap.barcode))}
-      className={onCard ? "min-h-[72px] flex-row items-start gap-item rounded-card bg-card p-inset active:bg-secondary" : "min-h-[72px] flex-row items-start gap-item rounded-[18px] bg-background p-item active:bg-secondary"}
+      className={cn("gap-item border-border p-inset active:bg-secondary", onCard ? "rounded-card bg-card" : "rounded-[22px] bg-card")}
+      style={{ borderWidth: hairline }}
     >
-      <ProductThumb uri={swap.imageUrl} size={64} />
-      <View className="flex-1 gap-inline">
-        <Text className="text-[17px] font-bold text-primary" numberOfLines={2}>
-          {swap.name}
-        </Text>
-        {swap.brand ? (
-          <Text className="text-[13px] font-bold text-muted-foreground" numberOfLines={1}>
-            {swap.brand}
+      {/* Who it is and what it scores, on one line the eye reads left to right. */}
+      <View className="flex-row items-center gap-item">
+        <ProductThumb uri={swap.imageUrl} size={64} />
+        <View className="flex-1 gap-inline">
+          <Text className="text-[17px] font-bold text-primary" style={{ lineHeight: 22 }} numberOfLines={2}>
+            {name}
           </Text>
-        ) : null}
-        {swap.irish ? <IrishBadge /> : null}
-        <GainPill gain={swap.gain} than={than} />
-        {/* The pill above already says how many points better. */}
-        {swap.reasons.filter((r) => !/^Scores \d+ points higher$/.test(r)).map((r) => (
-          <Text key={r} className="text-[13px] text-muted-foreground">
-            {r}
+          {swap.brand ? (
+            <Text className="text-[13px] font-bold text-muted-foreground" numberOfLines={1}>
+              {tidyName(swap.brand)}
+            </Text>
+          ) : null}
+          {swap.irish ? <IrishBadge /> : null}
+        </View>
+        {/* The score says what it is: out of 100, with its band named, as on the score ring. */}
+        <View className="items-end">
+          <Text style={{ fontSize: 30, lineHeight: 34, fontWeight: "800", color: bandColor(swap.band), fontVariant: ["tabular-nums"] }}>{swap.score}</Text>
+          <Text className="text-[13px] font-extrabold uppercase text-foreground" style={{ letterSpacing: 1 }}>
+            {bandLabel(swap.band)}
           </Text>
-        ))}
-        {swap.cautions.map((r) => (
-          <Text key={r} className="text-[13px] font-semibold text-[#a85300] dark:text-[#ffb46b]">
-            {r}
-          </Text>
-        ))}
+        </View>
       </View>
-      {/* The score says what it is: out of 100, with its band named, as on the score ring. */}
-      <View className="items-end">
-        <Text style={{ fontSize: 26, lineHeight: 30, fontWeight: "800", color: bandColor(swap.band), fontVariant: ["tabular-nums"] }}>{swap.score}</Text>
-        <Text className="text-[13px] font-bold text-muted-foreground">out of 100</Text>
-        <Text className="text-[13px] font-extrabold uppercase text-foreground" style={{ letterSpacing: 1 }}>
-          {bandLabel(swap.band)}
-        </Text>
-      </View>
+      {/* Why it is better, across the full width so no line breaks mid-thought. */}
+      {points > 0 || reasons.length > 0 || swap.cautions.length > 0 ? (
+        <View className="gap-stack border-border pt-item" style={{ borderTopWidth: hairline }}>
+          <GainPill gain={swap.gain} than={than} />
+          {reasons.map((r) => (
+            <View key={r} className="flex-row items-center gap-stack">
+              <SymbolView {...symbolProps("checkmark")} size={14} tintColor={c.primary} />
+              <Text className="flex-1 text-[15px] text-foreground" style={{ lineHeight: 20 }}>
+                {r}
+              </Text>
+            </View>
+          ))}
+          {swap.cautions.map((r) => (
+            <Text key={r} className="text-[13px] font-semibold text-[#a85300] dark:text-[#ffb46b]" style={{ lineHeight: 18 }}>
+              {r}
+            </Text>
+          ))}
+        </View>
+      ) : null}
     </Pressable>
   );
 }

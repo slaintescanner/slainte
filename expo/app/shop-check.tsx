@@ -90,11 +90,6 @@ export default function ShopCheck() {
                   than="this one"
                   onOpen={() => leaveTo({ pathname: "/product/[barcode]", params: { barcode: swap.barcode } })}
                 />
-                <Text className="text-[13px] text-muted-foreground" style={{ lineHeight: 18 }}>
-                  {result.swapInShop
-                    ? `Sold in ${here}.`
-                    : `Sláinte hasn’t seen this one on the ${here} website yet. Search the shop to check it’s on the shelf.`}
-                </Text>
                 {swapUrl ? (
                   <Button
                     variant="tinted"
