@@ -27,16 +27,21 @@ export const getSwaps = createServerFn({ method: "GET" })
     const { findSwaps, isMemberOrAdmin } = await import("@/services/recommend/swaps.server");
 
     let isMember = false;
+    // Only a signed-in person's request may save a newly worked out profile.
+    let signedIn = false;
     const auth = getRequestHeader("authorization");
     const token = auth?.startsWith("Bearer ") ? auth.slice(7) : null;
     if (token) {
       const { data: user } = await supabaseAdmin.auth.getUser(token);
-      if (user.user) isMember = await isMemberOrAdmin(supabaseAdmin, user.user.id);
+      if (user.user) {
+        signedIn = true;
+        isMember = await isMemberOrAdmin(supabaseAdmin, user.user.id);
+      }
     }
 
     // Visitor country from the edge (no permission prompt); Ireland by default.
     const country = (getRequestHeader("cf-ipcountry") ?? "IE").toUpperCase() === "GB" ? "GB" : "IE";
-    const result = await findSwaps(supabaseAdmin, data.barcode, undefined, country);
+    const result = await findSwaps(supabaseAdmin, data.barcode, undefined, country, null, signedIn);
     return {
       status: result.status,
       shelf: result.shelf,

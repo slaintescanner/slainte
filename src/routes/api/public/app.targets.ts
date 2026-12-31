@@ -12,11 +12,11 @@ export const Route = createFileRoute("/api/public/app/targets")({
       apiGet({
         name: "getMyTargets",
         output: z.object({ details: TargetDetails.nullable() }),
-        handler: async ({ supabase, userId }) => {
+        handler: async ({ userId }) => {
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           const { isMemberOrAdmin } = await import("@/services/recommend/swaps.server");
           if (!(await isMemberOrAdmin(supabaseAdmin, userId))) throw apiError(403, "Members only");
-          const { data, error } = await supabase
+          const { data, error } = await supabaseAdmin
             .from("member_targets")
             .select("sex, age, height_cm, weight_kg, activity, goal, meals")
             .eq("user_id", userId)
@@ -39,14 +39,14 @@ export const Route = createFileRoute("/api/public/app/targets")({
         name: "saveMyTargets",
         input: TargetDetails,
         output: DailyTargets,
-        handler: async ({ input, supabase, userId }) => {
+        handler: async ({ input, userId }) => {
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           const { isMemberOrAdmin } = await import("@/services/recommend/swaps.server");
           if (!(await isMemberOrAdmin(supabaseAdmin, userId))) throw apiError(403, "Members only");
           const { macroTargets } = await import("@/lib/macro-calculator");
           const t = macroTargets(input);
           if (!t.ok) throw apiError(400, "Those details are outside what the calculator covers");
-          const { error } = await supabase.from("member_targets").upsert(
+          const { error } = await supabaseAdmin.from("member_targets").upsert(
             {
               user_id: userId,
               sex: input.sex,

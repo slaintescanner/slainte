@@ -295,7 +295,8 @@ export async function askAssistant(db: Db, admin: Db, userId: string, text: stri
     if (error) console.error("[slainte] assistant message not given back", error.message);
   };
 
-  const asked = await db.from("assistant_messages").insert({ user_id: userId, role: "user", content: text }).select("id").single();
+  // Chat rows are written with the server's own access, so nobody can store a reply under the assistant's name.
+  const asked = await admin.from("assistant_messages").insert({ user_id: userId, role: "user", content: text }).select("id").single();
   if (asked.error) {
     await giveBack();
     throw asked.error;
@@ -448,7 +449,7 @@ export async function askAssistant(db: Db, admin: Db, userId: string, text: stri
 
   const made = listed as string | null;
   const content = tidyReply(made ?? reply) || "Sorry, I could not put an answer together for that. Try asking another way.";
-  const stored = await db
+  const stored = await admin
     .from("assistant_messages")
     .insert({ user_id: userId, role: "assistant", content, list: saved ? { shop, count: saved } : null, blocks: blocks.length ? blocks : null })
     .select("id, role, content, list, created_at, blocks")

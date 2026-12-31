@@ -21,17 +21,11 @@ async function resolveOrCreateCustomer(
     });
     if (found.data.length && found.data[0]) return found.data[0].id;
   }
-  if (options.email) {
+  // An account's email is not proof of who owns it, so a signed-in buyer is never joined to a
+  // payment profile by email: they get the one that carries their own account, or a new one.
+  if (!options.userId && options.email) {
     const existing = await stripe.customers.list({ email: options.email, limit: 1 });
-    const customer = existing.data[0];
-    if (customer) {
-      if (options.userId && customer.metadata?.['userId'] !== options.userId) {
-        await stripe.customers.update(customer.id, {
-          metadata: { ...customer.metadata, userId: options.userId },
-        });
-      }
-      return customer.id;
-    }
+    if (existing.data[0]) return existing.data[0].id;
   }
   const created = await stripe.customers.create({
     ...(options.email && { email: options.email }),

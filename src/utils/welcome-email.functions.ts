@@ -25,8 +25,11 @@ export const sendWelcomeEmail = createServerFn({ method: 'POST' })
     const email = typeof claims?.email === 'string' ? claims.email : null
     if (!email) return { status: 'skipped' }
 
+    // The stamp is written with the server's own access: the person cannot set or clear it themselves.
+    const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
+
     // Stamp first so two tabs signing in at once cannot both send.
-    const { error: stampError } = await supabase
+    const { error: stampError } = await supabaseAdmin
       .from('profiles')
       .update({ welcome_email_sent_at: new Date().toISOString() })
       .eq('id', userId)
@@ -49,7 +52,7 @@ export const sendWelcomeEmail = createServerFn({ method: 'POST' })
       // stamp so the welcome email goes out on a later sign in instead of
       // being lost for this account.
       console.error('welcome email failed', sendError)
-      await supabase
+      await supabaseAdmin
         .from('profiles')
         .update({ welcome_email_sent_at: null })
         .eq('id', userId)

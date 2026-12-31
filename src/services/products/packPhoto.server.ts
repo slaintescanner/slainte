@@ -6,8 +6,12 @@
 const BUCKET = "pack-photos";
 const TEN_YEARS_S = 60 * 60 * 24 * 365 * 10;
 
+const MAX_PHOTO_CHARS = 8_000_000;
+
 export async function storePackPhoto(barcode: string, dataUrl: string): Promise<string | undefined> {
   try {
+    // About 6 MB of photo: far more than a phone's compressed pack shot, and nothing bigger is kept.
+    if (dataUrl.length > MAX_PHOTO_CHARS) return undefined;
     const match = /^data:(image\/(?:jpeg|png|webp));base64,(.+)$/.exec(dataUrl);
     if (!match) return undefined;
     const contentType = match[1]!;

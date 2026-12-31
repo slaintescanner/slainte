@@ -35,6 +35,8 @@ export const Route = createFileRoute("/api/public/app/swaps/$barcode")({
               undefined,
               (request.headers.get("cf-ipcountry") ?? "IE").toUpperCase() === "GB" ? "GB" : "IE",
               asShopId(input.shop),
+              // Only a signed-in person's request may save a newly worked out profile.
+              !!userId,
             ),
           ]);
           const shown = isMember ? result.swaps : result.swaps.slice(0, 3);

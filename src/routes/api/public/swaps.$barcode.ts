@@ -12,7 +12,8 @@ export const Route = createFileRoute("/api/public/swaps/$barcode")({
         // up to 20 of the same ranked picks so it can apply shopper filters.
         const asked = Number(new URL(request.url).searchParams.get("limit") ?? "3");
         const limit = Number.isFinite(asked) ? Math.min(20, Math.max(1, Math.trunc(asked))) : 3;
-        const result = await findSwaps(supabaseAdmin, params.barcode, limit);
+        // Open to everyone, so it only reads: nothing is saved for a caller who is not signed in.
+        const result = await findSwaps(supabaseAdmin, params.barcode, limit, "IE", null, false);
         const swaps = result.swaps.slice(0, limit).map((s) => ({
           barcode: s.barcode, name: s.name, brand: s.brand, score: s.score, band: s.band,
           reasons: s.reasons.slice(0, 2), cautions: s.cautions ?? [],

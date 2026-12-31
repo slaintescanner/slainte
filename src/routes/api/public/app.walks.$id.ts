@@ -16,7 +16,8 @@ export const Route = createFileRoute("/api/public/app/walks/$id")({
         output: WalkDetail,
         handler: async ({ input, supabase, userId }) => {
           const { metres } = await import("@/lib/walks");
-          const { pathOf, signedPhotos, toWalk, WALK_COLUMNS } = await import("@/services/walks.server");
+          const { mustBeOpen, pathOf, signedPhotos, toWalk, WALK_COLUMNS } = await import("@/services/walks.server");
+          await mustBeOpen(supabase, userId);
           const found = await supabase.from("walks").select(`${WALK_COLUMNS}, ${DETAIL}`).eq("id", input.id).eq("user_id", userId).maybeSingle();
           if (found.error) throw found.error;
           if (!found.data) throw apiError(404, "Walk not found");

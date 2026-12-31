@@ -100,8 +100,11 @@ type Stored = {
 };
 const STORED = "id, barcode, product_name, brand, image_url, subcategory_id, slainte_score, slainte_band, category_confidence, irish_available, nutrition_profile";
 
-/** Stored profile, or build and save one from the catalogue row. */
-async function ensureProfile(db: Db, barcode: string, reviewedShelf?: SwapCategory): Promise<Stored | null> {
+/**
+ * Stored profile, or build one from the catalogue row. `save` is off for callers who are not signed in:
+ * they get the same answer worked out for that request, and nothing is written for them.
+ */
+async function ensureProfile(db: Db, barcode: string, reviewedShelf?: SwapCategory, save = true): Promise<Stored | null> {
   const found = await db.from("recommendation_products").select(STORED).eq("barcode", barcode).maybeSingle();
   if (found.data && !reviewedShelf) {
     const stored = found.data as Stored;
@@ -112,7 +115,7 @@ async function ensureProfile(db: Db, barcode: string, reviewedShelf?: SwapCatego
       stored.subcategory_id = shelf.id;
       stored.category_confidence = "high";
       stored.nutrition_profile = { ...stored.nutrition_profile, baseCategory: "crisps" };
-      await db.from("recommendation_products").update({
+      if (save) await db.from("recommendation_products").update({
         category_id: ctx?.parentOf.get(shelf.id), subcategory_id: shelf.id,
         category_confidence: "high", nutrition_profile: stored.nutrition_profile,
       }).eq("barcode", barcode);
@@ -126,6 +129,21 @@ async function ensureProfile(db: Db, barcode: string, reviewedShelf?: SwapCatego
   const match = reviewedShelf ? { category: reviewedShelf, confidence: "high" as const } : categorise(product, ctx.categories);
   const profile = profileOf(product);
   if (!match || !profile) return null;
+  if (!save) {
+    return {
+      id: "",
+      barcode,
+      product_name: product.name,
+      brand: product.brand ?? null,
+      image_url: product.imageUrl ?? null,
+      subcategory_id: match.category.id,
+      slainte_score: profile.score,
+      slainte_band: profile.band,
+      category_confidence: match.confidence,
+      irish_available: isIrishOrUk(barcode),
+      nutrition_profile: profile,
+    };
+  }
   const saved = await db
     .from("recommendation_products")
     .upsert(
@@ -172,8 +190,11 @@ export type SwapResult = {
 /** Own brands of shops with no Irish stores; hidden from Irish shoppers when an alternative exists. */
 const NOT_IN_IRELAND = /\b(asda|sainsbury'?s?|morrisons|waitrose|co-?op|great value|kroger|walmart|carrefour|auchan|leclerc|intermarch[eé])\b/i;
 
-/** `shop` keeps the swaps to what that in-app shop sells, for someone browsing its website. */
-export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS, country = "IE", shop: ShopId | null = null): Promise<SwapResult> {
+/**
+ * `shop` keeps the swaps to what that in-app shop sells, for someone browsing its website.
+ * `save` must be false when the caller is not signed in, so a visitor can never add shared records.
+ */
+export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS, country = "IE", shop: ShopId | null = null, save = true): Promise<SwapResult> {
   if (barcode === IRISH_PROTEIN_ORIGINAL && country === "IE" && !shop) {
     const ctx = await context(db);
     const shelf = ctx.categories.find((c) => c.slug === "protein_bars" && c.root === "bars")
@@ -181,9 +202,9 @@ export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS, coun
     if (shelf) {
       // Refresh only this reviewed pool through the current product-page scorer.
       // Owner-reviewed moderate-protein snacks include an explicit comparison.
-      const original = await ensureProfile(db, barcode, shelf);
+      const original = await ensureProfile(db, barcode, shelf, save);
       if (original?.slainte_score != null) {
-        const pool = await Promise.all(IRISH_PROTEIN_CANDIDATES.map((code) => ensureProfile(db, code, shelf)));
+        const pool = await Promise.all(IRISH_PROTEIN_CANDIDATES.map((code) => ensureProfile(db, code, shelf, save)));
         const eligible = pool.filter((c): c is Stored => c !== null
           && isIrishProduct(c) && qualifiesIrishProteinSwap(original.nutrition_profile, c.nutrition_profile, c.barcode));
         const ranked = diverseProteinSwaps(eligible.sort((a, b) => swapPriority(b, country) - swapPriority(a, country)
@@ -208,7 +229,7 @@ export async function findSwaps(db: Db, barcode: string, limit = MAX_SWAPS, coun
       }
     }
   }
-  return rankSwaps(db, await ensureProfile(db, barcode), barcode, limit, country, shop);
+  return rankSwaps(db, await ensureProfile(db, barcode, undefined, save), barcode, limit, country, shop, save);
 }
 
 /**
@@ -234,10 +255,10 @@ export async function findSwapsForProduct(db: Db, product: Product, limit = MAX_
         nutrition_profile: profile,
       }
     : null;
-  return rankSwaps(db, original, "", limit, country, shop);
+  return rankSwaps(db, original, "", limit, country, shop, false);
 }
 
-async function rankSwaps(db: Db, original: Stored | null, barcode: string, limit: number, country: string, shop: ShopId | null = null): Promise<SwapResult> {
+async function rankSwaps(db: Db, original: Stored | null, barcode: string, limit: number, country: string, shop: ShopId | null = null, save = true): Promise<SwapResult> {
   // Only offer swaps when we're sure which shelf the product is on.
   if (!original || !original.subcategory_id || original.slainte_score === null || original.category_confidence !== "high") {
     return { status: "no_shelf", shelf: null, original: null, swaps: [] };
@@ -313,7 +334,7 @@ async function rankSwaps(db: Db, original: Stored | null, barcode: string, limit
   };
   let candidates = await strictThenRelaxed(search);
   if (preferred) {
-    const choice = await ensureProfile(db, preferred);
+    const choice = await ensureProfile(db, preferred, undefined, save);
     // The owner has reviewed this exact pairing on the same shelf. It can
     // override legacy category labels and general nutrient filters, but never
     // the requirement for a genuinely higher score. Any tradeoff is disclosed.

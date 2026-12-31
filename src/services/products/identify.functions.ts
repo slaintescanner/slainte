@@ -21,7 +21,7 @@ const identifySchema = z.object({
     .transform((value) => value.replace(/\D/g, ""))
     .refine((value) => value.length >= 6 && value.length <= 14, "Barcode must be 6 to 14 digits"),
   /** Data URL of the front-of-pack photo. */
-  image: z.string().startsWith("data:image/"),
+  image: z.string().startsWith("data:image/").max(8_000_000, "That photo is too large. Try again a little further back."),
 });
 
 const frontSchema = z.object({

@@ -134,11 +134,14 @@ export async function claimGround(userId: string, walkId: string, track: readonl
   return fresh.metres;
 }
 
+/** How long a walk photo's address works: long enough to load the screen, short enough that it stops soon after access ends. */
+const PHOTO_LINK_S = 600;
+
 /** Short-lived addresses for a person's own walk photos. */
 export async function signedPhotos(rows: { id: string; walk_id: string; path: string; created_at: string }[], places: ReadonlyMap<string, string | null>) {
   if (!rows.length) return [];
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data, error } = await supabaseAdmin.storage.from(PHOTO_BUCKET).createSignedUrls(rows.map((r) => r.path), 3600);
+  const { data, error } = await supabaseAdmin.storage.from(PHOTO_BUCKET).createSignedUrls(rows.map((r) => r.path), PHOTO_LINK_S);
   if (error) throw error;
   const urls = new Map(data.map((d) => [d.path, d.signedUrl]));
   return rows.flatMap((r) => {

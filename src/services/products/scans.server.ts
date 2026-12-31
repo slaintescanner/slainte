@@ -6,8 +6,9 @@ import { normalizeBarcode, type Product, type ScanRecord } from "./types";
 type Db = SupabaseClient<Database>;
 
 /**
- * Saves one scan for a signed-in person. `supabase` acts as that person, so
- * row-level security applies. Shared by the site and the phone app.
+ * Saves one scan for a signed-in person. `supabase` acts as that person for reads; the row itself is
+ * written with the server's own access, so its time and details are always the ones worked out here.
+ * Shared by the site and the phone app.
  */
 /**
  * When a scan counts as having happened. A phone that was offline sends its own time later; a time in
@@ -62,15 +63,16 @@ export async function saveScanFor(supabase: Db, userId: string, rawBarcode: stri
     if (recent.data) {
       // A late arrival never drags a newer visit back in time.
       const newest = new Date(Math.max(at.getTime(), Date.parse(recent.data.created_at)));
-      const { error } = await supabase
+      const { error } = await supabaseAdmin
         .from("scans")
         .update({ ...details, created_at: newest.toISOString() })
-        .eq("id", recent.data.id);
+        .eq("id", recent.data.id)
+        .eq("user_id", userId);
       if (error) throw new Error("Could not save this scan. Please try again.");
       return { ok: true as const };
     }
 
-    const { error } = await supabase.from("scans").insert({
+    const { error } = await supabaseAdmin.from("scans").insert({
       user_id: userId,
       barcode,
       ...details,
