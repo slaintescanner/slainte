@@ -2,7 +2,7 @@
 
 - [x] Audit: the Agent had four tools (SuperValu product search, save list, daily targets, remember), plain text replies and one model. No shop prices or offers are stored anywhere, and only SuperValu product pages are held.
 - [x] Phone, admins only: new voice, product lookups with real label figures, and cards under replies: recipe (servings, tick list, steps, figures summed in code), workout (review, swap, remove, approve, pick a day, save to calendar), product comparison. Checked in Quick view on the owner's account with three real questions; not seen on an iPhone.
-- [ ] Shop prices, offers, basket totals and savings: waits on the owner choosing where prices come from. Nothing is stored today.
+- [ ] Shop prices, offers, basket totals and savings: left out for now by the owner's choice, until a price source is agreed.
 - [ ] Exercise and recipe videos: waits on a YouTube API key from the owner.
 - [ ] Website Agent: still the old text-only version; cards not built there yet.
 - [ ] Still to build from the brief: answers appearing word by word with a stop button, recent conversations and saved recipes and plans, memory you can view and edit, active workout mode with timers and logging, week view and meal plans on the calendar, reminders and weekly summary, Irish source register, lists for shops other than SuperValu, cost per serving.
