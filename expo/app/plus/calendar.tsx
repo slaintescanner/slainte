@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { BackHandler, Linking, Pressable, Text, TextInput, View } from "react-native";
 
 import { MemberNote, MemberScreen } from "@/components/MemberScreen";
+import { CalendarSignature } from "@/components/walk/parts";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
 import { addTraining, deleteTraining, listTraining, type ListTrainingOutput, updateTraining } from "@/lib/api.gen";
@@ -422,7 +423,7 @@ function Calendar() {
 
 export default function TrainingCalendar() {
   return (
-    <MemberScreen title="Training calendar" lead="Plan your workouts and see what you did, with your steps for each day." back="Account">
+    <MemberScreen title="Training" label="Training Féilire, calendar" mark={<CalendarSignature />} lead="Plan your workouts and see what you did, with your steps for each day." back="Account">
       {() => <Calendar />}
     </MemberScreen>
   );

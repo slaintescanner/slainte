@@ -55,10 +55,19 @@ export function WalkTop({ title, lead, right, mark }: { title: string; lead?: st
 
 /** The owner's handwriting beside a walking heading: transparent PNGs 480 wide, inked in the
  * heading colour of each appearance. */
-function Handwriting({ source, label, height }: { source: number; label: string; height: number }) {
+function Handwriting({ source, label, height, width = 142 }: { source: number; label: string; height: number; width?: number }) {
   const c = useThemeColors();
   const scheme = useAppColorScheme();
-  return <Image source={source} accessibilityLabel={label} contentFit="contain" tintColor={scheme === "dark" ? c.foreground : c.primary} style={{ width: 142, height }} />;
+  return <Image source={source} accessibilityLabel={label} contentFit="contain" tintColor={scheme === "dark" ? c.foreground : c.primary} style={{ width, height }} />;
+}
+
+/** "Féilire" (Irish for calendar), finishing the Training calendar title on its line. Read aloud by the title. */
+export function CalendarSignature() {
+  return (
+    <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ marginBottom: 1 }}>
+      <Handwriting source={require("../../assets/walkmap/feilire-wordmark.png")} label="" height={44} width={153} />
+    </View>
+  );
 }
 
 /** "Siúlóidí" (Irish for walks), beside the walks heading. */

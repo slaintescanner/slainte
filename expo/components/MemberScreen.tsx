@@ -1,5 +1,5 @@
 import { Stack } from "expo-router";
-import type { ReactElement } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -13,7 +13,7 @@ import { useThemeColors } from "@/lib/theme";
  * The frame of a Sláinte+ page. The server checks membership again before it sends any data.
  * `footer` stays pinned under the page and above the keyboard, for members only.
  */
-export function MemberScreen({ title, lead, back = "Sláinte+", children, footer, onScrollY }: { title: string; lead: string; back?: string; children: () => ReactElement; footer?: (() => ReactElement | null) | undefined; onScrollY?: ((y: number) => void) | undefined }) {
+export function MemberScreen({ title, lead, back = "Sláinte+", children, footer, onScrollY, mark, label }: { title: string; lead: string; back?: string; /** A handwritten word that finishes the title, and the full title read aloud. */ mark?: ReactNode; label?: string; children: () => ReactElement; footer?: (() => ReactElement | null) | undefined; onScrollY?: ((y: number) => void) | undefined }) {
   const insets = useSafeAreaInsets();
   const c = useThemeColors();
   const { loading, membership, membershipLoading, membershipFailed, refresh } = useAccount();
@@ -32,7 +32,7 @@ export function MemberScreen({ title, lead, back = "Sláinte+", children, footer
         }}
       />
       <ScrollView className="bg-background" contentInsetAdjustmentBehavior="automatic" keyboardShouldPersistTaps="handled" scrollEventThrottle={32} onScroll={onScrollY ? (e) => onScrollY(e.nativeEvent.contentOffset.y) : undefined} contentContainerStyle={{ ...readable, paddingTop: 8, paddingBottom: insets.bottom + 40 }}>
-        <ScreenTitle title={title} lead={lead} />
+        <ScreenTitle title={title} lead={lead} mark={mark} label={label} />
         {waiting ? (
           <View className="mx-margin gap-item rounded-[28px] bg-card p-margin">
             <View className="h-[16px] w-1/2 rounded-full bg-muted" />
