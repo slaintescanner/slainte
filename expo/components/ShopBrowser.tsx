@@ -76,6 +76,8 @@ export function ShopBrowser({ shop, showList = false, open = false }: { shop: Br
   // Browse Web only: the open page is a product that lists what is inside it.
   const [labelled, setLabelled] = useState(false);
   const [listShown, setListShown] = useState(false);
+  // Measured, so the trolley notice floats just under the address bar on every phone.
+  const [barHeight, setBarHeight] = useState(insets.top + 52);
   const [page, setPage] = useState<ShopPage>({
     url: first,
     canGoBack: false,
@@ -403,6 +405,7 @@ export function ShopBrowser({ shop, showList = false, open = false }: { shop: Br
       <View
         className="flex-row items-center border-b border-border bg-background px-[4px] pb-[4px]"
         style={{ paddingTop: insets.top + 4 }}
+        onLayout={(e) => setBarHeight(e.nativeEvent.layout.height)}
       >
         <Pressable
           accessibilityRole="button"
@@ -507,6 +510,7 @@ export function ShopBrowser({ shop, showList = false, open = false }: { shop: Br
           canFill={shopWebAvailable}
           startOpen={showList}
           bottom={insets.bottom + 20}
+          top={barHeight}
           open={(url) => web.current?.open(url)}
           run={(script) => web.current?.run(script)}
           onShown={setListShown}

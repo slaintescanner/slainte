@@ -78,3 +78,56 @@ export function addToTrolleyScript(id: string): string {
   },250);
 })();true;`;
 }
+
+/** Where the helper stands, for the floating notice over the shop's page. */
+export type TrolleyNotice =
+  | { kind: "filling"; at: number; of: number; name: string }
+  | { kind: "signin" | "unsure" | "slow" }
+  | { kind: "done"; added: number; picks: number };
+
+export type TrolleyPill = {
+  title: string;
+  detail: string;
+  /** The one thing to do next, or null when there is nothing to do but read. */
+  action: "stop" | "carry-on" | "show-list" | null;
+  actionLabel: string | null;
+  busy: boolean;
+};
+
+/** The words on the floating notice. Sign-in is the shopper's to do on the shop's own page. */
+export function trolleyPill(notice: TrolleyNotice, shopName: string): TrolleyPill {
+  switch (notice.kind) {
+    case "filling":
+      return { title: `Adding ${notice.at} of ${notice.of}`, detail: notice.name, action: "stop", actionLabel: "Stop", busy: true };
+    case "signin":
+      return {
+        title: `Sign in to ${shopName}`,
+        detail: "Your trolley belongs to your account there. Sign in on this page, then carry on.",
+        action: "carry-on",
+        actionLabel: "Carry on",
+        busy: false,
+      };
+    case "unsure":
+      return {
+        title: "Check your trolley",
+        detail: "Sláinte could not tell if that one went in.",
+        action: "carry-on",
+        actionLabel: "Carry on",
+        busy: false,
+      };
+    case "slow":
+      return {
+        title: `${shopName} took too long`,
+        detail: "That product did not load in time.",
+        action: "carry-on",
+        actionLabel: "Carry on",
+        busy: false,
+      };
+    case "done": {
+      const title = notice.added === 0 ? "Nothing new to add" : `${notice.added} in your trolley`;
+      return notice.picks > 0
+        ? { title, detail: `${notice.picks} left to pick yourself.`, action: "show-list", actionLabel: "Show list", busy: false }
+        : { title, detail: "Check it before you pay.", action: null, actionLabel: null, busy: false };
+    }
+  }
+}

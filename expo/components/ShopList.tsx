@@ -1,6 +1,7 @@
 import { SymbolView } from "expo-symbols";
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { ActivityIndicator, FlatList, Pressable, Text, useWindowDimensions, View } from "react-native";
+import Animated, { FadeInUp, FadeOutUp } from "react-native-reanimated";
 
 import { ProductThumb } from "@/components/ProductRow";
 import { Button } from "@/components/ui/Button";
@@ -9,7 +10,15 @@ import { emptyShoppingList, markShoppingItem, type ShoppingItem, useShoppingList
 import { symbolProps } from "@/lib/symbols";
 import { barShadow } from "@/lib/tabs";
 import { useThemeColors } from "@/lib/theme";
-import { addToTrolleyScript, sameShopProduct, shopProductId, TROLLEY_SHOPS, type TrolleyReport } from "@/lib/trolley";
+import {
+  addToTrolleyScript,
+  sameShopProduct,
+  shopProductId,
+  TROLLEY_SHOPS,
+  type TrolleyNotice,
+  trolleyPill,
+  type TrolleyReport,
+} from "@/lib/trolley";
 
 export type ShopListHandle = { report(r: TrolleyReport): void };
 
@@ -22,6 +31,8 @@ type Props = {
   canFill: boolean;
   startOpen: boolean;
   bottom: number;
+  /** Where the shop's page starts, under the address bar: the floating notice sits just below. */
+  top: number;
   open(url: string): void;
   run(script: string): void;
   /** Told when the panel opens and closes, so nothing else sits on top of it. */
@@ -36,7 +47,7 @@ const PATIENCE_MS = 25000;
  * for anything, such as signing in. It never goes near checkout or payment.
  */
 export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
-  { shopId, shopName, page, canFill, startOpen, bottom, open, run, onShown },
+  { shopId, shopName, page, canFill, startOpen, bottom, top, open, run, onShown },
   ref,
 ) {
   const c = useThemeColors();
@@ -55,7 +66,9 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
     onShown(covering);
   }, [covering, onShown]);
   const [filling, setFilling] = useState(false);
-  const [note, setNote] = useState<string | null>(null);
+  // The floating notice over the shop's page: progress, what the shop asked for, or the result.
+  const [notice, setNotice] = useState<TrolleyNotice | null>(null);
+  const tally = useRef({ of: 0, added: 0 });
   const job = useRef<{ item: ShoppingItem; product: string; phase: "opening" | "adding" } | null>(null);
   const watchdog = useRef<ReturnType<typeof setTimeout> | null>(null);
   const latest = useRef(items);
@@ -70,36 +83,35 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
     if (watchdog.current) clearTimeout(watchdog.current);
     watchdog.current = null;
   };
-  const stop = (why: string | null) => {
+  const stop = (why: TrolleyNotice | null) => {
     rest();
     job.current = null;
     setFilling(false);
-    setNote(why);
+    setNotice(why);
   };
   const guard = () => {
     rest();
-    watchdog.current = setTimeout(() => stop(`${shopName} took too long with that product. Tap Fill trolley to carry on.`), PATIENCE_MS);
+    watchdog.current = setTimeout(() => stop({ kind: "slow" }), PATIENCE_MS);
   };
   const next = () => {
     // A name to look for has no Add button to press: it stays for the shopper to pick.
     const item = latest.current.find((i) => i.status === "pending" && !done.current.has(i.id) && shopProductId(i.url) !== null);
     if (!item) {
       const left = latest.current.filter((i) => i.status === "pending" && shopProductId(i.url) === null).length;
-      return stop(
-        left > 0
-          ? `Done. ${left} left to pick yourself: tap each one to find it in ${shopName}.`
-          : `Done. Open your ${shopName} trolley to check it before you pay.`,
-      );
+      return stop({ kind: "done", added: tally.current.added, picks: left });
     }
     done.current.add(item.id);
+    setNotice({ kind: "filling", at: Math.min(done.current.size, tally.current.of), of: tally.current.of, name: item.name });
     job.current = { item, product: shopProductId(item.url) ?? "", phase: "opening" };
     guard();
     open(item.url);
   };
   const start = () => {
     done.current = new Set();
-    setNote(null);
+    tally.current = { of: latest.current.filter((i) => i.status === "pending" && shopProductId(i.url) !== null).length, added: 0 };
     setFilling(true);
+    // Step out of the way: the shopper watches the shop's own page, and sees whatever it asks for.
+    setShown(false);
     next();
   };
 
@@ -121,6 +133,7 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
       if (!j || r.id !== j.product) return;
       if (r.state === "added") {
         markShoppingItem(j.item.id, "added");
+        tally.current.added += 1;
         return next();
       }
       if (r.state === "missing") {
@@ -128,19 +141,76 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
         return next();
       }
       done.current.delete(j.item.id);
-      stop(
-        r.state === "signin"
-          ? `${shopName} wants you to sign in first. Sign in on the page, then tap Fill trolley again.`
-          : "Sláinte could not tell if that one went in. Check your trolley, then tap Fill trolley to carry on.",
-      );
+      stop({ kind: r.state === "signin" ? "signin" : "unsure" });
     },
   }));
 
   if (items.length === 0) return null;
   const helper = TROLLEY_SHOPS.has(shopId);
+  const pill = notice ? trolleyPill(notice, shopName) : null;
+  const act = () => {
+    if (pill?.action === "stop") return stop(null);
+    if (pill?.action === "carry-on") return start();
+    setNotice(null);
+    setShown(true);
+  };
 
   return (
     <>
+      {pill && notice ? (
+        <Animated.View
+          key={notice.kind}
+          entering={FadeInUp.duration(220)}
+          exiting={FadeOutUp.duration(160)}
+          accessibilityRole="alert"
+          accessibilityLiveRegion="polite"
+          className="absolute left-[12px] right-[12px] flex-row items-center gap-item rounded-[28px] border border-border bg-card py-[8px] pl-inset pr-[8px]"
+          style={{ top: top + 8, ...barShadow }}
+        >
+          {pill.busy ? (
+            <ActivityIndicator color={c.primary} />
+          ) : (
+            <SymbolView
+              {...symbolProps(
+                notice.kind === "done" ? "checkmark.circle" : notice.kind === "signin" ? "person.crop.circle" : "exclamationmark.circle",
+                { android: notice.kind === "done" ? "check_circle" : notice.kind === "signin" ? "account_circle" : "error" },
+              )}
+              tintColor={c.primary}
+              size={24}
+            />
+          )}
+          <View className="flex-1">
+            <Text numberOfLines={1} className="text-[15px] font-extrabold text-foreground" style={{ fontVariant: ["tabular-nums"] }}>
+              {pill.title}
+            </Text>
+            <Text numberOfLines={pill.busy ? 1 : 3} className="text-[13px] text-muted-foreground" style={{ lineHeight: 17 }}>
+              {pill.detail}
+            </Text>
+          </View>
+          {pill.actionLabel ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={pill.actionLabel}
+              onPress={act}
+              className={`min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-[16px] active:opacity-70 ${pill.action === "stop" ? "bg-muted" : "bg-primary"}`}
+            >
+              <Text className={`text-[14px] font-extrabold ${pill.action === "stop" ? "text-foreground" : "text-primary-foreground"}`}>
+                {pill.actionLabel}
+              </Text>
+            </Pressable>
+          ) : null}
+          {pill.busy ? null : (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Dismiss"
+              onPress={() => setNotice(null)}
+              className="min-h-[44px] min-w-[44px] items-center justify-center active:opacity-60"
+            >
+              <SymbolView {...symbolProps("xmark", { android: "close" })} tintColor={c.mutedForeground} size={16} />
+            </Pressable>
+          )}
+        </Animated.View>
+      ) : null}
       {shown ? (
         <View
           className="absolute left-[16px] right-[16px] rounded-card border border-border bg-card p-inset"
@@ -229,11 +299,6 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
               );
             }}
           />
-          {note ? (
-            <Text className="pt-stack text-[14px] text-foreground" style={{ lineHeight: 19 }}>
-              {note}
-            </Text>
-          ) : null}
           {!helper ? null : !canFill ? (
             <Text className="pt-stack text-[14px] text-muted-foreground" style={{ lineHeight: 19 }}>
               Filling the trolley works in the phone app, where the {shopName} website opens.
