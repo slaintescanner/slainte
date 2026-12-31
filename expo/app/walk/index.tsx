@@ -4,7 +4,7 @@ import { useCallback, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 
 import { GoalRing } from "@/components/walk/drawings";
-import { AccentButton, CARD, cardEdge, HEADING, Note, Skeleton, WalkTop } from "@/components/walk/parts";
+import { AccentButton, CARD, cardEdge, HEADING, Note, Skeleton, WalksSignature, WalkTop } from "@/components/walk/parts";
 import { WalkRow } from "@/components/walk/WalkRow";
 import { useWalkBarClearance } from "@/components/walk/WalkTabBar";
 import { readable } from "@/lib/layout";
@@ -68,7 +68,7 @@ export default function WalkHome() {
 
   return (
     <View className="flex-1 bg-background">
-      <WalkTop title="Your walks" lead={greeting()} />
+      <WalkTop title="Your walks" lead={greeting()} mark={<WalksSignature />} />
       <ScrollView contentContainerStyle={{ ...readable, paddingHorizontal: 20, paddingTop: 8, paddingBottom: clearance, gap: 12 }}>
         {status === "failed" ? (
           <Note text="Your walks could not be loaded." action="Try again" onPress={loadWalks} />

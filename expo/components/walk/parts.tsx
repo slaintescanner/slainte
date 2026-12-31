@@ -1,3 +1,4 @@
+import { Image } from "expo-image";
 import { router, useFocusEffect } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { type ReactNode, useCallback, useState } from "react";
@@ -25,7 +26,7 @@ export function leaveWalking() {
 }
 
 /** The top of a tab's own screen: the way back to Sláinte, then the screen's name. */
-export function WalkTop({ title, lead, right }: { title: string; lead?: string | undefined; right?: ReactNode }) {
+export function WalkTop({ title, lead, right, mark }: { title: string; lead?: string | undefined; right?: ReactNode; mark?: ReactNode }) {
   const insets = useSafeAreaInsets();
   const c = useThemeColors();
   return (
@@ -39,11 +40,32 @@ export function WalkTop({ title, lead, right }: { title: string; lead?: string |
         </Pressable>
         {right}
       </View>
-      <Text accessibilityRole="header" className={cn("text-[34px] font-extrabold", HEADING)} style={{ lineHeight: 40, letterSpacing: -0.6 }}>
-        {title}
-      </Text>
-      {lead ? <Text className="text-[17px] text-muted-foreground">{lead}</Text> : null}
+      <View className="flex-row items-center gap-item">
+        <View className="flex-1">
+          <Text accessibilityRole="header" className={cn("text-[34px] font-extrabold", HEADING)} style={{ lineHeight: 40, letterSpacing: -0.6 }}>
+            {title}
+          </Text>
+          {lead ? <Text className="text-[17px] text-muted-foreground">{lead}</Text> : null}
+        </View>
+        {mark}
+      </View>
     </View>
+  );
+}
+
+/** The owner's "Siúlóidí" handwriting (Irish for walks), beside the walks heading: a transparent
+ * PNG (480 x 152) inked in the heading colour of each appearance. */
+export function WalksSignature() {
+  const c = useThemeColors();
+  const scheme = useAppColorScheme();
+  return (
+    <Image
+      source={require("../../assets/walkmap/siuloidi-wordmark.png")}
+      accessibilityLabel="Siúlóidí"
+      contentFit="contain"
+      tintColor={scheme === "dark" ? c.foreground : c.primary}
+      style={{ width: 142, height: 45 }}
+    />
   );
 }
 
