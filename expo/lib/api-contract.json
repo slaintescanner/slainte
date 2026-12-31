@@ -5116,7 +5116,7 @@
     "src/services/products/petFood.ts": "sha256:4f441ee6c3b39ac378b48f795281a04f3e175313f35b2f1d10a3a230a10198f8",
     "src/services/products/phoneProduct.server.ts": "sha256:81f037473f9260fad12d20937d4b2f21698c340bfb092072a3bc80ff926f0549",
     "src/services/products/phoneSwap.server.ts": "sha256:e384dbdf6ae5c56e755f07a8793fdeb254acd824dcc21a93f8fb18ac43239eff",
-    "src/services/products/productRow.ts": "sha256:9163085bc21fdff22435a2852537e0170b1273db7faeed96b1b67cee58777178",
+    "src/services/products/productRow.ts": "sha256:c7491bbff6491a5212f91920437a9b0952a6da7b1a347154edb832e7fbcd6607",
     "src/services/products/productSummary.server.ts": "sha256:d919fd91295a87d410cab57ed5c6dba36d0121f136c15da0e8bbae8c4febc66f",
     "src/services/products/saveLabel.server.ts": "sha256:3e9a421662bee62fe53817547acfa6c2128c8faee19549983b185aba0e079e13",
     "src/services/products/scans.server.ts": "sha256:28a6dcd25ac6007ddcecb78f2662e81336cbf33966d2c2e0dd137610bfa7d3aa",
