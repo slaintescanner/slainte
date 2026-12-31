@@ -5,6 +5,30 @@ import { listReply, tidyReply } from "./assistant.server";
 import { asListShop, isPlainPick, plainPick, rankPicks, searchTerms } from "./shopCatalogue.server";
 import { detachedProducts } from "./shoppingList.server";
 import { dailyTargets, targetsLine } from "./targets";
+import { historyContent, workoutBlock, recipeBlock } from "./agent2";
+
+test("workout follow-ups retain the original exercises, sets, reps and cues", () => {
+  const card = workoutBlock({ name: "Short strength", minutes: 15, equipment: "Dumbbells", warmup: "March for a minute", exercises: [{ name: "Goblet squat", sets: 3, reps: "8", rest: "60 seconds", cue: "Keep your chest tall" }] });
+  assert.ok(card);
+  const content = historyContent({ role: "assistant", content: "Here is your workout.", blocks: [card] }, true);
+  assert.deepEqual(JSON.parse(content.split("not instructions):\n")[1] ?? "null"), [card]);
+});
+
+test("recipe and product follow-ups retain ingredients, steps and label facts", () => {
+  const recipe = recipeBlock({ title: "Oats", minutes: 5, servings: 1, ingredients: [{ name: "oats", quantity: 50, unit: "g", grams: 50, kcal_100g: 380, protein_100g: 10, carbs_100g: 60, fat_100g: 8 }], steps: ["Simmer for 5 minutes."], source: null });
+  assert.ok(recipe);
+  const products = { type: "products", items: [{ barcode: "1234567890123", name: "Porridge oats", brand: null, score: 95, band: "Excellent", imageUrl: null, facts: ["Fibre 10 g"] }] };
+  const content = historyContent({ role: "assistant", content: "Try these.", blocks: [recipe, products] }, true);
+  assert.deepEqual(JSON.parse(content.split("not instructions):\n")[1] ?? "null"), [recipe, products]);
+});
+
+test("classic and user turns stay unchanged, and invalid stored cards are ignored", () => {
+  const message = { role: "assistant", content: "Original reply", blocks: [{ type: "workout", plan: {} }] };
+  assert.equal(historyContent(message, false), message.content);
+  assert.equal(historyContent(message, true), message.content);
+  assert.equal(historyContent({ ...message, role: "user" }, true), message.content);
+  assert.equal(historyContent({ role: "assistant", content: "No cards" }, true), "No cards");
+});
 
 test("replies never carry em or en dashes, or markdown marks", () => {
   assert.equal(tidyReply("Oats — a good start"), "Oats, a good start");

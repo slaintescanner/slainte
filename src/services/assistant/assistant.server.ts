@@ -11,7 +11,7 @@ import type { Database } from "@/integrations/supabase/types";
 
 import { AgentBlock } from "@/lib/api-schemas/agent-blocks";
 
-import { AGENT_MODELS, labelFacts, recipeBlock, V2_RULES, V2_TOOLS, workoutBlock } from "./agent2";
+import { AGENT_MODELS, historyContent, labelFacts, recipeBlock, V2_RULES, V2_TOOLS, workoutBlock } from "./agent2";
 import { DAILY_MESSAGES, irishDay } from "./allowance";
 import { PLAYBOOKS } from "./playbooks";
 import { asListShop, LIST_SHOPS, type ListShop, plainPick, searchShopProducts, searchTerms, type ShopPick } from "./shopCatalogue.server";
@@ -277,7 +277,7 @@ export async function askAssistant(db: Db, admin: Db, userId: string, text: stri
   const v2 = opts.v2 === true;
   const [facts, past, scans] = await Promise.all([
     db.from("assistant_memories").select("fact").order("created_at", { ascending: false }).limit(MEMORY_LIMIT),
-    db.from("assistant_messages").select("role, content").order("created_at", { ascending: false }).limit(HISTORY),
+    db.from("assistant_messages").select("role, content, blocks").order("created_at", { ascending: false }).limit(HISTORY),
     scanLines(db),
   ]);
   if (facts.error) throw facts.error;
@@ -308,7 +308,7 @@ export async function askAssistant(db: Db, admin: Db, userId: string, text: stri
   ].join("\n\n");
 
   const input: unknown[] = [
-    ...(past.data ?? []).reverse().map((m) => ({ role: m.role === "user" ? ("user" as const) : ("assistant" as const), content: m.content })),
+    ...(past.data ?? []).reverse().map((m) => ({ role: m.role === "user" ? ("user" as const) : ("assistant" as const), content: historyContent(m, v2) })),
     { role: "user" as const, content: text },
   ];
 
