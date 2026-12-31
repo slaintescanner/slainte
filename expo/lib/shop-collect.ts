@@ -14,6 +14,10 @@ export const WATCH_SHOP_PAGE = `(function () {
   if (window.__slainte) { window.__slainte(false); return; }
   var page = "", mask = 0, size = 0, sends = 0, timer = 0, lastRun = 0, opened = 0, born = 0;
   var LABEL = /ingredients?/i, PER100 = /per\\s*100\\s*(g|ml)/i;
+  // The word "ingredients" is on most pages as a closed heading or in the small print; a label is
+  // the list itself and the table itself, so those are what decide whether to look further.
+  var LIST = /ingredients?[ \\t]*[:\\n][^\\n]*,[^\\n]*/i, TABLE = /carbohydrate/i, TABLE2 = /protein/i;
+  function whole(t) { return LIST.test(t) && PER100.test(t) && TABLE.test(t) && TABLE2.test(t); }
   var SECTION = /^(ingredients?|nutrition(al)?( information| info| values| facts)?|ingredients? (&|and) (nutrition|allergens)( information| info)?|product (details|information|info))$/i;
   function here() { return location.href.split(/[?#]/)[0]; }
   function post(o) { try { window.ReactNativeWebView.postMessage(JSON.stringify(o)); } catch (e) {} }
@@ -52,10 +56,18 @@ export const WATCH_SHOP_PAGE = `(function () {
   function folded() {
     var out = "", kept = [];
     var els = document.querySelectorAll('[hidden],[aria-hidden="true"],details:not([open]),[role="tabpanel"],[role="region"],[class*="ollaps"],[class*="ccordion"],[class*="tab-pane"],[class*="anel"]');
+    // The panel a closed heading button points at is folded whatever way the shop hides it.
+    var list = [], closed = document.querySelectorAll('[aria-expanded="false"][aria-controls]');
+    for (var c = 0; c < closed.length && c < 40; c++) {
+      var panel = document.getElementById(closed[c].getAttribute("aria-controls") || "");
+      if (panel) { panel.__slainteFolded = 1; list.push(panel); }
+    }
+    for (var e = 0; e < els.length; e++) list.push(els[e]);
+    els = list;
     for (var i = 0; i < els.length && kept.length < 6; i++) {
       var el = els[i], tc = el.textContent || "";
       if (tc.length < 20 || tc.length > 12000 || !(LABEL.test(tc) || PER100.test(tc))) continue;
-      if (shown(el) && !(el.tagName === "DETAILS" && !el.open)) continue;
+      if (!el.__slainteFolded && shown(el) && !(el.tagName === "DETAILS" && !el.open)) continue;
       var inside = false;
       for (var k = 0; k < kept.length; k++) if (kept[k].contains(el)) inside = true;
       if (inside) continue;
@@ -123,11 +135,11 @@ export const WATCH_SHOP_PAGE = `(function () {
     if (!document.body) return;
     if (!force && sends >= 6) return;
     var text = document.body.innerText || "";
-    if (!(LABEL.test(text) && PER100.test(text))) text += folded();
+    if (!whole(text)) text += folded();
     var d = productData();
     var now = (d.gtins.length ? 1 : 0) | (LABEL.test(text) ? 2 : 0) | (PER100.test(text) ? 4 : 0);
     // Nothing to read after the page has had a moment: open a closed label section, once.
-    if (!(now & 2) && text.length > 400 && Date.now() - born > 1200) open();
+    if (!LIST.test(text) && text.length > 400 && Date.now() - born > 1200) open();
     var grew = (now & 6) && Math.abs(text.length - size) > Math.max(200, size * 0.15);
     // No label seen after a moment: the name and the page text still go out, once, since a
     // fresh food shows a nutrition table under no "Ingredients" heading.
