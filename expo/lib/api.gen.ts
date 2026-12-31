@@ -609,6 +609,7 @@ export interface ListMySwapsOutput {
       score: number;
       band: "Excellent" | "Good" | "Poor" | "Bad" | "__unknown__";
       irish: boolean;
+      imageUrl?: string | null;
     };
     swap: {
       barcode: string;

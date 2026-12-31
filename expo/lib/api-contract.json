@@ -2628,6 +2628,12 @@
                     },
                     "irish": {
                       "type": "boolean"
+                    },
+                    "imageUrl": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     }
                   },
                   "required": [
@@ -6254,7 +6260,7 @@
     "src/routes/api/public/app.lifetime.ts": "sha256:cca7156a216460d500b4aa9058caec7b92cd1af7aacd1a311da2526d755d8579",
     "src/routes/api/public/app.links.ts": "sha256:23ffae052a02d3e4b36ae1d0f70a5408719904fa4a2b02175e82564e9adf7f9b",
     "src/routes/api/public/app.me.ts": "sha256:a69042806343fbde0539e44841f831d16d853be6b90013c685e571624b80b6b0",
-    "src/routes/api/public/app.my-swaps.ts": "sha256:65e0af7fb1fd78e5e900bfb3d8cce3aa7cd6d5fdd2ee13898adf1e860a07bb90",
+    "src/routes/api/public/app.my-swaps.ts": "sha256:ae4eba30c3d6118ccf22d07e3437fe0f5e5266ff683a1227ed071027fb43467e",
     "src/routes/api/public/app.offline-pack.ts": "sha256:cac2c1c42af878b1c3c26d10fa463e2e4fd1f1f73eb8bb94a4f753b117256f9f",
     "src/routes/api/public/app.places.ts": "sha256:96acb96831f149106a93ffc9222982a1bb467caeb61f5c2771580c8cb83f9803",
     "src/routes/api/public/app.product.$barcode.summary.ts": "sha256:2e2d3defaa1df202b91d2fec07d0939b851c74429cfad46f896b8df2fee8f478",
@@ -6318,8 +6324,8 @@
     "src/services/products/shopPageScore.server.ts": "sha256:ebb40697374ab76cf9c56df0cc5474c7b28ad7703091850e0311cd2c24007309",
     "src/services/products/shopScreenshots.ts": "sha256:a06e0ac93d2a4c63e81d73ccf15c857815245ac4e4de748b058e216630e81533",
     "src/services/products/submitProduct.server.ts": "sha256:3b3d1b658e6f55972abf3d896532f3c932a9459ce8378158eb144ac7ef43a4f9",
-    "src/services/recommend/mySwaps.server.ts": "sha256:26a521aba809fd70866865ba8466a004426cffc8a31e0de74f185b4d96c760eb",
-    "src/services/recommend/swaps.server.ts": "sha256:84c933ccbc4e6d91351092083fceb47b175f8689444612cd62de9b3bc59c1956",
+    "src/services/recommend/mySwaps.server.ts": "sha256:6060d59a9f5ad26562f69f24d106bfa4b1048f679731f589371ee05e63e7aa1f",
+    "src/services/recommend/swaps.server.ts": "sha256:f4953e6f3756684473479bdf6274a890431efc6d320c5cfa41347330b2a966e2",
     "src/services/score/thresholds.ts": "sha256:2a1541566378c928868912e749df1f7beb43fcea356d78406184c80609cb1c96",
     "src/services/training.server.ts": "sha256:78d792e06bb6dd7c730c30efcc0455196243d3e085635226fb5d2b182455a035",
     "src/services/walks.server.ts": "sha256:dcd316694882a56119a2a5365734daa8f366c4a94b76f0be96d29c77c6a23fc8",

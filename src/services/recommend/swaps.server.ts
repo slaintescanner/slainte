@@ -15,6 +15,10 @@ import {
   reviewedSwapCautions,
   preferredSwapBarcode,
   minimumSwapGain,
+  looksImported,
+  northAmericanBarcode,
+  sharedNameWords,
+  offShelfKind,
   sameSwapKind,
   swapPriority,
   type Rule,
@@ -241,6 +245,12 @@ async function rankSwaps(db: Db, original: Stored | null, barcode: string, limit
   const ctx = await context(db);
   const shelf = ctx.categories.find((c) => c.id === original.subcategory_id);
   const origProfile = original.nutrition_profile;
+  // A pie on the butter shelf has no fair swap there, however sure the keyword match was.
+  const reviewedPair = barcode === IRISH_PROTEIN_ORIGINAL || !!preferredSwapBarcode(barcode, original.brand);
+  if (shelf && !origProfile.nonFood && !reviewedPair && offShelfKind(original.product_name, shelf)) {
+    return { status: "no_shelf", shelf: null, original: null, swaps: [] };
+  }
+  const shelfOf = new Map(ctx.categories.map((c) => [c.id, c]));
   const rules = ctx.rules.get(original.subcategory_id) ?? [];
   const crispComparison = shelf?.slug === "crisps" || shelf?.slug === "tortilla_chips";
   const shelfIds = crispComparison
@@ -283,6 +293,10 @@ async function rankSwaps(db: Db, original: Stored | null, barcode: string, limit
     const seen = new Set<string>();
     return filterShop(((data ?? []) as Stored[])
       .filter((c) => c.nutrition_profile && sameSwapKind(origProfile, c.nutrition_profile, crispComparison))
+      .filter((c) => {
+        const own = c.subcategory_id ? shelfOf.get(c.subcategory_id) : undefined;
+        return origProfile.nonFood || !own || !offShelfKind(c.product_name, own);
+      })
       // Same kind of thing: a drink never replaces a bar, so energy density must be in range.
       .filter((c) => {
         const a = origProfile.calories;
@@ -308,7 +322,7 @@ async function rankSwaps(db: Db, original: Stored | null, barcode: string, limit
       && !candidates.some((c) => c.barcode === preferred)) candidates.push(...await filterShop([choice]));
   }
 
-  const local = country === "IE" ? candidates.filter((c) => !NOT_IN_IRELAND.test(c.brand ?? "")) : candidates;
+  const local = country === "IE" ? candidates.filter((c) => !NOT_IN_IRELAND.test(c.brand ?? "") && (c.barcode === preferred || isIrishProduct(c) || !(looksImported(c.product_name) || northAmericanBarcode(c.barcode)))) : candidates;
   if (local.length > 0) candidates = local;
 
   // Both search passes and any reviewed choice have already passed shop eligibility.
@@ -317,7 +331,8 @@ async function rankSwaps(db: Db, original: Stored | null, barcode: string, limit
   const irishFirst = (c: Stored) => Number(!!shop && country === "IE" && isIrishProduct(c));
 
   const ranked = candidates
-    .map((c) => ({ c, rank: swapPriority(c, country) }))
+    // Closeness in kind counts for up to 12 points of ordering, well under the Irish lift.
+    .map((c) => ({ c, rank: swapPriority(c, country) + 6 * sharedNameWords(original.product_name, c.product_name) }))
     // In a shop, an Irish product that qualifies leads, then what the shop is known to sell.
     .sort((a, b) => Number(b.c.barcode === preferred) - Number(a.c.barcode === preferred) || irishFirst(b.c) - irishFirst(a.c) || Number(inShop(b.c)) - Number(inShop(a.c)) || b.rank - a.rank || a.c.barcode.localeCompare(b.c.barcode))
     .slice(0, limit)

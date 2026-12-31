@@ -135,3 +135,42 @@ test("a cheese-flavoured bread or crisp is never put on the cheese shelf", () =>
   assert.equal(categorise(pack("Oven baked cheese and onion", "Walkers", 70), shelves)?.category.slug, "crisps");
   assert.equal(categorise(pack("Mature cheddar cheese", "Tesco", 0.1), shelves)?.category.slug, "cheese");
 });
+
+const kindShelf = (slug: string, keywords: string[]) => ({ slug, name: slug, keywords });
+const chocolateShelf = kindShelf("chocolate", ["chocolate", "dark chocolate", "milk chocolate", "buttons", "truffles"]);
+const butterShelf = kindShelf("butter", ["butter", "irish butter"]);
+const sauceShelf = kindShelf("stir_fry_sauce", ["stir fry sauce", "soy sauce", "teriyaki"]);
+
+test("a pack that only contains or tastes of the shelf word is not swapped on that shelf", async () => {
+  const { offShelfKind } = await import("./engine");
+  assert.equal(offShelfKind("All butter 6 classic mince pies", butterShelf), true);
+  assert.equal(offShelfKind("Butter mintoes", butterShelf), true);
+  assert.equal(offShelfKind("Instant Hot Chocolate", chocolateShelf), true);
+  assert.equal(offShelfKind("Chocolate & orange mini rolls", chocolateShelf), true);
+  assert.equal(offShelfKind("Advent Calendar", chocolateShelf), true);
+  assert.equal(offShelfKind("Avena en polvo: chocolate", chocolateShelf), true);
+  assert.equal(offShelfKind("Salade de Riz aux Gambas", sauceShelf), true);
+});
+test("real members of a shelf keep their swaps", async () => {
+  const { offShelfKind } = await import("./engine");
+  assert.equal(offShelfKind("Dark Chocolate with Whiskey", chocolateShelf), false);
+  assert.equal(offShelfKind("Milk Chocolate Buttons", chocolateShelf), false);
+  assert.equal(offShelfKind("High Heat Cooking Butter", butterShelf), false);
+  assert.equal(offShelfKind("Dark Soy Sauce", sauceShelf), false);
+  assert.equal(offShelfKind("Chicken Salad Sandwich", kindShelf("sandwiches", ["sandwich"])), false);
+  assert.equal(offShelfKind("Carrot, Parsnip & Beetroot Crisps", kindShelf("crisps", ["crisps", "potato chips"])), false);
+});
+test("water is not a swap for a soft drink, and American packs are told apart from Irish, British and shop codes", async () => {
+  const { offShelfKind, northAmericanBarcode } = await import("./engine");
+  assert.equal(offShelfKind("Dasani purified water", kindShelf("soft_drinks", ["soft drink", "cola", "lemonade"])), true);
+  assert.equal(offShelfKind("Retro Cola", kindShelf("soft_drinks", ["soft drink", "cola", "lemonade"])), false);
+  assert.equal(northAmericanBarcode("0819898011308"), true);
+  assert.equal(northAmericanBarcode("5391528040292"), false);
+  assert.equal(northAmericanBarcode("00455916"), false);
+});
+test("a candidate sharing the original's own words is the closer swap", async () => {
+  const { sharedNameWords } = await import("./engine");
+  assert.equal(sharedNameWords("Dark Soy Sauce", "Soy Sauce"), 2);
+  assert.equal(sharedNameWords("Dark Soy Sauce", "Chow Mein Stir Fry Sauce"), 1);
+  assert.equal(sharedNameWords("Tuc crackers original", "The Original Cracker"), 1);
+});

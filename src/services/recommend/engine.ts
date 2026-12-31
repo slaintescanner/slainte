@@ -13,7 +13,7 @@ import { bandFor } from "@/services/score/thresholds";
 import { crispShelf } from "@/services/products/crispCategory";
 import { isIrishProduct } from "@/services/products/irish";
 
-export const ALGORITHM_VERSION = "v6";
+export const ALGORITHM_VERSION = "v7";
 /** A swap must beat the original by at least this many points. */
 export const MIN_SCORE_GAIN = 8;
 export const MAX_SWAPS = 5;
@@ -220,6 +220,67 @@ export function sameSwapKind(original: SwapProfile, candidate: SwapProfile, cris
   if (original.nonFood !== candidate.nonFood) return false;
   if (crispComparison) return true;
   return !original.baseCategory || !candidate.baseCategory || original.baseCategory === candidate.baseCategory;
+}
+
+/**
+ * Words that say what kind of thing a pack is. A shelf is found by keyword, so "all butter
+ * mince pies" lands beside butter and "hot chocolate" beside chocolate bars; the kind word
+ * shows the keyword was only an ingredient or a flavour.
+ */
+const KIND_WORDS = [
+  "hot chocolate", "drinking chocolate", "ice cream", "mince pies", "mini rolls", "selection box", "advent calendar",
+  "pie", "tart", "cake", "roll", "muffin", "brownie", "biscuit", "cookie", "shortbread", "wafer", "croissant", "pastry", "brioche",
+  "popcorn", "crisp", "cracker", "salad", "salade", "ensalada", "sandwich", "wrap", "soup", "pizza", "pasta", "noodle", "curry",
+  "powder", "polvo", "poudre", "sachet", "oat", "avena", "porridge", "cereal", "granola", "muesli", "yogurt", "yoghurt",
+  "milkshake", "shake", "latte", "spread", "sauce", "gravy", "seasoning", "calendar", "mint", "mintoe", "toffee", "fudge", "sweet",
+  "chocolate", "butter", "cheese", "milk", "cream", "bread", "juice", "honey", "water",
+  "pudding", "mix", "mousse", "dessert", "syrup", "liqueur",
+].map((k) => k.split(" ").map(stem).join(" "));
+
+function stem(word: string): string {
+  return word.replace(/ies$/, "y").replace(/(?<=[a-rt-z])s$/, "");
+}
+
+/** A pack named in French, Spanish or German is rarely on an Irish shelf. */
+export function looksImported(name: string): boolean {
+  return /\b(?:en|aux|avec|et|con|mit|und|sans|pour|les|los|las|del|des|du|sabor|saveur|geschmack)\b/i.test(name);
+}
+
+/**
+ * How many of the original's own name words a candidate shares, at most two. Ordering only:
+ * a soy sauce is a closer swap for a soy sauce than another sauce from the same shelf.
+ */
+export function sharedNameWords(original: string, candidate: string): number {
+  const words = (name: string) => new Set(normalise(name).trim().split(" ").map(stem).filter((w) => w.length > 2 && !/^(?:and|the|with|for|original|classic)$/.test(w)));
+  const theirs = words(candidate);
+  return Math.min(2, [...words(original)].filter((w) => theirs.has(w)).length);
+}
+
+/** A barcode issued in the United States or Canada: those packs are rarely sold in Irish shops. */
+export function northAmericanBarcode(barcode: string): boolean {
+  const digits = barcode.replace(/\D/g, "");
+  // Eight-digit codes are a shop's own short codes, and 020 to 049 are in-store ranges.
+  if (digits.length < 12) return false;
+  const prefix = Number(digits.padStart(13, "0").slice(0, 3));
+  return prefix <= 139 && !(prefix >= 20 && prefix <= 49);
+}
+
+/**
+ * True when the name says the pack is a different kind of thing from its shelf, so it is
+ * neither given swaps from that shelf nor offered as one. English names put the kind last
+ * ("chicken salad sandwich"); imported names can put it anywhere, so any kind word counts.
+ */
+export function offShelfKind(name: string, shelf: Pick<SwapCategory, "name" | "slug" | "keywords">): boolean {
+  const main = name.replace(/\b(?:with|in|flavou?red?|flavou?r)\b.*$/i, "");
+  const text = ` ${normalise(main).trim().split(" ").map(stem).join(" ")} `;
+  const vocabulary = ` ${normalise([shelf.name, shelf.slug.replace(/_/g, " "), ...shelf.keywords].join(" ")).trim().split(" ").map(stem).join(" ")} `;
+  const found = KIND_WORDS
+    .map((kind) => ({ kind, end: text.lastIndexOf(` ${kind} `) + kind.length }))
+    .filter((k) => text.includes(` ${k.kind} `))
+    .sort((a, b) => b.end - a.end || b.kind.length - a.kind.length);
+  if (found.length === 0) return false;
+  const onShelf = (kind: string) => vocabulary.includes(` ${kind} `);
+  return looksImported(name) ? found.some((k) => !onShelf(k.kind)) : !onShelf(found[0]!.kind);
 }
 
 export type Rule = { metric: string; operator: string; threshold: number };

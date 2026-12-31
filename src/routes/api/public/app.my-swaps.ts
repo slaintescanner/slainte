@@ -20,6 +20,7 @@ export const Route = createFileRoute("/api/public/app/my-swaps")({
                 score: z.number(),
                 band: Band,
                 irish: z.boolean(),
+                imageUrl: z.string().nullable().optional(),
               }),
               swap: SwapCard.nullable(),
             }),

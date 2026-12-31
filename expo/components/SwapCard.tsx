@@ -97,8 +97,11 @@ export function SwapRow({
   onCard,
   onOpen,
   than,
+  flat,
 }: {
   swap: SwapItem;
+  /** Sits inside a card that already has its own surface and edge. */
+  flat?: boolean;
   /** Sits straight on the page, so it takes the card surface itself. */
   onCard?: boolean;
   /** Replaces opening the product, for a row inside a sheet that must close first. */
@@ -116,8 +119,8 @@ export function SwapRow({
       accessibilityRole="button"
       accessibilityLabel={`${name}, score ${swap.score ?? ""} out of 100, ${bandLabel(swap.band)}${points > 0 ? `, ${points} ${points === 1 ? "point" : "points"} higher${than ? ` than ${than}` : ""}` : ""}`}
       onPress={onOpen ?? (() => open(swap.barcode))}
-      className={cn("gap-item border-border p-inset active:bg-secondary", onCard ? "rounded-card bg-card" : "rounded-[22px] bg-card")}
-      style={{ borderWidth: hairline }}
+      className={cn("gap-item border-border active:bg-secondary", flat ? "rounded-[12px]" : "p-inset", flat ? "" : onCard ? "rounded-card bg-card" : "rounded-[22px] bg-card")}
+      style={{ borderWidth: flat ? 0 : hairline }}
     >
       {/* Who it is and what it scores, on one line the eye reads left to right. */}
       <View className="flex-row items-center gap-item">
