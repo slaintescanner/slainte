@@ -10,7 +10,14 @@ let items: ShoppingItem[] = [];
 let loaded = false;
 let pending = false;
 let failed = false;
+// Writes still on their way to the account; a refresh waits for them, so it never brings back what was just ticked or deleted.
+let writes: Promise<unknown> = Promise.resolve();
 const listeners = new Set<() => void>();
+
+function write<T>(sent: Promise<T>): Promise<T> {
+  writes = Promise.allSettled([writes, sent]);
+  return sent;
+}
 
 function emit() {
   for (const l of listeners) l();
@@ -25,7 +32,8 @@ function subscribe(listener: () => void) {
 export function refreshShoppingList() {
   if (pending) return;
   pending = true;
-  listShoppingItems()
+  writes
+    .then(() => listShoppingItems())
     .then((r) => {
       items = r.items;
       loaded = true;
@@ -44,13 +52,13 @@ export function refreshShoppingList() {
 export function markShoppingItem(id: string, status: "pending" | "added" | "failed") {
   items = items.map((i) => (i.id === id ? { ...i, status } : i));
   emit();
-  updateShoppingItem({ id, status }).catch(() => refreshShoppingList());
+  write(updateShoppingItem({ id, status })).catch(() => refreshShoppingList());
 }
 
 export function emptyShoppingList(shop: string) {
   items = items.filter((i) => i.shop !== shop);
   emit();
-  clearShoppingList({ shop }).catch(() => refreshShoppingList());
+  write(clearShoppingList({ shop })).catch(() => refreshShoppingList());
 }
 
 /** How many products still wait to be added in a shop. */

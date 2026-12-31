@@ -31,3 +31,10 @@ export function noteCount(left: number, total: number): string {
   if (left === total) return total === 1 ? "1 item" : `${total} items`;
   return `${left} of ${total} left`;
 }
+
+/** The first few things on a list, as one line: "Eggs, Cucumber, Baked Beans and 19 more". */
+export function notePreview(names: readonly string[], show = 3): string {
+  // "Eggs, 6" reads as "Eggs" here: the amount is on the list itself.
+  const first = names.slice(0, show).map((n) => n.split(",")[0]?.trim() || n).join(", ");
+  return names.length > show ? `${first} and ${names.length - show} more` : first;
+}

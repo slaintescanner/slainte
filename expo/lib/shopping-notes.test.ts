@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-import { noteCount, shopNotes } from "./shopping-notes";
+import { noteCount, notePreview, shopNotes } from "./shopping-notes";
 
 const SHOPS = [
   { id: "dunnes", name: "Dunnes Stores" },
@@ -33,4 +33,13 @@ test("noteCount", () => {
   expect(noteCount(3, 8)).toBe("3 of 8 left");
   expect(noteCount(0, 8)).toBe("All 8 ticked off");
   expect(noteCount(1, 1)).toBe("1 item");
+});
+
+describe("notePreview", () => {
+  test("names the first three things and counts the rest", () => {
+    expect(notePreview(["Eggs, 6", "Cucumber, 1", "Baked Beans", "Rice", "Bread"])).toBe("Eggs, Cucumber, Baked Beans and 2 more");
+  });
+  test("lists a short list in full", () => {
+    expect(notePreview(["Eggs", "Cucumber"])).toBe("Eggs, Cucumber");
+  });
 });
