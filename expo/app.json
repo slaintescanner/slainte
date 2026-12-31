@@ -67,7 +67,8 @@
       "package": "app.slainte.tth9gq",
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon-android.png"
-      }
+      },
+      "versionCode": 2
     }
   }
 }
