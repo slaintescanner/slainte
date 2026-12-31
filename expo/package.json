@@ -82,12 +82,6 @@
     }
   },
   "expo": {
-    "autolinking": {
-      "exclude": [
-        "expo-location",
-        "expo-task-manager"
-      ]
-    },
     "install": {
       "exclude": [
         "expo-app-intents",

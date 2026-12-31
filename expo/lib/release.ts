@@ -1,7 +1,7 @@
 /**
- * The public release leaves Walking out: it needs location in the background, and has not passed on
- * a real phone yet. Its location code is left out of the build too (`expo.autolinking.exclude` in
- * package.json), so Apple sees no location request. Bringing Walking back takes both, plus the
- * location wording in app.json.
+ * Walking is in the build (owner's decision, 31 Dec): the Account row shows for whoever the server
+ * says may walk (`walkMapOpenFor`). Setting this to true hides it again, and then the location
+ * code must also leave the build (`expo.autolinking.exclude` in package.json) with the location
+ * wording in app.json, or Apple sees a location request nothing uses.
  */
-export const PUBLIC_CORE_RELEASE = true;
+export const PUBLIC_CORE_RELEASE = false;

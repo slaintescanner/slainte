@@ -47,9 +47,19 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Sláinte opens your photos so you can pick screenshots of a product to read its label and score it.",
+          "photosPermission": "Sláinte opens your photos so you can pick screenshots of a product to score it, or photos to add to a walk.",
           "cameraPermission": "Sláinte uses the camera to read the barcode or the label on a product so it can show you its score.",
           "microphonePermission": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Sláinte reads where this phone is while you record a walk, including while the phone is locked or Sláinte is in the background, to draw the walk on your map and work out its distance.",
+          "locationAlwaysAndWhenInUsePermission": "Sláinte reads where this phone is while you record a walk, including while the phone is locked or Sláinte is in the background, to draw the walk on your map and work out its distance.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": false,
+          "isAndroidForegroundServiceEnabled": true
         }
       ]
     ],
