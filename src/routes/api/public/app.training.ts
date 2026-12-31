@@ -14,7 +14,8 @@ export const Route = createFileRoute("/api/public/app/training")({
       apiGet({
         name: "listTraining",
         input: z.object({ from: TrainingDay, to: TrainingDay }),
-        output: z.object({ entries: z.array(TrainingEntry) }),
+        // `started` is whether the member has ever put anything on the calendar, on any date.
+        output: z.object({ entries: z.array(TrainingEntry), started: z.boolean().optional() }),
         handler: async ({ input, supabase, userId }) => {
           const { mustBeMember, toEntry, TRAINING_COLUMNS } = await import("@/services/training.server");
           await mustBeMember(userId);
@@ -30,7 +31,13 @@ export const Route = createFileRoute("/api/public/app/training")({
             .order("id")
             .limit(1000);
           if (error) throw error;
-          return { entries: data.map(toEntry) };
+          let started = data.length > 0;
+          if (!started) {
+            const ever = await supabase.from("workout_entries").select("id", { count: "exact", head: true }).eq("user_id", userId);
+            if (ever.error) throw ever.error;
+            started = (ever.count ?? 0) > 0;
+          }
+          return { entries: data.map(toEntry), started };
         },
       }),
       apiPost({

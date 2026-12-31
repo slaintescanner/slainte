@@ -1,7 +1,7 @@
 import { router } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { BackHandler, Pressable, Text, TextInput, View } from "react-native";
+import { BackHandler, Linking, Pressable, Text, TextInput, View } from "react-native";
 
 import { MemberNote, MemberScreen } from "@/components/MemberScreen";
 import { Button } from "@/components/ui/Button";
@@ -14,6 +14,7 @@ import { dayKey } from "@/lib/steps-rule";
 import { symbolProps } from "@/lib/symbols";
 import { hairline, useThemeColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
+import { showVideoIdeas, VIDEO_IDEAS, youtubeSearchUrl } from "@/lib/video-ideas";
 import { planWorkout } from "@/lib/agent-cards";
 import { type WorkoutKind, WORKOUTS, workoutFor } from "@/lib/workouts";
 
@@ -61,6 +62,8 @@ function Calendar() {
   const [selected, setSelected] = useState(today);
   const [entries, setEntries] = useState<Entry[]>([]);
   const [load, setLoad] = useState<Load>({ status: "loading" });
+  // Whether anything has ever been put on the calendar, on any date; unknown until the server says.
+  const [started, setStarted] = useState<boolean | undefined>(undefined);
   const [open, setOpen] = useState<string | null>(null);
   // A tapped day opens full size in place of the month; the back arrow returns to the month.
   const [zoomed, setZoomed] = useState(false);
@@ -85,6 +88,7 @@ function Calendar() {
       .then((r) => {
         if (!alive) return;
         setEntries(r.entries);
+        setStarted(r.started);
         setLoad({ status: "ready" });
       })
       .catch(() => alive && setLoad({ status: "failed" }));
@@ -380,6 +384,36 @@ function Calendar() {
           </Pressable>
         ))}
       </View>
+
+      {/* Someone with nothing on the calendar yet gets somewhere to start. */}
+      {showVideoIdeas(started, entries.length) ? (
+        <View>
+          <Text accessibilityRole="header" className="mx-margin mb-inline mt-group px-inset text-[15px] font-semibold text-muted-foreground">
+            New to this? Try a video
+          </Text>
+          <Text className="mx-margin mb-item px-inset text-[13px] text-muted-foreground" style={{ lineHeight: 18 }}>
+            Each one opens a YouTube search, so you can pick a session you like.
+          </Text>
+          <View className="mx-margin flex-row flex-wrap gap-stack">
+            {VIDEO_IDEAS.map((idea) => (
+              <Pressable
+                key={idea.id}
+                accessibilityRole="link"
+                accessibilityLabel={`${idea.label}. Opens YouTube`}
+                onPress={() => {
+                  tick();
+                  void Linking.openURL(youtubeSearchUrl(idea.search)).catch(() => failed("YouTube could not be opened."));
+                }}
+                className="min-h-[44px] flex-row items-center gap-inline rounded-full border-border bg-card px-[14px] active:bg-secondary"
+                style={{ borderWidth: hairline }}
+              >
+                <SymbolView {...symbolProps("play.circle")} tintColor={c.primary} size={18} />
+                <Text className="text-[15px] font-bold text-foreground">{idea.label}</Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+      ) : null}
       </View>
       ) : null}
     </View>

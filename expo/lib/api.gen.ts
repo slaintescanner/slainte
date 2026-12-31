@@ -706,6 +706,7 @@ export interface ListTrainingOutput {
       }[];
     } | null;
   }[];
+  started?: boolean;
 }
 export function listTraining(input: ListTrainingInput): Promise<ListTrainingOutput> {
   return api.get<ListTrainingOutput>(`/api/public/app/training` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"entries":{"items":{"props":{"status":{"enum":["planned","completed","skipped"]}}}}}}) as ListTrainingOutput);

@@ -3139,6 +3139,9 @@
               ],
               "additionalProperties": false
             }
+          },
+          "started": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -6278,7 +6281,7 @@
     "src/routes/api/public/app.swaps.$barcode.ts": "sha256:39c66bd38f3ec81649a361b87efa121a42b481ac3ca2c04d9175a41531afb6d6",
     "src/routes/api/public/app.targets.ts": "sha256:d6017c04cad48164baf89a4603afa85e214205fbe9473101a79aefaf04ff2793",
     "src/routes/api/public/app.training.$id.ts": "sha256:0d2d4603be38ddf9ff038780fe3f734bbabe716ff2a54933f51c75a8eac00371",
-    "src/routes/api/public/app.training.ts": "sha256:2a3ac9061c3ed697e0a72c7aa8d669af0eb8b127f5d2937507c5474b9cb3bf76",
+    "src/routes/api/public/app.training.ts": "sha256:915a81c7e3e6c211e4c14380016c01705d985480bd92ecaeddd4b83601a9c6d2",
     "src/routes/api/public/app.walk-history.ts": "sha256:f63f9f6827a57f380501e2cd05435401f8d61cb85c228ce1d018d4c6e0094c7d",
     "src/routes/api/public/app.walk-photos.$id.ts": "sha256:808ac23cc86b83d9f32b5f9a797110d4c8ff0fb8a5e876b7f50b285a75e07f51",
     "src/routes/api/public/app.walk-photos.ts": "sha256:734a063ed4b1ba14bc2452d05a32581b84df1e6666fc724c4934c47c065cb50f",
