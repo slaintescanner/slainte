@@ -57,3 +57,8 @@ test("a qualifying strict candidate keeps the relaxed pass unused", async () => 
   }), ["strict pick"]);
   assert.deepEqual(calls, [true]);
 });
+
+test("Lidl's Campo Largo and Freshona ranges are never offered in another shop", () => {
+  assert.equal(offeredInShop("tesco", "Campo Largo", false, "confectionery"), false);
+  assert.equal(offeredInShop("supervalu", "Freshona", false, "tinned"), false);
+});

@@ -132,3 +132,9 @@ test("Builín Blasta and Janet's Country Fayre are Irish brands", () => {
   assert.equal(isIrishProduct({ brand: "Janet's" }), false);
   assert.equal(isIrishProduct({ brand: "Blasta" }), false);
 });
+
+test("Largo Foods is Irish, a Lidl range that shares the word is not", () => {
+  assert.equal(isIrishProduct({ brand: "Largo" }), true);
+  assert.equal(isIrishProduct({ brand: "Largo Foods" }), true);
+  assert.equal(isIrishProduct({ brand: "Campo Largo" }), false);
+});

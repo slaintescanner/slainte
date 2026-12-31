@@ -110,7 +110,7 @@ const RULES: Array<{ category: SláinteCategory; keywords: string[]; confidence:
 
   { category: "chocolate", keywords: ["chocolate", "cocoa", "chocolat", "hazelnut spread"], confidence: "high" },
   { category: "biscuits", keywords: ["biscuit", "cookie", "cracker"], confidence: "high" },
-  { category: "sweets", keywords: ["candy", "sweets", "confectionery", "gum", "jelly"], confidence: "high" },
+  { category: "sweets", keywords: ["candy", "candies", "sweets", "confectioner", "gum", "gums", "winegum", "gummi", "gummy", "jelly"], confidence: "high" },
   { category: "crisps", keywords: ["crisp", "chips", "tortilla"], confidence: "high" },
   { category: "ice_cream", keywords: ["ice cream", "gelato", "frozen dessert"], confidence: "high" },
   { category: "cream", keywords: ["double cream", "single cream", "whipping cream", "fresh cream", "sour cream", "creme fraiche"], confidence: "high" },
@@ -134,6 +134,9 @@ const RULES: Array<{ category: SláinteCategory; keywords: string[]; confidence:
   { category: "snacks", keywords: ["snack", "bar"], confidence: "low" },
   { category: "soft_drinks", keywords: ["soft drink", "soda", "cola", "lemonade", "carbonated"], confidence: "high" },
 ];
+
+/** Short keywords that sit inside other words: "gum" is in "legumes", which filed lentils and beans as sweets. */
+const WHOLE_WORD_KEYWORDS = new Map([["gum", /\bgum\b/], ["gums", /\bgums\b/]]);
 
 export interface CategoryMatch {
   category: SláinteCategory;
@@ -210,7 +213,8 @@ export function classifyCategory(input: {
 
   for (const rule of RULES) {
     for (const keyword of rule.keywords) {
-      const hit = haystacks.find((value) => value.includes(keyword));
+      const whole = WHOLE_WORD_KEYWORDS.get(keyword);
+      const hit = haystacks.find((value) => (whole ? whole.test(value) : value.includes(keyword)));
       if (hit) {
         return { category: rule.category, confidence: rule.confidence, matchedSource: hit };
       }

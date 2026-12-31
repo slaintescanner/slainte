@@ -13,7 +13,7 @@ const OWN: Record<ShopId, RegExp> = {
 };
 
 /** Own brands of grocers that are not one of the in-app shops. */
-const ELSEWHERE = /\blidl\b|\bmilbona\b|^deluxe$|\bsondey\b|\bgelatelli\b|\bpilos\b|\bmarks?\s*(?:&|and)\s*spencers?\b|\bm\s?&\s?s\b|\bspar\b|\bdespar\b|\bcentra\b|\biceland\b/i;
+const ELSEWHERE = /\blidl\b|\bmilbona\b|\bcampo largo\b|\bfreshona\b|^deluxe$|\bsondey\b|\bgelatelli\b|\bpilos\b|\bmarks?\s*(?:&|and)\s*spencers?\b|\bm\s?&\s?s\b|\bspar\b|\bdespar\b|\bcentra\b|\biceland\b/i;
 
 /** Shops that sell little beyond their own ranges: a brand Sláinte cannot place is left out there. */
 const OWN_RANGES_ONLY: ReadonlySet<ShopId> = new Set(["aldi"]);
