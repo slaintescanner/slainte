@@ -12,7 +12,7 @@ export const Route = createFileRoute("/api/public/app/lifetime")({
       apiGet({
         name: "getLifetimeOffer",
         output: z.object({
-          /** open: can be bought. owned: already a lifetime member. sold_out: every place is gone. closed: buying is not set up yet. */
+          /** open: can be bought. owned: already a lifetime member. sold_out: every place is gone. closed: buying is not open to this account. */
           status: z.enum(["open", "owned", "sold_out", "closed"]),
           productId: z.string(),
           /** RevenueCat's public key for the iPhone app: it can start a purchase and nothing else. */
@@ -20,12 +20,14 @@ export const Route = createFileRoute("/api/public/app/lifetime")({
         }),
         handler: async ({ supabase, userId }) => {
           const { lifetimePlacesOpen, membershipFor } = await import("@/services/membership.server");
-          const { applePurchasesReady } = await import("@/services/applePurchase.server");
+          const { applePurchaseOpenFor } = await import("@/services/applePurchase.server");
           const storeKey = process.env["REVENUECAT_IOS_PUBLIC_KEY"] ?? null;
           const offer = { productId: APPLE_LIFETIME_PRODUCT, storeKey };
           const membership = await membershipFor(supabase, userId);
           if (membership.isMember && membership.plan === "lifetime") return { status: "owned" as const, ...offer };
-          if (!applePurchasesReady()) return { status: "closed" as const, ...offer };
+          // Buying stays shut until the server's own setting opens it for this account. The key still goes
+          // out so Restore Purchases can find a purchase that was already made.
+          if (!applePurchaseOpenFor(userId)) return { status: "closed" as const, ...offer };
           return { status: (await lifetimePlacesOpen()) > 0 ? ("open" as const) : ("sold_out" as const), ...offer };
         },
       }),

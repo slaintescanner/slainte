@@ -2,14 +2,25 @@ import { createHmac, timingSafeEqual } from "crypto";
 
 import { APPLE_LIFETIME_PRODUCT } from "@/lib/apple-offer";
 
-import { appleRows } from "./applePurchase";
+import { applePurchaseMode, appleRows, appleTestAccounts, mayStartApplePurchase } from "./applePurchase";
 
 /** RevenueCat could not be asked, so nothing about the membership was changed. */
 export class ApplePurchaseUnavailable extends Error {}
 
-/** True when Apple purchases have been set up on this server. */
-export function applePurchasesReady(): boolean {
-  return !!process.env["REVENUECAT_SECRET_KEY"] && !!process.env["REVENUECAT_IOS_PUBLIC_KEY"];
+type Settings = Record<string, string | undefined>;
+
+/**
+ * The server's own answer to "may this account be offered the Apple purchase?". Closed unless
+ * APPLE_PURCHASE_MODE says otherwise, even with both keys in place: "sandbox" opens it for the account
+ * ids in APPLE_PURCHASE_TEST_USERS only, "live" for every signed-in account. The phone is never asked.
+ */
+export function applePurchaseOpenFor(userId: string | null, settings: Settings = process.env): boolean {
+  return mayStartApplePurchase({
+    mode: applePurchaseMode(settings["APPLE_PURCHASE_MODE"]),
+    testAccounts: appleTestAccounts(settings["APPLE_PURCHASE_TEST_USERS"]),
+    keysReady: !!settings["REVENUECAT_SECRET_KEY"] && !!settings["REVENUECAT_IOS_PUBLIC_KEY"],
+    userId,
+  });
 }
 
 /**

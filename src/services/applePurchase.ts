@@ -56,3 +56,29 @@ export function eventAccounts(event: unknown): string[] {
   const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   return [...new Set(ids.filter((v): v is string => typeof v === "string" && uuid.test(v)).map((v) => v.toLowerCase()))];
 }
+
+/** off: nobody can start a purchase. sandbox: only the named test accounts. live: any signed-in account. */
+export type ApplePurchaseMode = "off" | "sandbox" | "live";
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Anything but an exact "sandbox" or "live" is off, so a missing or mistyped setting never opens buying. */
+export function applePurchaseMode(raw: string | undefined): ApplePurchaseMode {
+  const mode = (raw ?? "").trim().toLowerCase();
+  return mode === "sandbox" || mode === "live" ? mode : "off";
+}
+
+/** The test accounts named in the setting, by account id only. Anything that is not an id is dropped. */
+export function appleTestAccounts(raw: string | undefined): Set<string> {
+  return new Set((raw ?? "").split(/[\s,]+/).filter((v) => UUID.test(v)).map((v) => v.toLowerCase()));
+}
+
+/**
+ * Whether this account may be offered the Apple purchase. It only decides who can start one: a
+ * purchase that was already made is still checked, restored and refunded whatever this says.
+ */
+export function mayStartApplePurchase(gate: { mode: ApplePurchaseMode; testAccounts: Set<string>; keysReady: boolean; userId: string | null }): boolean {
+  if (!gate.keysReady || !gate.userId) return false;
+  if (gate.mode === "live") return true;
+  return gate.mode === "sandbox" && gate.testAccounts.has(gate.userId.toLowerCase());
+}
