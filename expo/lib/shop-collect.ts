@@ -28,7 +28,10 @@ export const WATCH_SHOP_PAGE = `(function () {
       if (Array.isArray(n)) { n.forEach(walk); return; }
       if (n["@graph"]) walk(n["@graph"]);
       var t = n["@type"];
-      if (t === "Product" || (Array.isArray(t) && t.indexOf("Product") >= 0)) {
+      // A product sold in flavours or sizes is a ProductGroup. Its variants' barcodes are left
+      // alone: they belong to flavours that may not be the one on screen.
+      var types = Array.isArray(t) ? t : [t];
+      if (types.indexOf("Product") >= 0 || types.indexOf("ProductGroup") >= 0) {
         out.product = true;
         if (!out.name && typeof n.name === "string") out.name = n.name;
         var b = n.brand;

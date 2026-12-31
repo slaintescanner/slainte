@@ -62,14 +62,16 @@ function plausible(n: Record<string, number>): boolean {
 
 function nutrition(text: string): Record<string, number> {
   let best: Record<string, number> = {};
-  for (const m of text.matchAll(/per\s*100\s*(?:g|ml)\b/gi)) {
+  // "Per 100g", or the "100g contains" some makers head the column with.
+  for (const m of text.matchAll(/per\s*100\s*(?:g|ml)\b|\b100\s*(?:g|ml)\s+contains\b/gi)) {
     const at = m.index ?? 0;
     // Inspect the whole header, including stacked cells. The first figures belong to the
     // first column, so a serving or other quantity before 100 g makes this table unsafe.
     const preceding = text.slice(Math.max(0, at - 400), at);
     const boundaries = [
       ...preceding.matchAll(
-        /nutrition(?:al)?\s*(?:information|info)?|typical\s*values|\b(?:energy|fat|salt|protein|sugars?)\s*:?\s*\d[^\n]*\n/gi,
+        // A "Serving Size: 65g" line above the table is a statement about the pack, not a column.
+        /nutrition(?:al)?\s*(?:information|info)?|typical\s*values|\bserving\s*size\s*:[^\n]*\n|\bservings\s*per\s*(?:container|pack)\s*:[^\n]*\n|\b(?:energy|fat|salt|protein|sugars?)\s*:?\s*\d[^\n]*\n/gi,
       ),
     ];
     const boundary = boundaries[boundaries.length - 1];
@@ -115,7 +117,10 @@ function ingredients(lines: string[], productName: string, hasTable: boolean): s
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i] ?? "";
     if (/^ingredients?\s*:\s*\S/i.test(line)) {
-      keep(line);
+      // "Ingredients: Peanuts (100%)." states the whole of a one-ingredient food on one line.
+      const sole = /^ingredients?\s*:\s*([^,.:]{3,60}\(100\s*%\))\.?$/i.exec(line)?.[1];
+      if (sole) keep(sole, true);
+      else keep(line);
       continue;
     }
     if (!HEADING.test(line)) continue;

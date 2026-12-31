@@ -159,3 +159,40 @@ test("a lone line under Ingredients still needs a table, a closed section and to
     null,
   );
 });
+
+// Myprotein states the serving size on its own lines above the table, then 100 g first.
+const MYPROTEIN_BAR =
+  "12 x 65g (780g)\n\nServing Size: 65g\n\nServings Per Container: 12\n\n \tPer 100g\tPer Serving\nEnergy\t1595kJ/380kcal\t1037kJ/247kcal\nFat\t12g\t7,8g\nof which saturates\t9,1g\t5,9g\nCarbohydrate\t45g\t29g\nof which sugars\t13g\t8,5g\nFibre\t2,0g\t1,3g\nProtein\t25g\t16g\nSalt\t1,0g\t0,65g\nIngredients\n\nProtein Blend (Milk) (Whey Protein Concentrate, Caseinate), Humectant (Vegetable Glycerol), Vegetable Oils (Palm, Palm Kernel, Rapeseed), Sugar.\n";
+
+test("reads a table that follows a serving size line when 100 g is the first column", () => {
+  const label = readShopPageLabel(MYPROTEIN_BAR);
+  assert.match(label.ingredients ?? "", /^Protein Blend \(Milk\)/);
+  assert.deepEqual(label.nutriments, {
+    fat_100g: 12,
+    "saturated-fat_100g": 9.1,
+    carbohydrates_100g: 45,
+    sugars_100g: 13,
+    fiber_100g: 2,
+    proteins_100g: 25,
+    salt_100g: 1,
+    "energy-kcal_100g": 380,
+  });
+});
+
+test("a serving size line does not excuse a serving column that comes first", () => {
+  const label = readShopPageLabel(
+    "Ingredients\nOats, Honey\nServing Size: 30g\nPer serving\tPer 100g\nEnergy 90kcal 300kcal\nFat 2g 7g\nSaturates 1g 3g\nSugars 4g 12g\nSalt 0.1g 0.3g\n",
+  );
+  assert.deepEqual(label.nutriments, {});
+});
+
+test("reads a '100g contains' column and a one-line 100% ingredient", () => {
+  const label = readShopPageLabel(
+    "NUTRITIONAL INFORMATION\nTypical Values\t100g contains\tA serving contains\n\nEnergy\t2603kJ\t390kJ\nEnergy\t628kcal\t94kcal\nFat\t49g\t7.3g\n.\tof which saturates\t7.2g\t1.1g\nCarbohydrate\t16g\t2.4g\n.\tof which sugars\t5.4g\t0.8g\nFibre\t8.0g\t1.2g\nProtein\t28g\t4.2g\nSalt\t0.02g\t0g\nIngredients\nIngredients: Peanuts (100%).\nFor allergens, see ingredients in bold.\n",
+    "All-Natural Peanut Butter",
+  );
+  assert.equal(label.ingredients, "Peanuts (100%)");
+  assert.equal(label.nutriments["fat_100g"], 49);
+  assert.equal(label.nutriments["proteins_100g"], 28);
+  assert.equal(label.nutriments["energy-kcal_100g"], 628);
+});
