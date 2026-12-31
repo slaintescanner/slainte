@@ -123,3 +123,15 @@ test("baked beans are compared with baked beans, not with tomato sauce or sweets
   assert.equal(categorise({ ...product("Tomato Sauce", "Heinz"), category: "sauces" }, shelves)?.category.slug, "tomato_sauce");
   for (const name of ["BEANZ PIZZA", "Cheese Toastie with Heinz Beanz Flavour Potato Crisps", "Jelly Beans"]) assert.equal(isBakedBeans(name), false, name);
 });
+
+test("a cheese-flavoured bread or crisp is never put on the cheese shelf", () => {
+  const cheese = { id: "c", slug: "cheese", name: "Cheese", root: "dairy", purpose: null, keywords: ["cheese", "cheddar"], excludes: [] };
+  const bread = { id: "b", slug: "bread", name: "Bread", root: "bakery", purpose: null, keywords: ["bread", "bloomer"], excludes: [] };
+  const crisps = { id: "k", slug: "crisps", name: "Crisps", root: "snacks", purpose: null, keywords: ["crisps"], excludes: [] };
+  const shelves = [cheese, bread, crisps];
+  const pack = (name: string, brand: string, carbohydrates100g: number) =>
+    ({ barcode: "1", name, brand, ingredientsText: "", nutriments: { carbohydrates100g } }) as never;
+  assert.equal(categorise(pack("Three cheese bloomer", "Tesco", 41), shelves)?.category.slug, "bread");
+  assert.equal(categorise(pack("Oven baked cheese and onion", "Walkers", 70), shelves)?.category.slug, "crisps");
+  assert.equal(categorise(pack("Mature cheddar cheese", "Tesco", 0.1), shelves)?.category.slug, "cheese");
+});

@@ -39,6 +39,16 @@ function contains(haystack: string, needle: string): boolean {
   return n.length > 0 && haystack.includes(` ${n} `);
 }
 
+/**
+ * Cheese has next to no carbohydrate, so a pack with plenty is a bread, crisp, pasta or meal
+ * that is only flavoured or filled with cheese, and never belongs beside real cheese.
+ */
+export function cheeseIsOnlyAFlavour(product: Product): boolean {
+  const carbs = product.nutriments?.carbohydrates100g;
+  if (typeof carbs === "number") return carbs > 12;
+  return /\b(?:bloomer|loaf|bread|bagels?|crisps?|flavou?r|pizza|pasta|tortell\w+|macaroni|mac|toastie|sandwich|salad|mash|gnocchi|sauce|focaccia|croquettes?)\b|(?:&|and) onion/i.test(product.name);
+}
+
 /** A tin of baked beans, whose name says "in tomato sauce" and which is not a tomato sauce. */
 export function isBakedBeans(name: string): boolean {
   return /\bbaked beans?\b|\bbeanz\b/i.test(name) && !/pizza|crisp|toastie|nugget|bread|burger|bowl|jacket|\bmeal\b|flavou?r/i.test(name);
@@ -69,6 +79,7 @@ export function categorise(
   for (const category of categories) {
     if (wantRoot ? category.root !== wantRoot : NON_FOOD_ROOTS.has(category.root)) continue;
     if (category.excludes.some((ex) => contains(name, ex))) continue;
+    if (category.slug === "cheese" && cheeseIsOnlyAFlavour(product)) continue;
     for (const keyword of category.keywords) {
       const inName = contains(name, keyword);
       const inCategory = !inName && contains(extra, keyword);
