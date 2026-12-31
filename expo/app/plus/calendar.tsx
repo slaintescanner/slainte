@@ -1,7 +1,7 @@
 import { router } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { BackHandler, Pressable, Text, TextInput, View } from "react-native";
 
 import { MemberNote, MemberScreen } from "@/components/MemberScreen";
 import { Button } from "@/components/ui/Button";
@@ -62,6 +62,16 @@ function Calendar() {
   const [entries, setEntries] = useState<Entry[]>([]);
   const [load, setLoad] = useState<Load>({ status: "loading" });
   const [open, setOpen] = useState<string | null>(null);
+  // A tapped day opens full size in place of the month; the back arrow returns to the month.
+  const [zoomed, setZoomed] = useState(false);
+  useEffect(() => {
+    if (!zoomed) return;
+    const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+      setZoomed(false);
+      return true;
+    });
+    return () => sub.remove();
+  }, [zoomed]);
   const { days: stepDays, goal, on: stepsOn } = useStepDays();
 
   const weeks = useMemo(() => monthGrid(page.year, page.month), [page]);
@@ -151,6 +161,8 @@ function Calendar() {
 
   return (
     <View>
+      {zoomed ? null : (
+      <View>
       {/* Month, with the arrows either side. */}
       <View className="mx-margin mb-item flex-row items-center gap-stack">
         <Pressable accessibilityRole="button" accessibilityLabel="Previous month" onPress={() => move(-1)} className="h-[44px] w-[44px] items-center justify-center rounded-full bg-card active:bg-secondary">
@@ -193,6 +205,7 @@ function Calendar() {
                   onPress={() => {
                     tick();
                     setSelected(d.key);
+                    setZoomed(true);
                   }}
                   className={cn("min-h-[78px] flex-1 items-center gap-[2px] px-[2px] py-[4px] active:bg-secondary", isSelected ? "bg-secondary" : "", d.inMonth ? "" : "opacity-40")}
                 >
@@ -226,12 +239,32 @@ function Calendar() {
         </View>
       ) : null}
 
+      </View>
+      )}
+
       {load.status === "failed" ? <MemberNote text="Your calendar could not be loaded." onRetry={fetchPage} /> : null}
 
-      {/* The chosen day. */}
-      <Text accessibilityRole="header" className="mx-margin mb-item mt-item px-inset text-[15px] font-semibold text-muted-foreground">
-        {selected === today ? `Today, ${longDay(selected)}` : longDay(selected)}
-      </Text>
+      {zoomed ? (
+      <View>
+      {/* The chosen day, full size. */}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`Back to ${title}`}
+        onPress={() => {
+          tick();
+          setZoomed(false);
+        }}
+        className="mx-margin mb-stack min-h-[44px] flex-row items-center gap-inline self-start rounded-full bg-card pl-[10px] pr-[16px] active:bg-secondary"
+      >
+        <SymbolView {...symbolProps("chevron.left", { android: "chevron_left" })} tintColor={c.primary} size={18} />
+        <Text className="text-[17px] font-semibold text-primary dark:text-foreground">{title}</Text>
+      </Pressable>
+      <View className="mx-margin mb-inset px-inset">
+        {selected === today ? <Text className="text-[15px] font-semibold text-muted-foreground">Today</Text> : null}
+        <Text accessibilityRole="header" className="text-[28px] font-extrabold text-foreground" style={{ lineHeight: 34 }}>
+          {longDay(selected)}
+        </Text>
+      </View>
       <View className="mx-margin mb-item overflow-hidden rounded-card bg-card">
         <Pressable
           accessibilityRole="button"
@@ -347,6 +380,8 @@ function Calendar() {
           </Pressable>
         ))}
       </View>
+      </View>
+      ) : null}
     </View>
   );
 }
