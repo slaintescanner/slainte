@@ -102,7 +102,7 @@ export function trolleyPill(notice: TrolleyNotice, shopName: string): TrolleyPil
     case "signin":
       return {
         title: `Sign in to ${shopName}`,
-        detail: "Your trolley belongs to your account there. Sign in on this page, then carry on.",
+        detail: "Sign in on this page, then tap Carry on.",
         action: "carry-on",
         actionLabel: "Carry on",
         busy: false,
