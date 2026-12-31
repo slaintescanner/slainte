@@ -14,6 +14,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { AgentCards } from "@/components/agent/Cards";
 import { useTabBarClearance } from "@/components/AppTabBar";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -27,13 +28,16 @@ import { useThemeColors } from "@/lib/theme";
 
 type Message = GetAssistantChatOutput["messages"][number];
 
+// Agent 2.0, on the owner's account first: what it can now do, one tap each.
+const SHORTCUTS = ["What's for dinner?", "Plan my workout", "My weekly shop", "Which of my scans should I swap first?"];
+
 const STARTERS = [
   "Make me a SuperValu shopping list for five high protein lunches",
   "Which of my scans should I swap first?",
   "How much protein should I eat a day?",
 ];
 
-function Bubble({ message }: { message: Message }) {
+function Bubble({ message, onAsk }: { message: Message; onAsk: (text: string) => void }) {
   const mine = message.role === "user";
   const shop = message.list ? shopById(message.list.shop) : undefined;
   return (
@@ -58,6 +62,12 @@ function Bubble({ message }: { message: Message }) {
           </Button>
         ) : null}
       </View>
+      {/* Cards sit under the words they belong to, full width so their controls have room. */}
+      {message.blocks?.length ? (
+        <View className="w-full">
+          <AgentCards blocks={message.blocks} onAsk={onAsk} />
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -227,7 +237,7 @@ export default function AgentScreen() {
         <Text className="text-[17px] text-muted-foreground" style={{ lineHeight: 23 }}>
           Ask about a scan, your goals or your weekly shop. Sláinte remembers what you tell it.
         </Text>
-        {STARTERS.map((s) => (
+        {(membership?.isAdmin ? SHORTCUTS : STARTERS).map((s) => (
           <Pressable
             key={s}
             accessibilityRole="button"
@@ -271,7 +281,7 @@ export default function AgentScreen() {
           ref={list}
           data={messages}
           keyExtractor={(m) => m.id}
-          renderItem={({ item }) => <Bubble message={item} />}
+          renderItem={({ item }) => <Bubble message={item} onAsk={(text) => void send(text)} />}
           ListEmptyComponent={empty}
           ListFooterComponent={footer}
           keyboardShouldPersistTaps="handled"

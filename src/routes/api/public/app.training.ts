@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/v4";
 
 import { apiError, apiGet, apiHandlers, apiPost } from "@/lib/api-route";
-import { TrainingDay, TrainingEntry } from "@/lib/api-schemas/training";
+import { TrainingDay, TrainingEntry, WorkoutPlan } from "@/lib/api-schemas/training";
 
 // A day holds a handful of workouts at most; this stops a runaway phone filling one.
 const PER_DAY = 12;
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/api/public/app/training")({
       }),
       apiPost({
         name: "addTraining",
-        input: z.object({ day: TrainingDay, workout: z.string().min(1).max(40) }),
+        input: z.object({ day: TrainingDay, workout: z.string().min(1).max(40), plan: WorkoutPlan.optional() }),
         output: z.object({ entry: TrainingEntry }),
         handler: async ({ input, supabase, userId }) => {
           const { mustBeMember, toEntry, TRAINING_COLUMNS } = await import("@/services/training.server");
@@ -46,7 +46,7 @@ export const Route = createFileRoute("/api/public/app/training")({
           if ((held.count ?? 0) >= PER_DAY) throw apiError(400, "That day is full");
           const { data, error } = await supabase
             .from("workout_entries")
-            .insert({ user_id: userId, day: input.day, workout: input.workout })
+            .insert({ user_id: userId, day: input.day, workout: input.workout, plan: input.plan ?? null })
             .select(TRAINING_COLUMNS)
             .single();
           if (error) throw error;

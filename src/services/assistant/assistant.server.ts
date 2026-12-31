@@ -9,9 +9,12 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import type { Database } from "@/integrations/supabase/types";
 
+import { AgentBlock } from "@/lib/api-schemas/agent-blocks";
+
+import { AGENT_MODELS, labelFacts, recipeBlock, V2_RULES, V2_TOOLS, workoutBlock } from "./agent2";
 import { DAILY_MESSAGES, irishDay } from "./allowance";
 import { PLAYBOOKS } from "./playbooks";
-import { asListShop, LIST_SHOPS, type ListShop, plainPick, searchShopProducts, type ShopPick } from "./shopCatalogue.server";
+import { asListShop, LIST_SHOPS, type ListShop, plainPick, searchShopProducts, searchTerms, type ShopPick } from "./shopCatalogue.server";
 import { LIST_LIMIT, saveShoppingPicks } from "./shoppingList.server";
 import { type Activity, type BodyGoal, type Sex, targetsLine } from "./targets";
 
@@ -23,6 +26,7 @@ export type AssistantReply = {
   text: string;
   list: { shop: string; shopName: string; count: number } | null;
   at: string;
+  blocks?: AgentBlock[];
 };
 
 /** The agent could not answer. `busy` is true when trying again later may work. */
@@ -168,7 +172,55 @@ export function tidyReply(text: string): string {
     .trim();
 }
 
-function toReply(row: { id: string; role: string; content: string; list: unknown; created_at: string }): AssistantReply {
+/** Stored cards the apps can trust; one that no longer fits its shape is dropped, not shown broken. */
+function blocksOf(raw: unknown): AgentBlock[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.flatMap((b) => {
+    const read = AgentBlock.safeParse(b);
+    return read.success ? [read.data] : [];
+  });
+}
+
+type ProductCard = Extract<AgentBlock, { type: "products" }>["items"][number];
+
+/** Catalogue products by name or brand, with the label facts the agent may quote. */
+async function findProducts(admin: Db, query: string): Promise<{ card: ProductCard; line: string }[]> {
+  const words = searchTerms(query);
+  if (words.length === 0) return [];
+  const { rowToProduct, PRODUCT_COLUMNS } = await import("@/services/products/productRow");
+  const { toPhoneProduct } = await import("@/services/products/phoneProduct.server");
+  const { isPetFood } = await import("@/services/products/petFood");
+  const find = (list: string[]) => {
+    let q = admin.from("products").select(PRODUCT_COLUMNS);
+    for (const w of list) q = q.or(`name.ilike.%${w}%,brand.ilike.%${w}%`);
+    return q.order("name").order("barcode").limit(40);
+  };
+  let { data, error } = await find(words);
+  if (!error && (data ?? []).length === 0 && words.length > 2) ({ data, error } = await find([...words].sort((a, b) => b.length - a.length).slice(0, 2)));
+  if (error) throw error;
+  const found: { card: ProductCard; line: string }[] = [];
+  for (const row of data ?? []) {
+    const product = rowToProduct(row as never);
+    if (isPetFood(product)) continue;
+    const phone = toPhoneProduct(product);
+    const facts = phone.kind === "food" ? labelFacts(product.nutriments) : [];
+    found.push({
+      card: { barcode: phone.barcode, name: phone.name, brand: phone.brand ?? null, score: phone.score ?? null, band: phone.band ?? null, imageUrl: phone.imageUrl ?? null, facts },
+      line: [
+        `${phone.barcode}: ${[phone.brand, phone.name].filter(Boolean).join(" ")}`,
+        phone.score === null || phone.score === undefined ? "no score yet" : `score ${phone.score} ${phone.band ?? ""}`.trim(),
+        facts.length ? `per 100 g: ${facts.join(", ")}` : "",
+        product.ingredientsText ? `ingredients: ${product.ingredientsText.slice(0, 260)}` : "",
+      ]
+        .filter(Boolean)
+        .join(" | "),
+    });
+  }
+  // Scored products first, so the agent reaches for ones it can explain.
+  return found.sort((a, b) => Number(b.card.score !== null) - Number(a.card.score !== null)).slice(0, 8);
+}
+
+function toReply(row: { id: string; role: string; content: string; list: unknown; created_at: string; blocks?: unknown }): AssistantReply {
   const raw = row.list && typeof row.list === "object" ? (row.list as Record<string, unknown>) : null;
   const shop = raw ? asListShop(typeof raw["shop"] === "string" ? raw["shop"] : null) : null;
   const count = raw && typeof raw["count"] === "number" ? raw["count"] : 0;
@@ -178,13 +230,14 @@ function toReply(row: { id: string; role: string; content: string; list: unknown
     text: row.content,
     list: shop && count > 0 ? { shop, shopName: LIST_SHOPS[shop].name, count } : null,
     at: row.created_at,
+    blocks: blocksOf(row.blocks),
   };
 }
 
 export async function assistantHistory(db: Db): Promise<AssistantReply[]> {
   const { data, error } = await db
     .from("assistant_messages")
-    .select("id, role, content, list, created_at")
+    .select("id, role, content, list, created_at, blocks")
     .order("created_at", { ascending: false })
     .order("id")
     .limit(80);
@@ -219,7 +272,9 @@ async function scanLines(db: Db): Promise<string[]> {
 
 type Call = { call_id: string; name: string; arguments: string };
 
-export async function askAssistant(db: Db, admin: Db, userId: string, text: string): Promise<AssistantReply> {
+/** `v2` turns on Agent 2.0 (its voice, product lookups and cards); the route sets it for admins only. */
+export async function askAssistant(db: Db, admin: Db, userId: string, text: string, opts: { v2?: boolean } = {}): Promise<AssistantReply> {
+  const v2 = opts.v2 === true;
   const [facts, past, scans] = await Promise.all([
     db.from("assistant_memories").select("fact").order("created_at", { ascending: false }).limit(MEMORY_LIMIT),
     db.from("assistant_messages").select("role, content").order("created_at", { ascending: false }).limit(HISTORY),
@@ -247,7 +302,7 @@ export async function askAssistant(db: Db, admin: Db, userId: string, text: stri
   }
 
   const instructions = [
-    RULES,
+    v2 ? V2_RULES : RULES,
     `What you remember about this person:\n${known.length ? known.map((f) => `- ${f}`).join("\n") : "Nothing yet."}`,
     `Their most recent scans with Sláinte Scores:\n${scans.length ? scans.join("\n") : "No scans yet."}`,
   ].join("\n\n");
@@ -262,6 +317,8 @@ export async function askAssistant(db: Db, admin: Db, userId: string, text: stri
   let saved: number | null = null;
   let listed: string | null = null;
   let reply = "";
+  const blocks: AgentBlock[] = [];
+  const cards = new Map<string, ProductCard>();
 
   const run = async (call: Call): Promise<string> => {
     let args: Record<string, unknown> = {};
@@ -300,6 +357,34 @@ export async function askAssistant(db: Db, admin: Db, userId: string, text: stri
       listed = listReply(LIST_SHOPS[shop].name, picks, replace);
       return `Saved ${picks.length}. The app shows the list. Reply with nothing more.`;
     }
+    if (v2 && call.name === "find_products") {
+      const found = await findProducts(admin, String(args["query"] ?? ""));
+      if (found.length === 0) return "Nothing in the catalogue under those words. Try the brand alone, or fewer words.";
+      for (const f of found) cards.set(f.card.barcode, f.card);
+      return found.map((f) => f.line).join("\n");
+    }
+    if (v2 && call.name === "show_products") {
+      const wanted = Array.isArray(args["barcodes"]) ? args["barcodes"] : [];
+      const items = [...new Set(wanted.map(String))].flatMap((b) => cards.get(b) ?? []).slice(0, 4);
+      if (items.length === 0) return "None of those barcodes came from find_products. Search first.";
+      blocks.push({ type: "products", items });
+      return "Shown as cards. Keep your text short.";
+    }
+    if (v2 && call.name === "show_recipe") {
+      if (blocks.some((b) => b.type === "recipe")) return "A recipe card is already shown.";
+      const card = recipeBlock(args);
+      if (!card) return "That recipe needs a title, ingredients and steps.";
+      blocks.push(card);
+      const m = card.perServing;
+      return `Shown as a card. Per serving, worked out by the app: ${m.kcal} kcal, ${m.protein} g protein, ${m.carbs} g carbs, ${m.fat} g fat. Use only these figures if you mention any. Do not repeat the ingredients or steps.`;
+    }
+    if (v2 && call.name === "show_workout") {
+      if (blocks.some((b) => b.type === "workout")) return "A workout card is already shown.";
+      const card = workoutBlock(args);
+      if (!card) return "That workout needs a name and at least one exercise.";
+      blocks.push(card);
+      return "Shown as a card. Do not repeat the exercises. The person saves it to their calendar from the card.";
+    }
     if (call.name === "daily_targets") {
       const sex: Sex = args["sex"] === "female" ? "female" : "male";
       const levels: Activity[] = ["sedentary", "light", "moderate", "very"];
@@ -322,13 +407,11 @@ export async function askAssistant(db: Db, admin: Db, userId: string, text: stri
 
   try {
     for (let round = 0; round < ROUNDS; round += 1) {
-      const stream = await streamResponse({
-        model: "openai/gpt-6-astra",
-        instructions,
-        input: input as never,
-        tools: TOOLS,
-        reasoning: { effort: "low" },
-      });
+      const shared = { instructions, input: input as never, reasoning: { effort: "low" as const } };
+      // Each model keeps its own literal name so its request shape is checked.
+      const stream = v2
+        ? await streamResponse({ model: AGENT_MODELS.everyday, tools: [...TOOLS, ...V2_TOOLS], ...shared })
+        : await streamResponse({ model: AGENT_MODELS.classic, tools: TOOLS, ...shared });
       const calls: Call[] = [];
       let said = "";
       for await (const event of stream) {
@@ -367,8 +450,8 @@ export async function askAssistant(db: Db, admin: Db, userId: string, text: stri
   const content = tidyReply(made ?? reply) || "Sorry, I could not put an answer together for that. Try asking another way.";
   const stored = await db
     .from("assistant_messages")
-    .insert({ user_id: userId, role: "assistant", content, list: saved ? { shop, count: saved } : null })
-    .select("id, role, content, list, created_at")
+    .insert({ user_id: userId, role: "assistant", content, list: saved ? { shop, count: saved } : null, blocks: blocks.length ? blocks : null })
+    .select("id, role, content, list, created_at, blocks")
     .single();
   if (stored.error) throw stored.error;
   return toReply(stored.data);

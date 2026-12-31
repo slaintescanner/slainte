@@ -53,3 +53,4 @@
 - MCP label submissions stage as reviewed=false; only reviewed rows match on scan, keeping unvetted labels out.
 - Verified pack matching reads ordered pages of names and fetches only the unique matching label, so growing imports cannot hide matches or load every ingredient list.
 - Headlines stay deterministic in dynamicCopy.ts and oneLiner.ts; the summary writer gets label and score facts only (summaryFacts.ts); keep curated lines, maker hooks and fragrance notes, never change scores or infer origin, safety, efficacy or unlisted ingredients.
+- Agent 2.0 replies carry typed cards (src/lib/api-schemas/agent-blocks.ts) built and summed on the server in src/services/assistant/agent2.ts and stored on the message; apps only lay them out, new card types are added and never reshaped, and the route turns it on for admins only until the owner opens it.

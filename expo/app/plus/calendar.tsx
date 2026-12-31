@@ -14,9 +14,15 @@ import { dayKey } from "@/lib/steps-rule";
 import { symbolProps } from "@/lib/symbols";
 import { hairline, useThemeColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
+import { planWorkout } from "@/lib/agent-cards";
 import { type WorkoutKind, WORKOUTS, workoutFor } from "@/lib/workouts";
 
 type Entry = ListTrainingOutput["entries"][number];
+
+/** The workout an entry stands for: its own plan when it carries one, such as one the agent wrote, else a loaded workout. */
+function entryWorkout(entry: Entry) {
+  return entry.plan ? planWorkout(entry.workout, entry.plan) : workoutFor(entry.workout);
+}
 type Load = { status: "loading" } | { status: "failed" } | { status: "ready" };
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -96,11 +102,11 @@ function Calendar() {
 
   const failed = (message: string) => toast.show({ message });
 
-  const add = (workout: string, restore?: Pick<Entry, "status" | "notes">) => {
+  const add = (workout: string, restore?: Pick<Entry, "status" | "notes" | "plan">) => {
     tick();
-    const temp: Entry = { id: `new-${Date.now()}`, day: selected, workout, status: restore?.status ?? "planned", notes: restore?.notes ?? "", completedAt: null };
+    const temp: Entry = { id: `new-${Date.now()}`, day: selected, workout, status: restore?.status ?? "planned", notes: restore?.notes ?? "", completedAt: null, plan: restore?.plan ?? null };
     setEntries((list) => [...list, temp]);
-    addTraining({ day: selected, workout })
+    addTraining({ day: selected, workout, ...(restore?.plan ? { plan: restore.plan } : {}) })
       .then(async ({ entry }) => {
         const was: Status = restore?.status === "completed" || restore?.status === "skipped" ? restore.status : "planned";
         const kept = restore && (was !== "planned" || restore.notes) ? (await updateTraining({ id: entry.id, status: was, notes: restore.notes })).entry : entry;
@@ -129,7 +135,7 @@ function Calendar() {
     deleteTraining({ id: entry.id })
       .then(() =>
         toast.show({
-          message: `${workoutFor(entry.workout).name} removed`,
+          message: `${entryWorkout(entry).name} removed`,
           action: { label: "Undo", onPress: () => add(entry.workout, entry) },
         }),
       )
@@ -176,7 +182,7 @@ function Calendar() {
               const spoken = [
                 longDay(d.key),
                 steps !== undefined ? `${steps.toLocaleString("en-IE")} steps` : null,
-                ...list.map((e) => `${workoutFor(e.workout).name}, ${e.status}`),
+                ...list.map((e) => `${entryWorkout(e).name}, ${e.status}`),
               ].filter(Boolean);
               return (
                 <Pressable
@@ -200,7 +206,7 @@ function Calendar() {
                     <CellPill label={shortSteps(steps)} box={steps >= goal ? "bg-primary" : "bg-primary/15"} ink={steps >= goal ? "text-primary-foreground" : "text-primary"} />
                   ) : null}
                   {list.slice(0, 2).map((e) => {
-                    const w2 = workoutFor(e.workout);
+                    const w2 = entryWorkout(e);
                     const done = e.status === "completed";
                     return <CellPill key={e.id} label={w2.tiny} box={done ? KIND[w2.kind].doneBox : KIND[w2.kind].box} ink={done ? KIND[w2.kind].doneInk : KIND[w2.kind].ink} struck={e.status === "skipped"} />;
                   })}
@@ -250,7 +256,7 @@ function Calendar() {
       ) : null}
 
       {dayEntries.map((entry) => {
-        const w = workoutFor(entry.workout);
+        const w = entryWorkout(entry);
         const done = entry.status === "completed";
         const skipped = entry.status === "skipped";
         const shown = open === entry.id;

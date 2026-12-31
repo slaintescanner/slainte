@@ -38,6 +38,23 @@ function _knownEnums(value: unknown, shape: EnumShape): unknown {
 export interface AddTrainingInput {
   day: string;
   workout: string;
+  plan?: {
+    name: string;
+    minutes: number;
+    equipment: string;
+    warmup: string | null;
+    /**
+     * @minItems 1
+     * @maxItems 20
+     */
+    exercises: {
+      name: string;
+      sets: number;
+      reps: string;
+      rest: string;
+      cue: string;
+    }[];
+  };
 }
 export interface AddTrainingOutput {
   entry: {
@@ -47,6 +64,23 @@ export interface AddTrainingOutput {
     status: "planned" | "completed" | "skipped" | "__unknown__";
     notes: string;
     completedAt: string | null;
+    plan?: {
+      name: string;
+      minutes: number;
+      equipment: string;
+      warmup: string | null;
+      /**
+       * @minItems 1
+       * @maxItems 20
+       */
+      exercises: {
+        name: string;
+        sets: number;
+        reps: string;
+        rest: string;
+        cue: string;
+      }[];
+    } | null;
   };
 }
 export function addTraining(input: AddTrainingInput): Promise<AddTrainingOutput> {
@@ -202,6 +236,62 @@ export interface GetAssistantChatOutput {
       count: number;
     } | null;
     at: string;
+    blocks?: (
+      | {
+          type: "recipe";
+          title: string;
+          minutes: number;
+          servings: number;
+          ingredients: {
+            name: string;
+            quantity: number | null;
+            unit: string;
+          }[];
+          steps: string[];
+          perServing: {
+            kcal: number;
+            protein: number;
+            carbs: number;
+            fat: number;
+          };
+          source: {
+            name: string;
+            url: string;
+          } | null;
+        }
+      | {
+          type: "workout";
+          plan: {
+            name: string;
+            minutes: number;
+            equipment: string;
+            warmup: string | null;
+            /**
+             * @minItems 1
+             * @maxItems 20
+             */
+            exercises: {
+              name: string;
+              sets: number;
+              reps: string;
+              rest: string;
+              cue: string;
+            }[];
+          };
+        }
+      | {
+          type: "products";
+          items: {
+            barcode: string;
+            name: string;
+            brand: string | null;
+            score: number | null;
+            band: ("Excellent" | "Good" | "Poor" | "Bad") | null;
+            imageUrl: string | null;
+            facts: string[];
+          }[];
+        }
+    )[];
   }[];
 }
 export function getAssistantChat(): Promise<GetAssistantChatOutput> {
@@ -597,6 +687,23 @@ export interface ListTrainingOutput {
     status: "planned" | "completed" | "skipped" | "__unknown__";
     notes: string;
     completedAt: string | null;
+    plan?: {
+      name: string;
+      minutes: number;
+      equipment: string;
+      warmup: string | null;
+      /**
+       * @minItems 1
+       * @maxItems 20
+       */
+      exercises: {
+        name: string;
+        sets: number;
+        reps: string;
+        rest: string;
+        cue: string;
+      }[];
+    } | null;
   }[];
 }
 export function listTraining(input: ListTrainingInput): Promise<ListTrainingOutput> {
@@ -1178,6 +1285,62 @@ export interface SendAssistantMessageOutput {
       count: number;
     } | null;
     at: string;
+    blocks?: (
+      | {
+          type: "recipe";
+          title: string;
+          minutes: number;
+          servings: number;
+          ingredients: {
+            name: string;
+            quantity: number | null;
+            unit: string;
+          }[];
+          steps: string[];
+          perServing: {
+            kcal: number;
+            protein: number;
+            carbs: number;
+            fat: number;
+          };
+          source: {
+            name: string;
+            url: string;
+          } | null;
+        }
+      | {
+          type: "workout";
+          plan: {
+            name: string;
+            minutes: number;
+            equipment: string;
+            warmup: string | null;
+            /**
+             * @minItems 1
+             * @maxItems 20
+             */
+            exercises: {
+              name: string;
+              sets: number;
+              reps: string;
+              rest: string;
+              cue: string;
+            }[];
+          };
+        }
+      | {
+          type: "products";
+          items: {
+            barcode: string;
+            name: string;
+            brand: string | null;
+            score: number | null;
+            band: ("Excellent" | "Good" | "Poor" | "Bad") | null;
+            imageUrl: string | null;
+            facts: string[];
+          }[];
+        }
+    )[];
   };
 }
 export function sendAssistantMessage(input: SendAssistantMessageInput): Promise<SendAssistantMessageOutput> {
@@ -1227,6 +1390,23 @@ export interface UpdateTrainingOutput {
     status: "planned" | "completed" | "skipped" | "__unknown__";
     notes: string;
     completedAt: string | null;
+    plan?: {
+      name: string;
+      minutes: number;
+      equipment: string;
+      warmup: string | null;
+      /**
+       * @minItems 1
+       * @maxItems 20
+       */
+      exercises: {
+        name: string;
+        sets: number;
+        reps: string;
+        rest: string;
+        cue: string;
+      }[];
+    } | null;
   };
 }
 export function updateTraining(input: UpdateTrainingInput): Promise<UpdateTrainingOutput> {

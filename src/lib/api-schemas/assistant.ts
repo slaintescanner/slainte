@@ -1,5 +1,6 @@
 import { z } from "zod/v4";
 
+import { AgentBlock } from "./agent-blocks";
 import { Band } from "./product";
 
 /** Shapes the phone app reads for the agent and its shopping list. Installed builds depend on these: change additively. */
@@ -10,6 +11,8 @@ export const AssistantMessage = z.object({
   /** Set on a reply that saved a shopping list: the shop and how many products wait to be added there. */
   list: z.object({ shop: z.string(), shopName: z.string(), count: z.number() }).nullable(),
   at: z.string(),
+  /** Cards shown under the text: a recipe, a workout or products. */
+  blocks: z.array(AgentBlock).optional(),
 });
 
 export const ShoppingItem = z.object({

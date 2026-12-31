@@ -1,3 +1,13 @@
+# Agent 2.0 (owner's brief, owner-only until approved)
+
+- [x] Audit: the Agent had four tools (SuperValu product search, save list, daily targets, remember), plain text replies and one model. No shop prices or offers are stored anywhere, and only SuperValu product pages are held.
+- [x] Phone, admins only: new voice, product lookups with real label figures, and cards under replies: recipe (servings, tick list, steps, figures summed in code), workout (review, swap, remove, approve, pick a day, save to calendar), product comparison. Checked in Quick view on the owner's account with three real questions; not seen on an iPhone.
+- [ ] Shop prices, offers, basket totals and savings: waits on the owner choosing where prices come from. Nothing is stored today.
+- [ ] Exercise and recipe videos: waits on a YouTube API key from the owner.
+- [ ] Website Agent: still the old text-only version; cards not built there yet.
+- [ ] Still to build from the brief: answers appearing word by word with a stop button, recent conversations and saved recipes and plans, memory you can view and edit, active workout mode with timers and logging, week view and meal plans on the calendar, reminders and weekly summary, Irish source register, lists for shops other than SuperValu, cost per serving.
+- [ ] Before opening to members: the owner's yes, then the website published and a new phone build.
+
 # Current release work
 
 - [x] Phone app release fixes: quiet Privacy and Terms links on sign-in, Open Settings when the camera is blocked, one short line before photos are read, Open Food Facts credit in Settings, stays signed in without signal, scans made offline are queued and sent later with their own time, sign-out and deletion clear the phone, deletion also removes assistant chats, memories and shopping lists. Agent tab, Ask Sláinte card, Browse Web, Sláinte+ and member tools kept. Checked in Quick view with a throwaway account that was then deleted; not seen on an iPhone.

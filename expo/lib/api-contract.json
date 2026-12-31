@@ -20,6 +20,82 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 40
+          },
+          "plan": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "minutes": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 240
+              },
+              "equipment": {
+                "type": "string",
+                "maxLength": 80
+              },
+              "warmup": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "exercises": {
+                "minItems": 1,
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    },
+                    "sets": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 20
+                    },
+                    "reps": {
+                      "type": "string",
+                      "maxLength": 40
+                    },
+                    "rest": {
+                      "type": "string",
+                      "maxLength": 40
+                    },
+                    "cue": {
+                      "type": "string",
+                      "maxLength": 160
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "sets",
+                    "reps",
+                    "rest",
+                    "cue"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "name",
+              "minutes",
+              "equipment",
+              "warmup",
+              "exercises"
+            ]
           }
         },
         "required": [
@@ -61,6 +137,91 @@
                 "type": [
                   "string",
                   "null"
+                ]
+              },
+              "plan": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "minutes": {
+                        "type": "number",
+                        "minimum": 1,
+                        "maximum": 240
+                      },
+                      "equipment": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "warmup": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 200
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "exercises": {
+                        "minItems": 1,
+                        "maxItems": 20,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "sets": {
+                              "type": "number",
+                              "minimum": 1,
+                              "maximum": 20
+                            },
+                            "reps": {
+                              "type": "string",
+                              "maxLength": 40
+                            },
+                            "rest": {
+                              "type": "string",
+                              "maxLength": 40
+                            },
+                            "cue": {
+                              "type": "string",
+                              "maxLength": 160
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "sets",
+                            "reps",
+                            "rest",
+                            "cue"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "minutes",
+                      "equipment",
+                      "warmup",
+                      "exercises"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
                 ]
               }
             },
@@ -617,6 +778,291 @@
                 },
                 "at": {
                   "type": "string"
+                },
+                "blocks": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "recipe"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "minutes": {
+                            "type": "number"
+                          },
+                          "servings": {
+                            "type": "number"
+                          },
+                          "ingredients": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "quantity": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                },
+                                "unit": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "quantity",
+                                "unit"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "steps": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "perServing": {
+                            "type": "object",
+                            "properties": {
+                              "kcal": {
+                                "type": "number"
+                              },
+                              "protein": {
+                                "type": "number"
+                              },
+                              "carbs": {
+                                "type": "number"
+                              },
+                              "fat": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "kcal",
+                              "protein",
+                              "carbs",
+                              "fat"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "source": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "url": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "url"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "title",
+                          "minutes",
+                          "servings",
+                          "ingredients",
+                          "steps",
+                          "perServing",
+                          "source"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "workout"
+                          },
+                          "plan": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "minutes": {
+                                "type": "number",
+                                "minimum": 1,
+                                "maximum": 240
+                              },
+                              "equipment": {
+                                "type": "string",
+                                "maxLength": 80
+                              },
+                              "warmup": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "maxLength": 200
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "exercises": {
+                                "minItems": 1,
+                                "maxItems": 20,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    "sets": {
+                                      "type": "number",
+                                      "minimum": 1,
+                                      "maximum": 20
+                                    },
+                                    "reps": {
+                                      "type": "string",
+                                      "maxLength": 40
+                                    },
+                                    "rest": {
+                                      "type": "string",
+                                      "maxLength": 40
+                                    },
+                                    "cue": {
+                                      "type": "string",
+                                      "maxLength": 160
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "sets",
+                                    "reps",
+                                    "rest",
+                                    "cue"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "minutes",
+                              "equipment",
+                              "warmup",
+                              "exercises"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "plan"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "products"
+                          },
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "barcode": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "brand": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "score": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                },
+                                "band": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "Excellent",
+                                        "Good",
+                                        "Poor",
+                                        "Bad"
+                                      ]
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "imageUrl": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "facts": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "barcode",
+                                "name",
+                                "brand",
+                                "score",
+                                "band",
+                                "imageUrl",
+                                "facts"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "items"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
                 }
               },
               "required": [
@@ -2589,6 +3035,91 @@
                   "type": [
                     "string",
                     "null"
+                  ]
+                },
+                "plan": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        },
+                        "minutes": {
+                          "type": "number",
+                          "minimum": 1,
+                          "maximum": 240
+                        },
+                        "equipment": {
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "warmup": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 200
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "exercises": {
+                          "minItems": 1,
+                          "maxItems": 20,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "sets": {
+                                "type": "number",
+                                "minimum": 1,
+                                "maximum": 20
+                              },
+                              "reps": {
+                                "type": "string",
+                                "maxLength": 40
+                              },
+                              "rest": {
+                                "type": "string",
+                                "maxLength": 40
+                              },
+                              "cue": {
+                                "type": "string",
+                                "maxLength": 160
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "sets",
+                              "reps",
+                              "rest",
+                              "cue"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "minutes",
+                        "equipment",
+                        "warmup",
+                        "exercises"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
                   ]
                 }
               },
@@ -5052,6 +5583,291 @@
               },
               "at": {
                 "type": "string"
+              },
+              "blocks": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "recipe"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "minutes": {
+                          "type": "number"
+                        },
+                        "servings": {
+                          "type": "number"
+                        },
+                        "ingredients": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string"
+                              },
+                              "quantity": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "unit": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "quantity",
+                              "unit"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "steps": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "perServing": {
+                          "type": "object",
+                          "properties": {
+                            "kcal": {
+                              "type": "number"
+                            },
+                            "protein": {
+                              "type": "number"
+                            },
+                            "carbs": {
+                              "type": "number"
+                            },
+                            "fat": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "kcal",
+                            "protein",
+                            "carbs",
+                            "fat"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "source": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "url"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "title",
+                        "minutes",
+                        "servings",
+                        "ingredients",
+                        "steps",
+                        "perServing",
+                        "source"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "workout"
+                        },
+                        "plan": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "minutes": {
+                              "type": "number",
+                              "minimum": 1,
+                              "maximum": 240
+                            },
+                            "equipment": {
+                              "type": "string",
+                              "maxLength": 80
+                            },
+                            "warmup": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "maxLength": 200
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "exercises": {
+                              "minItems": 1,
+                              "maxItems": 20,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 80
+                                  },
+                                  "sets": {
+                                    "type": "number",
+                                    "minimum": 1,
+                                    "maximum": 20
+                                  },
+                                  "reps": {
+                                    "type": "string",
+                                    "maxLength": 40
+                                  },
+                                  "rest": {
+                                    "type": "string",
+                                    "maxLength": 40
+                                  },
+                                  "cue": {
+                                    "type": "string",
+                                    "maxLength": 160
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "sets",
+                                  "reps",
+                                  "rest",
+                                  "cue"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "minutes",
+                            "equipment",
+                            "warmup",
+                            "exercises"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "plan"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "products"
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "barcode": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "brand": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "score": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "band": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "enum": [
+                                      "Excellent",
+                                      "Good",
+                                      "Poor",
+                                      "Bad"
+                                    ]
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "imageUrl": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "facts": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "barcode",
+                              "name",
+                              "brand",
+                              "score",
+                              "band",
+                              "imageUrl",
+                              "facts"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "items"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
               }
             },
             "required": [
@@ -5273,6 +6089,91 @@
                   "string",
                   "null"
                 ]
+              },
+              "plan": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "minutes": {
+                        "type": "number",
+                        "minimum": 1,
+                        "maximum": 240
+                      },
+                      "equipment": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "warmup": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 200
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "exercises": {
+                        "minItems": 1,
+                        "maxItems": 20,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "sets": {
+                              "type": "number",
+                              "minimum": 1,
+                              "maximum": 20
+                            },
+                            "reps": {
+                              "type": "string",
+                              "maxLength": 40
+                            },
+                            "rest": {
+                              "type": "string",
+                              "maxLength": 40
+                            },
+                            "cue": {
+                              "type": "string",
+                              "maxLength": 160
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "sets",
+                            "reps",
+                            "rest",
+                            "cue"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "minutes",
+                      "equipment",
+                      "warmup",
+                      "exercises"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [
@@ -5333,10 +6234,11 @@
     "src/integrations/supabase/client.server.ts": "sha256:56ec7f9ac40ccdf96d8aba4f7fe33a586590ac63420b81e6cd5dc1e4777ee28e",
     "src/lib/api-auth.server.ts": "sha256:c12e6943f3a7e396340aff50f630e1f78ec789352ce58ed69c778f0b11e953cc",
     "src/lib/api-route.ts": "sha256:fabfcda897ac0e5479e85ec6c8ea0939a3d89058eb8966cede6b41ce746247c0",
-    "src/lib/api-schemas/assistant.ts": "sha256:17b59f72e1252b2101d170865f433df5239a1c56bb35aa4490bc8777c4b41bdd",
+    "src/lib/api-schemas/agent-blocks.ts": "sha256:b2160009967f3e57733e4658da1e05bf45f2276933eee7d46bc37e3398030c7e",
+    "src/lib/api-schemas/assistant.ts": "sha256:43db344f25d91cf89cadc6d370176382ea99f892d78ca6fb5741a69df1ef436b",
     "src/lib/api-schemas/product.ts": "sha256:91e084a67ba697ce45941b92865de5b622243a7326efe3dad1263454491f3273",
     "src/lib/api-schemas/targets.ts": "sha256:c368ef9d99368485ec1212f552b9cb2143d2b2de697289f659dab2e1f61666ba",
-    "src/lib/api-schemas/training.ts": "sha256:100dfed5b6972e2a55f1147fc98811ea9f557d0d16d54cee23f7de9e6ffa2b37",
+    "src/lib/api-schemas/training.ts": "sha256:98f308976c628efa81cb61cbfa0903e0e11e3cca72e24fc08d28ad28e8a88900",
     "src/lib/api-schemas/walks.ts": "sha256:720481be733eae3b279b1a43bc52d92848e416653ec83bfbeb405991de5585f8",
     "src/lib/apple-offer.ts": "sha256:996c434eedc2468a2e9311046ad250050a798858bb013194437bb14271d1ffda",
     "src/lib/irish-words.ts": "sha256:7cd3cc575f80780fdbf61a54984b6a26ecb8b72a978572732359e2b994a356fd",
@@ -5345,7 +6247,7 @@
     "src/lib/stripe.server.ts": "sha256:258a194fdd3f677474a94db315c824a5e442488b09b95a6efc506f6a917730dd",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
     "src/lib/walks.ts": "sha256:f0654f4b56f4bb44397ec8ee8fc449762c8d07ab8e992d405dc1f293e41e1b81",
-    "src/routes/api/public/app.assistant.ts": "sha256:8e3a820b6b2625f873444d40440211e49114b5605f1b01b375d025039896deae",
+    "src/routes/api/public/app.assistant.ts": "sha256:6577075074eb2e9b572a8b997c79f269c9ea692d83b6410ebd1ecb53e7436647",
     "src/routes/api/public/app.insights.ts": "sha256:60ad8035d9b674980ef4d90f7411e8483874ea0100946e618af8268023804f6b",
     "src/routes/api/public/app.irish-words.ts": "sha256:a7409f11b48e28250fc65e862724ac4b3b8cd9f5828aa6a397b41fd25e5de717",
     "src/routes/api/public/app.label-photo.ts": "sha256:4248beab8977e8985de1f14493cb797944200ab8fc3635ed8dd434b7de67797b",
@@ -5370,7 +6272,7 @@
     "src/routes/api/public/app.swaps.$barcode.ts": "sha256:39c66bd38f3ec81649a361b87efa121a42b481ac3ca2c04d9175a41531afb6d6",
     "src/routes/api/public/app.targets.ts": "sha256:d6017c04cad48164baf89a4603afa85e214205fbe9473101a79aefaf04ff2793",
     "src/routes/api/public/app.training.$id.ts": "sha256:0d2d4603be38ddf9ff038780fe3f734bbabe716ff2a54933f51c75a8eac00371",
-    "src/routes/api/public/app.training.ts": "sha256:4b1236b8f7596cb3258bbab094698cbc3d046af78b27acd821b775b84564a807",
+    "src/routes/api/public/app.training.ts": "sha256:2a3ac9061c3ed697e0a72c7aa8d669af0eb8b127f5d2937507c5474b9cb3bf76",
     "src/routes/api/public/app.walk-history.ts": "sha256:f63f9f6827a57f380501e2cd05435401f8d61cb85c228ce1d018d4c6e0094c7d",
     "src/routes/api/public/app.walk-photos.$id.ts": "sha256:808ac23cc86b83d9f32b5f9a797110d4c8ff0fb8a5e876b7f50b285a75e07f51",
     "src/routes/api/public/app.walk-photos.ts": "sha256:734a063ed4b1ba14bc2452d05a32581b84df1e6666fc724c4934c47c065cb50f",
@@ -5384,7 +6286,7 @@
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b",
     "src/services/applePurchase.server.ts": "sha256:9a7cdeacfa6dd36b744f2c20573ccf13197f1c0f30f1337f5dc2b2c624e8bb2c",
     "src/services/applePurchase.ts": "sha256:ffe2bf809a6021eaa93eb1f2a4356753898d3dfedd038f0d12751cbb5a0d44a3",
-    "src/services/assistant/assistant.server.ts": "sha256:0254591989ea9a060889a5da830580187b285adfcbc1b90a908d8c0d0287f2ed",
+    "src/services/assistant/assistant.server.ts": "sha256:64a2173c1d13462cc85b61d2bd37577515d5e945912dbac466e416457e8c31da",
     "src/services/assistant/shoppingList.server.ts": "sha256:97377855f568f2ed0d4938192dc6695ab30d7908ec2bef034e44f262c5511251",
     "src/services/insights.server.ts": "sha256:b80404fd2107de1dc45ab2c0524792a31b1781f94347bd6ba4311c39c3542d75",
     "src/services/membership.server.ts": "sha256:88aa345e7bf0eb383b1e4417f6f92dcc01c3f215c964c69bacb18a029930c71d",
@@ -5419,7 +6321,7 @@
     "src/services/recommend/mySwaps.server.ts": "sha256:26a521aba809fd70866865ba8466a004426cffc8a31e0de74f185b4d96c760eb",
     "src/services/recommend/swaps.server.ts": "sha256:84c933ccbc4e6d91351092083fceb47b175f8689444612cd62de9b3bc59c1956",
     "src/services/score/thresholds.ts": "sha256:2a1541566378c928868912e749df1f7beb43fcea356d78406184c80609cb1c96",
-    "src/services/training.server.ts": "sha256:a9f0a060d72f5143dc7baede87ce7227c92c7d69e3a9cde6db563e6e2692bda0",
+    "src/services/training.server.ts": "sha256:78d792e06bb6dd7c730c30efcc0455196243d3e085635226fb5d2b182455a035",
     "src/services/walks.server.ts": "sha256:dcd316694882a56119a2a5365734daa8f366c4a94b76f0be96d29c77c6a23fc8",
     "src/start.ts": "sha256:3a4edb9750cbb5be91eebac98c279a020e31aba26310b4cb1d5cc906ade554a6"
   }

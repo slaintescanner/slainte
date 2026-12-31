@@ -38,6 +38,7 @@ export type Database = {
       }
       assistant_messages: {
         Row: {
+          blocks: Json | null
           content: string
           created_at: string
           id: string
@@ -47,6 +48,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          blocks?: Json | null
           content: string
           created_at?: string
           id?: string
@@ -55,6 +57,7 @@ export type Database = {
           user_id?: string
         }
         Update: {
+          blocks?: Json | null
           content?: string
           created_at?: string
           id?: string
@@ -2188,6 +2191,7 @@ export type Database = {
           day: string
           id: string
           notes: string
+          plan: Json | null
           status: string
           user_id: string
           workout: string
@@ -2199,6 +2203,7 @@ export type Database = {
           day: string
           id?: string
           notes?: string
+          plan?: Json | null
           status?: string
           user_id?: string
           workout: string
@@ -2209,6 +2214,7 @@ export type Database = {
           day?: string
           id?: string
           notes?: string
+          plan?: Json | null
           status?: string
           user_id?: string
           workout?: string

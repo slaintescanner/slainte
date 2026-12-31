@@ -86,3 +86,53 @@ test("a deleted person's lists keep only shop products and the month", () => {
     { shop: "supervalu", name: "Natural Yogurt", brand: "Glenisk", score: 91, url: "https://shop.supervalu.ie/product/yogurt-id-1019632000", month: "2026-12-01" },
   ]);
 });
+
+test("a recipe card's figures are summed from ingredient weights and split by servings", async () => {
+  const { recipeBlock } = await import("./agent2");
+  const card = recipeBlock({
+    title: "Chicken and potatoes",
+    minutes: 35,
+    servings: 2,
+    ingredients: [
+      { name: "chicken breast", quantity: 300, unit: "g", grams: 300, kcal_100g: 106, protein_100g: 24, carbs_100g: 0, fat_100g: 1.1 },
+      { name: "potatoes", quantity: 400, unit: "g", grams: 400, kcal_100g: 77, protein_100g: 2, carbs_100g: 17, fat_100g: 0.1 },
+      { name: "salt", quantity: null, unit: "", grams: 0, kcal_100g: 0, protein_100g: 0, carbs_100g: 0, fat_100g: 0 },
+    ],
+    steps: ["Roast at 200 C for 30 minutes."],
+    source: null,
+  });
+  // (318 + 308) / 2 kcal, (72 + 8) / 2 protein, 68 / 2 carbs, (3.3 + 0.4) / 2 fat
+  assert.deepEqual(card?.perServing, { kcal: 313, protein: 40, carbs: 34, fat: 2 });
+  assert.equal(card?.ingredients[2]?.quantity, null);
+});
+
+test("a recipe's stated calories give way to its macros when they cannot both be true", async () => {
+  const { recipeBlock } = await import("./agent2");
+  const card = recipeBlock({
+    title: "Oats",
+    minutes: 5,
+    servings: 1,
+    ingredients: [{ name: "oats", quantity: 100, unit: "g", grams: 100, kcal_100g: 900, protein_100g: 10, carbs_100g: 60, fat_100g: 8 }],
+    steps: ["Cook."],
+    source: null,
+  });
+  assert.equal(card?.perServing.kcal, 352);
+});
+
+test("a recipe with no steps, or a workout with no exercises, makes no card", async () => {
+  const { recipeBlock, workoutBlock } = await import("./agent2");
+  assert.equal(recipeBlock({ title: "x", minutes: 1, servings: 1, ingredients: [{ name: "a", quantity: 1, unit: "", grams: 1 }], steps: [], source: null }), null);
+  assert.equal(workoutBlock({ name: "x", minutes: 10, equipment: "None", warmup: null, exercises: [] }), null);
+});
+
+test("a recipe source is kept only with a real https address", async () => {
+  const { recipeBlock } = await import("./agent2");
+  const base = { title: "x", minutes: 1, servings: 1, ingredients: [{ name: "a", quantity: 1, unit: "", grams: 1 }], steps: ["Do it."] };
+  assert.equal(recipeBlock({ ...base, source: { name: "Someone", url: "not a link" } })?.source, null);
+  assert.deepEqual(recipeBlock({ ...base, source: { name: "Bord Bia: Fish pie", url: "https://www.bordbia.ie/x" } })?.source, { name: "Bord Bia: Fish pie", url: "https://www.bordbia.ie/x" });
+});
+
+test("product cards show only figures the label states", async () => {
+  const { labelFacts } = await import("./agent2");
+  assert.deepEqual(labelFacts({ energyKcal100g: 246.4, fibre100g: 6.52, salt100g: 0.9 }), ["Energy 246 kcal", "Fibre 6.5 g", "Salt 0.9 g"]);
+});
