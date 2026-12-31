@@ -130,6 +130,7 @@ import { Route as ApiPublicAppShopScoreRouteImport } from './routes/api/public/a
 import { Route as ApiPublicAppShopScreenshotsRouteImport } from './routes/api/public/app.shop-screenshots'
 import { Route as ApiPublicAppShoppingListRouteImport } from './routes/api/public/app.shopping-list'
 import { Route as ApiPublicAppTargetsRouteImport } from './routes/api/public/app.targets'
+import { Route as ApiPublicAppTrainingRouteImport } from './routes/api/public/app.training'
 import { Route as ApiPublicAppWalkHistoryRouteImport } from './routes/api/public/app.walk-history'
 import { Route as ApiPublicAppWalkPhotosRouteImport } from './routes/api/public/app.walk-photos'
 import { Route as ApiPublicAppWalkSummaryRouteImport } from './routes/api/public/app.walk-summary'
@@ -144,6 +145,7 @@ import { Route as ApiPublicAppProductBarcodeRouteImport } from './routes/api/pub
 import { Route as ApiPublicAppScansIdRouteImport } from './routes/api/public/app.scans.$id'
 import { Route as ApiPublicAppShoppingListIdRouteImport } from './routes/api/public/app.shopping-list.$id'
 import { Route as ApiPublicAppSwapsBarcodeRouteImport } from './routes/api/public/app.swaps.$barcode'
+import { Route as ApiPublicAppTrainingIdRouteImport } from './routes/api/public/app.training.$id'
 import { Route as ApiPublicAppWalkPhotosIdRouteImport } from './routes/api/public/app.walk-photos.$id'
 import { Route as ApiPublicAppWalksIdRouteImport } from './routes/api/public/app.walks.$id'
 import { Route as ApiPublicAppProductBarcodeSummaryRouteImport } from './routes/api/public/app.product.$barcode.summary'
@@ -782,6 +784,11 @@ const ApiPublicAppTargetsRoute = ApiPublicAppTargetsRouteImport.update({
   path: '/api/public/app/targets',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAppTrainingRoute = ApiPublicAppTrainingRouteImport.update({
+  id: '/api/public/app/training',
+  path: '/api/public/app/training',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAppWalkHistoryRoute = ApiPublicAppWalkHistoryRouteImport.update({
   id: '/api/public/app/walk-history',
   path: '/api/public/app/walk-history',
@@ -857,6 +864,11 @@ const ApiPublicAppSwapsBarcodeRoute =
     path: '/api/public/app/swaps/$barcode',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicAppTrainingIdRoute = ApiPublicAppTrainingIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicAppTrainingRoute,
+} as any)
 const ApiPublicAppWalkPhotosIdRoute =
   ApiPublicAppWalkPhotosIdRouteImport.update({
     id: '/$id',
@@ -996,6 +1008,7 @@ export interface FileRoutesByFullPath {
   '/api/public/app/shop-screenshots': typeof ApiPublicAppShopScreenshotsRoute
   '/api/public/app/shopping-list': typeof ApiPublicAppShoppingListRouteWithChildren
   '/api/public/app/targets': typeof ApiPublicAppTargetsRoute
+  '/api/public/app/training': typeof ApiPublicAppTrainingRouteWithChildren
   '/api/public/app/walk-history': typeof ApiPublicAppWalkHistoryRoute
   '/api/public/app/walk-photos': typeof ApiPublicAppWalkPhotosRouteWithChildren
   '/api/public/app/walk-summary': typeof ApiPublicAppWalkSummaryRoute
@@ -1010,6 +1023,7 @@ export interface FileRoutesByFullPath {
   '/api/public/app/scans/$id': typeof ApiPublicAppScansIdRoute
   '/api/public/app/shopping-list/$id': typeof ApiPublicAppShoppingListIdRoute
   '/api/public/app/swaps/$barcode': typeof ApiPublicAppSwapsBarcodeRoute
+  '/api/public/app/training/$id': typeof ApiPublicAppTrainingIdRoute
   '/api/public/app/walk-photos/$id': typeof ApiPublicAppWalkPhotosIdRoute
   '/api/public/app/walks/$id': typeof ApiPublicAppWalksIdRoute
   '/api/public/app/product/$barcode/summary': typeof ApiPublicAppProductBarcodeSummaryRoute
@@ -1134,6 +1148,7 @@ export interface FileRoutesByTo {
   '/api/public/app/shop-screenshots': typeof ApiPublicAppShopScreenshotsRoute
   '/api/public/app/shopping-list': typeof ApiPublicAppShoppingListRouteWithChildren
   '/api/public/app/targets': typeof ApiPublicAppTargetsRoute
+  '/api/public/app/training': typeof ApiPublicAppTrainingRouteWithChildren
   '/api/public/app/walk-history': typeof ApiPublicAppWalkHistoryRoute
   '/api/public/app/walk-photos': typeof ApiPublicAppWalkPhotosRouteWithChildren
   '/api/public/app/walk-summary': typeof ApiPublicAppWalkSummaryRoute
@@ -1148,6 +1163,7 @@ export interface FileRoutesByTo {
   '/api/public/app/scans/$id': typeof ApiPublicAppScansIdRoute
   '/api/public/app/shopping-list/$id': typeof ApiPublicAppShoppingListIdRoute
   '/api/public/app/swaps/$barcode': typeof ApiPublicAppSwapsBarcodeRoute
+  '/api/public/app/training/$id': typeof ApiPublicAppTrainingIdRoute
   '/api/public/app/walk-photos/$id': typeof ApiPublicAppWalkPhotosIdRoute
   '/api/public/app/walks/$id': typeof ApiPublicAppWalksIdRoute
   '/api/public/app/product/$barcode/summary': typeof ApiPublicAppProductBarcodeSummaryRoute
@@ -1275,6 +1291,7 @@ export interface FileRoutesById {
   '/api/public/app/shop-screenshots': typeof ApiPublicAppShopScreenshotsRoute
   '/api/public/app/shopping-list': typeof ApiPublicAppShoppingListRouteWithChildren
   '/api/public/app/targets': typeof ApiPublicAppTargetsRoute
+  '/api/public/app/training': typeof ApiPublicAppTrainingRouteWithChildren
   '/api/public/app/walk-history': typeof ApiPublicAppWalkHistoryRoute
   '/api/public/app/walk-photos': typeof ApiPublicAppWalkPhotosRouteWithChildren
   '/api/public/app/walk-summary': typeof ApiPublicAppWalkSummaryRoute
@@ -1289,6 +1306,7 @@ export interface FileRoutesById {
   '/api/public/app/scans/$id': typeof ApiPublicAppScansIdRoute
   '/api/public/app/shopping-list/$id': typeof ApiPublicAppShoppingListIdRoute
   '/api/public/app/swaps/$barcode': typeof ApiPublicAppSwapsBarcodeRoute
+  '/api/public/app/training/$id': typeof ApiPublicAppTrainingIdRoute
   '/api/public/app/walk-photos/$id': typeof ApiPublicAppWalkPhotosIdRoute
   '/api/public/app/walks/$id': typeof ApiPublicAppWalksIdRoute
   '/api/public/app/product/$barcode/summary': typeof ApiPublicAppProductBarcodeSummaryRoute
@@ -1416,6 +1434,7 @@ export interface FileRouteTypes {
     | '/api/public/app/shop-screenshots'
     | '/api/public/app/shopping-list'
     | '/api/public/app/targets'
+    | '/api/public/app/training'
     | '/api/public/app/walk-history'
     | '/api/public/app/walk-photos'
     | '/api/public/app/walk-summary'
@@ -1430,6 +1449,7 @@ export interface FileRouteTypes {
     | '/api/public/app/scans/$id'
     | '/api/public/app/shopping-list/$id'
     | '/api/public/app/swaps/$barcode'
+    | '/api/public/app/training/$id'
     | '/api/public/app/walk-photos/$id'
     | '/api/public/app/walks/$id'
     | '/api/public/app/product/$barcode/summary'
@@ -1554,6 +1574,7 @@ export interface FileRouteTypes {
     | '/api/public/app/shop-screenshots'
     | '/api/public/app/shopping-list'
     | '/api/public/app/targets'
+    | '/api/public/app/training'
     | '/api/public/app/walk-history'
     | '/api/public/app/walk-photos'
     | '/api/public/app/walk-summary'
@@ -1568,6 +1589,7 @@ export interface FileRouteTypes {
     | '/api/public/app/scans/$id'
     | '/api/public/app/shopping-list/$id'
     | '/api/public/app/swaps/$barcode'
+    | '/api/public/app/training/$id'
     | '/api/public/app/walk-photos/$id'
     | '/api/public/app/walks/$id'
     | '/api/public/app/product/$barcode/summary'
@@ -1694,6 +1716,7 @@ export interface FileRouteTypes {
     | '/api/public/app/shop-screenshots'
     | '/api/public/app/shopping-list'
     | '/api/public/app/targets'
+    | '/api/public/app/training'
     | '/api/public/app/walk-history'
     | '/api/public/app/walk-photos'
     | '/api/public/app/walk-summary'
@@ -1708,6 +1731,7 @@ export interface FileRouteTypes {
     | '/api/public/app/scans/$id'
     | '/api/public/app/shopping-list/$id'
     | '/api/public/app/swaps/$barcode'
+    | '/api/public/app/training/$id'
     | '/api/public/app/walk-photos/$id'
     | '/api/public/app/walks/$id'
     | '/api/public/app/product/$barcode/summary'
@@ -1825,6 +1849,7 @@ export interface RootRouteChildren {
   ApiPublicAppShopScreenshotsRoute: typeof ApiPublicAppShopScreenshotsRoute
   ApiPublicAppShoppingListRoute: typeof ApiPublicAppShoppingListRouteWithChildren
   ApiPublicAppTargetsRoute: typeof ApiPublicAppTargetsRoute
+  ApiPublicAppTrainingRoute: typeof ApiPublicAppTrainingRouteWithChildren
   ApiPublicAppWalkHistoryRoute: typeof ApiPublicAppWalkHistoryRoute
   ApiPublicAppWalkPhotosRoute: typeof ApiPublicAppWalkPhotosRouteWithChildren
   ApiPublicAppWalkSummaryRoute: typeof ApiPublicAppWalkSummaryRoute
@@ -2688,6 +2713,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAppTargetsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/app/training': {
+      id: '/api/public/app/training'
+      path: '/api/public/app/training'
+      fullPath: '/api/public/app/training'
+      preLoaderRoute: typeof ApiPublicAppTrainingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/app/walk-history': {
       id: '/api/public/app/walk-history'
       path: '/api/public/app/walk-history'
@@ -2785,6 +2817,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/public/app/swaps/$barcode'
       preLoaderRoute: typeof ApiPublicAppSwapsBarcodeRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/api/public/app/training/$id': {
+      id: '/api/public/app/training/$id'
+      path: '/$id'
+      fullPath: '/api/public/app/training/$id'
+      preLoaderRoute: typeof ApiPublicAppTrainingIdRouteImport
+      parentRoute: typeof ApiPublicAppTrainingRoute
     }
     '/api/public/app/walk-photos/$id': {
       id: '/api/public/app/walk-photos/$id'
@@ -2889,6 +2928,17 @@ const ApiPublicAppShoppingListRouteWithChildren =
   ApiPublicAppShoppingListRoute._addFileChildren(
     ApiPublicAppShoppingListRouteChildren,
   )
+
+interface ApiPublicAppTrainingRouteChildren {
+  ApiPublicAppTrainingIdRoute: typeof ApiPublicAppTrainingIdRoute
+}
+
+const ApiPublicAppTrainingRouteChildren: ApiPublicAppTrainingRouteChildren = {
+  ApiPublicAppTrainingIdRoute: ApiPublicAppTrainingIdRoute,
+}
+
+const ApiPublicAppTrainingRouteWithChildren =
+  ApiPublicAppTrainingRoute._addFileChildren(ApiPublicAppTrainingRouteChildren)
 
 interface ApiPublicAppWalkPhotosRouteChildren {
   ApiPublicAppWalkPhotosIdRoute: typeof ApiPublicAppWalkPhotosIdRoute
@@ -3050,6 +3100,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAppShopScreenshotsRoute: ApiPublicAppShopScreenshotsRoute,
   ApiPublicAppShoppingListRoute: ApiPublicAppShoppingListRouteWithChildren,
   ApiPublicAppTargetsRoute: ApiPublicAppTargetsRoute,
+  ApiPublicAppTrainingRoute: ApiPublicAppTrainingRouteWithChildren,
   ApiPublicAppWalkHistoryRoute: ApiPublicAppWalkHistoryRoute,
   ApiPublicAppWalkPhotosRoute: ApiPublicAppWalkPhotosRouteWithChildren,
   ApiPublicAppWalkSummaryRoute: ApiPublicAppWalkSummaryRoute,

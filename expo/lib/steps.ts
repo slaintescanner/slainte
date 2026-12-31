@@ -5,8 +5,8 @@ import { AppState, Platform } from "react-native";
 import { Pedometer } from "./pedometer";
 import { carriedSteps, dayKey, DEFAULT_GOAL, parseGoal, parseTally, startOfDay } from "./steps-rule";
 
-const GOAL_KEY = "slainte.steps.goal.v1";
-const TALLY_KEY = "slainte.steps.tally.v1";
+export const GOAL_KEY = "slainte.steps.goal.v1";
+export const TALLY_KEY = "slainte.steps.tally.v1";
 
 /** unavailable: no step sensor here. ask: not asked yet. denied: the person said no. counting: reading steps. */
 export type StepState = "checking" | "unavailable" | "ask" | "denied" | "counting";

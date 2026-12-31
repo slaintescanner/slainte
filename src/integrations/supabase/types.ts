@@ -2181,6 +2181,40 @@ export type Database = {
         }
         Relationships: []
       }
+      workout_entries: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          day: string
+          id: string
+          notes: string
+          status: string
+          user_id: string
+          workout: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          day: string
+          id?: string
+          notes?: string
+          status?: string
+          user_id?: string
+          workout: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          day?: string
+          id?: string
+          notes?: string
+          status?: string
+          user_id?: string
+          workout?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

@@ -35,6 +35,24 @@ function _knownEnums(value: unknown, shape: EnumShape): unknown {
   return value;
 }
 
+export interface AddTrainingInput {
+  day: string;
+  workout: string;
+}
+export interface AddTrainingOutput {
+  entry: {
+    id: string;
+    day: string;
+    workout: string;
+    status: "planned" | "completed" | "skipped" | "__unknown__";
+    notes: string;
+    completedAt: string | null;
+  };
+}
+export function addTraining(input: AddTrainingInput): Promise<AddTrainingOutput> {
+  return api.post<AddTrainingOutput>(`/api/public/app/training`, input).then((data) => _knownEnums(data, {"props":{"entry":{"props":{"status":{"enum":["planned","completed","skipped"]}}}}}) as AddTrainingOutput);
+}
+
 export interface AddWalkPhotoInput {
   walkId: string;
   image: string;
@@ -111,6 +129,17 @@ export interface DeleteMyScanOutput {
 export function deleteMyScan(input: DeleteMyScanInput): Promise<DeleteMyScanOutput> {
   const { id, ...rest } = input;
   return api.delete<DeleteMyScanOutput>(`/api/public/app/scans/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface DeleteTrainingInput {
+  id: string;
+}
+export interface DeleteTrainingOutput {
+  ok: boolean;
+}
+export function deleteTraining(input: DeleteTrainingInput): Promise<DeleteTrainingOutput> {
+  const { id, ...rest } = input;
+  return api.delete<DeleteTrainingOutput>(`/api/public/app/training/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
 export interface DeleteWalkInput {
@@ -554,6 +583,24 @@ export interface ListShoppingItemsOutput {
 }
 export function listShoppingItems(): Promise<ListShoppingItemsOutput> {
   return api.get<ListShoppingItemsOutput>(`/api/public/app/shopping-list`).then((data) => _knownEnums(data, {"props":{"items":{"items":{"props":{"band":{"anyOf":{"string":{"enum":["Excellent","Good","Poor","Bad"]}}},"status":{"enum":["pending","added","failed"]}}}}}}) as ListShoppingItemsOutput);
+}
+
+export interface ListTrainingInput {
+  from: string;
+  to: string;
+}
+export interface ListTrainingOutput {
+  entries: {
+    id: string;
+    day: string;
+    workout: string;
+    status: "planned" | "completed" | "skipped" | "__unknown__";
+    notes: string;
+    completedAt: string | null;
+  }[];
+}
+export function listTraining(input: ListTrainingInput): Promise<ListTrainingOutput> {
+  return api.get<ListTrainingOutput>(`/api/public/app/training` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"entries":{"items":{"props":{"status":{"enum":["planned","completed","skipped"]}}}}}}) as ListTrainingOutput);
 }
 
 export interface ListWalkPhotosInput {
@@ -1165,6 +1212,26 @@ export interface UpdateShoppingItemOutput {
 export function updateShoppingItem(input: UpdateShoppingItemInput): Promise<UpdateShoppingItemOutput> {
   const { id, ...rest } = input;
   return api.patch<UpdateShoppingItemOutput>(`/api/public/app/shopping-list/${encodeURIComponent(String(id))}`, rest).then((data) => _knownEnums(data, {"props":{"band":{"anyOf":{"string":{"enum":["Excellent","Good","Poor","Bad"]}}},"status":{"enum":["pending","added","failed"]}}}) as UpdateShoppingItemOutput);
+}
+
+export interface UpdateTrainingInput {
+  id: string;
+  status?: "planned" | "completed" | "skipped";
+  notes?: string;
+}
+export interface UpdateTrainingOutput {
+  entry: {
+    id: string;
+    day: string;
+    workout: string;
+    status: "planned" | "completed" | "skipped" | "__unknown__";
+    notes: string;
+    completedAt: string | null;
+  };
+}
+export function updateTraining(input: UpdateTrainingInput): Promise<UpdateTrainingOutput> {
+  const { id, ...rest } = input;
+  return api.patch<UpdateTrainingOutput>(`/api/public/app/training/${encodeURIComponent(String(id))}`, rest).then((data) => _knownEnums(data, {"props":{"entry":{"props":{"status":{"enum":["planned","completed","skipped"]}}}}}) as UpdateTrainingOutput);
 }
 
 export interface WriteProductSummaryInput {

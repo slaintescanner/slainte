@@ -105,9 +105,10 @@ function SignedIn({ email }: { email: string | null }) {
       </Text>
       <View className="mx-margin mb-group overflow-hidden rounded-card bg-card">
         <MenuRow label="Calorie and macro calculator" onPress={() => router.push("/plus/macros")} />
-        <MenuRow label="Step counter" onPress={() => router.push("/plus/steps")} last={!walking} />
+        <MenuRow label="Step counter" onPress={() => router.push("/plus/steps")} />
         {/* Open to the owner's account first; the server decides who sees it. */}
-        {walking ? <MenuRow label="Walking" onPress={() => router.push("/walk")} last /> : null}
+        {walking ? <MenuRow label="Walking" onPress={() => router.push("/walk")} /> : null}
+        <MenuRow label="Training calendar" onPress={() => router.push("/plus/calendar")} last />
       </View>
       <View className="mx-margin mb-group gap-item rounded-card bg-card p-inset">
         <Text className="text-[17px] text-foreground">Know someone who’d give Sláinte a go?</Text>

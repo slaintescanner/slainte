@@ -38,6 +38,9 @@ export const Route = createFileRoute("/api/public/app/me")({
           // The calculator details are tied to the account by id only, so they go with it.
           const { error: targetsError } = await supabase.from("member_targets").delete().eq("user_id", userId);
           if (targetsError) throw targetsError;
+          // Planned and finished workouts are the person's own record, so they go too.
+          const { error: trainingError } = await supabase.from("workout_entries").delete().eq("user_id", userId);
+          if (trainingError) throw trainingError;
           // Recorded walks show where a person lives and goes, so they go with the account, pictures first:
           // deleting the walks also deletes the only record of where the pictures are.
           const { PHOTO_BUCKET } = await import("@/services/walks.server");

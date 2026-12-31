@@ -127,6 +127,13 @@
       "when": 1798671750926,
       "tag": "0017_launch_usage_purchases_offline",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1798676713313,
+      "tag": "0018_create_workout_entries",
+      "breakpoints": true
     }
   ]
 }
