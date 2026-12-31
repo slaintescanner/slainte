@@ -25,9 +25,12 @@ export const Route = createFileRoute("/api/public/app/label-photo")({
           message: z.string().nullable(),
           product: PhoneProduct.nullable(),
         }),
-        handler: async ({ input }) => {
+        handler: async ({ input, supabase, userId }) => {
           const barcode = input.barcode.replace(/\D/g, "");
           if (barcode.length < 6 || barcode.length > 14) throw apiError(400, "Barcode must be 6 to 14 digits");
+          // The photos go to an outside AI reader, so the person's own go-ahead comes first.
+          const { requireAiConsent } = await import("@/services/aiConsent.server");
+          await requireAiConsent(supabase, userId, "label_photos");
 
           const { readLabelImages } = await import("@/services/products/labelRead.server");
           const read = await readLabelImages(input.front ? [input.front, ...input.images] : input.images);

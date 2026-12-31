@@ -1,15 +1,18 @@
-import { Stack } from "expo-router";
+import { Stack, useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
 import { Linking, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { MenuRow } from "@/components/MenuRow";
 import { ScreenTitle } from "@/components/ScreenTitle";
 import { useToast } from "@/components/ui/Toast";
+import { useConsentState, withdrawConsent } from "@/lib/ai-consent";
+import { allowed, CONSENT_COPY, type Purpose, PURPOSES } from "@/lib/ai-consent-rule";
 import { appearances, setAppearance, useAppearance } from "@/lib/appearance";
 import { tick } from "@/lib/haptics";
 import { readable } from "@/lib/layout";
 import { type AppLink, openLink } from "@/lib/links";
-import { useThemeColors } from "@/lib/theme";
+import { hairline, useThemeColors } from "@/lib/theme";
 
 const INSTAGRAM = "https://www.instagram.com/slainte_scanner/";
 
@@ -20,6 +23,29 @@ export default function SettingsScreen() {
   const toast = useToast();
   const { appearance } = useAppearance();
   const failed = () => toast.show({ message: "That page could not be opened" });
+
+  const consent = useConsentState();
+  const [consentFailed, setConsentFailed] = useState(false);
+  const [withdrawing, setWithdrawing] = useState<Purpose | null>(null);
+  const { reload } = consent;
+  const loadConsent = useCallback(() => {
+    setConsentFailed(false);
+    reload().catch(() => setConsentFailed(true));
+    // Asked again whenever Settings opens, so it shows what the account holds now.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [consent.userId]);
+  useFocusEffect(loadConsent);
+
+  // Withdrawing takes effect at once: the next photo, screenshot or message asks again first.
+  const withdraw = (purpose: Purpose) => {
+    if (!consent.userId || withdrawing) return;
+    tick();
+    setWithdrawing(purpose);
+    withdrawConsent(consent.userId, purpose)
+      .then(() => toast.show({ message: "Withdrawn. Sláinte will ask before sending again." }))
+      .catch(() => toast.show({ message: "That could not be withdrawn. Try again." }))
+      .finally(() => setWithdrawing(null));
+  };
 
   // The site's pages open over the app, with Done leading back here.
   const open = (link: AppLink) => {
@@ -70,6 +96,54 @@ export default function SettingsScreen() {
             );
           })}
         </View>
+        <Text accessibilityRole="header" className="mx-margin mb-item px-inset text-[15px] font-semibold text-muted-foreground">
+          AI processing
+        </Text>
+        <View className="mx-margin overflow-hidden rounded-card bg-card">
+          {consent.state ? (
+            PURPOSES.map((p, i) => {
+              const on = allowed(consent.state, p);
+              return (
+                <View
+                  key={p}
+                  className="min-h-[52px] flex-row items-center gap-item border-border px-inset"
+                  style={{ borderBottomWidth: i === PURPOSES.length - 1 ? 0 : hairline }}
+                >
+                  <Text className="flex-1 text-[17px] text-foreground">{CONSENT_COPY[p].setting}</Text>
+                  {on ? (
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel={`Withdraw AI processing for ${CONSENT_COPY[p].setting}`}
+                      disabled={withdrawing !== null}
+                      onPress={() => withdraw(p)}
+                      className="min-h-[44px] min-w-[44px] items-end justify-center active:opacity-60"
+                    >
+                      <Text className="text-[15px] font-bold text-primary">{withdrawing === p ? "Withdrawing" : "Withdraw"}</Text>
+                    </Pressable>
+                  ) : (
+                    <Text className="text-[15px] text-muted-foreground">Not allowed</Text>
+                  )}
+                </View>
+              );
+            })
+          ) : consentFailed ? (
+            <View className="min-h-[52px] flex-row items-center gap-item px-inset">
+              <Text className="flex-1 text-[15px] text-foreground">Your AI settings could not be loaded.</Text>
+              <Pressable accessibilityRole="button" onPress={loadConsent} className="min-h-[44px] min-w-[44px] items-end justify-center active:opacity-60">
+                <Text className="text-[15px] font-bold text-primary">Try again</Text>
+              </Pressable>
+            </View>
+          ) : (
+            <View className="gap-item p-inset">
+              <View className="h-[16px] w-1/2 rounded-full bg-muted" />
+              <View className="h-[16px] w-2/3 rounded-full bg-muted" />
+              <View className="h-[16px] w-1/3 rounded-full bg-muted" />
+            </View>
+          )}
+        </View>
+        <Text className="mx-margin mb-group mt-stack px-inset text-[13px] text-muted-foreground" style={{ lineHeight: 18 }}>
+          Sláinte asks the first time you use each of these. Withdrawing stops anything new being sent to AI services. It does not delete what is already saved.
+        </Text>
         <Text accessibilityRole="header" className="mx-margin mb-item px-inset text-[15px] font-semibold text-muted-foreground">
           Help & information
         </Text>

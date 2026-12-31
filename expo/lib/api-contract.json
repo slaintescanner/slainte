@@ -307,6 +307,61 @@
       }
     },
     {
+      "name": "allowAiProcessing",
+      "method": "POST",
+      "path": "/api/public/app/ai-consent",
+      "file": "src/routes/api/public/app.ai-consent.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "label_photos",
+              "shop_screenshots",
+              "agent"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "purpose",
+          "version"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "number"
+          },
+          "labelPhotos": {
+            "type": "boolean"
+          },
+          "shopScreenshots": {
+            "type": "boolean"
+          },
+          "agent": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "version",
+          "labelPhotos",
+          "shopScreenshots",
+          "agent"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "answerIrishQuestion",
       "method": "PUT",
       "path": "/api/public/app/irish-words",
@@ -679,6 +734,39 @@
         "required": [
           "places",
           "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getAiConsent",
+      "method": "GET",
+      "path": "/api/public/app/ai-consent",
+      "file": "src/routes/api/public/app.ai-consent.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "number"
+          },
+          "labelPhotos": {
+            "type": "boolean"
+          },
+          "shopScreenshots": {
+            "type": "boolean"
+          },
+          "agent": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "version",
+          "labelPhotos",
+          "shopScreenshots",
+          "agent"
         ],
         "additionalProperties": false
       }
@@ -6203,6 +6291,52 @@
       }
     },
     {
+      "name": "withdrawAiProcessing",
+      "method": "DELETE",
+      "path": "/api/public/app/ai-consent",
+      "file": "src/routes/api/public/app.ai-consent.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "label_photos",
+              "shop_screenshots",
+              "agent"
+            ]
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "number"
+          },
+          "labelPhotos": {
+            "type": "boolean"
+          },
+          "shopScreenshots": {
+            "type": "boolean"
+          },
+          "agent": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "version",
+          "labelPhotos",
+          "shopScreenshots",
+          "agent"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "writeProductSummary",
       "method": "POST",
       "path": "/api/public/app/product/$barcode/summary",
@@ -6241,6 +6375,7 @@
   "sources": {
     "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
     "src/integrations/supabase/client.server.ts": "sha256:56ec7f9ac40ccdf96d8aba4f7fe33a586590ac63420b81e6cd5dc1e4777ee28e",
+    "src/lib/ai-consent.ts": "sha256:9f341442935100cc901f355dd350ba7bdf8809f221d6136bb11a52b667f3ceaa",
     "src/lib/api-auth.server.ts": "sha256:c12e6943f3a7e396340aff50f630e1f78ec789352ce58ed69c778f0b11e953cc",
     "src/lib/api-route.ts": "sha256:fabfcda897ac0e5479e85ec6c8ea0939a3d89058eb8966cede6b41ce746247c0",
     "src/lib/api-schemas/agent-blocks.ts": "sha256:b2160009967f3e57733e4658da1e05bf45f2276933eee7d46bc37e3398030c7e",
@@ -6256,13 +6391,14 @@
     "src/lib/stripe.server.ts": "sha256:258a194fdd3f677474a94db315c824a5e442488b09b95a6efc506f6a917730dd",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
     "src/lib/walks.ts": "sha256:f0654f4b56f4bb44397ec8ee8fc449762c8d07ab8e992d405dc1f293e41e1b81",
-    "src/routes/api/public/app.assistant.ts": "sha256:6577075074eb2e9b572a8b997c79f269c9ea692d83b6410ebd1ecb53e7436647",
+    "src/routes/api/public/app.ai-consent.ts": "sha256:84f9b47c395188e7f03cb252c58056e2f3cfca5f2d887ed4f36f72312ebf377e",
+    "src/routes/api/public/app.assistant.ts": "sha256:52c59ad3275c54d0458c5830ab482491afcaba44c109fef7b761cae5af003ce4",
     "src/routes/api/public/app.insights.ts": "sha256:60ad8035d9b674980ef4d90f7411e8483874ea0100946e618af8268023804f6b",
     "src/routes/api/public/app.irish-words.ts": "sha256:a7409f11b48e28250fc65e862724ac4b3b8cd9f5828aa6a397b41fd25e5de717",
-    "src/routes/api/public/app.label-photo.ts": "sha256:4248beab8977e8985de1f14493cb797944200ab8fc3635ed8dd434b7de67797b",
+    "src/routes/api/public/app.label-photo.ts": "sha256:0b2894f31a2f3f8b1944ae45fff36018125a704fbb0fc1fd54965eed102dcb00",
     "src/routes/api/public/app.lifetime.ts": "sha256:1e27e11ca1ccc88be57b4fc421454c4d58cfd373537ccead7efa6aef4f6e2193",
     "src/routes/api/public/app.links.ts": "sha256:23ffae052a02d3e4b36ae1d0f70a5408719904fa4a2b02175e82564e9adf7f9b",
-    "src/routes/api/public/app.me.ts": "sha256:a69042806343fbde0539e44841f831d16d853be6b90013c685e571624b80b6b0",
+    "src/routes/api/public/app.me.ts": "sha256:960917b74073a5810146a0cda4b7921f916d15dca57962997e1783a80d9a7b57",
     "src/routes/api/public/app.my-swaps.ts": "sha256:ae4eba30c3d6118ccf22d07e3437fe0f5e5266ff683a1227ed071027fb43467e",
     "src/routes/api/public/app.offline-pack.ts": "sha256:cac2c1c42af878b1c3c26d10fa463e2e4fd1f1f73eb8bb94a4f753b117256f9f",
     "src/routes/api/public/app.places.ts": "sha256:96acb96831f149106a93ffc9222982a1bb467caeb61f5c2771580c8cb83f9803",
@@ -6275,7 +6411,7 @@
     "src/routes/api/public/app.shop-online.ts": "sha256:f68aed1077f430e5f6d60577f5e431d003307f6ff3cbd36bbfb74bbcf1511395",
     "src/routes/api/public/app.shop-page.ts": "sha256:bbcbe59a43f05077a38bbf9bd128cab207204edf7d9f317586df0977b7850933",
     "src/routes/api/public/app.shop-score.ts": "sha256:391d9e27a8b4a9ea530370247b3d776377aeba4e2ee8fdb581e2e18b918c5f75",
-    "src/routes/api/public/app.shop-screenshots.ts": "sha256:d773b47653e9e7e40e72dba4ae8ed3ad78e6e5d52fa94813d7dc9738c810b782",
+    "src/routes/api/public/app.shop-screenshots.ts": "sha256:6ea8b6b5aedb3cc1ae436a211326b6a43dd55c8b59e723be97bf4ee8931d5e06",
     "src/routes/api/public/app.shopping-list.$id.ts": "sha256:6da7fc1143f36ab92f9473eecbefd945e186d087b2f6b4a45a3106517e01dccf",
     "src/routes/api/public/app.shopping-list.ts": "sha256:2e13d92d02f513579022f26ab5e3d0bf3cae8153fd97f8c85362a67017594ebd",
     "src/routes/api/public/app.swaps.$barcode.ts": "sha256:a5bc2de75111c2ff5c8209a012d4c3d6ee86b37c57224d305325df6dc6551945",
@@ -6293,6 +6429,7 @@
     "src/routes/api/public/score-card.ts": "sha256:b5ca95b87d585e906e806c41b39a865251a3e6cb49a056d4d42e7a45f225358d",
     "src/routes/api/public/swaps.$barcode.ts": "sha256:c58d98ac986c0f81ea63ad3c50b32d5de999072bf19f893da49c66daa03fee6b",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b",
+    "src/services/aiConsent.server.ts": "sha256:80d9b3fa1d462912298f75be711bbceb4243cdb05b410072fd2a38bc5b92173e",
     "src/services/applePurchase.server.ts": "sha256:9258c3be2bd7bffbbbe4ec68ecbf9f732ce166fc017152753d7be018a822b1f5",
     "src/services/applePurchase.ts": "sha256:4fe30c2691129ad48c371b80d9e203773e73d42c9696e3e9c388be1a71a5697e",
     "src/services/assistant/assistant.server.ts": "sha256:96c9e197c960185bf5f2158dee0725adab0a67c7e73dc04e21654f3f7100780d",

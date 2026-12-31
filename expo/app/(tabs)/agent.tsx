@@ -15,10 +15,12 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AgentCards } from "@/components/agent/Cards";
+import { consentRefused, useAiConsent } from "@/components/AiConsentSheet";
 import { useTabBarClearance } from "@/components/AppTabBar";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { useAccount } from "@/lib/account";
+import { forgetConsent } from "@/lib/ai-consent";
 import { ApiError, clearAssistantChat, getAssistantChat, type GetAssistantChatOutput, sendAssistantMessage } from "@/lib/api.gen";
 import { readable } from "@/lib/layout";
 import { refreshShoppingList } from "@/lib/shopping-list";
@@ -90,6 +92,7 @@ export default function AgentScreen() {
   const [clearing, setClearing] = useState(false);
   const [typing, setTyping] = useState(false);
   const list = useRef<FlatListType<Message>>(null);
+  const consent = useAiConsent("agent");
 
   const load = useCallback(() => {
     setState("loading");
@@ -124,6 +127,11 @@ export default function AgentScreen() {
   const send = async (text: string) => {
     const said = text.trim();
     if (!said || sending) return;
+    // The message, memory and scans leave for an AI service, so the go-ahead comes first. "Not now" keeps what was typed.
+    if (!(await consent.ensure())) {
+      setDraft((d) => d || said);
+      return;
+    }
     const mine: Message = { id: `local-${Date.now()}`, role: "user", text: said, list: null, at: new Date().toISOString() };
     setMessages((m) => [...m, mine]);
     setDraft("");
@@ -136,11 +144,14 @@ export default function AgentScreen() {
       if (reply.list) refreshShoppingList();
     } catch (error) {
       const used = error instanceof ApiError && error.status === 429;
+      // The server holds no go-ahead for this person, so nothing was sent on: the next send asks.
+      const refused = consentRefused(error);
+      if (refused) forgetConsent();
       setLimited(used);
       // The message was not kept: hand it back so nothing typed is lost.
       setMessages((m) => m.filter((x) => x.id !== mine.id));
       setDraft(said);
-      setProblem(used ? "That’s your 30 messages for today. You can ask again tomorrow." : "Sláinte could not answer just now.");
+      setProblem(used ? "That’s your 30 messages for today. You can ask again tomorrow." : refused ? "Sláinte needs your go-ahead before it can answer." : "Sláinte could not answer just now.");
     } finally {
       setSending(false);
     }
@@ -260,9 +271,9 @@ export default function AgentScreen() {
           <Text className="flex-1 text-[15px] text-muted-foreground">Sláinte is thinking</Text>
         </View>
       ) : null}
-      {problem ? (
+      {problem || consent.problem ? (
         <View className="mx-margin my-stack gap-stack rounded-[18px] bg-muted p-inset">
-          <Text className="text-[15px] text-foreground">{problem}</Text>
+          <Text className="text-[15px] text-foreground">{problem ?? consent.problem}</Text>
           {draft && !limited ? (
             <Button variant="tinted" className="self-start rounded-full" onPress={() => void send(draft)}>
               Try again
@@ -315,6 +326,7 @@ export default function AgentScreen() {
           </Pressable>
         </View>
       </View>
+      {consent.sheet}
     </KeyboardAvoidingView>
   );
 }

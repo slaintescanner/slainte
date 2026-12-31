@@ -14,6 +14,28 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_consents: {
+        Row: {
+          granted_at: string
+          purpose: string
+          user_id: string
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          granted_at?: string
+          purpose: string
+          user_id?: string
+          version: number
+        }
+        Update: {
+          granted_at?: string
+          purpose?: string
+          user_id?: string
+          version?: number
+        }
+        Relationships: []
+      }
       assistant_memories: {
         Row: {
           created_at: string

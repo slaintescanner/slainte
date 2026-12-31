@@ -111,6 +111,7 @@ import { Route as AuthenticatedPlusOfflineRouteImport } from './routes/_authenti
 import { Route as AuthenticatedPlusSwapsRouteImport } from './routes/_authenticated/plus.swaps'
 import { Route as ApiPublicScoreCardRouteImport } from './routes/api/public/score-card'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicAppAiConsentRouteImport } from './routes/api/public/app.ai-consent'
 import { Route as ApiPublicAppAssistantRouteImport } from './routes/api/public/app.assistant'
 import { Route as ApiPublicAppInsightsRouteImport } from './routes/api/public/app.insights'
 import { Route as ApiPublicAppIrishWordsRouteImport } from './routes/api/public/app.irish-words'
@@ -687,6 +688,11 @@ const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   path: '/api/public/version',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAppAiConsentRoute = ApiPublicAppAiConsentRouteImport.update({
+  id: '/api/public/app/ai-consent',
+  path: '/api/public/app/ai-consent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAppAssistantRoute = ApiPublicAppAssistantRouteImport.update({
   id: '/api/public/app/assistant',
   path: '/api/public/app/assistant',
@@ -989,6 +995,7 @@ export interface FileRoutesByFullPath {
   '/api/public/score-card': typeof ApiPublicScoreCardRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/plus/': typeof AuthenticatedPlusIndexRoute
+  '/api/public/app/ai-consent': typeof ApiPublicAppAiConsentRoute
   '/api/public/app/assistant': typeof ApiPublicAppAssistantRoute
   '/api/public/app/insights': typeof ApiPublicAppInsightsRoute
   '/api/public/app/irish-words': typeof ApiPublicAppIrishWordsRoute
@@ -1129,6 +1136,7 @@ export interface FileRoutesByTo {
   '/api/public/score-card': typeof ApiPublicScoreCardRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/plus': typeof AuthenticatedPlusIndexRoute
+  '/api/public/app/ai-consent': typeof ApiPublicAppAiConsentRoute
   '/api/public/app/assistant': typeof ApiPublicAppAssistantRoute
   '/api/public/app/insights': typeof ApiPublicAppInsightsRoute
   '/api/public/app/irish-words': typeof ApiPublicAppIrishWordsRoute
@@ -1272,6 +1280,7 @@ export interface FileRoutesById {
   '/api/public/score-card': typeof ApiPublicScoreCardRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/_authenticated/plus/': typeof AuthenticatedPlusIndexRoute
+  '/api/public/app/ai-consent': typeof ApiPublicAppAiConsentRoute
   '/api/public/app/assistant': typeof ApiPublicAppAssistantRoute
   '/api/public/app/insights': typeof ApiPublicAppInsightsRoute
   '/api/public/app/irish-words': typeof ApiPublicAppIrishWordsRoute
@@ -1415,6 +1424,7 @@ export interface FileRouteTypes {
     | '/api/public/score-card'
     | '/api/public/version'
     | '/plus/'
+    | '/api/public/app/ai-consent'
     | '/api/public/app/assistant'
     | '/api/public/app/insights'
     | '/api/public/app/irish-words'
@@ -1555,6 +1565,7 @@ export interface FileRouteTypes {
     | '/api/public/score-card'
     | '/api/public/version'
     | '/plus'
+    | '/api/public/app/ai-consent'
     | '/api/public/app/assistant'
     | '/api/public/app/insights'
     | '/api/public/app/irish-words'
@@ -1697,6 +1708,7 @@ export interface FileRouteTypes {
     | '/api/public/score-card'
     | '/api/public/version'
     | '/_authenticated/plus/'
+    | '/api/public/app/ai-consent'
     | '/api/public/app/assistant'
     | '/api/public/app/insights'
     | '/api/public/app/irish-words'
@@ -1830,6 +1842,7 @@ export interface RootRouteChildren {
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   ApiPublicScoreCardRoute: typeof ApiPublicScoreCardRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiPublicAppAiConsentRoute: typeof ApiPublicAppAiConsentRoute
   ApiPublicAppAssistantRoute: typeof ApiPublicAppAssistantRoute
   ApiPublicAppInsightsRoute: typeof ApiPublicAppInsightsRoute
   ApiPublicAppIrishWordsRoute: typeof ApiPublicAppIrishWordsRoute
@@ -2580,6 +2593,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicVersionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/app/ai-consent': {
+      id: '/api/public/app/ai-consent'
+      path: '/api/public/app/ai-consent'
+      fullPath: '/api/public/app/ai-consent'
+      preLoaderRoute: typeof ApiPublicAppAiConsentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/app/assistant': {
       id: '/api/public/app/assistant'
       path: '/api/public/app/assistant'
@@ -3081,6 +3101,7 @@ const rootRouteChildren: RootRouteChildren = {
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   ApiPublicScoreCardRoute: ApiPublicScoreCardRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiPublicAppAiConsentRoute: ApiPublicAppAiConsentRoute,
   ApiPublicAppAssistantRoute: ApiPublicAppAssistantRoute,
   ApiPublicAppInsightsRoute: ApiPublicAppInsightsRoute,
   ApiPublicAppIrishWordsRoute: ApiPublicAppIrishWordsRoute,

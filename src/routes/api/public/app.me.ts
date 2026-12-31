@@ -38,6 +38,9 @@ export const Route = createFileRoute("/api/public/app/me")({
           // The calculator details are tied to the account by id only, so they go with it.
           const { error: targetsError } = await supabase.from("member_targets").delete().eq("user_id", userId);
           if (targetsError) throw targetsError;
+          // Their go-aheads for AI processing are about them alone, so they go too.
+          const { error: consentError } = await supabase.from("ai_consents").delete().eq("user_id", userId);
+          if (consentError) throw consentError;
           // Planned and finished workouts are the person's own record, so they go too.
           const { error: trainingError } = await supabase.from("workout_entries").delete().eq("user_id", userId);
           if (trainingError) throw trainingError;

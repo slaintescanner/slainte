@@ -102,6 +102,20 @@ export function addWalkPhoto(input: AddWalkPhotoInput): Promise<AddWalkPhotoOutp
   return api.post<AddWalkPhotoOutput>(`/api/public/app/walk-photos`, input);
 }
 
+export interface AllowAiProcessingInput {
+  purpose: "label_photos" | "shop_screenshots" | "agent";
+  version: number;
+}
+export interface AllowAiProcessingOutput {
+  version: number;
+  labelPhotos: boolean;
+  shopScreenshots: boolean;
+  agent: boolean;
+}
+export function allowAiProcessing(input: AllowAiProcessingInput): Promise<AllowAiProcessingOutput> {
+  return api.post<AllowAiProcessingOutput>(`/api/public/app/ai-consent`, input);
+}
+
 export interface AnswerIrishQuestionInput {
   walkId: string;
   answer?: string;
@@ -212,6 +226,16 @@ export interface FindPlaceOutput {
 }
 export function findPlace(input: FindPlaceInput): Promise<FindPlaceOutput> {
   return api.get<FindPlaceOutput>(`/api/public/app/places` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface GetAiConsentOutput {
+  version: number;
+  labelPhotos: boolean;
+  shopScreenshots: boolean;
+  agent: boolean;
+}
+export function getAiConsent(): Promise<GetAiConsentOutput> {
+  return api.get<GetAiConsentOutput>(`/api/public/app/ai-consent`);
 }
 
 export interface GetAppLinksOutput {
@@ -1414,6 +1438,19 @@ export interface UpdateTrainingOutput {
 export function updateTraining(input: UpdateTrainingInput): Promise<UpdateTrainingOutput> {
   const { id, ...rest } = input;
   return api.patch<UpdateTrainingOutput>(`/api/public/app/training/${encodeURIComponent(String(id))}`, rest).then((data) => _knownEnums(data, {"props":{"entry":{"props":{"status":{"enum":["planned","completed","skipped"]}}}}}) as UpdateTrainingOutput);
+}
+
+export interface WithdrawAiProcessingInput {
+  purpose?: "label_photos" | "shop_screenshots" | "agent";
+}
+export interface WithdrawAiProcessingOutput {
+  version: number;
+  labelPhotos: boolean;
+  shopScreenshots: boolean;
+  agent: boolean;
+}
+export function withdrawAiProcessing(input: WithdrawAiProcessingInput = {}): Promise<WithdrawAiProcessingOutput> {
+  return api.delete<WithdrawAiProcessingOutput>(`/api/public/app/ai-consent` + "?input=" + encodeURIComponent(JSON.stringify(input)));
 }
 
 export interface WriteProductSummaryInput {

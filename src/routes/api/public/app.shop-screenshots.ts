@@ -38,7 +38,10 @@ export const Route = createFileRoute("/api/public/app/shop-screenshots")({
           swapInShop: z.boolean().nullable(),
           swapUrl: z.string().nullable(),
         }),
-        handler: async ({ input, request, userId }) => {
+        handler: async ({ input, request, supabase, userId }) => {
+          // The screenshots go to an outside AI reader, so the person's own go-ahead comes first.
+          const { requireAiConsent } = await import("@/services/aiConsent.server");
+          await requireAiConsent(supabase, userId, "shop_screenshots");
           const none = {
             name: null,
             brand: null,

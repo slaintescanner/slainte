@@ -162,6 +162,20 @@
       "when": 1798743212491,
       "tag": "0022_keep_own_workout_and_target_deletes",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1798746060544,
+      "tag": "0023_create_ai_consents",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1798746072924,
+      "tag": "0024_ai_consents_policy_tuning",
+      "breakpoints": true
     }
   ]
 }

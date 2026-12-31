@@ -2,7 +2,9 @@ import { Image } from "expo-image";
 import { useState } from "react";
 import { Text, View } from "react-native";
 
+import { consentRefused, useAiConsent } from "@/components/AiConsentSheet";
 import { Button } from "@/components/ui/Button";
+import { forgetConsent } from "@/lib/ai-consent";
 import { scoreShopScreenshots, type ScoreShopScreenshotsOutput } from "@/lib/api.gen";
 import { success } from "@/lib/haptics";
 import { pickScreenshots, type Screenshot, screenshotsAvailable } from "@/lib/screenshots";
@@ -26,9 +28,13 @@ export function ShopScreenshots({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const consent = useAiConsent("shop_screenshots");
+
   const add = async () => {
     if (busy) return;
     setError(null);
+    // Picking them sends them, so the go-ahead comes before the picker opens.
+    if (!(await consent.ensure())) return;
     let picked: Awaited<ReturnType<typeof pickScreenshots>>;
     try {
       picked = await pickScreenshots();
@@ -56,7 +62,13 @@ export function ShopScreenshots({
         return;
       }
       setError(result.message ?? "Those screenshots could not be read. Try clearer ones.");
-    } catch {
+    } catch (failure) {
+      if (consentRefused(failure)) {
+        // The server holds no go-ahead for this person, so nothing was read: the next tap asks.
+        forgetConsent();
+        setError("Sláinte needs your go-ahead before it reads screenshots. Tap the button to continue.");
+        return;
+      }
       setError("The screenshots could not be sent. Check your connection and try again.");
     } finally {
       setBusy(false);
@@ -79,10 +91,15 @@ export function ShopScreenshots({
           ))}
         </View>
       ) : null}
-      {error ? <Text className="text-[15px] font-semibold text-destructive" style={{ lineHeight: 21 }}>{error}</Text> : null}
+      {error || consent.problem ? (
+        <Text className="text-[15px] font-semibold text-destructive" style={{ lineHeight: 21 }}>
+          {error ?? consent.problem}
+        </Text>
+      ) : null}
       <Button className={`rounded-full ${busy ? "opacity-60" : ""}`} disabled={busy} onPress={() => void add()}>
         {busy ? "Reading, a few seconds" : shots.length > 0 ? "Try other screenshots" : "Score from screenshots"}
       </Button>
+      {consent.sheet}
     </View>
   );
 }

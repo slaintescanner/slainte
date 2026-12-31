@@ -6,7 +6,9 @@ import { SymbolView } from "expo-symbols";
 import { useEffect, useRef, useState } from "react";
 import { Linking, Platform, Pressable, Text, View } from "react-native";
 
+import { consentRefused, useAiConsent } from "@/components/AiConsentSheet";
 import { Button } from "@/components/ui/Button";
+import { forgetConsent } from "@/lib/ai-consent";
 import { type GetProductOutput, scoreLabelPhotos } from "@/lib/api.gen";
 import { fitPhotos } from "@/lib/fit-photo";
 import { impact, success } from "@/lib/haptics";
@@ -44,7 +46,7 @@ function Panel({ title, body, note, children }: { title: string; body: string; n
   );
 }
 
-function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; onSaved: Saved }) {
+function Live({ barcode, known, onSaved, ensure }: { barcode: string; known: boolean; onSaved: Saved; ensure: () => Promise<boolean> }) {
   const cam = camera!;
   const c = useThemeColors();
   const [permission, request] = cam.useCameraPermissions();
@@ -115,6 +117,8 @@ function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; on
 
   const read = async () => {
     if (busy || photos.length === 0) return;
+    // Asked again here, in case the go-ahead was withdrawn since the camera opened.
+    if (!(await ensure())) return;
     setBusy("reading");
     // The photos are in: the camera stays shut while they are read, even if it was reopened for another.
     setAdding(false);
@@ -140,7 +144,13 @@ function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; on
         return;
       }
       setError(result.message ?? "Could not read that label. Try a sharper photo.");
-    } catch {
+    } catch (failure) {
+      if (consentRefused(failure)) {
+        // The server holds no go-ahead for this person, so nothing was read: the next tap asks.
+        forgetConsent();
+        setError("Sláinte needs your go-ahead before it reads these photos. Tap Score it to continue.");
+        return;
+      }
       setError("The photos could not be sent. Check your connection and try again.");
     } finally {
       setBusy(null);
@@ -239,15 +249,30 @@ function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; on
  */
 export function LabelPhotos({ barcode, known = false, note, onSaved }: { barcode: string; known?: boolean; note?: string | null; onSaved: Saved }) {
   const [open, setOpen] = useState(false);
+  const consent = useAiConsent("label_photos");
   if (!camera) return <Panel title="The camera is not available here" body="On your phone you photograph the pack here and Sláinte scores it." />;
-  if (open) return <Live barcode={barcode} known={known} onSaved={onSaved} />;
-  return known ? (
-    <Panel title="Fill the gaps from the pack" note={note ?? null} body="Take a photo of the back of the pack with the ingredients and nutrition table in frame, and Sláinte will score it.">
-      <Button onPress={() => setOpen(true)}>Take label photo</Button>
-    </Panel>
-  ) : (
-    <Panel title="Read it off the pack" body="Take a photo of the front, then one of the back with the ingredients and nutrition table in frame.">
-      <Button onPress={() => setOpen(true)}>Take photos</Button>
-    </Panel>
+  // The camera opens only once the person has allowed the photos to be read; "Not now" leaves the product page as it is.
+  const start = () => void consent.ensure().then((ok) => ok && setOpen(true));
+  if (open) {
+    return (
+      <>
+        <Live barcode={barcode} known={known} onSaved={onSaved} ensure={consent.ensure} />
+        {consent.sheet}
+      </>
+    );
+  }
+  return (
+    <>
+      {known ? (
+        <Panel title="Fill the gaps from the pack" note={consent.problem ?? note ?? null} body="Take a photo of the back of the pack with the ingredients and nutrition table in frame, and Sláinte will score it.">
+          <Button onPress={start}>Take label photo</Button>
+        </Panel>
+      ) : (
+        <Panel title="Read it off the pack" note={consent.problem} body="Take a photo of the front, then one of the back with the ingredients and nutrition table in frame.">
+          <Button onPress={start}>Take photos</Button>
+        </Panel>
+      )}
+      {consent.sheet}
+    </>
   );
 }
