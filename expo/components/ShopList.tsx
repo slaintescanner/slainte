@@ -9,7 +9,7 @@ import { bandColor, bandInk } from "@/lib/bands";
 import { emptyShoppingList, markShoppingItem, type ShoppingItem, useShoppingList } from "@/lib/shopping-list";
 import { symbolProps } from "@/lib/symbols";
 import { barShadow } from "@/lib/tabs";
-import { useThemeColors } from "@/lib/theme";
+import { useAppColorScheme, useThemeColors } from "@/lib/theme";
 import {
   addToTrolleyScript,
   sameShopProduct,
@@ -51,6 +51,7 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
   ref,
 ) {
   const c = useThemeColors();
+  const shadow = { boxShadow: barShadow[useAppColorScheme()] };
   const { items: all, refresh } = useShoppingList();
   const items = all.filter((i) => i.shop === shopId);
   const waiting = items.filter((i) => i.status === "pending");
@@ -162,11 +163,15 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
           key={notice.kind}
           entering={FadeInUp.duration(220)}
           exiting={FadeOutUp.duration(160)}
-          accessibilityRole="alert"
-          accessibilityLiveRegion="polite"
-          className="absolute left-[12px] right-[12px] flex-row items-center gap-item rounded-[28px] border border-border bg-card py-[8px] pl-inset pr-[8px]"
-          style={{ top: top + 8, ...barShadow }}
+          style={{ position: "absolute", left: 12, right: 12, top: top + 8 }}
         >
+          {/* Classes go on a plain View: the animated wrapper only places and fades it. */}
+          <View
+            accessibilityRole="alert"
+            accessibilityLiveRegion="polite"
+            className="flex-row items-center gap-item rounded-[28px] border border-border bg-card py-[8px] pl-inset pr-[8px]"
+            style={shadow}
+          >
           {pill.busy ? (
             <ActivityIndicator color={c.primary} />
           ) : (
@@ -209,12 +214,13 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
               <SymbolView {...symbolProps("xmark", { android: "close" })} tintColor={c.mutedForeground} size={16} />
             </Pressable>
           )}
+          </View>
         </Animated.View>
       ) : null}
       {shown ? (
         <View
           className="absolute left-[16px] right-[16px] rounded-card border border-border bg-card p-inset"
-          style={{ bottom: bottom + 64 + 10, ...barShadow }}
+          style={{ bottom: bottom + 64 + 10, ...shadow }}
         >
           <View className="min-h-[44px] flex-row items-center">
             <View className="flex-1">
@@ -319,7 +325,7 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
         accessibilityLabel={`Your list, ${waiting.length} to add. ${shown ? "Hide" : "Show"}`}
         onPress={() => setShown((v) => !v)}
         className="absolute left-[16px] min-h-[48px] flex-row items-center gap-stack rounded-full bg-primary px-[18px] active:opacity-80"
-        style={{ bottom: bottom + 8, ...barShadow }}
+        style={{ bottom: bottom + 8, ...shadow }}
       >
         {filling ? (
           <ActivityIndicator color={c.primaryForeground} />

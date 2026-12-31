@@ -28,7 +28,7 @@ import { createShopPhotoFallback } from "@/lib/shop-photo-fallback";
 import { setShopFinding, setShopMiss, setShopResult, shopResult, type ShopResult, takeShopGo, takeShopVisit } from "@/lib/shop-result";
 import { symbolProps } from "@/lib/symbols";
 import { barShadow } from "@/lib/tabs";
-import { useThemeColors } from "@/lib/theme";
+import { useAppColorScheme, useThemeColors } from "@/lib/theme";
 
 // One shop's own website inside Sláinte. The site is not changed: Sláinte adds only the top bar
 // and the floating bubble. Every product page is scored the moment its label shows: from the
@@ -69,6 +69,7 @@ export function ShopBrowser({ shop, showList = false, open = false }: { shop: Br
   const shopList = useRef<ShopListHandle>(null);
   const insets = useSafeAreaInsets();
   const c = useThemeColors();
+  const shadow = { boxShadow: barShadow[useAppColorScheme()] };
   const web = useRef<ShopWebHandle>(null);
   // Where the browser starts: the shop's own product, or on Browse Web the last address typed.
   const [first, setFirst] = useState(shop.start);
@@ -523,7 +524,7 @@ export function ShopBrowser({ shop, showList = false, open = false }: { shop: Br
           accessibilityLabel={`Better alternative, ${match.swap.name}, score ${match.swap.score ?? ""}`}
           onPress={openSheet}
           className="absolute right-[16px] min-h-[44px] flex-row items-center gap-stack rounded-full border border-border bg-card px-inset active:opacity-80"
-          style={{ bottom: insets.bottom + 20 + 64 + 10, ...barShadow }}
+          style={{ bottom: insets.bottom + 20 + 64 + 10, ...shadow }}
         >
           <Text className="text-[13px] font-bold text-foreground">Better pick</Text>
           <View
@@ -562,7 +563,7 @@ export function ShopBrowser({ shop, showList = false, open = false }: { shop: Br
             height: 64,
             borderWidth: 3,
             borderColor: c.primary,
-            ...barShadow,
+            ...shadow,
           }}
         >
           {match ? (
