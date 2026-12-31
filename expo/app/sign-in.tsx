@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AppleButton } from "@/components/AppleButton";
 import { GoogleButton } from "@/components/GoogleButton";
+import { LegalLinks } from "@/components/LegalLinks";
 import { ScreenTitle } from "@/components/ScreenTitle";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -137,6 +138,7 @@ function SignInForm({ initial }: { initial: Mode }) {
           {mode === "signin" ? "New here? Create an account" : "Already have an account? Sign in"}
         </Button>
       </View>
+      <LegalLinks />
     </View>
   );
 }
