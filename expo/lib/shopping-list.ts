@@ -9,6 +9,7 @@ export type ShoppingItem = ListShoppingItemsOutput["items"][number];
 let items: ShoppingItem[] = [];
 let loaded = false;
 let pending = false;
+let failed = false;
 const listeners = new Set<() => void>();
 
 function emit() {
@@ -28,8 +29,11 @@ export function refreshShoppingList() {
     .then((r) => {
       items = r.items;
       loaded = true;
+      failed = false;
     })
-    .catch(() => {})
+    .catch(() => {
+      failed = true;
+    })
     .finally(() => {
       pending = false;
       emit();
@@ -57,6 +61,7 @@ export function waitingIn(list: ShoppingItem[], shop: string): number {
 export function useShoppingList() {
   const list = useSyncExternalStore(subscribe, () => items, () => items);
   const ready = useSyncExternalStore(subscribe, () => loaded, () => loaded);
+  const broken = useSyncExternalStore(subscribe, () => failed, () => failed);
   const refresh = useCallback(() => refreshShoppingList(), []);
-  return { items: list, loaded: ready, refresh };
+  return { items: list, loaded: ready, failed: broken, refresh };
 }

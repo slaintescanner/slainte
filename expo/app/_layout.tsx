@@ -119,6 +119,7 @@ export default function RootLayout() {
                           <Stack.Screen name="plus/steps" />
                           <Stack.Screen name="plus/offline" />
                           <Stack.Screen name="plus/calendar" />
+                          <Stack.Screen name="plus/lists" />
                           {/* Walking is in the build; the flag hides it again if it ever has to come out. */}
                           <Stack.Protected guard={!PUBLIC_CORE_RELEASE}>
                             <Stack.Screen name="walk" />
