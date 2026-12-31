@@ -6325,7 +6325,7 @@
     "src/services/products/shopScreenshots.ts": "sha256:a06e0ac93d2a4c63e81d73ccf15c857815245ac4e4de748b058e216630e81533",
     "src/services/products/submitProduct.server.ts": "sha256:3b3d1b658e6f55972abf3d896532f3c932a9459ce8378158eb144ac7ef43a4f9",
     "src/services/recommend/mySwaps.server.ts": "sha256:6060d59a9f5ad26562f69f24d106bfa4b1048f679731f589371ee05e63e7aa1f",
-    "src/services/recommend/swaps.server.ts": "sha256:f4953e6f3756684473479bdf6274a890431efc6d320c5cfa41347330b2a966e2",
+    "src/services/recommend/swaps.server.ts": "sha256:43f0688bf6743f77f834ce1b36edad005a54ad884cd6279b4db55eb406751503",
     "src/services/score/thresholds.ts": "sha256:2a1541566378c928868912e749df1f7beb43fcea356d78406184c80609cb1c96",
     "src/services/training.server.ts": "sha256:78d792e06bb6dd7c730c30efcc0455196243d3e085635226fb5d2b182455a035",
     "src/services/walks.server.ts": "sha256:dcd316694882a56119a2a5365734daa8f366c4a94b76f0be96d29c77c6a23fc8",
