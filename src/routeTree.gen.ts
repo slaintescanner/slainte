@@ -15,6 +15,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdditiveCheckerRouteImport } from './routes/additive-checker'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DeleteAccountRouteImport } from './routes/delete-account'
 import { Route as FamilyRouteImport } from './routes/family'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FitnessNutritionRouteImport } from './routes/fitness-nutrition'
@@ -178,6 +179,11 @@ const AuthRoute = AuthRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeleteAccountRoute = DeleteAccountRouteImport.update({
+  id: '/delete-account',
+  path: '/delete-account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FamilyRoute = FamilyRouteImport.update({
@@ -899,6 +905,7 @@ export interface FileRoutesByFullPath {
   '/additive-checker': typeof AdditiveCheckerRoute
   '/auth': typeof AuthRouteWithChildren
   '/contact': typeof ContactRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/family': typeof FamilyRoute
   '/faq': typeof FaqRoute
   '/fitness-nutrition': typeof FitnessNutritionRoute
@@ -1041,6 +1048,7 @@ export interface FileRoutesByTo {
   '/additive-checker': typeof AdditiveCheckerRoute
   '/auth': typeof AuthRouteWithChildren
   '/contact': typeof ContactRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/family': typeof FamilyRoute
   '/faq': typeof FaqRoute
   '/fitness-nutrition': typeof FitnessNutritionRoute
@@ -1184,6 +1192,7 @@ export interface FileRoutesById {
   '/additive-checker': typeof AdditiveCheckerRoute
   '/auth': typeof AuthRouteWithChildren
   '/contact': typeof ContactRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/family': typeof FamilyRoute
   '/faq': typeof FaqRoute
   '/fitness-nutrition': typeof FitnessNutritionRoute
@@ -1328,6 +1337,7 @@ export interface FileRouteTypes {
     | '/additive-checker'
     | '/auth'
     | '/contact'
+    | '/delete-account'
     | '/family'
     | '/faq'
     | '/fitness-nutrition'
@@ -1470,6 +1480,7 @@ export interface FileRouteTypes {
     | '/additive-checker'
     | '/auth'
     | '/contact'
+    | '/delete-account'
     | '/family'
     | '/faq'
     | '/fitness-nutrition'
@@ -1612,6 +1623,7 @@ export interface FileRouteTypes {
     | '/additive-checker'
     | '/auth'
     | '/contact'
+    | '/delete-account'
     | '/family'
     | '/faq'
     | '/fitness-nutrition'
@@ -1756,6 +1768,7 @@ export interface RootRouteChildren {
   AdditiveCheckerRoute: typeof AdditiveCheckerRoute
   AuthRoute: typeof AuthRouteWithChildren
   ContactRoute: typeof ContactRoute
+  DeleteAccountRoute: typeof DeleteAccountRoute
   FamilyRoute: typeof FamilyRoute
   FaqRoute: typeof FaqRoute
   FitnessNutritionRoute: typeof FitnessNutritionRoute
@@ -1919,6 +1932,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/delete-account': {
+      id: '/delete-account'
+      path: '/delete-account'
+      fullPath: '/delete-account'
+      preLoaderRoute: typeof DeleteAccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/family': {
@@ -3007,6 +3027,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdditiveCheckerRoute: AdditiveCheckerRoute,
   AuthRoute: AuthRouteWithChildren,
   ContactRoute: ContactRoute,
+  DeleteAccountRoute: DeleteAccountRoute,
   FamilyRoute: FamilyRoute,
   FaqRoute: FaqRoute,
   FitnessNutritionRoute: FitnessNutritionRoute,

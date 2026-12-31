@@ -3,6 +3,7 @@ import { z } from "zod";
 import { ArrowLeft, ArrowRight, Check, Loader2 } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
 import { submitContact } from "@/utils/contact.functions";
+import { DELETION_TOPIC } from "@/lib/account-deletion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -20,6 +21,7 @@ const topics: Topic[] = [
   { value: "Ingredient question", label: "An ingredient question", hint: "You want to know what something actually is.", needsProduct: false },
   { value: "Feedback", label: "Feedback or an idea", hint: "Something to improve, something you'd love to see.", needsProduct: false },
   { value: "Partnership or press", label: "Partnership or press", hint: "Working together, or writing about Sláinte.", needsProduct: false },
+  { value: DELETION_TOPIC, label: "Delete my account", hint: "Ask us to close your account and delete your data.", needsProduct: false },
 ];
 
 const schema = z.object({

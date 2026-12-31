@@ -66,6 +66,7 @@ const paths = [
   "/sovereignty",
   "/terms",
   "/privacy",
+  "/delete-account",
   ...BATCH.map((a) => a.slug),
   ...DAILY.map((a) => a.slug),
 ];

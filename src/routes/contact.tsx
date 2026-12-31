@@ -55,6 +55,7 @@ function ContactPage() {
         links={[
           { label: "Sláinte FAQ", to: "/faq" },
           { label: "Methodology", to: "/methodology" },
+          { label: "Delete your account", to: "/delete-account" },
         ]}
       />
 

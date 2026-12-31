@@ -52,6 +52,7 @@ const columns: { heading: string; links: { label: string; to: string }[] }[] = [
     links: [
       { label: "FAQ", to: "/faq" },
       { label: "Contact", to: "/contact" },
+      { label: "Delete account", to: "/delete-account" },
       { label: "Barcode.ie", to: "https://barcode1.ie/" },
     ],
   },
