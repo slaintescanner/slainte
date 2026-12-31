@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, Text, View } from "react-native";
+import { ActivityIndicator, Platform, Text, View } from "react-native";
+import { SymbolView } from "expo-symbols";
 import type { PurchasesStoreProduct } from "react-native-purchases";
 
 import { Button } from "@/components/ui/Button";
 import { type GetLifetimeOfferOutput, getLifetimeOffer } from "@/lib/api.gen";
 import { inTime } from "@/lib/in-time";
+import { NOT_SOLD_HERE, soldHere } from "@/lib/offer-place";
 import { buyLifetime, canBuyHere, lifetimeProduct, restoreLifetime } from "@/lib/purchases";
+import { symbolProps } from "@/lib/symbols";
 import { useThemeColors } from "@/lib/theme";
 
 type Offer = GetLifetimeOfferOutput;
@@ -16,6 +19,28 @@ type State = { step: "loading" } | { step: "failed" } | { step: "ready"; offer: 
  * own, in the buyer's currency. Nothing opens until the server has confirmed the purchase.
  */
 export function LifetimeOffer({ userId, onMember }: { userId: string; onMember: () => void }) {
+  return soldHere(Platform.OS) ? <AppleOffer userId={userId} onMember={onMember} /> : <NotSoldHere />;
+}
+
+/** Android and Quick view: no offer is asked for and nothing can be bought, so this only says where members stand. */
+function NotSoldHere() {
+  const c = useThemeColors();
+  return (
+    <View className="mx-margin mb-group items-center gap-item rounded-[28px] bg-card p-margin">
+      <View className="h-[56px] w-[56px] items-center justify-center rounded-full bg-primary">
+        <SymbolView {...symbolProps("lock")} tintColor={c.primaryForeground} size={26} />
+      </View>
+      <Text accessibilityRole="header" className="text-center text-[20px] font-extrabold text-primary" style={{ lineHeight: 26 }}>
+        {NOT_SOLD_HERE.title}
+      </Text>
+      <Text className="text-center text-[16px] text-muted-foreground" style={{ lineHeight: 22 }}>
+        {NOT_SOLD_HERE.body}
+      </Text>
+    </View>
+  );
+}
+
+function AppleOffer({ userId, onMember }: { userId: string; onMember: () => void }) {
   const c = useThemeColors();
   const [state, setState] = useState<State>({ step: "loading" });
   const [busy, setBusy] = useState<"buying" | "restoring" | null>(null);
@@ -98,9 +123,7 @@ export function LifetimeOffer({ userId, onMember }: { userId: string; onMember: 
       ? "All 1,000 launch places have been taken."
       : product
         ? "Pay once and keep Sláinte+ for life. It works here and on the website."
-        : canBuyHere
-          ? "Sláinte+ can’t be bought in the app just yet."
-          : "Sláinte+ is bought in the iPhone app.";
+        : "Sláinte+ can’t be bought in the app just yet.";
 
   return (
     <View className="mx-margin mb-group items-center gap-item rounded-[28px] bg-card p-margin">
