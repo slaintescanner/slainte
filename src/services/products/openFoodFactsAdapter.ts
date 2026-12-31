@@ -1,3 +1,4 @@
+import { cleanIngredients } from "./cleanIngredients";
 import type { Product } from "./types";
 import { classifyCategory } from "./categories";
 import { isPetFood } from "./petFood";
@@ -103,7 +104,7 @@ function englishCategory(tags: string[]): string | undefined {
 function firstText(raw: OffProduct, keys: string[]): string | undefined {
   for (const key of keys) {
     const value = raw[key];
-    if (typeof value === "string" && value.trim()) return value.trim();
+    if (typeof value === "string" && value.trim()) return key.startsWith("ingredients_text") ? cleanIngredients(value) : value.trim();
   }
   return undefined;
 }

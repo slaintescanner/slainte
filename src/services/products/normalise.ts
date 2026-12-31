@@ -4,6 +4,7 @@
  * a field the source does not carry stays empty and lowers data quality.
  */
 
+import { cleanIngredients } from "./cleanIngredients";
 import { additiveCodeFromText } from "@/services/score/additives";
 import { classifyCategory } from "./categories";
 import { scoreDataQuality, COMPLETENESS_COPY, type QualityResult } from "./dataQuality";
@@ -19,6 +20,11 @@ function num(value: unknown): number | null {
 
 function text(value: unknown): string | null {
   return typeof value === "string" && value.trim() ? value.trim() : null;
+}
+
+function cleanedIngredients(value: unknown): string | null {
+  const printed = text(value);
+  return printed ? cleanIngredients(printed) || null : null;
 }
 
 function tags(value: unknown): string[] {
@@ -113,7 +119,7 @@ export function normaliseIngredients(raw: Raw): NormalisedIngredient[] {
     });
   }
 
-  const printed = text(raw["ingredients_text"]);
+  const printed = cleanedIngredients(raw["ingredients_text"]);
   if (!printed) return [];
   return splitIngredients(printed).map((part, index) => {
     const code = additiveCodeFromText(part);
@@ -257,7 +263,7 @@ export function normaliseProductRecord(input: {
   const ingredients = normaliseIngredients(raw);
   const allergens = normaliseAllergens(raw);
   const nutrition = normaliseNutrition(raw, source);
-  const ingredientsRaw = text(raw["ingredients_text"]);
+  const ingredientsRaw = cleanedIngredients(raw["ingredients_text"]);
   const hasNutrition = [
     nutrition.energy_kcal_100g,
     nutrition.sugars_g_100g,

@@ -459,7 +459,10 @@ function buildReasons(
   }
 
   if (isSweetBakery(product)) {
-    reasons.push("Sweet bakery items are dense in sugar and fat for their weight.");
+    // A chocolate bar is not bakery, so it is named as what it is.
+    reasons.push(/chocolate/i.test(product.category ?? "") || isChocolateLedConfectionery(product)
+      ? "Chocolate bars are dense in sugar and fat for their weight."
+      : "Sweet bakery items are dense in sugar and fat for their weight.");
   }
 
   if (nutritionScore >= NUTRIENT_CUTOFFS.nutritionStrong) {

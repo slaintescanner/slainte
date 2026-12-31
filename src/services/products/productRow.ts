@@ -1,3 +1,4 @@
+import { cleanIngredients } from "./cleanIngredients";
 import { checkNutriments } from "@/services/score/plausibility";
 import type { Product } from "./types";
 
@@ -90,7 +91,7 @@ export function rowToProduct(row: ProductRow): Product {
     brand: row.brand ?? undefined,
     imageUrl: row.image_url ?? undefined,
     category: row.category ?? undefined,
-    ingredientsText: row.ingredients_text ?? undefined,
+    ingredientsText: row.ingredients_text ? cleanIngredients(row.ingredients_text) : undefined,
     additives: row.additives ?? [],
     novaGroup: row.nova_group ?? undefined,
     nutriments: checked.nutriments,
