@@ -6322,7 +6322,7 @@
     "src/services/products/shopPage.server.ts": "sha256:2adc201d7763f1c7abefd0f363640f8cfb2a2b6e9f1c4fe1f27fb81978c4b94c",
     "src/services/products/shopPage.ts": "sha256:e3eb908c387518b02a4db0d27e7af7cbc5949a742f47e2af2c100f9d3fd52af6",
     "src/services/products/shopPageIdentity.server.ts": "sha256:26fb238b2d2f4c0d1c5651126cad3df4c08607b140a698282e66304b3e5a89e1",
-    "src/services/products/shopPageLabel.ts": "sha256:0186824b153988bfd49e083d311e1a314c85328b83780dae2fa9fe48ce39497f",
+    "src/services/products/shopPageLabel.ts": "sha256:4045495be38b3520f7baa127d6f053fe61d8c2209626a4fd2b735b74f87e22f0",
     "src/services/products/shopPageLabels.server.ts": "sha256:7c59da2f6065d4e19087d21f245c51c8d0406a08f9f9aea38a708bd6d7497746",
     "src/services/products/shopPageScore.server.ts": "sha256:ebb40697374ab76cf9c56df0cc5474c7b28ad7703091850e0311cd2c24007309",
     "src/services/products/shopScreenshots.ts": "sha256:a06e0ac93d2a4c63e81d73ccf15c857815245ac4e4de748b058e216630e81533",
