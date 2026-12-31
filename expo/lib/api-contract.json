@@ -6286,7 +6286,7 @@
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b",
     "src/services/applePurchase.server.ts": "sha256:9a7cdeacfa6dd36b744f2c20573ccf13197f1c0f30f1337f5dc2b2c624e8bb2c",
     "src/services/applePurchase.ts": "sha256:ffe2bf809a6021eaa93eb1f2a4356753898d3dfedd038f0d12751cbb5a0d44a3",
-    "src/services/assistant/assistant.server.ts": "sha256:64a2173c1d13462cc85b61d2bd37577515d5e945912dbac466e416457e8c31da",
+    "src/services/assistant/assistant.server.ts": "sha256:210ec7599c6b97fc564e99d7e16973b7d6fbaf1fb7b88a9c4679a454325ab313",
     "src/services/assistant/shoppingList.server.ts": "sha256:97377855f568f2ed0d4938192dc6695ab30d7908ec2bef034e44f262c5511251",
     "src/services/insights.server.ts": "sha256:b80404fd2107de1dc45ab2c0524792a31b1781f94347bd6ba4311c39c3542d75",
     "src/services/membership.server.ts": "sha256:88aa345e7bf0eb383b1e4417f6f92dcc01c3f215c964c69bacb18a029930c71d",
