@@ -1,7 +1,7 @@
 # Security fixes (31 Dec)
 
 - [x] Fixed in code and tested: checkout never joins a buyer to a payment profile by email; an open swaps request saves nothing; walk details need walking access; walk photo addresses last 10 minutes; pack photos are size limited; scan scores and times, list dates and workout completion times are pinned in the database (checked with a write that was undone).
-- [ ] Second step, only after the website is published (the live site still writes these the old way, so doing it earlier would break saving for members): remove direct read, add and change access to `workout_entries` and `member_targets` (keep delete), remove direct add access to `assistant_messages`, and pin `profiles.welcome_email_sent_at` for signed-in people. The code already writes all four with the server's own access. Then mark those eight findings fixed.
+- [x] Second step, applied after publishing: signed-in people can no longer read, add or change `workout_entries` or `member_targets` directly (they keep delete, with sight of the row reference only), cannot add to `assistant_messages`, and cannot set or clear `profiles.welcome_email_sent_at`. Checked with writes acting as a signed-in person that were undone; not tried from the live site or a phone.
 - [ ] Owner's decision: members' pack photos and typed products change the shared product details straight away (three findings). Either keep that, or make changes to a product already on file wait for the owner's approval.
 - [ ] Owner's decision: the welcome email goes to an address nobody has confirmed. Either confirm emails at sign-up, or send it only to people who signed in with Google.
 

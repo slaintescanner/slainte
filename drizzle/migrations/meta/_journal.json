@@ -148,6 +148,20 @@
       "when": 1798734513229,
       "tag": "0020_pin_member_written_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1798743178985,
+      "tag": "0021_lock_member_only_records",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1798743212491,
+      "tag": "0022_keep_own_workout_and_target_deletes",
+      "breakpoints": true
     }
   ]
 }
