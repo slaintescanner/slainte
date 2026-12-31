@@ -4,7 +4,7 @@ import { useCallback, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 
 import { GoalRing } from "@/components/walk/drawings";
-import { CARD, cardEdge, HEADING, leaveWalking, Note, Skeleton, Stat, StatRow, WalkTop } from "@/components/walk/parts";
+import { CARD, cardEdge, HEADING, leaveWalking, Note, Skeleton, Stat, StatRow, WalkTop, YouSignature } from "@/components/walk/parts";
 import { useWalkBarClearance } from "@/components/walk/WalkTabBar";
 import { setWalkGoal } from "@/lib/api.gen";
 import { tick } from "@/lib/haptics";
@@ -67,7 +67,7 @@ export default function WalkYou() {
   const today = (new Date().getDay() + 6) % 7;
   return (
     <View className="flex-1 bg-background">
-      <WalkTop title="You" lead={name} />
+      <WalkTop title="You" lead={name} mark={<YouSignature />} />
       <ScrollView contentContainerStyle={{ ...readable, paddingHorizontal: 20, paddingTop: 8, paddingBottom: clearance, gap: 12 }}>
         {status === "failed" ? (
           <Note text="Your walking figures could not be loaded." action="Try again" onPress={loadWalks} />

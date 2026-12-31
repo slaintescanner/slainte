@@ -53,20 +53,22 @@ export function WalkTop({ title, lead, right, mark }: { title: string; lead?: st
   );
 }
 
-/** The owner's "Siúlóidí" handwriting (Irish for walks), beside the walks heading: a transparent
- * PNG (480 x 152) inked in the heading colour of each appearance. */
-export function WalksSignature() {
+/** The owner's handwriting beside a walking heading: transparent PNGs 480 wide, inked in the
+ * heading colour of each appearance. */
+function Handwriting({ source, label, height }: { source: number; label: string; height: number }) {
   const c = useThemeColors();
   const scheme = useAppColorScheme();
-  return (
-    <Image
-      source={require("../../assets/walkmap/siuloidi-wordmark.png")}
-      accessibilityLabel="Siúlóidí"
-      contentFit="contain"
-      tintColor={scheme === "dark" ? c.foreground : c.primary}
-      style={{ width: 142, height: 45 }}
-    />
-  );
+  return <Image source={source} accessibilityLabel={label} contentFit="contain" tintColor={scheme === "dark" ? c.foreground : c.primary} style={{ width: 142, height }} />;
+}
+
+/** "Siúlóidí" (Irish for walks), beside the walks heading. */
+export function WalksSignature() {
+  return <Handwriting source={require("../../assets/walkmap/siuloidi-wordmark.png")} label="Siúlóidí" height={45} />;
+}
+
+/** "Fúm féin" (Irish for about myself), beside the You heading. */
+export function YouSignature() {
+  return <Handwriting source={require("../../assets/walkmap/fum-fein-wordmark.png")} label="Fúm féin" height={38} />;
 }
 
 /** The top of a screen reached from a tab: back, its name, and at most one action. */
