@@ -6550,7 +6550,7 @@
     "src/services/aiConsent.server.ts": "sha256:80d9b3fa1d462912298f75be711bbceb4243cdb05b410072fd2a38bc5b92173e",
     "src/services/applePurchase.server.ts": "sha256:9258c3be2bd7bffbbbe4ec68ecbf9f732ce166fc017152753d7be018a822b1f5",
     "src/services/applePurchase.ts": "sha256:4fe30c2691129ad48c371b80d9e203773e73d42c9696e3e9c388be1a71a5697e",
-    "src/services/assistant/assistant.server.ts": "sha256:b3afb08520cfbfc4fdbcff4fe5696bd562730c9eb5a37c62a879f993e025c823",
+    "src/services/assistant/assistant.server.ts": "sha256:27cf9f4ffceca9f8c00b16257fd992d32298a7903a7e3fd388838ce1d7d8f75e",
     "src/services/assistant/shoppingList.server.ts": "sha256:97377855f568f2ed0d4938192dc6695ab30d7908ec2bef034e44f262c5511251",
     "src/services/insights.server.ts": "sha256:b80404fd2107de1dc45ab2c0524792a31b1781f94347bd6ba4311c39c3542d75",
     "src/services/membership.server.ts": "sha256:88aa345e7bf0eb383b1e4417f6f92dcc01c3f215c964c69bacb18a029930c71d",
