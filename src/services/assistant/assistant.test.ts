@@ -160,3 +160,34 @@ test("product cards show only figures the label states", async () => {
   const { labelFacts } = await import("./agent2");
   assert.deepEqual(labelFacts({ energyKcal100g: 246.4, fibre100g: 6.52, salt100g: 0.9 }), ["Energy 246 kcal", "Fibre 6.5 g", "Salt 0.9 g"]);
 });
+
+test("the agent is given the person's real calculator result, steps and calendar, and told when there are none", async () => {
+  const { appContext, cleanSteps } = await import("./appContext");
+  const today = "2027-01-01";
+  const full = appContext({
+    today,
+    targets: { sex: "male", age: 34, heightCm: 180, weightKg: 82, activity: "moderate", goal: "lose", meals: 4, calories: 2200, proteinG: 160, carbsG: 225, fatG: 73 },
+    workouts: [
+      { day: "2026-12-30", workout: "Full body", status: "completed" },
+      { day: "2027-01-02", workout: "Upper body", status: "planned" },
+    ],
+    walks: [{ day: "2026-12-31", distanceM: 5200, durationS: 3300 }],
+    lists: [{ shopName: "SuperValu", waiting: 12 }],
+    steps: cleanSteps({ goal: 10000, days: [{ day: today, steps: 6420 }, { day: "2026-12-31", steps: 11200 }, { day: "2027-01-05", steps: 99 }, { day: "nope", steps: 5 }] }, today),
+  });
+  assert.match(full, /2,200 kcal, 160 g protein, 225 g carbs and 73 g fat a day, to lose weight/);
+  assert.match(full, /about 550 kcal and 40 g protein a meal/);
+  assert.match(full, /Steps today so far: 6,420, 3,580 short of their goal of 10,000/);
+  assert.match(full, /Earlier days: Yesterday 11,200\./);
+  assert.doesNotMatch(full, /99|nope/);
+  assert.match(full, /- Tomorrow: Upper body \(planned\)/);
+  assert.match(full, /Sessions done in the last 7 days: 1/);
+  assert.match(full, /walks in the last 14 days: 1, 5\.2 km in all/);
+  assert.match(full, /SuperValu shopping list: 12 items waiting/);
+
+  const empty = appContext({ today, targets: null, workouts: [], walks: [], lists: [], steps: cleanSteps(undefined, today) });
+  assert.match(empty, /Protein calculator: not filled in yet/);
+  assert.match(empty, /Steps: none from their phone/);
+  assert.match(empty, /Training calendar: nothing on it/);
+  assert.doesNotMatch(empty, /kcal/);
+});

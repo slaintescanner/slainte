@@ -57,3 +57,12 @@ export function parseStepDays(raw: string | null): Record<string, number> {
     return {};
   }
 }
+
+/** The last seven days that have a count, newest first, with the goal: what the agent is sent. Undefined when there are none. */
+export function weekOfSteps(days: Record<string, number>, goal: number, now: Date): { goal: number; days: { day: string; steps: number }[] } | undefined {
+  const week = recentDays(now, 7).flatMap(({ key }) => {
+    const steps = days[key];
+    return steps === undefined ? [] : [{ day: key, steps: Math.floor(steps) }];
+  });
+  return week.length > 0 ? { goal, days: week } : undefined;
+}

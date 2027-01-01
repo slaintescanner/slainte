@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-import { mergeStepDays, monthGrid, parseStepDays, recentDays, shiftMonth, shortSteps } from "./calendar-rule";
+import { mergeStepDays, monthGrid, parseStepDays, recentDays, shiftMonth, shortSteps, weekOfSteps } from "./calendar-rule";
 
 test("a month page starts on Monday and holds whole weeks", () => {
   // 1 December 2026 is a Tuesday; the month ends on a Thursday.
@@ -38,4 +38,11 @@ test("a day keeps its highest step count, and only days are read back", () => {
   expect(mergeStepDays({ "2026-12-30": 9000 }, { "2026-12-30": 4000, "2026-12-31": 8235.7 })).toEqual({ "2026-12-31": 8235, "2026-12-30": 9000 });
   expect(parseStepDays('{"2026-12-31":8235,"bad":3,"2026-12-30":"x"}')).toEqual({ "2026-12-31": 8235 });
   expect(parseStepDays("nonsense")).toEqual({});
+});
+
+test("the agent is sent the last seven counted days, newest first, and nothing when there are none", () => {
+  const now = new Date(2027, 0, 1, 21, 0);
+  const sent = weekOfSteps({ "2027-01-01": 6420.7, "2026-12-30": 9000, "2026-12-20": 12000 }, 10000, now);
+  expect(sent).toEqual({ goal: 10000, days: [{ day: "2027-01-01", steps: 6420 }, { day: "2026-12-30", steps: 9000 }] });
+  expect(weekOfSteps({ "2026-12-20": 12000 }, 10000, now)).toBeUndefined();
 });

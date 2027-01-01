@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/v4";
 
 import { apiDelete, apiError, apiGet, apiHandlers, apiPost } from "@/lib/api-route";
-import { AssistantMessage } from "@/lib/api-schemas/assistant";
+import { AssistantMessage, AssistantSteps } from "@/lib/api-schemas/assistant";
 
 // The Sláinte agent on the phone: the member's saved chat, one reply per message, and a way to clear it.
 export const Route = createFileRoute("/api/public/app/assistant")({
@@ -20,7 +20,8 @@ export const Route = createFileRoute("/api/public/app/assistant")({
       }),
       apiPost({
         name: "sendAssistantMessage",
-        input: z.object({ text: z.string().trim().min(1).max(2000) }),
+        // `steps` is optional so builds from before it keep working.
+        input: z.object({ text: z.string().trim().min(1).max(2000), steps: AssistantSteps.optional() }),
         output: z.object({ reply: AssistantMessage }),
         handler: async ({ input, supabase, userId }) => {
           const { membershipFor } = await import("@/services/membership.server");
@@ -32,7 +33,7 @@ export const Route = createFileRoute("/api/public/app/assistant")({
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           const { askAssistant, AssistantLimit, AssistantUnavailable } = await import("@/services/assistant/assistant.server");
           try {
-            return { reply: await askAssistant(supabase, supabaseAdmin, userId, input.text, { v2: membership.isAdmin === true }) };
+            return { reply: await askAssistant(supabase, supabaseAdmin, userId, input.text, { v2: membership.isAdmin === true, steps: input.steps }) };
           } catch (error) {
             // 429 is the daily allowance, which the phone explains in its own words.
             if (error instanceof AssistantLimit) throw apiError(429, "Daily limit reached");

@@ -27,3 +27,9 @@ export const ShoppingItem = z.object({
   url: z.string(),
   status: z.enum(["pending", "added", "failed"]),
 });
+
+/** Step counts the phone reads from its own sensor and sends with a message so the agent can answer about them. Never stored. */
+export const AssistantSteps = z.object({
+  goal: z.number().min(0).max(100000),
+  days: z.array(z.object({ day: z.string().max(10), steps: z.number().min(0).max(200000) })).max(7),
+});

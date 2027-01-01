@@ -25,6 +25,7 @@ import { ApiError, clearAssistantChat, getAssistantChat, type GetAssistantChatOu
 import { readable } from "@/lib/layout";
 import { refreshShoppingList } from "@/lib/shopping-list";
 import { shopById } from "@/lib/shops";
+import { stepsForAgent } from "@/lib/step-days";
 import { symbolProps } from "@/lib/symbols";
 import { useThemeColors } from "@/lib/theme";
 
@@ -127,7 +128,7 @@ export default function AgentScreen() {
   const send = async (text: string) => {
     const said = text.trim();
     if (!said || sending) return;
-    // The message, memory and scans leave for an AI service, so the go-ahead comes first. "Not now" keeps what was typed.
+    // The message, memory, scans and app details leave for an AI service, so the go-ahead comes first. "Not now" keeps what was typed.
     if (!(await consent.ensure())) {
       setDraft((d) => d || said);
       return;
@@ -139,7 +140,9 @@ export default function AgentScreen() {
     setLimited(false);
     setSending(true);
     try {
-      const { reply } = await sendAssistantMessage({ text: said });
+      // This week's steps go along, when the step counter is on, so the answer uses the real count.
+      const steps = await stepsForAgent();
+      const { reply } = await sendAssistantMessage(steps ? { text: said, steps } : { text: said });
       setMessages((m) => [...m, reply]);
       if (reply.list) refreshShoppingList();
     } catch (error) {

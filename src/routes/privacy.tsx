@@ -80,8 +80,11 @@ function PrivacyPage() {
         <h3>2.5 The Sláinte agent and AI</h3>
         <p>
           When you message the Sláinte agent, an AI model (OpenAI, reached through Lovable's AI service) writes the
-          reply. It is sent your message, the recent chat, what you asked it to remember and the names and scores of your
-          recent scans, with nothing that says who you are unless you type it. To find a product's label online, the same
+          reply. It is sent your message, the recent chat, what you asked it to remember, the names and scores of your
+          recent scans, and what the app already holds for you so the answer fits: your Protein calculator details and
+          daily figures, your training calendar for the weeks around today, the date, distance and time of recent
+          walks (never the route), how many items wait on your shopping list and, when the step counter is on, your
+          steps for the last week. Nothing in it says who you are unless you type it. To find a product's label online, the same
           service is sent the product's name.
         </p>
         <p>
@@ -103,7 +106,9 @@ function PrivacyPage() {
         <h3>2.7 Steps</h3>
         <p>
           The step counter in the phone apps reads today's step count from the phone's motion sensor, with your
-          permission. Your steps stay on your phone and are never sent to us.
+          permission. Your steps stay on your phone, with one exception: when you message the Sláinte agent and the
+          step counter is on, the last week's daily step counts and your step goal go with that message so the answer
+          can use them. They are passed to the AI model for that answer and are not saved to your account.
         </p>
         <h3>2.8 Location, walks and maps</h3>
         <p>

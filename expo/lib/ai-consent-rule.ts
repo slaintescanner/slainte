@@ -37,7 +37,7 @@ export const CONSENT_COPY: Record<Purpose, ConsentCopy> = {
   agent: {
     setting: "Ask Sláinte",
     title: "Answer with AI?",
-    sent: "Your messages, your recent chat, what Sláinte remembers about you and your recent scans.",
+    sent: "Your messages and recent chat, what Sláinte remembers about you, your recent scans, your Protein calculator details, this week's steps, your workouts, walk totals and shopping list.",
     processor: "OpenAI, through Lovable's AI service.",
     reason: "To give you an answer that fits you.",
   },

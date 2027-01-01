@@ -1315,6 +1315,16 @@ export function searchProducts(input: SearchProductsInput): Promise<SearchProduc
 
 export interface SendAssistantMessageInput {
   text: string;
+  steps?: {
+    goal: number;
+    /**
+     * @maxItems 7
+     */
+    days: {
+      day: string;
+      steps: number;
+    }[];
+  };
 }
 export interface SendAssistantMessageOutput {
   reply: {

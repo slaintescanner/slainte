@@ -107,7 +107,7 @@ function Counter() {
     return (
       <Notice
         title="Count your steps"
-        body="Sláinte reads today's steps from this phone's motion sensor. Your steps stay on this phone."
+        body="Sláinte reads today's steps from this phone's motion sensor. Your steps stay on this phone, apart from this week's counts, which go with a message to Ask Sláinte so it can answer."
         action="Continue"
         onPress={() => void allow()}
       />

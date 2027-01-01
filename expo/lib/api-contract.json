@@ -5707,6 +5707,42 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 2000
+          },
+          "steps": {
+            "type": "object",
+            "properties": {
+              "goal": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000
+              },
+              "days": {
+                "maxItems": 7,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "day": {
+                      "type": "string",
+                      "maxLength": 10
+                    },
+                    "steps": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 200000
+                    }
+                  },
+                  "required": [
+                    "day",
+                    "steps"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "goal",
+              "days"
+            ]
           }
         },
         "required": [
@@ -6461,7 +6497,7 @@
     "src/lib/api-auth.server.ts": "sha256:c12e6943f3a7e396340aff50f630e1f78ec789352ce58ed69c778f0b11e953cc",
     "src/lib/api-route.ts": "sha256:fabfcda897ac0e5479e85ec6c8ea0939a3d89058eb8966cede6b41ce746247c0",
     "src/lib/api-schemas/agent-blocks.ts": "sha256:b2160009967f3e57733e4658da1e05bf45f2276933eee7d46bc37e3398030c7e",
-    "src/lib/api-schemas/assistant.ts": "sha256:43db344f25d91cf89cadc6d370176382ea99f892d78ca6fb5741a69df1ef436b",
+    "src/lib/api-schemas/assistant.ts": "sha256:df89da02d347f6b1dd91e3fa8945561d125b18cafcb8b9f451d5e06abf5636f8",
     "src/lib/api-schemas/product.ts": "sha256:078bf33eeab7b9111b59ecbc39a35318e5a6b69c656e9c00213ecb9a89b085f2",
     "src/lib/api-schemas/targets.ts": "sha256:c368ef9d99368485ec1212f552b9cb2143d2b2de697289f659dab2e1f61666ba",
     "src/lib/api-schemas/training.ts": "sha256:98f308976c628efa81cb61cbfa0903e0e11e3cca72e24fc08d28ad28e8a88900",
@@ -6474,7 +6510,7 @@
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
     "src/lib/walks.ts": "sha256:f0654f4b56f4bb44397ec8ee8fc449762c8d07ab8e992d405dc1f293e41e1b81",
     "src/routes/api/public/app.ai-consent.ts": "sha256:84f9b47c395188e7f03cb252c58056e2f3cfca5f2d887ed4f36f72312ebf377e",
-    "src/routes/api/public/app.assistant.ts": "sha256:52c59ad3275c54d0458c5830ab482491afcaba44c109fef7b761cae5af003ce4",
+    "src/routes/api/public/app.assistant.ts": "sha256:f8bb211a33168374a7f0d6451b6f0dac8d62c8c051fcda4de714677828814ae8",
     "src/routes/api/public/app.insights.ts": "sha256:60ad8035d9b674980ef4d90f7411e8483874ea0100946e618af8268023804f6b",
     "src/routes/api/public/app.irish-words.ts": "sha256:a7409f11b48e28250fc65e862724ac4b3b8cd9f5828aa6a397b41fd25e5de717",
     "src/routes/api/public/app.label-photo.ts": "sha256:0b2894f31a2f3f8b1944ae45fff36018125a704fbb0fc1fd54965eed102dcb00",
@@ -6514,7 +6550,7 @@
     "src/services/aiConsent.server.ts": "sha256:80d9b3fa1d462912298f75be711bbceb4243cdb05b410072fd2a38bc5b92173e",
     "src/services/applePurchase.server.ts": "sha256:9258c3be2bd7bffbbbe4ec68ecbf9f732ce166fc017152753d7be018a822b1f5",
     "src/services/applePurchase.ts": "sha256:4fe30c2691129ad48c371b80d9e203773e73d42c9696e3e9c388be1a71a5697e",
-    "src/services/assistant/assistant.server.ts": "sha256:96c9e197c960185bf5f2158dee0725adab0a67c7e73dc04e21654f3f7100780d",
+    "src/services/assistant/assistant.server.ts": "sha256:b3afb08520cfbfc4fdbcff4fe5696bd562730c9eb5a37c62a879f993e025c823",
     "src/services/assistant/shoppingList.server.ts": "sha256:97377855f568f2ed0d4938192dc6695ab30d7908ec2bef034e44f262c5511251",
     "src/services/insights.server.ts": "sha256:b80404fd2107de1dc45ab2c0524792a31b1781f94347bd6ba4311c39c3542d75",
     "src/services/membership.server.ts": "sha256:88aa345e7bf0eb383b1e4417f6f92dcc01c3f215c964c69bacb18a029930c71d",
