@@ -2,7 +2,7 @@ import { requireOptionalNativeModule } from "expo";
 import { useIsFocused } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { useEffect, useRef, useState } from "react";
-import { Linking, Platform, Text, View } from "react-native";
+import { AppState, Linking, Platform, Text, View } from "react-native";
 
 import { Button } from "@/components/ui/Button";
 import { success } from "@/lib/haptics";
@@ -69,6 +69,20 @@ function Live({ onScan }: { onScan: (barcode: string) => void }) {
     const timer = setTimeout(() => setStalled(true), START_WAIT_MS);
     return () => clearTimeout(timer);
   }, [waiting, attempt]);
+
+  // A camera the phone took away while Sláinte was in the background can come back blank: start a fresh one on return.
+  useEffect(() => {
+    let was = AppState.currentState;
+    const sub = AppState.addEventListener("change", (next) => {
+      if (next === "active" && was !== "active") {
+        setStalled(false);
+        setReady(false);
+        setAttempt((n) => n + 1);
+      }
+      was = next;
+    });
+    return () => sub.remove();
+  }, []);
 
   const retry = () => {
     setStalled(false);
