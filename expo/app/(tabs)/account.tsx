@@ -104,7 +104,7 @@ function SignedIn({ email }: { email: string | null }) {
         Member tools
       </Text>
       <View className="mx-margin mb-group overflow-hidden rounded-card bg-card">
-        <MenuRow label="Calorie and macro calculator" onPress={() => router.push("/plus/macros")} />
+        <MenuRow label="Protein calculator" onPress={() => router.push("/plus/macros")} />
         <MenuRow label="Step counter" onPress={() => router.push("/plus/steps")} />
         {/* Open to the owner's account first; the server decides who sees it. */}
         {walking ? <MenuRow label="Walking" onPress={() => router.push("/walk")} /> : null}

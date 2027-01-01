@@ -345,7 +345,7 @@ export default function MacrosScreen() {
 
   return (
     <MemberScreen
-      title="Calorie and macro calculator"
+      title="Protein calculator"
       lead="Your daily calories, protein, carbs and fat."
       back="Account"
       onScrollY={(y) => setPast(y > answerEnd.current)}

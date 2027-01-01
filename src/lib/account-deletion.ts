@@ -27,7 +27,7 @@ export function deletionRequest(email: string, note: string): DeletionRequest {
 export const DELETED_WITH_ACCOUNT: { label: string; tables: string[] }[] = [
   { label: "Your account, sign-in and profile", tables: [] },
   { label: "Your scan history", tables: [] },
-  { label: "Calorie and macro calculator details", tables: ["member_targets"] },
+  { label: "Protein calculator details", tables: ["member_targets"] },
   { label: "Planned and finished workouts", tables: ["workout_entries"] },
   { label: "Recorded walks, their routes and their photos", tables: ["walk_photos", "walks"] },
   {
