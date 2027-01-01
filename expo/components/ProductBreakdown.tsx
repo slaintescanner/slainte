@@ -112,6 +112,82 @@ function Group({ title, tone, rows, empty }: { title: string; tone: "good" | "wa
   );
 }
 
+type AdditiveNote = NonNullable<Breakdown["additiveList"]>[number];
+
+/** One additive in plain words: its name, what it does in the food, how much attention it deserves and why. */
+function AdditiveCard({ item }: { item: AdditiveNote }) {
+  const color = concernColor(item.concern);
+  return (
+    <View
+      accessible
+      accessibilityLabel={`${item.name}. ${item.level}${item.role ? `, ${item.role}` : ""}. ${[item.explanation, ...item.notes].join(" ")}`}
+      className="gap-inline rounded-[12px] bg-background p-item"
+      style={{ borderWidth: 1, borderColor: color }}
+    >
+      <Text className="text-[17px] font-bold text-foreground">{item.name}</Text>
+      <View className="flex-row flex-wrap items-center gap-stack">
+        <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color }} />
+        <Text className="text-[13px] font-bold text-foreground">{item.level}</Text>
+        {item.role ? <Text className="text-[13px] text-muted-foreground">{item.role}</Text> : null}
+      </View>
+      <Text className="text-[15px] text-muted-foreground" style={{ lineHeight: 21 }}>
+        {item.explanation}
+      </Text>
+      {item.notes.map((note) => (
+        <Text key={note} className="text-[13px] text-muted-foreground" style={{ lineHeight: 19 }}>
+          {note}
+        </Text>
+      ))}
+    </View>
+  );
+}
+
+/** The Additives row. With additives on the label it is a button that opens an explanation of each one, as on the site. */
+function Additives({ row, list, flagged }: { row: Row; list: AdditiveNote[]; flagged: Product["flagged"] }) {
+  const c = useThemeColors();
+  const [open, setOpen] = useState(false);
+  if (list.length === 0) {
+    return (
+      <View className={`mt-item ${box}`}>
+        <Line row={row} last />
+        {flagged.map((f, i) => (
+          <Flag key={`${f.name}-${i}`} flag={f} />
+        ))}
+      </View>
+    );
+  }
+  return (
+    <View className={`mt-item ${box}`}>
+      <Pressable
+        testID="additives-toggle"
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        accessibilityLabel={`Additives, ${row.value}. ${row.verdict}`}
+        accessibilityHint={open ? "Hides the explanations" : "Explains each additive"}
+        onPress={() => {
+          tick();
+          setOpen((v) => !v);
+        }}
+        className="flex-row items-center gap-stack active:opacity-60"
+      >
+        <View className="flex-1">
+          <Line row={row} last />
+        </View>
+        <SymbolView {...symbolProps(open ? "chevron.up" : "chevron.down")} tintColor={c.mutedForeground} size={16} />
+      </Pressable>
+      {open ? (
+        <View testID="additives-list" className="gap-stack pb-inset">
+          {list.map((item) => (
+            <AdditiveCard key={item.name} item={item} />
+          ))}
+        </View>
+      ) : (
+        flagged.map((f, i) => <Flag key={`${f.name}-${i}`} flag={f} />)
+      )}
+    </View>
+  );
+}
+
 /**
  * The site's macro strip and "What's inside" for a food: the good, what to watch,
  * and the additives, read per 100 g or per serving when the pack states one.
@@ -169,14 +245,7 @@ export function FoodBreakdown({ breakdown, summary, writing = false, flagged }: 
         {view.note ? <Text className="pt-inline text-[13px] text-muted-foreground">{view.note}</Text> : null}
         <Group title="The Good Stuff" tone="good" rows={view.good} empty="Nothing stands out here." />
         <Group title="Watch out for" tone="watch" rows={view.watch} empty="Nothing significant." />
-        {breakdown.additives ? (
-          <View className={`mt-item ${box}`}>
-            <Line row={breakdown.additives} last />
-            {flagged.map((f, i) => (
-              <Flag key={`${f.name}-${i}`} flag={f} />
-            ))}
-          </View>
-        ) : null}
+        {breakdown.additives ? <Additives row={breakdown.additives} list={breakdown.additiveList ?? []} flagged={flagged} /> : null}
       </View>
     </View>
   );

@@ -5,6 +5,7 @@
  */
 import type { Product } from "@/services/products/types";
 import type { SláinteScoreResult } from "./types";
+import { ADDITIVE_LEVEL_LABEL, ADDITIVE_ORDER, UNAUTHORISED_NOTE } from "./additives";
 import { usesZeroSaltDefault } from "./foodScore";
 import { buildMacroStrip, crackerPortion, defaultServingSize, drinkPortionMl, isDrinkProduct, opensPerServing } from "./macros";
 import { buildNutrientPanel, type NutrientPanel, type NutrientPanelRow, panelForServing, parseServingGrams } from "./nutrientPanel";
@@ -37,6 +38,35 @@ export interface FoodBreakdown {
   opens: string;
   views: BreakdownView[];
   additives: BreakdownRow | null;
+  /** Every additive on the label explained, most attention first. */
+  additiveList: AdditiveNote[];
+}
+
+export interface AdditiveNote {
+  name: string;
+  concern: string;
+  level: string;
+  /** What it does in the food, such as Preservative. */
+  role: string | null;
+  explanation: string;
+  notes: string[];
+}
+
+/** The site's additive cards as plain data: same names, levels, order and wording. */
+export function additiveNotes(score: SláinteScoreResult): AdditiveNote[] {
+  return [...score.additives]
+    .sort((a, b) => ADDITIVE_ORDER.indexOf(a.concern) - ADDITIVE_ORDER.indexOf(b.concern))
+    .map((a) => ({
+      name: a.normalizedName,
+      concern: a.concern,
+      level: ADDITIVE_LEVEL_LABEL[a.concern],
+      role: a.functionalClass ? a.functionalClass.charAt(0).toUpperCase() + a.functionalClass.slice(1) : null,
+      explanation: a.explanation,
+      notes: [
+        ...(a.euFoodStatus === "not_currently_authorised_for_food" ? [UNAUTHORISED_NOTE] : []),
+        ...(a.regulatoryNote ? [a.regulatoryNote] : []),
+      ],
+    }));
 }
 
 /** Drink wording: a whole can or bottle, or 100 ml, never "100 g". */
@@ -83,18 +113,19 @@ export function foodBreakdown(product: Product, score: SláinteScoreResult): Foo
 
   const additiveRow = [...panel.positives, ...panel.negatives].find((r) => r.key === "additives");
   const additives = additiveRow ? row(additiveRow) : null;
+  const additiveList = additiveNotes(score);
 
   // Drinks read in ml and show the whole can or bottle, with no switch.
   if (drink) {
     const p = drinkMl !== undefined ? panelForServing(panel, product, drinkMl) : panel;
     const v = view(drinkMl !== undefined ? "serving" : "per100", `Per ${drinkMl ?? 100} ml`, null, asMillilitres(p, drinkMl), drinkMl);
-    return { opens: v.key, views: [v], additives };
+    return { opens: v.key, views: [v], additives, additiveList };
   }
   const views = [view("per100", "Per 100 g", null, panel, undefined)];
   if (servingGrams !== undefined) {
     views.push(view("serving", "Per serving", servingText ? `One serving: ${servingText}` : null, panelForServing(panel, product, servingGrams), servingGrams));
   }
-  return { opens: servingGrams !== undefined && opensPerServing(product, servingGrams) ? "serving" : "per100", views, additives };
+  return { opens: servingGrams !== undefined && opensPerServing(product, servingGrams) ? "serving" : "per100", views, additives, additiveList };
 }
 
 export function foodWhy(product: Product, score: SláinteScoreResult): { title: string; reasons: string[] } | null {

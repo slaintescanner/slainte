@@ -1,12 +1,9 @@
 import { Check } from "lucide-react";
 import type { Concern, IngredientAssessment } from "@/services/score/types";
 
-export const ADDITIVE_LEVEL_LABEL: Record<Concern, string> = {
-  high: "Higher attention",
-  moderate: "Some attention",
-  low: "Low attention",
-  none: "No attention flags",
-};
+import { ADDITIVE_LEVEL_LABEL, ADDITIVE_ORDER, UNAUTHORISED_NOTE } from "@/services/score/additives";
+
+export { ADDITIVE_LEVEL_LABEL, ADDITIVE_ORDER };
 
 const FLAG_LABEL: Record<string, string> = {
   eu_attention_warning: "EU colour warning",
@@ -50,8 +47,6 @@ export function additiveTone(concern: Concern): { dot: string; text: string; rin
   }
 }
 
-export const ADDITIVE_ORDER: Concern[] = ["high", "moderate", "low", "none"];
-
 /** Name, attention level, explanation and flag chips for a single additive. */
 export function AdditiveDetail({ item }: { item: IngredientAssessment }) {
   const t = additiveTone(item.concern);
@@ -76,7 +71,7 @@ export function AdditiveDetail({ item }: { item: IngredientAssessment }) {
       <p className="text-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">{item.explanation}</p>
       {unauthorised ? (
         <p className="text-sm font-bold text-risk-high">
-          Not currently authorised as a food additive in the EU.
+          {UNAUTHORISED_NOTE}
         </p>
       ) : null}
       {item.regulatoryNote ? (

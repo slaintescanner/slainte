@@ -295,3 +295,16 @@ export function sweetenerPenalty(count: number): number {
   const raw = SWEETENER_PENALTY.first + (count - 1) * SWEETENER_PENALTY.additional;
   return Math.min(SWEETENER_PENALTY.max, raw);
 }
+
+/** The plain name of each attention level, shared by the site and the phone app. */
+export const ADDITIVE_LEVEL_LABEL: Record<Concern, string> = {
+  high: "Higher attention",
+  moderate: "Some attention",
+  low: "Low attention",
+  none: "No attention flags",
+};
+
+/** Additives are listed most attention first. */
+export const ADDITIVE_ORDER: Concern[] = ["high", "moderate", "low", "none"];
+
+export const UNAUTHORISED_NOTE = "Not currently authorised as a food additive in the EU.";

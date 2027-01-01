@@ -1889,6 +1889,47 @@
                                 "type": "null"
                               }
                             ]
+                          },
+                          "additiveList": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "concern": {
+                                  "type": "string"
+                                },
+                                "level": {
+                                  "type": "string"
+                                },
+                                "role": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "explanation": {
+                                  "type": "string"
+                                },
+                                "notes": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "concern",
+                                "level",
+                                "role",
+                                "explanation",
+                                "notes"
+                              ],
+                              "additionalProperties": false
+                            }
                           }
                         },
                         "required": [
@@ -4460,6 +4501,47 @@
                                 "type": "null"
                               }
                             ]
+                          },
+                          "additiveList": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "concern": {
+                                  "type": "string"
+                                },
+                                "level": {
+                                  "type": "string"
+                                },
+                                "role": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "explanation": {
+                                  "type": "string"
+                                },
+                                "notes": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "concern",
+                                "level",
+                                "role",
+                                "explanation",
+                                "notes"
+                              ],
+                              "additionalProperties": false
+                            }
                           }
                         },
                         "required": [
@@ -6380,7 +6462,7 @@
     "src/lib/api-route.ts": "sha256:fabfcda897ac0e5479e85ec6c8ea0939a3d89058eb8966cede6b41ce746247c0",
     "src/lib/api-schemas/agent-blocks.ts": "sha256:b2160009967f3e57733e4658da1e05bf45f2276933eee7d46bc37e3398030c7e",
     "src/lib/api-schemas/assistant.ts": "sha256:43db344f25d91cf89cadc6d370176382ea99f892d78ca6fb5741a69df1ef436b",
-    "src/lib/api-schemas/product.ts": "sha256:91e084a67ba697ce45941b92865de5b622243a7326efe3dad1263454491f3273",
+    "src/lib/api-schemas/product.ts": "sha256:078bf33eeab7b9111b59ecbc39a35318e5a6b69c656e9c00213ecb9a89b085f2",
     "src/lib/api-schemas/targets.ts": "sha256:c368ef9d99368485ec1212f552b9cb2143d2b2de697289f659dab2e1f61666ba",
     "src/lib/api-schemas/training.ts": "sha256:98f308976c628efa81cb61cbfa0903e0e11e3cca72e24fc08d28ad28e8a88900",
     "src/lib/api-schemas/walks.ts": "sha256:720481be733eae3b279b1a43bc52d92848e416653ec83bfbeb405991de5585f8",

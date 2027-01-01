@@ -467,6 +467,14 @@ export interface GetProductOutput {
         daily: string | null;
         note: string | null;
       } | null;
+      additiveList?: {
+        name: string;
+        concern: string;
+        level: string;
+        role: string | null;
+        explanation: string;
+        notes: string[];
+      }[];
     } | null;
     tally: {
       total: number;
@@ -1094,6 +1102,14 @@ export interface ScoreLabelPhotosOutput {
         daily: string | null;
         note: string | null;
       } | null;
+      additiveList?: {
+        name: string;
+        concern: string;
+        level: string;
+        role: string | null;
+        explanation: string;
+        notes: string[];
+      }[];
     } | null;
     tally: {
       total: number;

@@ -34,6 +34,16 @@ const BreakdownView = z.object({
   watch: z.array(BreakdownRow),
 });
 
+/** One additive explained: what it is called, what it does in the food and how much attention it deserves. */
+const AdditiveNote = z.object({
+  name: z.string(),
+  concern: z.string(),
+  level: z.string(),
+  role: z.string().nullable(),
+  explanation: z.string(),
+  notes: z.array(z.string()),
+});
+
 export const PhoneProduct = ProductCard.extend({
   kind: z.enum(["food", "care", "supplement"]),
   headline: z.string().nullable(),
@@ -45,7 +55,15 @@ export const PhoneProduct = ProductCard.extend({
   ingredients: z.string().nullable(),
   webUrl: z.string(),
   /** Food only: macros and the good and watch-out rows, as the product page shows them. */
-  breakdown: z.object({ opens: z.string(), views: z.array(BreakdownView), additives: BreakdownRow.nullable() }).nullable(),
+  breakdown: z
+    .object({
+      opens: z.string(),
+      views: z.array(BreakdownView),
+      additives: BreakdownRow.nullable(),
+      /** Every additive on the label, most attention first, in plain words. Absent on copies kept from before it existed. */
+      additiveList: z.array(AdditiveNote).optional(),
+    })
+    .nullable(),
   /** Care and supplements: how many ingredients sit at each risk level. */
   tally: z.object({ total: z.number(), rows: z.array(z.object({ label: z.string(), concern: z.string(), count: z.number() })) }).nullable(),
   /** The scorer's own reasons, under the page's "Why this score is ..." heading. */

@@ -54,4 +54,15 @@ describe("calories serving note", () => {
     assert.equal(perServingNote("2 biscuits (25 g)"), "kcal per serving: 2 biscuits (25 g)");
     assert.equal(perServingNote("30 g"), "kcal per serving (30 g)");
   });
+  it("explains every additive on the label, most attention first, and none when there are none", () => {
+    const cured = { ...oats, name: "Cooked Ham", category: "cooked meats", ingredientsText: "Pork, salt, antioxidant (E300), preservative (E250)." , additives: ["en:e300", "en:e250"] } as Product;
+    const b = foodBreakdown(cured, calculateFoodScore(cured));
+    assert.equal(b.additiveList.length, Number(b.additives!.value));
+    assert.deepEqual(b.additiveList.map((a) => a.name.split(" ")[0]), ["E250", "E300"]);
+    for (const a of b.additiveList) {
+      assert.ok(a.explanation.length > 20);
+      assert.ok(a.level.length > 0);
+    }
+    assert.deepEqual(foodBreakdown(oats, calculateFoodScore(oats)).additiveList, []);
+  });
 });
