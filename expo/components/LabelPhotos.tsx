@@ -54,6 +54,8 @@ function Live({ barcode, known, onSaved, ensure }: { barcode: string; known: boo
   const view = useRef<CameraView>(null);
   const [size, setSize] = useState<string | undefined>(undefined);
   const [ready, setReady] = useState(false);
+  // A restart mounts a fresh camera on the plain back lens, for a phone that shows no picture.
+  const [attempt, setAttempt] = useState(0);
   const [photos, setPhotos] = useState<Photo[]>([]);
   // The front comes first, as on the web, unless the product is already known by name and photo.
   const [front, setFront] = useState<Photo | null>(null);
@@ -178,9 +180,11 @@ function Live({ barcode, known, onSaved, ensure }: { barcode: string; known: boo
           <Image source={{ uri: latest.uri }} style={{ flex: 1 }} contentFit="cover" accessibilityLabel="The label photo you took" />
         ) : focused ? (
           <cam.CameraView
+            key={attempt}
             ref={view}
             style={{ flex: 1 }}
             facing="back"
+            {...(attempt > 0 ? { selectedLens: "AVCaptureDeviceTypeBuiltInWideAngleCamera" } : {})}
             {...(size ? { pictureSize: size } : {})}
             onCameraReady={() => {
               setReady(true);
@@ -194,6 +198,22 @@ function Live({ barcode, known, onSaved, ensure }: { barcode: string; known: boo
       </View>
 
       <Text className="text-[15px] text-muted-foreground">{hint}</Text>
+
+      {shooting && busy === null ? (
+        <Pressable
+          testID="label-no-picture"
+          accessibilityRole="button"
+          accessibilityLabel="No picture? Restart the camera"
+          onPress={() => {
+            setReady(false);
+            setSize(undefined);
+            setAttempt((n) => n + 1);
+          }}
+          className="min-h-[44px] items-center justify-center active:opacity-60"
+        >
+          <Text className="text-center text-[15px] font-medium text-primary">No picture? Restart the camera</Text>
+        </Pressable>
+      ) : null}
 
       {thumbs.length > 0 ? (
         <View className="flex-row gap-item">
