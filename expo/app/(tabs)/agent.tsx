@@ -19,6 +19,7 @@ import { AgentCards } from "@/components/agent/Cards";
 import { useTabBarClearance } from "@/components/AppTabBar";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
+import { useToast } from "@/components/ui/Toast";
 import { useAccount } from "@/lib/account";
 import { accountGate } from "@/lib/account-gate";
 import { switchedOff } from "@/lib/ai-consent";
@@ -26,11 +27,18 @@ import { CONSENT_COPY } from "@/lib/ai-consent-rule";
 import {
   ApiError,
   clearAssistantChat,
+  createConversation,
+  deleteConversation,
   getAssistantChat,
   type GetAssistantChatOutput,
+  getConversation,
+  listConversations,
   sendAssistantMessage,
+  sendConversationMessage,
+  updateConversation,
 } from "@/lib/api.gen";
 import { chatDays, type ChatRow, chatRows } from "@/lib/chat-days";
+import { type ChatEntry, withChat, withoutChat } from "@/lib/conversations";
 import { readable } from "@/lib/layout";
 import { PUBLIC_CORE_RELEASE } from "@/lib/release";
 import { refreshShoppingList } from "@/lib/shopping-list";
@@ -118,6 +126,15 @@ export default function AgentScreen() {
   const [menu, setMenu] = useState(false);
   // Replies asked for by one account are dropped once another is signed in.
   const gate = useRef(accountGate()).current;
+  // The same for the chat on screen: a reply to one chat is not shown in another. It is still saved, and is there when that chat is opened again.
+  const view = useRef(accountGate()).current;
+  const toast = useToast();
+  // The saved conversation on screen; null is the original chat, which is where the screen opens.
+  const [thread, setThread] = useState<string | null>(null);
+  const [chats, setChats] = useState<ChatEntry[]>([]);
+  const [chatsFailed, setChatsFailed] = useState(false);
+  const [starting, setStarting] = useState(false);
+  const current = thread === null ? null : (chats.find((x) => x.id === thread) ?? null);
   // The chat follows new messages to the bottom, except while an earlier day is being read.
   const stick = useRef(true);
   const jump = useRef<string | null>(null);
@@ -143,8 +160,13 @@ export default function AgentScreen() {
   // A different person on this phone starts from nothing: no messages, draft or open menu carry over.
   useEffect(() => {
     gate.reset();
+    view.reset();
     stick.current = true;
     jump.current = null;
+    setThread(null);
+    setChats([]);
+    setChatsFailed(false);
+    setStarting(false);
     setMessages([]);
     setDraft("");
     setProblem(null);
@@ -154,25 +176,132 @@ export default function AgentScreen() {
     setClearing(false);
     setMenu(false);
     setState("loading");
-  }, [userId, gate]);
+  }, [userId, gate, view]);
 
   const load = useCallback(() => {
     const ticket = gate.ticket();
+    const seen = view.ticket();
+    const live = () => gate.live(ticket) && view.live(seen);
     setState("loading");
-    getAssistantChat()
+    if (thread === null) {
+      getAssistantChat()
+        .then((r) => {
+          if (!live()) return;
+          setMessages(r.messages);
+          setState("ready");
+        })
+        .catch(() => {
+          if (live()) setState("failed");
+        });
+      return;
+    }
+    getConversation({ id: thread })
       .then((r) => {
-        if (!gate.live(ticket)) return;
+        if (gate.live(ticket)) setChats((list) => withChat(list, r.conversation));
+        if (!live()) return;
         setMessages(r.messages);
         setState("ready");
       })
-      .catch(() => {
-        if (gate.live(ticket)) setState("failed");
+      .catch((error: unknown) => {
+        if (!live()) return;
+        // Deleted from another phone: back to the original chat, which is always there.
+        if (error instanceof ApiError && error.status === 404) {
+          setChats((list) => withoutChat(list, thread));
+          setThread(null);
+          return;
+        }
+        setState("failed");
       });
-  }, [gate]);
+  }, [gate, view, thread]);
 
   useEffect(() => {
     if (member) load();
   }, [member, load, userId]);
+
+  const loadChats = useCallback(() => {
+    const ticket = gate.ticket();
+    setChatsFailed(false);
+    listConversations()
+      .then((r) => {
+        if (gate.live(ticket)) setChats(r.conversations);
+      })
+      .catch(() => {
+        if (gate.live(ticket)) setChatsFailed(true);
+      });
+  }, [gate]);
+
+  useEffect(() => {
+    if (owner) loadChats();
+  }, [owner, loadChats, userId]);
+
+  // Moving to another chat: the one on screen is left as it is on the server, and nothing asked in it lands here.
+  const openChat = useCallback(
+    (id: string | null) => {
+      if (id === thread) return;
+      view.reset();
+      stick.current = true;
+      jump.current = null;
+      setMessages([]);
+      setProblem(null);
+      setLimited(false);
+      setSending(false);
+      setShowEarlier(false);
+      setState("loading");
+      setThread(id);
+    },
+    [thread, view],
+  );
+
+  const newChat = () => {
+    if (starting) return;
+    const ticket = gate.ticket();
+    setStarting(true);
+    createConversation()
+      .then((r) => {
+        if (!gate.live(ticket)) return;
+        setChats((list) => withChat(list, r.conversation));
+        openChat(r.conversation.id);
+      })
+      .catch(() => {
+        if (gate.live(ticket)) toast.show({ message: "A new chat could not be started" });
+      })
+      .finally(() => {
+        if (gate.live(ticket)) setStarting(false);
+      });
+  };
+
+  // Shown at once, then settled with the server; a change that did not save is put back.
+  const change = (id: string, patch: { title?: string; pinned?: boolean; archived?: boolean }, failed: string) => {
+    const before = chats.find((x) => x.id === id);
+    if (!before) return;
+    const ticket = gate.ticket();
+    setChats((list) => withChat(list, { ...before, ...patch, ...(patch.archived ? { pinned: false } : {}) }));
+    updateConversation({ id, ...patch, ...(patch.archived ? { pinned: false } : {}) })
+      .then((r) => {
+        if (gate.live(ticket)) setChats((list) => withChat(list, r.conversation));
+      })
+      .catch(() => {
+        if (!gate.live(ticket)) return;
+        setChats((list) => (list.some((x) => x.id === id) ? withChat(list, before) : list));
+        toast.show({ message: failed });
+      });
+  };
+
+  const removeChat = (id: string) => {
+    const before = chats;
+    const ticket = gate.ticket();
+    setChats((list) => withoutChat(list, id));
+    if (thread === id) openChat(null);
+    deleteConversation({ id })
+      .then(() => {
+        if (gate.live(ticket)) toast.show({ message: "Chat deleted" });
+      })
+      .catch(() => {
+        if (!gate.live(ticket)) return;
+        setChats(before);
+        toast.show({ message: "That chat could not be deleted" });
+      });
+  };
 
   useFocusEffect(
     useCallback(() => {
@@ -207,6 +336,8 @@ export default function AgentScreen() {
       at: new Date().toISOString(),
     };
     const ticket = gate.ticket();
+    const seen = view.ticket();
+    const live = () => gate.live(ticket) && view.live(seen);
     stick.current = true;
     setMessages((m) => [...m, mine]);
     setDraft("");
@@ -217,13 +348,22 @@ export default function AgentScreen() {
       // This week's steps go along, when the step counter is on, so the answer uses the real count.
       const steps = await stepsForAgent();
       // `cards` tells the agent this build shows recipe cards, so a recipe comes as one that can be kept.
-      const { reply } = await sendAssistantMessage(steps ? { text: said, steps, cards: true } : { text: said, cards: true });
-      if (!gate.live(ticket)) return;
+      const body = steps ? { text: said, steps, cards: true } : { text: said, cards: true };
+      let reply: Message;
+      if (thread === null) reply = (await sendAssistantMessage(body)).reply;
+      else {
+        const sent = await sendConversationMessage({ id: thread, ...body });
+        reply = sent.reply;
+        // The chat takes its name from its first question and moves up the list, whichever chat is on screen by now.
+        if (gate.live(ticket)) setChats((list) => withChat(list, sent.conversation));
+      }
+      if (gate.live(ticket) && reply.list) refreshShoppingList();
+      if (!live()) return;
       setMessages((m) => [...m, reply]);
-      if (reply.list) refreshShoppingList();
     } catch (error) {
-      if (!gate.live(ticket)) return;
+      if (!live()) return;
       const used = error instanceof ApiError && error.status === 429;
+      const shelved = error instanceof ApiError && error.status === 409;
       // They switched Ask Sláinte off in Settings, so nothing was sent on.
       const refused = switchedOff(error);
       setLimited(used);
@@ -235,22 +375,28 @@ export default function AgentScreen() {
           ? "That’s your 30 messages for today. You can ask again tomorrow."
           : refused
             ? CONSENT_COPY.agent.off
-            : "Sláinte could not answer just now.",
+            : shelved
+              ? "This chat is archived. Move it back to your chats to carry on."
+              : "Sláinte could not answer just now.",
       );
+      if (shelved) loadChats();
     } finally {
-      if (gate.live(ticket)) setSending(false);
+      if (live()) setSending(false);
     }
   };
 
+  // Clears the original chat only; saved chats are deleted one at a time from the menu.
   const clear = (memory: boolean) => {
+    if (thread !== null) return;
     setClearing(false);
     const before = messages;
     const ticket = gate.ticket();
+    const seen = view.ticket();
     stick.current = true;
     setMessages([]);
     setShowEarlier(false);
     clearAssistantChat({ memory }).catch(() => {
-      if (!gate.live(ticket)) return;
+      if (!gate.live(ticket) || !view.live(seen)) return;
       setMessages(before);
       setProblem("The chat could not be cleared.");
     });
@@ -307,13 +453,17 @@ export default function AgentScreen() {
           <View className="h-[2px] w-[22px] rounded-full bg-primary" />
           <View className="h-[2px] w-[14px] rounded-full bg-primary" />
         </Pressable>
-        <Text
-          accessibilityRole="header"
-          className="flex-1 text-center text-[20px] font-extrabold text-primary"
-          style={{ letterSpacing: -0.3 }}
-        >
-          Ask Sláinte
-        </Text>
+        <View className="flex-1 items-center">
+          <Text accessibilityRole="header" className="text-center text-[20px] font-extrabold text-primary" style={{ letterSpacing: -0.3 }}>
+            Ask Sláinte
+          </Text>
+          {/* Which saved chat is open; the original chat needs no label. */}
+          {current ? (
+            <Text testID="agent-chat-name" className="text-center text-[13px] text-muted-foreground" numberOfLines={1}>
+              {current.title}
+            </Text>
+          ) : null}
+        </View>
         <View className="w-[44px]" />
       </View>
     </View>
@@ -501,6 +651,16 @@ export default function AgentScreen() {
           contentContainerStyle={{ paddingBottom: 12 }}
           style={{ flex: 1 }}
         />
+        {current?.archived ? (
+          <View testID="agent-archived" className="flex-row items-center gap-stack border-t border-border bg-background px-margin py-stack">
+            <Text className="flex-1 text-[15px] text-muted-foreground" style={{ lineHeight: 20 }}>
+              This chat is archived, so it is read only.
+            </Text>
+            <Button testID="agent-unarchive" variant="tinted" className="rounded-full" onPress={() => change(current.id, { archived: false }, "That chat could not be moved back")}>
+              Move back
+            </Button>
+          </View>
+        ) : null}
         <View
           className="flex-row items-end gap-stack border-t border-border bg-background px-margin pt-stack"
           style={{ paddingBottom: typing ? 8 : clearance + 4 }}
@@ -512,13 +672,13 @@ export default function AgentScreen() {
             placeholder="Ask Sláinte"
             accessibilityLabel="Message Sláinte"
             multiline
-            editable={state === "ready"}
+            editable={state === "ready" && !current?.archived}
           />
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Send"
             accessibilityState={{ disabled: !draft.trim() || sending }}
-            disabled={!draft.trim() || sending || state !== "ready"}
+            disabled={!draft.trim() || sending || state !== "ready" || current?.archived === true}
             onPress={() => void send(draft)}
             className={`h-[44px] w-[44px] items-center justify-center rounded-full bg-primary active:opacity-80 ${draft.trim() && !sending ? "" : "opacity-40"}`}
           >
@@ -538,6 +698,17 @@ export default function AgentScreen() {
           days={days.earlier}
           viewing={showEarlier}
           links={links}
+          chats={chats}
+          chatsFailed={chatsFailed}
+          thread={thread}
+          starting={starting}
+          onNew={newChat}
+          onOpen={openChat}
+          onRename={(id, title) => change(id, { title }, "That name could not be saved")}
+          onPin={(id, pinned) => change(id, { pinned }, pinned ? "That chat could not be pinned" : "That chat could not be unpinned")}
+          onArchive={(id, archived) => change(id, { archived }, archived ? "That chat could not be archived" : "That chat could not be moved back")}
+          onDelete={removeChat}
+          onRetryChats={loadChats}
           onToday={toToday}
           onDay={toDay}
           onGo={go}

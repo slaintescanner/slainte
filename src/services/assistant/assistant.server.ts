@@ -15,6 +15,7 @@ import { AGENT_MODELS, historyContent, labelFacts, MAX_RECIPE_CARDS, RECIPE_RULE
 import { DAILY_MESSAGES, irishDay } from "./allowance";
 import { dayNotesBlock, dayOwed, irishDayStart, NOTE_DAYS, NOTE_MESSAGES, NOTE_RULES, tidyNote, todaysMessages, transcript } from "./chatDays";
 import { APP_RULES, type AppFacts, appContext, cleanSteps, type SentSteps } from "./appContext";
+import { type ChatStore, originalChat } from "./chatStore.server";
 import { PLAYBOOKS } from "./playbooks";
 import { asSection, cleanAmount, inAisleOrder, LIST_RULES, LIST_SECTION_KEYS, LIST_SHOP_IDS, sectionLabel } from "./listShape";
 import { asListShop, isPlainPick, LIST_SHOPS, type ListShop, plainPick, searchShopProducts, searchTerms } from "./shopCatalogue.server";
@@ -246,7 +247,7 @@ async function findProducts(admin: Db, query: string): Promise<{ card: ProductCa
   return found.sort((a, b) => Number(b.card.score !== null) - Number(a.card.score !== null)).slice(0, 8);
 }
 
-function toReply(row: { id: string; role: string; content: string; list: unknown; created_at: string; blocks?: unknown }): AssistantReply {
+export function toReply(row: { id: string; role: string; content: string; list: unknown; created_at: string; blocks?: unknown }): AssistantReply {
   const raw = row.list && typeof row.list === "object" ? (row.list as Record<string, unknown>) : null;
   const shop = raw ? asListShop(typeof raw["shop"] === "string" ? raw["shop"] : null) : null;
   const count = raw && typeof raw["count"] === "number" ? raw["count"] : 0;
@@ -355,14 +356,10 @@ const noteOrTimeUp = (noting: Promise<void>) => Promise.race([noting, new Promis
  * Writes the one note that stands for the chat before today: everything since the last note, filed
  * under the newest of those days. It runs beside the reply and never fails it.
  */
-async function writeDayNote(db: Db, admin: Db, userId: string, day: string, latestNote: string | null, todayStart: string): Promise<void> {
+async function writeDayNote(chat: ChatStore, day: string, latestNote: string | null, todayStart: string): Promise<void> {
   try {
-    let q = db.from("assistant_messages").select("role, content, created_at").lt("created_at", todayStart);
-    if (latestNote) {
-      const next = new Date(Date.parse(`${latestNote}T12:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
-      q = q.gte("created_at", irishDayStart(next).toISOString());
-    }
-    const { data, error } = await q.order("created_at", { ascending: false }).order("id").limit(NOTE_MESSAGES);
+    const from = latestNote ? irishDayStart(new Date(Date.parse(`${latestNote}T12:00:00Z`) + 86_400_000).toISOString().slice(0, 10)).toISOString() : null;
+    const { data, error } = await chat.span(from, todayStart, NOTE_MESSAGES);
     if (error) throw error;
     if (!data || data.length === 0) return;
     // A note that is slow is given up on and stays owed, so the recent messages keep being sent whole.
@@ -375,7 +372,7 @@ async function writeDayNote(db: Db, admin: Db, userId: string, day: string, late
     }
     const note = completed ? tidyNote(said) : "";
     if (!note) return;
-    const kept = await admin.from("assistant_day_notes").upsert({ user_id: userId, day, note }, { onConflict: "user_id,day" });
+    const kept = await chat.saveNote(day, note);
     if (kept.error) throw kept.error;
   } catch (error) {
     if (error instanceof GatewayError) console.error("[slainte] day note not written", error.code, error.httpStatus);
@@ -393,24 +390,27 @@ export async function askAssistant(
   admin: Db,
   userId: string,
   text: string,
-  opts: { v2?: boolean; recipeCards?: boolean; steps?: SentSteps | null | undefined } = {},
+  opts: { v2?: boolean; recipeCards?: boolean; steps?: SentSteps | null | undefined; chat?: ChatStore } = {},
 ): Promise<AssistantReply> {
   const v2 = opts.v2 === true;
   const recipeCards = v2 || opts.recipeCards === true;
+  // Which chat this message belongs to: the original one unless a saved conversation is named.
+  // Memory, scans, app details and the daily allowance are the person's, whichever chat they are in.
+  const chat = opts.chat ?? originalChat(db, admin, userId);
   const todayStart = irishDayStart(irishDay()).toISOString();
   const [facts, past, scans, app, notes, before] = await Promise.all([
     db.from("assistant_memories").select("fact").order("created_at", { ascending: false }).limit(MEMORY_LIMIT),
-    db.from("assistant_messages").select("role, content, blocks, created_at").order("created_at", { ascending: false }).limit(HISTORY),
+    chat.recent(HISTORY),
     scanLines(db),
     appFacts(admin, userId, opts.steps),
-    db.from("assistant_day_notes").select("day, note").order("day", { ascending: false }).limit(NOTE_DAYS),
-    db.from("assistant_messages").select("created_at").lt("created_at", todayStart).order("created_at", { ascending: false }).limit(1),
+    chat.notes(NOTE_DAYS),
+    chat.lastBefore(todayStart),
   ]);
   if (facts.error) throw facts.error;
   if (past.error) throw past.error;
   // The chat by day is an extra: if its reads fail, the reply goes ahead on the recent messages as before.
   const dayNotes = notes.error ? [] : (notes.data ?? []);
-  const owed = notes.error || before.error ? null : dayOwed(before.data?.[0]?.created_at ?? null, dayNotes[0]?.day ?? null);
+  const owed = notes.error || before.error ? null : dayOwed(before.data ?? null, dayNotes[0]?.day ?? null);
   const recent = notes.error || before.error ? (past.data ?? []) : todaysMessages(past.data ?? [], irishDay(), owed);
   const known = (facts.data ?? []).map((f) => f.fact);
 
@@ -426,11 +426,12 @@ export async function askAssistant(
   };
 
   // Chat rows are written with the server's own access, so nobody can store a reply under the assistant's name.
-  const asked = await admin.from("assistant_messages").insert({ user_id: userId, role: "user", content: text }).select("id").single();
-  if (asked.error) {
+  const asked = await chat.add({ role: "user", content: text });
+  if (asked.error || !asked.data) {
     await giveBack();
-    throw asked.error;
+    throw asked.error ?? new Error("Message not saved");
   }
+  const askedId = asked.data.id;
 
   const instructions = [
     v2 ? V2_RULES : RULES,
@@ -450,7 +451,7 @@ export async function askAssistant(
   ];
 
   // A new day: yesterday's chat is folded into a note while this reply is written.
-  const noting = owed ? writeDayNote(db, admin, userId, owed, dayNotes[0]?.day ?? null, todayStart) : Promise.resolve();
+  const noting = owed ? writeDayNote(chat, owed, dayNotes[0]?.day ?? null, todayStart) : Promise.resolve();
 
   // The shop the list was saved for: the one the person named, their usual one, else SuperValu.
   let shop: ListShop = "supervalu";
@@ -595,7 +596,7 @@ export async function askAssistant(
       reply = said;
     }
   } catch (error) {
-    await Promise.all([db.from("assistant_messages").delete().eq("id", asked.data.id), giveBack(), noteOrTimeUp(noting)]);
+    await Promise.all([chat.remove(askedId), giveBack(), noteOrTimeUp(noting)]);
     if (error instanceof GatewayError) {
       console.error("[slainte] assistant failed", error.code, error.httpStatus, error.ids);
       throw new AssistantUnavailable(error.httpStatus === 429);
@@ -605,13 +606,9 @@ export async function askAssistant(
 
   const made = listed as string | null;
   const content = tidyReply(made ?? reply) || "Sorry, I could not put an answer together for that. Try asking another way.";
-  const stored = await admin
-    .from("assistant_messages")
-    .insert({ user_id: userId, role: "assistant", content, list: saved ? { shop, count: saved } : null, blocks: blocks.length ? blocks : null })
-    .select("id, role, content, list, created_at, blocks")
-    .single();
+  const stored = await chat.add({ role: "assistant", content, list: saved ? { shop, count: saved } : null, blocks: blocks.length ? (blocks as never) : null });
   // The reply is saved first; the note only gets what is left of its time.
   await noteOrTimeUp(noting);
-  if (stored.error) throw stored.error;
+  if (stored.error || !stored.data) throw stored.error ?? new Error("Reply not saved");
   return toReply(stored.data);
 }

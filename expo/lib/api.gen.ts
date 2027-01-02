@@ -161,6 +161,32 @@ export function confirmApplePurchase(): Promise<ConfirmApplePurchaseOutput> {
   return api.post<ConfirmApplePurchaseOutput>(`/api/public/app/lifetime`);
 }
 
+export interface CreateConversationInput {}
+export interface CreateConversationOutput {
+  conversation: {
+    id: string;
+    title: string;
+    pinned: boolean;
+    archived: boolean;
+    lastMessageAt: string | null;
+    createdAt: string;
+  };
+}
+export function createConversation(input: CreateConversationInput = {}): Promise<CreateConversationOutput> {
+  return api.post<CreateConversationOutput>(`/api/public/app/assistant-chats`, input);
+}
+
+export interface DeleteConversationInput {
+  id: string;
+}
+export interface DeleteConversationOutput {
+  ok: boolean;
+}
+export function deleteConversation(input: DeleteConversationInput): Promise<DeleteConversationOutput> {
+  const { id, ...rest } = input;
+  return api.delete<DeleteConversationOutput>(`/api/public/app/assistant-chats/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
 export interface DeleteMyAccountOutput {
   ok: boolean;
 }
@@ -331,6 +357,91 @@ export interface GetAssistantChatOutput {
 }
 export function getAssistantChat(): Promise<GetAssistantChatOutput> {
   return api.get<GetAssistantChatOutput>(`/api/public/app/assistant`).then((data) => _knownEnums(data, {"props":{"messages":{"items":{"props":{"role":{"enum":["user","assistant"]}}}}}}) as GetAssistantChatOutput);
+}
+
+export interface GetConversationInput {
+  id: string;
+}
+export interface GetConversationOutput {
+  conversation: {
+    id: string;
+    title: string;
+    pinned: boolean;
+    archived: boolean;
+    lastMessageAt: string | null;
+    createdAt: string;
+  };
+  messages: {
+    id: string;
+    role: "user" | "assistant" | "__unknown__";
+    text: string;
+    list: {
+      shop: string;
+      shopName: string;
+      count: number;
+    } | null;
+    at: string;
+    blocks?: (
+      | {
+          type: "recipe";
+          title: string;
+          minutes: number;
+          servings: number;
+          ingredients: {
+            name: string;
+            quantity: number | null;
+            unit: string;
+          }[];
+          steps: string[];
+          perServing: {
+            kcal: number;
+            protein: number;
+            carbs: number;
+            fat: number;
+          };
+          source: {
+            name: string;
+            url: string;
+          } | null;
+        }
+      | {
+          type: "workout";
+          plan: {
+            name: string;
+            minutes: number;
+            equipment: string;
+            warmup: string | null;
+            /**
+             * @minItems 1
+             * @maxItems 20
+             */
+            exercises: {
+              name: string;
+              sets: number;
+              reps: string;
+              rest: string;
+              cue: string;
+            }[];
+          };
+        }
+      | {
+          type: "products";
+          items: {
+            barcode: string;
+            name: string;
+            brand: string | null;
+            score: number | null;
+            band: ("Excellent" | "Good" | "Poor" | "Bad") | null;
+            imageUrl: string | null;
+            facts: string[];
+          }[];
+        }
+    )[];
+  }[];
+}
+export function getConversation(input: GetConversationInput): Promise<GetConversationOutput> {
+  const { id, ...rest } = input;
+  return api.get<GetConversationOutput>(`/api/public/app/assistant-chats/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest))).then((data) => _knownEnums(data, {"props":{"messages":{"items":{"props":{"role":{"enum":["user","assistant"]}}}}}}) as GetConversationOutput);
 }
 
 export interface GetLifetimeOfferOutput {
@@ -607,6 +718,20 @@ export interface GetWalkSummaryOutput {
 }
 export function getWalkSummary(): Promise<GetWalkSummaryOutput> {
   return api.get<GetWalkSummaryOutput>(`/api/public/app/walk-summary`);
+}
+
+export interface ListConversationsOutput {
+  conversations: {
+    id: string;
+    title: string;
+    pinned: boolean;
+    archived: boolean;
+    lastMessageAt: string | null;
+    createdAt: string;
+  }[];
+}
+export function listConversations(): Promise<ListConversationsOutput> {
+  return api.get<ListConversationsOutput>(`/api/public/app/assistant-chats`);
 }
 
 export interface ListMyIrishWordsOutput {
@@ -1500,6 +1625,103 @@ export function sendAssistantMessage(input: SendAssistantMessageInput): Promise<
   return api.post<SendAssistantMessageOutput>(`/api/public/app/assistant`, input).then((data) => _knownEnums(data, {"props":{"reply":{"props":{"role":{"enum":["user","assistant"]}}}}}) as SendAssistantMessageOutput);
 }
 
+export interface SendConversationMessageInput {
+  id: string;
+  text: string;
+  steps?: {
+    goal: number;
+    /**
+     * @maxItems 7
+     */
+    days: {
+      day: string;
+      steps: number;
+    }[];
+  };
+  cards?: boolean;
+}
+export interface SendConversationMessageOutput {
+  reply: {
+    id: string;
+    role: "user" | "assistant" | "__unknown__";
+    text: string;
+    list: {
+      shop: string;
+      shopName: string;
+      count: number;
+    } | null;
+    at: string;
+    blocks?: (
+      | {
+          type: "recipe";
+          title: string;
+          minutes: number;
+          servings: number;
+          ingredients: {
+            name: string;
+            quantity: number | null;
+            unit: string;
+          }[];
+          steps: string[];
+          perServing: {
+            kcal: number;
+            protein: number;
+            carbs: number;
+            fat: number;
+          };
+          source: {
+            name: string;
+            url: string;
+          } | null;
+        }
+      | {
+          type: "workout";
+          plan: {
+            name: string;
+            minutes: number;
+            equipment: string;
+            warmup: string | null;
+            /**
+             * @minItems 1
+             * @maxItems 20
+             */
+            exercises: {
+              name: string;
+              sets: number;
+              reps: string;
+              rest: string;
+              cue: string;
+            }[];
+          };
+        }
+      | {
+          type: "products";
+          items: {
+            barcode: string;
+            name: string;
+            brand: string | null;
+            score: number | null;
+            band: ("Excellent" | "Good" | "Poor" | "Bad") | null;
+            imageUrl: string | null;
+            facts: string[];
+          }[];
+        }
+    )[];
+  };
+  conversation: {
+    id: string;
+    title: string;
+    pinned: boolean;
+    archived: boolean;
+    lastMessageAt: string | null;
+    createdAt: string;
+  };
+}
+export function sendConversationMessage(input: SendConversationMessageInput): Promise<SendConversationMessageOutput> {
+  const { id, ...rest } = input;
+  return api.post<SendConversationMessageOutput>(`/api/public/app/assistant-chats/${encodeURIComponent(String(id))}`, rest).then((data) => _knownEnums(data, {"props":{"reply":{"props":{"role":{"enum":["user","assistant"]}}}}}) as SendConversationMessageOutput);
+}
+
 export interface SetWalkGoalInput {
   goalM: number;
 }
@@ -1508,6 +1730,27 @@ export interface SetWalkGoalOutput {
 }
 export function setWalkGoal(input: SetWalkGoalInput): Promise<SetWalkGoalOutput> {
   return api.post<SetWalkGoalOutput>(`/api/public/app/walk-summary`, input);
+}
+
+export interface UpdateConversationInput {
+  id: string;
+  title?: string;
+  pinned?: boolean;
+  archived?: boolean;
+}
+export interface UpdateConversationOutput {
+  conversation: {
+    id: string;
+    title: string;
+    pinned: boolean;
+    archived: boolean;
+    lastMessageAt: string | null;
+    createdAt: string;
+  };
+}
+export function updateConversation(input: UpdateConversationInput): Promise<UpdateConversationOutput> {
+  const { id, ...rest } = input;
+  return api.patch<UpdateConversationOutput>(`/api/public/app/assistant-chats/${encodeURIComponent(String(id))}`, rest);
 }
 
 export interface UpdateShoppingItemInput {

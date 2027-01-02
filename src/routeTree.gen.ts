@@ -114,6 +114,7 @@ import { Route as ApiPublicScoreCardRouteImport } from './routes/api/public/scor
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as ApiPublicAppAiConsentRouteImport } from './routes/api/public/app.ai-consent'
 import { Route as ApiPublicAppAssistantRouteImport } from './routes/api/public/app.assistant'
+import { Route as ApiPublicAppAssistantChatsRouteImport } from './routes/api/public/app.assistant-chats'
 import { Route as ApiPublicAppInsightsRouteImport } from './routes/api/public/app.insights'
 import { Route as ApiPublicAppIrishWordsRouteImport } from './routes/api/public/app.irish-words'
 import { Route as ApiPublicAppLabelPhotoRouteImport } from './routes/api/public/app.label-photo'
@@ -144,6 +145,7 @@ import { Route as ApiPublicSwapsBarcodeRouteImport } from './routes/api/public/s
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
+import { Route as ApiPublicAppAssistantChatsIdRouteImport } from './routes/api/public/app.assistant-chats.$id'
 import { Route as ApiPublicAppProductBarcodeRouteImport } from './routes/api/public/app.product.$barcode'
 import { Route as ApiPublicAppRecipesIdRouteImport } from './routes/api/public/app.recipes.$id'
 import { Route as ApiPublicAppScansIdRouteImport } from './routes/api/public/app.scans.$id'
@@ -706,6 +708,12 @@ const ApiPublicAppAssistantRoute = ApiPublicAppAssistantRouteImport.update({
   path: '/api/public/app/assistant',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAppAssistantChatsRoute =
+  ApiPublicAppAssistantChatsRouteImport.update({
+    id: '/api/public/app/assistant-chats',
+    path: '/api/public/app/assistant-chats',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicAppInsightsRoute = ApiPublicAppInsightsRouteImport.update({
   id: '/api/public/app/insights',
   path: '/api/public/app/insights',
@@ -859,6 +867,12 @@ const LovableEmailTransactionalPreviewRoute =
     id: '/lovable/email/transactional/preview',
     path: '/lovable/email/transactional/preview',
     getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicAppAssistantChatsIdRoute =
+  ApiPublicAppAssistantChatsIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => ApiPublicAppAssistantChatsRoute,
   } as any)
 const ApiPublicAppProductBarcodeRoute =
   ApiPublicAppProductBarcodeRouteImport.update({
@@ -1016,6 +1030,7 @@ export interface FileRoutesByFullPath {
   '/plus/': typeof AuthenticatedPlusIndexRoute
   '/api/public/app/ai-consent': typeof ApiPublicAppAiConsentRoute
   '/api/public/app/assistant': typeof ApiPublicAppAssistantRoute
+  '/api/public/app/assistant-chats': typeof ApiPublicAppAssistantChatsRouteWithChildren
   '/api/public/app/insights': typeof ApiPublicAppInsightsRoute
   '/api/public/app/irish-words': typeof ApiPublicAppIrishWordsRoute
   '/api/public/app/label-photo': typeof ApiPublicAppLabelPhotoRoute
@@ -1046,6 +1061,7 @@ export interface FileRoutesByFullPath {
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/api/public/app/assistant-chats/$id': typeof ApiPublicAppAssistantChatsIdRoute
   '/api/public/app/product/$barcode': typeof ApiPublicAppProductBarcodeRouteWithChildren
   '/api/public/app/recipes/$id': typeof ApiPublicAppRecipesIdRoute
   '/api/public/app/scans/$id': typeof ApiPublicAppScansIdRoute
@@ -1160,6 +1176,7 @@ export interface FileRoutesByTo {
   '/plus': typeof AuthenticatedPlusIndexRoute
   '/api/public/app/ai-consent': typeof ApiPublicAppAiConsentRoute
   '/api/public/app/assistant': typeof ApiPublicAppAssistantRoute
+  '/api/public/app/assistant-chats': typeof ApiPublicAppAssistantChatsRouteWithChildren
   '/api/public/app/insights': typeof ApiPublicAppInsightsRoute
   '/api/public/app/irish-words': typeof ApiPublicAppIrishWordsRoute
   '/api/public/app/label-photo': typeof ApiPublicAppLabelPhotoRoute
@@ -1190,6 +1207,7 @@ export interface FileRoutesByTo {
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/api/public/app/assistant-chats/$id': typeof ApiPublicAppAssistantChatsIdRoute
   '/api/public/app/product/$barcode': typeof ApiPublicAppProductBarcodeRouteWithChildren
   '/api/public/app/recipes/$id': typeof ApiPublicAppRecipesIdRoute
   '/api/public/app/scans/$id': typeof ApiPublicAppScansIdRoute
@@ -1307,6 +1325,7 @@ export interface FileRoutesById {
   '/_authenticated/plus/': typeof AuthenticatedPlusIndexRoute
   '/api/public/app/ai-consent': typeof ApiPublicAppAiConsentRoute
   '/api/public/app/assistant': typeof ApiPublicAppAssistantRoute
+  '/api/public/app/assistant-chats': typeof ApiPublicAppAssistantChatsRouteWithChildren
   '/api/public/app/insights': typeof ApiPublicAppInsightsRoute
   '/api/public/app/irish-words': typeof ApiPublicAppIrishWordsRoute
   '/api/public/app/label-photo': typeof ApiPublicAppLabelPhotoRoute
@@ -1337,6 +1356,7 @@ export interface FileRoutesById {
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/api/public/app/assistant-chats/$id': typeof ApiPublicAppAssistantChatsIdRoute
   '/api/public/app/product/$barcode': typeof ApiPublicAppProductBarcodeRouteWithChildren
   '/api/public/app/recipes/$id': typeof ApiPublicAppRecipesIdRoute
   '/api/public/app/scans/$id': typeof ApiPublicAppScansIdRoute
@@ -1454,6 +1474,7 @@ export interface FileRouteTypes {
     | '/plus/'
     | '/api/public/app/ai-consent'
     | '/api/public/app/assistant'
+    | '/api/public/app/assistant-chats'
     | '/api/public/app/insights'
     | '/api/public/app/irish-words'
     | '/api/public/app/label-photo'
@@ -1484,6 +1505,7 @@ export interface FileRouteTypes {
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
+    | '/api/public/app/assistant-chats/$id'
     | '/api/public/app/product/$barcode'
     | '/api/public/app/recipes/$id'
     | '/api/public/app/scans/$id'
@@ -1598,6 +1620,7 @@ export interface FileRouteTypes {
     | '/plus'
     | '/api/public/app/ai-consent'
     | '/api/public/app/assistant'
+    | '/api/public/app/assistant-chats'
     | '/api/public/app/insights'
     | '/api/public/app/irish-words'
     | '/api/public/app/label-photo'
@@ -1628,6 +1651,7 @@ export interface FileRouteTypes {
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
+    | '/api/public/app/assistant-chats/$id'
     | '/api/public/app/product/$barcode'
     | '/api/public/app/recipes/$id'
     | '/api/public/app/scans/$id'
@@ -1744,6 +1768,7 @@ export interface FileRouteTypes {
     | '/_authenticated/plus/'
     | '/api/public/app/ai-consent'
     | '/api/public/app/assistant'
+    | '/api/public/app/assistant-chats'
     | '/api/public/app/insights'
     | '/api/public/app/irish-words'
     | '/api/public/app/label-photo'
@@ -1774,6 +1799,7 @@ export interface FileRouteTypes {
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
+    | '/api/public/app/assistant-chats/$id'
     | '/api/public/app/product/$barcode'
     | '/api/public/app/recipes/$id'
     | '/api/public/app/scans/$id'
@@ -1881,6 +1907,7 @@ export interface RootRouteChildren {
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
   ApiPublicAppAiConsentRoute: typeof ApiPublicAppAiConsentRoute
   ApiPublicAppAssistantRoute: typeof ApiPublicAppAssistantRoute
+  ApiPublicAppAssistantChatsRoute: typeof ApiPublicAppAssistantChatsRouteWithChildren
   ApiPublicAppInsightsRoute: typeof ApiPublicAppInsightsRoute
   ApiPublicAppIrishWordsRoute: typeof ApiPublicAppIrishWordsRoute
   ApiPublicAppLabelPhotoRoute: typeof ApiPublicAppLabelPhotoRoute
@@ -2652,6 +2679,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAppAssistantRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/app/assistant-chats': {
+      id: '/api/public/app/assistant-chats'
+      path: '/api/public/app/assistant-chats'
+      fullPath: '/api/public/app/assistant-chats'
+      preLoaderRoute: typeof ApiPublicAppAssistantChatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/app/insights': {
       id: '/api/public/app/insights'
       path: '/api/public/app/insights'
@@ -2862,6 +2896,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/app/assistant-chats/$id': {
+      id: '/api/public/app/assistant-chats/$id'
+      path: '/$id'
+      fullPath: '/api/public/app/assistant-chats/$id'
+      preLoaderRoute: typeof ApiPublicAppAssistantChatsIdRouteImport
+      parentRoute: typeof ApiPublicAppAssistantChatsRoute
+    }
     '/api/public/app/product/$barcode': {
       id: '/api/public/app/product/$barcode'
       path: '/api/public/app/product/$barcode'
@@ -2982,6 +3023,20 @@ const PremiumRouteChildren: PremiumRouteChildren = {
 
 const PremiumRouteWithChildren =
   PremiumRoute._addFileChildren(PremiumRouteChildren)
+
+interface ApiPublicAppAssistantChatsRouteChildren {
+  ApiPublicAppAssistantChatsIdRoute: typeof ApiPublicAppAssistantChatsIdRoute
+}
+
+const ApiPublicAppAssistantChatsRouteChildren: ApiPublicAppAssistantChatsRouteChildren =
+  {
+    ApiPublicAppAssistantChatsIdRoute: ApiPublicAppAssistantChatsIdRoute,
+  }
+
+const ApiPublicAppAssistantChatsRouteWithChildren =
+  ApiPublicAppAssistantChatsRoute._addFileChildren(
+    ApiPublicAppAssistantChatsRouteChildren,
+  )
 
 interface ApiPublicAppRecipesRouteChildren {
   ApiPublicAppRecipesIdRoute: typeof ApiPublicAppRecipesIdRoute
@@ -3174,6 +3229,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicVersionRoute: ApiPublicVersionRoute,
   ApiPublicAppAiConsentRoute: ApiPublicAppAiConsentRoute,
   ApiPublicAppAssistantRoute: ApiPublicAppAssistantRoute,
+  ApiPublicAppAssistantChatsRoute: ApiPublicAppAssistantChatsRouteWithChildren,
   ApiPublicAppInsightsRoute: ApiPublicAppInsightsRoute,
   ApiPublicAppIrishWordsRoute: ApiPublicAppIrishWordsRoute,
   ApiPublicAppLabelPhotoRoute: ApiPublicAppLabelPhotoRoute,

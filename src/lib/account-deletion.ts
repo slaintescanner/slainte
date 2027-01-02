@@ -33,7 +33,15 @@ export const DELETED_WITH_ACCOUNT: { label: string; tables: string[] }[] = [
   { label: "Recorded walks, their routes and their photos", tables: ["walk_photos", "walks"] },
   {
     label: "Ask Sláinte messages and what it remembered",
-    tables: ["assistant_messages", "assistant_memories", "assistant_day_notes", "assistant_usage"],
+    tables: [
+      "assistant_messages",
+      "assistant_memories",
+      "assistant_day_notes",
+      "assistant_usage",
+      "assistant_conversation_messages",
+      "assistant_conversation_day_notes",
+      "assistant_conversations",
+    ],
   },
   { label: "Your shopping lists", tables: [] },
   { label: "Your AI processing settings", tables: ["ai_consents"] },

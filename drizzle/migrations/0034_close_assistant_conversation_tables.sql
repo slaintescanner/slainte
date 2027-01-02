@@ -1,0 +1,2 @@
+REVOKE ALL ON public.assistant_conversations, public.assistant_conversation_messages, public.assistant_conversation_day_notes FROM anon, authenticated, PUBLIC;
+GRANT ALL ON public.assistant_conversations, public.assistant_conversation_messages, public.assistant_conversation_day_notes TO service_role;

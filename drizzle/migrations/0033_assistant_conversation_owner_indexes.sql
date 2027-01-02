@@ -1,0 +1,2 @@
+CREATE INDEX assistant_conversation_messages_owner_idx ON public.assistant_conversation_messages (conversation_id, user_id);
+CREATE INDEX assistant_conversation_day_notes_owner_idx ON public.assistant_conversation_day_notes (conversation_id, user_id);

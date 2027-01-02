@@ -68,6 +68,13 @@ export const Route = createFileRoute("/api/public/app/me")({
           if (facts.error) throw facts.error;
           const dayNotes = await supabaseAdmin.from("assistant_day_notes").delete().eq("user_id", userId);
           if (dayNotes.error) throw dayNotes.error;
+          // Saved conversations: their messages and day notes first, then the conversations themselves.
+          const threadLines = await supabaseAdmin.from("assistant_conversation_messages").delete().eq("user_id", userId);
+          if (threadLines.error) throw threadLines.error;
+          const threadNotes = await supabaseAdmin.from("assistant_conversation_day_notes").delete().eq("user_id", userId);
+          if (threadNotes.error) throw threadNotes.error;
+          const threads = await supabaseAdmin.from("assistant_conversations").delete().eq("user_id", userId);
+          if (threads.error) throw threads.error;
           const used = await supabaseAdmin.from("assistant_usage").delete().eq("user_id", userId);
           if (used.error) throw used.error;
           // The products on their lists are kept with nothing that says whose they were; the lists go.

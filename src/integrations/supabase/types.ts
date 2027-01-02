@@ -39,6 +39,151 @@ export type Database = {
         }
         Relationships: []
       }
+      assistant_conversation_day_notes: {
+        Row: {
+          conversation_id: string
+          created_at: string
+          day: string
+          note: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          conversation_id: string
+          created_at?: string
+          day: string
+          note: string
+          user_id: string
+        }
+        Update: {
+          conversation_id?: string
+          created_at?: string
+          day?: string
+          note?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "assistant_conversation_day_notes_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "assistant_conversations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "assistant_conversation_day_notes_owner_fkey"
+            columns: ["conversation_id", "user_id"]
+            isOneToOne: false
+            referencedRelation: "assistant_conversations"
+            referencedColumns: ["id", "user_id"]
+          },
+          {
+            foreignKeyName: "assistant_conversation_day_notes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      assistant_conversation_messages: {
+        Row: {
+          blocks: Json | null
+          content: string
+          conversation_id: string
+          created_at: string
+          id: string
+          list: Json | null
+          role: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          blocks?: Json | null
+          content: string
+          conversation_id: string
+          created_at?: string
+          id?: string
+          list?: Json | null
+          role: string
+          user_id: string
+        }
+        Update: {
+          blocks?: Json | null
+          content?: string
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          list?: Json | null
+          role?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "assistant_conversation_messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "assistant_conversations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "assistant_conversation_messages_owner_fkey"
+            columns: ["conversation_id", "user_id"]
+            isOneToOne: false
+            referencedRelation: "assistant_conversations"
+            referencedColumns: ["id", "user_id"]
+          },
+          {
+            foreignKeyName: "assistant_conversation_messages_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      assistant_conversations: {
+        Row: {
+          archived_at: string | null
+          created_at: string
+          id: string
+          last_message_at: string | null
+          named: boolean
+          pinned_at: string | null
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          created_at?: string
+          id?: string
+          last_message_at?: string | null
+          named?: boolean
+          pinned_at?: string | null
+          title?: string
+          user_id: string
+        }
+        Update: {
+          archived_at?: string | null
+          created_at?: string
+          id?: string
+          last_message_at?: string | null
+          named?: boolean
+          pinned_at?: string | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "assistant_conversations_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       assistant_day_notes: {
         Row: {
           created_at: string
