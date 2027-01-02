@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { ActivityIndicator, FlatList, Pressable, Text, useWindowDimensions, View } from "react-native";
@@ -251,6 +252,14 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
             >
               <Text className="text-[15px] font-bold text-primary">Clear</Text>
             </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Hide this list"
+              onPress={() => setShown(false)}
+              className="min-h-[44px] min-w-[44px] items-end justify-center active:opacity-60"
+            >
+              <SymbolView {...symbolProps("xmark", { android: "close" })} tintColor={c.mutedForeground} size={16} />
+            </Pressable>
           </View>
           <FlatList
             data={rows}
@@ -329,8 +338,15 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
       ) : null}
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`Your list, ${waiting.length} to add. ${shown ? "Hide" : "Show"}`}
-        onPress={() => setShown((v) => !v)}
+        testID="jump-to-list"
+        accessibilityLabel={`Jump to list, ${waiting.length} left`}
+        onPress={() => {
+          setShown(false);
+          const href = { pathname: "/plus/list/[shop]", params: { shop: shopId } } as const;
+          // Opened from the list page: go back to it rather than stacking a second copy.
+          if (startOpen) router.dismissTo(href);
+          else router.push(href);
+        }}
         className="absolute left-[16px] min-h-[48px] flex-row items-center gap-stack rounded-full bg-primary px-[18px] active:opacity-80"
         style={{ bottom: bottom + 8, ...shadow }}
       >
@@ -340,7 +356,7 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
           <SymbolView {...symbolProps("list.bullet", { android: "format_list_bulleted" })} tintColor={c.primaryForeground} size={18} />
         )}
         <Text className="text-[15px] font-extrabold text-primary-foreground" style={{ fontVariant: ["tabular-nums"] }}>
-          {`List ${waiting.length}`}
+          Jump to list
         </Text>
       </Pressable>
     </>
