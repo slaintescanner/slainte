@@ -1,0 +1,1 @@
+ALTER TABLE public.shopping_list_items ADD COLUMN section text, ADD COLUMN amount text;

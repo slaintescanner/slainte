@@ -183,6 +183,13 @@
       "when": 1798889542949,
       "tag": "0025_ai_consents_switch",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1798890940641,
+      "tag": "0026_shopping_list_sections",
+      "breakpoints": true
     }
   ]
 }

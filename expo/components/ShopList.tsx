@@ -14,6 +14,7 @@ import {
   addToTrolleyScript,
   sameShopProduct,
   shopProductId,
+  TROLLEY_ON,
   TROLLEY_SHOPS,
   type TrolleyNotice,
   trolleyPill,
@@ -42,7 +43,8 @@ type Props = {
 const PATIENCE_MS = 25000;
 
 /**
- * The agent's shopping list inside the shop. "Fill trolley" opens each product on the shop's own
+ * The agent's shopping list inside the shop. With the helper off (TROLLEY_ON), a tap opens the item in
+ * the shop and ticks it off. With it on, "Fill trolley" opens each product on the shop's own
  * site and presses the shop's own Add button, one at a time, and stops the moment the shop asks
  * for anything, such as signing in. It never goes near checkout or payment.
  */
@@ -55,10 +57,12 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
   const { items: all, refresh } = useShoppingList();
   const items = all.filter((i) => i.shop === shopId);
   const waiting = items.filter((i) => i.status === "pending");
-  const fillable = waiting.filter((i) => shopProductId(i.url) !== null);
+  const helper = TROLLEY_ON && TROLLEY_SHOPS.has(shopId);
+  const fillable = helper ? waiting.filter((i) => shopProductId(i.url) !== null) : [];
   const { height } = useWindowDimensions();
   // Products Sláinte can add come first, then the ones to pick, then what is already done.
-  const rank = (i: ShoppingItem) => (i.status === "added" ? 3 : i.status === "failed" ? 2 : shopProductId(i.url) === null ? 1 : 0);
+  // Without the helper the list keeps its aisle order, with what is done at the bottom.
+  const rank = (i: ShoppingItem) => (i.status === "added" ? 3 : i.status === "failed" ? 2 : helper && shopProductId(i.url) === null ? 1 : 0);
   const rows = [...items].sort((a, b) => rank(a) - rank(b));
   const picks = waiting.length - fillable.length;
   const [shown, setShown] = useState(startOpen);
@@ -147,7 +151,6 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
   }));
 
   if (items.length === 0) return null;
-  const helper = TROLLEY_SHOPS.has(shopId);
   const pill = notice ? trolleyPill(notice, shopName) : null;
   const act = () => {
     if (pill?.action === "stop") return stop(null);
@@ -230,6 +233,8 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
               <Text className="text-[13px] text-muted-foreground">
                 {waiting.length === 0
                   ? "All done"
+                  : !helper
+                    ? `${waiting.length} of ${items.length} left. Tap one to find it.`
                   : [fillable.length > 0 ? `${fillable.length} ready to add` : null, picks > 0 ? `${picks} to pick yourself` : null]
                       .filter(Boolean)
                       .join(", ")}
@@ -253,7 +258,9 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
             style={{ maxHeight: Math.max(232, Math.round(height * 0.42)) }}
             renderItem={({ item }) => {
               const active = filling && job.current?.item.id === item.id;
-              const look = shopProductId(item.url) === null;
+              const search = shopProductId(item.url) === null;
+              // With no helper to add it, a tap opens the item and ticks it off, product page or search.
+              const look = search || !helper;
               return (
                 <Pressable
                   accessibilityRole="button"
@@ -274,8 +281,8 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
                   ) : (
                     <SymbolView
                       {...symbolProps(
-                        item.status === "added" ? "checkmark.circle" : look ? "magnifyingglass" : item.status === "failed" ? "xmark.circle" : "plus.circle",
-                        { android: item.status === "added" ? "check_circle" : look ? "search" : item.status === "failed" ? "cancel" : "add_circle" },
+                        item.status === "added" ? "checkmark.circle" : search ? "magnifyingglass" : item.status === "failed" ? "xmark.circle" : helper ? "plus.circle" : "circle",
+                        { android: item.status === "added" ? "check_circle" : search ? "search" : item.status === "failed" ? "cancel" : helper ? "add_circle" : "radio_button_unchecked" },
                       )}
                       tintColor={item.status === "added" ? c.primary : c.mutedForeground}
                       size={22}
@@ -284,9 +291,9 @@ export const ShopList = forwardRef<ShopListHandle, Props>(function ShopList(
                   <ProductThumb uri={item.imageUrl} size={44} />
                   <View className="flex-1">
                     <Text numberOfLines={2} className="text-[15px] font-semibold text-foreground" style={{ lineHeight: 20 }}>
-                      {item.name}
+                      {item.amount ? `${item.name}, ${item.amount}` : item.name}
                     </Text>
-                    {look && item.status !== "added" ? (
+                    {search && item.status !== "added" ? (
                       <Text className="text-[13px] text-muted-foreground">Tap to pick one in {shopName}</Text>
                     ) : item.status === "failed" ? (
                       <Text className="text-[13px] text-muted-foreground">No Add button on its page. Tap to look.</Text>

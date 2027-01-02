@@ -26,6 +26,10 @@ export const ShoppingItem = z.object({
   /** The product's own page in that shop. */
   url: z.string(),
   status: z.enum(["pending", "added", "failed"]),
+  /** The aisle the item is in, as shown: "Fruit and veg". Items arrive in aisle order. */
+  section: z.string().nullable(),
+  /** How much to get, such as "500 g". */
+  amount: z.string().nullable(),
 });
 
 /** Step counts the phone reads from its own sensor and sends with a message so the agent can answer about them. Never stored. */

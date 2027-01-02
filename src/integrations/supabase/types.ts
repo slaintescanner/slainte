@@ -1829,12 +1829,14 @@ export type Database = {
       }
       shopping_list_items: {
         Row: {
+          amount: string | null
           brand: string | null
           created_at: string
           id: string
           image_url: string | null
           name: string
           score: number | null
+          section: string | null
           shop: string
           status: string
           url: string
@@ -1842,24 +1844,28 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          amount?: string | null
           brand?: string | null
           created_at?: string
           id?: string
           image_url?: string | null
           name: string
           score?: number | null
+          section?: string | null
           shop: string
           status?: string
           url: string
           user_id?: string
         }
         Update: {
+          amount?: string | null
           brand?: string | null
           created_at?: string
           id?: string
           image_url?: string | null
           name?: string
           score?: number | null
+          section?: string | null
           shop?: string
           status?: string
           url?: string

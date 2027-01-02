@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { MembersOnly } from "@/components/nura/members-only";
 import { DAILY_LIMIT_NOTE } from "@/services/assistant/allowance";
+import { asListShop, LIST_SHOP_IDS, LIST_SHOPS } from "@/services/assistant/listShape";
 import { clearAssistantChat, getAssistantChat, sendAssistantMessage, type AssistantReply } from "@/utils/assistant.functions";
 
 const TEXT = "AI Shopping Assistance";
@@ -136,7 +137,7 @@ function Chat() {
                 {m.text}
                 {m.list ? (
                   <p className="mt-3 text-sm font-bold text-primary">
-                    Saved to your {m.list.shopName} list. Open {m.list.shopName} in the Sláinte phone app to fill your trolley.
+                    Saved to your {m.list.shopName} list. Open {m.list.shopName} in the Sláinte phone app to shop from it.
                   </p>
                 ) : null}
               </div>
@@ -154,21 +155,35 @@ function Chat() {
         </div>
       )}
 
-      {items.length > 0 ? (
-        <div className="mt-6 rounded-3xl border border-border bg-background p-4">
-          <h2 className="text-sm font-extrabold text-primary">Your SuperValu list</h2>
-          <ul className="mt-2 divide-y divide-border">
-            {items.map((i) => (
-              <li key={i.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-2 text-sm">
-                <a href={i.url} target="_blank" rel="noreferrer" className="min-w-0 truncate font-semibold text-foreground underline-offset-2 hover:underline">
-                  {[i.brand, i.name].filter(Boolean).join(" ")}
-                </a>
-                <span className="shrink-0 font-extrabold tabular-nums text-primary">{i.score ?? ""}</span>
-              </li>
+      {LIST_SHOP_IDS.map((shop) => {
+        const mine = items.filter((i) => asListShop(i.shop) === shop);
+        if (mine.length === 0) return null;
+        // Items arrive in aisle order, so each new aisle name starts a group.
+        const aisles = [...new Set(mine.map((i) => i.section ?? "Other"))];
+        return (
+          <div key={shop} className="mt-6 rounded-3xl border border-border bg-background p-4">
+            <h2 className="text-sm font-extrabold text-primary">Your {LIST_SHOPS[shop].name} list</h2>
+            {aisles.map((aisle) => (
+              <div key={aisle}>
+                {aisles.length > 1 ? <h3 className="mt-4 text-xs font-bold uppercase tracking-wide text-muted-foreground">{aisle}</h3> : null}
+                <ul className="mt-1 divide-y divide-border">
+                  {mine
+                    .filter((i) => (i.section ?? "Other") === aisle)
+                    .map((i) => (
+                      <li key={i.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-2 text-sm">
+                        <a href={i.url} target="_blank" rel="noreferrer" className="min-w-0 truncate font-semibold text-foreground underline-offset-2 hover:underline">
+                          {[i.brand, i.name].filter(Boolean).join(" ")}
+                          {i.amount ? <span className="font-normal text-muted-foreground">, {i.amount}</span> : null}
+                        </a>
+                        <span className="shrink-0 font-extrabold tabular-nums text-primary">{i.score ?? ""}</span>
+                      </li>
+                    ))}
+                </ul>
+              </div>
             ))}
-          </ul>
-        </div>
-      ) : null}
+          </div>
+        );
+      })}
 
       {problem ? <p className="mt-4 text-center text-sm text-destructive">{problem}</p> : null}
 

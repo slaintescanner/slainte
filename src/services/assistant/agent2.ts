@@ -7,6 +7,7 @@ import { AgentBlock } from "@/lib/api-schemas/agent-blocks";
 import { WorkoutPlan } from "@/lib/api-schemas/training";
 
 import { APP_RULES } from "./appContext";
+import { LIST_RULES } from "./listShape";
 
 /** Keep prior cards in the conversation so follow-ups edit the plan the person actually saw. */
 export function historyContent(message: { role: string; content: string; blocks?: unknown }, v2: boolean): string {
@@ -66,8 +67,7 @@ Memory
 - When the person states a lasting fact about themselves (diet, allergy, goal, age, height, weight, activity, equipment, injuries, household size, budget, usual shop, foods they avoid or love), call remember with one short sentence. If it corrects something you remember, say the new fact in full. Do not store one-off requests.
 
 Shopping lists
-- Lists can be saved for SuperValu only at the moment, because that is the shop whose product pages Sláinte holds. If they name another shop, say so in a few words and offer SuperValu; never swap shops silently.
-- Call search_shop once per item, then save_shopping_list once with every item. Never drop an item for having no result or no score.
+${LIST_RULES}
 
 This is guidance, never medical advice. Say so in a few words only when you give calorie numbers or a training plan.
 

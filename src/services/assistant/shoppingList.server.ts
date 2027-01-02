@@ -4,13 +4,17 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { bandFor } from "@/services/score/thresholds";
 
+import { inAisleOrder, sectionLabel } from "./listShape";
 import { isPlainPick, type ListShop, type ShopPick } from "./shopCatalogue.server";
 
 type Db = SupabaseClient<Database>;
-const COLUMNS = "id, shop, name, brand, score, image_url, url, status";
+const COLUMNS = "id, shop, name, brand, score, image_url, url, status, section, amount";
 export const LIST_LIMIT = 40;
 
-type Row = { id: string; shop: string; name: string; brand: string | null; score: number | null; image_url: string | null; url: string; status: string };
+type Row = { id: string; shop: string; name: string; brand: string | null; score: number | null; image_url: string | null; url: string; status: string; section: string | null; amount: string | null };
+
+/** A pick with its place on the list: the aisle it is in and how much to get. */
+export type ListPick = ShopPick & { section?: string | null; amount?: string | null };
 
 export type ShoppingListItem = {
   id: string;
@@ -22,6 +26,10 @@ export type ShoppingListItem = {
   imageUrl: string | null;
   url: string;
   status: "pending" | "added" | "failed";
+  /** The aisle, as the list shows it, such as "Fruit and veg". Null on items saved before lists had aisles. */
+  section: string | null;
+  /** How much to get, such as "500 g". */
+  amount: string | null;
 };
 
 function toItem(row: Row): ShoppingListItem {
@@ -36,17 +44,20 @@ function toItem(row: Row): ShoppingListItem {
     imageUrl: row.image_url,
     url: row.url,
     status: row.status === "added" ? "added" : row.status === "failed" ? "failed" : "pending",
+    section: sectionLabel(row.section),
+    amount: row.amount,
   };
 }
 
 export async function listShoppingItems(db: Db) {
   const { data, error } = await db.from("shopping_list_items").select(COLUMNS).order("created_at").order("id").limit(200);
   if (error) throw error;
-  return (data ?? []).map(toItem);
+  // In the order a shopper walks the aisles, so every screen can group the list as it comes.
+  return inAisleOrder(data ?? []).map(toItem);
 }
 
 /** Puts the picks on the shop's list as still to add. Returns how many products now wait there. */
-export async function saveShoppingPicks(db: Db, userId: string, shop: ListShop, picks: ShopPick[], replace: boolean): Promise<number> {
+export async function saveShoppingPicks(db: Db, userId: string, shop: ListShop, picks: ListPick[], replace: boolean): Promise<number> {
   // Two searches can return the same product, and one save cannot write the same page twice.
   const seen = new Set<string>();
   picks = picks.filter((p) => (seen.has(p.url) ? false : (seen.add(p.url), true)));
@@ -65,6 +76,8 @@ export async function saveShoppingPicks(db: Db, userId: string, shop: ListShop, 
         image_url: p.imageUrl,
         url: p.url,
         status: "pending",
+        section: p.section ?? null,
+        amount: p.amount ?? null,
       })),
       { onConflict: "user_id,shop,url" },
     );

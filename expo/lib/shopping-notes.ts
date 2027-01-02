@@ -1,8 +1,25 @@
-type Item = { id: string; shop: string; status: string };
+type Item = { id: string; shop: string; status: string; section?: string | null };
+
+export type NoteAisle<T extends Item> = { /** Null when the whole list has no aisles. */ title: string | null; items: T[]; left: number };
+
+/**
+ * One list under its aisles. Items arrive in aisle order, so the aisles keep the order a shopper
+ * walks them; an aisle that is all ticked off sinks below the ones still to do.
+ */
+export function noteAisles<T extends Item>(items: readonly T[]): NoteAisle<T>[] {
+  const plain = items.every((i) => !i.section);
+  const titles = [...new Set(items.map((i) => i.section ?? null))];
+  const aisles = titles.map((title) => {
+    const mine = items.filter((i) => (i.section ?? null) === title);
+    const todo = mine.filter((i) => i.status !== "added");
+    return { title: plain ? null : (title ?? "Other"), items: [...todo, ...mine.filter((i) => i.status === "added")], left: todo.length };
+  });
+  return [...aisles.filter((a) => a.left > 0), ...aisles.filter((a) => a.left === 0)];
+}
 
 export type ShopNote<T extends Item> = { shop: string; name: string; /** Whether Sláinte can open this shop. */ opens: boolean; items: T[]; left: number };
 
-/** The saved lists as one note per shop, in the order My Shops shows them; ticked items sink to the bottom. */
+/** The saved lists as one note per shop, in the order My Shops shows them, each in the order it was sent. */
 /** `shops` are the ones Sláinte opens, passed in so this rule carries no logos. */
 export function shopNotes<T extends Item>(items: readonly T[], shops: readonly { id: string; name: string }[]): ShopNote<T>[] {
   const order = shops.map((s) => s.id);
@@ -14,7 +31,7 @@ export function shopNotes<T extends Item>(items: readonly T[], shops: readonly {
       shop,
       name: known?.name ?? shop.charAt(0).toUpperCase() + shop.slice(1),
       opens: Boolean(known),
-      items: [...mine.filter((i) => i.status !== "added"), ...mine.filter((i) => i.status === "added")],
+      items: mine,
       left: mine.filter((i) => i.status !== "added").length,
     };
   });

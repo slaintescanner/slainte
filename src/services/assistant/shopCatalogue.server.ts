@@ -1,20 +1,16 @@
 /**
  * Products Sláinte has read off a shop's own website, searched by name for the agent's shopping
- * lists. Each one carries its page in that shop, and is scored by the same code as a scanned
+ * lists. A shop with none read yet simply finds nothing, and its list carries plain names. Each one carries its page in that shop, and is scored by the same code as a scanned
  * label, so a list never states a score the product page would not.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import type { Database } from "@/integrations/supabase/types";
-import { shopSearchUrl } from "@/services/products/shopPage";
+import { shopPageKey, shopSearchUrl } from "@/services/products/shopPage";
 
-/** Shops whose product pages Sláinte holds, so a list can be filled there. */
-export const LIST_SHOPS = { supervalu: { name: "SuperValu", host: "shop.supervalu.ie" } } as const;
-export type ListShop = keyof typeof LIST_SHOPS;
+import { asListShop, LIST_SHOPS, type ListShop } from "./listShape";
 
-export function asListShop(value: string | null | undefined): ListShop | null {
-  return value === "supervalu" ? value : null;
-}
+export { asListShop, LIST_SHOPS, type ListShop };
 
 export type ShopPick = {
   name: string;
@@ -38,9 +34,9 @@ export function plainPick(shop: ListShop, name: string): ShopPick | null {
   return { name: clean.charAt(0).toUpperCase() + clean.slice(1), brand: null, score: null, kind: "food", imageUrl: null, url: shopSearchUrl(shop, query) };
 }
 
-/** True for a list item that is a name to look for, not a product page. */
+/** True for a list item that is a name to look for, not a product page, in any of the shops. */
 export function isPlainPick(url: string): boolean {
-  return /\/results\?q=/.test(url);
+  return shopPageKey(url) === null;
 }
 
 /** Scored products first, best score down, then the ones with a page but no score. */

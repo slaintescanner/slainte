@@ -28,6 +28,9 @@ export function trolleyReport(data: string): TrolleyReport | null {
   }
 }
 
+/** Fill trolley is switched off for now (owner, 2 Jan 2027): the list opens each item for the shopper instead. */
+export const TROLLEY_ON = false;
+
 /** Shops the helper knows the Add button of. */
 export const TROLLEY_SHOPS: ReadonlySet<string> = new Set(["supervalu"]);
 
