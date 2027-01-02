@@ -6578,7 +6578,7 @@
     "src/services/aiConsent.server.ts": "sha256:9c45f2fb4d19b0723723a9091815370ba6ef7b88b4bf9d21c5a368cec648a7e6",
     "src/services/applePurchase.server.ts": "sha256:9258c3be2bd7bffbbbe4ec68ecbf9f732ce166fc017152753d7be018a822b1f5",
     "src/services/applePurchase.ts": "sha256:4fe30c2691129ad48c371b80d9e203773e73d42c9696e3e9c388be1a71a5697e",
-    "src/services/assistant/assistant.server.ts": "sha256:3993de4bf3d0223a38873b27a403845d97e0f0d1364456b80c3f5487556467b7",
+    "src/services/assistant/assistant.server.ts": "sha256:9a899f72585f626d10b5ff9c0561588b2c0bc57f6f5ae8a98945e6e207acccd8",
     "src/services/assistant/shoppingList.server.ts": "sha256:bcd266a12c82a61b6cd2f1be91fcb4db84467201a813a58736ed70a737d1cd95",
     "src/services/insights.server.ts": "sha256:b80404fd2107de1dc45ab2c0524792a31b1781f94347bd6ba4311c39c3542d75",
     "src/services/membership.server.ts": "sha256:88aa345e7bf0eb383b1e4417f6f92dcc01c3f215c964c69bacb18a029930c71d",
