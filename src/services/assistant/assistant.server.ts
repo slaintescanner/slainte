@@ -13,6 +13,7 @@ import { AgentBlock } from "@/lib/api-schemas/agent-blocks";
 
 import { AGENT_MODELS, historyContent, labelFacts, recipeBlock, V2_RULES, V2_TOOLS, workoutBlock } from "./agent2";
 import { DAILY_MESSAGES, irishDay } from "./allowance";
+import { dayNotesBlock, dayOwed, irishDayStart, NOTE_DAYS, NOTE_MESSAGES, NOTE_RULES, tidyNote, todaysMessages, transcript } from "./chatDays";
 import { APP_RULES, type AppFacts, appContext, cleanSteps, type SentSteps } from "./appContext";
 import { PLAYBOOKS } from "./playbooks";
 import { asSection, cleanAmount, inAisleOrder, LIST_RULES, LIST_SECTION_KEYS, LIST_SHOP_IDS, sectionLabel } from "./listShape";
@@ -273,6 +274,9 @@ export async function assistantHistory(db: Db): Promise<AssistantReply[]> {
 export async function clearAssistant(db: Db, userId: string, memory: boolean) {
   const chat = await db.from("assistant_messages").delete().eq("user_id", userId);
   if (chat.error) throw chat.error;
+  // The notes of earlier days are made from the chat, so they go with it.
+  const notes = await db.from("assistant_day_notes").delete().eq("user_id", userId);
+  if (notes.error) throw notes.error;
   if (!memory) return;
   const facts = await db.from("assistant_memories").delete().eq("user_id", userId);
   if (facts.error) throw facts.error;
@@ -343,17 +347,55 @@ async function appFacts(admin: Db, userId: string, sent: SentSteps | null | unde
 
 type Call = { call_id: string; name: string; arguments: string };
 
+/**
+ * Writes the one note that stands for the chat before today: everything since the last note, filed
+ * under the newest of those days. It runs beside the reply and never fails it.
+ */
+async function writeDayNote(db: Db, admin: Db, userId: string, day: string, latestNote: string | null, todayStart: string): Promise<void> {
+  try {
+    let q = db.from("assistant_messages").select("role, content, created_at").lt("created_at", todayStart);
+    if (latestNote) {
+      const next = new Date(Date.parse(`${latestNote}T12:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+      q = q.gte("created_at", irishDayStart(next).toISOString());
+    }
+    const { data, error } = await q.order("created_at", { ascending: false }).order("id").limit(NOTE_MESSAGES);
+    if (error) throw error;
+    if (!data || data.length === 0) return;
+    const stream = await streamResponse({ model: AGENT_MODELS.light, instructions: NOTE_RULES, input: transcript([...data].reverse()), reasoning: { effort: "low" } });
+    let said = "";
+    let completed = false;
+    for await (const event of stream) {
+      if (event.type === "response.output_text.delta") said += event.delta;
+      else if (event.type === "response.completed") completed = true;
+    }
+    const note = completed ? tidyNote(said) : "";
+    if (!note) return;
+    const kept = await admin.from("assistant_day_notes").upsert({ user_id: userId, day, note }, { onConflict: "user_id,day" });
+    if (kept.error) throw kept.error;
+  } catch (error) {
+    if (error instanceof GatewayError) console.error("[slainte] day note not written", error.code, error.httpStatus);
+    else console.error("[slainte] day note not written", error instanceof Error ? error.message : "unknown");
+  }
+}
+
 /** `v2` turns on Agent 2.0 (its voice, product lookups and cards); the route sets it for admins only. */
 export async function askAssistant(db: Db, admin: Db, userId: string, text: string, opts: { v2?: boolean; steps?: SentSteps | null | undefined } = {}): Promise<AssistantReply> {
   const v2 = opts.v2 === true;
-  const [facts, past, scans, app] = await Promise.all([
+  const todayStart = irishDayStart(irishDay()).toISOString();
+  const [facts, past, scans, app, notes, before] = await Promise.all([
     db.from("assistant_memories").select("fact").order("created_at", { ascending: false }).limit(MEMORY_LIMIT),
-    db.from("assistant_messages").select("role, content, blocks").order("created_at", { ascending: false }).limit(HISTORY),
+    db.from("assistant_messages").select("role, content, blocks, created_at").order("created_at", { ascending: false }).limit(HISTORY),
     scanLines(db),
     appFacts(admin, userId, opts.steps),
+    db.from("assistant_day_notes").select("day, note").order("day", { ascending: false }).limit(NOTE_DAYS),
+    db.from("assistant_messages").select("created_at").lt("created_at", todayStart).order("created_at", { ascending: false }).limit(1),
   ]);
   if (facts.error) throw facts.error;
   if (past.error) throw past.error;
+  // The chat by day is an extra: if its reads fail, the reply goes ahead on the recent messages as before.
+  const dayNotes = notes.error ? [] : (notes.data ?? []);
+  const owed = notes.error || before.error ? null : dayOwed(before.data?.[0]?.created_at ?? null, dayNotes[0]?.day ?? null);
+  const recent = notes.error || before.error ? (past.data ?? []) : todaysMessages(past.data ?? [], irishDay(), owed);
   const known = (facts.data ?? []).map((f) => f.fact);
 
   // Counted before anything is asked of the model, in one step, so two sends at once cannot share the last message.
@@ -379,12 +421,18 @@ export async function askAssistant(db: Db, admin: Db, userId: string, text: stri
     `What you remember about this person:\n${known.length ? known.map((f) => `- ${f}`).join("\n") : "Nothing yet."}`,
     `Their most recent scans with Sláinte Scores:\n${scans.length ? scans.join("\n") : "No scans yet."}`,
     appContext(app),
-  ].join("\n\n");
+    dayNotesBlock(dayNotes),
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 
   const input: unknown[] = [
-    ...(past.data ?? []).reverse().map((m) => ({ role: m.role === "user" ? ("user" as const) : ("assistant" as const), content: historyContent(m, v2) })),
+    ...[...recent].reverse().map((m) => ({ role: m.role === "user" ? ("user" as const) : ("assistant" as const), content: historyContent(m, v2) })),
     { role: "user" as const, content: text },
   ];
+
+  // A new day: yesterday's chat is folded into a note while this reply is written.
+  const noting = owed ? writeDayNote(db, admin, userId, owed, dayNotes[0]?.day ?? null, todayStart) : Promise.resolve();
 
   // The shop the list was saved for: the one the person named, their usual one, else SuperValu.
   let shop: ListShop = "supervalu";
@@ -529,7 +577,7 @@ export async function askAssistant(db: Db, admin: Db, userId: string, text: stri
       reply = said;
     }
   } catch (error) {
-    await Promise.all([db.from("assistant_messages").delete().eq("id", asked.data.id), giveBack()]);
+    await Promise.all([db.from("assistant_messages").delete().eq("id", asked.data.id), giveBack(), noting]);
     if (error instanceof GatewayError) {
       console.error("[slainte] assistant failed", error.code, error.httpStatus, error.ids);
       throw new AssistantUnavailable(error.httpStatus === 429);
@@ -537,6 +585,7 @@ export async function askAssistant(db: Db, admin: Db, userId: string, text: stri
     throw error;
   }
 
+  await noting;
   const made = listed as string | null;
   const content = tidyReply(made ?? reply) || "Sorry, I could not put an answer together for that. Try asking another way.";
   const stored = await admin

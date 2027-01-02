@@ -3,21 +3,23 @@ import { SymbolView } from "expo-symbols";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { BackHandler, Linking, Pressable, Text, TextInput, View } from "react-native";
 
+import { ActivityDisc } from "@/components/ActivityDisc";
 import { MemberNote, MemberScreen } from "@/components/MemberScreen";
 import { CalendarSignature } from "@/components/walk/parts";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
+import { ACTIVITIES, activityOf, monthStats, wash } from "@/lib/activity";
 import { addTraining, deleteTraining, listTraining, type ListTrainingOutput, updateTraining } from "@/lib/api.gen";
 import { monthGrid, shiftMonth, shortSteps } from "@/lib/calendar-rule";
 import { success, tick } from "@/lib/haptics";
 import { useStepDays } from "@/lib/step-days";
 import { dayKey } from "@/lib/steps-rule";
 import { symbolProps } from "@/lib/symbols";
-import { hairline, useThemeColors } from "@/lib/theme";
+import { hairline, useAppColorScheme, useThemeColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 import { showVideoIdeas, VIDEO_IDEAS, youtubeSearchUrl } from "@/lib/video-ideas";
 import { planWorkout } from "@/lib/agent-cards";
-import { type WorkoutKind, WORKOUTS, workoutFor } from "@/lib/workouts";
+import { WORKOUTS, workoutFor } from "@/lib/workouts";
 
 type Entry = ListTrainingOutput["entries"][number];
 
@@ -29,22 +31,25 @@ type Load = { status: "loading" } | { status: "failed" } | { status: "ready" };
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
-// One colour per kind of day, each with its dark pair; rest stays quiet.
-// `done` is the solid version a finished workout takes in a calendar cell.
-const KIND: Record<WorkoutKind, { box: string; ink: string; doneBox: string; doneInk: string }> = {
-  upper: { box: "bg-[#48bb54]/15", ink: "text-[#1f7a2c] dark:text-[#8be093]", doneBox: "bg-[#48bb54]", doneInk: "text-[#0f3527]" },
-  lower: { box: "bg-[#3b82f6]/15", ink: "text-[#1d4ed8] dark:text-[#93c5fd]", doneBox: "bg-[#1d4ed8] dark:bg-[#93c5fd]", doneInk: "text-white dark:text-[#0b1f4d]" },
-  conditioning: { box: "bg-[#fa8615]/15", ink: "text-[#a85300] dark:text-[#ffb46b]", doneBox: "bg-[#fa8615]", doneInk: "text-[#3d1e00]" },
-  rest: { box: "bg-muted", ink: "text-muted-foreground", doneBox: "bg-muted-foreground", doneInk: "text-background" },
-};
 type Status = "planned" | "completed" | "skipped";
 
-/** A pill small enough for a calendar cell. A finished workout is solid, a planned one tinted, a skipped one struck through. */
-function CellPill({ label, box, ink, struck }: { label: string; box: string; ink: string; struck?: boolean }) {
+/** The day's steps, small enough for a calendar cell; solid once the daily goal is met. */
+function StepsPill({ steps, met }: { steps: number; met: boolean }) {
   return (
-    <View className={cn("w-full rounded-[6px] px-[3px] py-[2px]", box)}>
-      <Text numberOfLines={1} ellipsizeMode="clip" className={cn("text-center text-[11px] font-bold", ink, struck ? "line-through opacity-60" : "")} style={{ lineHeight: 14 }}>
-        {label}
+    <View className={cn("rounded-full px-[5px] py-[1px]", met ? "bg-primary" : "bg-primary/15")}>
+      <Text numberOfLines={1} className={cn("text-center text-[11px] font-bold", met ? "text-primary-foreground" : "text-primary")} style={{ lineHeight: 14, fontVariant: ["tabular-nums"] }}>
+        {shortSteps(steps)}
+      </Text>
+    </View>
+  );
+}
+
+function StatRow({ label, value, first }: { label: string; value: number; first?: boolean }) {
+  return (
+    <View className="min-h-[44px] flex-row items-center border-border" style={{ borderTopWidth: first ? 0 : hairline }}>
+      <Text className="flex-1 text-[17px] text-foreground">{label}</Text>
+      <Text className="text-[17px] font-bold text-foreground" style={{ fontVariant: ["tabular-nums"] }}>
+        {value}
       </Text>
     </View>
   );
@@ -57,6 +62,7 @@ function longDay(key: string) {
 
 function Calendar() {
   const c = useThemeColors();
+  const dark = useAppColorScheme() === "dark";
   const toast = useToast();
   const today = dayKey(new Date());
   const [page, setPage] = useState(() => ({ year: new Date().getFullYear(), month: new Date().getMonth() }));
@@ -66,6 +72,7 @@ function Calendar() {
   // Whether anything has ever been put on the calendar, on any date; unknown until the server says.
   const [started, setStarted] = useState<boolean | undefined>(undefined);
   const [open, setOpen] = useState<string | null>(null);
+  const [statsOpen, setStatsOpen] = useState(false);
   // A tapped day opens full size in place of the month; the back arrow returns to the month.
   const [zoomed, setZoomed] = useState(false);
   useEffect(() => {
@@ -160,6 +167,16 @@ function Calendar() {
       });
   };
 
+  // This month's training by kind, for the key above the days and the stats under them.
+  const stats = useMemo(
+    () =>
+      monthStats(
+        entries.map((e) => ({ day: e.day, status: e.status, activity: activityOf(entryWorkout(e)) })),
+        `${page.year}-${String(page.month + 1).padStart(2, "0")}`,
+      ),
+    [entries, page],
+  );
+
   const title = new Date(page.year, page.month, 1).toLocaleDateString("en-IE", { month: "long", year: "numeric" });
   const dayEntries = byDay.get(selected) ?? [];
   const daySteps = stepDays[selected];
@@ -168,72 +185,124 @@ function Calendar() {
     <View>
       {zoomed ? null : (
       <View>
-      {/* Month, with the arrows either side. */}
-      <View className="mx-margin mb-item flex-row items-center gap-stack">
-        <Pressable accessibilityRole="button" accessibilityLabel="Previous month" onPress={() => move(-1)} className="h-[44px] w-[44px] items-center justify-center rounded-full bg-card active:bg-secondary">
-          <SymbolView {...symbolProps("chevron.left", { android: "chevron_left" })} tintColor={c.primary} size={18} />
-        </Pressable>
-        <Text accessibilityRole="header" className="flex-1 text-center text-[20px] font-extrabold text-foreground">
-          {title}
-        </Text>
-        <Pressable accessibilityRole="button" accessibilityLabel="Next month" onPress={() => move(1)} className="h-[44px] w-[44px] items-center justify-center rounded-full bg-card active:bg-secondary">
-          <SymbolView {...symbolProps("chevron.right", { android: "chevron_right" })} tintColor={c.primary} size={18} />
-        </Pressable>
-      </View>
+      {/* One card: the month with its arrows, the key to this month's colours, then the days. */}
+      <View className="mx-margin mb-item rounded-card bg-card px-[10px] pb-[12px] pt-[6px]">
+        <View className="flex-row items-center">
+          <Pressable accessibilityRole="button" accessibilityLabel="Previous month" onPress={() => move(-1)} className="h-[44px] w-[44px] items-center justify-center rounded-full active:bg-secondary">
+            <SymbolView {...symbolProps("chevron.left", { android: "chevron_left", weight: "bold" })} tintColor={c.foreground} size={18} />
+          </Pressable>
+          <Text accessibilityRole="header" className="flex-1 text-center text-[20px] font-extrabold text-foreground">
+            {title}
+          </Text>
+          <Pressable accessibilityRole="button" accessibilityLabel="Next month" onPress={() => move(1)} className="h-[44px] w-[44px] items-center justify-center rounded-full active:bg-secondary">
+            <SymbolView {...symbolProps("chevron.right", { android: "chevron_right", weight: "bold" })} tintColor={c.foreground} size={18} />
+          </Pressable>
+        </View>
 
-      <View className="mx-margin mb-item overflow-hidden rounded-card bg-card">
-        <View className="flex-row border-border" style={{ borderBottomWidth: hairline }}>
+        {stats.byActivity.length > 0 ? (
+          <View testID="calendar-key" className="flex-row flex-wrap justify-center gap-x-inset gap-y-stack px-[6px] pb-stack pt-inline">
+            {stats.byActivity.map(({ activity }) => (
+              <View key={activity} className="flex-row items-center gap-[6px]">
+                <ActivityDisc activity={activity} size={22} />
+                <Text className="text-[15px] font-semibold text-foreground">{ACTIVITIES[activity].label}</Text>
+              </View>
+            ))}
+          </View>
+        ) : null}
+
+        <View className="flex-row gap-[4px]">
           {WEEKDAYS.map((d) => (
             <Text key={d} className="flex-1 py-[8px] text-center text-[13px] font-semibold text-muted-foreground">
               {d}
             </Text>
           ))}
         </View>
-        {weeks.map((week, w) => (
-          <View key={week[0]?.key ?? w} className="flex-row border-border" style={{ borderBottomWidth: w === weeks.length - 1 ? 0 : hairline }}>
-            {week.map((d) => {
-              const list = byDay.get(d.key) ?? [];
-              const steps = stepDays[d.key];
-              const isToday = d.key === today;
-              const isSelected = d.key === selected;
-              const spoken = [
-                longDay(d.key),
-                steps !== undefined ? `${steps.toLocaleString("en-IE")} steps` : null,
-                ...list.map((e) => `${entryWorkout(e).name}, ${e.status}`),
-              ].filter(Boolean);
-              return (
-                <Pressable
-                  key={d.key}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: isSelected }}
-                  accessibilityLabel={spoken.join(". ")}
-                  onPress={() => {
-                    tick();
-                    setSelected(d.key);
-                    setZoomed(true);
-                  }}
-                  className={cn("min-h-[78px] flex-1 items-center gap-[2px] px-[2px] py-[4px] active:bg-secondary", isSelected ? "bg-secondary" : "", d.inMonth ? "" : "opacity-40")}
-                >
-                  <View className={cn("h-[24px] w-[24px] items-center justify-center rounded-full", isToday ? "bg-primary" : "")}>
-                    <Text className={cn("text-[13px] font-bold", isToday ? "text-primary-foreground" : "text-foreground")} style={{ fontVariant: ["tabular-nums"] }}>
+        <View className="gap-[4px]">
+          {weeks.map((week, w) => (
+            <View key={week[0]?.key ?? w} className="flex-row gap-[4px]">
+              {week.map((d) => {
+                // Days either side of the month are left blank, so the month reads on its own.
+                if (!d.inMonth) return <View key={d.key} className="flex-1" />;
+                const list = byDay.get(d.key) ?? [];
+                const steps = stepDays[d.key];
+                const isToday = d.key === today;
+                // The day takes the colour of its first workout that was not skipped.
+                const lead = list.find((e) => e.status !== "skipped");
+                const look = lead ? ACTIVITIES[activityOf(entryWorkout(lead))] : undefined;
+                const spoken = [
+                  longDay(d.key),
+                  isToday ? "today" : null,
+                  steps !== undefined ? `${steps.toLocaleString("en-IE")} steps` : null,
+                  ...list.map((e) => `${entryWorkout(e).name}, ${e.status}`),
+                ].filter(Boolean);
+                return (
+                  <Pressable
+                    key={d.key}
+                    testID={`day-${d.key}`}
+                    accessibilityRole="button"
+                    accessibilityLabel={spoken.join(". ")}
+                    onPress={() => {
+                      tick();
+                      setSelected(d.key);
+                      setZoomed(true);
+                    }}
+                    className={cn("min-h-[74px] flex-1 items-center gap-[3px] rounded-[14px] px-[1px] py-[6px] active:opacity-70", look ? "" : "bg-muted")}
+                    style={[look ? { backgroundColor: wash(look.color) } : undefined, isToday ? { borderWidth: 1.5, borderColor: c.primary } : undefined]}
+                  >
+                    <Text
+                      className={cn("text-[15px]", isToday || look ? "font-extrabold" : "font-medium", look ? "" : "text-foreground")}
+                      style={[{ fontVariant: ["tabular-nums"], lineHeight: 18 }, look ? { color: dark ? look.inkDark : look.ink } : undefined]}
+                    >
                       {d.day}
                     </Text>
-                  </View>
-                  {/* The day's steps, from the step counter; solid once the daily goal is met. */}
-                  {steps !== undefined ? (
-                    <CellPill label={shortSteps(steps)} box={steps >= goal ? "bg-primary" : "bg-primary/15"} ink={steps >= goal ? "text-primary-foreground" : "text-primary"} />
-                  ) : null}
-                  {list.slice(0, 2).map((e) => {
-                    const w2 = entryWorkout(e);
-                    const done = e.status === "completed";
-                    return <CellPill key={e.id} label={w2.tiny} box={done ? KIND[w2.kind].doneBox : KIND[w2.kind].box} ink={done ? KIND[w2.kind].doneInk : KIND[w2.kind].ink} struck={e.status === "skipped"} />;
-                  })}
-                  {list.length > 2 ? <Text className="text-[11px] font-semibold text-muted-foreground">+{list.length - 2}</Text> : null}
-                </Pressable>
-              );
-            })}
+                    {list.length > 0 ? (
+                      <View className="flex-row items-center gap-[2px]">
+                        {list.slice(0, list.length > 2 ? 1 : 2).map((e) => (
+                          <ActivityDisc key={e.id} activity={activityOf(entryWorkout(e))} size={20} state={e.status === "completed" ? "solid" : e.status === "skipped" ? "skipped" : "planned"} />
+                        ))}
+                        {list.length > 2 ? <Text className="text-[11px] font-bold text-muted-foreground">+{list.length - 1}</Text> : null}
+                      </View>
+                    ) : null}
+                    {steps !== undefined ? <StepsPill steps={steps} met={steps >= goal} /> : null}
+                  </Pressable>
+                );
+              })}
+            </View>
+          ))}
+        </View>
+      </View>
+
+      {/* The month's sums, folded away until asked for. */}
+      <View className="mx-margin mb-item overflow-hidden rounded-card bg-card">
+        <Pressable
+          testID="calendar-stats"
+          accessibilityRole="button"
+          accessibilityState={{ expanded: statsOpen }}
+          onPress={() => {
+            tick();
+            setStatsOpen((v) => !v);
+          }}
+          className="min-h-[56px] flex-row items-center px-inset active:bg-secondary"
+        >
+          <Text className="flex-1 text-[20px] font-extrabold text-foreground">Stats</Text>
+          <SymbolView {...symbolProps(statsOpen ? "chevron.up" : "chevron.down")} tintColor={c.mutedForeground} size={18} />
+        </Pressable>
+        {statsOpen ? (
+          <View className="px-inset pb-stack">
+            <StatRow label="Workouts done" value={stats.done} first />
+            <StatRow label="Days trained" value={stats.daysTrained} />
+            <StatRow label="Still planned" value={stats.planned} />
+            {stats.byActivity.map(({ activity, count }) => (
+              <View key={activity} className="min-h-[44px] flex-row items-center gap-item border-border" style={{ borderTopWidth: hairline }}>
+                <ActivityDisc activity={activity} size={28} />
+                <Text className="flex-1 text-[17px] text-foreground">{ACTIVITIES[activity].label}</Text>
+                <Text className="text-[17px] font-bold text-foreground" style={{ fontVariant: ["tabular-nums"] }}>
+                  {count}
+                </Text>
+              </View>
+            ))}
           </View>
-        ))}
+        ) : null}
       </View>
 
       {selected !== today || page.month !== new Date().getMonth() || page.year !== new Date().getFullYear() ? (
@@ -298,15 +367,18 @@ function Calendar() {
         const done = entry.status === "completed";
         const skipped = entry.status === "skipped";
         const shown = open === entry.id;
+        const activity = activityOf(w);
+        const look = ACTIVITIES[activity];
         return (
           <View key={entry.id} className="mx-margin mb-item gap-item rounded-card bg-card p-inset">
             <View className="flex-row items-center gap-item">
-              <View className={cn("rounded-full px-[10px] py-[4px]", KIND[w.kind].box)}>
-                <Text className={cn("text-[13px] font-bold", KIND[w.kind].ink)}>{done ? "Completed" : skipped ? "Skipped" : "Planned"}</Text>
+              <ActivityDisc activity={activity} size={40} state={done ? "solid" : skipped ? "skipped" : "planned"} />
+              <View className="flex-1">
+                <Text className={cn("text-[17px] font-bold text-foreground", skipped ? "line-through opacity-60" : "")}>{w.name}</Text>
+                <Text className="text-[13px] font-semibold" style={{ color: skipped ? c.mutedForeground : dark ? look.inkDark : look.ink }}>
+                  {`${look.label}, ${done ? "done" : skipped ? "skipped" : "planned"}`}
+                </Text>
               </View>
-              <Text className={cn("flex-1 text-[17px] font-bold text-foreground", skipped ? "line-through opacity-60" : "")} numberOfLines={2}>
-                {w.name}
-              </Text>
               <Pressable accessibilityRole="button" accessibilityLabel={`Remove ${w.name}`} onPress={() => remove(entry)} className="h-[44px] w-[44px] items-center justify-center rounded-full active:bg-secondary">
                 <SymbolView {...symbolProps("trash", { android: "delete" })} tintColor={c.mutedForeground} size={18} />
               </Pressable>
@@ -375,13 +447,17 @@ function Calendar() {
         {WORKOUTS.map((w) => (
           <Pressable
             key={w.id}
+            testID={`add-${w.id}`}
             accessibilityRole="button"
             accessibilityLabel={`Add ${w.name}`}
             onPress={() => add(w.id)}
-            className={cn("min-h-[44px] flex-row items-center gap-inline rounded-full px-[14px] active:opacity-70", KIND[w.kind].box)}
+            className="min-h-[60px] flex-row items-center gap-[10px] rounded-[18px] border-border bg-card px-[12px] py-[10px] active:bg-secondary"
+            style={{ borderWidth: hairline, flexBasis: "47%", flexGrow: 1 }}
           >
-            <SymbolView {...symbolProps("plus", { android: "add" })} tintColor={c.mutedForeground} size={14} />
-            <Text className={cn("text-[15px] font-bold", KIND[w.kind].ink)}>{w.name}</Text>
+            <ActivityDisc activity={activityOf(w)} size={36} />
+            <Text className="flex-1 text-[16px] font-semibold text-foreground" style={{ lineHeight: 20 }}>
+              {w.name}
+            </Text>
           </Pressable>
         ))}
       </View>

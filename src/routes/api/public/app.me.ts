@@ -63,6 +63,8 @@ export const Route = createFileRoute("/api/public/app/me")({
           if (chat.error) throw chat.error;
           const facts = await supabaseAdmin.from("assistant_memories").delete().eq("user_id", userId);
           if (facts.error) throw facts.error;
+          const dayNotes = await supabaseAdmin.from("assistant_day_notes").delete().eq("user_id", userId);
+          if (dayNotes.error) throw dayNotes.error;
           const used = await supabaseAdmin.from("assistant_usage").delete().eq("user_id", userId);
           if (used.error) throw used.error;
           // The products on their lists are kept with nothing that says whose they were; the lists go.

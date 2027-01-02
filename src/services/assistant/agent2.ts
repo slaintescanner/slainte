@@ -21,7 +21,7 @@ export function historyContent(message: { role: string; content: string; blocks?
 }
 
 /** Which model answers. Kept in one place so routing can change without touching the agent. */
-export const AGENT_MODELS = { classic: "openai/gpt-6-astra", everyday: "openai/gpt-6.1-terra" } as const;
+export const AGENT_MODELS = { classic: "openai/gpt-6-astra", everyday: "openai/gpt-6.1-terra", light: "openai/gpt-5.6-luna" } as const;
 
 export const V2_RULES = `You are the assistant inside Sláinte, an Irish app that scores food, supplements and personal care products out of 100 from their labels (Excellent, Good, Poor, Bad). You help one person with food, shopping, cooking and training.
 

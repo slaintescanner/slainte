@@ -39,6 +39,28 @@ export type Database = {
         }
         Relationships: []
       }
+      assistant_day_notes: {
+        Row: {
+          created_at: string
+          day: string
+          note: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          day: string
+          note: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          day?: string
+          note?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       assistant_memories: {
         Row: {
           created_at: string

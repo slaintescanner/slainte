@@ -75,6 +75,9 @@ export const WORKOUTS: Workout[] = [
   { id: "run", name: "Run", tiny: "Run", kind: "conditioning", exercises: [] },
   { id: "run-5k", name: "5k Steps", tiny: "5k", kind: "conditioning", exercises: [] },
   { id: "steps-10k", name: "10k Steps", tiny: "10k", kind: "conditioning", exercises: [] },
+  { id: "cycle", name: "Cycling", tiny: "Cycle", kind: "conditioning", exercises: [] },
+  { id: "walk", name: "Walk", tiny: "Walk", kind: "conditioning", exercises: [] },
+  { id: "sport", name: "Sport", tiny: "Sport", kind: "conditioning", exercises: [] },
 ];
 
 /** A workout saved by a newer build still shows, by its id, on a build that does not know it. */

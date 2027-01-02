@@ -1,6 +1,6 @@
 import { router, useFocusEffect } from "expo-router";
 import { SymbolView } from "expo-symbols";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
@@ -28,6 +28,7 @@ import {
   type GetAssistantChatOutput,
   sendAssistantMessage,
 } from "@/lib/api.gen";
+import { type ChatRow, chatRows } from "@/lib/chat-days";
 import { readable } from "@/lib/layout";
 import { refreshShoppingList } from "@/lib/shopping-list";
 import { shopById } from "@/lib/shops";
@@ -105,7 +106,10 @@ export default function AgentScreen() {
   const [limited, setLimited] = useState(false);
   const [clearing, setClearing] = useState(false);
   const [typing, setTyping] = useState(false);
-  const list = useRef<FlatListType<Message>>(null);
+  // The chat opens on today; earlier days wait behind one tap.
+  const [showEarlier, setShowEarlier] = useState(false);
+  const { rows, earlier } = useMemo(() => chatRows(messages, new Date(), showEarlier), [messages, showEarlier]);
+  const list = useRef<FlatListType<ChatRow<Message>>>(null);
 
   const load = useCallback(() => {
     setState("loading");
@@ -188,6 +192,7 @@ export default function AgentScreen() {
     setClearing(false);
     const before = messages;
     setMessages([]);
+    setShowEarlier(false);
     clearAssistantChat({ memory }).catch(() => {
       setMessages(before);
       setProblem("The chat could not be cleared.");
@@ -301,6 +306,15 @@ export default function AgentScreen() {
       </View>
     );
 
+  const header =
+    state === "ready" && earlier > 0 ? (
+      <View className="items-center px-margin pb-item">
+        <Button testID="chat-earlier" variant="ghost" onPress={() => setShowEarlier((v) => !v)}>
+          {showEarlier ? "Hide earlier days" : "Show earlier days"}
+        </Button>
+      </View>
+    ) : undefined;
+
   const footer = (
     <View>
       {sending ? (
@@ -336,9 +350,18 @@ export default function AgentScreen() {
         {top}
         <FlatList
           ref={list}
-          data={messages}
-          keyExtractor={(m) => m.id}
-          renderItem={({ item }) => <Bubble message={item} onAsk={(text) => void send(text)} />}
+          data={rows}
+          keyExtractor={(r) => r.id}
+          renderItem={({ item }) =>
+            item.kind === "day" ? (
+              <Text accessibilityRole="header" className="px-margin pb-inline pt-item text-center text-[13px] font-semibold text-muted-foreground">
+                {item.label}
+              </Text>
+            ) : (
+              <Bubble message={item.message} onAsk={(text) => void send(text)} />
+            )
+          }
+          ListHeaderComponent={header}
           ListEmptyComponent={empty}
           ListFooterComponent={footer}
           keyboardShouldPersistTaps="handled"
