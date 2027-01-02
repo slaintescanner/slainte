@@ -8407,7 +8407,7 @@
     "src/routes/api/public/app.ai-consent.ts": "sha256:1fcbc3b00970468e9dd5ee7609b58ee26ef9b18e402427780b61b5813cd1a30e",
     "src/routes/api/public/app.assistant-chats.$id.ts": "sha256:9aaa4e79500454995dcf86f67080275dca996a80ab2df304f78b231057bf235f",
     "src/routes/api/public/app.assistant-chats.ts": "sha256:591c3cb3717ad6c5944d939a3a8f352622ded7258165a7cab1cf575ac842549f",
-    "src/routes/api/public/app.assistant.ts": "sha256:b8fdca9ff64fa5f37a682750090eaf4907ba06ce7093b82d10e297a7228b8710",
+    "src/routes/api/public/app.assistant.ts": "sha256:6e3cbd763a6db34b708f485aee8bc7feed5b4a234e52e38861bfb6fd204d9543",
     "src/routes/api/public/app.insights.ts": "sha256:60ad8035d9b674980ef4d90f7411e8483874ea0100946e618af8268023804f6b",
     "src/routes/api/public/app.irish-words.ts": "sha256:a7409f11b48e28250fc65e862724ac4b3b8cd9f5828aa6a397b41fd25e5de717",
     "src/routes/api/public/app.label-photo.ts": "sha256:ff11760b74c4c38f0b8b6bab8e5c4ad7d4540fc6ec7747e79bcedfb9f3fc5e92",
