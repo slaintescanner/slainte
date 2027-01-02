@@ -347,6 +347,10 @@ async function appFacts(admin: Db, userId: string, sent: SentSteps | null | unde
 
 type Call = { call_id: string; name: string; arguments: string };
 
+/** The longest a day note may take; past it the reply goes without it. */
+const NOTE_WAIT_MS = 8000;
+const noteOrTimeUp = (noting: Promise<void>) => Promise.race([noting, new Promise<void>((done) => setTimeout(done, NOTE_WAIT_MS + 500))]);
+
 /**
  * Writes the one note that stands for the chat before today: everything since the last note, filed
  * under the newest of those days. It runs beside the reply and never fails it.
@@ -361,7 +365,8 @@ async function writeDayNote(db: Db, admin: Db, userId: string, day: string, late
     const { data, error } = await q.order("created_at", { ascending: false }).order("id").limit(NOTE_MESSAGES);
     if (error) throw error;
     if (!data || data.length === 0) return;
-    const stream = await streamResponse({ model: AGENT_MODELS.light, instructions: NOTE_RULES, input: transcript([...data].reverse()), reasoning: { effort: "low" } });
+    // A note that is slow is given up on and stays owed, so the recent messages keep being sent whole.
+    const stream = await streamResponse({ model: AGENT_MODELS.light, instructions: NOTE_RULES, input: transcript([...data].reverse()), reasoning: { effort: "low" } }, { signal: AbortSignal.timeout(NOTE_WAIT_MS) });
     let said = "";
     let completed = false;
     for await (const event of stream) {
@@ -577,7 +582,7 @@ export async function askAssistant(db: Db, admin: Db, userId: string, text: stri
       reply = said;
     }
   } catch (error) {
-    await Promise.all([db.from("assistant_messages").delete().eq("id", asked.data.id), giveBack(), noting]);
+    await Promise.all([db.from("assistant_messages").delete().eq("id", asked.data.id), giveBack(), noteOrTimeUp(noting)]);
     if (error instanceof GatewayError) {
       console.error("[slainte] assistant failed", error.code, error.httpStatus, error.ids);
       throw new AssistantUnavailable(error.httpStatus === 429);
@@ -585,7 +590,6 @@ export async function askAssistant(db: Db, admin: Db, userId: string, text: stri
     throw error;
   }
 
-  await noting;
   const made = listed as string | null;
   const content = tidyReply(made ?? reply) || "Sorry, I could not put an answer together for that. Try asking another way.";
   const stored = await admin
@@ -593,6 +597,8 @@ export async function askAssistant(db: Db, admin: Db, userId: string, text: stri
     .insert({ user_id: userId, role: "assistant", content, list: saved ? { shop, count: saved } : null, blocks: blocks.length ? blocks : null })
     .select("id, role, content, list, created_at, blocks")
     .single();
+  // The reply is saved first; the note only gets what is left of its time.
+  await noteOrTimeUp(noting);
   if (stored.error) throw stored.error;
   return toReply(stored.data);
 }

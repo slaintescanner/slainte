@@ -1,10 +1,11 @@
 import { Image } from "expo-image";
 import { SymbolView } from "expo-symbols";
 import { router, useFocusEffect } from "expo-router";
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 
 import { ScreenTitle } from "@/components/ScreenTitle";
+import { tick } from "@/lib/haptics";
 import { bandColor, bandInk } from "@/lib/bands";
 import { readable } from "@/lib/layout";
 import { siteLabel } from "@/lib/shop-address";
@@ -12,7 +13,7 @@ import { useShoppingList, waitingIn } from "@/lib/shopping-list";
 import { SHOPS } from "@/lib/shops";
 import { symbolProps } from "@/lib/symbols";
 import { useTabInsets } from "@/lib/tab-insets";
-import { useThemeColors } from "@/lib/theme";
+import { hairline, useThemeColors } from "@/lib/theme";
 
 const ROWS = [SHOPS.slice(0, 2), SHOPS.slice(2, 4), SHOPS.slice(4, 6)];
 const PLATE = { width: 120, height: 44 };
@@ -22,6 +23,7 @@ export default function ShopsScreen() {
   const pad = useTabInsets();
   const c = useThemeColors();
   const { items, refresh } = useShoppingList();
+  const [menu, setMenu] = useState(false);
   useFocusEffect(
     useCallback(() => {
       refresh();
@@ -38,6 +40,44 @@ export default function ShopsScreen() {
       }}
     >
       <ScreenTitle title="My Shops" lead="Your usual shops, inside Sláinte." />
+      {/* The menu sits beside the title, out of the way of the shops. */}
+      <Pressable
+        testID="shops-menu"
+        accessibilityRole="button"
+        accessibilityLabel="Menu"
+        accessibilityState={{ expanded: menu }}
+        onPress={() => {
+          tick();
+          setMenu((v) => !v);
+        }}
+        className="absolute right-[12px] h-[44px] w-[44px] items-center justify-center rounded-full active:bg-secondary"
+        style={{ top: pad.top + 28, zIndex: 3 }}
+      >
+        <SymbolView {...symbolProps("line.3.horizontal", { android: "menu", weight: "semibold" })} tintColor={c.primary} size={24} />
+      </Pressable>
+      {menu ? (
+        <>
+          {/* A tap anywhere else puts the menu away. */}
+          <Pressable accessibilityLabel="Close the menu" onPress={() => setMenu(false)} className="absolute bottom-0 left-0 right-0 top-0" style={{ zIndex: 2 }} />
+          <View
+            className="absolute right-margin min-w-[220px] overflow-hidden rounded-[18px] border-border bg-card"
+            style={{ top: pad.top + 76, zIndex: 4, borderWidth: hairline, boxShadow: "0 8px 24px rgba(0,0,0,0.14)" }}
+          >
+            <Pressable
+              testID="shops-menu-lists"
+              accessibilityRole="button"
+              onPress={() => {
+                setMenu(false);
+                router.push("/plus/lists");
+              }}
+              className="min-h-[52px] flex-row items-center gap-item px-inset active:bg-secondary"
+            >
+              <SymbolView {...symbolProps("list.bullet", { android: "format_list_bulleted" })} tintColor={c.primary} size={20} />
+              <Text className="flex-1 text-[17px] font-semibold text-foreground">Shopping lists</Text>
+            </Pressable>
+          </View>
+        </>
+      ) : null}
       <View className="mx-margin gap-item">
         {ROWS.map((row) => (
           <View key={row[0].name} className="flex-row gap-item">
