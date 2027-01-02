@@ -179,6 +179,17 @@ export function deleteMyScan(input: DeleteMyScanInput): Promise<DeleteMyScanOutp
   return api.delete<DeleteMyScanOutput>(`/api/public/app/scans/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
+export interface DeleteRecipeInput {
+  id: string;
+}
+export interface DeleteRecipeOutput {
+  ok: boolean;
+}
+export function deleteRecipe(input: DeleteRecipeInput): Promise<DeleteRecipeOutput> {
+  const { id, ...rest } = input;
+  return api.delete<DeleteRecipeOutput>(`/api/public/app/recipes/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
 export interface DeleteTrainingInput {
   id: string;
 }
@@ -691,6 +702,35 @@ export function listMyWalks(): Promise<ListMyWalksOutput> {
   return api.get<ListMyWalksOutput>(`/api/public/app/walks`);
 }
 
+export interface ListRecipesOutput {
+  recipes: {
+    title: string;
+    minutes: number;
+    servings: number;
+    ingredients: {
+      name: string;
+      quantity: number | null;
+      unit: string;
+    }[];
+    steps: string[];
+    perServing: {
+      kcal: number;
+      protein: number;
+      carbs: number;
+      fat: number;
+    };
+    source: {
+      name: string;
+      url: string;
+    } | null;
+    id: string;
+    savedAt: string;
+  }[];
+}
+export function listRecipes(): Promise<ListRecipesOutput> {
+  return api.get<ListRecipesOutput>(`/api/public/app/recipes`);
+}
+
 export interface ListShoppingItemsOutput {
   items: {
     id: string;
@@ -868,6 +908,64 @@ export interface SaveMyTargetsOutput {
 }
 export function saveMyTargets(input: SaveMyTargetsInput): Promise<SaveMyTargetsOutput> {
   return api.put<SaveMyTargetsOutput>(`/api/public/app/targets`, input);
+}
+
+export interface SaveRecipeInput {
+  title: string;
+  minutes: number;
+  servings: number;
+  /**
+   * @minItems 1
+   * @maxItems 30
+   */
+  ingredients: {
+    name: string;
+    quantity: number | null;
+    unit: string;
+  }[];
+  /**
+   * @minItems 1
+   * @maxItems 10
+   */
+  steps: string[];
+  perServing: {
+    kcal: number;
+    protein: number;
+    carbs: number;
+    fat: number;
+  };
+  source: {
+    name: string;
+    url: string;
+  } | null;
+}
+export interface SaveRecipeOutput {
+  recipe: {
+    title: string;
+    minutes: number;
+    servings: number;
+    ingredients: {
+      name: string;
+      quantity: number | null;
+      unit: string;
+    }[];
+    steps: string[];
+    perServing: {
+      kcal: number;
+      protein: number;
+      carbs: number;
+      fat: number;
+    };
+    source: {
+      name: string;
+      url: string;
+    } | null;
+    id: string;
+    savedAt: string;
+  };
+}
+export function saveRecipe(input: SaveRecipeInput): Promise<SaveRecipeOutput> {
+  return api.post<SaveRecipeOutput>(`/api/public/app/recipes`, input);
 }
 
 export interface SaveWalkInput {
@@ -1327,6 +1425,7 @@ export interface SendAssistantMessageInput {
       steps: number;
     }[];
   };
+  cards?: boolean;
 }
 export interface SendAssistantMessageOutput {
   reply: {

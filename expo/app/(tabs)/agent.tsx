@@ -165,7 +165,8 @@ export default function AgentScreen() {
     try {
       // This week's steps go along, when the step counter is on, so the answer uses the real count.
       const steps = await stepsForAgent();
-      const { reply } = await sendAssistantMessage(steps ? { text: said, steps } : { text: said });
+      // `cards` tells the agent this build shows recipe cards, so a recipe comes as one that can be kept.
+      const { reply } = await sendAssistantMessage(steps ? { text: said, steps, cards: true } : { text: said, cards: true });
       setMessages((m) => [...m, reply]);
       if (reply.list) refreshShoppingList();
     } catch (error) {

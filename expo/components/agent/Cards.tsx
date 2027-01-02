@@ -1,12 +1,14 @@
 import { router } from "expo-router";
 import { SymbolView } from "expo-symbols";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Linking, Pressable, Text, View } from "react-native";
 
 import { ProductThumb } from "@/components/ProductRow";
 import { Button } from "@/components/ui/Button";
 import { amountText, comingDays, planLine } from "@/lib/agent-cards";
 import { addTraining, type GetAssistantChatOutput } from "@/lib/api.gen";
+import { keepRecipe, type RecipeDetails, recipeKey, useRecipeBook } from "@/lib/recipe-book";
+import { useToast } from "@/components/ui/Toast";
 import { bandColor, bandLabel } from "@/lib/bands";
 import { success } from "@/lib/haptics";
 import { symbolProps } from "@/lib/symbols";
@@ -64,8 +66,51 @@ function Stepper({ value, onChange }: { value: number; onChange: (next: number) 
   );
 }
 
-/** A recipe: servings that rescale the amounts, ingredients to tick off, the steps, and the figures per serving. */
-function RecipeCard({ recipe, onAsk }: { recipe: Recipe; onAsk: Ask }) {
+/** Under a recipe: keeps it in the recipe book, then becomes the way into the book. */
+function KeepRecipe({ recipe }: { recipe: RecipeDetails }) {
+  const toast = useToast();
+  const { recipes, loaded, refresh } = useRecipeBook();
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    if (!loaded) refresh();
+  }, [loaded, refresh]);
+  const key = recipeKey(recipe.title);
+  const kept = recipes.some((r) => recipeKey(r.title) === key);
+  if (kept) {
+    return (
+      <Button testID="recipe-kept" variant="tinted" className="min-h-[48px] rounded-full" onPress={() => router.push("/plus/recipes")}>
+        In your recipe book. Open it
+      </Button>
+    );
+  }
+  return (
+    <Button
+      testID="recipe-keep"
+      variant="tinted"
+      className="min-h-[48px] rounded-full"
+      accessibilityState={{ busy }}
+      disabled={busy}
+      onPress={() => {
+        setBusy(true);
+        keepRecipe(recipe)
+          .then(() => {
+            success();
+            toast.show({ message: "Added to your recipe book", symbol: "book" });
+          })
+          .catch(() => toast.show({ message: "That recipe could not be added. Try again." }))
+          .finally(() => setBusy(false));
+      }}
+    >
+      {busy ? "Adding" : "Add to recipe book"}
+    </Button>
+  );
+}
+
+/**
+ * A recipe: servings that rescale the amounts, ingredients to tick off, the steps, and the figures per serving.
+ * In the chat it can be kept in the recipe book and sent to a shopping list; the book shows it with `saved`.
+ */
+export function RecipeCard({ recipe, onAsk, saved = false }: { recipe: RecipeDetails; onAsk?: Ask | undefined; saved?: boolean }) {
   const c = useThemeColors();
   const [servings, setServings] = useState(recipe.servings);
   const [have, setHave] = useState<Set<number>>(new Set());
@@ -73,13 +118,15 @@ function RecipeCard({ recipe, onAsk }: { recipe: Recipe; onAsk: Ask }) {
   const m = recipe.perServing;
   const needed = recipe.ingredients.filter((_, i) => !have.has(i)).map((i) => i.name);
   return (
-    <View className={CARD}>
-      <View className="gap-inline">
-        <Text accessibilityRole="header" className={TITLE}>
-          {recipe.title}
-        </Text>
-        <Text className="text-[15px] text-muted-foreground">{`${recipe.minutes} minutes`}</Text>
-      </View>
+    <View className={saved ? "gap-item" : CARD}>
+      {saved ? null : (
+        <View className="gap-inline">
+          <Text accessibilityRole="header" className={TITLE}>
+            {recipe.title}
+          </Text>
+          <Text className="text-[15px] text-muted-foreground">{`${recipe.minutes} minutes`}</Text>
+        </View>
+      )}
       <Stepper value={servings} onChange={setServings} />
       <View className="gap-inline">
         <View className="flex-row gap-stack">
@@ -144,14 +191,17 @@ function RecipeCard({ recipe, onAsk }: { recipe: Recipe; onAsk: Ask }) {
         </Pressable>
       ) : null}
 
-      <Button
-        className="rounded-full"
-        accessibilityState={{ disabled: needed.length === 0 }}
-        disabled={needed.length === 0}
-        onPress={() => onAsk(`Add these to my SuperValu list for ${recipe.title}: ${needed.join(", ")}`)}
-      >
-        {needed.length === recipe.ingredients.length ? "Add ingredients to my list" : `Add the ${needed.length} I need to my list`}
-      </Button>
+      {onAsk ? (
+        <Button
+          className="rounded-full"
+          accessibilityState={{ disabled: needed.length === 0 }}
+          disabled={needed.length === 0}
+          onPress={() => onAsk(`Add these to my SuperValu list for ${recipe.title}: ${needed.join(", ")}`)}
+        >
+          {needed.length === recipe.ingredients.length ? "Add ingredients to my list" : `Add the ${needed.length} I need to my list`}
+        </Button>
+      ) : null}
+      {saved ? null : <KeepRecipe recipe={recipe} />}
     </View>
   );
 }
@@ -319,13 +369,18 @@ function ProductsCard({ products }: { products: Products }) {
   );
 }
 
+/** The recipe on a card, without the card's own type, as the recipe book keeps it. */
+function recipeOf({ type: _type, ...recipe }: Recipe): RecipeDetails {
+  return recipe;
+}
+
 /** The cards under an agent reply. A card type this build does not know is left out. */
 export function AgentCards({ blocks, onAsk }: { blocks: Block[]; onAsk: Ask }) {
   return (
     <>
       {blocks.map((block, i) =>
         block.type === "recipe" ? (
-          <RecipeCard key={i} recipe={block} onAsk={onAsk} />
+          <RecipeCard key={i} recipe={recipeOf(block)} onAsk={onAsk} />
         ) : block.type === "workout" ? (
           <WorkoutCard key={i} workout={block} onAsk={onAsk} />
         ) : block.type === "products" ? (

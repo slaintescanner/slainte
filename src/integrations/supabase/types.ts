@@ -1753,6 +1753,57 @@ export type Database = {
         }
         Relationships: []
       }
+      saved_recipes: {
+        Row: {
+          created_at: string
+          id: string
+          ingredients: NonNullable<Json>
+          minutes: number
+          per_serving: NonNullable<Json>
+          servings: number
+          source: Json | null
+          steps: NonNullable<Json>
+          title: string
+          title_key: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          ingredients: NonNullable<Json>
+          minutes: number
+          per_serving: NonNullable<Json>
+          servings: number
+          source?: Json | null
+          steps: NonNullable<Json>
+          title: string
+          title_key: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          ingredients?: NonNullable<Json>
+          minutes?: number
+          per_serving?: NonNullable<Json>
+          servings?: number
+          source?: Json | null
+          steps?: NonNullable<Json>
+          title?: string
+          title_key?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "saved_recipes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       scan_score_backfill: {
         Row: {
           barcode: string

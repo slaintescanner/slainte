@@ -44,6 +44,9 @@ export const Route = createFileRoute("/api/public/app/me")({
           // Planned and finished workouts are the person's own record, so they go too.
           const { error: trainingError } = await supabase.from("workout_entries").delete().eq("user_id", userId);
           if (trainingError) throw trainingError;
+          // The recipes they kept are their own record, so they go too.
+          const { error: recipesError } = await supabase.from("saved_recipes").delete().eq("user_id", userId);
+          if (recipesError) throw recipesError;
           // Recorded walks show where a person lives and goes, so they go with the account, pictures first:
           // deleting the walks also deletes the only record of where the pictures are.
           const { PHOTO_BUCKET } = await import("@/services/walks.server");

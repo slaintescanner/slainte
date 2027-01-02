@@ -20,8 +20,9 @@ export const Route = createFileRoute("/api/public/app/assistant")({
       }),
       apiPost({
         name: "sendAssistantMessage",
-        // `steps` is optional so builds from before it keep working.
-        input: z.object({ text: z.string().trim().min(1).max(2000), steps: AssistantSteps.optional() }),
+        // `steps` and `cards` are optional so builds from before them keep working. `cards` says this
+        // build can show a recipe card; without it a recipe is written out in the reply as before.
+        input: z.object({ text: z.string().trim().min(1).max(2000), steps: AssistantSteps.optional(), cards: z.boolean().optional() }),
         output: z.object({ reply: AssistantMessage }),
         handler: async ({ input, supabase, userId }) => {
           const { membershipFor } = await import("@/services/membership.server");
@@ -33,7 +34,7 @@ export const Route = createFileRoute("/api/public/app/assistant")({
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           const { askAssistant, AssistantLimit, AssistantUnavailable } = await import("@/services/assistant/assistant.server");
           try {
-            return { reply: await askAssistant(supabase, supabaseAdmin, userId, input.text, { v2: membership.isAdmin === true, steps: input.steps }) };
+            return { reply: await askAssistant(supabase, supabaseAdmin, userId, input.text, { v2: membership.isAdmin === true, recipeCards: input.cards === true, steps: input.steps }) };
           } catch (error) {
             // 429 is the daily allowance, which the phone explains in its own words.
             if (error instanceof AssistantLimit) throw apiError(429, "Daily limit reached");

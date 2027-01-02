@@ -29,6 +29,7 @@ export const DELETED_WITH_ACCOUNT: { label: string; tables: string[] }[] = [
   { label: "Your scan history", tables: [] },
   { label: "Protein calculator details", tables: ["member_targets"] },
   { label: "Planned and finished workouts", tables: ["workout_entries"] },
+  { label: "Your recipe book", tables: ["saved_recipes"] },
   { label: "Recorded walks, their routes and their photos", tables: ["walk_photos", "walks"] },
   {
     label: "Ask Sláinte messages and what it remembered",

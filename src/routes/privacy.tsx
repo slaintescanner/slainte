@@ -47,6 +47,7 @@ function PrivacyPage() {
           <li><strong>Shop pages:</strong> when you browse a shop inside the app, the product name, ingredients and nutrition shown on the product page you open are sent to us so we can score it. We do not read your basket, your shop account or your payment details.</li>
           <li><strong>Calculator details:</strong> if you use the protein calculator in the app, the sex, age, height, weight, activity level and goal you enter are saved to your account so they are there on your other devices.</li>
           <li><strong>Training calendar:</strong> the workouts you plan and mark as done in the training calendar are saved to your account.</li>
+          <li><strong>Recipe book:</strong> the recipes you choose to keep from Ask Sláinte are saved to your account until you remove them.</li>
           <li><strong>Walks:</strong> if you record a walk in the phone app, its route (the location points along it and their times) and any photos you add to it are saved to your account. Section 2.8 explains how location is used.</li>
           <li><strong>AI settings:</strong> when you switch AI processing off or back on in the phone app, we keep a record of which use you changed and when.</li>
           <li><strong>Assistant and shopping lists:</strong> messages you send to the Sláinte assistant, what you ask it to remember and the shopping lists you keep.</li>

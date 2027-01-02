@@ -11,7 +11,7 @@ import type { Database } from "@/integrations/supabase/types";
 
 import { AgentBlock } from "@/lib/api-schemas/agent-blocks";
 
-import { AGENT_MODELS, historyContent, labelFacts, recipeBlock, V2_RULES, V2_TOOLS, workoutBlock } from "./agent2";
+import { AGENT_MODELS, historyContent, labelFacts, MAX_RECIPE_CARDS, RECIPE_RULES, recipeBlock, SHOW_RECIPE, V2_RULES, V2_TOOLS, workoutBlock } from "./agent2";
 import { DAILY_MESSAGES, irishDay } from "./allowance";
 import { dayNotesBlock, dayOwed, irishDayStart, NOTE_DAYS, NOTE_MESSAGES, NOTE_RULES, tidyNote, todaysMessages, transcript } from "./chatDays";
 import { APP_RULES, type AppFacts, appContext, cleanSteps, type SentSteps } from "./appContext";
@@ -383,9 +383,20 @@ async function writeDayNote(db: Db, admin: Db, userId: string, day: string, late
   }
 }
 
-/** `v2` turns on Agent 2.0 (its voice, product lookups and cards); the route sets it for admins only. */
-export async function askAssistant(db: Db, admin: Db, userId: string, text: string, opts: { v2?: boolean; steps?: SentSteps | null | undefined } = {}): Promise<AssistantReply> {
+/**
+ * `v2` turns on Agent 2.0 (its voice, product lookups and cards); the route sets it for admins only.
+ * `recipeCards` is sent by builds that can show a recipe card, so everyone on them gets recipes as
+ * cards they can keep; older builds go on getting the recipe written out.
+ */
+export async function askAssistant(
+  db: Db,
+  admin: Db,
+  userId: string,
+  text: string,
+  opts: { v2?: boolean; recipeCards?: boolean; steps?: SentSteps | null | undefined } = {},
+): Promise<AssistantReply> {
   const v2 = opts.v2 === true;
+  const recipeCards = v2 || opts.recipeCards === true;
   const todayStart = irishDayStart(irishDay()).toISOString();
   const [facts, past, scans, app, notes, before] = await Promise.all([
     db.from("assistant_memories").select("fact").order("created_at", { ascending: false }).limit(MEMORY_LIMIT),
@@ -423,6 +434,8 @@ export async function askAssistant(db: Db, admin: Db, userId: string, text: stri
 
   const instructions = [
     v2 ? V2_RULES : RULES,
+    // These replace the written-out layout under Cooking for builds that show the card.
+    !v2 && recipeCards ? `${RECIPE_RULES}\n- These rules replace the layout under Cooking above. Do not offer a shopping list in words: the card has a button for it.` : "",
     `What you remember about this person:\n${known.length ? known.map((f) => `- ${f}`).join("\n") : "Nothing yet."}`,
     `Their most recent scans with Sláinte Scores:\n${scans.length ? scans.join("\n") : "No scans yet."}`,
     appContext(app),
@@ -432,7 +445,7 @@ export async function askAssistant(db: Db, admin: Db, userId: string, text: stri
     .join("\n\n");
 
   const input: unknown[] = [
-    ...[...recent].reverse().map((m) => ({ role: m.role === "user" ? ("user" as const) : ("assistant" as const), content: historyContent(m, v2) })),
+    ...[...recent].reverse().map((m) => ({ role: m.role === "user" ? ("user" as const) : ("assistant" as const), content: historyContent(m, recipeCards) })),
     { role: "user" as const, content: text },
   ];
 
@@ -514,13 +527,13 @@ export async function askAssistant(db: Db, admin: Db, userId: string, text: stri
       blocks.push({ type: "products", items });
       return "Shown as cards. Keep your text short.";
     }
-    if (v2 && call.name === "show_recipe") {
-      if (blocks.some((b) => b.type === "recipe")) return "A recipe card is already shown.";
+    if (recipeCards && call.name === "show_recipe") {
+      if (blocks.filter((b) => b.type === "recipe").length >= MAX_RECIPE_CARDS) return "No more recipe cards fit in one reply.";
       const card = recipeBlock(args);
       if (!card) return "That recipe needs a title, ingredients and steps.";
       blocks.push(card);
       const m = card.perServing;
-      return `Shown as a card. Per serving, worked out by the app: ${m.kcal} kcal, ${m.protein} g protein, ${m.carbs} g carbs, ${m.fat} g fat. Use only these figures if you mention any. Do not repeat the ingredients or steps.`;
+      return `Shown as a card. Per serving, worked out by the app: ${m.kcal} kcal, ${m.protein} g protein, ${m.carbs} g carbs, ${m.fat} g fat. Use only these figures if you mention any. Do not repeat the ingredients or steps. The person keeps it in their recipe book from the card.`;
     }
     if (v2 && call.name === "show_workout") {
       if (blocks.some((b) => b.type === "workout")) return "A workout card is already shown.";
@@ -555,7 +568,7 @@ export async function askAssistant(db: Db, admin: Db, userId: string, text: stri
       // Each model keeps its own literal name so its request shape is checked.
       const stream = v2
         ? await streamResponse({ model: AGENT_MODELS.everyday, tools: [...TOOLS, ...V2_TOOLS], ...shared })
-        : await streamResponse({ model: AGENT_MODELS.classic, tools: TOOLS, ...shared });
+        : await streamResponse({ model: AGENT_MODELS.classic, tools: recipeCards ? [...TOOLS, SHOW_RECIPE] : TOOLS, ...shared });
       const calls: Call[] = [];
       let said = "";
       for await (const event of stream) {

@@ -123,6 +123,7 @@ import { Route as ApiPublicAppMeRouteImport } from './routes/api/public/app.me'
 import { Route as ApiPublicAppMySwapsRouteImport } from './routes/api/public/app.my-swaps'
 import { Route as ApiPublicAppOfflinePackRouteImport } from './routes/api/public/app.offline-pack'
 import { Route as ApiPublicAppPlacesRouteImport } from './routes/api/public/app.places'
+import { Route as ApiPublicAppRecipesRouteImport } from './routes/api/public/app.recipes'
 import { Route as ApiPublicAppScansRouteImport } from './routes/api/public/app.scans'
 import { Route as ApiPublicAppSearchRouteImport } from './routes/api/public/app.search'
 import { Route as ApiPublicAppShopImagesRouteImport } from './routes/api/public/app.shop-images'
@@ -144,6 +145,7 @@ import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/em
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 import { Route as ApiPublicAppProductBarcodeRouteImport } from './routes/api/public/app.product.$barcode'
+import { Route as ApiPublicAppRecipesIdRouteImport } from './routes/api/public/app.recipes.$id'
 import { Route as ApiPublicAppScansIdRouteImport } from './routes/api/public/app.scans.$id'
 import { Route as ApiPublicAppShoppingListIdRouteImport } from './routes/api/public/app.shopping-list.$id'
 import { Route as ApiPublicAppSwapsBarcodeRouteImport } from './routes/api/public/app.swaps.$barcode'
@@ -749,6 +751,11 @@ const ApiPublicAppPlacesRoute = ApiPublicAppPlacesRouteImport.update({
   path: '/api/public/app/places',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAppRecipesRoute = ApiPublicAppRecipesRouteImport.update({
+  id: '/api/public/app/recipes',
+  path: '/api/public/app/recipes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAppScansRoute = ApiPublicAppScansRouteImport.update({
   id: '/api/public/app/scans',
   path: '/api/public/app/scans',
@@ -859,6 +866,11 @@ const ApiPublicAppProductBarcodeRoute =
     path: '/api/public/app/product/$barcode',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicAppRecipesIdRoute = ApiPublicAppRecipesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicAppRecipesRoute,
+} as any)
 const ApiPublicAppScansIdRoute = ApiPublicAppScansIdRouteImport.update({
   id: '/$id',
   path: '/$id',
@@ -1013,6 +1025,7 @@ export interface FileRoutesByFullPath {
   '/api/public/app/my-swaps': typeof ApiPublicAppMySwapsRoute
   '/api/public/app/offline-pack': typeof ApiPublicAppOfflinePackRoute
   '/api/public/app/places': typeof ApiPublicAppPlacesRoute
+  '/api/public/app/recipes': typeof ApiPublicAppRecipesRouteWithChildren
   '/api/public/app/scans': typeof ApiPublicAppScansRouteWithChildren
   '/api/public/app/search': typeof ApiPublicAppSearchRoute
   '/api/public/app/shop-images': typeof ApiPublicAppShopImagesRoute
@@ -1034,6 +1047,7 @@ export interface FileRoutesByFullPath {
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/api/public/app/product/$barcode': typeof ApiPublicAppProductBarcodeRouteWithChildren
+  '/api/public/app/recipes/$id': typeof ApiPublicAppRecipesIdRoute
   '/api/public/app/scans/$id': typeof ApiPublicAppScansIdRoute
   '/api/public/app/shopping-list/$id': typeof ApiPublicAppShoppingListIdRoute
   '/api/public/app/swaps/$barcode': typeof ApiPublicAppSwapsBarcodeRoute
@@ -1155,6 +1169,7 @@ export interface FileRoutesByTo {
   '/api/public/app/my-swaps': typeof ApiPublicAppMySwapsRoute
   '/api/public/app/offline-pack': typeof ApiPublicAppOfflinePackRoute
   '/api/public/app/places': typeof ApiPublicAppPlacesRoute
+  '/api/public/app/recipes': typeof ApiPublicAppRecipesRouteWithChildren
   '/api/public/app/scans': typeof ApiPublicAppScansRouteWithChildren
   '/api/public/app/search': typeof ApiPublicAppSearchRoute
   '/api/public/app/shop-images': typeof ApiPublicAppShopImagesRoute
@@ -1176,6 +1191,7 @@ export interface FileRoutesByTo {
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/api/public/app/product/$barcode': typeof ApiPublicAppProductBarcodeRouteWithChildren
+  '/api/public/app/recipes/$id': typeof ApiPublicAppRecipesIdRoute
   '/api/public/app/scans/$id': typeof ApiPublicAppScansIdRoute
   '/api/public/app/shopping-list/$id': typeof ApiPublicAppShoppingListIdRoute
   '/api/public/app/swaps/$barcode': typeof ApiPublicAppSwapsBarcodeRoute
@@ -1300,6 +1316,7 @@ export interface FileRoutesById {
   '/api/public/app/my-swaps': typeof ApiPublicAppMySwapsRoute
   '/api/public/app/offline-pack': typeof ApiPublicAppOfflinePackRoute
   '/api/public/app/places': typeof ApiPublicAppPlacesRoute
+  '/api/public/app/recipes': typeof ApiPublicAppRecipesRouteWithChildren
   '/api/public/app/scans': typeof ApiPublicAppScansRouteWithChildren
   '/api/public/app/search': typeof ApiPublicAppSearchRoute
   '/api/public/app/shop-images': typeof ApiPublicAppShopImagesRoute
@@ -1321,6 +1338,7 @@ export interface FileRoutesById {
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/api/public/app/product/$barcode': typeof ApiPublicAppProductBarcodeRouteWithChildren
+  '/api/public/app/recipes/$id': typeof ApiPublicAppRecipesIdRoute
   '/api/public/app/scans/$id': typeof ApiPublicAppScansIdRoute
   '/api/public/app/shopping-list/$id': typeof ApiPublicAppShoppingListIdRoute
   '/api/public/app/swaps/$barcode': typeof ApiPublicAppSwapsBarcodeRoute
@@ -1445,6 +1463,7 @@ export interface FileRouteTypes {
     | '/api/public/app/my-swaps'
     | '/api/public/app/offline-pack'
     | '/api/public/app/places'
+    | '/api/public/app/recipes'
     | '/api/public/app/scans'
     | '/api/public/app/search'
     | '/api/public/app/shop-images'
@@ -1466,6 +1485,7 @@ export interface FileRouteTypes {
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
     | '/api/public/app/product/$barcode'
+    | '/api/public/app/recipes/$id'
     | '/api/public/app/scans/$id'
     | '/api/public/app/shopping-list/$id'
     | '/api/public/app/swaps/$barcode'
@@ -1587,6 +1607,7 @@ export interface FileRouteTypes {
     | '/api/public/app/my-swaps'
     | '/api/public/app/offline-pack'
     | '/api/public/app/places'
+    | '/api/public/app/recipes'
     | '/api/public/app/scans'
     | '/api/public/app/search'
     | '/api/public/app/shop-images'
@@ -1608,6 +1629,7 @@ export interface FileRouteTypes {
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
     | '/api/public/app/product/$barcode'
+    | '/api/public/app/recipes/$id'
     | '/api/public/app/scans/$id'
     | '/api/public/app/shopping-list/$id'
     | '/api/public/app/swaps/$barcode'
@@ -1731,6 +1753,7 @@ export interface FileRouteTypes {
     | '/api/public/app/my-swaps'
     | '/api/public/app/offline-pack'
     | '/api/public/app/places'
+    | '/api/public/app/recipes'
     | '/api/public/app/scans'
     | '/api/public/app/search'
     | '/api/public/app/shop-images'
@@ -1752,6 +1775,7 @@ export interface FileRouteTypes {
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
     | '/api/public/app/product/$barcode'
+    | '/api/public/app/recipes/$id'
     | '/api/public/app/scans/$id'
     | '/api/public/app/shopping-list/$id'
     | '/api/public/app/swaps/$barcode'
@@ -1866,6 +1890,7 @@ export interface RootRouteChildren {
   ApiPublicAppMySwapsRoute: typeof ApiPublicAppMySwapsRoute
   ApiPublicAppOfflinePackRoute: typeof ApiPublicAppOfflinePackRoute
   ApiPublicAppPlacesRoute: typeof ApiPublicAppPlacesRoute
+  ApiPublicAppRecipesRoute: typeof ApiPublicAppRecipesRouteWithChildren
   ApiPublicAppScansRoute: typeof ApiPublicAppScansRouteWithChildren
   ApiPublicAppSearchRoute: typeof ApiPublicAppSearchRoute
   ApiPublicAppShopImagesRoute: typeof ApiPublicAppShopImagesRoute
@@ -2690,6 +2715,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAppPlacesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/app/recipes': {
+      id: '/api/public/app/recipes'
+      path: '/api/public/app/recipes'
+      fullPath: '/api/public/app/recipes'
+      preLoaderRoute: typeof ApiPublicAppRecipesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/app/scans': {
       id: '/api/public/app/scans'
       path: '/api/public/app/scans'
@@ -2837,6 +2869,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAppProductBarcodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/app/recipes/$id': {
+      id: '/api/public/app/recipes/$id'
+      path: '/$id'
+      fullPath: '/api/public/app/recipes/$id'
+      preLoaderRoute: typeof ApiPublicAppRecipesIdRouteImport
+      parentRoute: typeof ApiPublicAppRecipesRoute
+    }
     '/api/public/app/scans/$id': {
       id: '/api/public/app/scans/$id'
       path: '/$id'
@@ -2943,6 +2982,17 @@ const PremiumRouteChildren: PremiumRouteChildren = {
 
 const PremiumRouteWithChildren =
   PremiumRoute._addFileChildren(PremiumRouteChildren)
+
+interface ApiPublicAppRecipesRouteChildren {
+  ApiPublicAppRecipesIdRoute: typeof ApiPublicAppRecipesIdRoute
+}
+
+const ApiPublicAppRecipesRouteChildren: ApiPublicAppRecipesRouteChildren = {
+  ApiPublicAppRecipesIdRoute: ApiPublicAppRecipesIdRoute,
+}
+
+const ApiPublicAppRecipesRouteWithChildren =
+  ApiPublicAppRecipesRoute._addFileChildren(ApiPublicAppRecipesRouteChildren)
 
 interface ApiPublicAppScansRouteChildren {
   ApiPublicAppScansIdRoute: typeof ApiPublicAppScansIdRoute
@@ -3133,6 +3183,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAppMySwapsRoute: ApiPublicAppMySwapsRoute,
   ApiPublicAppOfflinePackRoute: ApiPublicAppOfflinePackRoute,
   ApiPublicAppPlacesRoute: ApiPublicAppPlacesRoute,
+  ApiPublicAppRecipesRoute: ApiPublicAppRecipesRouteWithChildren,
   ApiPublicAppScansRoute: ApiPublicAppScansRouteWithChildren,
   ApiPublicAppSearchRoute: ApiPublicAppSearchRoute,
   ApiPublicAppShopImagesRoute: ApiPublicAppShopImagesRoute,

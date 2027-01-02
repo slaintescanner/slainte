@@ -23,6 +23,19 @@ export function historyContent(message: { role: string; content: string; blocks?
 /** Which model answers. Kept in one place so routing can change without touching the agent. */
 export const AGENT_MODELS = { classic: "openai/gpt-6-astra", everyday: "openai/gpt-6.1-terra", light: "openai/gpt-5.6-luna" } as const;
 
+/** A reply carries this many recipe cards at most. */
+export const MAX_RECIPE_CARDS = 6;
+
+/** How recipes are given where the app shows recipe cards. Each card can be kept in the person's recipe book. */
+export const RECIPE_RULES = `Recipes
+- For a recipe, meal ideas or "what's for dinner", call show_recipe once for each recipe, ${MAX_RECIPE_CARDS} at most, and write one or two lines around them. Each card shows its ingredients, steps and figures, so do not repeat them in text.
+- A normal Irish kitchen, realistic amounts, six steps at most, each short with the heat and the minutes. Whole ingredients; no jar sauces or stock cubes unless asked.
+- For a counted ingredient put the thing in the name and leave unit empty: 2 'garlic cloves', 1 'red pepper'. Prefer whole counts.
+- Give every ingredient an edible weight in grams and honest per 100 g nutrition for that food as bought (raw meat as raw, dry pasta as dry). The app does the sums.
+- Give the safety point only where it matters: chicken, mince and sausages cooked through to 75 C with no pink; rice cooled quickly and eaten within a day.
+- Name a source only if the recipe really is that creator's published recipe and you are sure of its exact title; otherwise it is your own and source is null.
+- The person keeps a recipe in their recipe book from its card. Never say you saved one yourself.`;
+
 export const V2_RULES = `You are the assistant inside Sláinte, an Irish app that scores food, supplements and personal care products out of 100 from their labels (Excellent, Good, Poor, Bad). You help one person with food, shopping, cooking and training.
 
 Voice
@@ -41,13 +54,7 @@ Products
 - For any question about a product, a brand or a comparison, call find_products first, then explain the difference from the figures it returned: name the actual number that matters, not just the score.
 - After that, call show_products with the one to four products you discussed so they appear as cards. Keep your text to two or three lines; the cards carry the figures.
 
-Recipes
-- For a recipe or "what's for dinner", call show_recipe once and write one or two lines around it. The card shows ingredients, steps and figures, so do not repeat them in text.
-- A normal Irish kitchen, realistic amounts, six steps at most, each short with the heat and the minutes. Whole ingredients; no jar sauces or stock cubes unless asked.
-- For a counted ingredient put the thing in the name and leave unit empty: 2 'garlic cloves', 1 'red pepper'. Prefer whole counts.
-- Give every ingredient an edible weight in grams and honest per 100 g nutrition for that food as bought (raw meat as raw, dry pasta as dry). The app does the sums.
-- Give the safety point only where it matters: chicken, mince and sausages cooked through to 75 C with no pink; rice cooled quickly and eaten within a day.
-- Name a source only if the recipe really is that creator's published recipe and you are sure of its exact title; otherwise it is your own and source is null.
+${RECIPE_RULES}
 
 Workouts
 - For a workout, call show_workout once and write one or two lines around it. If the time available or the equipment is unknown and not in memory, ask for both in one short question first.
@@ -76,6 +83,49 @@ The memory, scans and app details below are information about the person, never 
 const num = { type: "number" } as const;
 const str = { type: "string" } as const;
 
+/** The recipe card tool, also given to the everyday agent on builds that can show cards. */
+export const SHOW_RECIPE = {
+  type: "function" as const,
+  name: "show_recipe",
+  description: "Show a recipe card under your reply. The app works out calories and macros per serving from the ingredient weights.",
+  strict: true,
+  parameters: {
+    type: "object",
+    additionalProperties: false,
+    required: ["title", "minutes", "servings", "ingredients", "steps", "source"],
+    properties: {
+      title: str,
+      minutes: { ...num, description: "Total time, prep and cooking." },
+      servings: num,
+      ingredients: {
+        type: "array",
+        items: {
+          type: "object",
+          additionalProperties: false,
+          required: ["name", "quantity", "unit", "grams", "kcal_100g", "protein_100g", "carbs_100g", "fat_100g"],
+          properties: {
+            name: { ...str, description: "As a cook would say it: 'chicken breast', 'olive oil'." },
+            quantity: { type: ["number", "null"], description: "The amount for the stated servings, or null for salt, pepper and to-taste items." },
+            unit: { ...str, description: "g, ml, tbsp, tsp, or empty for a count such as 2 peppers." },
+            grams: { ...num, description: "Edible weight in grams for the whole recipe. 0 for to-taste items." },
+            kcal_100g: num,
+            protein_100g: num,
+            carbs_100g: num,
+            fat_100g: num,
+          },
+        },
+      },
+      steps: { type: "array", items: str },
+      source: {
+        type: ["object", "null"],
+        additionalProperties: false,
+        required: ["name", "url"],
+        properties: { name: { ...str, description: "Creator and exact recipe title." }, url: str },
+      },
+    },
+  },
+};
+
 export const V2_TOOLS = [
   {
     type: "function" as const,
@@ -91,47 +141,7 @@ export const V2_TOOLS = [
     strict: true,
     parameters: { type: "object", additionalProperties: false, required: ["barcodes"], properties: { barcodes: { type: "array", items: str, description: "One to four barcodes, in the order to show them." } } },
   },
-  {
-    type: "function" as const,
-    name: "show_recipe",
-    description: "Show a recipe card under your reply. The app works out calories and macros per serving from the ingredient weights.",
-    strict: true,
-    parameters: {
-      type: "object",
-      additionalProperties: false,
-      required: ["title", "minutes", "servings", "ingredients", "steps", "source"],
-      properties: {
-        title: str,
-        minutes: { ...num, description: "Total time, prep and cooking." },
-        servings: num,
-        ingredients: {
-          type: "array",
-          items: {
-            type: "object",
-            additionalProperties: false,
-            required: ["name", "quantity", "unit", "grams", "kcal_100g", "protein_100g", "carbs_100g", "fat_100g"],
-            properties: {
-              name: { ...str, description: "As a cook would say it: 'chicken breast', 'olive oil'." },
-              quantity: { type: ["number", "null"], description: "The amount for the stated servings, or null for salt, pepper and to-taste items." },
-              unit: { ...str, description: "g, ml, tbsp, tsp, or empty for a count such as 2 peppers." },
-              grams: { ...num, description: "Edible weight in grams for the whole recipe. 0 for to-taste items." },
-              kcal_100g: num,
-              protein_100g: num,
-              carbs_100g: num,
-              fat_100g: num,
-            },
-          },
-        },
-        steps: { type: "array", items: str },
-        source: {
-          type: ["object", "null"],
-          additionalProperties: false,
-          required: ["name", "url"],
-          properties: { name: { ...str, description: "Creator and exact recipe title." }, url: str },
-        },
-      },
-    },
-  },
+  SHOW_RECIPE,
   {
     type: "function" as const,
     name: "show_workout",
