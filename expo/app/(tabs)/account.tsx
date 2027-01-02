@@ -12,6 +12,7 @@ import { useAccount } from "@/lib/account";
 import { clearDeviceData } from "@/lib/device-data";
 import { flushScans } from "@/lib/my-scans";
 import { PUBLIC_CORE_RELEASE } from "@/lib/release";
+import { clearRecipeBook } from "@/lib/recipe-book";
 import { useWalkOpen } from "@/lib/walk-open";
 import { ApiError, deleteMyAccount } from "@/lib/api.gen";
 import { disconnectApple } from "@/lib/apple-disconnect";
@@ -29,6 +30,7 @@ async function signOut(userId: string | null, send = true) {
   await supabase.auth.signOut({ scope: "local" });
   // The next person on this phone must not see the last one's scans, details or walks.
   clearWalks();
+  clearRecipeBook();
   await clearWalkSession();
   await clearDeviceData();
 }

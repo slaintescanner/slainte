@@ -1,71 +1,45 @@
 import { useCallback, useSyncExternalStore } from "react";
 
 import { deleteRecipe, listRecipes, type ListRecipesOutput, saveRecipe, type SaveRecipeInput } from "./api.gen";
+import { createRecipeBookStore } from "./recipe-book-state";
+
+export { recipeKey } from "./recipe-book-state";
 
 /** One recipe kept in the recipe book. */
 export type SavedRecipe = ListRecipesOutput["recipes"][number];
 /** A recipe as the agent's card carries it, ready to keep. */
 export type RecipeDetails = SaveRecipeInput;
 
-// One copy of the book, shared by the agent's cards and the Recipe book screen.
-let recipes: SavedRecipe[] = [];
-let loaded = false;
-let pending = false;
-let failed = false;
-const listeners = new Set<() => void>();
+// Shared by recipe cards and the book screen, cleared whenever the account changes.
+const book = createRecipeBookStore<SavedRecipe, RecipeDetails>({
+  list: async () => (await listRecipes()).recipes,
+  save: async (details) => (await saveRecipe(details)).recipe,
+  remove: (id) => deleteRecipe({ id }),
+});
 
-function emit() {
-  for (const l of listeners) l();
-}
-
-function subscribe(listener: () => void) {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
-}
-
-/** Two recipes with the same name, whatever the capitals or spacing, are one recipe in the book. */
-export function recipeKey(title: string): string {
-  return title.toLowerCase().replace(/\s+/g, " ").trim();
+export function clearRecipeBook() {
+  book.clear();
 }
 
 /** Reads the book again. A failure keeps what is already shown. */
 export function refreshRecipeBook() {
-  if (pending) return;
-  pending = true;
-  listRecipes()
-    .then((r) => {
-      recipes = r.recipes;
-      loaded = true;
-      failed = false;
-    })
-    .catch(() => {
-      failed = true;
-    })
-    .finally(() => {
-      pending = false;
-      emit();
-    });
+  void book.refresh();
 }
 
 /** Keeps a recipe. It shows in the book only once the account has it, so a failure leaves nothing behind. */
 export async function keepRecipe(recipe: RecipeDetails): Promise<void> {
-  const { recipe: kept } = await saveRecipe(recipe);
-  const key = recipeKey(kept.title);
-  recipes = [kept, ...recipes.filter((r) => r.id !== kept.id && recipeKey(r.title) !== key)];
-  emit();
+  await book.keep(recipe);
 }
 
 /** Takes a recipe out at once, then tells the account. A write that failed is put right by the next read. */
 export function dropRecipe(id: string) {
-  recipes = recipes.filter((r) => r.id !== id);
-  emit();
-  deleteRecipe({ id }).catch(() => refreshRecipeBook());
+  book.drop(id);
 }
 
 export function useRecipeBook() {
-  const list = useSyncExternalStore(subscribe, () => recipes, () => recipes);
-  const ready = useSyncExternalStore(subscribe, () => loaded, () => loaded);
-  const broken = useSyncExternalStore(subscribe, () => failed, () => failed);
+  const list = useSyncExternalStore(book.subscribe, book.getRecipes, book.getRecipes);
+  const ready = useSyncExternalStore(book.subscribe, book.isLoaded, book.isLoaded);
+  const broken = useSyncExternalStore(book.subscribe, book.hasFailed, book.hasFailed);
   const refresh = useCallback(() => refreshRecipeBook(), []);
   return { recipes: list, loaded: ready, failed: broken, refresh };
 }

@@ -3,6 +3,7 @@ import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { useSyncExternalStore } from "react";
 
 import { supabase } from "../integrations/supabase/client";
+import { clearRecipeBook } from "./recipe-book";
 
 /** The signed-in person as this phone last knew them. */
 export interface Who {
@@ -17,6 +18,7 @@ const listeners = new Set<() => void>();
 
 function set(who: Who | null, loading = false) {
   if (state.loading === loading && state.who?.id === who?.id && state.who?.email === who?.email) return;
+  if (state.who?.id !== who?.id) clearRecipeBook();
   state = { who, loading };
   for (const l of listeners) l();
 }

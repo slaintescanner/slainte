@@ -18,6 +18,7 @@
 
 # Current release work
 
+- [x] Recipe book review fixes: member-only content reads protected, owner deletion retained, and phone book cleared on sign-out or account changes. Five race-condition tests and Quick view sign-out/re-entry with a failed read pass. Live permissions verified; native phone checks remain unverified.
 - [x] Phone app release fixes: quiet Privacy and Terms links on sign-in, Open Settings when the camera is blocked, one short line before photos are read, Open Food Facts credit in Settings, stays signed in without signal, scans made offline are queued and sent later with their own time, sign-out and deletion clear the phone, deletion also removes assistant chats, memories and shopping lists. Agent tab, Ask Sláinte card, Browse Web, Sláinte+ and member tools kept. Checked in Quick view with a throwaway account that was then deleted; not seen on an iPhone.
 - [x] Payments made safe in code: checkout only for the signed-in buyer, server decides test or live, known prices only, lifetime capped at 1,000 paid places, no second lifetime purchase, full refunds end the membership, one shared membership rule everywhere. Tests pass; no real or test purchase was made.
 - [x] Search puts a brand's own scored products first; a new barcode keeps the serving and allergens from its label photo; privacy page and App Store listing text updated.

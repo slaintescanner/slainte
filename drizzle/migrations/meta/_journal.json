@@ -211,6 +211,13 @@
       "when": 1798896071926,
       "tag": "0029_saved_recipes",
       "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1798896805167,
+      "tag": "0030_lock_recipe_book_reads",
+      "breakpoints": true
     }
   ]
 }
