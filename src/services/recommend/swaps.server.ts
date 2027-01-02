@@ -372,7 +372,7 @@ async function rankSwaps(db: Db, original: Stored | null, barcode: string, limit
     }));
 
   // Cache for later reads and the assistant; best effort only.
-  if (ranked.length > 0 && original.id && !shop) {
+  if (save && ranked.length > 0 && original.id && !shop) {
     await db.from("product_recommendations").upsert(
       ranked.map((s, i) => ({
         original_product_id: original.id,

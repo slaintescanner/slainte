@@ -3,6 +3,7 @@ import type Stripe from "stripe";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { paymentsEnvironment } from "@/lib/payments-env";
 import { LIFETIME_PRICE_ID, isKnownPrice } from "@/lib/premium-prices";
+import { isOwnReturnUrl } from "@/lib/return-url";
 import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "@/lib/stripe.server";
 
 type CheckoutSessionResult = { clientSecret: string } | { error: string };
@@ -32,17 +33,6 @@ async function resolveOrCreateCustomer(
     ...(options.userId && { metadata: { userId: options.userId } }),
   });
   return created.id;
-}
-
-/** Only this site's own pages may be the place a buyer returns to. */
-export function isOwnReturnUrl(returnUrl: string): boolean {
-  try {
-    const { protocol, hostname } = new URL(returnUrl.replace("{CHECKOUT_SESSION_ID}", "x"));
-    if (hostname === "localhost") return true;
-    return protocol === "https:" && /(^|\.)(tryslainte\.ie|tryslainte\.com|lovable\.app)$/.test(hostname);
-  } catch {
-    return false;
-  }
 }
 
 export const createCheckoutSession = createServerFn({ method: "POST" })

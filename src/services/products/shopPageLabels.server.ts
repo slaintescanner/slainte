@@ -35,9 +35,10 @@ export async function keptShopLabel(url: string): Promise<KeptShopLabel | null> 
 /**
  * Keeps a label for a shop product page so the next shopper sees its score at once. Callers keep
  * only a label whose screenshots named the product the page names. A page with no product number
- * of its own is not kept. A newer label for the same page replaces the older one.
+ * of its own is not kept. The first label kept for a page stays: every shopper is scored from it, so
+ * only the owner (`replace`) can put a newer one in its place.
  */
-export async function keepShopLabel(url: string, label: KeptShopLabel, userId: string | null): Promise<boolean> {
+export async function keepShopLabel(url: string, label: KeptShopLabel, userId: string | null, replace = false): Promise<boolean> {
   const page = shopPageKey(url);
   if (!page) return false;
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -52,7 +53,7 @@ export async function keepShopLabel(url: string, label: KeptShopLabel, userId: s
       nutriments: label.nutriments,
       submitted_by: userId,
     },
-    { onConflict: "shop,page_key" },
+    { onConflict: "shop,page_key", ignoreDuplicates: !replace },
   );
   return !error;
 }

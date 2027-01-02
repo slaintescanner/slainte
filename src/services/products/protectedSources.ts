@@ -24,7 +24,7 @@ export function sourceAfterLabelPhoto(existing: string | null | undefined): stri
   return "label_photo";
 }
 
-const PANEL_KEYS = [
+export const PANEL_KEYS = [
   "energyKcal100g",
   "fat100g",
   "saturatedFat100g",
@@ -53,4 +53,20 @@ export function freshLosesLabelData(
   const freshHasIngredients = Boolean(fresh.ingredientsText?.trim());
   if (storedHasIngredients && !freshHasIngredients) return true;
   return panelCount(fresh) < panelCount(stored);
+}
+
+export type PanelKey = (typeof PANEL_KEYS)[number];
+
+/** True when the record already carries an ingredient list or any nutrition figure. */
+export function hasLabelData(product: Pick<Product, "ingredientsText" | "nutriments">): boolean {
+  return Boolean(product.ingredientsText?.trim()) || panelCount(product) > 0;
+}
+
+/**
+ * The nutrition figures a member may still add to a record: only the ones it does not state.
+ * Figures already on file are shared with every shopper, so only the owner can replace them.
+ */
+export function missingPanelKeys(stored: Pick<Product, "nutriments">): PanelKey[] {
+  const n = (stored.nutriments ?? {}) as Record<string, unknown>;
+  return PANEL_KEYS.filter((key) => !(typeof n[key] === "number" && Number.isFinite(n[key])));
 }

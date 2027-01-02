@@ -42,8 +42,11 @@ export const sendWelcomeEmail = createServerFn({ method: 'POST' })
     const { sendTemplateEmail } = await import('@/lib/email-templates/send-email')
 
     try {
+      // The name is typed by the person, so only a plain name goes into the email: never a link or a message.
+      const name = profile.display_name?.trim() ?? ''
+      const plainName = /^[\p{L}][\p{L}\p{M}' -]{0,39}$/u.test(name) ? name : null
       const result = await sendTemplateEmail('welcome', email, {
-        ...(profile.display_name ? { templateData: { name: profile.display_name } } : {}),
+        ...(plainName ? { templateData: { name: plainName } } : {}),
         idempotencyKey: `welcome-${userId}`,
       })
       return { status: result.sent ? 'sent' : 'suppressed' }

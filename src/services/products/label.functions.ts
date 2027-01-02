@@ -42,7 +42,10 @@ const saveSchema = z.object({
 export const saveLabelData = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => saveSchema.parse(input))
-  .handler(async ({ data }): Promise<ProductLookupResult> => {
+  .handler(async ({ data, context }): Promise<ProductLookupResult> => {
     const { saveLabelRecord } = await import("./saveLabel.server");
-    return saveLabelRecord(data.barcode, data.label);
+    const { membershipFor } = await import("@/services/membership.server");
+    // Only the owner may replace label details already on file; everyone else fills what is missing.
+    const { isAdmin } = await membershipFor(context.supabase, context.userId);
+    return saveLabelRecord(data.barcode, data.label, isAdmin);
   });

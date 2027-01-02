@@ -3,7 +3,7 @@ import { z } from "zod/v4";
 
 import { apiError, apiGet, apiHandlers } from "@/lib/api-route";
 
-// The newest Offline Scanning pack for a Sláinte+ member, as a link that works for an hour. A pack
+// The newest Offline Scanning pack for a Sláinte+ member, as a link that works for five minutes, long enough to start the download. A pack
 // still being tested is only offered to admins.
 export const Route = createFileRoute("/api/public/app/offline-pack")({
   server: {
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/api/public/app/offline-pack")({
             .maybeSingle();
           if (error) throw error;
           if (!data) return { pack: null };
-          const link = await supabaseAdmin.storage.from("offline-packs").createSignedUrl(data.path, 3600);
+          const link = await supabaseAdmin.storage.from("offline-packs").createSignedUrl(data.path, 300);
           if (link.error) throw link.error;
           return {
             pack: { version: data.version, createdAt: data.created_at, count: data.item_count, bytes: data.bytes, sha256: data.sha256, url: link.data.signedUrl },

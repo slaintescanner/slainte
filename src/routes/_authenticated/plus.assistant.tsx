@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { MembersOnly } from "@/components/nura/members-only";
 import { DAILY_LIMIT_NOTE } from "@/services/assistant/allowance";
 import { asListShop, LIST_SHOP_IDS, LIST_SHOPS } from "@/services/assistant/listShape";
+import { getMemberCopy } from "@/utils/member-copy.functions";
 import { clearAssistantChat, getAssistantChat, sendAssistantMessage, type AssistantReply } from "@/utils/assistant.functions";
 
 const TEXT = "AI Shopping Assistance";
@@ -28,12 +29,6 @@ export const Route = createFileRoute("/_authenticated/plus/assistant")({
   component: AssistantPage,
 });
 
-const prompts = [
-  "Make me a SuperValu shopping list for five high protein lunches",
-  "Which of my scans should I swap first?",
-  "How much protein should I eat a day?",
-];
-
 function AssistantPage() {
   return (
     <MembersOnly title={TEXT} lead={DESC}>
@@ -48,6 +43,10 @@ function Chat() {
   const ask = useServerFn(sendAssistantMessage);
   const wipe = useServerFn(clearAssistantChat);
   const chat = useQuery({ queryKey: KEY, queryFn: () => load() });
+  // The starter questions come from the server after the membership check.
+  const loadCopy = useServerFn(getMemberCopy);
+  const copy = useQuery({ queryKey: ["member-copy"], queryFn: () => loadCopy(), staleTime: Infinity });
+  const prompts = copy.data?.assistantPrompts ?? [];
   const [draft, setDraft] = useState("");
   const [waiting, setWaiting] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);

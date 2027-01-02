@@ -84,10 +84,14 @@ export const Route = createFileRoute("/api/public/app/shop-screenshots")({
               // Kept for the page, so the next shopper is not asked for screenshots. Best effort.
               try {
                 const { keepShopLabel } = await import("@/services/products/shopPageLabels.server");
+                const { membershipFor } = await import("@/services/membership.server");
+                // The first label kept for a page stays; only the owner's screenshots replace it.
+                const { isAdmin } = await membershipFor(supabase, userId);
                 await keepShopLabel(
                   input.url,
                   { name, brand: brand || null, ingredients: label.ingredients, nutriments: label.nutriments },
                   userId,
+                  isAdmin,
                 );
               } catch {
                 // The score matters more than the note.

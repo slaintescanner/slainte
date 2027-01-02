@@ -33,7 +33,12 @@ import { submitProductRecord } from "./submitProduct.server";
  */
 export const getProductByBarcode = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => barcodeSchema.parse(input))
-  .handler(async ({ data }): Promise<ProductLookupResult> => lookupProduct(data));
+  .handler(async ({ data }): Promise<ProductLookupResult> => {
+    if (!data.forceRefresh) return lookupProduct(data);
+    // A fresh source read rewrites the shared record, so only a signed-in person may ask for one.
+    const { isSignedInCaller } = await import("./caller.server");
+    return lookupProduct({ ...data, forceRefresh: await isSignedInCaller() });
+  });
 
 
 const submitSchema = z.object({
@@ -67,7 +72,12 @@ const submitSchema = z.object({
 export const submitProduct = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => submitSchema.parse(input))
-  .handler(async ({ data }): Promise<ProductLookupResult> => submitProductRecord(data));
+  .handler(async ({ data, context }): Promise<ProductLookupResult> => {
+    const { membershipFor } = await import("@/services/membership.server");
+    // Only the owner may replace label details already on file; everyone else fills what is missing.
+    const { isAdmin } = await membershipFor(context.supabase, context.userId);
+    return submitProductRecord(data, isAdmin);
+  });
 
 
 export const saveScan = createServerFn({ method: "POST" })

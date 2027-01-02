@@ -39,16 +39,20 @@ export const Route = createFileRoute("/api/public/app/label-photo")({
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           const existing = await supabaseAdmin.from("products").select("barcode, image_url").eq("barcode", barcode).maybeSingle();
 
+          // Only the owner may replace label details already on file; everyone else fills what is missing.
+          const { membershipFor } = await import("@/services/membership.server");
+          const { isAdmin } = await membershipFor(supabase, userId);
+
           let fallback;
           if (existing.data) {
             // Already known but missing label details: fill the gaps and keep its name and photo.
             const { saveLabelRecord } = await import("@/services/products/saveLabel.server");
-            const saved = await saveLabelRecord(barcode, read.label);
+            const saved = await saveLabelRecord(barcode, read.label, isAdmin);
             fallback = saved.found ? saved.product : null;
           } else {
             const { labelSubmission } = await import("@/services/products/labelSubmission");
             const { submitProductRecord } = await import("@/services/products/submitProduct.server");
-            const saved = await submitProductRecord(labelSubmission(barcode, read.label));
+            const saved = await submitProductRecord(labelSubmission(barcode, read.label), isAdmin);
             if (!saved.found) {
               return { status: "unread" as const, message: "Sláinte does not score this kind of product.", product: null };
             }

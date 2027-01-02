@@ -9,7 +9,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { normalizeBarcode, type Product } from "./types";
-import { isProtectedSource } from "./protectedSources";
+import { PRODUCT_COLUMNS, rowToProduct, type ProductRow } from "./productRow";
+import { hasLabelData, isProtectedSource } from "./protectedSources";
 import { isPetFood } from "./petFood";
 
 const VISION_MODEL = "openai/gpt-6-astra";
@@ -100,8 +101,10 @@ async function store(input: {
 
   // A pack someone already photographed or the owner verified is never
   // replaced by a front-of-pack web match.
-  const current = await supabaseAdmin.from("products").select("source").eq("barcode", product.barcode).maybeSingle();
+  // The same goes for any record that already carries a label: a photo match only fills an empty one.
+  const current = await supabaseAdmin.from("products").select(PRODUCT_COLUMNS).eq("barcode", product.barcode).maybeSingle();
   if (isProtectedSource(current.data?.source)) return;
+  if (current.data && hasLabelData(rowToProduct(current.data as ProductRow))) return;
 
   const { error } = await supabaseAdmin.from("products").upsert(
     {

@@ -4,43 +4,71 @@
  * "Fill the gaps from the pack" and the phone's label photos on a product that is already known.
  */
 import type { LabelData } from "./labelData";
-import { sourceAfterLabelPhoto } from "./protectedSources";
+import { PRODUCT_COLUMNS, rowToProduct, type ProductRow } from "./productRow";
+import { missingPanelKeys, PANEL_KEYS, sourceAfterLabelPhoto, type PanelKey } from "./protectedSources";
 import { normalizeBarcode, type ProductLookupResult } from "./types";
 
 export async function saveLabelRecord(
   rawBarcode: string,
   label: LabelData,
+  /** True only for the owner. Anyone else fills what the record lacks and never replaces what is on file. */
+  trusted = false,
 ): Promise<ProductLookupResult> {
   const barcode = normalizeBarcode(rawBarcode);
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
   const existing = await supabaseAdmin
     .from("products")
-    .select(
-      "barcode, name, brand, image_url, category, ingredients_text, nutriments, additives, nova_group, source",
-    )
+    .select(PRODUCT_COLUMNS)
     .eq("barcode", barcode)
     .maybeSingle();
 
   const per100 = label.per100g ?? {};
   const nutriments: Record<string, number> = {};
-  const put = (key: string, value: number | null | undefined) => {
-    if (typeof value === "number" && Number.isFinite(value)) nutriments[key] = value;
+  // Label details are shared with every shopper: a member adds the figures a record lacks, and
+  // only the owner replaces figures already on file.
+  const fillOnly = !trusted && Boolean(existing.data);
+  const open = new Set<PanelKey>(
+    fillOnly && existing.data ? missingPanelKeys(rowToProduct(existing.data as ProductRow)) : PANEL_KEYS,
+  );
+  const put = (key: string, panel: PanelKey, value: number | null | undefined) => {
+    if (open.has(panel) && typeof value === "number" && Number.isFinite(value)) nutriments[key] = value;
   };
-  put("energy-kcal_100g", per100.energyKcal);
-  put("fat_100g", per100.fat);
-  put("saturated-fat_100g", per100.saturatedFat);
-  put("carbohydrates_100g", per100.carbohydrate);
-  put("sugars_100g", per100.sugars);
-  put("fiber_100g", per100.fibre);
-  put("proteins_100g", per100.protein);
-  put("salt_100g", per100.salt);
+  put("energy-kcal_100g", "energyKcal100g", per100.energyKcal);
+  put("fat_100g", "fat100g", per100.fat);
+  put("saturated-fat_100g", "saturatedFat100g", per100.saturatedFat);
+  put("carbohydrates_100g", "carbohydrates100g", per100.carbohydrate);
+  put("sugars_100g", "sugars100g", per100.sugars);
+  put("fiber_100g", "fibre100g", per100.fibre);
+  put("proteins_100g", "protein100g", per100.protein);
+  put("salt_100g", "salt100g", per100.salt);
   // Remember the salt the pack photo showed, so the typo filter trusts it.
-  put("labelPhotoSalt100g", per100.salt);
+  put("labelPhotoSalt100g", "salt100g", per100.salt);
 
   const name = existing.data?.name || label.productName || label.brand || "Unnamed product";
   const brand = existing.data?.brand || label.brand || null;
-  const ingredientsText = label.ingredientsText || existing.data?.ingredients_text || null;
+  const storedIngredients = existing.data?.ingredients_text?.trim() ? existing.data.ingredients_text : null;
+  const ingredientsText = (fillOnly ? storedIngredients || label.ingredientsText : label.ingredientsText || storedIngredients) || null;
+
+  // The allergens and serving already declared for the product stay as they are for a member.
+  let layer: Awaited<ReturnType<typeof import("./ingest.server").readProductLayer>> = null;
+  if (fillOnly) {
+    try {
+      const { readProductLayer } = await import("./ingest.server");
+      layer = await readProductLayer(barcode);
+    } catch (layerError) {
+      console.error("[nura] label layer read failed", layerError);
+    }
+  }
+  const keptAllergens = layer && layer.allergens.length > 0 ? layer.allergens : null;
+  const tag = (entry: string) => `en:${entry.toLowerCase()}`;
+  const servingSize = (fillOnly ? layer?.servingSize || label.servingSize : label.servingSize) ?? null;
+  const gained =
+    !fillOnly ||
+    Object.keys(nutriments).length > 0 ||
+    ingredientsText !== storedIngredients ||
+    (!keptAllergens && (label.allergensContains ?? []).length + (label.allergensTraces ?? []).length > 0) ||
+    (!layer?.servingSize && Boolean(label.servingSize));
 
   const raw: Record<string, unknown> = {
     code: barcode,
@@ -51,9 +79,13 @@ export async function saveLabelRecord(
       ...((existing.data?.nutriments as Record<string, number>) ?? {}),
       ...nutriments,
     },
-    allergens_tags: (label.allergensContains ?? []).map((entry) => `en:${entry.toLowerCase()}`),
-    traces_tags: (label.allergensTraces ?? []).map((entry) => `en:${entry.toLowerCase()}`),
-    serving_size: label.servingSize ?? null,
+    allergens_tags: keptAllergens
+      ? keptAllergens.filter((a) => a.status === "contains").map((a) => tag(a.allergen))
+      : (label.allergensContains ?? []).map(tag),
+    traces_tags: keptAllergens
+      ? keptAllergens.filter((a) => a.status === "traces").map((a) => tag(a.allergen))
+      : (label.allergensTraces ?? []).map(tag),
+    serving_size: servingSize,
     categories_tags: existing.data?.category ? [`en:${existing.data.category}`] : [],
     image_front_url: existing.data?.image_url ?? null,
     last_modified_t: Math.floor(Date.now() / 1000),
@@ -71,20 +103,23 @@ export async function saveLabelRecord(
     nova_group: existing.data?.nova_group ?? null,
     // A photographed pack outranks any open database record, so a later refresh
     // can never replace what the person read off the label.
-    source: sourceAfterLabelPhoto(existing.data?.source),
+    source: gained ? sourceAfterLabelPhoto(existing.data?.source) : (existing.data?.source ?? "label_photo"),
     updated_at: new Date().toISOString(),
   };
 
-  const { error } = await supabaseAdmin.from("products").upsert(merged, { onConflict: "barcode" });
-  if (error) throw new Error("Could not save this label. Please try again.");
+  // Nothing the record lacked was in the photo: it stays exactly as it is.
+  if (gained) {
+    const { error } = await supabaseAdmin.from("products").upsert(merged, { onConflict: "barcode" });
+    if (error) throw new Error("Could not save this label. Please try again.");
+  }
 
   const fieldSources: Record<string, string> = {};
-  if (label.ingredientsText) fieldSources["ingredients"] = "label_photo";
+  if (label.ingredientsText && ingredientsText === label.ingredientsText) fieldSources["ingredients"] = "label_photo";
   if (Object.keys(nutriments).length > 0) fieldSources["nutrition"] = "label_photo";
-  if ((label.allergensContains ?? []).length > 0) fieldSources["allergens"] = "label_photo";
+  if (!keptAllergens && (label.allergensContains ?? []).length > 0) fieldSources["allergens"] = "label_photo";
 
-  let dataLayer;
-  try {
+  let dataLayer = layer ?? undefined;
+  if (gained) try {
     const { ingestProductRecord } = await import("./ingest.server");
     dataLayer =
       (await ingestProductRecord({
