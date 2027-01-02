@@ -4,9 +4,8 @@ import { z } from "zod/v4";
 import { AiConsentState, AiPurpose } from "@/lib/ai-consent";
 import { apiDelete, apiGet, apiHandlers, apiPost } from "@/lib/api-route";
 
-// A person's go-ahead for sending their photos, screenshots or agent messages to an outside AI
-// service: what they have allowed, allowing one use, and withdrawing. The routes that send anything
-// check the same record themselves, so this is never the only guard.
+// A person's AI processing switches for their photos, screenshots and agent messages: on unless
+// they switch a use off in Settings. The routes that send anything check the same record themselves.
 export const Route = createFileRoute("/api/public/app/ai-consent")({
   server: {
     handlers: apiHandlers(
@@ -20,12 +19,12 @@ export const Route = createFileRoute("/api/public/app/ai-consent")({
       }),
       apiPost({
         name: "allowAiProcessing",
-        /** `version` is the wording the person was shown; a go-ahead for older wording is refused. */
+        /** `version` is sent by installed builds and no longer decides anything. */
         input: z.object({ purpose: AiPurpose, version: z.number().int().min(1) }),
         output: AiConsentState,
         handler: async ({ input, supabase, userId }) => {
           const { allowAi } = await import("@/services/aiConsent.server");
-          return allowAi(supabase, userId, input.purpose, input.version);
+          return allowAi(supabase, userId, input.purpose);
         },
       }),
       apiDelete({

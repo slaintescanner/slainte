@@ -15,13 +15,19 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AgentCards } from "@/components/agent/Cards";
-import { consentRefused, useAiConsent } from "@/components/AiConsentSheet";
 import { useTabBarClearance } from "@/components/AppTabBar";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { useAccount } from "@/lib/account";
-import { forgetConsent } from "@/lib/ai-consent";
-import { ApiError, clearAssistantChat, getAssistantChat, type GetAssistantChatOutput, sendAssistantMessage } from "@/lib/api.gen";
+import { switchedOff } from "@/lib/ai-consent";
+import { CONSENT_COPY } from "@/lib/ai-consent-rule";
+import {
+  ApiError,
+  clearAssistantChat,
+  getAssistantChat,
+  type GetAssistantChatOutput,
+  sendAssistantMessage,
+} from "@/lib/api.gen";
 import { readable } from "@/lib/layout";
 import { refreshShoppingList } from "@/lib/shopping-list";
 import { shopById } from "@/lib/shops";
@@ -32,7 +38,12 @@ import { useThemeColors } from "@/lib/theme";
 type Message = GetAssistantChatOutput["messages"][number];
 
 // Agent 2.0, on the owner's account first: what it can now do, one tap each.
-const SHORTCUTS = ["What's for dinner?", "Plan my workout", "My weekly shop", "Which of my scans should I swap first?"];
+const SHORTCUTS = [
+  "What's for dinner?",
+  "Plan my workout",
+  "My weekly shop",
+  "Which of my scans should I swap first?",
+];
 
 const STARTERS = [
   "Make me a SuperValu shopping list for five high protein lunches",
@@ -59,7 +70,9 @@ function Bubble({ message, onAsk }: { message: Message; onAsk: (text: string) =>
           <Button
             className="mt-item rounded-full"
             accessibilityLabel={`Open ${message.list.shopName} with your list`}
-            onPress={() => router.push({ pathname: "/shop/[id]", params: { id: shop.id, list: "1" } })}
+            onPress={() =>
+              router.push({ pathname: "/shop/[id]", params: { id: shop.id, list: "1" } })
+            }
           >
             {`Open ${message.list.shopName}`}
           </Button>
@@ -93,7 +106,6 @@ export default function AgentScreen() {
   const [clearing, setClearing] = useState(false);
   const [typing, setTyping] = useState(false);
   const list = useRef<FlatListType<Message>>(null);
-  const consent = useAiConsent("agent");
 
   const load = useCallback(() => {
     setState("loading");
@@ -117,8 +129,14 @@ export default function AgentScreen() {
 
   // The tab bar hides behind the keyboard, so the field only clears it while the keyboard is away.
   useEffect(() => {
-    const up = Keyboard.addListener(Platform.OS === "ios" ? "keyboardWillShow" : "keyboardDidShow", () => setTyping(true));
-    const down = Keyboard.addListener(Platform.OS === "ios" ? "keyboardWillHide" : "keyboardDidHide", () => setTyping(false));
+    const up = Keyboard.addListener(
+      Platform.OS === "ios" ? "keyboardWillShow" : "keyboardDidShow",
+      () => setTyping(true),
+    );
+    const down = Keyboard.addListener(
+      Platform.OS === "ios" ? "keyboardWillHide" : "keyboardDidHide",
+      () => setTyping(false),
+    );
     return () => {
       up.remove();
       down.remove();
@@ -128,12 +146,13 @@ export default function AgentScreen() {
   const send = async (text: string) => {
     const said = text.trim();
     if (!said || sending) return;
-    // The message, memory, scans and app details leave for an AI service, so the go-ahead comes first. "Not now" keeps what was typed.
-    if (!(await consent.ensure())) {
-      setDraft((d) => d || said);
-      return;
-    }
-    const mine: Message = { id: `local-${Date.now()}`, role: "user", text: said, list: null, at: new Date().toISOString() };
+    const mine: Message = {
+      id: `local-${Date.now()}`,
+      role: "user",
+      text: said,
+      list: null,
+      at: new Date().toISOString(),
+    };
     setMessages((m) => [...m, mine]);
     setDraft("");
     setProblem(null);
@@ -147,14 +166,19 @@ export default function AgentScreen() {
       if (reply.list) refreshShoppingList();
     } catch (error) {
       const used = error instanceof ApiError && error.status === 429;
-      // The server holds no go-ahead for this person, so nothing was sent on: the next send asks.
-      const refused = consentRefused(error);
-      if (refused) forgetConsent();
+      // They switched Ask Sláinte off in Settings, so nothing was sent on.
+      const refused = switchedOff(error);
       setLimited(used);
       // The message was not kept: hand it back so nothing typed is lost.
       setMessages((m) => m.filter((x) => x.id !== mine.id));
       setDraft(said);
-      setProblem(used ? "That’s your 30 messages for today. You can ask again tomorrow." : refused ? "Sláinte needs your go-ahead before it can answer." : "Sláinte could not answer just now.");
+      setProblem(
+        used
+          ? "That’s your 30 messages for today. You can ask again tomorrow."
+          : refused
+            ? CONSENT_COPY.agent.off
+            : "Sláinte could not answer just now.",
+      );
     } finally {
       setSending(false);
     }
@@ -173,7 +197,11 @@ export default function AgentScreen() {
   const top = (
     <View className="px-margin pb-item" style={{ paddingTop: insets.top + 12 }}>
       <View className="min-h-[44px] flex-row items-center">
-        <Text accessibilityRole="header" className="flex-1 text-[28px] font-extrabold text-primary" style={{ letterSpacing: -0.4 }}>
+        <Text
+          accessibilityRole="header"
+          className="flex-1 text-[28px] font-extrabold text-primary"
+          style={{ letterSpacing: -0.4 }}
+        >
           Ask Sláinte
         </Text>
         {member && messages.length > 0 ? (
@@ -183,7 +211,9 @@ export default function AgentScreen() {
             onPress={() => setClearing((v) => !v)}
             className="min-h-[44px] min-w-[44px] items-end justify-center active:opacity-60"
           >
-            <Text className="text-[15px] font-bold text-primary">{clearing ? "Cancel" : "Clear"}</Text>
+            <Text className="text-[15px] font-bold text-primary">
+              {clearing ? "Cancel" : "Clear"}
+            </Text>
           </Pressable>
         ) : null}
       </View>
@@ -213,7 +243,9 @@ export default function AgentScreen() {
             </>
           ) : membershipFailed ? (
             <>
-              <Text className="text-center text-[17px] text-foreground">Your membership could not be checked.</Text>
+              <Text className="text-center text-[17px] text-foreground">
+                Your membership could not be checked.
+              </Text>
               <Button variant="tinted" className="rounded-full" onPress={refresh}>
                 Try again
               </Button>
@@ -221,7 +253,8 @@ export default function AgentScreen() {
           ) : (
             <>
               <Text className="text-center text-[17px] text-foreground" style={{ lineHeight: 23 }}>
-                The agent is part of Sláinte+. It remembers your goals, reads your scans and builds your shopping list.
+                The agent is part of Sláinte+. It remembers your goals, reads your scans and builds
+                your shopping list.
               </Text>
               <Button className="rounded-full" onPress={() => router.push("/plus")}>
                 See Sláinte+
@@ -241,7 +274,9 @@ export default function AgentScreen() {
       </View>
     ) : state === "failed" ? (
       <View className="items-center gap-item px-margin">
-        <Text className="text-center text-[17px] text-foreground">Your chat could not be loaded.</Text>
+        <Text className="text-center text-[17px] text-foreground">
+          Your chat could not be loaded.
+        </Text>
         <Button variant="tinted" className="rounded-full" onPress={load}>
           Try again
         </Button>
@@ -274,11 +309,15 @@ export default function AgentScreen() {
           <Text className="flex-1 text-[15px] text-muted-foreground">Sláinte is thinking</Text>
         </View>
       ) : null}
-      {problem || consent.problem ? (
+      {problem ? (
         <View className="mx-margin my-stack gap-stack rounded-[18px] bg-muted p-inset">
-          <Text className="text-[15px] text-foreground">{problem ?? consent.problem}</Text>
+          <Text className="text-[15px] text-foreground">{problem}</Text>
           {draft && !limited ? (
-            <Button variant="tinted" className="self-start rounded-full" onPress={() => void send(draft)}>
+            <Button
+              variant="tinted"
+              className="self-start rounded-full"
+              onPress={() => void send(draft)}
+            >
               Try again
             </Button>
           ) : null}
@@ -288,7 +327,11 @@ export default function AgentScreen() {
   );
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"} className="bg-background">
+    <KeyboardAvoidingView
+      style={{ flex: 1 }}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      className="bg-background"
+    >
       <View style={[readable, { flex: 1 }]}>
         {top}
         <FlatList
@@ -325,11 +368,14 @@ export default function AgentScreen() {
             onPress={() => void send(draft)}
             className={`h-[44px] w-[44px] items-center justify-center rounded-full bg-primary active:opacity-80 ${draft.trim() && !sending ? "" : "opacity-40"}`}
           >
-            <SymbolView {...symbolProps("arrow.up", { android: "arrow_upward" })} tintColor={c.primaryForeground} size={20} />
+            <SymbolView
+              {...symbolProps("arrow.up", { android: "arrow_upward" })}
+              tintColor={c.primaryForeground}
+              size={20}
+            />
           </Pressable>
         </View>
       </View>
-      {consent.sheet}
     </KeyboardAvoidingView>
   );
 }

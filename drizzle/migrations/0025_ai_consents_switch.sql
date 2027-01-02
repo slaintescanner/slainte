@@ -1,0 +1,1 @@
+ALTER TABLE public.ai_consents ADD COLUMN allowed boolean NOT NULL DEFAULT true;

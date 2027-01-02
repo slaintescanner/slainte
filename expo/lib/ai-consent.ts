@@ -1,7 +1,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 
 import { type ConsentState, CONSENT_VERSION, type Purpose, stateFor } from "./ai-consent-rule";
-import { allowAiProcessing, getAiConsent, withdrawAiProcessing } from "./api.gen";
+import { allowAiProcessing, ApiError, getAiConsent, withdrawAiProcessing } from "./api.gen";
 import { useWho } from "./who";
 
 // The server's answer for whoever is signed in, kept in memory only: it is never written to the
@@ -21,12 +21,12 @@ export function forgetConsent() {
   for (const l of listeners) l();
 }
 
-/** What this person has allowed: the kept answer when it is theirs, else asked of the server. */
-export async function readConsent(userId: string): Promise<ConsentState> {
-  return stateFor(kept, userId) ?? keep(userId, await getAiConsent());
+/** The server's answer when this person has switched the use off in Settings: nothing was sent on. */
+export function switchedOff(error: unknown): boolean {
+  return error instanceof ApiError && error.status === 412;
 }
 
-/** Records the person's go-ahead for one use, at the wording this app showed them. */
+/** Switches one use back on. */
 export async function allowConsent(userId: string, purpose: Purpose): Promise<ConsentState> {
   return keep(userId, await allowAiProcessing({ purpose, version: CONSENT_VERSION }));
 }
@@ -40,10 +40,18 @@ function subscribe(listener: () => void) {
   return () => listeners.delete(listener);
 }
 
-/** For Settings: what the signed-in person has allowed, null while it is not known. */
-export function useConsentState(): { userId: string | null; state: ConsentState | null; reload: () => Promise<void> } {
+/** For Settings: which uses are on for the signed-in person, null while it is not known. */
+export function useConsentState(): {
+  userId: string | null;
+  state: ConsentState | null;
+  reload: () => Promise<void>;
+} {
   const { userId } = useWho();
-  const snapshot = useSyncExternalStore(subscribe, () => kept, () => kept);
+  const snapshot = useSyncExternalStore(
+    subscribe,
+    () => kept,
+    () => kept,
+  );
   const reload = async () => {
     if (!userId) return;
     keep(userId, await getAiConsent());

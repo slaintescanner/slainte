@@ -35,7 +35,7 @@ export const DELETED_WITH_ACCOUNT: { label: string; tables: string[] }[] = [
     tables: ["assistant_messages", "assistant_memories", "assistant_usage"],
   },
   { label: "Your shopping lists", tables: [] },
-  { label: "Your AI processing permissions", tables: ["ai_consents"] },
+  { label: "Your AI processing settings", tables: ["ai_consents"] },
 ];
 
 export const KEPT_WITHOUT_YOU: string[] = [

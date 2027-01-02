@@ -16,6 +16,7 @@ export type Database = {
     Tables: {
       ai_consents: {
         Row: {
+          allowed: boolean
           granted_at: string
           purpose: string
           user_id: string
@@ -23,12 +24,14 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          allowed?: boolean
           granted_at?: string
           purpose: string
           user_id?: string
           version: number
         }
         Update: {
+          allowed?: boolean
           granted_at?: string
           purpose?: string
           user_id?: string

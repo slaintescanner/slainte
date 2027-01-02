@@ -6,9 +6,9 @@ import { SymbolView } from "expo-symbols";
 import { useEffect, useRef, useState } from "react";
 import { Linking, Platform, Pressable, Text, View } from "react-native";
 
-import { consentRefused, useAiConsent } from "@/components/AiConsentSheet";
 import { Button } from "@/components/ui/Button";
-import { forgetConsent } from "@/lib/ai-consent";
+import { switchedOff } from "@/lib/ai-consent";
+import { CONSENT_COPY } from "@/lib/ai-consent-rule";
 import { type GetProductOutput, scoreLabelPhotos } from "@/lib/api.gen";
 import { fitPhotos } from "@/lib/fit-photo";
 import { impact, success } from "@/lib/haptics";
@@ -33,20 +33,35 @@ const MAX_PHOTOS = 3;
 
 type Saved = (product: Product, why: string | null) => void;
 
-function Panel({ title, body, note, children }: { title: string; body: string; note?: string | null; children?: React.ReactNode }) {
+function Panel({
+  title,
+  body,
+  note,
+  children,
+}: {
+  title: string;
+  body: string;
+  note?: string | null;
+  children?: React.ReactNode;
+}) {
   const c = useThemeColors();
   return (
-    <View className="items-center justify-center gap-item bg-card px-margin" style={{ minHeight: 220, borderRadius: radius.hero, paddingVertical: 28 }}>
+    <View
+      className="items-center justify-center gap-item bg-card px-margin"
+      style={{ minHeight: 220, borderRadius: radius.hero, paddingVertical: 28 }}
+    >
       <SymbolView {...symbolProps("camera")} tintColor={c.primary} size={40} />
       <Text className="text-center text-[17px] font-semibold text-foreground">{title}</Text>
       <Text className="text-center text-[15px] text-muted-foreground">{body}</Text>
-      {note ? <Text className="text-center text-[15px] font-semibold text-destructive">{note}</Text> : null}
+      {note ? (
+        <Text className="text-center text-[15px] font-semibold text-destructive">{note}</Text>
+      ) : null}
       {children}
     </View>
   );
 }
 
-function Live({ barcode, known, onSaved, ensure }: { barcode: string; known: boolean; onSaved: Saved; ensure: () => Promise<boolean> }) {
+function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; onSaved: Saved }) {
   const cam = camera!;
   const c = useThemeColors();
   const [permission, request] = cam.useCameraPermissions();
@@ -71,7 +86,8 @@ function Live({ barcode, known, onSaved, ensure }: { barcode: string; known: boo
     if (mustAsk) void request();
   }, [mustAsk, request]);
 
-  if (!permission) return <View className="bg-muted" style={{ height: HEIGHT, borderRadius: radius.hero }} />;
+  if (!permission)
+    return <View className="bg-muted" style={{ height: HEIGHT, borderRadius: radius.hero }} />;
   if (!permission.granted) {
     return (
       <Panel
@@ -82,7 +98,11 @@ function Live({ barcode, known, onSaved, ensure }: { barcode: string; known: boo
             : "Camera access is off for Sláinte. Turn it on in Settings to photograph the label."
         }
       >
-        {permission.canAskAgain ? <Button onPress={() => void request()}>Continue</Button> : <Button onPress={() => void Linking.openSettings()}>Open Settings</Button>}
+        {permission.canAskAgain ? (
+          <Button onPress={() => void request()}>Continue</Button>
+        ) : (
+          <Button onPress={() => void Linking.openSettings()}>Open Settings</Button>
+        )}
       </Panel>
     );
   }
@@ -97,7 +117,11 @@ function Live({ barcode, known, onSaved, ensure }: { barcode: string; known: boo
     setBusy("photo");
     setError(null);
     try {
-      const shot = await view.current.takePictureAsync({ base64: true, quality: 0.6, shutterSound: false });
+      const shot = await view.current.takePictureAsync({
+        base64: true,
+        quality: 0.6,
+        shutterSound: false,
+      });
       const data = labelPhotoData(shot?.base64);
       if (!shot || !data) {
         setError("That photo could not be used. Please take it again.");
@@ -106,7 +130,12 @@ function Live({ barcode, known, onSaved, ensure }: { barcode: string; known: boo
       impact();
       if (frontStep) setFront({ uri: shot.uri, data, width: shot.width, height: shot.height });
       else {
-        setPhotos((now) => [...now, { uri: shot.uri, data, width: shot.width, height: shot.height }].slice(0, MAX_PHOTOS));
+        setPhotos((now) =>
+          [...now, { uri: shot.uri, data, width: shot.width, height: shot.height }].slice(
+            0,
+            MAX_PHOTOS,
+          ),
+        );
         setAdding(false);
         setReady(false);
       }
@@ -119,8 +148,6 @@ function Live({ barcode, known, onSaved, ensure }: { barcode: string; known: boo
 
   const read = async () => {
     if (busy || photos.length === 0) return;
-    // Asked again here, in case the go-ahead was withdrawn since the camera opened.
-    if (!(await ensure())) return;
     setBusy("reading");
     // The photos are in: the camera stays shut while they are read, even if it was reopened for another.
     setAdding(false);
@@ -134,23 +161,29 @@ function Live({ barcode, known, onSaved, ensure }: { barcode: string; known: boo
         return;
       }
       const sentFront = sent[photos.length];
-      const result = await scoreLabelPhotos({ barcode, images: sent.slice(0, photos.length), ...(sentFront ? { front: sentFront } : {}) });
+      const result = await scoreLabelPhotos({
+        barcode,
+        images: sent.slice(0, photos.length),
+        ...(sentFront ? { front: sentFront } : {}),
+      });
       if (result.status === "saved" && result.product) {
         if (result.product.score !== null) success();
         else {
           // Saved, but the photo left a gap: say which, and open the camera again for a closer one.
           setPhotos([]);
-          setError(result.message ?? "The label was saved, but it was not enough to score this product. Try a closer photo.");
+          setError(
+            result.message ??
+              "The label was saved, but it was not enough to score this product. Try a closer photo.",
+          );
         }
         onSaved(result.product, result.message);
         return;
       }
       setError(result.message ?? "Could not read that label. Try a sharper photo.");
     } catch (failure) {
-      if (consentRefused(failure)) {
-        // The server holds no go-ahead for this person, so nothing was read: the next tap asks.
-        forgetConsent();
-        setError("Sláinte needs your go-ahead before it reads these photos. Tap Score it to continue.");
+      if (switchedOff(failure)) {
+        // They switched this off in Settings, so nothing was read.
+        setError(CONSENT_COPY.label_photos.off);
         return;
       }
       setError("The photos could not be sent. Check your connection and try again.");
@@ -170,14 +203,26 @@ function Live({ barcode, known, onSaved, ensure }: { barcode: string; known: boo
           : "Add another if the ingredients and nutrition are on different sides.";
   const thumbs = [
     ...(front ? [{ photo: front, label: "front photo", remove: () => setFront(null) }] : []),
-    ...photos.map((p, i) => ({ photo: p, label: `label photo ${i + 1}`, remove: () => setPhotos((now) => now.filter((x) => x.uri !== p.uri)) })),
+    ...photos.map((p, i) => ({
+      photo: p,
+      label: `label photo ${i + 1}`,
+      remove: () => setPhotos((now) => now.filter((x) => x.uri !== p.uri)),
+    })),
   ];
 
   return (
     <View className="gap-item">
-      <View className="bg-muted" style={{ height: HEIGHT, borderRadius: radius.hero, overflow: "hidden" }}>
+      <View
+        className="bg-muted"
+        style={{ height: HEIGHT, borderRadius: radius.hero, overflow: "hidden" }}
+      >
         {!shooting && latest ? (
-          <Image source={{ uri: latest.uri }} style={{ flex: 1 }} contentFit="cover" accessibilityLabel="The label photo you took" />
+          <Image
+            source={{ uri: latest.uri }}
+            style={{ flex: 1 }}
+            contentFit="cover"
+            accessibilityLabel="The label photo you took"
+          />
         ) : focused ? (
           <cam.CameraView
             key={attempt}
@@ -211,7 +256,9 @@ function Live({ barcode, known, onSaved, ensure }: { barcode: string; known: boo
           }}
           className="min-h-[44px] items-center justify-center active:opacity-60"
         >
-          <Text className="text-center text-[15px] font-medium text-primary">No picture? Restart the camera</Text>
+          <Text className="text-center text-[15px] font-medium text-primary">
+            No picture? Restart the camera
+          </Text>
         </Pressable>
       ) : null}
 
@@ -227,8 +274,15 @@ function Live({ barcode, known, onSaved, ensure }: { barcode: string; known: boo
               className="active:opacity-70"
               style={{ width: 76, height: 76 }}
             >
-              <Image source={{ uri: t.photo.uri }} style={{ width: 76, height: 76, borderRadius: radius.control }} contentFit="cover" />
-              <View className="absolute right-[4px] top-[4px] items-center justify-center rounded-full bg-background" style={{ width: 24, height: 24 }}>
+              <Image
+                source={{ uri: t.photo.uri }}
+                style={{ width: 76, height: 76, borderRadius: radius.control }}
+                contentFit="cover"
+              />
+              <View
+                className="absolute right-[4px] top-[4px] items-center justify-center rounded-full bg-background"
+                style={{ width: 24, height: 24 }}
+              >
                 <SymbolView {...symbolProps("xmark")} tintColor={c.foreground} size={12} />
               </View>
             </Pressable>
@@ -239,7 +293,11 @@ function Live({ barcode, known, onSaved, ensure }: { barcode: string; known: boo
       {error ? <Text className="text-[15px] font-semibold text-destructive">{error}</Text> : null}
 
       {photos.length > 0 ? (
-        <Button disabled={busy !== null} className={busy ? "opacity-60" : ""} onPress={() => void read()}>
+        <Button
+          disabled={busy !== null}
+          className={busy ? "opacity-60" : ""}
+          onPress={() => void read()}
+        >
           {busy === "reading" ? "Reading the label, a few seconds" : "Score it"}
         </Button>
       ) : null}
@@ -250,7 +308,13 @@ function Live({ barcode, known, onSaved, ensure }: { barcode: string; known: boo
           className={(shooting && !ready) || busy ? "opacity-60" : ""}
           onPress={() => (shooting ? void take() : setAdding(true))}
         >
-          {frontStep ? "Take front photo" : photos.length === 0 ? "Take label photo" : shooting ? "Take photo" : "Add another photo"}
+          {frontStep
+            ? "Take front photo"
+            : photos.length === 0
+              ? "Take label photo"
+              : shooting
+                ? "Take photo"
+                : "Add another photo"}
         </Button>
       ) : null}
       {frontStep ? (
@@ -267,32 +331,47 @@ function Live({ barcode, known, onSaved, ensure }: { barcode: string; known: boo
  * to read the pack, as the web app does, and opens the camera only once the person asks for it.
  * A new barcode starts with the front of the pack; a known product goes straight to the label.
  */
-export function LabelPhotos({ barcode, known = false, note, onSaved }: { barcode: string; known?: boolean; note?: string | null; onSaved: Saved }) {
+export function LabelPhotos({
+  barcode,
+  known = false,
+  note,
+  onSaved,
+}: {
+  barcode: string;
+  known?: boolean;
+  note?: string | null;
+  onSaved: Saved;
+}) {
   const [open, setOpen] = useState(false);
-  const consent = useAiConsent("label_photos");
-  if (!camera) return <Panel title="The camera is not available here" body="On your phone you photograph the pack here and Sláinte scores it." />;
-  // The camera opens only once the person has allowed the photos to be read; "Not now" leaves the product page as it is.
-  const start = () => void consent.ensure().then((ok) => ok && setOpen(true));
-  if (open) {
+  if (!camera)
     return (
-      <>
-        <Live barcode={barcode} known={known} onSaved={onSaved} ensure={consent.ensure} />
-        {consent.sheet}
-      </>
+      <Panel
+        title="The camera is not available here"
+        body="On your phone you photograph the pack here and Sláinte scores it."
+      />
     );
+  const start = () => setOpen(true);
+  if (open) {
+    return <Live barcode={barcode} known={known} onSaved={onSaved} />;
   }
   return (
     <>
       {known ? (
-        <Panel title="Fill the gaps from the pack" note={consent.problem ?? note ?? null} body="Take a photo of the back of the pack with the ingredients and nutrition table in frame, and Sláinte will score it.">
+        <Panel
+          title="Fill the gaps from the pack"
+          note={note ?? null}
+          body="Take a photo of the back of the pack with the ingredients and nutrition table in frame, and Sláinte will score it."
+        >
           <Button onPress={start}>Take label photo</Button>
         </Panel>
       ) : (
-        <Panel title="Read it off the pack" note={consent.problem} body="Take a photo of the front, then one of the back with the ingredients and nutrition table in frame.">
+        <Panel
+          title="Read it off the pack"
+          body="Take a photo of the front, then one of the back with the ingredients and nutrition table in frame."
+        >
           <Button onPress={start}>Take photos</Button>
         </Panel>
       )}
-      {consent.sheet}
     </>
   );
 }

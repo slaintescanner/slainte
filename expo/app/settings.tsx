@@ -1,13 +1,13 @@
 import { Stack, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { Linking, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { Linking, Platform, Pressable, ScrollView, Switch, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { MenuRow } from "@/components/MenuRow";
 import { ScreenTitle } from "@/components/ScreenTitle";
 import { useToast } from "@/components/ui/Toast";
-import { useConsentState, withdrawConsent } from "@/lib/ai-consent";
-import { allowed, CONSENT_COPY, type Purpose, PURPOSES } from "@/lib/ai-consent-rule";
+import { allowConsent, useConsentState, withdrawConsent } from "@/lib/ai-consent";
+import { allowed, CONSENT_COPY, CONSENT_NOTE, type Purpose, PURPOSES } from "@/lib/ai-consent-rule";
 import { appearances, setAppearance, useAppearance } from "@/lib/appearance";
 import { tick } from "@/lib/haptics";
 import { readable } from "@/lib/layout";
@@ -26,7 +26,7 @@ export default function SettingsScreen() {
 
   const consent = useConsentState();
   const [consentFailed, setConsentFailed] = useState(false);
-  const [withdrawing, setWithdrawing] = useState<Purpose | null>(null);
+  const [changing, setChanging] = useState<Purpose | null>(null);
   const { reload } = consent;
   const loadConsent = useCallback(() => {
     setConsentFailed(false);
@@ -36,15 +36,14 @@ export default function SettingsScreen() {
   }, [consent.userId]);
   useFocusEffect(loadConsent);
 
-  // Withdrawing takes effect at once: the next photo, screenshot or message asks again first.
-  const withdraw = (purpose: Purpose) => {
-    if (!consent.userId || withdrawing) return;
+  // Takes effect at once: the server refuses that use while its switch is off.
+  const change = (purpose: Purpose, on: boolean) => {
+    if (!consent.userId || changing) return;
     tick();
-    setWithdrawing(purpose);
-    withdrawConsent(consent.userId, purpose)
-      .then(() => toast.show({ message: "Withdrawn. Sláinte will ask before sending again." }))
-      .catch(() => toast.show({ message: "That could not be withdrawn. Try again." }))
-      .finally(() => setWithdrawing(null));
+    setChanging(purpose);
+    (on ? allowConsent : withdrawConsent)(consent.userId, purpose)
+      .catch(() => toast.show({ message: "That could not be changed. Try again." }))
+      .finally(() => setChanging(null));
   };
 
   // The site's pages open over the app, with Done leading back here.
@@ -72,10 +71,16 @@ export default function SettingsScreen() {
         contentContainerStyle={{ ...readable, paddingTop: 8, paddingBottom: insets.bottom + 40 }}
       >
         <ScreenTitle title="Settings" />
-        <Text accessibilityRole="header" className="mx-margin mb-item px-inset text-[15px] font-semibold text-muted-foreground">
+        <Text
+          accessibilityRole="header"
+          className="mx-margin mb-item px-inset text-[15px] font-semibold text-muted-foreground"
+        >
           Appearance
         </Text>
-        <View accessibilityRole="radiogroup" className="mx-margin mb-group flex-row gap-inline rounded-card bg-card p-inline">
+        <View
+          accessibilityRole="radiogroup"
+          className="mx-margin mb-group flex-row gap-inline rounded-card bg-card p-inline"
+        >
           {appearances.map((a) => {
             const on = a.value === appearance;
             return (
@@ -83,20 +88,37 @@ export default function SettingsScreen() {
                 key={a.value}
                 accessibilityRole="radio"
                 accessibilityState={{ checked: on }}
-                accessibilityLabel={a.value === "system" ? "Match the phone" : `${a.label} appearance`}
+                accessibilityLabel={
+                  a.value === "system" ? "Match the phone" : `${a.label} appearance`
+                }
                 onPress={() => {
                   if (on) return;
                   tick();
                   setAppearance(a.value);
                 }}
-                className={on ? "min-h-[44px] flex-1 items-center justify-center rounded-control bg-primary" : "min-h-[44px] flex-1 items-center justify-center rounded-control active:bg-secondary"}
+                className={
+                  on
+                    ? "min-h-[44px] flex-1 items-center justify-center rounded-control bg-primary"
+                    : "min-h-[44px] flex-1 items-center justify-center rounded-control active:bg-secondary"
+                }
               >
-                <Text className={on ? "text-[15px] font-bold text-primary-foreground" : "text-[15px] font-semibold text-foreground"}>{a.label}</Text>
+                <Text
+                  className={
+                    on
+                      ? "text-[15px] font-bold text-primary-foreground"
+                      : "text-[15px] font-semibold text-foreground"
+                  }
+                >
+                  {a.label}
+                </Text>
               </Pressable>
             );
           })}
         </View>
-        <Text accessibilityRole="header" className="mx-margin mb-item px-inset text-[15px] font-semibold text-muted-foreground">
+        <Text
+          accessibilityRole="header"
+          className="mx-margin mb-item px-inset text-[15px] font-semibold text-muted-foreground"
+        >
           AI processing
         </Text>
         <View className="mx-margin overflow-hidden rounded-card bg-card">
@@ -109,27 +131,30 @@ export default function SettingsScreen() {
                   className="min-h-[52px] flex-row items-center gap-item border-border px-inset"
                   style={{ borderBottomWidth: i === PURPOSES.length - 1 ? 0 : hairline }}
                 >
-                  <Text className="flex-1 text-[17px] text-foreground">{CONSENT_COPY[p].setting}</Text>
-                  {on ? (
-                    <Pressable
-                      accessibilityRole="button"
-                      accessibilityLabel={`Withdraw AI processing for ${CONSENT_COPY[p].setting}`}
-                      disabled={withdrawing !== null}
-                      onPress={() => withdraw(p)}
-                      className="min-h-[44px] min-w-[44px] items-end justify-center active:opacity-60"
-                    >
-                      <Text className="text-[15px] font-bold text-primary">{withdrawing === p ? "Withdrawing" : "Withdraw"}</Text>
-                    </Pressable>
-                  ) : (
-                    <Text className="text-[15px] text-muted-foreground">Not allowed</Text>
-                  )}
+                  <Text className="flex-1 text-[17px] text-foreground">
+                    {CONSENT_COPY[p].setting}
+                  </Text>
+                  <Switch
+                    testID={`ai-switch-${p}`}
+                    accessibilityLabel={`AI processing for ${CONSENT_COPY[p].setting}`}
+                    value={on}
+                    disabled={changing !== null}
+                    onValueChange={(next) => change(p, next)}
+                    trackColor={{ true: c.primary }}
+                  />
                 </View>
               );
             })
           ) : consentFailed ? (
             <View className="min-h-[52px] flex-row items-center gap-item px-inset">
-              <Text className="flex-1 text-[15px] text-foreground">Your AI settings could not be loaded.</Text>
-              <Pressable accessibilityRole="button" onPress={loadConsent} className="min-h-[44px] min-w-[44px] items-end justify-center active:opacity-60">
+              <Text className="flex-1 text-[15px] text-foreground">
+                Your AI settings could not be loaded.
+              </Text>
+              <Pressable
+                accessibilityRole="button"
+                onPress={loadConsent}
+                className="min-h-[44px] min-w-[44px] items-end justify-center active:opacity-60"
+              >
                 <Text className="text-[15px] font-bold text-primary">Try again</Text>
               </Pressable>
             </View>
@@ -141,10 +166,16 @@ export default function SettingsScreen() {
             </View>
           )}
         </View>
-        <Text className="mx-margin mb-group mt-stack px-inset text-[13px] text-muted-foreground" style={{ lineHeight: 18 }}>
-          Sláinte asks the first time you use each of these. Withdrawing stops anything new being sent to AI services. It does not delete what is already saved.
+        <Text
+          className="mx-margin mb-group mt-stack px-inset text-[13px] text-muted-foreground"
+          style={{ lineHeight: 18 }}
+        >
+          {CONSENT_NOTE}
         </Text>
-        <Text accessibilityRole="header" className="mx-margin mb-item px-inset text-[15px] font-semibold text-muted-foreground">
+        <Text
+          accessibilityRole="header"
+          className="mx-margin mb-item px-inset text-[15px] font-semibold text-muted-foreground"
+        >
           Help & information
         </Text>
         <View className="mx-margin mb-group overflow-hidden rounded-card bg-card">
@@ -155,7 +186,11 @@ export default function SettingsScreen() {
         </View>
         <View className="mx-margin overflow-hidden rounded-card bg-card">
           {/* Leaves the app for Instagram, and only on a tap. */}
-          <MenuRow label="Follow Sláinte on Instagram" onPress={() => void Linking.openURL(INSTAGRAM).catch(failed)} last />
+          <MenuRow
+            label="Follow Sláinte on Instagram"
+            onPress={() => void Linking.openURL(INSTAGRAM).catch(failed)}
+            last
+          />
         </View>
       </ScrollView>
     </>

@@ -3,29 +3,21 @@ import assert from "node:assert/strict";
 
 import { AI_CONSENT_VERSION, consentHolds, consentState } from "./ai-consent";
 
-test("nobody is taken to have agreed: no record means nothing is allowed", () => {
-  assert.deepEqual(consentState([]), { version: AI_CONSENT_VERSION, labelPhotos: false, shopScreenshots: false, agent: false });
+test("AI processing is on for someone who never touched the setting", () => {
+  assert.deepEqual(consentState([]), { version: AI_CONSENT_VERSION, labelPhotos: true, shopScreenshots: true, agent: true });
 });
 
-test("a go-ahead for one use does not cover another", () => {
-  const rows = [{ purpose: "label_photos", version: AI_CONSENT_VERSION }];
-  assert.equal(consentHolds(rows, "label_photos"), true);
-  assert.equal(consentHolds(rows, "shop_screenshots"), false);
+test("switching one use off leaves the others on", () => {
+  const rows = [{ purpose: "agent", allowed: false }];
   assert.equal(consentHolds(rows, "agent"), false);
+  assert.equal(consentHolds(rows, "label_photos"), true);
+  assert.equal(consentHolds(rows, "shop_screenshots"), true);
 });
 
-test("a go-ahead for older wording stops counting when the wording changes", () => {
-  const rows = [{ purpose: "agent", version: 1 }];
-  assert.equal(consentHolds(rows, "agent", 1), true);
-  assert.equal(consentHolds(rows, "agent", 2), false);
+test("switching a use back on allows it again", () => {
+  assert.equal(consentHolds([{ purpose: "agent", allowed: true }], "agent"), true);
 });
 
-test("withdrawing one use leaves the others as they were", () => {
-  const before = [
-    { purpose: "label_photos", version: AI_CONSENT_VERSION },
-    { purpose: "agent", version: AI_CONSENT_VERSION },
-  ];
-  const after = before.filter((r) => r.purpose !== "agent");
-  assert.equal(consentState(after).agent, false);
-  assert.equal(consentState(after).labelPhotos, true);
+test("a go-ahead given on the old permission screen still counts", () => {
+  assert.equal(consentState([{ purpose: "label_photos", allowed: true }]).labelPhotos, true);
 });

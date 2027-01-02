@@ -48,7 +48,7 @@ function PrivacyPage() {
           <li><strong>Calculator details:</strong> if you use the protein calculator in the app, the sex, age, height, weight, activity level and goal you enter are saved to your account so they are there on your other devices.</li>
           <li><strong>Training calendar:</strong> the workouts you plan and mark as done in the training calendar are saved to your account.</li>
           <li><strong>Walks:</strong> if you record a walk in the phone app, its route (the location points along it and their times) and any photos you add to it are saved to your account. Section 2.8 explains how location is used.</li>
-          <li><strong>AI permissions:</strong> when you allow or withdraw AI processing in the phone app, we keep a record of which use you allowed, the version of the wording you saw and when.</li>
+          <li><strong>AI settings:</strong> when you switch AI processing off or back on in the phone app, we keep a record of which use you changed and when.</li>
           <li><strong>Assistant and shopping lists:</strong> messages you send to the Sláinte assistant, what you ask it to remember and the shopping lists you keep.</li>
           <li><strong>Messages:</strong> your name, email address and message when you use the contact form.</li>
           <li><strong>Payments:</strong> when you join Sláinte+ on the website, our payment provider Stripe collects your card details. Where Sláinte+ is sold in the iPhone app, Apple takes the payment. We never see or store your full card number. Sláinte+ cannot be bought in the Android app.</li>
@@ -72,10 +72,10 @@ function PrivacyPage() {
           nothing that says who you are.
         </p>
         <p>
-          In the iPhone and Android apps we ask for your permission first, separately for pack label photos and for
-          shop screenshots, and nothing is sent to the AI service until you allow it. You can withdraw either one at
-          any time in the app's Settings, under AI processing. Withdrawing stops anything new being sent. It does not
-          delete what is already saved. Barcode scanning, search and product pages work without it.
+          In the iPhone and Android apps this is on when you start, with separate switches for pack label photos and
+          for shop screenshots. You can switch either one off at any time in the app's Settings, under AI processing.
+          Switching one off stops anything new being sent. It does not delete what is already saved. Barcode
+          scanning, search and product pages work without it.
         </p>
         <h3>2.5 The Sláinte agent and AI</h3>
         <p>
@@ -88,8 +88,8 @@ function PrivacyPage() {
           service is sent the product's name.
         </p>
         <p>
-          In the iPhone and Android apps we ask for your permission before your first message is sent, and you can
-          withdraw it in Settings, under AI processing, in the same way.
+          In the iPhone and Android apps you can switch this off in Settings, under AI processing, in the same way.
+          The agent cannot answer while it is off.
         </p>
         <p>
           Separately, when a shop's product page has no label we can read, we may send that product's name, or the

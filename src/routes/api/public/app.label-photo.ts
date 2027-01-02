@@ -28,7 +28,7 @@ export const Route = createFileRoute("/api/public/app/label-photo")({
         handler: async ({ input, supabase, userId }) => {
           const barcode = input.barcode.replace(/\D/g, "");
           if (barcode.length < 6 || barcode.length > 14) throw apiError(400, "Barcode must be 6 to 14 digits");
-          // The photos go to an outside AI reader, so the person's own go-ahead comes first.
+          // The photos go to an outside AI reader, unless the person switched that off in Settings.
           const { requireAiConsent } = await import("@/services/aiConsent.server");
           await requireAiConsent(supabase, userId, "label_photos");
 
