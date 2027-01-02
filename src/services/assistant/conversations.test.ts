@@ -35,9 +35,9 @@ test("puts pinned first, then the latest message, then archived", () => {
   assert.deepEqual(order, ["pin-late", "pin-early", "new", "old", "empty", "archived-pinned"]);
 });
 
-test("opens only for a member who is the owner", () => {
+test("opens for every member and for nobody else", () => {
   assert.equal(mayUseConversations({ isMember: true, isAdmin: true }), true);
-  assert.equal(mayUseConversations({ isMember: true, isAdmin: false }), false);
+  assert.equal(mayUseConversations({ isMember: true, isAdmin: false }), true);
   assert.equal(mayUseConversations({ isMember: false, isAdmin: false }), false);
 });
 

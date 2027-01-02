@@ -28,7 +28,7 @@ export default function RecipeLinks() {
   // Only the themes this collection has, each with its real count.
   const themes = useMemo(() => LINK_THEMES.map((t) => ({ ...t, count: pickLinks(all, t.id).length })).filter((t) => t.count > 0), [all]);
 
-  // The list is the owner's for now; anyone else has their recipe book.
+  // Members only; anyone else has their recipe book.
   if (membership && !(membership.isMember && membership.recipeLibrary)) return <Redirect href="/plus/recipes" />;
 
   return (

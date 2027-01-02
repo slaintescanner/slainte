@@ -96,7 +96,7 @@ export function libraryRecipe(r: RecipeSource): LibraryRecipe {
 
 export const libraryRecipes = (): LibraryRecipe[] => RECIPES.map(libraryRecipe);
 
-/** The recipe library is on the owner's account first. This one line opens it to every member. */
+/** The recipe library is open to every Sláinte+ member (owner, 2 Jan 2027). */
 export function mayBrowseRecipes(m: { isMember: boolean; isAdmin: boolean }): boolean {
-  return m.isMember && m.isAdmin;
+  return m.isMember;
 }

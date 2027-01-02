@@ -5,7 +5,7 @@
 - [ ] Owner's decision: members' pack photos and typed products change the shared product details straight away (three findings). Either keep that, or make changes to a product already on file wait for the owner's approval.
 - [ ] Owner's decision: the welcome email goes to an address nobody has confirmed. Either confirm emails at sign-up, or send it only to people who signed in with Google.
 
-# Agent 2.0 (owner's brief, owner-only until approved)
+# Agent 2.0 (owner's brief, opened to all members 2 Jan 2027)
 
 - [x] Audit: the Agent had four tools (SuperValu product search, save list, daily targets, remember), plain text replies and one model. No shop prices or offers are stored anywhere, and only SuperValu product pages are held.
 - [x] Phone, admins only: new voice, product lookups with real label figures, and cards under replies: recipe (servings, tick list, steps, figures summed in code), workout (review, swap, remove, approve, pick a day, save to calendar), product comparison. Checked in Quick view on the owner's account with three real questions; not seen on an iPhone.
@@ -16,7 +16,7 @@
 - [ ] Exercise and recipe videos: skipped for now by the owner's choice; workouts and recipes stay text and cards.
 - [ ] Website Agent: still the old text-only version; cards not built there yet.
 - [ ] Still to build from the brief: answers appearing word by word with a stop button, recent conversations and saved recipes and plans, memory you can view and edit, active workout mode with timers and logging, week view and meal plans on the calendar, reminders and weekly summary, Irish source register, lists for shops other than SuperValu, cost per serving.
-- [ ] Before opening to members: the owner's yes, then the website published and a new phone build.
+- [ ] Opened to every member in the code (owner, 2 Jan 2027). Reaches people after the website is published and a new phone build is installed.
 
 # Current release work
 
@@ -31,7 +31,7 @@
 - [x] iPhone purchase, Restore Purchases, 1,000 cap, refunds: built and unit tested. No purchase has been made.
 - [ ] iPhone purchase switched on: waits on the owner's bank and tax details, the 39.99 product `slainte_lifetime` in App Store Connect, and RevenueCat keys (REVENUECAT_SECRET_KEY, REVENUECAT_IOS_PUBLIC_KEY, REVENUECAT_WEBHOOK_SECRET).
 - [ ] Website price 39.99 and no new yearly plans: waits on the owner's yes to a live price change; LIFETIME_PRICE and LIFETIME_PRICE_ID change together.
-- [ ] Walking stays out of the public build, with location left out of the app. Waits on a real-phone test.
+- [x] Walking opened to every Sláinte+ member in the code (owner, 2 Jan 2027); needs the website published.
 - [ ] Real iPhone checks: Fill trolley signed in to SuperValu, steps, camera, Google sign-in, Browse Web, no signal scanning.
 - [ ] Three older Journal example checks fail (protein yoghurt 60 now 49, rice cakes 75 and 24 now 82 and 64, maltodextrin incomplete-label gate). The owner decides whether the articles or the scores are right.
 - [ ] App Store Connect: screenshots, reviewer login, privacy answers, age rating, privacy policy address. Owner's job; listing text is ready in the project.
@@ -256,7 +256,8 @@
 - [x] Agent lists for all six shops, grouped by aisle with amounts; Fill trolley hidden; items with no saved page looked up on the web, locked to the shop the list is for (owner, 2 Jan 2027). Checked: live Tesco and Boots lists with a made-up account, the search on Tesco, Dunnes and Aldi, the list screen and shop panel in Quick view. Not checked on a phone or with a real account. Needs the site published and new phone builds.
 - [x] Saved chats in the Agent (owner approved, 2 Jan 2027, owner's account only): New chat, named from the first question, pinned and recent order, rename, pin, archive, delete one chat behind a confirmation; original chat untouched and listed first. Applied to the database: three new tables, owner match lock, closed to the apps. Checked: the real server with test chats only (create, send, per-chat day note, shared allowance, 404 for unknown ids, 403 for a non-owner member, another account id finds nothing, direct table access refused, delete removes only that chat, original chat counts unchanged) and the phone preview with stand-in chats in light, dark and 320 wide. Not checked: a real phone, a second real signed-in account. Not published; needs new phone builds.
 - [x] Recipes discovery screen (owner's account only, 2 Jan 2027): recipe of the day, popular searches, rows with real counts, search, full filter sheet, Saved with Undo, recipe page, ingredients to a chosen shop's list through the Agent. 24 original recipes, figures from the UK food composition tables, one AI-made picture each in a plain product style that suits light and dark. Checked in the phone preview (light, dark, 320 wide) with stand-in saves, and the real Agent with a made-up account on Dunnes and SuperValu. Not checked on a real phone. Needs publishing and new phone builds.
-- [ ] Recipes: open to all members on the owner's yes (one line, `mayBrowseRecipes`); move the recipes out of the code into the database before the library grows much past the starter set.
+- [x] Recipes, the Irish links and Colman's Kitchen opened to all members (2 Jan 2027).
+- [ ] Move the recipes out of the code into the database before the library grows much past the starter set.
 - [ ] Owner approved 2 Jan 2027, then put behind the Agent and Recipes work: private web link for a shopping list (tickable by anyone with it, can be switched off); training calendar Stats open, with steps and one or two video suggestions; clear the phone's copy of the shopping lists at sign-out; lifetime price 39.99 (code still says 39, changes with its live price).
 
 # Flow audit and Irish recipe links (2 Jan)

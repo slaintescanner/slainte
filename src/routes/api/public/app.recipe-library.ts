@@ -22,14 +22,16 @@ export const Route = createFileRoute("/api/public/app/recipe-library")({
         handler: async ({ supabase, userId }) => {
           const { membershipFor } = await import("@/services/membership.server");
           const { FIGURES_FROM, libraryRecipes, mayBrowseRecipes } = await import("@/services/recipeLibrary/library");
-          if (!mayBrowseRecipes(await membershipFor(supabase, userId))) throw apiError(403, "Not available");
+          const membership = await membershipFor(supabase, userId);
+          if (!mayBrowseRecipes(membership)) throw apiError(403, "Not available");
           const { recipePhoto } = await import("@/services/recipeLibrary/photos");
-          const { LINK_COLLECTIONS, linkAbilities, recipeLinks } = await import("@/services/recipeLibrary/links");
+          const { linkAbilities, linksFor } = await import("@/services/recipeLibrary/links");
+          const shown = linksFor(membership.isAdmin);
           return {
             recipes: libraryRecipes().map((r) => ({ ...r, photo: recipePhoto(r.id) })),
             figures: FIGURES_FROM,
-            links: recipeLinks().map(({ labelledHighProtein: _label, ...l }) => ({ ...l, ...linkAbilities(l) })),
-            linkCollections: LINK_COLLECTIONS.map((c) => ({ ...c })),
+            links: shown.links.map(({ labelledHighProtein: _label, ...l }) => ({ ...l, ...linkAbilities(l) })),
+            linkCollections: shown.collections.map((c) => ({ ...c })),
           };
         },
       }),

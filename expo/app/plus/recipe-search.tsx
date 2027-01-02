@@ -31,7 +31,7 @@ export default function RecipeSearch() {
   const [sheet, setSheet] = useState(params.filter === "1");
   const found = useMemo(() => pick(entries, filters), [entries, filters]);
 
-  // The list is the owner's for now; anyone else has their recipe book.
+  // Members only; anyone else has their recipe book.
   if (membership && !(membership.isMember && membership.recipeLibrary)) return <Redirect href="/plus/recipes" />;
 
   const inner = Math.min(window.width, READABLE_WIDTH) - 40;

@@ -51,18 +51,12 @@ import { useWalkOpen } from "@/lib/walk-open";
 
 type Message = GetAssistantChatOutput["messages"][number];
 
-// Agent 2.0, on the owner's account first: what it can now do, one tap each.
+// What the Agent can do, one tap each.
 const SHORTCUTS = [
   "What's for dinner?",
   "Plan my workout",
   "My weekly shop",
   "Which of my scans should I swap first?",
-];
-
-const STARTERS = [
-  "Make me a SuperValu shopping list for five high protein lunches",
-  "Which of my scans should I swap first?",
-  "How much protein should I eat a day?",
 ];
 
 // The menu's way to the tools the app already has, under the names their own screens use.
@@ -121,8 +115,8 @@ export default function AgentScreen() {
   const c = useThemeColors();
   const { loading, userId, membership, membershipLoading, membershipFailed, refresh } = useAccount();
   const member = membership?.isMember === true;
-  // The menu is on the owner's account first; everyone else keeps the screen they know.
-  const owner = member && membership?.isAdmin === true;
+  // The menu and saved chats are for every member (owner, 2 Jan 2027).
+  const owner = member;
   const { open: walkOpen } = useWalkOpen();
   const [menu, setMenu] = useState(false);
   // Replies asked for by one account are dropped once another is signed in.
@@ -563,7 +557,7 @@ export default function AgentScreen() {
         <Text className="text-[17px] text-muted-foreground" style={{ lineHeight: 23 }}>
           Ask about a scan, your goals or your weekly shop. Sláinte remembers what you tell it.
         </Text>
-        {(membership?.isAdmin ? SHORTCUTS : STARTERS).map((s) => (
+        {SHORTCUTS.map((s) => (
           <Pressable
             key={s}
             accessibilityRole="button"

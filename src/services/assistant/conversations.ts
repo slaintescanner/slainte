@@ -7,9 +7,9 @@ export const TITLE_MAX = 60;
 export const DEFAULT_TITLE = "New chat";
 const NAME_LENGTH = 44;
 
-/** Saved conversations are on the owner's account first: a member who is also an admin. */
+/** Saved conversations are open to every Sláinte+ member (owner, 2 Jan 2027). */
 export function mayUseConversations(membership: { isMember: boolean; isAdmin: boolean }): boolean {
-  return membership.isMember && membership.isAdmin;
+  return membership.isMember;
 }
 
 export function isConversationId(id: string): boolean {

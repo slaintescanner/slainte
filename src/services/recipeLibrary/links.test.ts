@@ -28,18 +28,27 @@ test("every link is link only, so nothing offers the full recipe, a shopping lis
   assert.deepEqual(linkAbilities({ rights: "approved" }), { showFull: true, addToList: true, macros: true });
 });
 
-test("Colman's Kitchen is the two recipes Savour Kilkenny credits to him, as a draft with no partnership wording", () => {
+test("Colman's Kitchen is the two recipes Savour Kilkenny credits to him, with no partnership wording", () => {
   const his = RECIPE_LINKS.filter((l) => l.collection === "colman");
   assert.deepEqual(his.map((l) => l.url), ["https://savourkilkenny.com/recipes/pesto-beef-bean-stir-fry/", "https://savourkilkenny.com/recipes/spiced-mince-tomato-bulgar-bowl/"]);
   for (const l of his) assert.equal(l.creator, "Colman Power");
   // The pages print no figures, so none are shown.
   for (const l of his) assert.equal(l.stated, null);
   const c = LINK_COLLECTIONS.find((x) => x.id === "colman");
-  assert.equal(c?.draft, true);
+  assert.equal(c?.draft, false);
   assert.doesNotMatch(c?.note ?? "", /partner|official|endorse|sponsor/i);
 });
 
 test("our own wording has no dashes", () => {
   for (const c of LINK_COLLECTIONS) assert.doesNotMatch(c.title + c.note, /[—–]/);
   for (const l of RECIPE_LINKS) assert.doesNotMatch(l.title + (l.creator ?? "") + (l.serves ?? ""), /[—–]/);
+});
+
+test("members see every open collection, and a draft one would reach the owner only", async () => {
+  const { linksFor } = await import("./links");
+  const member = linksFor(false);
+  assert.deepEqual(member.collections.map((c) => c.id), ["colman", "irish"]);
+  assert.equal(member.links.length, RECIPE_LINKS.length);
+  assert.deepEqual(linksFor(true).collections.map((c) => c.id), member.collections.map((c) => c.id));
+  assert.equal(member.collections.some((c) => c.draft), false);
 });

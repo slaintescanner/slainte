@@ -34,7 +34,7 @@ export const Route = createFileRoute("/api/public/app/assistant")({
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           const { askAssistant, AssistantLimit, AssistantUnavailable } = await import("@/services/assistant/assistant.server");
           try {
-            return { reply: await askAssistant(supabase, supabaseAdmin, userId, input.text, { v2: membership.isAdmin === true, recipeCards: input.cards === true, steps: input.steps }) };
+            return { reply: await askAssistant(supabase, supabaseAdmin, userId, input.text, { v2: true, recipeCards: input.cards === true, steps: input.steps }) };
           } catch (error) {
             // 429 is the daily allowance, which the phone explains in its own words.
             if (error instanceof AssistantLimit) throw apiError(429, "Daily limit reached");

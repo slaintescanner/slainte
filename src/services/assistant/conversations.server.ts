@@ -32,7 +32,7 @@ export function toConversation(row: Row): Conversation {
   return { id: row.id, title: row.title, pinned: row.pinned_at !== null, archived: row.archived_at !== null, lastMessageAt: row.last_message_at, createdAt: row.created_at };
 }
 
-/** Who may use saved conversations at all: a member on the owner's account. Everyone else gets 403. */
+/** Who may use saved conversations at all: any Sláinte+ member. Everyone else gets 403. */
 export async function conversationGate(db: Db, userId: string): Promise<void> {
   const { membershipFor } = await import("@/services/membership.server");
   if (!mayUseConversations(await membershipFor(db, userId))) throw new ConversationRefusal(403, "Not available");

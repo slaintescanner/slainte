@@ -110,7 +110,7 @@ function SignedIn({ email }: { email: string | null }) {
       <View className="mx-margin mb-group overflow-hidden rounded-card bg-card">
         <MenuRow label="Protein calculator" onPress={() => router.push("/plus/macros")} />
         <MenuRow label="Step counter" onPress={() => router.push("/plus/steps")} />
-        {/* Open to the owner's account first; the server decides who sees it. */}
+        {/* The server decides who sees Recipes: every member. */}
         {walking ? <MenuRow label="Walking" onPress={() => router.push("/walk")} /> : null}
         <MenuRow label="Training calendar" onPress={() => router.push("/plus/calendar")} />
         <MenuRow label="Shopping lists" onPress={() => router.push("/plus/lists")} />

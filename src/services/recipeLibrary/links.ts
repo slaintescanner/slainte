@@ -150,7 +150,7 @@ export function backsHighProtein(l: Pick<RecipeLink, "stated" | "labelledHighPro
 }
 
 /**
- * The collections as an app names them. Colman's Kitchen is a draft: it credits the author and the
+ * The collections as an app names them. Colman's Kitchen is shown to members (owner, 2 Jan 2027): it credits the author and the
  * festival that published his recipes, and claims nothing about a partnership.
  */
 export const LINK_COLLECTIONS = [
@@ -158,7 +158,7 @@ export const LINK_COLLECTIONS = [
     id: "colman",
     title: "Colman's Kitchen",
     note: "Recipes by Colman Power, as published by Savour Kilkenny. Each one opens on the festival's own page.",
-    draft: true,
+    draft: false,
   },
   {
     id: "irish",
@@ -175,3 +175,13 @@ export function linkAbilities(l: Pick<RecipeLink, "rights">) {
 }
 
 export const recipeLinks = (): RecipeLink[] => RECIPE_LINKS;
+
+/**
+ * What one person is sent: a draft collection, and the links inside it, go to the owner only,
+ * so a creator section is never shown to members before it is agreed.
+ */
+export function linksFor(isAdmin: boolean) {
+  const collections = LINK_COLLECTIONS.filter((c) => isAdmin || !c.draft);
+  const open = new Set<string>(collections.map((c) => c.id));
+  return { collections, links: RECIPE_LINKS.filter((l) => open.has(l.collection)) };
+}

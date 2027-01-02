@@ -47,8 +47,8 @@ test("every library recipe can be kept in the recipe book as it is, under its ow
   }
 });
 
-test("the library is on the owner's account only for now", () => {
+test("the library is open to every member and to nobody else", () => {
   assert.equal(mayBrowseRecipes({ isMember: true, isAdmin: true }), true);
-  assert.equal(mayBrowseRecipes({ isMember: true, isAdmin: false }), false);
+  assert.equal(mayBrowseRecipes({ isMember: true, isAdmin: false }), true);
   assert.equal(mayBrowseRecipes({ isMember: false, isAdmin: false }), false);
 });

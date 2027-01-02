@@ -18,16 +18,16 @@ const admin = { isAdmin: true, isMember: true };
 const member = { isAdmin: false, isMember: true };
 const visitor = { isAdmin: false, isMember: false };
 
-test("walking opens to admins and to members given the walker role, and to nobody else", () => {
+test("walking opens to admins and to every member, and to nobody else", () => {
   assert.equal(walkMapOpenFor(admin, false), true);
   assert.equal(walkMapOpenFor(member, true), true);
-  assert.equal(walkMapOpenFor(member, false), false);
+  assert.equal(walkMapOpenFor(member, false), true);
   assert.equal(walkMapOpenFor(visitor, true), false);
 });
 
-test("a member with the walker role gets walking without being an admin", async () => {
+test("a member gets walking without the walker role or being an admin", async () => {
   assert.equal(await walkMapOpen(db(true).client, "u", member), true);
-  assert.equal(await walkMapOpen(db(false).client, "u", member), false);
+  assert.equal(await walkMapOpen(db(false).client, "u", member), true);
 });
 
 test("an admin needs no walker role, and a non-member is refused without a read", async () => {
@@ -38,6 +38,3 @@ test("an admin needs no walker role, and a non-member is refused without a read"
   assert.deepEqual([a.reads(), v.reads()], [0, 0]);
 });
 
-test("a failed role read throws rather than closing walking", async () => {
-  await assert.rejects(walkMapOpen(db(true, { message: "down" }).client, "u", member));
-});

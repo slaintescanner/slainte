@@ -4,12 +4,11 @@ import type { Database } from "@/integrations/supabase/types";
 import type { MembershipSummary } from "@/services/membership.server";
 
 /**
- * Who the walk map is open to. The owner is trying it on their own account first, and hands
- * it to chosen members with the `walker` role, which opens nothing else. Change this one
- * line to `m.isMember` to open it to every Sláinte+ member.
+ * Who the walk map is open to: every Sláinte+ member (owner, 2 Jan 2027). The `walker` role
+ * is no longer needed; it is still read below so this one line can narrow walking again.
  */
-export function walkMapOpenFor(m: Pick<MembershipSummary, "isMember" | "isAdmin">, walker: boolean): boolean {
-  return m.isAdmin || (m.isMember && walker);
+export function walkMapOpenFor(m: Pick<MembershipSummary, "isMember" | "isAdmin">, _walker: boolean): boolean {
+  return m.isAdmin || m.isMember;
 }
 
 type Db = SupabaseClient<Database>;
