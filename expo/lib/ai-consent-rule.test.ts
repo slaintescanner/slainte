@@ -32,12 +32,20 @@ describe("AI processing switches", () => {
     expect(stateFor(kept, null)).toBeNull();
   });
 
-  test("Settings names who processes what, and each use says where to turn it back on", () => {
-    expect(CONSENT_NOTE).toMatch(/Google Gemini.*OpenAI.*Lovable/);
+  test("nothing is on while the server's answer is not known", () => {
+    for (const p of PURPOSES) expect(allowed(null, p)).toBe(false);
+  });
+
+  test("each switch says what it sends and to whom, and each use says where to turn it on", () => {
+    expect(CONSENT_COPY.label_photos.detail).toMatch(/photos.*Google Gemini.*Lovable/);
+    expect(CONSENT_COPY.shop_screenshots.detail).toMatch(/screenshots.*Google Gemini.*Lovable/);
+    expect(CONSENT_COPY.agent.detail).toMatch(/messages.*remembers.*scans.*OpenAI.*Lovable/);
+    expect(CONSENT_NOTE).toMatch(/off until you turn it on/);
     expect(CONSENT_NOTE).not.toMatch(/[—–]/);
     for (const p of PURPOSES) {
       expect(CONSENT_COPY[p].off).toMatch(/Settings, under AI processing/);
-      expect(CONSENT_COPY[p].off).not.toMatch(/[—–]/);
+      expect(CONSENT_COPY[p].off).toContain(CONSENT_COPY[p].setting);
+      expect(`${CONSENT_COPY[p].off}${CONSENT_COPY[p].detail}`).not.toMatch(/[—–]/);
     }
   });
 });

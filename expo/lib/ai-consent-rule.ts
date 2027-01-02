@@ -1,9 +1,10 @@
 import type { GetAiConsentOutput } from "./api.gen";
 
 /**
- * The AI processing switches in Settings, one per use. Each is on unless the person switches it off;
- * the server holds the answer and checks it before anything is sent. CONSENT_VERSION is the copy of
- * AI_CONSENT_VERSION in src/lib/ai-consent.ts, held equal by the test.
+ * The AI processing switches in Settings, one per use. Each is off until the person turns it on,
+ * having read what that use sends and to whom; the server holds the answer and checks it before
+ * anything is sent. CONSENT_VERSION names this wording and is the copy of AI_CONSENT_VERSION in
+ * src/lib/ai-consent.ts, held equal by the test: raise both when what is sent, or to whom, changes.
  */
 export const CONSENT_VERSION = 1;
 
@@ -13,28 +14,40 @@ export const PURPOSES: Purpose[] = ["label_photos", "shop_screenshots", "agent"]
 export interface ConsentCopy {
   /** The name of this use in Settings. */
   setting: string;
-  /** Shown where the use is, after the server refused it because the switch is off. */
+  /** Under the name in Settings: what turning it on sends, to whom and why. */
+  detail: string;
+  /** Shown where the use is, while its switch is off. */
   off: string;
 }
 
 export const CONSENT_COPY: Record<Purpose, ConsentCopy> = {
   label_photos: {
     setting: "Pack label photos",
-    off: "AI reading of label photos is switched off. Turn it back on in Settings, under AI processing.",
+    detail:
+      "Sends the photos you take of a pack to Google Gemini, through Lovable's AI service, to read its ingredients and nutrition table.",
+    off: "Reading label photos uses AI, which is off. Turn on Pack label photos in Settings, under AI processing.",
   },
   shop_screenshots: {
     setting: "Shop screenshots",
-    off: "AI reading of screenshots is switched off. Turn it back on in Settings, under AI processing.",
+    detail:
+      "Sends the screenshots you pick of a shop page to Google Gemini, through Lovable's AI service, to read the product's label.",
+    off: "Reading screenshots uses AI, which is off. Turn on Shop screenshots in Settings, under AI processing.",
   },
   agent: {
     setting: "Ask Sláinte",
-    off: "Ask Sláinte is switched off. Turn it back on in Settings, under AI processing.",
+    detail:
+      "Sends your messages, what the Agent remembers about you, your recent scans and your details from the rest of the app to OpenAI, through Lovable's AI service, to answer you.",
+    off: "Ask Sláinte uses AI, which is off. Turn on Ask Sláinte in Settings, under AI processing.",
   },
 };
 
-/** Under the switches: who processes what, and what switching off does. */
+/** Shown where a use is when the phone could not find out whether it is on: nothing is sent. */
+export const CONSENT_UNKNOWN =
+  "Sláinte could not check your AI settings, so nothing was sent. Check your connection and try again.";
+
+/** Under the switches: what the switches do as a group. */
 export const CONSENT_NOTE =
-  "Pack photos and shop screenshots are read by Google Gemini, and Ask Sláinte is answered by OpenAI, both through Lovable's AI service. Ask Sláinte is sent your messages, what it remembers about you, your recent scans and your details from the rest of the app. Switching one off stops anything new being sent. It does not delete what is already saved.";
+  "Each one is off until you turn it on, and nothing is sent to Google Gemini or OpenAI through Lovable's AI service while it is off. Barcode scanning works without them. Switching one off stops anything new being sent. It does not delete what is already saved.";
 
 export type ConsentState = GetAiConsentOutput;
 

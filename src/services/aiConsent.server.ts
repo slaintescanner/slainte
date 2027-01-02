@@ -6,11 +6,11 @@ import { apiError } from "@/lib/api-route";
 
 type Db = SupabaseClient<Database>;
 
-/** The status the phone reads as "this person switched this use off": nothing was sent anywhere. */
+/** The status the phone reads as "this use is off for this person": nothing was sent anywhere. */
 export const AI_CONSENT_NEEDED = 412;
 
 async function rowsFor(db: Db, userId: string) {
-  const { data, error } = await db.from("ai_consents").select("purpose, allowed").eq("user_id", userId);
+  const { data, error } = await db.from("ai_consents").select("purpose, allowed, version").eq("user_id", userId);
   if (error) throw error;
   return data;
 }
@@ -20,11 +20,12 @@ export async function aiConsentFor(db: Db, userId: string): Promise<AiConsentSta
 }
 
 /**
- * Stops a phone request before anything leaves for an AI service when this person has switched
- * this use off in Settings. Call it first in the handler, with the caller's own client.
+ * Stops a phone request before anything leaves for an AI service unless this person has turned
+ * this use on in Settings. Call it before any AI call in the handler, with the caller's own client.
+ * A record that cannot be read throws too, so a failed check never sends anything.
  */
 export async function requireAiConsent(db: Db, userId: string, purpose: AiPurpose): Promise<void> {
-  if (!consentHolds(await rowsFor(db, userId), purpose)) throw apiError(AI_CONSENT_NEEDED, "AI processing is switched off in Settings");
+  if (!consentHolds(await rowsFor(db, userId), purpose)) throw apiError(AI_CONSENT_NEEDED, "AI processing is off in Settings");
 }
 
 async function set(db: Db, userId: string, purposes: readonly AiPurpose[], allowed: boolean): Promise<AiConsentState> {
@@ -39,8 +40,12 @@ async function set(db: Db, userId: string, purposes: readonly AiPurpose[], allow
   return aiConsentFor(db, userId);
 }
 
-/** Switches one use back on. */
-export async function allowAi(db: Db, userId: string, purpose: AiPurpose): Promise<AiConsentState> {
+/**
+ * Turns one use on, for the wording the app showed. An app showing older wording is refused, so a
+ * yes is only ever kept against the wording in force.
+ */
+export async function allowAi(db: Db, userId: string, purpose: AiPurpose, shownVersion: number): Promise<AiConsentState> {
+  if (shownVersion !== AI_CONSENT_VERSION) throw apiError(409, "This app shows older AI wording. Update Sláinte to turn this on.");
   return set(db, userId, [purpose], true);
 }
 

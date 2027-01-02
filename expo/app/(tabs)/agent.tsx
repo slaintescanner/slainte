@@ -22,8 +22,9 @@ import { Input } from "@/components/ui/Input";
 import { useToast } from "@/components/ui/Toast";
 import { useAccount } from "@/lib/account";
 import { accountGate } from "@/lib/account-gate";
-import { switchedOff } from "@/lib/ai-consent";
-import { CONSENT_COPY } from "@/lib/ai-consent-rule";
+import { AiOff } from "@/components/AiOff";
+import { consentFor, forgetConsent, switchedOff, useConsent } from "@/lib/ai-consent";
+import { CONSENT_UNKNOWN } from "@/lib/ai-consent-rule";
 import {
   ApiError,
   clearAssistantChat,
@@ -138,6 +139,7 @@ export default function AgentScreen() {
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
+  const { on: aiOn } = useConsent("agent");
   // Today's messages are used up, so trying again would not help.
   const [limited, setLimited] = useState(false);
   const [clearing, setClearing] = useState(false);
@@ -326,6 +328,16 @@ export default function AgentScreen() {
   const send = async (text: string) => {
     const said = text.trim();
     if (!said || sending) return;
+    // Nothing is sent unless this person has turned Ask Sláinte on; what they typed stays in the box.
+    try {
+      if (!(await consentFor(userId, "agent"))) {
+        setProblem(null);
+        return;
+      }
+    } catch {
+      setProblem(CONSENT_UNKNOWN);
+      return;
+    }
     const mine: Message = {
       id: `local-${Date.now()}`,
       role: "user",
@@ -362,8 +374,9 @@ export default function AgentScreen() {
       if (!live()) return;
       const used = error instanceof ApiError && error.status === 429;
       const shelved = error instanceof ApiError && error.status === 409;
-      // They switched Ask Sláinte off in Settings, so nothing was sent on.
+      // Off on the account after all, so nothing was sent on: ask afresh, and the way to the switch shows.
       const refused = switchedOff(error);
+      if (refused) forgetConsent();
       setLimited(used);
       // The message was not kept: hand it back so nothing typed is lost.
       setMessages((m) => m.filter((x) => x.id !== mine.id));
@@ -372,7 +385,7 @@ export default function AgentScreen() {
         used
           ? "That’s your 30 messages for today. You can ask again tomorrow."
           : refused
-            ? CONSENT_COPY.agent.off
+            ? null
             : shelved
               ? "This chat is archived. Move it back to your chats to carry on."
               : "Sláinte could not answer just now.",
@@ -596,6 +609,7 @@ export default function AgentScreen() {
           <Text className="flex-1 text-[15px] text-muted-foreground">Sláinte is thinking</Text>
         </View>
       ) : null}
+      {aiOn === false ? <AiOff purpose="agent" className="mx-margin my-stack rounded-[18px] bg-muted p-inset" /> : null}
       {problem ? (
         <View className="mx-margin my-stack gap-stack rounded-[18px] bg-muted p-inset">
           <Text className="text-[15px] text-foreground">{problem}</Text>

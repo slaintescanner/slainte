@@ -3,8 +3,9 @@ import { useState } from "react";
 import { Text, View } from "react-native";
 
 import { Button } from "@/components/ui/Button";
-import { switchedOff } from "@/lib/ai-consent";
-import { CONSENT_COPY } from "@/lib/ai-consent-rule";
+import { AiOff } from "@/components/AiOff";
+import { consentFor, forgetConsent, switchedOff, useConsent } from "@/lib/ai-consent";
+import { CONSENT_UNKNOWN } from "@/lib/ai-consent-rule";
 import { scoreShopScreenshots, type ScoreShopScreenshotsOutput } from "@/lib/api.gen";
 import { success } from "@/lib/haptics";
 import { pickScreenshots, type Screenshot, screenshotsAvailable } from "@/lib/screenshots";
@@ -27,10 +28,18 @@ export function ShopScreenshots({
   const [shots, setShots] = useState<Screenshot[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { userId, on } = useConsent("shop_screenshots");
 
   const add = async () => {
     if (busy) return;
     setError(null);
+    // Nothing is picked or sent unless this person has turned screenshot reading on.
+    try {
+      if (!(await consentFor(userId, "shop_screenshots"))) return;
+    } catch {
+      setError(CONSENT_UNKNOWN);
+      return;
+    }
     let picked: Awaited<ReturnType<typeof pickScreenshots>>;
     try {
       picked = await pickScreenshots();
@@ -60,8 +69,8 @@ export function ShopScreenshots({
       setError(result.message ?? "Those screenshots could not be read. Try clearer ones.");
     } catch (failure) {
       if (switchedOff(failure)) {
-        // They switched this off in Settings, so nothing was read.
-        setError(CONSENT_COPY.shop_screenshots.off);
+        // Off on the account after all, so nothing was read: ask afresh and show the way to the switch.
+        forgetConsent();
         return;
       }
       setError("The screenshots could not be sent. Check your connection and try again.");
@@ -71,6 +80,7 @@ export function ShopScreenshots({
   };
 
   if (!screenshotsAvailable) return null;
+  if (on === false) return <AiOff purpose="shop_screenshots" />;
   return (
     <View className="gap-stack">
       {shots.length > 0 ? (

@@ -36,7 +36,7 @@ export default function SettingsScreen() {
   }, [consent.userId]);
   useFocusEffect(loadConsent);
 
-  // Takes effect at once: the server refuses that use while its switch is off.
+  // Takes effect at once: the server sends nothing for a use unless its switch is on.
   const change = (purpose: Purpose, on: boolean) => {
     if (!consent.userId || changing) return;
     tick();
@@ -136,12 +136,15 @@ export default function SettingsScreen() {
                   aria-checked={on}
                   disabled={changing !== null}
                   onPress={() => change(p, !on)}
-                  className="min-h-[52px] flex-row items-center gap-item border-border px-inset active:bg-secondary"
+                  className="min-h-[52px] flex-row items-center gap-item border-border px-inset py-item active:bg-secondary"
                   style={{ borderBottomWidth: i === PURPOSES.length - 1 ? 0 : hairline }}
                 >
-                  <Text className="flex-1 text-[17px] text-foreground">
-                    {CONSENT_COPY[p].setting}
-                  </Text>
+                  <View className="flex-1 gap-[2px]">
+                    <Text className="text-[17px] text-foreground">{CONSENT_COPY[p].setting}</Text>
+                    <Text className="text-[13px] text-muted-foreground" style={{ lineHeight: 18 }}>
+                      {CONSENT_COPY[p].detail}
+                    </Text>
+                  </View>
                   <View pointerEvents="none" aria-hidden accessible={false} importantForAccessibility="no-hide-descendants">
                     <Switch value={on} disabled={changing !== null} trackColor={{ true: c.primary }} />
                   </View>

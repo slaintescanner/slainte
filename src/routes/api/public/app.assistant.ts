@@ -28,7 +28,7 @@ export const Route = createFileRoute("/api/public/app/assistant")({
           const { membershipFor } = await import("@/services/membership.server");
           const membership = await membershipFor(supabase, userId);
           if (!membership.isMember) throw apiError(403, "Members only");
-          // The message, memory and scans go to an outside AI service, unless the person switched that off in Settings.
+          // The message, memory and scans go to an outside AI service only when the person has turned that on in Settings.
           const { requireAiConsent } = await import("@/services/aiConsent.server");
           await requireAiConsent(supabase, userId, "agent");
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");

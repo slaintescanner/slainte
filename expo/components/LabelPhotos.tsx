@@ -7,8 +7,9 @@ import { useEffect, useRef, useState } from "react";
 import { Linking, Platform, Pressable, Text, View } from "react-native";
 
 import { Button } from "@/components/ui/Button";
-import { switchedOff } from "@/lib/ai-consent";
-import { CONSENT_COPY } from "@/lib/ai-consent-rule";
+import { AiOff } from "@/components/AiOff";
+import { consentFor, forgetConsent, switchedOff, useConsent } from "@/lib/ai-consent";
+import { CONSENT_UNKNOWN } from "@/lib/ai-consent-rule";
 import { type GetProductOutput, scoreLabelPhotos } from "@/lib/api.gen";
 import { fitPhotos } from "@/lib/fit-photo";
 import { impact, success } from "@/lib/haptics";
@@ -79,6 +80,7 @@ function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; on
   const [adding, setAdding] = useState(false);
   const [busy, setBusy] = useState<"photo" | "reading" | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const { userId } = useConsent("label_photos");
 
   // The person has already asked to take a photo, so the system prompt follows without a second tap.
   const mustAsk = permission ? !permission.granted && permission.canAskAgain : false;
@@ -154,6 +156,15 @@ function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; on
     setReady(false);
     setError(null);
     try {
+      // Nothing is sent unless this person has turned label reading on.
+      let agreed: boolean;
+      try {
+        agreed = await consentFor(userId, "label_photos");
+      } catch {
+        setError(CONSENT_UNKNOWN);
+        return;
+      }
+      if (!agreed) return;
       // They travel in one request, so they are made to fit it together.
       const sent = await fitPhotos([...photos, ...(front ? [front] : [])]);
       if (!sent) {
@@ -182,8 +193,8 @@ function Live({ barcode, known, onSaved }: { barcode: string; known: boolean; on
       setError(result.message ?? "Could not read that label. Try a sharper photo.");
     } catch (failure) {
       if (switchedOff(failure)) {
-        // They switched this off in Settings, so nothing was read.
-        setError(CONSENT_COPY.label_photos.off);
+        // Off on the account after all, so nothing was read: ask afresh and show the way to the switch.
+        forgetConsent();
         return;
       }
       setError("The photos could not be sent. Check your connection and try again.");
@@ -343,6 +354,7 @@ export function LabelPhotos({
   onSaved: Saved;
 }) {
   const [open, setOpen] = useState(false);
+  const { on } = useConsent("label_photos");
   if (!camera)
     return (
       <Panel
@@ -351,6 +363,13 @@ export function LabelPhotos({
       />
     );
   const start = () => setOpen(true);
+  // Off: the camera stays shut and the way to the switch shows, before any photo is taken.
+  if (on === false)
+    return (
+      <View className="bg-card px-margin" style={{ borderRadius: radius.hero, paddingVertical: 28 }}>
+        <AiOff purpose="label_photos" />
+      </View>
+    );
   if (open) {
     return <Live barcode={barcode} known={known} onSaved={onSaved} />;
   }

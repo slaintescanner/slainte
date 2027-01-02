@@ -9,8 +9,9 @@ import { Heart, RecipeFacts, RecipePhoto } from "@/components/recipes/RecipeTile
 import { useRecipes } from "@/components/recipes/use-recipes";
 import { Button } from "@/components/ui/Button";
 import { useAccount } from "@/lib/account";
-import { switchedOff } from "@/lib/ai-consent";
-import { CONSENT_COPY } from "@/lib/ai-consent-rule";
+import { AiOff } from "@/components/AiOff";
+import { consentFor, forgetConsent, switchedOff, useConsent } from "@/lib/ai-consent";
+import { CONSENT_UNKNOWN } from "@/lib/ai-consent-rule";
 import { ApiError, type GetAssistantChatOutput, sendAssistantMessage } from "@/lib/api.gen";
 import { markChatChanged } from "@/lib/chat-news";
 import { success } from "@/lib/haptics";
@@ -21,7 +22,7 @@ import { refreshShoppingList } from "@/lib/shopping-list";
 import { useThemeColors } from "@/lib/theme";
 
 type List = NonNullable<GetAssistantChatOutput["messages"][number]["list"]>;
-type Asked = { stage: "sending" } | { stage: "done"; list: List } | { stage: "said"; text: string } | { stage: "failed"; text: string };
+type Asked = { stage: "sending" } | { stage: "done"; list: List } | { stage: "said"; text: string } | { stage: "failed"; text: string } | { stage: "off" };
 
 function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -70,6 +71,7 @@ function ListAnswer({ asked }: { asked: Asked }) {
         Your Agent is adding them. This can take half a minute.
       </Text>
     );
+  if (asked.stage === "off") return <AiOff purpose="agent" />;
   if (asked.stage === "done")
     return (
       <View testID="recipe-list-done" className="gap-stack">
@@ -103,6 +105,7 @@ export default function RecipeScreen() {
   const { entries, figures, loading, libraryFailed, bookFailed, bookLoaded, retry } = useRecipes();
   const [held, setHeld] = useState<RecipeEntry | null>(null);
   const [asked, setAsked] = useState<Asked | null>(null);
+  const { userId } = useConsent("agent");
 
   const exact = entries.find((r) => r.id === id);
   // An Agent recipe taken out of the book stays on screen, so the heart can put it back. Put back, it has a new id.
@@ -116,6 +119,16 @@ export default function RecipeScreen() {
 
   const add = async (text: string) => {
     if (asked?.stage === "sending") return;
+    // The Agent makes the list, so nothing is sent unless this person has turned Ask Sláinte on.
+    try {
+      if (!(await consentFor(userId, "agent"))) {
+        setAsked({ stage: "off" });
+        return;
+      }
+    } catch {
+      setAsked({ stage: "failed", text: CONSENT_UNKNOWN });
+      return;
+    }
     setAsked({ stage: "sending" });
     try {
       const { reply } = await sendAssistantMessage({ text, cards: true });
@@ -126,14 +139,18 @@ export default function RecipeScreen() {
         setAsked({ stage: "done", list: reply.list });
       } else setAsked({ stage: "said", text: reply.text });
     } catch (error) {
+      if (switchedOff(error)) {
+        // Off on the account after all: nothing was sent on.
+        forgetConsent();
+        setAsked({ stage: "off" });
+        return;
+      }
       setAsked({
         stage: "failed",
         text:
           error instanceof ApiError && error.status === 429
             ? "That’s your 30 messages for today, and making a list uses one. You can add these tomorrow."
-            : switchedOff(error)
-              ? CONSENT_COPY.agent.off
-              : "The list could not be made. Nothing was added. Try again.",
+            : "The list could not be made. Nothing was added. Try again.",
       });
     }
   };
