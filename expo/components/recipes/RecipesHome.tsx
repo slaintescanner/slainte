@@ -144,7 +144,7 @@ function Links({ collection, links }: { collection: LinkCollection; links: Recip
     <View testID={`recipes-links-${collection.id}`} className="gap-item">
       <View className="min-h-[44px] flex-row items-center pr-margin">
         <View className="flex-1 flex-row items-baseline">
-          <Text accessibilityRole="header" className="pl-margin text-[24px] font-extrabold text-primary dark:text-foreground" style={{ lineHeight: 30, letterSpacing: -0.3 }}>
+          <Text accessibilityRole="header" className="shrink pl-margin text-[24px] font-extrabold text-primary dark:text-foreground" style={{ lineHeight: 30, letterSpacing: -0.3 }}>
             {collection.title}
           </Text>
           <Text testID={`recipes-count-${collection.id}`} accessibilityLabel={`${all.length} ${all.length === 1 ? "recipe" : "recipes"}`} className="pl-[8px] text-[17px] text-muted-foreground" style={{ fontVariant: ["tabular-nums"] }}>

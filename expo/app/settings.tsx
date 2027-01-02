@@ -133,6 +133,7 @@ export default function SettingsScreen() {
                   accessibilityRole="switch"
                   accessibilityLabel={`AI processing for ${CONSENT_COPY[p].setting}`}
                   accessibilityState={{ checked: on, disabled: changing !== null }}
+                  aria-checked={on}
                   disabled={changing !== null}
                   onPress={() => change(p, !on)}
                   className="min-h-[52px] flex-row items-center gap-item border-border px-inset active:bg-secondary"
@@ -141,7 +142,7 @@ export default function SettingsScreen() {
                   <Text className="flex-1 text-[17px] text-foreground">
                     {CONSENT_COPY[p].setting}
                   </Text>
-                  <View pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants">
+                  <View pointerEvents="none" aria-hidden accessible={false} importantForAccessibility="no-hide-descendants">
                     <Switch value={on} disabled={changing !== null} trackColor={{ true: c.primary }} />
                   </View>
                 </Pressable>

@@ -258,3 +258,12 @@
 - [x] Recipes discovery screen (owner's account only, 2 Jan 2027): recipe of the day, popular searches, rows with real counts, search, full filter sheet, Saved with Undo, recipe page, ingredients to a chosen shop's list through the Agent. 24 original recipes, figures from the UK food composition tables, one AI-made picture each in a plain product style that suits light and dark. Checked in the phone preview (light, dark, 320 wide) with stand-in saves, and the real Agent with a made-up account on Dunnes and SuperValu. Not checked on a real phone. Needs publishing and new phone builds.
 - [ ] Recipes: open to all members on the owner's yes (one line, `mayBrowseRecipes`); move the recipes out of the code into the database before the library grows much past the starter set.
 - [ ] Owner approved 2 Jan 2027, then put behind the Agent and Recipes work: private web link for a shopping list (tickable by anyone with it, can be switched off); training calendar Stats open, with steps and one or two video suggestions; clear the phone's copy of the shopping lists at sign-out; lifetime price 39.99 (code still says 39, changes with its live price).
+
+# Flow audit and Irish recipe links (2 Jan)
+
+- [x] Walked every phone screen as signed out, free, member and owner in Quick view (light, dark, 320). Report in .lovable/reviews/mobile-flow-audit.md. Not seen on a phone.
+- [x] Fixed: member tools were dead ends for free users (now See Sláinte+); shopping lists stayed in memory between accounts; a list opens in one press; AI switches are full rows; back buttons say Back; calendar Stats opens unfolded; alternatives line leads to Sláinte+.
+- [x] 48 Irish recipe links (2 in Colman's Kitchen draft, 46 From Irish kitchens) as link cards on Recipes, owner only, link only rights. Checked in Quick view.
+- [ ] Owner's decisions from the audit: a way from a scanned product to a shop or list; the Dashboard row on Account; wording on Sláinte+ for signed-in free users.
+- [ ] Linked recipes cannot be saved with the heart yet; full recipe, list and macros wait on each author's written yes.
+- [ ] Féilire: playable official YouTube videos (plan given, not built); one licensed CrossFitOS MP4 test waits on the file and licence terms from the owner.
