@@ -10,6 +10,8 @@
 - [x] Audit: the Agent had four tools (SuperValu product search, save list, daily targets, remember), plain text replies and one model. No shop prices or offers are stored anywhere, and only SuperValu product pages are held.
 - [x] Phone, admins only: new voice, product lookups with real label figures, and cards under replies: recipe (servings, tick list, steps, figures summed in code), workout (review, swap, remove, approve, pick a day, save to calendar), product comparison. Checked in Quick view on the owner's account with three real questions; not seen on an iPhone.
 - [x] Agent review fix: card details now accompany follow-up messages for admins; classic replies stay unchanged. Checked Swap on the owner's existing workout in Quick view: one exercise replaced, the other four retained exactly, and the saved reply displayed on reopening. Regression tests pass.
+- [x] Agent menu, admins only: two-line menu icon, centred title, slide-out menu with today's chat, earlier days from real messages, links to existing tools and Settings, and clearing behind a confirmation. Checked in Quick view on the owner's account in light, dark and at 320 wide; not seen on a phone, and a switch between two accounts was only covered by tests.
+- [ ] Separate saved conversations with a New chat button: plan given to the owner, waits on his yes (adds a table and API fields, older builds keep one chat).
 - [ ] Shop prices, offers, basket totals and savings: left out for now by the owner's choice, until a price source is agreed.
 - [ ] Exercise and recipe videos: skipped for now by the owner's choice; workouts and recipes stay text and cards.
 - [ ] Website Agent: still the old text-only version; cards not built there yet.

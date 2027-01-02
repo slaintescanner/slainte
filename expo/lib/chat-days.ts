@@ -31,3 +31,32 @@ export function chatRows<M extends { id: string; at: string }>(messages: readonl
   }
   return { rows, earlier };
 }
+
+export type ChatDay = { key: string; label: string; count: number; preview: string };
+
+const PREVIEW = 64;
+
+/**
+ * The saved chat as a list of days for the menu: how many messages sit in today, and each earlier
+ * day newest first with its count and the first thing the person asked. Only real messages count.
+ */
+export function chatDays<M extends { at: string; role: string; text: string }>(messages: readonly M[], now: Date): { today: number; earlier: ChatDay[] } {
+  const todayKey = dayKey(now);
+  const days = new Map<string, ChatDay>();
+  let today = 0;
+  for (const message of messages) {
+    const key = dayKey(new Date(message.at));
+    if (key >= todayKey) {
+      today += 1;
+      continue;
+    }
+    const day = days.get(key) ?? { key, label: dayLabel(key, now), count: 0, preview: "" };
+    day.count += 1;
+    if (!day.preview && message.role === "user") {
+      const line = message.text.replace(/\s+/g, " ").trim();
+      day.preview = line.length > PREVIEW ? `${line.slice(0, PREVIEW - 1).trimEnd()}…` : line;
+    }
+    days.set(key, day);
+  }
+  return { today, earlier: [...days.values()].sort((a, b) => (a.key < b.key ? 1 : -1)) };
+}

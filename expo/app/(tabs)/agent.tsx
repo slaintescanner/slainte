@@ -1,4 +1,4 @@
-import { router, useFocusEffect } from "expo-router";
+import { type Href, router, useFocusEffect } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -14,11 +14,13 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { AgentDrawer, type DrawerLink } from "@/components/agent/AgentDrawer";
 import { AgentCards } from "@/components/agent/Cards";
 import { useTabBarClearance } from "@/components/AppTabBar";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { useAccount } from "@/lib/account";
+import { accountGate } from "@/lib/account-gate";
 import { switchedOff } from "@/lib/ai-consent";
 import { CONSENT_COPY } from "@/lib/ai-consent-rule";
 import {
@@ -28,13 +30,15 @@ import {
   type GetAssistantChatOutput,
   sendAssistantMessage,
 } from "@/lib/api.gen";
-import { type ChatRow, chatRows } from "@/lib/chat-days";
+import { chatDays, type ChatRow, chatRows } from "@/lib/chat-days";
 import { readable } from "@/lib/layout";
+import { PUBLIC_CORE_RELEASE } from "@/lib/release";
 import { refreshShoppingList } from "@/lib/shopping-list";
 import { shopById } from "@/lib/shops";
 import { stepsForAgent } from "@/lib/step-days";
 import { symbolProps } from "@/lib/symbols";
 import { useThemeColors } from "@/lib/theme";
+import { useWalkOpen } from "@/lib/walk-open";
 
 type Message = GetAssistantChatOutput["messages"][number];
 
@@ -51,6 +55,17 @@ const STARTERS = [
   "Which of my scans should I swap first?",
   "How much protein should I eat a day?",
 ];
+
+// The menu's way to the tools the app already has, under the names their own screens use.
+const TOOLS: DrawerLink[] = [
+  { id: "shops", label: "My Shops", href: "/shops", tab: true, glyph: ["cart", { android: "shopping_cart" }] },
+  { id: "lists", label: "Shopping lists", href: "/plus/lists", glyph: ["checklist", { android: "checklist" }] },
+  { id: "recipes", label: "Recipe book", href: "/plus/recipes", glyph: ["book", { android: "menu_book" }] },
+  { id: "macros", label: "Protein calculator", href: "/plus/macros", glyph: ["chart.pie", { android: "pie_chart" }] },
+  { id: "calendar", label: "Training calendar", href: "/plus/calendar", glyph: ["calendar", { android: "calendar_month" }] },
+];
+const WALKING: DrawerLink = { id: "walk", label: "Walking", href: "/walk" as Href, glyph: ["figure.walk", { android: "directions_walk" }] };
+const SETTINGS: DrawerLink = { id: "settings", label: "Settings and AI processing", href: "/settings", glyph: ["gearshape", { android: "settings" }] };
 
 function Bubble({ message, onAsk }: { message: Message; onAsk: (text: string) => void }) {
   const mine = message.role === "user";
@@ -95,8 +110,17 @@ export default function AgentScreen() {
   const insets = useSafeAreaInsets();
   const clearance = useTabBarClearance();
   const c = useThemeColors();
-  const { loading, membership, membershipLoading, membershipFailed, refresh } = useAccount();
+  const { loading, userId, membership, membershipLoading, membershipFailed, refresh } = useAccount();
   const member = membership?.isMember === true;
+  // The menu is on the owner's account first; everyone else keeps the screen they know.
+  const owner = member && membership?.isAdmin === true;
+  const { open: walkOpen } = useWalkOpen();
+  const [menu, setMenu] = useState(false);
+  // Replies asked for by one account are dropped once another is signed in.
+  const gate = useRef(accountGate()).current;
+  // The chat follows new messages to the bottom, except while an earlier day is being read.
+  const stick = useRef(true);
+  const jump = useRef<string | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
   const [draft, setDraft] = useState("");
@@ -109,21 +133,46 @@ export default function AgentScreen() {
   // The chat opens on today; earlier days wait behind one tap.
   const [showEarlier, setShowEarlier] = useState(false);
   const { rows, earlier } = useMemo(() => chatRows(messages, new Date(), showEarlier), [messages, showEarlier]);
+  const days = useMemo(() => chatDays(messages, new Date()), [messages]);
+  const links = useMemo(
+    () => [...TOOLS, ...(walkOpen && !PUBLIC_CORE_RELEASE ? [WALKING] : []), SETTINGS],
+    [walkOpen],
+  );
   const list = useRef<FlatListType<ChatRow<Message>>>(null);
 
+  // A different person on this phone starts from nothing: no messages, draft or open menu carry over.
+  useEffect(() => {
+    gate.reset();
+    stick.current = true;
+    jump.current = null;
+    setMessages([]);
+    setDraft("");
+    setProblem(null);
+    setLimited(false);
+    setSending(false);
+    setShowEarlier(false);
+    setClearing(false);
+    setMenu(false);
+    setState("loading");
+  }, [userId, gate]);
+
   const load = useCallback(() => {
+    const ticket = gate.ticket();
     setState("loading");
     getAssistantChat()
       .then((r) => {
+        if (!gate.live(ticket)) return;
         setMessages(r.messages);
         setState("ready");
       })
-      .catch(() => setState("failed"));
-  }, []);
+      .catch(() => {
+        if (gate.live(ticket)) setState("failed");
+      });
+  }, [gate]);
 
   useEffect(() => {
     if (member) load();
-  }, [member, load]);
+  }, [member, load, userId]);
 
   useFocusEffect(
     useCallback(() => {
@@ -157,6 +206,8 @@ export default function AgentScreen() {
       list: null,
       at: new Date().toISOString(),
     };
+    const ticket = gate.ticket();
+    stick.current = true;
     setMessages((m) => [...m, mine]);
     setDraft("");
     setProblem(null);
@@ -167,9 +218,11 @@ export default function AgentScreen() {
       const steps = await stepsForAgent();
       // `cards` tells the agent this build shows recipe cards, so a recipe comes as one that can be kept.
       const { reply } = await sendAssistantMessage(steps ? { text: said, steps, cards: true } : { text: said, cards: true });
+      if (!gate.live(ticket)) return;
       setMessages((m) => [...m, reply]);
       if (reply.list) refreshShoppingList();
     } catch (error) {
+      if (!gate.live(ticket)) return;
       const used = error instanceof ApiError && error.status === 429;
       // They switched Ask Sláinte off in Settings, so nothing was sent on.
       const refused = switchedOff(error);
@@ -185,22 +238,86 @@ export default function AgentScreen() {
             : "Sláinte could not answer just now.",
       );
     } finally {
-      setSending(false);
+      if (gate.live(ticket)) setSending(false);
     }
   };
 
   const clear = (memory: boolean) => {
     setClearing(false);
     const before = messages;
+    const ticket = gate.ticket();
+    stick.current = true;
     setMessages([]);
     setShowEarlier(false);
     clearAssistantChat({ memory }).catch(() => {
+      if (!gate.live(ticket)) return;
       setMessages(before);
       setProblem("The chat could not be cleared.");
     });
   };
 
-  const top = (
+  const toJump = () => {
+    const index = jump.current ? rows.findIndex((r) => r.id === jump.current) : -1;
+    jump.current = null;
+    if (index >= 0) list.current?.scrollToIndex({ index, animated: false, viewPosition: 0 });
+  };
+
+  // An earlier day picked in the menu is waiting for its rows to be on screen.
+  useEffect(() => {
+    if (!jump.current) return;
+    const frame = requestAnimationFrame(toJump);
+    return () => cancelAnimationFrame(frame);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rows]);
+
+  const openMenu = () => {
+    Keyboard.dismiss();
+    setMenu(true);
+  };
+
+  const toToday = () => {
+    stick.current = true;
+    setShowEarlier(false);
+    requestAnimationFrame(() => list.current?.scrollToEnd({ animated: false }));
+  };
+
+  const toDay = (key: string) => {
+    stick.current = false;
+    jump.current = `day-${key}`;
+    if (showEarlier) toJump();
+    else setShowEarlier(true);
+  };
+
+  const go = (link: DrawerLink) => {
+    if (link.tab) router.navigate(link.href);
+    else router.push(link.href);
+  };
+
+  const top = owner ? (
+    <View className="px-margin pb-item" style={{ paddingTop: insets.top + 12 }}>
+      <View className="min-h-[44px] flex-row items-center">
+        <Pressable
+          testID="agent-menu"
+          accessibilityRole="button"
+          accessibilityLabel="Open menu"
+          accessibilityState={{ expanded: menu }}
+          onPress={openMenu}
+          className="h-[44px] w-[44px] justify-center gap-[6px] active:opacity-60"
+        >
+          <View className="h-[2px] w-[22px] rounded-full bg-primary" />
+          <View className="h-[2px] w-[14px] rounded-full bg-primary" />
+        </Pressable>
+        <Text
+          accessibilityRole="header"
+          className="flex-1 text-center text-[20px] font-extrabold text-primary"
+          style={{ letterSpacing: -0.3 }}
+        >
+          Ask Sláinte
+        </Text>
+        <View className="w-[44px]" />
+      </View>
+    </View>
+  ) : (
     <View className="px-margin pb-item" style={{ paddingTop: insets.top + 12 }}>
       <View className="min-h-[44px] flex-row items-center">
         <Text
@@ -310,7 +427,14 @@ export default function AgentScreen() {
   const header =
     state === "ready" && earlier > 0 ? (
       <View className="items-center px-margin pb-item">
-        <Button testID="chat-earlier" variant="ghost" onPress={() => setShowEarlier((v) => !v)}>
+        <Button
+          testID="chat-earlier"
+          variant="ghost"
+          onPress={() => {
+            stick.current = showEarlier;
+            setShowEarlier((v) => !v);
+          }}
+        >
           {showEarlier ? "Hide earlier days" : "Show earlier days"}
         </Button>
       </View>
@@ -367,7 +491,13 @@ export default function AgentScreen() {
           ListFooterComponent={footer}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
-          onContentSizeChange={() => list.current?.scrollToEnd({ animated: true })}
+          onContentSizeChange={() => {
+            if (stick.current) list.current?.scrollToEnd({ animated: true });
+          }}
+          onScrollToIndexFailed={({ index, averageItemLength }) => {
+            list.current?.scrollToOffset({ offset: averageItemLength * index, animated: false });
+            setTimeout(() => list.current?.scrollToIndex({ index, animated: false, viewPosition: 0 }), 120);
+          }}
           contentContainerStyle={{ paddingBottom: 12 }}
           style={{ flex: 1 }}
         />
@@ -400,6 +530,20 @@ export default function AgentScreen() {
           </Pressable>
         </View>
       </View>
+      {owner ? (
+        <AgentDrawer
+          open={menu}
+          onClose={() => setMenu(false)}
+          today={days.today}
+          days={days.earlier}
+          viewing={showEarlier}
+          links={links}
+          onToday={toToday}
+          onDay={toDay}
+          onGo={go}
+          onClear={clear}
+        />
+      ) : null}
     </KeyboardAvoidingView>
   );
 }
