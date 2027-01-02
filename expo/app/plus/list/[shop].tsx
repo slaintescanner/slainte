@@ -134,7 +134,7 @@ export default function ShoppingListPage() {
   const name = note?.name ?? SHOPS.find((s) => s.id === shop)?.name ?? "Shopping list";
 
   return (
-    <MemberScreen title={name} lead={note ? noteCount(note.left, note.items.length) : "Your saved list for this shop."} back="Lists">
+    <MemberScreen title={name} lead={note ? noteCount(note.left, note.items.length) : "Your saved list for this shop."}>
       {() =>
         note ? (
           <Note note={note} />

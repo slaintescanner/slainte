@@ -126,23 +126,25 @@ export default function SettingsScreen() {
             PURPOSES.map((p, i) => {
               const on = allowed(consent.state, p);
               return (
-                <View
+                // The whole row is the switch, so it is easy to hit; the small control is only the picture of it.
+                <Pressable
                   key={p}
-                  className="min-h-[52px] flex-row items-center gap-item border-border px-inset"
+                  testID={`ai-switch-${p}`}
+                  accessibilityRole="switch"
+                  accessibilityLabel={`AI processing for ${CONSENT_COPY[p].setting}`}
+                  accessibilityState={{ checked: on, disabled: changing !== null }}
+                  disabled={changing !== null}
+                  onPress={() => change(p, !on)}
+                  className="min-h-[52px] flex-row items-center gap-item border-border px-inset active:bg-secondary"
                   style={{ borderBottomWidth: i === PURPOSES.length - 1 ? 0 : hairline }}
                 >
                   <Text className="flex-1 text-[17px] text-foreground">
                     {CONSENT_COPY[p].setting}
                   </Text>
-                  <Switch
-                    testID={`ai-switch-${p}`}
-                    accessibilityLabel={`AI processing for ${CONSENT_COPY[p].setting}`}
-                    value={on}
-                    disabled={changing !== null}
-                    onValueChange={(next) => change(p, next)}
-                    trackColor={{ true: c.primary }}
-                  />
-                </View>
+                  <View pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants">
+                    <Switch value={on} disabled={changing !== null} trackColor={{ true: c.primary }} />
+                  </View>
+                </Pressable>
               );
             })
           ) : consentFailed ? (

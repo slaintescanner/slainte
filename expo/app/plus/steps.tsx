@@ -171,7 +171,7 @@ function Counter() {
 // Today's steps against a daily goal, read from the phone's own motion sensor. Part of Sláinte+.
 export default function StepsScreen() {
   return (
-    <MemberScreen title="Step counter" lead="Today's steps, from this phone." back="Account">
+    <MemberScreen title="Step counter" lead="Today's steps, from this phone.">
       {() => <Counter />}
     </MemberScreen>
   );

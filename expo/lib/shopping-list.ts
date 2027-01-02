@@ -12,6 +12,8 @@ let pending = false;
 let failed = false;
 // Writes still on their way to the account; a refresh waits for them, so it never brings back what was just ticked or deleted.
 let writes: Promise<unknown> = Promise.resolve();
+// Goes up each time the lists are forgotten, so an answer for the last account never lands in the next one's.
+let generation = 0;
 const listeners = new Set<() => void>();
 
 function write<T>(sent: Promise<T>): Promise<T> {
@@ -31,21 +33,35 @@ function subscribe(listener: () => void) {
 /** Reads the lists again. A failure keeps what is already shown. */
 export function refreshShoppingList() {
   if (pending) return;
+  const started = generation;
   pending = true;
   writes
     .then(() => listShoppingItems())
     .then((r) => {
+      if (started !== generation) return;
       items = r.items;
       loaded = true;
       failed = false;
     })
     .catch(() => {
-      failed = true;
+      if (started === generation) failed = true;
     })
     .finally(() => {
+      if (started !== generation) return;
       pending = false;
       emit();
     });
+}
+
+/** Drops this phone's copy of the lists when the account changes or signs out. The lists stay saved in the account. */
+export function forgetShoppingList() {
+  generation++;
+  items = [];
+  loaded = false;
+  pending = false;
+  failed = false;
+  writes = Promise.resolve();
+  emit();
 }
 
 /** Marks one product at once, then tells the account. The next refresh puts right a write that failed. */

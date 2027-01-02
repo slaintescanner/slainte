@@ -98,7 +98,12 @@ export default function AlternativesScreen() {
         )}
         ListFooterComponent={
           more ? (
-            <Text className="px-margin pt-inset text-center text-[15px] text-muted-foreground">Sláinte+ members see all {more} alternatives.</Text>
+            <View className="items-center gap-item px-margin pt-inset">
+              <Text className="text-center text-[15px] text-muted-foreground">Sláinte+ members see all {more} alternatives.</Text>
+              <Button variant="tinted" className="min-h-[48px] rounded-full px-[24px]" onPress={() => router.push("/plus")}>
+                See Sláinte+
+              </Button>
+            </View>
           ) : undefined
         }
         ListEmptyComponent={

@@ -41,7 +41,7 @@ export default function PlusScreen() {
         options={{
           headerShown: true,
           title: "",
-          headerBackTitle: "Me",
+          headerBackTitle: "Back",
           headerShadowVisible: false,
           headerTintColor: c.primary,
           headerStyle: Platform.OS === "web" ? { backgroundColor: c.background } : undefined,

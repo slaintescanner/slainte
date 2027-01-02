@@ -72,7 +72,7 @@ function Calendar() {
   // Whether anything has ever been put on the calendar, on any date; unknown until the server says.
   const [started, setStarted] = useState<boolean | undefined>(undefined);
   const [open, setOpen] = useState<string | null>(null);
-  const [statsOpen, setStatsOpen] = useState(false);
+  const [statsOpen, setStatsOpen] = useState(true);
   // A tapped day opens full size in place of the month; the back arrow returns to the month.
   const [zoomed, setZoomed] = useState(false);
   useEffect(() => {
@@ -499,7 +499,7 @@ function Calendar() {
 
 export default function TrainingCalendar() {
   return (
-    <MemberScreen title="Training" label="Training Féilire, calendar" mark={<CalendarSignature />} lead="Plan your workouts and see what you did, with your steps for each day." back="Account">
+    <MemberScreen title="Training" label="Training Féilire, calendar" mark={<CalendarSignature />} lead="Plan your workouts and see what you did, with your steps for each day.">
       {() => <Calendar />}
     </MemberScreen>
   );

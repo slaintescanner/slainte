@@ -5,7 +5,12 @@ import { useToast } from "@/components/ui/Toast";
 import { success, tick } from "@/lib/haptics";
 import { dropRecipe, keepRecipe, useRecipeBook } from "@/lib/recipe-book";
 import { type RecipeEntry, recipeEntries, toKeep } from "@/lib/recipe-filter";
+import type { LinkCollection, RecipeLink } from "@/lib/recipe-links";
 import { useRecipeLibrary } from "@/lib/recipe-library";
+
+// Stable empties, so the lists keep their identity while nothing has loaded.
+const NO_LINKS: RecipeLink[] = [];
+const NO_COLLECTIONS: LinkCollection[] = [];
 
 /** The library and the person's own recipe book as one list. Either can fail without hiding the other. */
 export function useRecipes() {
@@ -25,6 +30,9 @@ export function useRecipes() {
   return {
     entries,
     figures: library?.figures ?? null,
+    /** Recipes by Irish cooks kept as links. An older server sends none. */
+    links: library?.links ?? NO_LINKS,
+    linkCollections: library?.linkCollections ?? NO_COLLECTIONS,
     /** Still waiting for the first answer from the library. */
     loading: !library && !libraryFailed,
     libraryFailed: !library && libraryFailed,

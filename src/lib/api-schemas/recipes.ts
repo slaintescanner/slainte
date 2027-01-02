@@ -38,3 +38,31 @@ export const LibraryRecipe = RecipeBlock.omit({ type: true, source: true }).exte
   photo: z.string().nullable(),
   source: z.object({ name: z.string(), url: z.string() }),
 });
+
+/**
+ * A recipe kept only as a link to the page an Irish cook or body published it on. Nothing from that
+ * page is copied: a figure is here only when the page prints it, and is null when it does not.
+ * Themes, diets and rights are plain strings so a build keeps reading the list when one is added.
+ */
+export const RecipeLink = z.object({
+  id: z.string(),
+  title: z.string(),
+  creator: z.string().nullable(),
+  publisher: z.string(),
+  url: z.string(),
+  collection: z.string(),
+  themes: z.array(z.string()),
+  serves: z.string().nullable(),
+  minutes: z.number().nullable(),
+  stated: z.object({ kcal: z.number().nullable(), protein: z.number().nullable(), carbs: z.number().nullable(), fat: z.number().nullable() }).nullable(),
+  diets: z.array(z.string()),
+  /** "linkOnly" until the author agrees to more. */
+  rights: z.string(),
+  /** Whether Sláinte may show the whole recipe, add it to a list or give its macros. */
+  showFull: z.boolean(),
+  addToList: z.boolean(),
+  macros: z.boolean(),
+  checked: z.string(),
+});
+
+export const RecipeLinkCollection = z.object({ id: z.string(), title: z.string(), note: z.string(), draft: z.boolean() });

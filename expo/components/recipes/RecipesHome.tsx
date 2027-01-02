@@ -6,11 +6,13 @@ import { FlatList, Pressable, Text, useWindowDimensions, View } from "react-nati
 
 import { MemberNote, MemberScreen } from "@/components/MemberScreen";
 import { READABLE_WIDTH } from "@/lib/layout";
+import { byStatedProtein, type LinkCollection, linksIn, type RecipeLink } from "@/lib/recipe-links";
 import { matches, pick, presetFilters, RAILS, type RecipeEntry, railRecipes, recipeOfDay, SEARCHES } from "@/lib/recipe-filter";
 import { symbolProps } from "@/lib/symbols";
 import { useThemeColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
+import { LinkCard } from "./LinkCard";
 import { factsLabel, Heart, openRecipe, RecipeFacts, RecipePhoto, RecipeTile, TileSkeleton } from "./RecipeTile";
 import { QuickPills, SearchRow } from "./SearchRow";
 import { useRecipes } from "./use-recipes";
@@ -130,6 +132,44 @@ function Rail({ rail, index, entries }: { rail: (typeof RAILS)[number]; index: n
   );
 }
 
+const SHOWN_LINKS = 3;
+
+/** One collection of linked recipes: its name, the real count, the first few and the way to the rest. */
+function Links({ collection, links }: { collection: LinkCollection; links: RecipeLink[] }) {
+  const c = useThemeColors();
+  const all = useMemo(() => byStatedProtein(linksIn(links, collection.id)), [links, collection.id]);
+  if (all.length === 0) return null;
+  const more = all.length > SHOWN_LINKS;
+  return (
+    <View testID={`recipes-links-${collection.id}`} className="gap-item">
+      <View className="min-h-[44px] flex-row items-center pr-margin">
+        <View className="flex-1 flex-row items-baseline">
+          <Text accessibilityRole="header" className="pl-margin text-[24px] font-extrabold text-primary dark:text-foreground" style={{ lineHeight: 30, letterSpacing: -0.3 }}>
+            {collection.title}
+          </Text>
+          <Text testID={`recipes-count-${collection.id}`} accessibilityLabel={`${all.length} ${all.length === 1 ? "recipe" : "recipes"}`} className="pl-[8px] text-[17px] text-muted-foreground" style={{ fontVariant: ["tabular-nums"] }}>
+            {all.length}
+          </Text>
+        </View>
+        {more ? (
+          <Pressable testID={`recipes-all-${collection.id}`} accessibilityRole="button" accessibilityLabel={`View all, ${collection.title}`} onPress={() => router.push({ pathname: "/plus/recipe-links", params: { collection: collection.id } })} className="min-h-[44px] flex-row items-center gap-[2px] active:opacity-60">
+            <Text className="text-[15px] font-bold text-primary">View all</Text>
+            <SymbolView {...symbolProps("chevron.right")} tintColor={c.primary} size={14} />
+          </Pressable>
+        ) : null}
+      </View>
+      <Text className="px-margin text-[15px] text-muted-foreground" style={{ lineHeight: 20 }}>
+        {collection.draft ? `${collection.note} Draft, only you can see it.` : collection.note}
+      </Text>
+      <View className="gap-item px-margin">
+        {all.slice(0, SHOWN_LINKS).map((l) => (
+          <LinkCard key={l.id} link={l} />
+        ))}
+      </View>
+    </View>
+  );
+}
+
 function Waiting() {
   return (
     <View testID="recipes-loading" className="gap-group">
@@ -147,10 +187,10 @@ function Waiting() {
 export function RecipesHome() {
   const c = useThemeColors();
   const { width } = useWindowDimensions();
-  const { entries, loading, libraryFailed, bookFailed, retry } = useRecipes();
+  const { entries, links, linkCollections, loading, libraryFailed, bookFailed, retry } = useRecipes();
   const today = useMemo(() => recipeOfDay(entries, new Date()), [entries]);
   return (
-    <MemberScreen title="Recipes" lead="" back="Account">
+    <MemberScreen title="Recipes" lead="">
       {() => (
         <View className="gap-group">
           <View className="gap-item">
@@ -172,6 +212,9 @@ export function RecipesHome() {
               {libraryFailed ? <MemberNote text="The recipes could not be loaded." onRetry={retry} /> : null}
               {today ? <Today recipe={today} width={Math.min(width, READABLE_WIDTH)} /> : null}
               {libraryFailed ? null : <Searches entries={entries} width={width} />}
+              {linkCollections.map((col) => (
+                <Links key={col.id} collection={col} links={links} />
+              ))}
               {RAILS.map((rail, i) => (rail.id === "saved" && bookFailed ? <MemberNote key={rail.id} text="Your saved recipes could not be loaded." onRetry={retry} /> : <Rail key={rail.id} rail={rail} index={i} entries={entries} />))}
               {libraryFailed ? null : (
                 <Text className="px-margin text-[13px] text-muted-foreground" style={{ lineHeight: 18 }}>

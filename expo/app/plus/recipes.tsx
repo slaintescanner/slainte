@@ -95,7 +95,7 @@ function RecipeBook() {
   const [open, setOpen] = useState<string | null>(null);
 
   return (
-    <MemberScreen title="Recipe book" lead="The recipes you kept from your Agent. Press one to cook it." back="Account">
+    <MemberScreen title="Recipe book" lead="The recipes you kept from your Agent. Press one to cook it.">
       {() =>
         !loaded ? (
           failed ? (

@@ -865,6 +865,35 @@ export interface ListRecipeLibraryOutput {
     url: string;
     licence: string;
   };
+  links?: {
+    id: string;
+    title: string;
+    creator: string | null;
+    publisher: string;
+    url: string;
+    collection: string;
+    themes: string[];
+    serves: string | null;
+    minutes: number | null;
+    stated: {
+      kcal: number | null;
+      protein: number | null;
+      carbs: number | null;
+      fat: number | null;
+    } | null;
+    diets: string[];
+    rights: string;
+    showFull: boolean;
+    addToList: boolean;
+    macros: boolean;
+    checked: string;
+  }[];
+  linkCollections?: {
+    id: string;
+    title: string;
+    note: string;
+    draft: boolean;
+  }[];
 }
 export function listRecipeLibrary(): Promise<ListRecipeLibraryOutput> {
   return api.get<ListRecipeLibraryOutput>(`/api/public/app/recipe-library`);

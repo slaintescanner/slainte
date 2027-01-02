@@ -1,4 +1,4 @@
-import { Stack } from "expo-router";
+import { router, Stack } from "expo-router";
 import type { ReactElement, ReactNode } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -13,7 +13,7 @@ import { useThemeColors } from "@/lib/theme";
  * The frame of a Sláinte+ page. The server checks membership again before it sends any data.
  * `footer` stays pinned under the page and above the keyboard, for members only.
  */
-export function MemberScreen({ title, lead, back = "Sláinte+", children, footer, onScrollY, mark, label }: { title: string; lead: string; back?: string; /** A handwritten word that finishes the title, and the full title read aloud. */ mark?: ReactNode; label?: string; children: () => ReactElement; footer?: (() => ReactElement | null) | undefined; onScrollY?: ((y: number) => void) | undefined }) {
+export function MemberScreen({ title, lead, children, footer, onScrollY, mark, label }: { title: string; lead: string; /** A handwritten word that finishes the title, and the full title read aloud. */ mark?: ReactNode; label?: string; children: () => ReactElement; footer?: (() => ReactElement | null) | undefined; onScrollY?: ((y: number) => void) | undefined }) {
   const insets = useSafeAreaInsets();
   const c = useThemeColors();
   const { loading, membership, membershipLoading, membershipFailed, refresh } = useAccount();
@@ -25,7 +25,7 @@ export function MemberScreen({ title, lead, back = "Sláinte+", children, footer
         options={{
           headerShown: true,
           title: "",
-          headerBackTitle: back,
+          headerBackTitle: "Back",
           headerShadowVisible: false,
           headerTintColor: c.primary,
           headerStyle: Platform.OS === "web" ? { backgroundColor: c.background } : undefined,
@@ -44,8 +44,11 @@ export function MemberScreen({ title, lead, back = "Sláinte+", children, footer
         ) : membership?.isMember ? (
           children()
         ) : (
-          <View className="items-center gap-item px-margin">
+          <View testID="member-locked" className="items-center gap-item px-margin">
             <Text className="text-center text-[17px] text-muted-foreground">This is part of Sláinte+.</Text>
+            <Button className="min-h-[48px] rounded-full px-[24px]" onPress={() => router.push("/plus")}>
+              See Sláinte+
+            </Button>
           </View>
         )}
       </ScrollView>
