@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 
 import { listReply, tidyReply } from "./assistant.server";
 import { asListShop, isPlainPick, plainPick, rankPicks, searchTerms } from "./shopCatalogue.server";
+import { asSection, cleanAmount, inAisleOrder } from "./listShape";
+import { confirmedPages } from "./shopWebSearch.server";
 import { detachedProducts } from "./shoppingList.server";
 import { dailyTargets, targetsLine } from "./targets";
 import { historyContent, workoutBlock, recipeBlock } from "./agent2";
@@ -36,10 +38,55 @@ test("replies never carry em or en dashes, or markdown marks", () => {
   assert.equal(tidyReply("**Bold** pick\n\n\n\n# Title"), "Bold pick\n\nTitle");
 });
 
-test("shopping lists can only be saved for SuperValu", () => {
-  assert.equal(asListShop("supervalu"), "supervalu");
-  assert.equal(asListShop("dunnes"), null);
+test("shopping lists can be saved for every shop Sláinte opens, and no other", () => {
+  for (const shop of ["supervalu", "tesco", "dunnes", "aldi", "boots", "amazon"]) assert.equal(asListShop(shop), shop);
+  assert.equal(asListShop("lidl"), null);
   assert.equal(asListShop(null), null);
+});
+
+test("a name to look for opens the search of the shop the list is for", () => {
+  assert.equal(plainPick("tesco", "porridge oats")?.url, "https://www.tesco.ie/shop/en-IE/search?query=porridge%20oats");
+  assert.equal(isPlainPick("https://www.tesco.ie/shop/en-IE/search?query=porridge%20oats"), true);
+  assert.equal(isPlainPick("https://www.tesco.ie/shop/en-IE/products/313375618"), false);
+  assert.equal(isPlainPick("https://www.boots.ie/sitesearch?searchTerm=sun%20cream"), true);
+});
+
+test("a list is grouped by aisle in the order a shop is walked, each line with its amount", () => {
+  const reply = listReply(
+    "Tesco",
+    [
+      { name: "Porridge oats", brand: null, score: null, section: "cupboard", amount: "1 kg" },
+      { name: "Natural Yogurt", brand: "Glenisk", score: 91, section: "dairy", amount: "2 tubs" },
+      { name: "Bananas", brand: null, score: null, section: "produce", amount: "6" },
+      { name: "Eggs", brand: null, score: null, section: "dairy", amount: null },
+    ],
+    true,
+  );
+  assert.equal(reply, "Tesco list (4 items):\n\nFruit and veg\n- Bananas, 6\n\nDairy and eggs\n- Glenisk Natural Yogurt, 2 tubs (Score 91)\n- Eggs\n\nCupboard\n- Porridge oats, 1 kg");
+  assert.equal(asSection("dairy"), "dairy");
+  assert.equal(asSection("aisle 9"), null);
+  assert.equal(cleanAmount("  2   packs "), "2 packs");
+  assert.equal(cleanAmount("1"), null);
+  assert.equal(cleanAmount(null), null);
+  assert.deepEqual(inAisleOrder([{ id: "a", section: null }, { id: "b", section: "bakery" }, { id: "c", section: "produce" }]).map((i) => i.id), ["c", "b", "a"]);
+});
+
+test("a page found on the web counts only on the list's own shop and only when the search saw it", () => {
+  const seen = ["https://www.tesco.ie/shop/en-IE/products/313375618?x=1", "https://www.aldi.ie/product/brooklea-greek-yogurt-000000000656970001"];
+  const pages = confirmedPages(
+    "tesco",
+    {
+      items: [
+        { item: "Porridge oats", found: true, url: "https://www.tesco.ie/shop/en-IE/products/313375618", productName: "Tesco Porridge Oats 1Kg" },
+        { item: "Greek yogurt", found: true, url: "https://www.aldi.ie/product/brooklea-greek-yogurt-000000000656970001", productName: "Greek Yogurt" },
+        { item: "Eggs", found: true, url: "https://www.tesco.ie/shop/en-IE/products/999999999", productName: "Eggs" },
+        { item: "Bananas", found: true, url: "https://www.tesco.ie/shop/en-IE/search?query=bananas", productName: "Bananas" },
+        { item: "Milk", found: false, url: "", productName: "" },
+      ],
+    },
+    seen,
+  );
+  assert.deepEqual([...pages], [["porridge oats", { url: "https://www.tesco.ie/shop/en-IE/products/313375618", name: "Tesco Porridge Oats 1Kg" }]]);
 });
 
 test("a product search keeps the telling words and drops filler and symbols", () => {
@@ -172,7 +219,7 @@ test("the agent is given the person's real calculator result, steps and calendar
       { day: "2027-01-02", workout: "Upper body", status: "planned" },
     ],
     walks: [{ day: "2026-12-31", distanceM: 5200, durationS: 3300 }],
-    lists: [{ shopName: "SuperValu", waiting: 12 }],
+    lists: [{ shopName: "SuperValu", waiting: 12 }, { shopName: "Tesco", waiting: 3 }],
     steps: cleanSteps({ goal: 10000, days: [{ day: today, steps: 6420 }, { day: "2026-12-31", steps: 11200 }, { day: "2027-01-05", steps: 99 }, { day: "nope", steps: 5 }] }, today),
   });
   assert.match(full, /2,200 kcal, 160 g protein, 225 g carbs and 73 g fat a day, to lose weight/);
@@ -184,6 +231,7 @@ test("the agent is given the person's real calculator result, steps and calendar
   assert.match(full, /Sessions done in the last 7 days: 1/);
   assert.match(full, /walks in the last 14 days: 1, 5\.2 km in all/);
   assert.match(full, /SuperValu shopping list: 12 items waiting/);
+  assert.match(full, /Tesco shopping list: 3 items waiting/);
 
   const empty = appContext({ today, targets: null, workouts: [], walks: [], lists: [], steps: cleanSteps(undefined, today) });
   assert.match(empty, /Protein calculator: not filled in yet/);

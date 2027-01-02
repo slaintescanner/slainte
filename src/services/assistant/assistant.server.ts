@@ -16,7 +16,7 @@ import { DAILY_MESSAGES, irishDay } from "./allowance";
 import { APP_RULES, type AppFacts, appContext, cleanSteps, type SentSteps } from "./appContext";
 import { PLAYBOOKS } from "./playbooks";
 import { asSection, cleanAmount, inAisleOrder, LIST_RULES, LIST_SECTION_KEYS, LIST_SHOP_IDS, sectionLabel } from "./listShape";
-import { asListShop, LIST_SHOPS, type ListShop, plainPick, searchShopProducts, searchTerms } from "./shopCatalogue.server";
+import { asListShop, isPlainPick, LIST_SHOPS, type ListShop, plainPick, searchShopProducts, searchTerms } from "./shopCatalogue.server";
 import { LIST_LIMIT, type ListPick, saveShoppingPicks } from "./shoppingList.server";
 import { type Activity, type BodyGoal, type Sex, targetsLine } from "./targets";
 
@@ -419,15 +419,27 @@ export async function askAssistant(db: Db, admin: Db, userId: string, text: stri
       const at = asListShop(String(args["shop"] ?? "")) ?? "supervalu";
       const picks: ListPick[] = [];
       const seen = new Set<string>();
+      const named = (raw: unknown) => (raw && typeof raw === "object" && typeof (raw as Record<string, unknown>)["name"] === "string" ? String((raw as Record<string, unknown>)["name"]) : "");
+      const held = (raw: unknown) => {
+        const ref = raw && typeof raw === "object" ? (raw as Record<string, unknown>)["ref"] : null;
+        const found = typeof ref === "string" ? refs.get(ref) : undefined;
+        // A product found in one shop never goes on another shop's list.
+        return found?.shop === at ? found.pick : null;
+      };
+      // Anything Sláinte holds no page for is looked up on the web, on that shop's own website only.
+      const { findShopPages } = await import("./shopWebSearch.server");
+      const online = await findShopPages(at, wanted.filter((w) => !held(w)).map(named));
       for (const raw of wanted) {
         if (!raw || typeof raw !== "object") continue;
         const item = raw as Record<string, unknown>;
-        const found = typeof item["ref"] === "string" ? refs.get(item["ref"]) : undefined;
-        // A product found in one shop never goes on another shop's list: there it is a name to look for.
-        const pick = (found?.shop === at ? found.pick : null) ?? plainPick(at, typeof item["name"] === "string" ? item["name"] : "");
+        // No page anywhere: the item stays on the list as a name that opens the shop's own search.
+        const pick = held(raw) ?? online.get(named(raw).trim().toLowerCase()) ?? plainPick(at, named(raw));
         if (!pick || seen.has(pick.url) || picks.length >= LIST_LIMIT) continue;
         seen.add(pick.url);
-        picks.push({ ...pick, section: asSection(item["section"]) ?? "other", amount: cleanAmount(item["amount"]) });
+        const amount = cleanAmount(item["amount"]);
+        // A product page names its own pack size, so the amount beside it reads as what is needed.
+        const sized = amount && !isPlainPick(pick.url) && /\d/.test(pick.name);
+        picks.push({ ...pick, section: asSection(item["section"]) ?? "other", amount: sized ? `need ${amount}` : amount });
       }
       if (picks.length === 0) return "No items given. Send every item with a ref or a plain name.";
       const replace = args["replace"] === true;

@@ -5,7 +5,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { AssistantReply } from "@/services/assistant/assistant.server";
 
 export type { AssistantReply };
-export type AssistantListItem = { id: string; shop: string; name: string; brand: string | null; score: number | null; url: string; status: string };
+export type AssistantListItem = { id: string; shop: string; name: string; brand: string | null; score: number | null; url: string; status: string; section: string | null; amount: string | null };
 
 async function membersOnly(supabase: Parameters<typeof import("@/services/membership.server").membershipFor>[0], userId: string) {
   const { membershipFor } = await import("@/services/membership.server");
@@ -20,7 +20,7 @@ export const getAssistantChat = createServerFn({ method: "GET" })
     const { assistantHistory } = await import("@/services/assistant/assistant.server");
     const { listShoppingItems } = await import("@/services/assistant/shoppingList.server");
     const [messages, items] = await Promise.all([assistantHistory(context.supabase), listShoppingItems(context.supabase)]);
-    return { messages, items: items.map(({ id, shop, name, brand, score, url, status }) => ({ id, shop, name, brand, score, url, status })) };
+    return { messages, items: items.map(({ id, shop, name, brand, score, url, status, section, amount }) => ({ id, shop, name, brand, score, url, status, section, amount })) };
   });
 
 /** One reply from the agent. `reply` is null when it could not answer; `limited` says today's messages are used up. Members only. */

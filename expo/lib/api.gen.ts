@@ -702,6 +702,8 @@ export interface ListShoppingItemsOutput {
     imageUrl: string | null;
     url: string;
     status: "pending" | "added" | "failed" | "__unknown__";
+    section: string | null;
+    amount: string | null;
   }[];
 }
 export function listShoppingItems(): Promise<ListShoppingItemsOutput> {
@@ -1423,6 +1425,8 @@ export interface UpdateShoppingItemOutput {
   imageUrl: string | null;
   url: string;
   status: "pending" | "added" | "failed" | "__unknown__";
+  section: string | null;
+  amount: string | null;
 }
 export function updateShoppingItem(input: UpdateShoppingItemInput): Promise<UpdateShoppingItemOutput> {
   const { id, ...rest } = input;

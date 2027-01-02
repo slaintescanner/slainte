@@ -3087,6 +3087,18 @@
                     "added",
                     "failed"
                   ]
+                },
+                "section": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "amount": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               },
               "required": [
@@ -3098,7 +3110,9 @@
                 "band",
                 "imageUrl",
                 "url",
-                "status"
+                "status",
+                "section",
+                "amount"
               ],
               "additionalProperties": false
             }
@@ -6221,6 +6235,18 @@
               "added",
               "failed"
             ]
+          },
+          "section": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "amount": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -6232,7 +6258,9 @@
           "band",
           "imageUrl",
           "url",
-          "status"
+          "status",
+          "section",
+          "amount"
         ],
         "additionalProperties": false
       }
@@ -6497,7 +6525,7 @@
     "src/lib/api-auth.server.ts": "sha256:c12e6943f3a7e396340aff50f630e1f78ec789352ce58ed69c778f0b11e953cc",
     "src/lib/api-route.ts": "sha256:fabfcda897ac0e5479e85ec6c8ea0939a3d89058eb8966cede6b41ce746247c0",
     "src/lib/api-schemas/agent-blocks.ts": "sha256:b2160009967f3e57733e4658da1e05bf45f2276933eee7d46bc37e3398030c7e",
-    "src/lib/api-schemas/assistant.ts": "sha256:df89da02d347f6b1dd91e3fa8945561d125b18cafcb8b9f451d5e06abf5636f8",
+    "src/lib/api-schemas/assistant.ts": "sha256:ac628a67154606ab065c3040242261acff3b64ed529d684ee27b3d07ac9fb5e5",
     "src/lib/api-schemas/product.ts": "sha256:078bf33eeab7b9111b59ecbc39a35318e5a6b69c656e9c00213ecb9a89b085f2",
     "src/lib/api-schemas/targets.ts": "sha256:c368ef9d99368485ec1212f552b9cb2143d2b2de697289f659dab2e1f61666ba",
     "src/lib/api-schemas/training.ts": "sha256:98f308976c628efa81cb61cbfa0903e0e11e3cca72e24fc08d28ad28e8a88900",
@@ -6550,8 +6578,8 @@
     "src/services/aiConsent.server.ts": "sha256:9c45f2fb4d19b0723723a9091815370ba6ef7b88b4bf9d21c5a368cec648a7e6",
     "src/services/applePurchase.server.ts": "sha256:9258c3be2bd7bffbbbe4ec68ecbf9f732ce166fc017152753d7be018a822b1f5",
     "src/services/applePurchase.ts": "sha256:4fe30c2691129ad48c371b80d9e203773e73d42c9696e3e9c388be1a71a5697e",
-    "src/services/assistant/assistant.server.ts": "sha256:27cf9f4ffceca9f8c00b16257fd992d32298a7903a7e3fd388838ce1d7d8f75e",
-    "src/services/assistant/shoppingList.server.ts": "sha256:97377855f568f2ed0d4938192dc6695ab30d7908ec2bef034e44f262c5511251",
+    "src/services/assistant/assistant.server.ts": "sha256:64b26f01dc1cf9980ce95d99926bf55937edc044a5a65ca62fa8a6f7c4cac52d",
+    "src/services/assistant/shoppingList.server.ts": "sha256:bcd266a12c82a61b6cd2f1be91fcb4db84467201a813a58736ed70a737d1cd95",
     "src/services/insights.server.ts": "sha256:b80404fd2107de1dc45ab2c0524792a31b1781f94347bd6ba4311c39c3542d75",
     "src/services/membership.server.ts": "sha256:88aa345e7bf0eb383b1e4417f6f92dcc01c3f215c964c69bacb18a029930c71d",
     "src/services/products/displayName.ts": "sha256:a1b818812dcf81616b5a7d106a2d367d388c74edc413e9bc59acd89d9adfa5d9",
