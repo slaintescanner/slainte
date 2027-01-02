@@ -17,12 +17,15 @@ export const Route = createFileRoute("/api/public/app/me")({
           cancelAtPeriodEnd: z.boolean(),
           /** Whether the walk map is open to this person yet. */
           walkMap: z.boolean(),
+          /** Whether the recipe library is open to this person yet; the recipe book itself is open to every member. */
+          recipeLibrary: z.boolean().optional(),
         }),
         handler: async ({ supabase, userId }) => {
           const { membershipFor } = await import("@/services/membership.server");
           const { walkMapOpen } = await import("@/services/walks.server");
+          const { mayBrowseRecipes } = await import("@/services/recipeLibrary/library");
           const membership = await membershipFor(supabase, userId);
-          return { ...membership, walkMap: await walkMapOpen(supabase, userId, membership) };
+          return { ...membership, walkMap: await walkMapOpen(supabase, userId, membership), recipeLibrary: mayBrowseRecipes(membership) };
         },
       }),
       apiDelete({

@@ -14,6 +14,8 @@ export function createRecipeBookStore<R extends { id: string; title: string }, D
   let pending = false;
   let failed = false;
   let generation = 0;
+  // Removals still on their way; a save or a read waits for them, so neither is undone by one landing late.
+  let removing: Promise<unknown> | null = null;
   const listeners = new Set<() => void>();
   const emit = () => { for (const listener of listeners) listener(); };
   const refresh = async () => {
@@ -21,6 +23,7 @@ export function createRecipeBookStore<R extends { id: string; title: string }, D
     const started = generation;
     pending = true;
     try {
+      if (removing) await removing;
       const next = await api.list();
       if (started !== generation) return;
       recipes = next;
@@ -34,6 +37,16 @@ export function createRecipeBookStore<R extends { id: string; title: string }, D
         emit();
       }
     }
+  };
+  const keep = async (details: D) => {
+    const started = generation;
+    if (removing) await removing;
+    if (started !== generation) return;
+    const kept = await api.save(details);
+    if (started !== generation) return;
+    const key = recipeKey(kept.title);
+    recipes = [kept, ...recipes.filter((r) => r.id !== kept.id && recipeKey(r.title) !== key)];
+    emit();
   };
   return {
     getRecipes: () => recipes,
@@ -49,24 +62,31 @@ export function createRecipeBookStore<R extends { id: string; title: string }, D
       loaded = false;
       pending = false;
       failed = false;
+      removing = null;
       emit();
     },
     refresh,
-    async keep(details: D) {
-      const started = generation;
-      const kept = await api.save(details);
-      if (started !== generation) return;
-      const key = recipeKey(kept.title);
-      recipes = [kept, ...recipes.filter((r) => r.id !== kept.id && recipeKey(r.title) !== key)];
-      emit();
-    },
-    drop(id: string) {
+    keep,
+    /** Takes a recipe out at once. The answer puts it back, and does nothing once another account is signed in. */
+    drop(id: string): (details: D) => Promise<void> {
       const started = generation;
       recipes = recipes.filter((r) => r.id !== id);
       emit();
-      api.remove(id).catch(() => {
-        if (started === generation) void refresh();
+      const sent = api.remove(id).then(
+        () => true,
+        () => false,
+      );
+      const all = Promise.all([removing, sent]);
+      removing = all;
+      void all.then(() => {
+        if (removing === all) removing = null;
       });
+      void sent.then((gone) => {
+        if (!gone && started === generation) void refresh();
+      });
+      return async (details) => {
+        if (started === generation) await keep(details);
+      };
     },
   };
 }

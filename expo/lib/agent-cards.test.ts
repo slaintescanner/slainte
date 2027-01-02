@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-import { amountText, comingDays, planLine, planWorkout } from "./agent-cards";
+import { listRequest, amountText, comingDays, planLine, planWorkout } from "./agent-cards";
 
 test("ingredient amounts scale with the servings chosen", () => {
   expect(amountText(300, "g", 2, 4)).toBe("600 g");
@@ -22,4 +22,9 @@ test("a saved plan shows on the calendar with its own name and exercises", () =>
   expect(w.name).toBe("30 minute full body");
   expect(w.exercises[0]).toEqual({ name: "Goblet squat", sets: 3, reps: "10", rest: "45 seconds", notes: "Chest up" });
   expect(planLine(plan, 1)).toBe("30 min, Dumbbells, 1 exercise");
+});
+
+test("sending a recipe to a list names the chosen shop and the amounts on screen, without the water or the knife work", () => {
+  const lines = [{ name: "leeks, sliced", quantity: 2, unit: "" }, { name: "water", quantity: 300, unit: "ml" }, { name: "semi-skimmed milk", quantity: 600, unit: "ml" }, { name: "black pepper", quantity: null, unit: "" }];
+  expect(listRequest("Chowder", "Tesco", lines, 4, 2)).toBe("Add these to my Tesco list for Chowder: 1 leeks; 300 ml semi-skimmed milk; black pepper");
 });

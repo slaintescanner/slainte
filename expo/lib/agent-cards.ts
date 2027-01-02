@@ -14,6 +14,17 @@ export function amountText(quantity: number | null, unit: string, base: number, 
   return unit ? `${number} ${unit}` : number;
 }
 
+/**
+ * What the agent is asked when someone sends a recipe's ingredients to a shop's list: what they still need, in the
+ * amounts on screen. How a thing is cut is left out, and so is water.
+ */
+export function listRequest(title: string, shop: string, ingredients: { name: string; quantity: number | null; unit: string }[], base: number, servings: number): string {
+  const wanted = ingredients
+    .filter((i) => !/^water$/i.test(i.name.trim()))
+    .map((i) => [amountText(i.quantity, i.unit, base, servings), i.name.split(",")[0]?.trim()].filter(Boolean).join(" "));
+  return `Add these to my ${shop} list for ${title}: ${wanted.join("; ")}`;
+}
+
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 

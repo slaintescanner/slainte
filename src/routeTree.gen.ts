@@ -124,6 +124,7 @@ import { Route as ApiPublicAppMeRouteImport } from './routes/api/public/app.me'
 import { Route as ApiPublicAppMySwapsRouteImport } from './routes/api/public/app.my-swaps'
 import { Route as ApiPublicAppOfflinePackRouteImport } from './routes/api/public/app.offline-pack'
 import { Route as ApiPublicAppPlacesRouteImport } from './routes/api/public/app.places'
+import { Route as ApiPublicAppRecipeLibraryRouteImport } from './routes/api/public/app.recipe-library'
 import { Route as ApiPublicAppRecipesRouteImport } from './routes/api/public/app.recipes'
 import { Route as ApiPublicAppScansRouteImport } from './routes/api/public/app.scans'
 import { Route as ApiPublicAppSearchRouteImport } from './routes/api/public/app.search'
@@ -759,6 +760,12 @@ const ApiPublicAppPlacesRoute = ApiPublicAppPlacesRouteImport.update({
   path: '/api/public/app/places',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAppRecipeLibraryRoute =
+  ApiPublicAppRecipeLibraryRouteImport.update({
+    id: '/api/public/app/recipe-library',
+    path: '/api/public/app/recipe-library',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicAppRecipesRoute = ApiPublicAppRecipesRouteImport.update({
   id: '/api/public/app/recipes',
   path: '/api/public/app/recipes',
@@ -1040,6 +1047,7 @@ export interface FileRoutesByFullPath {
   '/api/public/app/my-swaps': typeof ApiPublicAppMySwapsRoute
   '/api/public/app/offline-pack': typeof ApiPublicAppOfflinePackRoute
   '/api/public/app/places': typeof ApiPublicAppPlacesRoute
+  '/api/public/app/recipe-library': typeof ApiPublicAppRecipeLibraryRoute
   '/api/public/app/recipes': typeof ApiPublicAppRecipesRouteWithChildren
   '/api/public/app/scans': typeof ApiPublicAppScansRouteWithChildren
   '/api/public/app/search': typeof ApiPublicAppSearchRoute
@@ -1186,6 +1194,7 @@ export interface FileRoutesByTo {
   '/api/public/app/my-swaps': typeof ApiPublicAppMySwapsRoute
   '/api/public/app/offline-pack': typeof ApiPublicAppOfflinePackRoute
   '/api/public/app/places': typeof ApiPublicAppPlacesRoute
+  '/api/public/app/recipe-library': typeof ApiPublicAppRecipeLibraryRoute
   '/api/public/app/recipes': typeof ApiPublicAppRecipesRouteWithChildren
   '/api/public/app/scans': typeof ApiPublicAppScansRouteWithChildren
   '/api/public/app/search': typeof ApiPublicAppSearchRoute
@@ -1335,6 +1344,7 @@ export interface FileRoutesById {
   '/api/public/app/my-swaps': typeof ApiPublicAppMySwapsRoute
   '/api/public/app/offline-pack': typeof ApiPublicAppOfflinePackRoute
   '/api/public/app/places': typeof ApiPublicAppPlacesRoute
+  '/api/public/app/recipe-library': typeof ApiPublicAppRecipeLibraryRoute
   '/api/public/app/recipes': typeof ApiPublicAppRecipesRouteWithChildren
   '/api/public/app/scans': typeof ApiPublicAppScansRouteWithChildren
   '/api/public/app/search': typeof ApiPublicAppSearchRoute
@@ -1484,6 +1494,7 @@ export interface FileRouteTypes {
     | '/api/public/app/my-swaps'
     | '/api/public/app/offline-pack'
     | '/api/public/app/places'
+    | '/api/public/app/recipe-library'
     | '/api/public/app/recipes'
     | '/api/public/app/scans'
     | '/api/public/app/search'
@@ -1630,6 +1641,7 @@ export interface FileRouteTypes {
     | '/api/public/app/my-swaps'
     | '/api/public/app/offline-pack'
     | '/api/public/app/places'
+    | '/api/public/app/recipe-library'
     | '/api/public/app/recipes'
     | '/api/public/app/scans'
     | '/api/public/app/search'
@@ -1778,6 +1790,7 @@ export interface FileRouteTypes {
     | '/api/public/app/my-swaps'
     | '/api/public/app/offline-pack'
     | '/api/public/app/places'
+    | '/api/public/app/recipe-library'
     | '/api/public/app/recipes'
     | '/api/public/app/scans'
     | '/api/public/app/search'
@@ -1917,6 +1930,7 @@ export interface RootRouteChildren {
   ApiPublicAppMySwapsRoute: typeof ApiPublicAppMySwapsRoute
   ApiPublicAppOfflinePackRoute: typeof ApiPublicAppOfflinePackRoute
   ApiPublicAppPlacesRoute: typeof ApiPublicAppPlacesRoute
+  ApiPublicAppRecipeLibraryRoute: typeof ApiPublicAppRecipeLibraryRoute
   ApiPublicAppRecipesRoute: typeof ApiPublicAppRecipesRouteWithChildren
   ApiPublicAppScansRoute: typeof ApiPublicAppScansRouteWithChildren
   ApiPublicAppSearchRoute: typeof ApiPublicAppSearchRoute
@@ -2749,6 +2763,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAppPlacesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/app/recipe-library': {
+      id: '/api/public/app/recipe-library'
+      path: '/api/public/app/recipe-library'
+      fullPath: '/api/public/app/recipe-library'
+      preLoaderRoute: typeof ApiPublicAppRecipeLibraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/app/recipes': {
       id: '/api/public/app/recipes'
       path: '/api/public/app/recipes'
@@ -3239,6 +3260,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAppMySwapsRoute: ApiPublicAppMySwapsRoute,
   ApiPublicAppOfflinePackRoute: ApiPublicAppOfflinePackRoute,
   ApiPublicAppPlacesRoute: ApiPublicAppPlacesRoute,
+  ApiPublicAppRecipeLibraryRoute: ApiPublicAppRecipeLibraryRoute,
   ApiPublicAppRecipesRoute: ApiPublicAppRecipesRouteWithChildren,
   ApiPublicAppScansRoute: ApiPublicAppScansRouteWithChildren,
   ApiPublicAppSearchRoute: ApiPublicAppSearchRoute,

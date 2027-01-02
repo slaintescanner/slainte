@@ -112,7 +112,7 @@ function SignedIn({ email }: { email: string | null }) {
         {walking ? <MenuRow label="Walking" onPress={() => router.push("/walk")} /> : null}
         <MenuRow label="Training calendar" onPress={() => router.push("/plus/calendar")} />
         <MenuRow label="Shopping lists" onPress={() => router.push("/plus/lists")} />
-        <MenuRow label="Recipe book" onPress={() => router.push("/plus/recipes")} last />
+        <MenuRow label={membership?.recipeLibrary ? "Recipes" : "Recipe book"} onPress={() => router.push("/plus/recipes")} last />
       </View>
       <View className="mx-margin mb-group gap-item rounded-card bg-card p-inset">
         <Text className="text-[17px] text-foreground">Know someone who’d give Sláinte a go?</Text>

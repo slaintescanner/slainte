@@ -5,10 +5,12 @@ import { Pressable, Text, View } from "react-native";
 
 import { RecipeCard } from "@/components/agent/Cards";
 import { MemberNote, MemberScreen, MemberSkeleton } from "@/components/MemberScreen";
+import { RecipesHome } from "@/components/recipes/RecipesHome";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
+import { useAccount } from "@/lib/account";
 import { tick } from "@/lib/haptics";
-import { dropRecipe, keepRecipe, type SavedRecipe, useRecipeBook } from "@/lib/recipe-book";
+import { dropRecipe, type SavedRecipe, useRecipeBook } from "@/lib/recipe-book";
 import { symbolProps } from "@/lib/symbols";
 import { hairline, useThemeColors } from "@/lib/theme";
 
@@ -45,10 +47,10 @@ function Kept({ recipe, open, onToggle }: { recipe: SavedRecipe; open: boolean; 
             className="min-h-[44px]"
             onPress={() => {
               const { id: _id, savedAt: _savedAt, ...details } = recipe;
-              dropRecipe(recipe.id);
+              const restore = dropRecipe(recipe.id);
               toast.show({
                 message: "Removed from your recipe book",
-                action: { label: "Undo", onPress: () => void keepRecipe(details).catch(() => toast.show({ message: "That recipe could not be put back." })) },
+                action: { label: "Undo", onPress: () => void restore(details).catch(() => toast.show({ message: "That recipe could not be put back." })) },
               });
             }}
           >
@@ -81,7 +83,13 @@ function FirstRecipe() {
   );
 }
 
-export default function RecipeBook() {
+/** Recipes: the full screen where it is open to this person, otherwise the recipe book every member has. */
+export default function Recipes() {
+  const { membership } = useAccount();
+  return membership?.isMember && membership.recipeLibrary ? <RecipesHome /> : <RecipeBook />;
+}
+
+function RecipeBook() {
   const { recipes, loaded, failed, refresh } = useRecipeBook();
   useFocusEffect(useCallback(() => refresh(), [refresh]));
   const [open, setOpen] = useState<string | null>(null);

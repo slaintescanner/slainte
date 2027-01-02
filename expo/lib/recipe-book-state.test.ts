@@ -79,3 +79,26 @@ test("a failed removal from the old account does not refresh the next account", 
   expect(reads).toBe(1);
   expect(book.getRecipes()).toEqual([]);
 });
+test("putting a recipe back waits for its removal, so the removal cannot take the new copy", async () => {
+  const gone = deferred<unknown>();
+  const order: string[] = [];
+  const book = store({ remove: () => gone.promise.then(() => order.push("removed")), save: async (r) => { order.push("saved"); return r; } });
+  await book.refresh();
+  const back = book.drop(a.id)(a);
+  expect(book.getRecipes()).toEqual([]);
+  gone.resolve(undefined);
+  await back;
+  expect(order).toEqual(["removed", "saved"]);
+  expect(book.getRecipes()).toEqual([a]);
+});
+
+test("Undo pressed after the account changed puts nothing in the next person's book", async () => {
+  let saves = 0;
+  const book = store({ save: async (r) => { saves++; return r; } });
+  await book.refresh();
+  const undo = book.drop(a.id);
+  book.clear();
+  await undo(a);
+  expect(saves).toBe(0);
+  expect(book.getRecipes()).toEqual([]);
+});

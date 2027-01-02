@@ -1782,6 +1782,9 @@
           },
           "walkMap": {
             "type": "boolean"
+          },
+          "recipeLibrary": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -3602,6 +3605,202 @@
         "required": [
           "walks",
           "totals"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listRecipeLibrary",
+      "method": "GET",
+      "path": "/api/public/app/recipe-library",
+      "file": "src/routes/api/public/app.recipe-library.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "recipes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "minutes": {
+                  "type": "number"
+                },
+                "servings": {
+                  "type": "number"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "quantity": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "quantity",
+                      "unit"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "perServing": {
+                  "type": "object",
+                  "properties": {
+                    "kcal": {
+                      "type": "number"
+                    },
+                    "protein": {
+                      "type": "number"
+                    },
+                    "carbs": {
+                      "type": "number"
+                    },
+                    "fat": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "kcal",
+                    "protein",
+                    "carbs",
+                    "fat"
+                  ],
+                  "additionalProperties": false
+                },
+                "id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "meals": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "diets": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "contains": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "check": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "notes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "irish": {
+                  "type": "boolean"
+                },
+                "added": {
+                  "type": "string"
+                },
+                "photo": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "source": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "url"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "title",
+                "minutes",
+                "servings",
+                "ingredients",
+                "steps",
+                "perServing",
+                "id",
+                "description",
+                "meals",
+                "diets",
+                "contains",
+                "check",
+                "notes",
+                "irish",
+                "added",
+                "photo",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "figures": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "licence": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "url",
+              "licence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "recipes",
+          "figures"
         ],
         "additionalProperties": false
       }
@@ -8037,7 +8236,7 @@
     "src/lib/api-schemas/assistant.ts": "sha256:ac628a67154606ab065c3040242261acff3b64ed529d684ee27b3d07ac9fb5e5",
     "src/lib/api-schemas/conversations.ts": "sha256:c846ab80e22710eff9ca8c2668a9ba3b8d32383851218888ce570d11ed303246",
     "src/lib/api-schemas/product.ts": "sha256:078bf33eeab7b9111b59ecbc39a35318e5a6b69c656e9c00213ecb9a89b085f2",
-    "src/lib/api-schemas/recipes.ts": "sha256:16831afa35036eb8d8155b7a67bfb913ae3c2e0e61ff82c07b1034ff4baee630",
+    "src/lib/api-schemas/recipes.ts": "sha256:5e01a8c90ef9fd22251d40424d9c7cb2965a9438ca0ea55b5335699f41491054",
     "src/lib/api-schemas/targets.ts": "sha256:c368ef9d99368485ec1212f552b9cb2143d2b2de697289f659dab2e1f61666ba",
     "src/lib/api-schemas/training.ts": "sha256:98f308976c628efa81cb61cbfa0903e0e11e3cca72e24fc08d28ad28e8a88900",
     "src/lib/api-schemas/walks.ts": "sha256:720481be733eae3b279b1a43bc52d92848e416653ec83bfbeb405991de5585f8",
@@ -8057,12 +8256,13 @@
     "src/routes/api/public/app.label-photo.ts": "sha256:ff11760b74c4c38f0b8b6bab8e5c4ad7d4540fc6ec7747e79bcedfb9f3fc5e92",
     "src/routes/api/public/app.lifetime.ts": "sha256:1e27e11ca1ccc88be57b4fc421454c4d58cfd373537ccead7efa6aef4f6e2193",
     "src/routes/api/public/app.links.ts": "sha256:23ffae052a02d3e4b36ae1d0f70a5408719904fa4a2b02175e82564e9adf7f9b",
-    "src/routes/api/public/app.me.ts": "sha256:cb54f80ade1ad5f3fa9ab7d7a527c523a59bb0f161fa6734b88dcfbda80076d4",
+    "src/routes/api/public/app.me.ts": "sha256:d9db67f040151d0c7ec94d742d3a74a5f9fb2078a1cd0eb6091b74be54655c3e",
     "src/routes/api/public/app.my-swaps.ts": "sha256:ae4eba30c3d6118ccf22d07e3437fe0f5e5266ff683a1227ed071027fb43467e",
     "src/routes/api/public/app.offline-pack.ts": "sha256:cac2c1c42af878b1c3c26d10fa463e2e4fd1f1f73eb8bb94a4f753b117256f9f",
     "src/routes/api/public/app.places.ts": "sha256:96acb96831f149106a93ffc9222982a1bb467caeb61f5c2771580c8cb83f9803",
     "src/routes/api/public/app.product.$barcode.summary.ts": "sha256:2e2d3defaa1df202b91d2fec07d0939b851c74429cfad46f896b8df2fee8f478",
     "src/routes/api/public/app.product.$barcode.ts": "sha256:65418545d788bc6ec4dfe546627726b4757c07ea391ef23d4fdb945d76b7790b",
+    "src/routes/api/public/app.recipe-library.ts": "sha256:7496b3522e75625ad80abd0314ba9bd0f00bf992cf1e4f2642c9c66d2ae8c01a",
     "src/routes/api/public/app.recipes.$id.ts": "sha256:539f33661c6313f75185d7899c272225104e3c77c06c22b27d29cf92e101aaea",
     "src/routes/api/public/app.recipes.ts": "sha256:f9a2ec9db3dfd3bead1e6afd7172e73f26d0ba43bd4505582076349ce2ba65b7",
     "src/routes/api/public/app.scans.$id.ts": "sha256:83149a12bb8c5cceaa210294d596b584fa48be389fbd7e8b5de7d31f6df72a8c",
@@ -8128,6 +8328,8 @@
     "src/services/products/shopPageScore.server.ts": "sha256:ebb40697374ab76cf9c56df0cc5474c7b28ad7703091850e0311cd2c24007309",
     "src/services/products/shopScreenshots.ts": "sha256:a06e0ac93d2a4c63e81d73ccf15c857815245ac4e4de748b058e216630e81533",
     "src/services/products/submitProduct.server.ts": "sha256:3b3d1b658e6f55972abf3d896532f3c932a9459ce8378158eb144ac7ef43a4f9",
+    "src/services/recipeLibrary/library.ts": "sha256:8d9da88b1118e36fdd92183eaafbb419f14afc94f41d465033256f5500486a1d",
+    "src/services/recipeLibrary/photos.ts": "sha256:660b8122209dcd68737d860f19fb50a44a60546e4e45583ab445af8002f3fb8e",
     "src/services/recipes.server.ts": "sha256:348925f15686680283e05315ea7ee742f75a41bb22e491229e306d464d476762",
     "src/services/recipes.ts": "sha256:f432a851314203e34cf1ecc0df47cb3c6fd05d0a29342cd5f82f88fbc4b9123d",
     "src/services/recommend/mySwaps.server.ts": "sha256:6060d59a9f5ad26562f69f24d106bfa4b1048f679731f589371ee05e63e7aa1f",

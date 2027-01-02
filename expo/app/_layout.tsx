@@ -121,6 +121,8 @@ export default function RootLayout() {
                           <Stack.Screen name="plus/calendar" />
                           <Stack.Screen name="plus/lists" />
                           <Stack.Screen name="plus/recipes" />
+                          <Stack.Screen name="plus/recipe-search" />
+                          <Stack.Screen name="plus/recipe/[id]" />
                          <Stack.Screen name="plus/list/[shop]" />
                           {/* Walking is in the build; the flag hides it again if it ever has to come out. */}
                           <Stack.Protected guard={!PUBLIC_CORE_RELEASE}>

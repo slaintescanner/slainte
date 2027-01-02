@@ -2,6 +2,7 @@ import { useCallback, useSyncExternalStore } from "react";
 
 import { deleteRecipe, listRecipes, type ListRecipesOutput, saveRecipe, type SaveRecipeInput } from "./api.gen";
 import { createRecipeBookStore } from "./recipe-book-state";
+import { clearRecipeLibrary } from "./recipe-library";
 
 export { recipeKey } from "./recipe-book-state";
 
@@ -19,6 +20,7 @@ const book = createRecipeBookStore<SavedRecipe, RecipeDetails>({
 
 export function clearRecipeBook() {
   book.clear();
+  clearRecipeLibrary();
 }
 
 /** Reads the book again. A failure keeps what is already shown. */
@@ -31,9 +33,9 @@ export async function keepRecipe(recipe: RecipeDetails): Promise<void> {
   await book.keep(recipe);
 }
 
-/** Takes a recipe out at once, then tells the account. A write that failed is put right by the next read. */
-export function dropRecipe(id: string) {
-  book.drop(id);
+/** Takes a recipe out at once, then tells the account, and answers with the way to put it back. A write that failed is put right by the next read. */
+export function dropRecipe(id: string): (recipe: RecipeDetails) => Promise<void> {
+  return book.drop(id);
 }
 
 export function useRecipeBook() {

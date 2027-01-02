@@ -18,3 +18,23 @@ export const RecipeToSave = z.object({
   perServing: z.object({ kcal: z.number().min(0).max(20000), protein: z.number().min(0).max(2000), carbs: z.number().min(0).max(2000), fat: z.number().min(0).max(2000) }),
   source: z.object({ name: z.string().trim().min(1).max(120), url: z.string().max(300).regex(/^https:\/\//) }).nullable(),
 });
+
+/**
+ * A recipe from Sláinte's own library. `contains`, `check` and `diets` are worked out from the ingredient
+ * records; they are plain strings so a build keeps reading the list when a new one is added.
+ */
+export const LibraryRecipe = RecipeBlock.omit({ type: true, source: true }).extend({
+  id: z.string(),
+  description: z.string(),
+  meals: z.array(z.string()),
+  diets: z.array(z.string()),
+  /** Allergens the ingredients are, then allergens some packs of them carry. */
+  contains: z.array(z.string()),
+  check: z.array(z.string()),
+  notes: z.array(z.string()),
+  irish: z.boolean(),
+  /** The day it joined the library, YYYY-MM-DD. */
+  added: z.string(),
+  photo: z.string().nullable(),
+  source: z.object({ name: z.string(), url: z.string() }),
+});

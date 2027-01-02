@@ -37,6 +37,7 @@ import {
   sendConversationMessage,
   updateConversation,
 } from "@/lib/api.gen";
+import { takeChatChanged } from "@/lib/chat-news";
 import { chatDays, type ChatRow, chatRows } from "@/lib/chat-days";
 import { type ChatEntry, withChat, withoutChat } from "@/lib/conversations";
 import { readable } from "@/lib/layout";
@@ -68,7 +69,7 @@ const STARTERS = [
 const TOOLS: DrawerLink[] = [
   { id: "shops", label: "My Shops", href: "/shops", tab: true, glyph: ["cart", { android: "shopping_cart" }] },
   { id: "lists", label: "Shopping lists", href: "/plus/lists", glyph: ["checklist", { android: "checklist" }] },
-  { id: "recipes", label: "Recipe book", href: "/plus/recipes", glyph: ["book", { android: "menu_book" }] },
+  { id: "recipes", label: "Recipes", href: "/plus/recipes", glyph: ["book", { android: "menu_book" }] },
   { id: "macros", label: "Protein calculator", href: "/plus/macros", glyph: ["chart.pie", { android: "pie_chart" }] },
   { id: "calendar", label: "Training calendar", href: "/plus/calendar", glyph: ["calendar", { android: "calendar_month" }] },
 ];
@@ -306,7 +307,10 @@ export default function AgentScreen() {
   useFocusEffect(
     useCallback(() => {
       refresh();
-    }, [refresh]),
+      // A list asked for from a recipe is a message in the original chat, sent while this screen was away.
+      if (member && !sending && takeChatChanged() && thread === null) load();
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [refresh, member, thread, load]),
   );
 
   // The tab bar hides behind the keyboard, so the field only clears it while the keyboard is away.

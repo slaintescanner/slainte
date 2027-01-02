@@ -5,12 +5,14 @@ import { Linking, Pressable, Text, View } from "react-native";
 
 import { ProductThumb } from "@/components/ProductRow";
 import { Button } from "@/components/ui/Button";
-import { amountText, comingDays, planLine } from "@/lib/agent-cards";
+import { useAccount } from "@/lib/account";
+import { amountText, comingDays, listRequest, planLine } from "@/lib/agent-cards";
 import { addTraining, type GetAssistantChatOutput } from "@/lib/api.gen";
 import { keepRecipe, type RecipeDetails, recipeKey, useRecipeBook } from "@/lib/recipe-book";
 import { useToast } from "@/components/ui/Toast";
 import { bandColor, bandLabel } from "@/lib/bands";
 import { success } from "@/lib/haptics";
+import { SHOPS } from "@/lib/shops";
 import { symbolProps } from "@/lib/symbols";
 import { hairline, useThemeColors } from "@/lib/theme";
 import { tidyName } from "@/lib/tidy-name";
@@ -69,6 +71,7 @@ function Stepper({ value, onChange }: { value: number; onChange: (next: number) 
 /** Under a recipe: keeps it in the recipe book, then becomes the way into the book. */
 function KeepRecipe({ recipe }: { recipe: RecipeDetails }) {
   const toast = useToast();
+  const { membership } = useAccount();
   const { recipes, loaded, refresh } = useRecipeBook();
   const [busy, setBusy] = useState(false);
   useEffect(() => {
@@ -78,7 +81,7 @@ function KeepRecipe({ recipe }: { recipe: RecipeDetails }) {
   const kept = recipes.some((r) => recipeKey(r.title) === key);
   if (kept) {
     return (
-      <Button testID="recipe-kept" variant="tinted" className="min-h-[48px] rounded-full" onPress={() => router.push("/plus/recipes")}>
+      <Button testID="recipe-kept" variant="tinted" className="min-h-[48px] rounded-full" onPress={() => (membership?.recipeLibrary ? router.push({ pathname: "/plus/recipe-search", params: { preset: "saved" } }) : router.push("/plus/recipes"))}>
         In your recipe book. Open it
       </Button>
     );
@@ -106,17 +109,60 @@ function KeepRecipe({ recipe }: { recipe: RecipeDetails }) {
   );
 }
 
+/** Sends what is still needed to the list of a shop the person picks. */
+function ToList({ count, all, busy, onShop }: { count: number; all: boolean; busy: boolean; onShop: (shop: string) => void }) {
+  const [picking, setPicking] = useState(false);
+  if (!picking) {
+    return (
+      <Button testID="recipe-to-list" className="min-h-[48px] rounded-full" accessibilityState={{ disabled: count === 0 || busy, busy }} disabled={count === 0 || busy} onPress={() => setPicking(true)}>
+        {all ? "Add ingredients to my list" : `Add the ${count} I need to my list`}
+      </Button>
+    );
+  }
+  return (
+    <View testID="recipe-shops" className="gap-item">
+      <View className="flex-row items-center">
+        <Text accessibilityRole="header" className="flex-1 text-[15px] font-bold text-foreground">
+          Which shop?
+        </Text>
+        <Pressable accessibilityRole="button" onPress={() => setPicking(false)} className="min-h-[44px] justify-center px-stack active:opacity-60">
+          <Text className="text-[15px] font-bold text-primary">Cancel</Text>
+        </Pressable>
+      </View>
+      <View className="flex-row flex-wrap gap-stack">
+        {SHOPS.map((s) => (
+          <Pressable
+            key={s.id}
+            testID={`recipe-shop-${s.id}`}
+            accessibilityRole="button"
+            accessibilityLabel={`Add to my ${s.name} list`}
+            onPress={() => {
+              setPicking(false);
+              onShop(s.name);
+            }}
+            className="min-h-[44px] justify-center rounded-full border-2 border-border bg-card px-[14px] active:bg-secondary"
+          >
+            <Text className="text-[15px] font-semibold text-primary dark:text-foreground">{s.name}</Text>
+          </Pressable>
+        ))}
+      </View>
+      <Text className="text-[13px] text-muted-foreground">Your Agent makes the list, which uses one of today’s messages.</Text>
+    </View>
+  );
+}
+
 /**
  * A recipe: servings that rescale the amounts, ingredients to tick off, the steps, and the figures per serving.
  * In the chat it can be kept in the recipe book and sent to a shopping list; the book shows it with `saved`.
+ * `own` is a recipe of Sláinte's, whose page says where it comes from itself.
  */
-export function RecipeCard({ recipe, onAsk, saved = false }: { recipe: RecipeDetails; onAsk?: Ask | undefined; saved?: boolean }) {
+export function RecipeCard({ recipe, onAsk, saved = false, own = false, busy = false }: { recipe: RecipeDetails; onAsk?: Ask | undefined; saved?: boolean; own?: boolean; busy?: boolean }) {
   const c = useThemeColors();
   const [servings, setServings] = useState(recipe.servings);
   const [have, setHave] = useState<Set<number>>(new Set());
   const [open, setOpen] = useState(false);
   const m = recipe.perServing;
-  const needed = recipe.ingredients.filter((_, i) => !have.has(i)).map((i) => i.name);
+  const needed = recipe.ingredients.filter((_, i) => !have.has(i));
   return (
     <View className={saved ? "gap-item" : CARD}>
       {saved ? null : (
@@ -185,21 +231,14 @@ export function RecipeCard({ recipe, onAsk, saved = false }: { recipe: RecipeDet
           ))
         : null}
 
-      {recipe.source ? (
+      {recipe.source && !own ? (
         <Pressable accessibilityRole="link" onPress={() => void Linking.openURL(recipe.source?.url ?? "")} className="min-h-[44px] justify-center active:opacity-60">
           <Text className="text-[14px] text-primary">{`Recipe from ${recipe.source.name}`}</Text>
         </Pressable>
       ) : null}
 
       {onAsk ? (
-        <Button
-          className="rounded-full"
-          accessibilityState={{ disabled: needed.length === 0 }}
-          disabled={needed.length === 0}
-          onPress={() => onAsk(`Add these to my SuperValu list for ${recipe.title}: ${needed.join(", ")}`)}
-        >
-          {needed.length === recipe.ingredients.length ? "Add ingredients to my list" : `Add the ${needed.length} I need to my list`}
-        </Button>
+        <ToList count={needed.length} all={needed.length === recipe.ingredients.length} busy={busy} onShop={(shop) => onAsk(listRequest(recipe.title, shop, needed, recipe.servings, servings))} />
       ) : null}
       {saved ? null : <KeepRecipe recipe={recipe} />}
     </View>

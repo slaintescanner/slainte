@@ -460,6 +460,7 @@ export interface GetMeOutput {
   periodEnd: string | null;
   cancelAtPeriodEnd: boolean;
   walkMap: boolean;
+  recipeLibrary?: boolean;
 }
 export function getMe(): Promise<GetMeOutput> {
   return api.get<GetMeOutput>(`/api/public/app/me`).then((data) => _knownEnums(data, {"props":{"plan":{"anyOf":{"string":{"enum":["yearly","lifetime"]}}}}}) as GetMeOutput);
@@ -825,6 +826,48 @@ export interface ListMyWalksOutput {
 }
 export function listMyWalks(): Promise<ListMyWalksOutput> {
   return api.get<ListMyWalksOutput>(`/api/public/app/walks`);
+}
+
+export interface ListRecipeLibraryOutput {
+  recipes: {
+    title: string;
+    minutes: number;
+    servings: number;
+    ingredients: {
+      name: string;
+      quantity: number | null;
+      unit: string;
+    }[];
+    steps: string[];
+    perServing: {
+      kcal: number;
+      protein: number;
+      carbs: number;
+      fat: number;
+    };
+    id: string;
+    description: string;
+    meals: string[];
+    diets: string[];
+    contains: string[];
+    check: string[];
+    notes: string[];
+    irish: boolean;
+    added: string;
+    photo: string | null;
+    source: {
+      name: string;
+      url: string;
+    };
+  }[];
+  figures: {
+    name: string;
+    url: string;
+    licence: string;
+  };
+}
+export function listRecipeLibrary(): Promise<ListRecipeLibraryOutput> {
+  return api.get<ListRecipeLibraryOutput>(`/api/public/app/recipe-library`);
 }
 
 export interface ListRecipesOutput {
